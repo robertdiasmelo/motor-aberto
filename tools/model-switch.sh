@@ -7,6 +7,7 @@ case "$preset" in
   status)
     : "${OPENCODE_SESSION_ID:?OPENCODE_SESSION_ID não definido}"
     opencode api get "/api/session/${OPENCODE_SESSION_ID}"
+    exit 0
     ;;
   default)
     model='{"providerID":"opencode-go","id":"deepseek-v4.1-flash","variant":"high"}'
