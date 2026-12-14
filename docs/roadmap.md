@@ -1,0 +1,77 @@
+# Roadmap
+
+## Fase 0 — Fundação (concluída)
+
+- [x] Repositório, licenças e documentação.
+- [x] Schema Zod de veículo, sistema, montagem, peça e procedimento.
+- [x] Ficha pública do Gol CLi 1.6 1995.
+- [x] 25 peças do motor AP-1600 em 12 montagens.
+- [x] 2 procedimentos em rascunho.
+- [x] Content lint + testes.
+- [x] Navegador de catálogo.
+- [x] CI.
+
+**Critério de aceite:** `pnpm lint`, `pnpm typecheck`, `pnpm test` e `pnpm content:lint` verdes.
+
+## Fase 1 — Viewer 3D do long block
+
+- Modelar ou escanear cárter, bloco, cabeçote, tampa de válvulas e juntas.
+- Vista explodida com slider, labels e seleção de peça.
+- Ficha lateral sincronizada com o clique no 3D.
+- Câmera com ângulos pré-definidos (frontal, lateral, topo, corte).
+- Fallback 2.5D para aparelhos fracos.
+- Teste E2E: abrir o motor, explodir, clicar no cabeçote, ver a ficha.
+
+**Critério de aceite:** um iniciante identifica as quatro peças principais e explica a função de cada uma sem ajuda.
+
+## Fase 2 — Internos do motor
+
+- Virabrequim, pistões, bielas, anéis, bronzinas, comando, válvulas, tuchos.
+- Bloco em corte/transparência.
+- Animação do ciclo de quatro tempos.
+- Procedimento: troca da correia dentada e sincronização.
+
+**Critério de aceite:** o usuário entende a relação entre pistão, biela, virabrequim, comando e correia.
+
+## Fase 3 — Sistemas auxiliares
+
+- Arrefecimento: radiador, bomba, termostato, mangueiras, reservatório.
+- Lubrificação: bomba, filtro, galerias, pressão.
+- Ignição: bobina, distribuidor, velas, cabos.
+- Alimentação monoponto: corpo de borboleta, injetor, sensores.
+- Escape: coletor, catalisador, silencioso.
+- Cada sistema com vista explodida e fluxo animado.
+
+**Critério de aceite:** o usuário monta o mapa mental do cofre e localiza cada componente no carro real.
+
+## Fase 4 — Praticar e testar
+
+- Procedimentos guiados com validação de ordem.
+- Lista de ferramentas e torques.
+- Quiz por peça/sistema.
+- Modo desafio com pontuação.
+- Progresso e conquistas.
+
+**Critério de aceite:** 80% de acerto em um quiz de 20 perguntas e execução correta de 3 procedimentos.
+
+## Fase 5 — Carro real e diagnóstico
+
+- Mapa do cofre com foto real e hotspots.
+- Árvores de falha (não pega, superaquece, não carrega, etc.).
+- Multímetro e teste de compressão simulados.
+- Diário de manutenção do veículo.
+
+**Critério de aceite:** diagnosticar 3 falhas comuns seguindo a árvore e conferir no carro real.
+
+## Fase 6 — Escala
+
+- Segundo veículo (Uno, Palio, Corsa ou Fusca).
+- Contribuições da comunidade com revisão.
+- Modo professor/turma.
+- Pacotes premium e parcerias com escolas.
+
+**Critério de aceite:** um novo veículo entra sem mudar o código do viewer, apenas com conteúdo.
+
+## Regra de ouro
+
+Não avançar de fase sem o vertical slice anterior estar validado com o usuário e o mecânico revisor. Uma peça bem feita vale mais que dez peças pela metade.

@@ -1,0 +1,57 @@
+{
+  "id": "gol-1995-cli-16",
+  "make": "Volkswagen",
+  "model": "Gol",
+  "generation": "G2 (AB9)",
+  "nickname": "Gol Bola",
+  "year": 1995,
+  "modelYear": 1995,
+  "trim": "CLi",
+  "market": "BR",
+  "bodyStyle": "hatch",
+  "doors": 2,
+  "color": "vermelho",
+  "fuel": "gasolina",
+  "transmission": "manual de 5 marchas",
+  "drivetrain": "FWD",
+  "engine": {
+    "code": "UNC",
+    "family": "AP-1600",
+    "displacementCc": 1596,
+    "cylinders": 4,
+    "valves": 8,
+    "aspiration": "natural",
+    "induction": "injeção eletrônica monoponto (CFI/TBI)",
+    "powerCv": 81,
+    "torqueKgm": 12.3,
+    "fuel": "gasolina"
+  },
+  "dimensions": {
+    "lengthMm": 3807,
+    "widthMm": 1647,
+    "heightMm": 1411,
+    "wheelbaseMm": 2468,
+    "weightKg": 945
+  },
+  "wheels": {
+    "tire": "175/70 R13"
+  },
+  "suspension": {
+    "front": "independente McPherson",
+    "rear": "eixo de torção"
+  },
+  "brakes": {
+    "front": "disco sólido",
+    "rear": "tambor"
+  },
+  "notes": [
+    "Variante confirmada pelo proprietário: CLi 1.6 1995, motor AP-1600 código UNC, 81 cv, injeção monoponto CFI/TBI.",
+    "Algumas fontes listam 86 cv para a linha 1995 e 81 cv para 1996; a ficha desta unidade será confirmada com o manual/CRV.",
+    "Identificadores do veículo (placa, VIN, RENAVAM e número do motor) não são versionados."
+  ],
+  "sources": ["ficha-carrosnaweb", "ficha-fichacompleta", "ficha-turbonoticias"],
+  "review": {
+    "status": "draft",
+    "notes": "Ficha baseada em fontes públicas e informação do proprietário; aguardando validação do mecânico revisor."
+  }
+}

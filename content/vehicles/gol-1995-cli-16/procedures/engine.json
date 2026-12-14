@@ -1,0 +1,184 @@
+[
+  {
+    "id": "proc.engine.valve-cover-gasket",
+    "vehicleId": "gol-1995-cli-16",
+    "systemId": "engine",
+    "title": "Trocar a junta da tampa de válvulas",
+    "slug": "trocar-junta-da-tampa-de-valvulas",
+    "difficulty": 1,
+    "estimatedMinutes": 25,
+    "tools": ["chave 10 mm", "torquímetro", "pano limpo", "limpa juntas"],
+    "partIds": ["part.engine.valve-cover", "part.engine.valve-cover-gasket"],
+    "safety": [
+      "Trabalhe com o motor frio.",
+      "Não deixe sujeira cair no cabeçote.",
+      "Desconecte o polo negativo da bateria se for necessário mexer em componentes elétricos."
+    ],
+    "steps": [
+      {
+        "id": "proc.engine.valve-cover-gasket.step-1",
+        "order": 1,
+        "title": "Prepare o carro",
+        "instruction": "Estacione em local plano, desligue o motor e espere esfriar.",
+        "partIds": [],
+        "tools": []
+      },
+      {
+        "id": "proc.engine.valve-cover-gasket.step-2",
+        "order": 2,
+        "title": "Limpe a região",
+        "instruction": "Limpe ao redor da tampa de válvulas para evitar que sujeira caia no cabeçote.",
+        "partIds": ["part.engine.valve-cover"],
+        "tools": ["pano limpo"]
+      },
+      {
+        "id": "proc.engine.valve-cover-gasket.step-3",
+        "order": 3,
+        "title": "Remova a tampa",
+        "instruction": "Solte os parafusos da tampa em ordem cruzada e remova a tampa com cuidado.",
+        "partIds": ["part.engine.valve-cover"],
+        "tools": ["chave 10 mm"]
+      },
+      {
+        "id": "proc.engine.valve-cover-gasket.step-4",
+        "order": 4,
+        "title": "Remova a junta antiga",
+        "instruction": "Retire a junta antiga e limpe as superfícies de vedação sem raspar o alumínio.",
+        "partIds": ["part.engine.valve-cover-gasket"],
+        "tools": ["limpa juntas", "pano limpo"]
+      },
+      {
+        "id": "proc.engine.valve-cover-gasket.step-5",
+        "order": 5,
+        "title": "Instale a junta nova",
+        "instruction": "Encaixe a junta nova na canaleta da tampa, sem esticar nem torcer.",
+        "partIds": ["part.engine.valve-cover-gasket"],
+        "tools": []
+      },
+      {
+        "id": "proc.engine.valve-cover-gasket.step-6",
+        "order": 6,
+        "title": "Recoloque e aperte",
+        "instruction": "Recoloque a tampa e aperte os parafusos em duas etapas, em cruz. Torque: confirmar no manual.",
+        "partIds": ["part.engine.valve-cover"],
+        "tools": ["chave 10 mm", "torquímetro"],
+        "warning": "Não aperte demais: a tampa pode deformar e voltar a vazar."
+      },
+      {
+        "id": "proc.engine.valve-cover-gasket.step-7",
+        "order": 7,
+        "title": "Confira o resultado",
+        "instruction": "Ligue o motor, deixe aquecer e observe se há vazamento de óleo na junta.",
+        "partIds": ["part.engine.valve-cover", "part.engine.valve-cover-gasket"],
+        "tools": [],
+        "verification": "Sem vazamento de óleo após 10 minutos de motor funcionando."
+      }
+    ],
+    "sources": [],
+    "review": { "status": "draft", "notes": "Torque e ordem de aperto a confirmar com o mecânico." }
+  },
+  {
+    "id": "proc.engine.crankcase-gasket",
+    "vehicleId": "gol-1995-cli-16",
+    "systemId": "engine",
+    "title": "Trocar a junta do cárter",
+    "slug": "trocar-junta-do-carter",
+    "difficulty": 3,
+    "estimatedMinutes": 90,
+    "tools": [
+      "chave 10 mm",
+      "chave 13 mm",
+      "torquímetro",
+      "macaco",
+      "cavaletes",
+      "recipiente para óleo",
+      "limpa juntas",
+      "espátula"
+    ],
+    "partIds": [
+      "part.engine.crankcase",
+      "part.engine.crankcase-gasket",
+      "part.engine.crankcase-plug",
+      "part.engine.oil-filter"
+    ],
+    "safety": [
+      "Nunca trabalhe embaixo do carro apenas com o macaco.",
+      "Use cavaletes em superfície firme.",
+      "Óleo quente queima; espere esfriar.",
+      "Descarte o óleo em local autorizado."
+    ],
+    "steps": [
+      {
+        "id": "proc.engine.crankcase-gasket.step-1",
+        "order": 1,
+        "title": "Eleve o carro com segurança",
+        "instruction": "Eleve o carro no ponto correto e apoie nos cavaletes antes de ir para baixo.",
+        "partIds": [],
+        "tools": ["macaco", "cavaletes"]
+      },
+      {
+        "id": "proc.engine.crankcase-gasket.step-2",
+        "order": 2,
+        "title": "Drene o óleo",
+        "instruction": "Posicione o recipiente sob o bujão do cárter e drene o óleo.",
+        "partIds": ["part.engine.crankcase-plug"],
+        "tools": ["recipiente para óleo", "chave 13 mm"]
+      },
+      {
+        "id": "proc.engine.crankcase-gasket.step-3",
+        "order": 3,
+        "title": "Solte o cárter",
+        "instruction": "Remova os parafusos em ordem cruzada e solte o cárter com cuidado.",
+        "partIds": ["part.engine.crankcase"],
+        "tools": ["chave 10 mm"]
+      },
+      {
+        "id": "proc.engine.crankcase-gasket.step-4",
+        "order": 4,
+        "title": "Limpe as superfícies",
+        "instruction": "Limpe o bloco e o cárter, removendo restos de junta e vedante sem riscar as faces.",
+        "partIds": ["part.engine.crankcase"],
+        "tools": ["espátula", "limpa juntas"]
+      },
+      {
+        "id": "proc.engine.crankcase-gasket.step-5",
+        "order": 5,
+        "title": "Instale a junta nova",
+        "instruction": "Aplique vedante conforme o manual, se aplicável, e instale a junta nova.",
+        "partIds": ["part.engine.crankcase-gasket"],
+        "tools": []
+      },
+      {
+        "id": "proc.engine.crankcase-gasket.step-6",
+        "order": 6,
+        "title": "Recoloque o cárter",
+        "instruction": "Recoloque o cárter e aperte em cruz, em duas etapas. Torque: confirmar no manual.",
+        "partIds": ["part.engine.crankcase"],
+        "tools": ["chave 10 mm", "torquímetro"],
+        "warning": "Não use excesso de vedante: o excesso pode obstruir a bomba de óleo."
+      },
+      {
+        "id": "proc.engine.crankcase-gasket.step-7",
+        "order": 7,
+        "title": "Feche e abasteça",
+        "instruction": "Instale o bujão com arruela nova, troque o filtro de óleo e abasteça com o óleo especificado.",
+        "partIds": ["part.engine.crankcase-plug", "part.engine.oil-filter"],
+        "tools": ["chave 13 mm", "chave de filtro"]
+      },
+      {
+        "id": "proc.engine.crankcase-gasket.step-8",
+        "order": 8,
+        "title": "Confira o resultado",
+        "instruction": "Ligue o motor, confira a luz de pressão de óleo e observe vazamentos. Confira o nível após desligar.",
+        "partIds": ["part.engine.crankcase", "part.engine.crankcase-gasket"],
+        "tools": [],
+        "verification": "Sem vazamento após 15 minutos de motor funcionando e nível correto na vareta."
+      }
+    ],
+    "sources": [],
+    "review": {
+      "status": "draft",
+      "notes": "Torques, vedante e capacidade de óleo a confirmar com o mecânico."
+    }
+  }
+]

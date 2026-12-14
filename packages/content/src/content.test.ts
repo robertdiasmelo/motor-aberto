@@ -1,0 +1,56 @@
+import { describe, expect, it } from "vitest";
+import { loadBundle } from "./load.js";
+import { validateBundle } from "./validate.js";
+
+describe("conteúdo do Gol 1995", () => {
+  it("carrega o motor AP-1600", async () => {
+    const bundle = await loadBundle("gol-1995-cli-16");
+
+    expect(bundle.vehicle.make).toBe("Volkswagen");
+    expect(bundle.vehicle.model).toBe("Gol");
+    expect(bundle.vehicle.engine.family).toBe("AP-1600");
+    expect(bundle.vehicle.engine.code).toBe("UNC");
+    expect(bundle.vehicle.engine.displacementCc).toBe(1596);
+    expect(bundle.systems).toHaveLength(1);
+    expect(bundle.systems[0]?.assemblies).toHaveLength(12);
+    expect(bundle.parts).toHaveLength(25);
+    expect(bundle.procedures).toHaveLength(2);
+  });
+
+  it("não tem erros de validação", async () => {
+    const bundle = await loadBundle("gol-1995-cli-16");
+    const report = validateBundle(bundle);
+
+    expect(report.errors).toEqual([]);
+  });
+
+  it("não expõe identificadores privados", async () => {
+    const bundle = await loadBundle("gol-1995-cli-16");
+    const serialized = JSON.stringify(bundle);
+
+    expect(Object.keys(bundle.vehicle)).not.toContain("vin");
+    expect(Object.keys(bundle.vehicle)).not.toContain("plate");
+    expect(serialized).not.toMatch(/"vin"\s*:/);
+    expect(serialized).not.toMatch(/"plate"\s*:/);
+    expect(serialized).not.toMatch(/"renavam"\s*:/);
+    expect(serialized).not.toMatch(/"engineNumber"\s*:/);
+  });
+
+  it("contém as peças principais do long block", async () => {
+    const bundle = await loadBundle("gol-1995-cli-16");
+    const names = bundle.parts.map((part) => part.name);
+
+    expect(names).toEqual(
+      expect.arrayContaining(["Cárter", "Bloco do motor", "Cabeçote", "Tampa de válvulas"]),
+    );
+  });
+
+  it("tem procedimentos com passos ordenados", async () => {
+    const bundle = await loadBundle("gol-1995-cli-16");
+
+    for (const procedure of bundle.procedures) {
+      const orders = procedure.steps.map((step) => step.order);
+      expect(orders).toEqual(orders.map((_, index) => index + 1));
+    }
+  });
+});

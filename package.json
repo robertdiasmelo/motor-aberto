@@ -1,0 +1,31 @@
+{
+  "name": "motor-aberto",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Laboratório aberto de mecânica automotiva: catálogo interativo, procedimentos e simulação.",
+  "license": "MIT",
+  "packageManager": "pnpm@11.25.0",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "dev": "pnpm --filter @motor-aberto/web dev",
+    "build": "pnpm --filter @motor-aberto/web build",
+    "preview": "pnpm --filter @motor-aberto/web preview",
+    "lint": "biome check .",
+    "format": "biome format --write .",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "content:lint": "tsx tools/content-lint/src/index.ts",
+    "content:tree": "tsx tools/content-tree/src/index.ts"
+  },
+  "devDependencies": {
+    "@biomejs/biome": "^2.6.11",
+    "@types/node": "^26.6.12",
+    "tsx": "^4.23.16",
+    "typescript": "^7.0.2",
+    "vitest": "^5.1.2"
+  }
+}

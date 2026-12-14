@@ -1,0 +1,16 @@
+node_modules/
+dist/
+coverage/
+.vite/
+.turbo/
+*.tsbuildinfo
+
+.env
+.env.*
+!.env.example
+*.private.json
+content/vehicles/*/private/
+
+.DS_Store
+Thumbs.db
+*.log

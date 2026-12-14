@@ -1,0 +1,44 @@
+[
+  {
+    "id": "ficha-carrosnaweb",
+    "type": "web",
+    "title": "Carros na Web — Volkswagen Gol CLi 1.6 1995",
+    "url": "https://www.carrosnaweb.com.br/fichadetalhe.asp?codigo=3503",
+    "accessedAt": "2026-12-14",
+    "license": "Consulta educacional; não redistribuir o conteúdo."
+  },
+  {
+    "id": "ficha-fichacompleta",
+    "type": "web",
+    "title": "Ficha Completa — Volkswagen Gol CLi 1.6 1995",
+    "url": "https://www.fichacompleta.com.br/carros/volkswagen/gol-cli-1-6-1995",
+    "accessedAt": "2026-12-14",
+    "license": "Consulta educacional; não redistribuir o conteúdo."
+  },
+  {
+    "id": "ficha-turbonoticias",
+    "type": "web",
+    "title": "Turbo Notícias — Ficha técnica Gol CLi/CL 1.6 1995",
+    "url": "https://turbonoticias.com.br/ficha-tecnica/carros/vw-volkswagen/gol/1995/gol-cli-cl-copa-stones-1-6",
+    "accessedAt": "2026-12-14",
+    "license": "Consulta educacional; não redistribuir o conteúdo."
+  },
+  {
+    "id": "manual-proprietario-gol-1995",
+    "type": "manual",
+    "title": "Manual do proprietário — Volkswagen Gol 1995 (a obter)",
+    "notes": "Fonte primária a ser consultada e citada por página."
+  },
+  {
+    "id": "manual-reparacoes-gol",
+    "type": "manual",
+    "title": "Manual de reparações — Volkswagen Gol AP (a obter)",
+    "notes": "Fonte primária para torques, sequências e tolerâncias."
+  },
+  {
+    "id": "mecanico-revisor",
+    "type": "interview",
+    "title": "Revisão técnica — mecânico parceiro",
+    "notes": "Validação prática de peças, procedimentos, ferramentas e torques."
+  }
+]

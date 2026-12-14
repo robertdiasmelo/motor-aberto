@@ -1,0 +1,15 @@
+{
+  "name": "@motor-aberto/content",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Loader e validador do conteúdo do Motor Aberto.",
+  "exports": {
+    ".": "./src/index.ts"
+  },
+  "types": "./src/index.ts",
+  "dependencies": {
+    "@motor-aberto/schema": "workspace:*",
+    "zod": "^4.0.0"
+  }
+}

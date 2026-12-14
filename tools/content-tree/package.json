@@ -1,0 +1,11 @@
+{
+  "name": "@motor-aberto/content-tree",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Visualizador de árvore de conteúdo do Motor Aberto.",
+  "dependencies": {
+    "@motor-aberto/content": "workspace:*",
+    "@motor-aberto/schema": "workspace:*"
+  }
+}

@@ -1,0 +1,11 @@
+{
+  "name": "@motor-aberto/content-lint",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Validador de conteúdo do Motor Aberto.",
+  "dependencies": {
+    "@motor-aberto/content": "workspace:*",
+    "@motor-aberto/schema": "workspace:*"
+  }
+}

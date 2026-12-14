@@ -1,0 +1,14 @@
+{
+  "name": "@motor-aberto/schema",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Contratos Zod do catálogo Motor Aberto.",
+  "exports": {
+    ".": "./src/index.ts"
+  },
+  "types": "./src/index.ts",
+  "dependencies": {
+    "zod": "^4.0.0"
+  }
+}
