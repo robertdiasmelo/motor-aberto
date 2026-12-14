@@ -6,7 +6,7 @@ Motor Aberto é um laboratório aberto de mecânica automotiva. A ideia é permi
 
 O primeiro veículo é o **Volkswagen Gol CLi 1.6 1995 (G2/AB9, “Gol Bola”)**, motor **AP-1600 código UNC**, injeção eletrônica monoponto (CFI/TBI), 81 cv. É o carro do pai do autor, usado como objeto de estudo — sem desmontar o carro de uso diário.
 
-> Status: **MVP em construção**. Este repositório contém a fundação de conteúdo, o schema, a validação e o navegador de catálogo. O viewer 3D é o próximo passo.
+> Status: **MVP em construção com viewer 3D placeholder**. O catálogo, o schema, a validação, os testes e a vista explodida já funcionam. Os modelos 3D reais entram depois da modelagem/fotogrametria.
 
 ## Por que
 
@@ -22,12 +22,15 @@ Aprender mecânica é caro e arriscado: ferramentas, espaço, medo de quebrar a 
 
 - **25 peças** do motor AP-1600, organizadas em **12 montagens** e **1 sistema**.
 - **2 procedimentos** guiados em rascunho: junta da tampa de válvulas e junta do cárter.
+- **Vista 3D explodida** com geometria placeholder: 25 peças mapeadas, slider de explosão, rótulos, seleção, transparência para ver internos e 4 câmeras.
 - **Schema Zod** para veículo, sistema, montagem, peça e procedimento.
 - **Content lint** que valida referências, IDs, ciclo da árvore, fontes e privacidade.
-- **Testes** de schema e de conteúdo.
+- **Testes unitários** de schema, conteúdo e mapeamento 3D.
+- **Testes E2E** com Playwright para catálogo, viewer, explosão, rótulos, internos, câmera e mobile.
 - **Navegador de catálogo** em React + Vite.
+- **Roteamento de modelos** e monitor de usage do Go (`docs/model-routing.md`).
 - **CI** no GitHub Actions.
-- **Documentação** de visão, arquitetura, modelo de conteúdo, roadmap e perguntas para o mecânico.
+- **Documentação** de visão, arquitetura, viewer, modelo de conteúdo, roadmap, referências e perguntas para o mecânico.
 
 ## Como rodar
 
@@ -39,16 +42,24 @@ pnpm install
 
 pnpm content:lint   # valida o conteúdo
 pnpm content:tree   # imprime a árvore do motor
-pnpm test           # testes de schema e conteúdo
+pnpm test           # testes de schema, conteúdo e mapeamento 3D
 pnpm typecheck      # TypeScript estrito
-pnpm dev            # navegador do catálogo em http://localhost:5173
+pnpm dev            # catálogo + viewer 3D em http://localhost:5173
+
+pnpm exec playwright install chromium   # uma vez, para E2E
+pnpm test:e2e       # fluxos reais no navegador
+
+pnpm go:usage       # percentual do plano Go (requer chave local)
+pnpm model:status   # modelo atual da sessão
+pnpm model:switch hard   # Step 5 para tarefas 3D
 ```
 
 ## Estrutura
 
 ```text
 motor-aberto/
-├─ apps/web/                         # navegador de catálogo (React + Vite)
+├─ apps/web/                         # catálogo + viewer 3D (React + Vite + R3F)
+│  └─ src/viewer/                    # EngineViewer, partViews, explode
 ├─ content/
 │  └─ vehicles/gol-1995-cli-16/
 │     ├─ vehicle.json                # ficha pública (sem placa/VIN/RENAVAM)
@@ -58,15 +69,20 @@ motor-aberto/
 │     └─ procedures/engine.json      # 2 procedimentos em rascunho
 ├─ packages/schema/                  # contratos Zod
 ├─ packages/content/                 # loader + validador
+├─ e2e/                              # Playwright
 ├─ tools/content-lint/               # CLI de validação
 ├─ tools/content-tree/               # CLI de visualização da árvore
-├─ docs/                             # visão, arquitetura, roadmap, ADRs
+├─ tools/go-usage.ts                 # usage do plano Go
+├─ tools/model-switch.sh             # troca de modelo da sessão
+├─ docs/                             # visão, arquitetura, viewer, roadmap, ADRs
 └─ .github/workflows/ci.yml
 ```
 
 ## Referências
 
 - [docs/references.md](docs/references.md) — catálogos, manuais e links úteis, com cobertura, preço, status e cuidados legais.
+- [docs/viewer.md](docs/viewer.md) — arquitetura do viewer 3D, eixos, peças mapeadas, debug e como trocar o placeholder por GLB real.
+- [docs/model-routing.md](docs/model-routing.md) — presets de modelo, troca via API local e monitor de usage do Go.
 
 ## Princípios
 
@@ -74,7 +90,7 @@ motor-aberto/
 2. **Fonte e revisor.** Nenhuma peça é publicada como verificada sem fonte e revisão humana.
 3. **Privacidade.** Placa, VIN, RENAVAM e número do motor não são versionados. O arquivo `vehicle.private.json` é ignorado pelo Git.
 4. **Aberto.** Código MIT; conteúdo original CC BY-SA 4.0.
-5. **Testes de verdade.** Schema, conteúdo, referências e (em breve) E2E no navegador.
+5. **Testes de verdade.** Schema, conteúdo, mapeamento 3D e E2E no navegador.
 6. **Web/PWA primeiro.** Acessível em qualquer celular, offline e sem instalação. Unity só se um dia precisarmos de física real de montagem.
 
 ## Privacidade
@@ -99,4 +115,4 @@ Os identificadores do veículo foram usados apenas para confirmar a variante. O 
 
 ## Próximo passo
 
-O próximo incremento é o **viewer 3D do long block** (cárter, bloco, cabeçote e tampa de válvulas), com vista explodida, labels e ficha lateral. Ver [docs/roadmap.md](docs/roadmap.md).
+O próximo incremento é trocar a **geometria placeholder** do viewer pelos modelos reais do long block (Blender/fotogrametria), mantendo o mesmo contrato `partId` → nó do GLB. Depois entram os internos com corte e o fallback 2.5D. Ver [docs/viewer.md](docs/viewer.md) e [docs/roadmap.md](docs/roadmap.md).

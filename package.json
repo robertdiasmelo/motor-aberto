@@ -18,11 +18,17 @@
     "typecheck": "tsc --noEmit",
     "test": "vitest run",
     "test:watch": "vitest",
+    "test:e2e": "playwright test",
+    "test:e2e:ui": "playwright test --ui",
+    "go:usage": "tsx tools/go-usage.ts",
+    "model:switch": "bash tools/model-switch.sh",
+    "model:status": "bash tools/model-switch.sh status",
     "content:lint": "tsx tools/content-lint/src/index.ts",
     "content:tree": "tsx tools/content-tree/src/index.ts"
   },
   "devDependencies": {
     "@biomejs/biome": "^2.6.11",
+    "@playwright/test": "^1.66.0",
     "@types/node": "^26.6.12",
     "tsx": "^4.23.16",
     "typescript": "^7.0.2",

@@ -13,16 +13,20 @@
 
 **Critério de aceite:** `pnpm lint`, `pnpm typecheck`, `pnpm test` e `pnpm content:lint` verdes.
 
-## Fase 1 — Viewer 3D do long block
+## Fase 1 — Viewer 3D do long block (em andamento)
 
-- Modelar ou escanear cárter, bloco, cabeçote, tampa de válvulas e juntas.
-- Vista explodida com slider, labels e seleção de peça.
-- Ficha lateral sincronizada com o clique no 3D.
-- Câmera com ângulos pré-definidos (frontal, lateral, topo, corte).
-- Fallback 2.5D para aparelhos fracos.
-- Teste E2E: abrir o motor, explodir, clicar no cabeçote, ver a ficha.
+- [x] Viewer com geometria placeholder e contrato `partId` → peça.
+- [x] Vista explodida com slider, rótulos e seleção de peça.
+- [x] Ficha lateral sincronizada com o clique no 3D.
+- [x] Câmeras 3/4, frente, lado e topo.
+- [x] Modo transparente para revelar os internos.
+- [x] Testes unitários do mapeamento e E2E do fluxo.
+- [ ] Modelar ou escanear cárter, bloco, cabeçote, tampa de válvulas e juntas.
+- [ ] Substituir os placeholders pelos GLB reais, mantendo o mesmo contrato.
+- [ ] Fallback 2.5D para aparelhos fracos.
+- [ ] Validar com um iniciante e com o mecânico revisor.
 
-**Critério de aceite:** um iniciante identifica as quatro peças principais e explica a função de cada uma sem ajuda.
+**Critério de aceite:** um iniciante identifica as quatro peças principais e explica a função de cada uma sem ajuda, usando os modelos reais.
 
 ## Fase 2 — Internos do motor
 
