@@ -11,12 +11,13 @@
     "material": "Ferro fundido",
     "serviceNotes": [
       "Peça estrutural: retífica e inspeção de trincas exigem oficina especializada.",
-      "Catálogo VW Gol G2, grupo 103-10; aplicação GOL 2 PORTAS 505 (1994-1996). Acabamento 11 (azul) ou 22 (rosa); confirmar a marcação no bloco.",
-      "Número OEM conforme catálogo; confirmar pela VIN/ano com o mecânico."
+      "Catálogo VW Gol G2, grupo 103-10: 027 103 011 12 para GOL 2 PORTAS 505 (01/09/94-30/09/96), com marcação 11 (azul) ou 22 (rosa).",
+      "O catálogo 2008 lista o mesmo bloco com o prefixo do motor: UNC 103 011 12 11 (azul) e UNC 103 011 12 22 (rosa), confirmando o código UNC na aplicação 505.",
+      "Número OEM conforme catálogo; confirmar a marcação no bloco e a VIN/ano com o mecânico."
     ],
     "warnings": ["Não apoie o motor no bloco sem proteção; a peça pode trincar ou deformar."],
     "difficulty": 5,
-    "sources": ["catalogo-pecas-gol-g2-catalogoeservico"],
+    "sources": ["catalogo-pecas-gol-g2-catalogoeservico", "catalogo-pecas-gol-saveiro-2008"],
     "review": {
       "status": "draft",
       "notes": "Aguardando revisão do mecânico parceiro."
@@ -38,12 +39,13 @@
     "serviceNotes": [
       "A junta e o bujão devem ser inspecionados a cada troca de óleo.",
       "Torque dos parafusos e do bujão: confirmar no manual.",
-      "Catálogo 103-10; aplicação 505/504/521/522/528/529. Confirmar pela VIN."
+      "Catálogo 103-10: 048 103 601 1 para GOL 2 PORTAS 505/529 (01/09/94-30/09/96), entre outras aplicações.",
+      "O catálogo 2008 não repete o cárter no grupo AP (lista a peça para o Gol 4P 222 diesel); o catálogo de 1.832 páginas lista 505/529. Confirmar no motor."
     ],
     "tools": ["chave 10 mm", "chave 13 mm", "torquímetro"],
     "warnings": ["Não solte o bujão com o óleo quente.", "Descarte o óleo em local autorizado."],
     "difficulty": 2,
-    "sources": ["catalogo-pecas-gol-g2-catalogoeservico"],
+    "sources": ["catalogo-pecas-gol-g2-catalogoeservico", "catalogo-pecas-gol-saveiro-2008"],
     "review": {
       "status": "draft",
       "notes": "Aguardando revisão do mecânico parceiro."
@@ -63,21 +65,22 @@
     "location": "Parte inferior do cárter.",
     "material": "Aço",
     "serviceNotes": [
-      "Usa arruela de vedação; troque a arruela a cada drenagem.",
+      "Usa anel de vedação; troque o anel a cada drenagem.",
       "Torque: confirmar no manual.",
-      "O catálogo 103-10 lista N 908 560 01 (M14x1,5) para 540/541/... e 112; a aplicação 505 não está explícita. Confirmar a rosca/peça antes de comprar."
+      "Catálogo 103-10 (refs. 27-28): bujão N 908 560 01 (M14x1,5) + anel de vedação N 013 849 2 (A14x20) para GOL 2 PORTAS 505/529 (01/09/94-30/09/96).",
+      "O catálogo 2008 repete o bujão N 908 560 01 em outros grupos (AT, diesel 1.6L e 1.9L), mas não lista o cárter no grupo AP."
     ],
     "tools": ["chave sextavada conforme a medida", "torquímetro"],
     "warnings": ["Óleo quente pode queimar.", "Não aperte demais para não espanar a rosca."],
     "difficulty": 1,
-    "sources": ["catalogo-pecas-gol-g2-catalogoeservico"],
+    "sources": ["catalogo-pecas-gol-g2-catalogoeservico", "catalogo-pecas-gol-saveiro-2008"],
     "review": {
       "status": "draft",
       "notes": "Aguardando revisão do mecânico parceiro."
     },
     "confidence": "medium",
     "tags": ["lubrificação", "cárter"],
-    "oemNumbers": []
+    "oemNumbers": ["N 908 560 01"]
   },
   {
     "id": "part.engine.crankcase-gasket",
@@ -91,13 +94,14 @@
     "serviceNotes": [
       "Limpe as superfícies antes de instalar.",
       "Alguns motores usam vedante além da junta; confirmar no manual.",
-      "026 103 609 2: aplicação 505/522/529 a partir de 26/02/96.",
-      "041 103 609: 521/522 até 25/02/96. Confirmar a data de produção da unidade."
+      "026 103 609 2: 505/522/529 a partir de 26/02/96 (até 30/09/96 no AP).",
+      "041 103 609: 505/528/529 até 25/02/96 (também 521/522 e 504).",
+      "O catálogo 2008 não lista a junta no grupo AP (lista 041 103 609 no diesel 222); confirmar a data de produção da unidade."
     ],
     "tools": ["espátula", "limpa juntas", "torquímetro"],
     "warnings": ["Não use excesso de vedante: o excesso pode obstruir a bomba de óleo."],
     "difficulty": 3,
-    "sources": ["catalogo-pecas-gol-g2-catalogoeservico"],
+    "sources": ["catalogo-pecas-gol-g2-catalogoeservico", "catalogo-pecas-gol-saveiro-2008"],
     "review": {
       "status": "draft",
       "notes": "Aguardando revisão do mecânico parceiro."
@@ -118,11 +122,12 @@
     "material": "Alumínio",
     "serviceNotes": [
       "Peça de precisão; retífica e troca de guias exigem oficina especializada.",
-      "Catálogo 103-50 (Cabeçote AP 8V); aplicação 505/504/521/522 (1994-1996)."
+      "Catálogo 103-50 (Cabeçote AP 8V): 026 103 351 10 para GOL 2 PORTAS 505 (01/09/94-30/09/96).",
+      "A variante 505+MMX/ARG usa 051 103 351 B e 051 103 351 C; o C exige válvulas de 7 mm e tem 4 mancais. Não confundir com o cabeçote da 505 base."
     ],
     "warnings": ["Não remova com o motor quente.", "Siga a sequência de aperto do manual."],
     "difficulty": 5,
-    "sources": ["catalogo-pecas-gol-g2-catalogoeservico"],
+    "sources": ["catalogo-pecas-gol-g2-catalogoeservico", "catalogo-pecas-gol-saveiro-2008"],
     "review": {
       "status": "draft",
       "notes": "Aguardando revisão do mecânico parceiro."
@@ -143,19 +148,19 @@
     "serviceNotes": [
       "Substituir sempre que o cabeçote for removido.",
       "Torque e sequência: confirmar no manual.",
-      "026 103 383 3: aplicação 505 até 30/09/96; 026 103 383 1 é alternativa.",
-      "050 103 383 A é a versão metálica. Confirmar a versão correta."
+      "Catálogo 2008: 050 103 383 A (metálica) para a 505 base (30/05/94-30/09/96) e para a 505+MMX.",
+      "O catálogo de 1.832 páginas também lista 026 103 383 3 (cancelada; alternativa 026 103 383 1). Confirmar a versão instalada."
     ],
     "warnings": ["Superaquecimento pode danificar a junta e empenar o cabeçote."],
     "difficulty": 5,
-    "sources": ["catalogo-pecas-gol-g2-catalogoeservico"],
+    "sources": ["catalogo-pecas-gol-g2-catalogoeservico", "catalogo-pecas-gol-saveiro-2008"],
     "review": {
       "status": "draft",
       "notes": "Aguardando revisão do mecânico parceiro."
     },
     "confidence": "medium",
     "tags": ["cabeçote", "vedação"],
-    "oemNumbers": ["026 103 383 3", "026 103 383 1", "050 103 383 A"]
+    "oemNumbers": ["050 103 383 A", "026 103 383 3"]
   },
   {
     "id": "part.engine.head-bolts",
@@ -170,12 +175,13 @@
     "serviceNotes": [
       "Muitos são parafusos de torque (stretch) e podem ser de uso único.",
       "Sequência e torque: confirmar no manual.",
-      "049 103 385 A: 10 parafusos até 30/04/95. 049 103 385 3: a partir de 01/05/95.",
+      "049 103 385 A (10 un., M11x1,5x100, cabeça multi-dentada): 505/528/529 até 30/04/95.",
+      "049 103 385 3 (10 un., lenticular M11x1,5): 505/522/529 a partir de 01/05/95.",
       "São parafusos de torque; confirmar reutilização e sequência no manual."
     ],
     "warnings": ["Não reutilize parafuso de torque sem confirmar a especificação."],
     "difficulty": 5,
-    "sources": ["catalogo-pecas-gol-g2-catalogoeservico"],
+    "sources": ["catalogo-pecas-gol-g2-catalogoeservico", "catalogo-pecas-gol-saveiro-2008"],
     "review": {
       "status": "draft",
       "notes": "Aguardando revisão do mecânico parceiro."
@@ -197,19 +203,20 @@
     "serviceNotes": [
       "A vedação é feita pela junta da tampa.",
       "Torque: confirmar no manual.",
-      "026 103 469 26 (CTR): aplicação 505/522/529. 027 103 469 B: 505+MMX. Confirmar a versão."
+      "Catálogo 103-50: 026 103 469 26 CTR (com tratamento de superfície) para a 505 base 01/09/94-30/09/96.",
+      "027 103 469 B é listado apenas para 505+MMX / ARG (a partir de 18/07/96), não para a 505 base."
     ],
     "tools": ["chave 10 mm", "torquímetro"],
     "warnings": ["Não aperte demais: a tampa pode deformar e vazar."],
     "difficulty": 1,
-    "sources": ["catalogo-pecas-gol-g2-catalogoeservico"],
+    "sources": ["catalogo-pecas-gol-g2-catalogoeservico", "catalogo-pecas-gol-saveiro-2008"],
     "review": {
       "status": "draft",
       "notes": "Material a confirmar pelo mecânico."
     },
     "confidence": "low",
     "tags": ["cabeçote", "vedação"],
-    "oemNumbers": ["026 103 469 26", "027 103 469 B"]
+    "oemNumbers": ["026 103 469 26"]
   },
   {
     "id": "part.engine.valve-cover-gasket",
@@ -224,12 +231,14 @@
     "serviceNotes": [
       "Troque se estiver ressecada, rígida ou vazando.",
       "Limpe a canaleta antes de instalar.",
-      "026 103 483 1: 505/528/529 até 05/02/96. 026 103 483 2: 505/522/529 a partir de 06/02/96. Confirmar a data."
+      "026 103 483 1: 505/528/529 até 05/02/96.",
+      "026 103 483 2: 505/522/529 a partir de 06/02/96. Confirmar a data.",
+      "051 103 483 A é listado apenas para 505+MMX / ARG."
     ],
     "tools": ["chave 10 mm", "pano limpo", "limpa juntas"],
     "warnings": ["Vazamento de óleo pode atingir o coletor de escape e causar fumaça."],
     "difficulty": 1,
-    "sources": ["catalogo-pecas-gol-g2-catalogoeservico"],
+    "sources": ["catalogo-pecas-gol-g2-catalogoeservico", "catalogo-pecas-gol-saveiro-2008"],
     "review": {
       "status": "draft",
       "notes": "Aguardando revisão do mecânico parceiro."
@@ -250,11 +259,12 @@
     "material": "Ferro fundido",
     "serviceNotes": [
       "A sincronização com o virabrequim é crítica; siga as marcas do manual.",
-      "Catálogo 109-10; aplicação 505. O sufixo USI indica comando usinado/processado."
+      "Catálogo 109-10: 026 109 101 12 USI (processada) para 505 base 01/09/94-30/09/96.",
+      "A variante 505+MMX usa 026 109 101 AK."
     ],
     "warnings": ["Nunca gire o comando com a correia fora do ponto sem seguir o procedimento."],
     "difficulty": 5,
-    "sources": ["catalogo-pecas-gol-g2-catalogoeservico"],
+    "sources": ["catalogo-pecas-gol-g2-catalogoeservico", "catalogo-pecas-gol-saveiro-2008"],
     "review": {
       "status": "draft",
       "notes": "Aguardando revisão do mecânico parceiro."
@@ -274,19 +284,21 @@
     "location": "No cabeçote, acima dos cilindros.",
     "material": "Aço",
     "serviceNotes": [
-      "Folga, altura e vedação dependem do conjunto do cabeçote; serviço de precisão.",
-      "O catálogo lista válvulas de admissão e escape, mas não há um número único para o conjunto. Confirmar medida (7 mm) e grupo 103-50/109-10 com o mecânico."
+      "Catálogo 109-10: 4 válvulas de admissão 035 109 601 G e 4 de escape 026 109 611 A (90,8/91,2) para GOL 2 PORTAS 505, 01/09/94-30/09/96.",
+      "A 505 base usa haste de 8 mm: retentores 026 109 675 (8 mm, x8). A variante 505+MMX usa cabeçote 051 103 351 C com válvulas de 7 mm (048 109 601 E/F e 048 109 611 B/C) e retentores 027 109 675 C.",
+      "Conjunto do cabeçote: 8 tuchos 050 109 309 N, molas externas 056 109 623 A e internas 056 109 633 A (x8 cada).",
+      "Folga, altura e vedação exigem serviço de precisão; validar a medida no cabeçote físico."
     ],
     "warnings": ["Válvula desregulada pode queimar ou causar perda de compressão."],
     "difficulty": 5,
-    "sources": ["catalogo-pecas-gol-g2-catalogoeservico"],
+    "sources": ["catalogo-pecas-gol-g2-catalogoeservico", "catalogo-pecas-gol-saveiro-2008"],
     "review": {
       "status": "draft",
       "notes": "Aguardando revisão do mecânico parceiro."
     },
     "confidence": "medium",
     "tags": ["cabeçote", "distribuição"],
-    "oemNumbers": []
+    "oemNumbers": ["035 109 601 G", "026 109 611 A"]
   },
   {
     "id": "part.engine.timing-belt",
@@ -300,20 +312,21 @@
     "material": "Borracha com cordonéis",
     "serviceNotes": [
       "Troca por tempo ou quilometragem; se romper, pode danificar válvulas e pistões.",
-      "Troque o tensor junto.",
-      "Catálogo 109-10; aplicação 505/529 até 30/09/96. Peça marcada como cancelada sem estoque; verificar equivalente atual."
+      "Troque o tensor e verifique a bomba d'água junto.",
+      "Catálogo 2008: 026 109 119 C e 056 109 119 A (Z=121) aplicam-se à 505/529 (01/09/94-30/09/96).",
+      "O catálogo de 1.832 páginas lista 026 109 119 D como cancelada sem estoque; o 2008 lista C e A. Confirmar o equivalente atual e o fornecedor."
     ],
     "tools": ["chave para polias", "ferramenta de sincronização", "torquímetro"],
     "warnings": ["Correia fora do ponto pode causar danos graves."],
     "difficulty": 5,
-    "sources": ["catalogo-pecas-gol-g2-catalogoeservico"],
+    "sources": ["catalogo-pecas-gol-g2-catalogoeservico", "catalogo-pecas-gol-saveiro-2008"],
     "review": {
       "status": "draft",
       "notes": "Intervalo e especificação a confirmar no manual."
     },
     "confidence": "medium",
     "tags": ["distribuição", "manutenção"],
-    "oemNumbers": ["026 109 119 D"]
+    "oemNumbers": ["026 109 119 C", "056 109 119 A"]
   },
   {
     "id": "part.engine.timing-tensioner",
@@ -327,11 +340,11 @@
     "material": "Aço",
     "serviceNotes": [
       "Substituir junto com a correia.",
-      "Catálogo 109-10; rolo tensor com aplicação 505/529 (1994-1996)."
+      "Catálogo 109-10: 026 109 243 E (rolo tensor) para 505/529 (1994-1996), com base 049 109 271."
     ],
     "warnings": ["Tensão errada acelera o desgaste e pode fazer a correia pular."],
     "difficulty": 5,
-    "sources": ["catalogo-pecas-gol-g2-catalogoeservico"],
+    "sources": ["catalogo-pecas-gol-g2-catalogoeservico", "catalogo-pecas-gol-saveiro-2008"],
     "review": {
       "status": "draft",
       "notes": "Aguardando revisão do mecânico parceiro."
@@ -352,11 +365,13 @@
     "material": "Aço",
     "serviceNotes": [
       "Balanceamento, medida de moentes e bronzinas exigem oficina especializada.",
-      "Catálogo 105-10; aplicação 505 (1994-1996)."
+      "Catálogo 105-10: 026 105 101 3 para GOL 2 PORTAS 505 (01/09/94-30/09/96).",
+      "Catálogo lista jogo de mancais STD ZBA 198 451 A / SPA 198 451 A e o parafuso da polia 026 105 229 (12 faces M14x1,5x33).",
+      "A polia dentada é 049 105 263 C."
     ],
     "warnings": ["Não gire o motor sem óleo."],
     "difficulty": 5,
-    "sources": ["catalogo-pecas-gol-g2-catalogoeservico"],
+    "sources": ["catalogo-pecas-gol-g2-catalogoeservico", "catalogo-pecas-gol-saveiro-2008"],
     "review": {
       "status": "draft",
       "notes": "Aguardando revisão do mecânico parceiro."
@@ -377,12 +392,13 @@
     "material": "Liga de alumínio",
     "serviceNotes": [
       "Medir desgaste, folga e anéis antes de reutilizar.",
-      "Catálogo 107-10; aplicação 505; 81,00 mm STD; quantidade 4.",
-      "Acabamento 11 (azul) ou 22 (rosa); confirmar a marcação no bloco."
+      "Catálogo 107-10: 026 107 103 12 (x4, 81,00 mm STD) para a 505; marcação 11 azul = 80,985 mm, marcação 22 rosa = 81,005 mm. Conferir a marcação no bloco.",
+      "Anéis: jogo 81,00 STD SPA 198 181 / ZBC 198 181 A; pino 027 107 411 e travas N 012 273 1 (x8).",
+      "Há pistão completo SPA 107 065 AM (\"BR.\") listado para 505/541 (15/09/94-31/08/97)."
     ],
     "warnings": ["Pistão danificado pode riscar o cilindro."],
     "difficulty": 5,
-    "sources": ["catalogo-pecas-gol-g2-catalogoeservico"],
+    "sources": ["catalogo-pecas-gol-g2-catalogoeservico", "catalogo-pecas-gol-saveiro-2008"],
     "review": {
       "status": "draft",
       "notes": "Aguardando revisão do mecânico parceiro."
@@ -403,11 +419,12 @@
     "material": "Aço forjado",
     "serviceNotes": [
       "Bronzinas e parafusos devem ser avaliados por especialista.",
-      "Catálogo 105-10; aplicação 505/529; quantidade 4."
+      "Catálogo 105-10; aplicação 505/529; quantidade 4.",
+      "Parafusos de biela 026 105 425 1 (x8), porcas 026 105 427 (x8) e bucha 026 105 431 D (x4)."
     ],
     "warnings": ["Folga excessiva pode causar batida e danificar o virabrequim."],
     "difficulty": 5,
-    "sources": ["catalogo-pecas-gol-g2-catalogoeservico"],
+    "sources": ["catalogo-pecas-gol-g2-catalogoeservico", "catalogo-pecas-gol-saveiro-2008"],
     "review": {
       "status": "draft",
       "notes": "Aguardando revisão do mecânico parceiro."
@@ -428,11 +445,13 @@
     "material": "Alumínio e ferro",
     "serviceNotes": [
       "A pressão deve ser medida com manômetro; especificação no manual.",
-      "Catálogo 115-10; aplicação 505/529."
+      "Catálogo 115-10: 026 115 105 A para 505/529 (01/09/94-30/09/96).",
+      "Componentes associados: carcaça 026 115 107 B, eixo 026 115 115 A, roda 037 115 123 e tampa 026 115 151 3.",
+      "A variante 505+MMX usa 026 115 105 E (cancelada sem estoque)."
     ],
     "warnings": ["Nunca ligue o motor sem óleo ou com o pescador obstruído."],
     "difficulty": 4,
-    "sources": ["catalogo-pecas-gol-g2-catalogoeservico"],
+    "sources": ["catalogo-pecas-gol-g2-catalogoeservico", "catalogo-pecas-gol-saveiro-2008"],
     "review": {
       "status": "draft",
       "notes": "Aguardando revisão do mecânico parceiro."
@@ -454,12 +473,13 @@
     "serviceNotes": [
       "Trocar a cada troca de óleo.",
       "Lubrifique a vedação do filtro antes de instalar.",
-      "Catálogo 115-10; aplicação 505/529 até 29/04/96. Verificar equivalente atual."
+      "Catálogo 115-10: 026 115 561 3 para 505/522/529 (30/05/94-30/09/96); alternativa SPA 115 561 (\"BR.\").",
+      "Verificar o equivalente atual."
     ],
     "tools": ["chave de filtro", "recipiente de óleo"],
     "warnings": ["Filtro solto ou vedação ressecada causa vazamento e perda de pressão."],
     "difficulty": 1,
-    "sources": ["catalogo-pecas-gol-g2-catalogoeservico"],
+    "sources": ["catalogo-pecas-gol-g2-catalogoeservico", "catalogo-pecas-gol-saveiro-2008"],
     "review": {
       "status": "draft",
       "notes": "Aguardando revisão do mecânico parceiro."
@@ -480,11 +500,12 @@
     "material": "Aço e plástico",
     "serviceNotes": [
       "Verifique com o carro nivelado e o motor desligado há alguns minutos.",
-      "Catálogo 115-10; aplicação 505/529 (1994-1996)."
+      "Catálogo 115-10: 026 115 611 4 para 505/529 (01/09/94-30/09/96).",
+      "O tubo da vareta é 026 103 634 3 (grupo 103-10)."
     ],
     "warnings": ["Excesso de óleo também é prejudicial."],
     "difficulty": 1,
-    "sources": ["catalogo-pecas-gol-g2-catalogoeservico"],
+    "sources": ["catalogo-pecas-gol-g2-catalogoeservico", "catalogo-pecas-gol-saveiro-2008"],
     "review": {
       "status": "draft",
       "notes": "Aguardando revisão do mecânico parceiro."
@@ -506,12 +527,13 @@
     "serviceNotes": [
       "Verifique vazamento pelo furo de dreno e folga do rolamento.",
       "A troca costuma ser feita junto com a correia dentada.",
-      "Catálogo 121-10; carcaça 026 121 035 + tampa 026 121 005 Q, aplicação 505/529.",
-      "Confirmar se o conjunto é vendido assim ou se existe um número de bomba completa."
+      "Catálogo 121-10: carcaça 026 121 035 para 505/529 (01/09/94-30/09/96) + tampa 026 121 005 Q (Gol 2 portas, 30/05/94-31/05/02); o catálogo não lista um número único de bomba completa.",
+      "Para veículos com direção hidráulica a tampa listada é 026 121 005 N (a partir de 08/01/96); a 505 base usa Q. Confirmar se há direção hidráulica.",
+      "Componentes internos: rotor 056 121 021, polia 026 121 031 D, cubo 068 121 033 3 e mancal 026 119 111 1. Termostato 056 121 113 D e anel 026 121 119."
     ],
     "warnings": ["Superaquecimento pode destruir a junta do cabeçote."],
     "difficulty": 4,
-    "sources": ["catalogo-pecas-gol-g2-catalogoeservico"],
+    "sources": ["catalogo-pecas-gol-g2-catalogoeservico", "catalogo-pecas-gol-saveiro-2008"],
     "review": {
       "status": "draft",
       "notes": "Acionamento e material a confirmar no manual."
@@ -532,11 +554,12 @@
     "material": "Alumínio",
     "serviceNotes": [
       "Verifique juntas e mangueiras de vácuo; entradas falsas de ar afetam a marcha lenta.",
-      "Catálogo 133-41; aplicação 505 (1994-1996)."
+      "Catálogo 133-41: 026 129 711 16 para GOL 2 PORTAS 505 (01/09/94-30/09/96).",
+      "Juntas listadas no grupo 133-42: 026 129 717 G e 026 129 717 H para 505/522/529."
     ],
     "warnings": ["Vazamento de vácuo pode causar marcha lenta irregular e consumo alto."],
     "difficulty": 3,
-    "sources": ["catalogo-pecas-gol-g2-catalogoeservico"],
+    "sources": ["catalogo-pecas-gol-g2-catalogoeservico", "catalogo-pecas-gol-saveiro-2008"],
     "review": {
       "status": "draft",
       "notes": "Aguardando revisão do mecânico parceiro."
@@ -558,12 +581,13 @@
     "serviceNotes": [
       "Limpeza com produto específico; evite danificar o filme interno.",
       "Ajuste de marcha lenta pode exigir scanner.",
-      "Base CFI gasolina 026 133 063 43; unidade injetora 026 198 065 2; tampa 026 133 065 5.",
-      "Aplicação 505/522. Confirmar o conjunto completo com o mecânico."
+      "Catálogo 133-60: base CFI gasolina 026 133 063 43, unidade injetora superior 026 198 065 2 e tampa 026 133 065 5 (cancelada sem estoque) para 505/522.",
+      "Outros itens do conjunto: bocal 026 133 067 1, unidade injetora inferior 026 198 067 1, flange 026 133 760 3, juntas universal inferior 026 133 797 1 e superior 026 133 799 2, jogo de reparo 026 998 031 1 e posicionador da válvula de ventilação 026 906 049 1.",
+      "Confirmar o conjunto completo e o ajuste com o mecânico."
     ],
     "warnings": ["Não use solvente agressivo em componentes plásticos ou sensores."],
     "difficulty": 3,
-    "sources": ["catalogo-pecas-gol-g2-catalogoeservico"],
+    "sources": ["catalogo-pecas-gol-g2-catalogoeservico", "catalogo-pecas-gol-saveiro-2008"],
     "review": {
       "status": "draft",
       "notes": "Fabricante e ajuste a confirmar com o mecânico."
@@ -584,11 +608,12 @@
     "material": "Ferro fundido",
     "serviceNotes": [
       "Juntas e prisioneiros podem queimar com o tempo; verifique vazamentos.",
-      "Catálogo 133-41; 026 129 587 13 até 02/04/95; 026 129 587 16 a partir de 03/04/95. Confirmar a data."
+      "Catálogo 133-41: 026 129 587 13 até 02/04/95; 026 129 587 16 a partir de 03/04/95 (até 30/09/96).",
+      "Juntas de escape 056 129 589 D (x4) e porcas N 908 946 01 (x8) para 504/505."
     ],
     "warnings": ["Peça muito quente; espere esfriar antes de tocar."],
     "difficulty": 3,
-    "sources": ["catalogo-pecas-gol-g2-catalogoeservico"],
+    "sources": ["catalogo-pecas-gol-g2-catalogoeservico", "catalogo-pecas-gol-saveiro-2008"],
     "review": {
       "status": "draft",
       "notes": "Aguardando revisão do mecânico parceiro."
@@ -609,11 +634,12 @@
     "material": "Borracha e metal",
     "serviceNotes": [
       "Verifique trincas, borracha ressecada e folga excessiva.",
-      "Catálogo 199-10 (AP 8V); coxim LE 377 199 381 E e LD 377 199 382 E, aplicação 505/529."
+      "Catálogo 199-10: coxim LE 377 199 381 E e LD 377 199 382 E para 505/529 (01/09/94-30/09/96).",
+      "Suportes e batentes associados: suporte 377 199 303 B/CTR, suporte dianteiro 377 199 331 C, suporte dianteiro do motor 377 199 341, batente dianteiro 307 199 415 3 (x2) e defletor 377 199 386."
     ],
     "warnings": ["Coxim quebrado pode transmitir vibração e forçar mangueiras e escapamento."],
     "difficulty": 2,
-    "sources": ["catalogo-pecas-gol-g2-catalogoeservico"],
+    "sources": ["catalogo-pecas-gol-g2-catalogoeservico", "catalogo-pecas-gol-saveiro-2008"],
     "review": {
       "status": "draft",
       "notes": "Aguardando revisão do mecânico parceiro."
@@ -634,17 +660,18 @@
     "material": "Ferro fundido",
     "serviceNotes": [
       "Inspecionar dentes do motor de partida e superfície de embreagem.",
-      "Catálogo 105-10; aplicação 505/529. Confirmar a versão/data."
+      "Catálogo 2008: 026 105 269 E para 505/529 (01/09/94-30/09/96); ZBA 105 269 D aparece como cancelada sem estoque.",
+      "O catálogo de 1.832 páginas também listava 026 105 269 2 para 505/529; o 2008 lista E. Confirmar a peça instalada antes de comprar."
     ],
     "warnings": ["Peça pesada; manuseie com cuidado."],
     "difficulty": 4,
-    "sources": ["catalogo-pecas-gol-g2-catalogoeservico"],
+    "sources": ["catalogo-pecas-gol-g2-catalogoeservico", "catalogo-pecas-gol-saveiro-2008"],
     "review": {
       "status": "draft",
       "notes": "Aguardando revisão do mecânico parceiro."
     },
     "confidence": "medium",
     "tags": ["transmissão", "embreagem"],
-    "oemNumbers": ["ZBA 105 269 D", "026 105 269 2"]
+    "oemNumbers": ["026 105 269 E"]
   }
 ]

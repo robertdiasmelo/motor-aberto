@@ -6,49 +6,78 @@ Catálogos, manuais e links úteis para o Gol CLi 1.6 1995 (G2/AB9, AP-1600, có
 
 ## Catálogos de peças Gol G2
 
-| Fonte                  | Formato           | Preço | Cobertura                                                                                                                          | Prós                                                      | Contras                                           | Status        |
-| ---------------------- | ----------------- | ----- | ---------------------------------------------------------------------------------------------------------------------------------- | --------------------------------------------------------- | ------------------------------------------------- | ------------- |
-| **Catálogo & Serviço** | PDF 1.832 páginas | R$ 40 | Gol/Saveiro G2 1994–2002; AP 8V; CFI; grupos 103-10, 103-50, 105-10, 107-10, 109-10, 115-10, 121-10, 133-41/133-60, 199-10, 253-60 | **PDF pesquisável**, grupos completos, “sem marca d’água” | Mais caro; menos páginas                          | **Adquirido** |
-| **BrunoManuais**       | PDF 2.120 páginas | R$ 21 | Gol/Saveiro G2 1994–2002; vista explodida, ordem de montagem, código, descrição, uso e data                                        | Mais páginas; mais barato                                 | Não informa se é pesquisável; sem elétrica/torque | Não adquirido |
-| **Manual de Mecânica** | PDF 2.120 páginas | R$ 21 | Mesma descrição e mesma imagem do BrunoManuais                                                                                     | Mais barato                                               | Provavelmente o **mesmo arquivo**                 | Não adquirido |
+| Fonte                                               | Formato           | Preço | Cobertura                                                                                                                                                                               | Prós                                                                                               | Contras                                                                         | Status                    |
+| --------------------------------------------------- | ----------------- | ----- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------- | ------------------------- |
+| **Catálogo & Serviço**                              | PDF 1.832 páginas | R$ 40 | Gol/Saveiro G2 1994–2002; AP 8V; CFI; grupos 103-10, 103-50, 105-10, 107-10, 109-10, 115-10, 121-10, 133-41/133-60, 199-10, 253-60                                                      | **PDF pesquisável**, grupos completos, “sem marca d’água”; fonte do cárter e do bujão              | Mais caro; menos páginas; menos atualizado                                      | **Adquirido**             |
+| **Catálogo Gol/Saveiro 1994–2002 (Edição 06/2008)** | PDF 2.124 páginas | —     | Gol/Saveiro 30.05.94–31.05.02; **todos os sistemas** (motor, arrefecimento, alimentação, ignição, injeção, escape, embreagem, câmbio, suspensão, freios, direção, elétrica, carroceria) | Mais atualizado; **código do motor no número** (ex.: `UNC/ 103011/12/11`); mais grupos e variantes | Grupos AP do motor com algumas omissões (cárter/junta/bujão); ainda sem torques | **Adquirido** (`manual/`) |
+| **BrunoManuais**                                    | PDF 2.120 páginas | R$ 21 | Gol/Saveiro G2 1994–2002; vista explodida, ordem de montagem, código, descrição, uso e data                                                                                             | Mais barato                                                                                        | Provavelmente o mesmo conteúdo do arquivo de 2.124 páginas                      | Não é necessário comprar  |
+| **Manual de Mecânica**                              | PDF 2.120 páginas | R$ 21 | Mesma descrição e mesma imagem do BrunoManuais                                                                                                                                          | Mais barato                                                                                        | Provavelmente o mesmo arquivo                                                   | Não é necessário comprar  |
 
-**Situação:** o **Catálogo & Serviço (1.832 páginas)** foi comprado e está em `manual/` (ignorado pelo Git). Ele é pesquisável e cobre os grupos AP que precisamos. Os outros dois não são necessários.
+**Situação:** os dois primeiros catálogos estão em `manual/` (ignorado pelo Git). O de **2.124 páginas (Edição 06/2008)** é o equivalente mais completo aos anúncios de 2.120 páginas; não é preciso comprar BrunoManuais/Manual de Mecânica.
 
-**O que foi extraído:** números OEM do grupo AP, usando a aplicação **GOL 2 PORTAS 505 (1994–1996)** como referência. Tudo entra como rascunho até a validação pela VIN/ano e pelo mecânico.
+**O que foi extraído:** números OEM do grupo AP usando a aplicação **GOL 2 PORTAS 505 (01/09/94–30/09/96)** como referência, cruzando os dois catálogos. Tudo entra como rascunho até a validação pela VIN/ano e pelo mecânico.
 
-## Números OEM extraídos do catálogo (rascunho)
+## Números OEM extraídos dos catálogos (rascunho)
 
-Aplicação de referência: **GOL 2 PORTAS 505 (1994–1996)**. Confirmar pela VIN/ano e com o mecânico antes de comprar.
+Aplicação de referência: **GOL 2 PORTAS 505 base (1994–1996)**. Confirmar pela VIN/ano, pelo código da etiqueta e com o mecânico antes de comprar.
 
-| Peça                     | OEM no catálogo                                                                        | Grupo  |
-| ------------------------ | -------------------------------------------------------------------------------------- | ------ |
-| Bloco do motor           | `027 103 011 12` (marcação 11 azul / 22 rosa)                                          | 103-10 |
-| Cárter                   | `048 103 601 1`                                                                        | 103-10 |
-| Junta do cárter          | `026 103 609 2` / `041 103 609` (por data)                                             | 103-10 |
-| Cabeçote                 | `026 103 351 10`                                                                       | 103-50 |
-| Junta do cabeçote        | `026 103 383 3` (alt. `026 103 383 1`; metálica `050 103 383 A`)                       | 103-50 |
-| Parafusos do cabeçote    | `049 103 385 A` / `049 103 385 3` (por data)                                           | 103-50 |
-| Tampa de válvulas        | `026 103 469 26` / `027 103 469 B`                                                     | 103-50 |
-| Junta da tampa           | `026 103 483 1` / `026 103 483 2` (por data)                                           | 103-50 |
-| Comando de válvulas      | `026 109 101 12` (USI)                                                                 | 109-10 |
-| Correia dentada          | `026 109 119 D` (cancelada; ver equivalente)                                           | 109-10 |
-| Tensor                   | `026 109 243 E`                                                                        | 109-10 |
-| Virabrequim              | `026 105 101 3`                                                                        | 105-10 |
-| Pistão                   | `026 107 103 12` (11/22; 81,00 STD; x4)                                                | 107-10 |
-| Biela                    | `026 105 401 B`                                                                        | 105-10 |
-| Bomba de óleo            | `026 115 105 A`                                                                        | 115-10 |
-| Filtro de óleo           | `026 115 561 3`                                                                        | 115-10 |
-| Vareta de óleo           | `026 115 611 4`                                                                        | 115-10 |
-| Bomba d'água             | `026 121 035` + `026 121 005 Q` (carcaça + tampa)                                      | 121-10 |
-| Coletor de admissão      | `026 129 711 16`                                                                       | 133-41 |
-| Corpo de borboleta / CFI | `026 133 063 43` (base) + `026 198 065 2` (unidade injetora) + `026 133 065 5` (tampa) | 133-60 |
-| Coletor de escape        | `026 129 587 13` / `026 129 587 16` (por data)                                         | 133-41 |
-| Coxim do motor           | `377 199 381 E` (LE) / `377 199 382 E` (LD)                                            | 199-10 |
-| Volante do motor         | `ZBA 105 269 D` / `026 105 269 2`                                                      | 105-10 |
-| Bujão do cárter          | Confirmar (catálogo lista `N 908 560 01` para outras aplicações)                       | 103-10 |
-| Válvulas                 | Confirmar medida/versão no cabeçote                                                    | 103-50 |
+| Peça                     | OEM nos catálogos                                                                                                                                   | Grupo  |
+| ------------------------ | --------------------------------------------------------------------------------------------------------------------------------------------------- | ------ |
+| Bloco do motor           | `027 103 011 12` (11 azul / 22 rosa); 2008: `UNC 103 011 12 11` / `UNC 103 011 12 22`                                                               | 103-10 |
+| Cárter                   | `048 103 601 1` (1º catálogo; ver ressalva abaixo)                                                                                                  | 103-10 |
+| Bujão do cárter          | `N 908 560 01` (M14x1,5) + anel `N 013 849 2` (A14x20)                                                                                              | 103-10 |
+| Junta do cárter          | `026 103 609 2` (a partir de 26/02/96) / `041 103 609` (até 25/02/96)                                                                               | 103-10 |
+| Cabeçote                 | `026 103 351 10`; 505+MMX/ARG usa `051 103 351 B` / `C` (C = válvulas 7 mm, 4 mancais)                                                              | 103-50 |
+| Junta do cabeçote        | `050 103 383 A` (metálica, ambos os catálogos); 1º também lista `026 103 383 3` (cancelada, alt. `026 103 383 1`)                                   | 103-50 |
+| Parafusos do cabeçote    | `049 103 385 A` (10 un., M11x1,5x100, até 30/04/95) / `049 103 385 3` (10 un., lenticular, a partir de 01/05/95)                                    | 103-50 |
+| Tampa de válvulas        | `026 103 469 26` CTR (505 base); `027 103 469 B` só 505+MMX/ARG                                                                                     | 103-50 |
+| Junta da tampa           | `026 103 483 1` (até 05/02/96) / `026 103 483 2` (a partir de 06/02/96); `051 103 483 A` só 505+MMX                                                 | 103-50 |
+| Comando de válvulas      | `026 109 101 12` USI (505 base); `026 109 101 AK` (505+MMX)                                                                                         | 109-10 |
+| Válvulas                 | Admissão `035 109 601 G` (x4); escape `026 109 611 A` (x4); haste 8 mm (`026 109 675`)                                                              | 109-10 |
+| Tensor                   | `026 109 243 E` (rolo tensor) + base `049 109 271`                                                                                                  | 109-10 |
+| Correia dentada          | `026 109 119 C` e `056 109 119 A` (Z=121); `026 109 119 D` cancelada no 1º catálogo                                                                 | 109-10 |
+| Virabrequim              | `026 105 101 3`; mancais STD `ZBA 198 451 A` / `SPA 198 451 A`; parafuso da polia `026 105 229`                                                     | 105-10 |
+| Pistão                   | `026 107 103 12` (11 azul 80,985 / 22 rosa 81,005 STD; x4); anéis `SPA 198 181` / `ZBC 198 181 A`                                                   | 107-10 |
+| Biela                    | `026 105 401 B` (x4); parafusos `026 105 425 1`, porcas `026 105 427`, bucha `026 105 431 D`                                                        | 105-10 |
+| Bomba de óleo            | `026 115 105 A`; 505+MMX `026 115 105 E` (cancelada); tampa `026 115 151 3`                                                                         | 115-10 |
+| Filtro de óleo           | `026 115 561 3`; alternativa `SPA 115 561` (“BR.”)                                                                                                  | 115-10 |
+| Vareta de óleo           | `026 115 611 4`; tubo `026 103 634 3`                                                                                                               | 115-10 |
+| Bomba d'água             | `026 121 035` (carcaça) + `026 121 005 Q` (tampa); com direção hidráulica: `026 121 005 N`                                                          | 121-10 |
+| Coletor de admissão      | `026 129 711 16`; juntas `026 129 717 G` / `H`                                                                                                      | 133-41 |
+| Corpo de borboleta / CFI | `026 133 063 43` (base) + `026 198 065 2` (unidade superior) + `026 133 065 5` (tampa, cancelada); inferior `026 198 067 1`, flange `026 133 760 3` | 133-60 |
+| Coletor de escape        | `026 129 587 13` (até 02/04/95) / `026 129 587 16` (a partir de 03/04/95); juntas `056 129 589 D`                                                   | 133-41 |
+| Coxim do motor           | `377 199 381 E` (LE) / `377 199 382 E` (LD); suporte diant. `377 199 331 C`, batente `307 199 415 3`                                                | 199-10 |
+| Volante do motor         | `026 105 269 E` (2008); `ZBA 105 269 D` cancelada; 1º catálogo também listava `026 105 269 2`                                                       | 105-10 |
 
-Os OEMs estão registrados em `content/vehicles/gol-1995-cli-16/parts/engine.json`, com o grupo e as ressalvas em `serviceNotes`.
+> **Ressalva do cárter:** o catálogo de 1.832 páginas lista `048 103 601 1`, a junta do cárter e o bujão/anel para **505/529** no grupo 103-10. O catálogo 2008 não repete essas linhas no grupo AP (repete o cárter, `041 103 609` e o bujão `N 908 560 01` no grupo 103-20, diesel 1.6L `222`). Manter os OEMs do 1º catálogo e confirmar no motor.
+
+## Segundo catálogo (Edição 06/2008): o que acrescenta
+
+O arquivo `manual/catalogo_pecas_vw_gol_saveiro_1994_2002.pdf` tem **2.124 páginas** e cobre **30.05.94–31.05.02**. Ele foi cruzado com o catálogo de 1.832 páginas.
+
+### Descobertas principais
+
+- **Código do motor no número:** o bloco aparece como `UNC/ 103011/12/11` (azul) e `UNC/ 103011/12/22` (rosa) para a 505, confirmando o código **UNC**.
+- **Motor completo/parcial:** `026 100 066 50` (motor completo AP 1.6L CFI) e `026 100 031 47` (motor parcial AP 1.6L CFI) para a 505.
+- **Variantes da 505:** o catálogo separa **505 base** de `505+MMX`, `505+658`, `505+083+658`, `505+573+658+624`. A tampa de válvulas, válvulas, cabeçote, comando e bomba de óleo mudam nas variantes `+MMX`/`ARG`; polias e suportes mudam com `+658` — confirmar a etiqueta do veículo.
+- **Válvulas (base 505):** admissão `035 109 601 G` (x4), escape `026 109 611 A` (x4), haste de **8 mm**, retentores `026 109 675` (x8). A `505+MMX` usa cabeçote `051 103 351 C` com válvulas de **7 mm** e retentores `027 109 675 C`.
+- **Correia dentada:** o 2008 lista `026 109 119 C` e `056 109 119 A` (Z=121) para 505/529; a `026 109 119 D` do 1º catálogo está cancelada.
+- **Volante:** o 2008 marca `ZBA 105 269 D` como cancelada e lista `026 105 269 E` para 505/529; o 1º catálogo também listava `026 105 269 2`.
+- **Bujão do cárter:** confirmado no 1º catálogo (103-10, refs. 27–28) como `N 908 560 01` + anel `N 013 849 2` para 505/529.
+- **Injeção e ignição:** o catálogo descreve a central como **`377 906 021 BE` — UNIDADE D/ COMANDO EEC-IV** (cancelada), o relé como **`325 911 261 4` — RELÉ EEC-IV CFI**, o distribuidor como **Bosch `026 905 215 32`**, o módulo de ignição como **`377 907 401` — DIGNITION/TFI** (cancelado), o sensor de pressão como **`325 906 311 4`**, a sonda lambda como **`026 906 265 4`** e o catalisador como **`547 131 701`**.
+- **Arrefecimento:** mangueiras, radiador `377 121 253 B`, termostato `056 121 113 D`, anel `026 121 119`, rotor `056 121 021`, polia `026 121 031 D`, cubo `068 121 033 3`, mancal `026 119 111 1`.
+- **Embreagem:** disco 190 mm `029 141 031 13` (LUK) / `029 141 031 9` (SACHS); platô `029 141 117 3` / `029 141 117 7`; jogo LUK `APS 198 015 B` / SACHS `APS 198 015 H`.
+- **Alimentação/escape:** bomba de combustível `377 919 051 AD`, filtro `325 133 511 1`, reservatório de carvão ativado `377 201 801`, sensor lambda e catalisador citados acima.
+- **Ignição:** velas NGK `026 905 999 18` (x4), bobina `547 905 105 B`, cabos `027 905 431 4` / `433 4` / `435 4` / `437 4`, tampa do distribuidor `026 905 207 2` / `027 905 207 A`, rotor `026 905 225 1`.
+- **Alternador:** `026 903 015 45` (14V 34–90A Bosch) e `048 903 017` (14V 50–90A para ar-condicionado/direção hidráulica).
+- **Partida:** motor de partida AP 8V no grupo 911-30 (componentes internos ZBC/ZBA).
+- **Frota futura:** o catálogo cobre todos os sistemas do Gol/Saveiro (suspensão, freios, direção, câmbio, elétrica, carroceria, acabamento), útil para os próximos módulos.
+
+### O que o catálogo **não** traz
+
+- Torques, sequências de aperto, tolerâncias, capacidades (óleo, arrefecimento) e intervalo de manutenção.
+- Procedimentos de reparo, diagnóstico ou ferramentas especiais.
+- Para isso ainda é necessário o **manual de reparações** (prioridade máxima) e a validação do mecânico.
 
 ## Catálogos online gratuitos
 
@@ -60,7 +89,7 @@ Os OEMs estão registrados em `content/vehicles/gol-1995-cli-16/parts/engine.jso
 ### Exemplos já consultados
 
 - **Catweb — válvula de admissão 50017826**
-  - Medida: 37,95 × 7,96 × 91,4 × 45°
+  - Medida: 37,95 × 7,96 × 91,4 × 45° (haste de ~8 mm, compatível com a família AP 8V da 505 base)
   - Referências: Mahle/Metal Leve VA0590066, Eaton VS4762
   - Aplicações: AP 1.6/1.8 (Ford Escort, VW Gol G1 etc.)
   - **Atenção:** ainda não confirmei a aplicação exata do Gol G2 UNC; usar como referência cruzada, não como verdade absoluta.
@@ -71,11 +100,11 @@ Os OEMs estão registrados em `content/vehicles/gol-1995-cli-16/parts/engine.jso
 
 ## Manuais
 
-| Fonte                               | O que cobre                                         | Status                                                      |
-| ----------------------------------- | --------------------------------------------------- | ----------------------------------------------------------- |
-| **Manual do proprietário Gol 1995** | Ficha, manutenção básica, fusíveis, fluidos         | A obter                                                     |
-| **Manual de reparações Gol AP**     | Torques, sequências, tolerâncias, diagnóstico       | **Prioridade máxima** — o catálogo de peças não traz torque |
-| **Mecânico parceiro**               | Validação prática de peças, procedimentos e torques | Já temos o contato                                          |
+| Fonte                               | O que cobre                                         | Status                                                          |
+| ----------------------------------- | --------------------------------------------------- | --------------------------------------------------------------- |
+| **Manual do proprietário Gol 1995** | Ficha, manutenção básica, fusíveis, fluidos         | A obter                                                         |
+| **Manual de reparações Gol AP**     | Torques, sequências, tolerâncias, diagnóstico       | **Prioridade máxima** — os catálogos de peças não trazem torque |
+| **Mecânico parceiro**               | Validação prática de peças, procedimentos e torques | Já temos o contato                                              |
 
 ## Fichas técnicas web
 
@@ -88,7 +117,7 @@ Usadas para a ficha pública do veículo. Não cobrem peças, torques ou procedi
 ## Ordem de prioridade
 
 1. **Manual de reparações** — sem ele não publicamos procedimentos com torque.
-2. **Catálogo de peças** — números OEM, vistas explodidas e ordem de montagem.
+2. **Catálogos de peças** — números OEM, vistas explodidas, aplicações e variantes.
 3. **Catweb/Volda** — referência cruzada e dimensões, de graça.
 4. **Fotos do carro real** — para o mapa do cofre e para a modelagem.
 5. **Peças usadas** — para fotogrametria e conferência física.

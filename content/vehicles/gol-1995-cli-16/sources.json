@@ -42,7 +42,15 @@
     "url": "https://catalogoeservico.com.br/products/catalogo-pecas-vw-gol-g2-mi-cl-gl-gls-gti-plus-1994-2002",
     "accessedAt": "2026-12-14",
     "license": "Referência privada; não redistribuir. PDF adquirido em 14/12/2026; armazenado localmente em manual/ (ignorado pelo Git).",
-    "notes": "1.832 páginas, PDF pesquisável em português, catálogo conjunto Gol/Saveiro. Grupos AP usados: 103-10 (bloco/cárter), 103-50 (cabeçote AP 8V), 105-10 (virabrequim/volante/bielas), 107-10 (pistões), 109-10 (comando/distribuição), 115-10 (bomba/filtro/vareta), 121-10 (bomba d'água), 133-41/133-60 (coletor e injeção CFI), 199-10 (coxins), 253-60 (escape). Aplicação de referência: GOL 2 PORTAS 505 (1994-1996), a confirmar pela VIN."
+    "notes": "1.832 páginas, PDF pesquisável em português, catálogo conjunto Gol/Saveiro. Grupos AP usados: 103-10 (bloco/cárter), 103-50 (cabeçote AP 8V), 105-10 (virabrequim/volante/bielas), 107-10 (pistões), 109-10 (comando/distribuição), 115-10 (bomba/filtro/vareta), 121-10 (bomba d'água), 133-41/133-60 (coletor e injeção CFI), 199-10 (coxins), 253-60 (escape). Aplicação de referência: GOL 2 PORTAS 505 (1994-1996), a confirmar pela VIN. É a fonte do cárter, da junta do cárter, do bujão e do anel de vedação, que não aparecem no grupo AP do catálogo de 2008."
+  },
+  {
+    "id": "catalogo-pecas-gol-saveiro-2008",
+    "type": "catalog",
+    "title": "Catálogo de Peças e Acessórios Gol/Saveiro 1994-2002 — Edição 06/2008 — 2.124 páginas",
+    "accessedAt": "2026-12-14",
+    "license": "Referência privada; não redistribuir. PDF adicionado em manual/ (ignorado pelo Git) em 14/12/2026.",
+    "notes": "2.124 páginas, PDF pesquisável, Edição 06/2008, cobertura 30.05.94-31.05.02. Cobre todos os sistemas do veículo e traz o código do motor no número de algumas peças (ex.: UNC/ 103011/12/11). Aplicação de referência: GOL 2 PORTAS 505 (01/09/94-30/09/96); o catálogo distingue 505 base de 505+MMX, 505+658, 505+083+658, 505+573+658+624 etc. Grupos AP conferidos: 100-10, 103-10, 103-50, 105-10, 107-10, 109-10, 115-10, 121-10, 121-45, 133-10, 133-30, 133-41, 133-42, 133-60, 141-10, 199-10, 253-60, 903-10, 903-15, 905-10, 905-50, 906-10, 911-30, 937-30. Não traz torques, tolerâncias, capacidades nem procedimentos de reparo."
   },
   {
     "id": "catalogo-pecas-gol-g2-brunomanuais",
@@ -51,7 +59,7 @@
     "url": "https://brunomanuais.com.br/produtos/catalogo-pecas-volkswagen-gol-e-saveiro-g2-1994-2002/",
     "accessedAt": "2026-12-14",
     "license": "Referência privada; não redistribuir. Verificar autorização do vendedor.",
-    "notes": "R$ 21. Não adquirido — foi comprado o Catálogo & Serviço de 1.832 páginas. Mesmo produto vendido pela Manual de Mecânica; não é necessário comprar."
+    "notes": "R$ 21. Não é necessário comprar: o equivalente já está em manual/catalogo_pecas_vw_gol_saveiro_1994_2002.pdf (Edição 06/2008, 2.124 páginas)."
   },
   {
     "id": "catalogo-pecas-gol-g2-manualdemecanica",
@@ -60,7 +68,7 @@
     "url": "https://manualdemecanica.com.br/produtos/catalogo-pecas-volkswagen-gol-e-saveiro-g2-1994-2002/",
     "accessedAt": "2026-12-14",
     "license": "Referência privada; não redistribuir. Verificar autorização do vendedor.",
-    "notes": "R$ 21. Não adquirido — foi comprado o Catálogo & Serviço de 1.832 páginas. Descrição e imagem idênticas à BrunoManuais; provavelmente o mesmo arquivo."
+    "notes": "R$ 21. Não é necessário comprar: o equivalente já está em manual/catalogo_pecas_vw_gol_saveiro_1994_2002.pdf (Edição 06/2008, 2.124 páginas). Descrição e imagem idênticas à BrunoManuais."
   },
   {
     "id": "catweb-ms-motorservice",
@@ -69,7 +77,7 @@
     "url": "https://www.catweb.ms-motorservice.com.br/detalhes.php?cw_ie_tp=0&cw_ordenacao=cw-ordena-numero-produto&cw_pgAtual=113&cw_produtoAtivo=CodigoProduto%3C!2!%3E2919&retornaJSON=true",
     "accessedAt": "2026-12-14",
     "license": "Consulta pública; não redistribuir em massa. Dados factuais com citação.",
-    "notes": "Catálogo online gratuito de componentes de motor (MS Motorservice/Kolbenschmidt/Pierburg). Exemplo consultado: válvula de admissão 50017826, medida 37,95 x 7,96 x 91,4 x 45°, referências Mahle/Metal Leve VA0590066. Aplicações AP 1.6/1.8; conferir se a aplicação exata do Gol G2 UNC aparece. Bom para referência cruzada e dimensões."
+    "notes": "Catálogo online gratuito de componentes de motor (MS Motorservice/Kolbenschmidt/Pierburg). Exemplo consultado: válvula de admissão 50017826, medida 37,95 x 7,96 x 91,4 x 45°, haste de ~8 mm, compatível com a família AP 8V da 505 base (retentor 026 109 675 de 8 mm). Referências Mahle/Metal Leve VA0590066, Eaton VS4762. Aplicações AP 1.6/1.8; conferir se a aplicação exata do Gol G2 UNC aparece. Bom para referência cruzada e dimensões."
   },
   {
     "id": "volda-catalogo",
