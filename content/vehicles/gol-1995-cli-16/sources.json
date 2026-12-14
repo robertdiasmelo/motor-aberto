@@ -36,6 +36,15 @@
     "notes": "Fonte primária para torques, sequências e tolerâncias."
   },
   {
+    "id": "catalogo-pecas-gol-g2",
+    "type": "catalog",
+    "title": "Catálogo de Peças Volkswagen Gol G2 (1994-2002) — 1.832 páginas",
+    "url": "https://catalogoeservico.com.br/products/catalogo-pecas-vw-gol-g2-mi-cl-gl-gls-gti-plus-1994-2002",
+    "accessedAt": "2026-12-14",
+    "license": "Referência privada; não redistribuir. Verificar autorização do vendedor.",
+    "notes": "PDF pesquisável em português, catálogo conjunto Gol/Saveiro. Grupos úteis: 103-00 (bloco/cárter), 103-40/50 (cabeçote AP 8V), 105-01 (virabrequim/volante/bielas), 109-01 (comando/distribuição), 121-10 (bomba d'água/arrefecimento), 133-50 (injeção CFI/corpo de borboleta), 141-10 (embreagem), 253-50 (escape). A adquirir."
+  },
+  {
     "id": "mecanico-revisor",
     "type": "interview",
     "title": "Revisão técnica — mecânico parceiro",
