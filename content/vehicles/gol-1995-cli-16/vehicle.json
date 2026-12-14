@@ -47,6 +47,7 @@
   "notes": [
     "Variante confirmada pelo proprietário: CLi 1.6 1995, motor AP-1600 código UNC, 81 cv, injeção monoponto CFI/TBI.",
     "Algumas fontes listam 86 cv para a linha 1995 e 81 cv para 1996; a ficha desta unidade será confirmada com o manual/CRV.",
+    "O catálogo Volda lista a aplicação Gol G2 AP 1600 UNC 1995-1997 com 72 cv; a divergência de potência será confirmada com o manual/CRV/mecânico.",
     "Identificadores do veículo (placa, VIN, RENAVAM e número do motor) não são versionados."
   ],
   "sources": ["ficha-carrosnaweb", "ficha-fichacompleta", "ficha-turbonoticias"],

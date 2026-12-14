@@ -4,8 +4,11 @@ Checklist para validar o módulo do motor AP-1600 com o mecânico parceiro. Marq
 
 ## Identificação e variante
 
-- [ ] Confirmar potência de fábrica desta unidade: **81 cv** (proprietário) × 86 cv (algumas fontes para 1995).
-- [ ] Confirmar código do motor **UNC** e decodificação do número.
+- [ ] Confirmar potência de fábrica desta unidade: **81 cv** (proprietário) × **72 cv** (Volda, aplicação “GOL G-2 IE/MI AP 1600 UNC 72CV 1995–1997”) × 86 cv (algumas fontes para 1995).
+- [ ] Confirmar o código do motor **UNC** e a decodificação do número (o número completo não é versionado).
+- [ ] Confirmar se a aplicação do catálogo VW para o UNC é gasolina e qual a potência original.
+- [ ] Confirmar se a válvula de admissão **50017826** (Catweb) é a correta para o cabeçote AP 8V desta unidade.
+- [ ] Confirmar o pivô **PI173** (Volda) e a aplicação no Gol G2 — módulo futuro de suspensão/direção.
 - [ ] Confirmar se é 2 portas e se tem direção hidráulica/ar-condicionado.
 - [ ] Confirmar o sistema de injeção: CFI/TBI monoponto, fabricante da central e do corpo de borboleta.
 - [ ] Confirmar presença de catalisador e sonda lambda.

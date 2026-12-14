@@ -64,6 +64,10 @@ motor-aberto/
 └─ .github/workflows/ci.yml
 ```
 
+## Referências
+
+- [docs/references.md](docs/references.md) — catálogos, manuais e links úteis, com cobertura, preço, status e cuidados legais.
+
 ## Princípios
 
 1. **Conteúdo primeiro.** O software é 30%; a curadoria técnica é 70%.

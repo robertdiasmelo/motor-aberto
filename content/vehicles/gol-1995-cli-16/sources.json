@@ -36,13 +36,49 @@
     "notes": "Fonte primária para torques, sequências e tolerâncias."
   },
   {
-    "id": "catalogo-pecas-gol-g2",
+    "id": "catalogo-pecas-gol-g2-catalogoeservico",
     "type": "catalog",
     "title": "Catálogo de Peças Volkswagen Gol G2 (1994-2002) — 1.832 páginas",
     "url": "https://catalogoeservico.com.br/products/catalogo-pecas-vw-gol-g2-mi-cl-gl-gls-gti-plus-1994-2002",
     "accessedAt": "2026-12-14",
     "license": "Referência privada; não redistribuir. Verificar autorização do vendedor.",
-    "notes": "PDF pesquisável em português, catálogo conjunto Gol/Saveiro. Grupos úteis: 103-00 (bloco/cárter), 103-40/50 (cabeçote AP 8V), 105-01 (virabrequim/volante/bielas), 109-01 (comando/distribuição), 121-10 (bomba d'água/arrefecimento), 133-50 (injeção CFI/corpo de borboleta), 141-10 (embreagem), 253-50 (escape). A adquirir."
+    "notes": "R$ 40. PDF pesquisável em português, catálogo conjunto Gol/Saveiro. Grupos úteis: 103-00 (bloco/cárter), 103-40/50 (cabeçote AP 8V), 105-01 (virabrequim/volante/bielas), 109-01 (comando/distribuição), 121-10 (bomba d'água/arrefecimento), 133-50 (injeção CFI/corpo de borboleta), 141-10 (embreagem), 253-50 (escape). A adquirir."
+  },
+  {
+    "id": "catalogo-pecas-gol-g2-brunomanuais",
+    "type": "catalog",
+    "title": "Catálogo Peças Volkswagen Gol e Saveiro G2 (1994-2002) — 2.120 páginas",
+    "url": "https://brunomanuais.com.br/produtos/catalogo-pecas-volkswagen-gol-e-saveiro-g2-1994-2002/",
+    "accessedAt": "2026-12-14",
+    "license": "Referência privada; não redistribuir. Verificar autorização do vendedor.",
+    "notes": "R$ 21. PDF ilustrado com vista explodida, ordem de montagem, código de fábrica, descrição, uso e data. Não inclui esquemas elétricos nem torques. Não informa se é pesquisável. Mesmo produto vendido pela Manual de Mecânica (imagem idêntica); comprar apenas um dos dois. A adquirir."
+  },
+  {
+    "id": "catalogo-pecas-gol-g2-manualdemecanica",
+    "type": "catalog",
+    "title": "Catálogo Peças Volkswagen Gol e Saveiro G2 (1994-2002) — 2.120 páginas",
+    "url": "https://manualdemecanica.com.br/produtos/catalogo-pecas-volkswagen-gol-e-saveiro-g2-1994-2002/",
+    "accessedAt": "2026-12-14",
+    "license": "Referência privada; não redistribuir. Verificar autorização do vendedor.",
+    "notes": "R$ 21. Descrição idêntica à BrunoManuais e mesma imagem de produto; provavelmente o mesmo arquivo. Comprar apenas um dos dois. Não inclui esquemas elétricos nem torques. A adquirir."
+  },
+  {
+    "id": "catweb-ms-motorservice",
+    "type": "catalog",
+    "title": "MS Motorservice Catweb — catálogo de componentes de motor",
+    "url": "https://www.catweb.ms-motorservice.com.br/detalhes.php?cw_ie_tp=0&cw_ordenacao=cw-ordena-numero-produto&cw_pgAtual=113&cw_produtoAtivo=CodigoProduto%3C!2!%3E2919&retornaJSON=true",
+    "accessedAt": "2026-12-14",
+    "license": "Consulta pública; não redistribuir em massa. Dados factuais com citação.",
+    "notes": "Catálogo online gratuito de componentes de motor (MS Motorservice/Kolbenschmidt/Pierburg). Exemplo consultado: válvula de admissão 50017826, medida 37,95 x 7,96 x 91,4 x 45°, referências Mahle/Metal Leve VA0590066. Aplicações AP 1.6/1.8; conferir se a aplicação exata do Gol G2 UNC aparece. Bom para referência cruzada e dimensões."
+  },
+  {
+    "id": "volda-catalogo",
+    "type": "catalog",
+    "title": "Volda — catálogo de homocinéticas, pivôs, semi-eixos e direção",
+    "url": "http://catalogo.volda.com.br/single_product_custom/3237",
+    "accessedAt": "2026-12-14",
+    "license": "Consulta pública; não redistribuir em massa. Dados factuais com citação.",
+    "notes": "Catálogo online gratuito da Volda para transmissão/suspensão/direção. Produto consultado: Pivô PI173. A lista de aplicações inclui GOL G-2 IE/MI AP 1600 UNC 72CV GASOLINA 1995-1997 e PARATI G-2 CLI/ATLI AP 1600 UNC 72CV 1995-1996. Útil para o módulo de suspensão/direção e para confirmar o código UNC; a potência de 72 cv diverge do informado (81 cv) e precisa de validação."
   },
   {
     "id": "mecanico-revisor",
