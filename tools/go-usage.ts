@@ -1,3 +1,4 @@
+import { execFileSync } from "node:child_process";
 import { readFile } from "node:fs/promises";
 import { homedir } from "node:os";
 import { join } from "node:path";
@@ -13,37 +14,74 @@ type UsageResponse = {
   usage?: Record<string, Meter>;
 };
 
+type AuthExportEntry = {
+  integrationID?: string;
+  active?: boolean;
+  value?: {
+    access?: string;
+  };
+};
+
+type TokenSource = {
+  token: string;
+  source: "env" | "file" | "opencode-oauth";
+};
+
 const KEY_PATH = join(homedir(), ".config", "motor-aberto", "go-usage.key");
 
-async function readKey(): Promise<string | null> {
+async function readPersonalKey(): Promise<TokenSource | null> {
   const fromEnv = process.env.OPENCODE_GO_API_KEY?.trim();
   if (fromEnv) {
-    return fromEnv;
+    return { token: fromEnv, source: "env" };
   }
 
   try {
     const fromFile = (await readFile(KEY_PATH, "utf8")).trim();
-    return fromFile.length > 0 ? fromFile : null;
+    if (fromFile.length > 0) {
+      return { token: fromFile, source: "file" };
+    }
+  } catch {
+    // Sem chave pessoal: tenta o OAuth já conectado no OpenCode.
+  }
+
+  return null;
+}
+
+function readOpenCodeAccessToken(): TokenSource | null {
+  try {
+    const raw = execFileSync("opencode", ["auth", "export"], {
+      encoding: "utf8",
+      stdio: ["ignore", "pipe", "pipe"],
+    });
+    const entries = JSON.parse(raw) as AuthExportEntry[];
+    const entry = entries.find(
+      (candidate) => candidate.integrationID === "opencode" && candidate.active,
+    );
+    const token = entry?.value?.access?.trim();
+
+    return token ? { token, source: "opencode-oauth" } : null;
   } catch {
     return null;
   }
 }
 
-const key = await readKey();
+async function readToken(): Promise<TokenSource | null> {
+  return (await readPersonalKey()) ?? readOpenCodeAccessToken();
+}
 
-if (!key) {
-  console.error("Chave do Go não encontrada.");
-  console.error("");
-  console.error("1. Crie uma personal API key no OpenCode Console.");
-  console.error(`2. Salve em ${KEY_PATH} e rode: chmod 600 ${KEY_PATH}`);
-  console.error("   ou exporte OPENCODE_GO_API_KEY.");
+const credentials = await readToken();
+
+if (!credentials) {
+  console.error("Nenhuma credencial do Go encontrada.");
+  console.error("Conecte o OpenCode com /connect ou defina OPENCODE_GO_API_KEY.");
+  console.error(`Como alternativa, salve uma personal API key em ${KEY_PATH}.`);
   console.error("Nunca commite essa chave.");
   process.exit(1);
 }
 
 const response = await fetch("https://opencode.ai/inference/go/v1/usage", {
   headers: {
-    Authorization: `Bearer ${key}`,
+    Authorization: `Bearer ${credentials.token}`,
   },
 });
 
@@ -58,6 +96,11 @@ const labels: Record<string, string> = {
   weekly: "semana",
   monthly: "mês",
 };
+
+const sourceLabel =
+  credentials.source === "opencode-oauth" ? "OAuth do OpenCode" : "personal API key";
+console.log(`Fonte: ${sourceLabel}`);
+console.log("");
 
 let found = false;
 

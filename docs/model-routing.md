@@ -34,8 +34,8 @@ pnpm model:switch docs
 
 - **Sessão local:** `pnpm model:status` mostra tokens de entrada/saída/cache e `cost` local. No Go, `cost` tende a ser 0 porque o uso é coberto pela assinatura.
 - **Plano Go:** o endpoint `https://opencode.ai/inference/go/v1/usage` retorna os medidores `rolling` (5h), `weekly` (semana) e `monthly` (mês), em percentual do allowance.
-- **Chave:** o endpoint exige uma personal API key do Go. Crie uma no Console e salve em `~/.config/motor-aberto/go-usage.key` (permissão `600`) ou exporte `OPENCODE_GO_API_KEY`.
-- **Nunca** commite essa chave. O script `pnpm go:usage` só imprime os percentuais; a chave não aparece.
+- **Chave:** o script usa automaticamente o OAuth já conectado no OpenCode (`opencode auth export`) e captura o token em memória, sem imprimi-lo. Uma personal API key é opcional via `OPENCODE_GO_API_KEY` ou `~/.config/motor-aberto/go-usage.key`.
+- **Nunca** commite essa chave. O script `pnpm go:usage` só imprime os percentuais; a credencial não aparece.
 
 ```bash
 pnpm go:usage
@@ -56,7 +56,7 @@ pnpm go:usage
 
 - A API troca o modelo da sessão; o usuário ainda pode sobrescrever pelo `/models`.
 - O agente não roda um daemon em background. A troca acontece quando ele decide, em um ponto seguro.
-- Sem a chave pessoal, o `go:usage` não funciona; o `model:status` continua mostrando os tokens locais.
+- Sem o OAuth conectado e sem chave pessoal, o `go:usage` não funciona; o `model:status` continua mostrando os tokens locais.
 - O endpoint de troca é experimental na API local; se o servidor reiniciar, confira o modelo com `pnpm model:status`.
 
 ## Referências

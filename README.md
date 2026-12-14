@@ -49,7 +49,7 @@ pnpm dev            # catálogo + viewer 3D em http://localhost:5173
 pnpm exec playwright install chromium   # uma vez, para E2E
 pnpm test:e2e       # fluxos reais no navegador
 
-pnpm go:usage       # percentual do plano Go (requer chave local)
+pnpm go:usage       # percentual do plano Go (usa o OAuth do OpenCode)
 pnpm model:status   # modelo atual da sessão
 pnpm model:switch hard   # Step 5 para tarefas 3D
 ```
