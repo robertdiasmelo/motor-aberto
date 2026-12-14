@@ -3,12 +3,14 @@ import type { ReactNode } from "react";
 import { useMemo, useState } from "react";
 import { catalog, collectDescendantIds } from "./content";
 import ProceduresView from "./procedures/ProceduresView";
+import QuizView from "./quiz/QuizView";
+import { normalizeSearch } from "./search";
 import type { CameraPreset } from "./viewer/EngineViewer";
 import LazyEngineViewer from "./viewer/LazyEngineViewer";
 import { PART_VIEW_BY_ID, PART_VIEWS } from "./viewer/partViews";
 import { ViewerControls } from "./viewer/ViewerControls";
 
-type ViewMode = "catalog" | "3d" | "procedures";
+type ViewMode = "catalog" | "3d" | "procedures" | "quiz";
 
 type AssemblyNodeProps = {
   assembly: Assembly;
@@ -216,7 +218,7 @@ export default function App() {
   }, [selectedAssemblyId]);
 
   const filteredParts = useMemo(() => {
-    const normalized = query.trim().toLowerCase();
+    const normalized = normalizeSearch(query);
 
     return catalog.parts.filter((part) => {
       if (activeAssemblyIds && !activeAssemblyIds.has(part.assemblyId)) {
@@ -225,9 +227,9 @@ export default function App() {
       if (!normalized) {
         return true;
       }
-      const haystack = [part.name, ...part.aliases, ...part.tags, part.function, part.location]
-        .join(" ")
-        .toLowerCase();
+      const haystack = normalizeSearch(
+        [part.name, ...part.aliases, ...part.tags, part.function, part.location].join(" "),
+      );
       return haystack.includes(normalized);
     });
   }, [activeAssemblyIds, query]);
@@ -286,19 +288,23 @@ export default function App() {
   };
 
   const title =
-    viewMode === "procedures"
-      ? "Procedimentos guiados"
-      : viewMode === "3d"
-        ? "Vista 3D — long block"
-        : (selectedAssembly?.name ?? "Motor AP-1600");
+    viewMode === "quiz"
+      ? "Quiz de identificação"
+      : viewMode === "procedures"
+        ? "Procedimentos guiados"
+        : viewMode === "3d"
+          ? "Vista 3D — long block"
+          : (selectedAssembly?.name ?? "Motor AP-1600");
 
   const subtitle =
-    viewMode === "procedures"
-      ? "Pratique a sequência de desmontagem/montagem com ferramentas, segurança e destaque das peças no 3D."
-      : viewMode === "3d"
-        ? "Geometria esquemática para validar explosão, seleção, rótulos e câmera. As dimensões reais entram com o catálogo e a modelagem."
-        : (selectedAssembly?.description ??
-          "Explore o long block do AP-1600: cárter, bloco, cabeçote, tampa de válvulas e os componentes que fazem o motor funcionar.");
+    viewMode === "quiz"
+      ? "Fixe o nome, a função e a montagem de cada peça com perguntas geradas do próprio catálogo."
+      : viewMode === "procedures"
+        ? "Pratique a sequência de desmontagem/montagem com ferramentas, segurança e destaque das peças no 3D."
+        : viewMode === "3d"
+          ? "Geometria esquemática para validar explosão, seleção, rótulos e câmera. As dimensões reais entram com o catálogo e a modelagem."
+          : (selectedAssembly?.description ??
+            "Explore o long block do AP-1600: cárter, bloco, cabeçote, tampa de válvulas e os componentes que fazem o motor funcionar.");
 
   return (
     <>
@@ -326,7 +332,9 @@ export default function App() {
         </div>
       </header>
 
-      <main className={`shell ${viewMode === "procedures" ? "shell--procedures" : ""}`}>
+      <main
+        className={`shell ${viewMode === "procedures" ? "shell--procedures" : ""} ${viewMode === "quiz" ? "shell--quiz" : ""}`}
+      >
         <aside className="sidebar" aria-label="Sistemas e montagens">
           <label className="sr-only" htmlFor="part-search">
             Buscar peça
@@ -402,6 +410,16 @@ export default function App() {
             >
               Procedimentos
             </button>
+            <button
+              type="button"
+              role="tab"
+              id="tab-quiz"
+              aria-selected={viewMode === "quiz"}
+              aria-controls="panel-quiz"
+              onClick={() => setViewMode("quiz")}
+            >
+              Quiz
+            </button>
           </div>
 
           <div className="breadcrumb">
@@ -410,7 +428,12 @@ export default function App() {
             </span>
             <span aria-hidden="true">/</span>
             <span>{catalog.vehicle.engine.family}</span>
-            {viewMode === "procedures" ? (
+            {viewMode === "quiz" ? (
+              <>
+                <span aria-hidden="true">/</span>
+                <strong>Quiz</strong>
+              </>
+            ) : viewMode === "procedures" ? (
               <>
                 <span aria-hidden="true">/</span>
                 <strong>Procedimentos</strong>
@@ -431,11 +454,16 @@ export default function App() {
           <h1 className="page-title">{title}</h1>
           <p className="page-subtitle">{subtitle}</p>
 
-          {viewMode === "procedures" ? (
+          {viewMode === "quiz" ? (
+            <div role="tabpanel" id="panel-quiz" aria-labelledby="tab-quiz">
+              <QuizView parts={catalog.parts} assemblies={catalog.system.assemblies} />
+            </div>
+          ) : viewMode === "procedures" ? (
             <div role="tabpanel" id="panel-procedures" aria-labelledby="tab-procedures">
               <ProceduresView
                 parts={catalog.parts}
                 procedures={catalog.procedures}
+                assemblies={catalog.system.assemblies}
                 systemName={catalog.system.name}
                 selectedPartId={selectedPartId}
                 onSelectPart={setSelectedPartId}

@@ -1284,6 +1284,334 @@ button {
   font-size: 13px;
 }
 
+/* Quiz */
+
+.shell.shell--quiz {
+  grid-template-columns: minmax(0, 1fr);
+}
+
+.shell--quiz .sidebar,
+.shell--quiz .detail {
+  display: none;
+}
+
+.quiz-shell {
+  display: grid;
+  gap: 14px;
+  max-width: 860px;
+}
+
+.quiz-intro,
+.quiz-result {
+  display: grid;
+  gap: 10px;
+  padding: 28px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  background: var(--panel);
+}
+
+.quiz-eyebrow {
+  color: var(--accent-2);
+  font-family: var(--font-mono);
+  font-size: 9px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+.quiz-intro h2,
+.quiz-result h2 {
+  margin: 0;
+  font-size: clamp(24px, 3vw, 34px);
+  letter-spacing: -0.02em;
+}
+
+.quiz-intro p,
+.quiz-result p {
+  max-width: 65ch;
+  margin: 0;
+  color: var(--muted);
+  font-size: 13px;
+  line-height: 1.6;
+}
+
+.quiz-stats {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  color: #8f8980;
+  font-family: var(--font-mono);
+  font-size: 10px;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.quiz-start {
+  justify-self: start;
+  padding: 10px 16px;
+  border: 0;
+  border-radius: 4px;
+  background: var(--accent);
+  color: #fff;
+  font-weight: 650;
+  cursor: pointer;
+}
+
+.quiz-start:hover {
+  background: #e3483c;
+}
+
+.quiz-progress {
+  height: 6px;
+  overflow: hidden;
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  background: #101010;
+}
+
+.quiz-progress span {
+  display: block;
+  height: 100%;
+  background: var(--accent);
+  transition: width 160ms ease;
+}
+
+.quiz-meta {
+  display: flex;
+  justify-content: space-between;
+  gap: 10px;
+  color: #8f8980;
+  font-family: var(--font-mono);
+  font-size: 9px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+.quiz-question {
+  margin: 0;
+  font-size: clamp(20px, 2.5vw, 28px);
+  letter-spacing: -0.01em;
+  line-height: 1.25;
+}
+
+.quiz-options {
+  display: grid;
+  gap: 8px;
+}
+
+.quiz-option {
+  padding: 12px 14px;
+  border: 1px solid var(--border-strong);
+  border-radius: 4px;
+  background: var(--panel);
+  color: var(--text);
+  font-size: 14px;
+  text-align: left;
+  cursor: pointer;
+}
+
+.quiz-option:disabled {
+  cursor: default;
+}
+
+.quiz-option:hover:not(:disabled) {
+  border-color: var(--accent-2);
+  background: var(--panel-2);
+}
+
+.quiz-option.is-correct {
+  border-color: var(--success);
+  background: rgba(110, 231, 168, 0.08);
+  color: #d8ffe9;
+}
+
+.quiz-option.is-wrong {
+  border-color: var(--danger);
+  background: rgba(240, 138, 138, 0.08);
+  color: #ffe0e0;
+}
+
+.quiz-feedback {
+  padding: 12px 14px;
+  border: 1px solid;
+  border-radius: 4px;
+  font-size: 12.5px;
+  line-height: 1.55;
+}
+
+.quiz-feedback.is-correct {
+  border-color: rgba(110, 231, 168, 0.4);
+  background: rgba(110, 231, 168, 0.06);
+  color: #c8f5dd;
+}
+
+.quiz-feedback.is-wrong {
+  border-color: rgba(240, 138, 138, 0.4);
+  background: rgba(240, 138, 138, 0.06);
+  color: #ffd6d6;
+}
+
+.quiz-nav {
+  display: flex;
+  justify-content: flex-end;
+}
+
+.quiz-next {
+  padding: 10px 16px;
+  border: 0;
+  border-radius: 4px;
+  background: var(--accent);
+  color: #fff;
+  font-weight: 650;
+  cursor: pointer;
+}
+
+.quiz-next:disabled {
+  cursor: not-allowed;
+  opacity: 0.45;
+}
+
+.quiz-result {
+  max-width: 620px;
+  justify-items: center;
+  text-align: center;
+}
+
+.quiz-result__score {
+  color: var(--accent-2);
+  font-family: var(--font-mono);
+  font-size: 56px;
+  font-weight: 800;
+  line-height: 1;
+}
+
+.quiz-result__score small {
+  color: var(--muted);
+  font-size: 18px;
+}
+
+/* Lista de peças */
+
+.procedure-parts-actions {
+  display: flex;
+  justify-content: flex-end;
+}
+
+.procedure-parts-toggle {
+  padding: 7px 10px;
+  border: 1px solid var(--border-strong);
+  border-radius: 3px;
+  background: #101010;
+  color: var(--text);
+  font-family: var(--font-mono);
+  font-size: 9px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  cursor: pointer;
+}
+
+.procedure-parts-toggle:hover {
+  border-color: var(--accent-2);
+}
+
+.procedure-parts {
+  padding: 16px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  background: var(--panel);
+}
+
+.procedure-parts__header {
+  display: flex;
+  align-items: start;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.procedure-parts__header h3 {
+  margin: 0;
+  font-size: 16px;
+}
+
+.procedure-parts__header p {
+  margin: 4px 0 0;
+  color: var(--muted);
+  font-size: 11px;
+}
+
+.procedure-parts__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.procedure-parts__actions .procedure-parts__button {
+  padding: 6px 8px;
+  border: 1px solid var(--border-strong);
+  border-radius: 3px;
+  background: #101010;
+  color: var(--text);
+  font-size: 10px;
+  cursor: pointer;
+}
+
+.procedure-parts__actions .procedure-parts__button:hover {
+  border-color: var(--accent-2);
+}
+
+.procedure-parts__table-wrap {
+  margin-top: 12px;
+  overflow-x: auto;
+}
+
+.procedure-parts table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 11.5px;
+}
+
+.procedure-parts th,
+.procedure-parts td {
+  padding: 8px;
+  border-bottom: 1px solid var(--border);
+  text-align: left;
+  vertical-align: top;
+}
+
+.procedure-parts th {
+  color: #8f8980;
+  font-family: var(--font-mono);
+  font-size: 9px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+.procedure-parts td strong {
+  display: block;
+  font-size: 12px;
+}
+
+.procedure-parts td small {
+  display: block;
+  margin-top: 3px;
+  color: var(--muted);
+  font-size: 10px;
+  line-height: 1.4;
+}
+
+.procedure-parts code {
+  color: var(--accent-2);
+  font-family: var(--font-mono);
+  font-size: 10.5px;
+  white-space: nowrap;
+}
+
+.procedure-parts__disclaimer {
+  margin: 12px 0 0;
+  color: var(--muted);
+  font-size: 10.5px;
+}
+
 /* Footer */
 
 .footer {
@@ -1320,6 +1648,23 @@ button {
 
   .shell.shell--procedures {
     grid-template-columns: 1fr;
+  }
+
+  .quiz-shell {
+    max-width: none;
+  }
+
+  .quiz-intro,
+  .quiz-result {
+    padding: 20px;
+  }
+
+  .procedure-parts__header {
+    flex-direction: column;
+  }
+
+  .procedure-parts__actions {
+    justify-content: flex-start;
   }
 
   .procedure-list {
@@ -1367,6 +1712,22 @@ button {
 @media (max-width: 520px) {
   .grid {
     grid-template-columns: 1fr;
+  }
+
+  .mode-tabs {
+    flex-wrap: wrap;
+  }
+
+  .mode-tabs button {
+    flex: 1 0 auto;
+  }
+
+  .quiz-option {
+    font-size: 13px;
+  }
+
+  .quiz-result__score {
+    font-size: 44px;
   }
 
   .procedure-nav {

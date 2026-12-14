@@ -46,6 +46,17 @@ motor-aberto:completed-procedures
 
 Ela guarda apenas os IDs dos procedimentos concluídos. Não há login, servidor ou dado pessoal. Se o storage estiver cheio ou bloqueado, o player continua funcionando sem persistir.
 
+## Lista de peças
+
+Dentro do procedimento, o botão **Lista de peças** abre uma tabela com:
+
+- nome da peça;
+- número OEM extraído do catálogo VW;
+- montagem;
+- observação de serviço.
+
+A lista pode ser copiada como texto ou baixada em CSV (`;`), pronta para levar à loja de peças. Os OEMs estão em rascunho e precisam de confirmação pela VIN/ano e pelo mecânico.
+
 ## Testes
 
 - Unitários: foco das peças, cálculo de progresso e última etapa.

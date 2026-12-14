@@ -1,9 +1,10 @@
-import type { Part, Procedure } from "@motor-aberto/schema";
+import type { Assembly, Part, Procedure } from "@motor-aberto/schema";
 import { useEffect, useMemo, useState } from "react";
 import type { CameraPreset } from "../viewer/EngineViewer";
 import LazyEngineViewer from "../viewer/LazyEngineViewer";
 import { PART_VIEW_BY_ID } from "../viewer/partViews";
 import { ViewerControls } from "../viewer/ViewerControls";
+import { buildPartsList, partsListToCsv, partsListToText } from "./partsList";
 import { getProcedureProgress, getStepFocusParts, isLastStep } from "./procedureUtils";
 
 const STORAGE_KEY = "motor-aberto:completed-procedures";
@@ -11,6 +12,7 @@ const STORAGE_KEY = "motor-aberto:completed-procedures";
 type ProceduresViewProps = {
   parts: Part[];
   procedures: Procedure[];
+  assemblies: Assembly[];
   systemName: string;
   selectedPartId: string | null;
   onSelectPart: (partId: string | null) => void;
@@ -34,6 +36,7 @@ function readCompletedIds(): string[] {
 export default function ProceduresView({
   parts,
   procedures,
+  assemblies,
   systemName,
   selectedPartId,
   onSelectPart,
@@ -46,10 +49,20 @@ export default function ProceduresView({
   const [transparent, setTransparent] = useState(false);
   const [cameraPreset, setCameraPreset] = useState<CameraPreset>("threeQuarter");
   const [completedIds, setCompletedIds] = useState<string[]>(readCompletedIds);
+  const [showParts, setShowParts] = useState(false);
+  const [partsCopied, setPartsCopied] = useState(false);
 
   const partsById = useMemo(() => new Map(parts.map((part) => [part.id, part])), [parts]);
+  const assemblyById = useMemo(
+    () => new Map(assemblies.map((assembly) => [assembly.id, assembly])),
+    [assemblies],
+  );
   const procedure = procedures.find((candidate) => candidate.id === procedureId) ?? null;
   const step = procedure?.steps[stepIndex];
+  const procedureParts = useMemo(
+    () => (procedure ? buildPartsList(procedure, partsById, assemblyById) : []),
+    [procedure, partsById, assemblyById],
+  );
 
   useEffect(() => {
     try {
@@ -99,6 +112,8 @@ export default function ProceduresView({
     setShowLabels(true);
     setTransparent(false);
     setCameraPreset("threeQuarter");
+    setShowParts(false);
+    setPartsCopied(false);
 
     const firstPartId = next.partIds[0];
     if (firstPartId) {
@@ -135,6 +150,8 @@ export default function ProceduresView({
     setShowLabels(true);
     setTransparent(false);
     setCameraPreset("threeQuarter");
+    setShowParts(false);
+    setPartsCopied(false);
 
     const firstPartId = procedure?.partIds[0];
     if (firstPartId) {
@@ -146,6 +163,38 @@ export default function ProceduresView({
     setProcedureId(null);
     setStepIndex(0);
     setCompleted(false);
+    setShowParts(false);
+    setPartsCopied(false);
+  };
+
+  const copyParts = async () => {
+    if (!procedure) {
+      return;
+    }
+
+    try {
+      await navigator.clipboard.writeText(partsListToText(procedure, procedureParts));
+      setPartsCopied(true);
+      window.setTimeout(() => setPartsCopied(false), 2000);
+    } catch {
+      setPartsCopied(false);
+    }
+  };
+
+  const downloadPartsCsv = () => {
+    if (!procedure) {
+      return;
+    }
+
+    const blob = new Blob([partsListToCsv(procedureParts)], {
+      type: "text/csv;charset=utf-8",
+    });
+    const url = URL.createObjectURL(blob);
+    const link = document.createElement("a");
+    link.href = url;
+    link.download = `${procedure.slug}-pecas.csv`;
+    link.click();
+    URL.revokeObjectURL(url);
   };
 
   const resetViewer = () => {
@@ -373,6 +422,71 @@ export default function ProceduresView({
           </div>
         </section>
       </div>
+
+      <div className="procedure-parts-actions">
+        <button
+          type="button"
+          className="procedure-parts-toggle"
+          data-testid="procedure-parts-toggle"
+          aria-expanded={showParts}
+          aria-controls="procedure-parts"
+          onClick={() => setShowParts((current) => !current)}
+        >
+          {showParts ? "Ocultar lista de peças" : "Lista de peças"}
+        </button>
+      </div>
+
+      {showParts ? (
+        <section className="procedure-parts" id="procedure-parts" data-testid="procedure-parts">
+          <div className="procedure-parts__header">
+            <div>
+              <h3>Lista de peças</h3>
+              <p>
+                {procedureParts.length} {procedureParts.length === 1 ? "item" : "itens"} · OEM
+                extraído do catálogo VW
+              </p>
+            </div>
+            <div className="procedure-parts__actions">
+              <button type="button" className="procedure-parts__button" onClick={copyParts}>
+                {partsCopied ? "Copiado" : "Copiar lista"}
+              </button>
+              <button type="button" className="procedure-parts__button" onClick={downloadPartsCsv}>
+                Baixar CSV
+              </button>
+            </div>
+          </div>
+
+          <div className="procedure-parts__table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Peça</th>
+                  <th>OEM</th>
+                  <th>Montagem</th>
+                </tr>
+              </thead>
+              <tbody>
+                {procedureParts.map((row) => (
+                  <tr key={row.part.id}>
+                    <td>
+                      <strong>{row.part.name}</strong>
+                      {row.note ? <small>{row.note}</small> : null}
+                    </td>
+                    <td>
+                      <code>{row.oem}</code>
+                    </td>
+                    <td>{row.assemblyName}</td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+
+          <p className="procedure-parts__disclaimer">
+            OEMs em rascunho. Confirmar pela VIN/ano e com o mecânico antes de comprar.
+          </p>
+        </section>
+      ) : null}
 
       <div className="procedure-nav">
         <button

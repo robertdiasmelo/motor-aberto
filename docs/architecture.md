@@ -15,7 +15,8 @@ content/ (JSON versionado)
    └─ apps/web (React + Vite)
          ├─ catálogo
          ├─ viewer 3D (placeholder, lazy)
-         └─ procedimentos guiados
+         ├─ procedimentos guiados + lista de peças
+         └─ quiz de identificação
 ```
 
 O conteúdo é a fonte da verdade. O app não tem dados hardcoded: ele importa o JSON, valida com Zod e renderiza. Se o conteúdo estiver inválido, o build falha.
@@ -75,6 +76,14 @@ Unity/Unreal entram apenas se um dia precisarmos de física real de montagem ou 
 - Peças internas ativam a transparência automaticamente.
 - O progresso é salvo em `localStorage`; não há backend nem dado pessoal.
 - Os procedimentos atuais são rascunhos e serão revisados pelo mecânico.
+
+## Quiz e lista de peças
+
+- O quiz é gerado do catálogo (`apps/web/src/quiz/quiz.ts`), com seed para testes determinísticos.
+- Tipos: função → peça, peça → montagem, apelido → peça e “qual não pertence”.
+- O melhor resultado fica em `localStorage` (`motor-aberto:quiz-best`).
+- A lista de peças do procedimento usa os OEMs do catálogo, copia texto e gera CSV.
+- A busca do catálogo é normalizada (sem acento/caixa) por `apps/web/src/search.ts`.
 
 ## Testes
 

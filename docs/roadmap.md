@@ -53,9 +53,10 @@
 - [x] Player guiado com etapas, ferramentas, segurança, progresso e conclusão.
 - [x] Destaque das peças da etapa no 3D.
 - [x] Progresso salvo no navegador.
+- [x] Lista de peças por procedimento com OEM, cópia e CSV.
+- [x] Quiz de identificação com 10 perguntas geradas do catálogo.
 - [ ] Validação de ordem / modo desafio.
-- [ ] Quiz por peça/sistema.
-- [ ] Torques e números OEM reais após a revisão do mecânico.
+- [ ] Torques e números OEM revisados pelo mecânico.
 
 **Critério de aceite:** 80% de acerto em um quiz de 20 perguntas e execução correta de 3 procedimentos.
 
