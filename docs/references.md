@@ -6,19 +6,49 @@ Catálogos, manuais e links úteis para o Gol CLi 1.6 1995 (G2/AB9, AP-1600, có
 
 ## Catálogos de peças Gol G2
 
-| Fonte                  | Formato           | Preço | Cobertura                                                                                   | Prós                                                             | Contras                                           | Status                            |
-| ---------------------- | ----------------- | ----- | ------------------------------------------------------------------------------------------- | ---------------------------------------------------------------- | ------------------------------------------------- | --------------------------------- |
-| **Catálogo & Serviço** | PDF 1.832 páginas | R$ 40 | Gol/Saveiro G2 1994–2002; AP 8V; CFI; grupos 103, 105, 109, 121, 133, 141, 253              | Declara **PDF pesquisável**, lista os grupos, “sem marca d’água” | Mais caro; menos páginas                          | A adquirir                        |
-| **BrunoManuais**       | PDF 2.120 páginas | R$ 21 | Gol/Saveiro G2 1994–2002; vista explodida, ordem de montagem, código, descrição, uso e data | Mais páginas; mais barato                                        | Não informa se é pesquisável; sem elétrica/torque | A adquirir (primeira opção)       |
-| **Manual de Mecânica** | PDF 2.120 páginas | R$ 21 | Mesma descrição e mesma imagem do BrunoManuais                                              | Mais barato                                                      | Provavelmente o **mesmo arquivo**                 | Não comprar se já comprar o Bruno |
+| Fonte                  | Formato           | Preço | Cobertura                                                                                                                          | Prós                                                      | Contras                                           | Status        |
+| ---------------------- | ----------------- | ----- | ---------------------------------------------------------------------------------------------------------------------------------- | --------------------------------------------------------- | ------------------------------------------------- | ------------- |
+| **Catálogo & Serviço** | PDF 1.832 páginas | R$ 40 | Gol/Saveiro G2 1994–2002; AP 8V; CFI; grupos 103-10, 103-50, 105-10, 107-10, 109-10, 115-10, 121-10, 133-41/133-60, 199-10, 253-60 | **PDF pesquisável**, grupos completos, “sem marca d’água” | Mais caro; menos páginas                          | **Adquirido** |
+| **BrunoManuais**       | PDF 2.120 páginas | R$ 21 | Gol/Saveiro G2 1994–2002; vista explodida, ordem de montagem, código, descrição, uso e data                                        | Mais páginas; mais barato                                 | Não informa se é pesquisável; sem elétrica/torque | Não adquirido |
+| **Manual de Mecânica** | PDF 2.120 páginas | R$ 21 | Mesma descrição e mesma imagem do BrunoManuais                                                                                     | Mais barato                                               | Provavelmente o **mesmo arquivo**                 | Não adquirido |
 
-**Recomendação:** comprar **BrunoManuais (R$ 21)** primeiro e testar:
+**Situação:** o **Catálogo & Serviço (1.832 páginas)** foi comprado e está em `manual/` (ignorado pelo Git). Ele é pesquisável e cobre os grupos AP que precisamos. Os outros dois não são necessários.
 
-1. O PDF é pesquisável por número de peça?
-2. Os grupos 103-00, 103-40/50, 105-01, 109-01, 121-10 e 133-50 estão completos?
-3. As pranchas estão legíveis e sem cortes?
+**O que foi extraído:** números OEM do grupo AP, usando a aplicação **GOL 2 PORTAS 505 (1994–1996)** como referência. Tudo entra como rascunho até a validação pela VIN/ano e pelo mecânico.
 
-Se a resposta for “não” para 1 ou 2, comprar o **Catálogo & Serviço (R$ 40)**, que declara PDF pesquisável e lista os grupos. Não comprar os dois de 2.120 páginas (Bruno e Manual de Mecânica) — é o mesmo produto.
+## Números OEM extraídos do catálogo (rascunho)
+
+Aplicação de referência: **GOL 2 PORTAS 505 (1994–1996)**. Confirmar pela VIN/ano e com o mecânico antes de comprar.
+
+| Peça                     | OEM no catálogo                                                                        | Grupo  |
+| ------------------------ | -------------------------------------------------------------------------------------- | ------ |
+| Bloco do motor           | `027 103 011 12` (marcação 11 azul / 22 rosa)                                          | 103-10 |
+| Cárter                   | `048 103 601 1`                                                                        | 103-10 |
+| Junta do cárter          | `026 103 609 2` / `041 103 609` (por data)                                             | 103-10 |
+| Cabeçote                 | `026 103 351 10`                                                                       | 103-50 |
+| Junta do cabeçote        | `026 103 383 3` (alt. `026 103 383 1`; metálica `050 103 383 A`)                       | 103-50 |
+| Parafusos do cabeçote    | `049 103 385 A` / `049 103 385 3` (por data)                                           | 103-50 |
+| Tampa de válvulas        | `026 103 469 26` / `027 103 469 B`                                                     | 103-50 |
+| Junta da tampa           | `026 103 483 1` / `026 103 483 2` (por data)                                           | 103-50 |
+| Comando de válvulas      | `026 109 101 12` (USI)                                                                 | 109-10 |
+| Correia dentada          | `026 109 119 D` (cancelada; ver equivalente)                                           | 109-10 |
+| Tensor                   | `026 109 243 E`                                                                        | 109-10 |
+| Virabrequim              | `026 105 101 3`                                                                        | 105-10 |
+| Pistão                   | `026 107 103 12` (11/22; 81,00 STD; x4)                                                | 107-10 |
+| Biela                    | `026 105 401 B`                                                                        | 105-10 |
+| Bomba de óleo            | `026 115 105 A`                                                                        | 115-10 |
+| Filtro de óleo           | `026 115 561 3`                                                                        | 115-10 |
+| Vareta de óleo           | `026 115 611 4`                                                                        | 115-10 |
+| Bomba d'água             | `026 121 035` + `026 121 005 Q` (carcaça + tampa)                                      | 121-10 |
+| Coletor de admissão      | `026 129 711 16`                                                                       | 133-41 |
+| Corpo de borboleta / CFI | `026 133 063 43` (base) + `026 198 065 2` (unidade injetora) + `026 133 065 5` (tampa) | 133-60 |
+| Coletor de escape        | `026 129 587 13` / `026 129 587 16` (por data)                                         | 133-41 |
+| Coxim do motor           | `377 199 381 E` (LE) / `377 199 382 E` (LD)                                            | 199-10 |
+| Volante do motor         | `ZBA 105 269 D` / `026 105 269 2`                                                      | 105-10 |
+| Bujão do cárter          | Confirmar (catálogo lista `N 908 560 01` para outras aplicações)                       | 103-10 |
+| Válvulas                 | Confirmar medida/versão no cabeçote                                                    | 103-50 |
+
+Os OEMs estão registrados em `content/vehicles/gol-1995-cli-16/parts/engine.json`, com o grupo e as ressalvas em `serviceNotes`.
 
 ## Catálogos online gratuitos
 

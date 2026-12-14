@@ -41,8 +41,8 @@
     "title": "Catálogo de Peças Volkswagen Gol G2 (1994-2002) — 1.832 páginas",
     "url": "https://catalogoeservico.com.br/products/catalogo-pecas-vw-gol-g2-mi-cl-gl-gls-gti-plus-1994-2002",
     "accessedAt": "2026-12-14",
-    "license": "Referência privada; não redistribuir. Verificar autorização do vendedor.",
-    "notes": "R$ 40. PDF pesquisável em português, catálogo conjunto Gol/Saveiro. Grupos úteis: 103-00 (bloco/cárter), 103-40/50 (cabeçote AP 8V), 105-01 (virabrequim/volante/bielas), 109-01 (comando/distribuição), 121-10 (bomba d'água/arrefecimento), 133-50 (injeção CFI/corpo de borboleta), 141-10 (embreagem), 253-50 (escape). A adquirir."
+    "license": "Referência privada; não redistribuir. PDF adquirido em 14/12/2026; armazenado localmente em manual/ (ignorado pelo Git).",
+    "notes": "1.832 páginas, PDF pesquisável em português, catálogo conjunto Gol/Saveiro. Grupos AP usados: 103-10 (bloco/cárter), 103-50 (cabeçote AP 8V), 105-10 (virabrequim/volante/bielas), 107-10 (pistões), 109-10 (comando/distribuição), 115-10 (bomba/filtro/vareta), 121-10 (bomba d'água), 133-41/133-60 (coletor e injeção CFI), 199-10 (coxins), 253-60 (escape). Aplicação de referência: GOL 2 PORTAS 505 (1994-1996), a confirmar pela VIN."
   },
   {
     "id": "catalogo-pecas-gol-g2-brunomanuais",
@@ -51,7 +51,7 @@
     "url": "https://brunomanuais.com.br/produtos/catalogo-pecas-volkswagen-gol-e-saveiro-g2-1994-2002/",
     "accessedAt": "2026-12-14",
     "license": "Referência privada; não redistribuir. Verificar autorização do vendedor.",
-    "notes": "R$ 21. PDF ilustrado com vista explodida, ordem de montagem, código de fábrica, descrição, uso e data. Não inclui esquemas elétricos nem torques. Não informa se é pesquisável. Mesmo produto vendido pela Manual de Mecânica (imagem idêntica); comprar apenas um dos dois. A adquirir."
+    "notes": "R$ 21. Não adquirido — foi comprado o Catálogo & Serviço de 1.832 páginas. Mesmo produto vendido pela Manual de Mecânica; não é necessário comprar."
   },
   {
     "id": "catalogo-pecas-gol-g2-manualdemecanica",
@@ -60,7 +60,7 @@
     "url": "https://manualdemecanica.com.br/produtos/catalogo-pecas-volkswagen-gol-e-saveiro-g2-1994-2002/",
     "accessedAt": "2026-12-14",
     "license": "Referência privada; não redistribuir. Verificar autorização do vendedor.",
-    "notes": "R$ 21. Descrição idêntica à BrunoManuais e mesma imagem de produto; provavelmente o mesmo arquivo. Comprar apenas um dos dois. Não inclui esquemas elétricos nem torques. A adquirir."
+    "notes": "R$ 21. Não adquirido — foi comprado o Catálogo & Serviço de 1.832 páginas. Descrição e imagem idênticas à BrunoManuais; provavelmente o mesmo arquivo."
   },
   {
     "id": "catweb-ms-motorservice",

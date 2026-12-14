@@ -20,7 +20,7 @@ Aprender mecânica é caro e arriscado: ferramentas, espaço, medo de quebrar a 
 
 ## O que já está no repositório
 
-- **25 peças** do motor AP-1600, organizadas em **12 montagens** e **1 sistema**.
+- **25 peças** do motor AP-1600, organizadas em **12 montagens** e **1 sistema**, com **números OEM extraídos do catálogo VW** (em revisão).
 - **2 procedimentos** guiados em rascunho: junta da tampa de válvulas e junta do cárter.
 - **Player de procedimentos** com etapas, ferramentas, segurança, progresso, destaque das peças no 3D e conclusão salva no navegador.
 - **Vista 3D explodida** com geometria placeholder: 25 peças mapeadas, slider de explosão, rótulos, seleção, transparência para ver internos e 4 câmeras.

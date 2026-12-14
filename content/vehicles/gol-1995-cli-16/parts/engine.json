@@ -10,14 +10,20 @@
     "location": "Centro do compartimento do motor, abaixo do cabeçote e acima do cárter.",
     "material": "Ferro fundido",
     "serviceNotes": [
-      "Peça estrutural: retífica e inspeção de trincas exigem oficina especializada."
+      "Peça estrutural: retífica e inspeção de trincas exigem oficina especializada.",
+      "Catálogo VW Gol G2, grupo 103-10; aplicação GOL 2 PORTAS 505 (1994-1996). Acabamento 11 (azul) ou 22 (rosa); confirmar a marcação no bloco.",
+      "Número OEM conforme catálogo; confirmar pela VIN/ano com o mecânico."
     ],
     "warnings": ["Não apoie o motor no bloco sem proteção; a peça pode trincar ou deformar."],
     "difficulty": 5,
-    "sources": [],
-    "review": { "status": "draft", "notes": "Aguardando revisão do mecânico parceiro." },
+    "sources": ["catalogo-pecas-gol-g2-catalogoeservico"],
+    "review": {
+      "status": "draft",
+      "notes": "Aguardando revisão do mecânico parceiro."
+    },
     "confidence": "medium",
-    "tags": ["bloco", "estrutura"]
+    "tags": ["bloco", "estrutura"],
+    "oemNumbers": ["027 103 011 12"]
   },
   {
     "id": "part.engine.crankcase",
@@ -31,15 +37,20 @@
     "material": "Aço estampado",
     "serviceNotes": [
       "A junta e o bujão devem ser inspecionados a cada troca de óleo.",
-      "Torque dos parafusos e do bujão: confirmar no manual."
+      "Torque dos parafusos e do bujão: confirmar no manual.",
+      "Catálogo 103-10; aplicação 505/504/521/522/528/529. Confirmar pela VIN."
     ],
     "tools": ["chave 10 mm", "chave 13 mm", "torquímetro"],
     "warnings": ["Não solte o bujão com o óleo quente.", "Descarte o óleo em local autorizado."],
     "difficulty": 2,
-    "sources": [],
-    "review": { "status": "draft", "notes": "Aguardando revisão do mecânico parceiro." },
+    "sources": ["catalogo-pecas-gol-g2-catalogoeservico"],
+    "review": {
+      "status": "draft",
+      "notes": "Aguardando revisão do mecânico parceiro."
+    },
     "confidence": "medium",
-    "tags": ["lubrificação", "bloco"]
+    "tags": ["lubrificação", "bloco"],
+    "oemNumbers": ["048 103 601 1"]
   },
   {
     "id": "part.engine.crankcase-plug",
@@ -53,15 +64,20 @@
     "material": "Aço",
     "serviceNotes": [
       "Usa arruela de vedação; troque a arruela a cada drenagem.",
-      "Torque: confirmar no manual."
+      "Torque: confirmar no manual.",
+      "O catálogo 103-10 lista N 908 560 01 (M14x1,5) para 540/541/... e 112; a aplicação 505 não está explícita. Confirmar a rosca/peça antes de comprar."
     ],
     "tools": ["chave sextavada conforme a medida", "torquímetro"],
     "warnings": ["Óleo quente pode queimar.", "Não aperte demais para não espanar a rosca."],
     "difficulty": 1,
-    "sources": [],
-    "review": { "status": "draft", "notes": "Aguardando revisão do mecânico parceiro." },
+    "sources": ["catalogo-pecas-gol-g2-catalogoeservico"],
+    "review": {
+      "status": "draft",
+      "notes": "Aguardando revisão do mecânico parceiro."
+    },
     "confidence": "medium",
-    "tags": ["lubrificação", "cárter"]
+    "tags": ["lubrificação", "cárter"],
+    "oemNumbers": []
   },
   {
     "id": "part.engine.crankcase-gasket",
@@ -74,15 +90,21 @@
     "location": "Entre o cárter e a parte inferior do bloco.",
     "serviceNotes": [
       "Limpe as superfícies antes de instalar.",
-      "Alguns motores usam vedante além da junta; confirmar no manual."
+      "Alguns motores usam vedante além da junta; confirmar no manual.",
+      "026 103 609 2: aplicação 505/522/529 a partir de 26/02/96.",
+      "041 103 609: 521/522 até 25/02/96. Confirmar a data de produção da unidade."
     ],
     "tools": ["espátula", "limpa juntas", "torquímetro"],
     "warnings": ["Não use excesso de vedante: o excesso pode obstruir a bomba de óleo."],
     "difficulty": 3,
-    "sources": [],
-    "review": { "status": "draft", "notes": "Aguardando revisão do mecânico parceiro." },
+    "sources": ["catalogo-pecas-gol-g2-catalogoeservico"],
+    "review": {
+      "status": "draft",
+      "notes": "Aguardando revisão do mecânico parceiro."
+    },
     "confidence": "medium",
-    "tags": ["lubrificação", "vedação"]
+    "tags": ["lubrificação", "vedação"],
+    "oemNumbers": ["026 103 609 2", "041 103 609"]
   },
   {
     "id": "part.engine.cylinder-head",
@@ -94,13 +116,20 @@
     "function": "Fica sobre o bloco e contém as câmaras de combustão, válvulas, comando e dutos de admissão e escape.",
     "location": "Topo do bloco, abaixo da tampa de válvulas.",
     "material": "Alumínio",
-    "serviceNotes": ["Peça de precisão; retífica e troca de guias exigem oficina especializada."],
+    "serviceNotes": [
+      "Peça de precisão; retífica e troca de guias exigem oficina especializada.",
+      "Catálogo 103-50 (Cabeçote AP 8V); aplicação 505/504/521/522 (1994-1996)."
+    ],
     "warnings": ["Não remova com o motor quente.", "Siga a sequência de aperto do manual."],
     "difficulty": 5,
-    "sources": [],
-    "review": { "status": "draft", "notes": "Aguardando revisão do mecânico parceiro." },
+    "sources": ["catalogo-pecas-gol-g2-catalogoeservico"],
+    "review": {
+      "status": "draft",
+      "notes": "Aguardando revisão do mecânico parceiro."
+    },
     "confidence": "medium",
-    "tags": ["cabeçote", "estrutura"]
+    "tags": ["cabeçote", "estrutura"],
+    "oemNumbers": ["026 103 351 10"]
   },
   {
     "id": "part.engine.head-gasket",
@@ -113,14 +142,20 @@
     "location": "Entre o bloco e o cabeçote.",
     "serviceNotes": [
       "Substituir sempre que o cabeçote for removido.",
-      "Torque e sequência: confirmar no manual."
+      "Torque e sequência: confirmar no manual.",
+      "026 103 383 3: aplicação 505 até 30/09/96; 026 103 383 1 é alternativa.",
+      "050 103 383 A é a versão metálica. Confirmar a versão correta."
     ],
     "warnings": ["Superaquecimento pode danificar a junta e empenar o cabeçote."],
     "difficulty": 5,
-    "sources": [],
-    "review": { "status": "draft", "notes": "Aguardando revisão do mecânico parceiro." },
+    "sources": ["catalogo-pecas-gol-g2-catalogoeservico"],
+    "review": {
+      "status": "draft",
+      "notes": "Aguardando revisão do mecânico parceiro."
+    },
     "confidence": "medium",
-    "tags": ["cabeçote", "vedação"]
+    "tags": ["cabeçote", "vedação"],
+    "oemNumbers": ["026 103 383 3", "026 103 383 1", "050 103 383 A"]
   },
   {
     "id": "part.engine.head-bolts",
@@ -134,14 +169,20 @@
     "material": "Aço",
     "serviceNotes": [
       "Muitos são parafusos de torque (stretch) e podem ser de uso único.",
-      "Sequência e torque: confirmar no manual."
+      "Sequência e torque: confirmar no manual.",
+      "049 103 385 A: 10 parafusos até 30/04/95. 049 103 385 3: a partir de 01/05/95.",
+      "São parafusos de torque; confirmar reutilização e sequência no manual."
     ],
     "warnings": ["Não reutilize parafuso de torque sem confirmar a especificação."],
     "difficulty": 5,
-    "sources": [],
-    "review": { "status": "draft", "notes": "Aguardando revisão do mecânico parceiro." },
+    "sources": ["catalogo-pecas-gol-g2-catalogoeservico"],
+    "review": {
+      "status": "draft",
+      "notes": "Aguardando revisão do mecânico parceiro."
+    },
     "confidence": "medium",
-    "tags": ["cabeçote", "fixação"]
+    "tags": ["cabeçote", "fixação"],
+    "oemNumbers": ["049 103 385 A", "049 103 385 3"]
   },
   {
     "id": "part.engine.valve-cover",
@@ -153,14 +194,22 @@
     "function": "Cobre o topo do cabeçote, protege o comando e os balancins e retém o óleo.",
     "location": "Topo do cabeçote.",
     "material": "Alumínio",
-    "serviceNotes": ["A vedação é feita pela junta da tampa.", "Torque: confirmar no manual."],
+    "serviceNotes": [
+      "A vedação é feita pela junta da tampa.",
+      "Torque: confirmar no manual.",
+      "026 103 469 26 (CTR): aplicação 505/522/529. 027 103 469 B: 505+MMX. Confirmar a versão."
+    ],
     "tools": ["chave 10 mm", "torquímetro"],
     "warnings": ["Não aperte demais: a tampa pode deformar e vazar."],
     "difficulty": 1,
-    "sources": [],
-    "review": { "status": "draft", "notes": "Material a confirmar pelo mecânico." },
+    "sources": ["catalogo-pecas-gol-g2-catalogoeservico"],
+    "review": {
+      "status": "draft",
+      "notes": "Material a confirmar pelo mecânico."
+    },
     "confidence": "low",
-    "tags": ["cabeçote", "vedação"]
+    "tags": ["cabeçote", "vedação"],
+    "oemNumbers": ["026 103 469 26", "027 103 469 B"]
   },
   {
     "id": "part.engine.valve-cover-gasket",
@@ -174,15 +223,20 @@
     "material": "Borracha",
     "serviceNotes": [
       "Troque se estiver ressecada, rígida ou vazando.",
-      "Limpe a canaleta antes de instalar."
+      "Limpe a canaleta antes de instalar.",
+      "026 103 483 1: 505/528/529 até 05/02/96. 026 103 483 2: 505/522/529 a partir de 06/02/96. Confirmar a data."
     ],
     "tools": ["chave 10 mm", "pano limpo", "limpa juntas"],
     "warnings": ["Vazamento de óleo pode atingir o coletor de escape e causar fumaça."],
     "difficulty": 1,
-    "sources": [],
-    "review": { "status": "draft", "notes": "Aguardando revisão do mecânico parceiro." },
+    "sources": ["catalogo-pecas-gol-g2-catalogoeservico"],
+    "review": {
+      "status": "draft",
+      "notes": "Aguardando revisão do mecânico parceiro."
+    },
     "confidence": "medium",
-    "tags": ["cabeçote", "vedação"]
+    "tags": ["cabeçote", "vedação"],
+    "oemNumbers": ["026 103 483 1", "026 103 483 2"]
   },
   {
     "id": "part.engine.camshaft",
@@ -194,13 +248,20 @@
     "function": "Abre e fecha as válvulas no tempo correto, sincronizado com o virabrequim pela correia dentada.",
     "location": "Dentro do cabeçote, sob a tampa de válvulas.",
     "material": "Ferro fundido",
-    "serviceNotes": ["A sincronização com o virabrequim é crítica; siga as marcas do manual."],
+    "serviceNotes": [
+      "A sincronização com o virabrequim é crítica; siga as marcas do manual.",
+      "Catálogo 109-10; aplicação 505. O sufixo USI indica comando usinado/processado."
+    ],
     "warnings": ["Nunca gire o comando com a correia fora do ponto sem seguir o procedimento."],
     "difficulty": 5,
-    "sources": [],
-    "review": { "status": "draft", "notes": "Aguardando revisão do mecânico parceiro." },
+    "sources": ["catalogo-pecas-gol-g2-catalogoeservico"],
+    "review": {
+      "status": "draft",
+      "notes": "Aguardando revisão do mecânico parceiro."
+    },
     "confidence": "medium",
-    "tags": ["cabeçote", "distribuição"]
+    "tags": ["cabeçote", "distribuição"],
+    "oemNumbers": ["026 109 101 12"]
   },
   {
     "id": "part.engine.valves",
@@ -213,14 +274,19 @@
     "location": "No cabeçote, acima dos cilindros.",
     "material": "Aço",
     "serviceNotes": [
-      "Folga, altura e vedação dependem do conjunto do cabeçote; serviço de precisão."
+      "Folga, altura e vedação dependem do conjunto do cabeçote; serviço de precisão.",
+      "O catálogo lista válvulas de admissão e escape, mas não há um número único para o conjunto. Confirmar medida (7 mm) e grupo 103-50/109-10 com o mecânico."
     ],
     "warnings": ["Válvula desregulada pode queimar ou causar perda de compressão."],
     "difficulty": 5,
-    "sources": [],
-    "review": { "status": "draft", "notes": "Aguardando revisão do mecânico parceiro." },
+    "sources": ["catalogo-pecas-gol-g2-catalogoeservico"],
+    "review": {
+      "status": "draft",
+      "notes": "Aguardando revisão do mecânico parceiro."
+    },
     "confidence": "medium",
-    "tags": ["cabeçote", "distribuição"]
+    "tags": ["cabeçote", "distribuição"],
+    "oemNumbers": []
   },
   {
     "id": "part.engine.timing-belt",
@@ -234,15 +300,20 @@
     "material": "Borracha com cordonéis",
     "serviceNotes": [
       "Troca por tempo ou quilometragem; se romper, pode danificar válvulas e pistões.",
-      "Troque o tensor junto."
+      "Troque o tensor junto.",
+      "Catálogo 109-10; aplicação 505/529 até 30/09/96. Peça marcada como cancelada sem estoque; verificar equivalente atual."
     ],
     "tools": ["chave para polias", "ferramenta de sincronização", "torquímetro"],
     "warnings": ["Correia fora do ponto pode causar danos graves."],
     "difficulty": 5,
-    "sources": [],
-    "review": { "status": "draft", "notes": "Intervalo e especificação a confirmar no manual." },
+    "sources": ["catalogo-pecas-gol-g2-catalogoeservico"],
+    "review": {
+      "status": "draft",
+      "notes": "Intervalo e especificação a confirmar no manual."
+    },
     "confidence": "medium",
-    "tags": ["distribuição", "manutenção"]
+    "tags": ["distribuição", "manutenção"],
+    "oemNumbers": ["026 109 119 D"]
   },
   {
     "id": "part.engine.timing-tensioner",
@@ -254,13 +325,20 @@
     "function": "Mantém a tensão correta da correia dentada.",
     "location": "Próximo à correia dentada, na parte frontal do motor.",
     "material": "Aço",
-    "serviceNotes": ["Substituir junto com a correia."],
+    "serviceNotes": [
+      "Substituir junto com a correia.",
+      "Catálogo 109-10; rolo tensor com aplicação 505/529 (1994-1996)."
+    ],
     "warnings": ["Tensão errada acelera o desgaste e pode fazer a correia pular."],
     "difficulty": 5,
-    "sources": [],
-    "review": { "status": "draft", "notes": "Aguardando revisão do mecânico parceiro." },
+    "sources": ["catalogo-pecas-gol-g2-catalogoeservico"],
+    "review": {
+      "status": "draft",
+      "notes": "Aguardando revisão do mecânico parceiro."
+    },
     "confidence": "medium",
-    "tags": ["distribuição", "manutenção"]
+    "tags": ["distribuição", "manutenção"],
+    "oemNumbers": ["026 109 243 E"]
   },
   {
     "id": "part.engine.crankshaft",
@@ -272,13 +350,20 @@
     "function": "Converte o movimento linear dos pistões em rotação e transmite o torque ao volante.",
     "location": "Parte inferior do bloco, dentro do cárter.",
     "material": "Aço",
-    "serviceNotes": ["Balanceamento, medida de moentes e bronzinas exigem oficina especializada."],
+    "serviceNotes": [
+      "Balanceamento, medida de moentes e bronzinas exigem oficina especializada.",
+      "Catálogo 105-10; aplicação 505 (1994-1996)."
+    ],
     "warnings": ["Não gire o motor sem óleo."],
     "difficulty": 5,
-    "sources": [],
-    "review": { "status": "draft", "notes": "Aguardando revisão do mecânico parceiro." },
+    "sources": ["catalogo-pecas-gol-g2-catalogoeservico"],
+    "review": {
+      "status": "draft",
+      "notes": "Aguardando revisão do mecânico parceiro."
+    },
     "confidence": "medium",
-    "tags": ["internos", "bloco"]
+    "tags": ["internos", "bloco"],
+    "oemNumbers": ["026 105 101 3"]
   },
   {
     "id": "part.engine.piston",
@@ -290,13 +375,21 @@
     "function": "Recebe a pressão da combustão e transmite a força à biela.",
     "location": "Dentro de cada cilindro.",
     "material": "Liga de alumínio",
-    "serviceNotes": ["Medir desgaste, folga e anéis antes de reutilizar."],
+    "serviceNotes": [
+      "Medir desgaste, folga e anéis antes de reutilizar.",
+      "Catálogo 107-10; aplicação 505; 81,00 mm STD; quantidade 4.",
+      "Acabamento 11 (azul) ou 22 (rosa); confirmar a marcação no bloco."
+    ],
     "warnings": ["Pistão danificado pode riscar o cilindro."],
     "difficulty": 5,
-    "sources": [],
-    "review": { "status": "draft", "notes": "Aguardando revisão do mecânico parceiro." },
+    "sources": ["catalogo-pecas-gol-g2-catalogoeservico"],
+    "review": {
+      "status": "draft",
+      "notes": "Aguardando revisão do mecânico parceiro."
+    },
     "confidence": "medium",
-    "tags": ["internos", "bloco"]
+    "tags": ["internos", "bloco"],
+    "oemNumbers": ["026 107 103 12"]
   },
   {
     "id": "part.engine.connecting-rod",
@@ -308,13 +401,20 @@
     "function": "Liga o pistão ao virabrequim, transmitindo a força da combustão.",
     "location": "Dentro do bloco, entre o pistão e o virabrequim.",
     "material": "Aço forjado",
-    "serviceNotes": ["Bronzinas e parafusos devem ser avaliados por especialista."],
+    "serviceNotes": [
+      "Bronzinas e parafusos devem ser avaliados por especialista.",
+      "Catálogo 105-10; aplicação 505/529; quantidade 4."
+    ],
     "warnings": ["Folga excessiva pode causar batida e danificar o virabrequim."],
     "difficulty": 5,
-    "sources": [],
-    "review": { "status": "draft", "notes": "Aguardando revisão do mecânico parceiro." },
+    "sources": ["catalogo-pecas-gol-g2-catalogoeservico"],
+    "review": {
+      "status": "draft",
+      "notes": "Aguardando revisão do mecânico parceiro."
+    },
     "confidence": "medium",
-    "tags": ["internos", "bloco"]
+    "tags": ["internos", "bloco"],
+    "oemNumbers": ["026 105 401 B"]
   },
   {
     "id": "part.engine.oil-pump",
@@ -326,13 +426,20 @@
     "function": "Pressuriza e circula o óleo para lubrificar e resfriar as partes móveis do motor.",
     "location": "Parte inferior do motor, próxima ao cárter.",
     "material": "Alumínio e ferro",
-    "serviceNotes": ["A pressão deve ser medida com manômetro; especificação no manual."],
+    "serviceNotes": [
+      "A pressão deve ser medida com manômetro; especificação no manual.",
+      "Catálogo 115-10; aplicação 505/529."
+    ],
     "warnings": ["Nunca ligue o motor sem óleo ou com o pescador obstruído."],
     "difficulty": 4,
-    "sources": [],
-    "review": { "status": "draft", "notes": "Aguardando revisão do mecânico parceiro." },
+    "sources": ["catalogo-pecas-gol-g2-catalogoeservico"],
+    "review": {
+      "status": "draft",
+      "notes": "Aguardando revisão do mecânico parceiro."
+    },
     "confidence": "medium",
-    "tags": ["lubrificação"]
+    "tags": ["lubrificação"],
+    "oemNumbers": ["026 115 105 A"]
   },
   {
     "id": "part.engine.oil-filter",
@@ -346,15 +453,20 @@
     "material": "Aço e papel filtrante",
     "serviceNotes": [
       "Trocar a cada troca de óleo.",
-      "Lubrifique a vedação do filtro antes de instalar."
+      "Lubrifique a vedação do filtro antes de instalar.",
+      "Catálogo 115-10; aplicação 505/529 até 29/04/96. Verificar equivalente atual."
     ],
     "tools": ["chave de filtro", "recipiente de óleo"],
     "warnings": ["Filtro solto ou vedação ressecada causa vazamento e perda de pressão."],
     "difficulty": 1,
-    "sources": [],
-    "review": { "status": "draft", "notes": "Aguardando revisão do mecânico parceiro." },
+    "sources": ["catalogo-pecas-gol-g2-catalogoeservico"],
+    "review": {
+      "status": "draft",
+      "notes": "Aguardando revisão do mecânico parceiro."
+    },
     "confidence": "medium",
-    "tags": ["lubrificação", "manutenção"]
+    "tags": ["lubrificação", "manutenção"],
+    "oemNumbers": ["026 115 561 3"]
   },
   {
     "id": "part.engine.dipstick",
@@ -366,13 +478,20 @@
     "function": "Permite verificar o nível de óleo no cárter.",
     "location": "Lateral do bloco, com acesso pelo compartimento do motor.",
     "material": "Aço e plástico",
-    "serviceNotes": ["Verifique com o carro nivelado e o motor desligado há alguns minutos."],
+    "serviceNotes": [
+      "Verifique com o carro nivelado e o motor desligado há alguns minutos.",
+      "Catálogo 115-10; aplicação 505/529 (1994-1996)."
+    ],
     "warnings": ["Excesso de óleo também é prejudicial."],
     "difficulty": 1,
-    "sources": [],
-    "review": { "status": "draft", "notes": "Aguardando revisão do mecânico parceiro." },
+    "sources": ["catalogo-pecas-gol-g2-catalogoeservico"],
+    "review": {
+      "status": "draft",
+      "notes": "Aguardando revisão do mecânico parceiro."
+    },
     "confidence": "medium",
-    "tags": ["lubrificação", "inspeção"]
+    "tags": ["lubrificação", "inspeção"],
+    "oemNumbers": ["026 115 611 4"]
   },
   {
     "id": "part.engine.water-pump",
@@ -386,14 +505,20 @@
     "material": "Alumínio e ferro",
     "serviceNotes": [
       "Verifique vazamento pelo furo de dreno e folga do rolamento.",
-      "A troca costuma ser feita junto com a correia dentada."
+      "A troca costuma ser feita junto com a correia dentada.",
+      "Catálogo 121-10; carcaça 026 121 035 + tampa 026 121 005 Q, aplicação 505/529.",
+      "Confirmar se o conjunto é vendido assim ou se existe um número de bomba completa."
     ],
     "warnings": ["Superaquecimento pode destruir a junta do cabeçote."],
     "difficulty": 4,
-    "sources": [],
-    "review": { "status": "draft", "notes": "Acionamento e material a confirmar no manual." },
+    "sources": ["catalogo-pecas-gol-g2-catalogoeservico"],
+    "review": {
+      "status": "draft",
+      "notes": "Acionamento e material a confirmar no manual."
+    },
     "confidence": "medium",
-    "tags": ["arrefecimento", "auxiliares"]
+    "tags": ["arrefecimento", "auxiliares"],
+    "oemNumbers": ["026 121 035", "026 121 005 Q"]
   },
   {
     "id": "part.engine.intake-manifold",
@@ -406,14 +531,19 @@
     "location": "Lateral do cabeçote, entre o corpo de borboleta e os dutos de admissão.",
     "material": "Alumínio",
     "serviceNotes": [
-      "Verifique juntas e mangueiras de vácuo; entradas falsas de ar afetam a marcha lenta."
+      "Verifique juntas e mangueiras de vácuo; entradas falsas de ar afetam a marcha lenta.",
+      "Catálogo 133-41; aplicação 505 (1994-1996)."
     ],
     "warnings": ["Vazamento de vácuo pode causar marcha lenta irregular e consumo alto."],
     "difficulty": 3,
-    "sources": [],
-    "review": { "status": "draft", "notes": "Aguardando revisão do mecânico parceiro." },
+    "sources": ["catalogo-pecas-gol-g2-catalogoeservico"],
+    "review": {
+      "status": "draft",
+      "notes": "Aguardando revisão do mecânico parceiro."
+    },
     "confidence": "medium",
-    "tags": ["admissão"]
+    "tags": ["admissão"],
+    "oemNumbers": ["026 129 711 16"]
   },
   {
     "id": "part.engine.throttle-body",
@@ -427,14 +557,20 @@
     "material": "Alumínio",
     "serviceNotes": [
       "Limpeza com produto específico; evite danificar o filme interno.",
-      "Ajuste de marcha lenta pode exigir scanner."
+      "Ajuste de marcha lenta pode exigir scanner.",
+      "Base CFI gasolina 026 133 063 43; unidade injetora 026 198 065 2; tampa 026 133 065 5.",
+      "Aplicação 505/522. Confirmar o conjunto completo com o mecânico."
     ],
     "warnings": ["Não use solvente agressivo em componentes plásticos ou sensores."],
     "difficulty": 3,
-    "sources": [],
-    "review": { "status": "draft", "notes": "Fabricante e ajuste a confirmar com o mecânico." },
+    "sources": ["catalogo-pecas-gol-g2-catalogoeservico"],
+    "review": {
+      "status": "draft",
+      "notes": "Fabricante e ajuste a confirmar com o mecânico."
+    },
     "confidence": "medium",
-    "tags": ["alimentação", "admissão"]
+    "tags": ["alimentação", "admissão"],
+    "oemNumbers": ["026 133 063 43", "026 198 065 2", "026 133 065 5"]
   },
   {
     "id": "part.engine.exhaust-manifold",
@@ -446,13 +582,20 @@
     "function": "Coleta os gases de escape de cada cilindro e os direciona ao sistema de escape.",
     "location": "Lateral oposta ao coletor de admissão.",
     "material": "Ferro fundido",
-    "serviceNotes": ["Juntas e prisioneiros podem queimar com o tempo; verifique vazamentos."],
+    "serviceNotes": [
+      "Juntas e prisioneiros podem queimar com o tempo; verifique vazamentos.",
+      "Catálogo 133-41; 026 129 587 13 até 02/04/95; 026 129 587 16 a partir de 03/04/95. Confirmar a data."
+    ],
     "warnings": ["Peça muito quente; espere esfriar antes de tocar."],
     "difficulty": 3,
-    "sources": [],
-    "review": { "status": "draft", "notes": "Aguardando revisão do mecânico parceiro." },
+    "sources": ["catalogo-pecas-gol-g2-catalogoeservico"],
+    "review": {
+      "status": "draft",
+      "notes": "Aguardando revisão do mecânico parceiro."
+    },
     "confidence": "medium",
-    "tags": ["escape"]
+    "tags": ["escape"],
+    "oemNumbers": ["026 129 587 13", "026 129 587 16"]
   },
   {
     "id": "part.engine.engine-mount",
@@ -464,13 +607,20 @@
     "function": "Fixa o motor à carroceria e absorve vibrações.",
     "location": "Entre o motor/câmbio e o chassi; a posição varia conforme o lado.",
     "material": "Borracha e metal",
-    "serviceNotes": ["Verifique trincas, borracha ressecada e folga excessiva."],
+    "serviceNotes": [
+      "Verifique trincas, borracha ressecada e folga excessiva.",
+      "Catálogo 199-10 (AP 8V); coxim LE 377 199 381 E e LD 377 199 382 E, aplicação 505/529."
+    ],
     "warnings": ["Coxim quebrado pode transmitir vibração e forçar mangueiras e escapamento."],
     "difficulty": 2,
-    "sources": [],
-    "review": { "status": "draft", "notes": "Aguardando revisão do mecânico parceiro." },
+    "sources": ["catalogo-pecas-gol-g2-catalogoeservico"],
+    "review": {
+      "status": "draft",
+      "notes": "Aguardando revisão do mecânico parceiro."
+    },
     "confidence": "medium",
-    "tags": ["fixação", "vibração"]
+    "tags": ["fixação", "vibração"],
+    "oemNumbers": ["377 199 381 E", "377 199 382 E"]
   },
   {
     "id": "part.engine.flywheel",
@@ -482,12 +632,19 @@
     "function": "Armazena energia cinética, equilibra a rotação e serve de superfície de atrito para a embreagem.",
     "location": "Entre o motor e o câmbio.",
     "material": "Ferro fundido",
-    "serviceNotes": ["Inspecionar dentes do motor de partida e superfície de embreagem."],
+    "serviceNotes": [
+      "Inspecionar dentes do motor de partida e superfície de embreagem.",
+      "Catálogo 105-10; aplicação 505/529. Confirmar a versão/data."
+    ],
     "warnings": ["Peça pesada; manuseie com cuidado."],
     "difficulty": 4,
-    "sources": [],
-    "review": { "status": "draft", "notes": "Aguardando revisão do mecânico parceiro." },
+    "sources": ["catalogo-pecas-gol-g2-catalogoeservico"],
+    "review": {
+      "status": "draft",
+      "notes": "Aguardando revisão do mecânico parceiro."
+    },
     "confidence": "medium",
-    "tags": ["transmissão", "embreagem"]
+    "tags": ["transmissão", "embreagem"],
+    "oemNumbers": ["ZBA 105 269 D", "026 105 269 2"]
   }
 ]

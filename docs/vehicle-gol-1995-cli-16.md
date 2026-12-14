@@ -40,14 +40,16 @@
 - Câmbio manual de 5 marchas, tração dianteira.
 - 81 cv informados pelo proprietário.
 - Cor vermelha.
+- Catálogo VW Gol G2 (1.832 páginas) adquirido; aplicação de referência **GOL 2 PORTAS 505 (1994–1996)**.
 
 ## O que ainda precisa de confirmação
 
-- Potência exata de fábrica desta unidade (81 cv × 86 cv em fontes de 1995).
+- Se o código de modelo **505** do catálogo é exatamente esta unidade (confirmar pela VIN/CRV).
+- Potência exata de fábrica desta unidade (81 cv × 72 cv do catálogo Volda × 86 cv em fontes de 1995).
 - Presença de direção hidráulica e ar-condicionado.
 - Fabricante da central de injeção e do corpo de borboleta.
 - Presença de catalisador e sonda lambda.
-- Torques, capacidades e números OEM.
+- Torques, capacidades e validação dos OEMs extraídos.
 - Materiais de algumas peças (tampa de válvulas, coletores).
 
 ## Fontes consultadas

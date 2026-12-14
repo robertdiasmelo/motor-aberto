@@ -38,7 +38,10 @@ Checklist para validar o módulo do motor AP-1600 com o mecânico parceiro. Marq
 
 ## Peças e números
 
-- [ ] Números OEM das 25 peças do catálogo.
+- [x] Números OEM das 25 peças extraídos do catálogo VW (1.832 páginas) — em rascunho.
+- [ ] Confirmar que o código de modelo **505** do catálogo corresponde à sua unidade (Gol 2 portas 1.6 1995).
+- [ ] Validar pela VIN/ano os OEMs principais: bloco `027 103 011 12`, cabeçote `026 103 351 10`, junta `026 103 383 3`, virabrequim `026 105 101 3`, pistão `026 107 103 12`, biela `026 105 401 B`, comando `026 109 101 12`, correia `026 109 119 D`, CFI `026 133 063 43`.
+- [ ] Confirmar as peças que mudam por data: junta do cárter, junta do cabeçote, parafusos do cabeçote, junta da tampa, coletor de escape.
 - [ ] Quais peças são de desgaste e devem ser trocadas junto.
 - [ ] Quais parafusos/porcas são de uso único.
 - [ ] Quais juntas/vedantes exigem produto específico.
