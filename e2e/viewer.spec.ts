@@ -61,4 +61,72 @@ test.describe("mobile", () => {
     await page.getByRole("tab", { name: "Vista 3D" }).click();
     await expect(page.getByTestId("viewer-canvas")).toBeVisible();
   });
+
+  test("procedimento abre no celular", async ({ page }) => {
+    await page.goto("/");
+    await page.getByRole("tab", { name: "Procedimentos" }).click();
+    await page.getByRole("button", { name: "Iniciar procedimento" }).first().click();
+    await expect(page.getByTestId("procedure-player")).toBeVisible();
+    await expect(page.getByTestId("procedure-viewer")).toBeVisible();
+  });
+});
+
+test.describe("procedimentos", () => {
+  test.beforeEach(async ({ page }) => {
+    await page.goto("/");
+    await page.getByRole("tab", { name: "Procedimentos" }).click();
+  });
+
+  test("lista os procedimentos e inicia o guiado", async ({ page }) => {
+    await expect(page.getByTestId("procedure-list")).toBeVisible();
+    await expect(
+      page.getByRole("heading", { name: "Trocar a junta da tampa de válvulas" }),
+    ).toBeVisible();
+
+    await page.getByRole("button", { name: "Iniciar procedimento" }).first().click();
+
+    await expect(page.getByTestId("procedure-player")).toHaveAttribute(
+      "data-procedure-id",
+      "proc.engine.valve-cover-gasket",
+    );
+    await expect(page.getByText(/Etapa 1 de 7/)).toBeVisible();
+    await expect(page.getByTestId("procedure-viewer")).toBeVisible();
+  });
+
+  test("avança, volta e conclui com progresso salvo", async ({ page }) => {
+    await page.getByRole("button", { name: "Iniciar procedimento" }).first().click();
+    const player = page.getByTestId("procedure-player");
+
+    await page.getByRole("button", { name: "Próxima" }).click();
+    await expect(player).toHaveAttribute("data-step", "2");
+
+    await page.getByRole("button", { name: "Anterior" }).click();
+    await expect(player).toHaveAttribute("data-step", "1");
+
+    for (let index = 0; index < 6; index += 1) {
+      await page.getByRole("button", { name: "Próxima" }).click();
+    }
+
+    await expect(player).toHaveAttribute("data-step", "7");
+    await page.getByRole("button", { name: "Concluir" }).click();
+    await expect(page.getByRole("heading", { name: "Procedimento concluído" })).toBeVisible();
+
+    await page.reload();
+    await page.getByRole("tab", { name: "Procedimentos" }).click();
+    await expect(page.getByText("concluído", { exact: true })).toBeVisible();
+  });
+
+  test("destaca a peça da etapa e mostra segurança e ferramentas", async ({ page }) => {
+    await page.getByRole("button", { name: "Iniciar procedimento" }).first().click();
+    await page.getByRole("button", { name: "Próxima" }).click();
+    await page.getByRole("button", { name: "Próxima" }).click();
+
+    await expect(page.getByTestId("procedure-viewer")).toHaveAttribute(
+      "data-focus-parts",
+      "part.engine.valve-cover",
+    );
+    const player = page.getByTestId("procedure-player");
+    await expect(player.getByRole("heading", { name: "Segurança" })).toBeVisible();
+    await expect(player.getByRole("heading", { name: "Ferramentas" })).toBeVisible();
+  });
 });

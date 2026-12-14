@@ -48,13 +48,14 @@
 
 **Critério de aceite:** o usuário monta o mapa mental do cofre e localiza cada componente no carro real.
 
-## Fase 4 — Praticar e testar
+## Fase 4 — Praticar e testar (em andamento)
 
-- Procedimentos guiados com validação de ordem.
-- Lista de ferramentas e torques.
-- Quiz por peça/sistema.
-- Modo desafio com pontuação.
-- Progresso e conquistas.
+- [x] Player guiado com etapas, ferramentas, segurança, progresso e conclusão.
+- [x] Destaque das peças da etapa no 3D.
+- [x] Progresso salvo no navegador.
+- [ ] Validação de ordem / modo desafio.
+- [ ] Quiz por peça/sistema.
+- [ ] Torques e números OEM reais após a revisão do mecânico.
 
 **Critério de aceite:** 80% de acerto em um quiz de 20 perguntas e execução correta de 3 procedimentos.
 

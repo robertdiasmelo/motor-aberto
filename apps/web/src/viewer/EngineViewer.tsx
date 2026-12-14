@@ -1,6 +1,6 @@
 import type { Part } from "@motor-aberto/schema";
 import { CameraControls, Edges, Grid, Html } from "@react-three/drei";
-import { Canvas, type ThreeEvent } from "@react-three/fiber";
+import { Canvas, type ThreeEvent, useThree } from "@react-three/fiber";
 import type { ReactNode } from "react";
 import { Component, Suspense, useEffect, useMemo, useRef, useState } from "react";
 import { CatmullRomCurve3, Vector3 } from "three";
@@ -36,10 +36,10 @@ declare global {
 }
 
 const CAMERA_POSITIONS: Record<CameraPreset, Vec3> = {
-  threeQuarter: [3.2, 2.2, 3.2],
-  front: [-3.8, 1.2, 0.01],
-  side: [0.01, 1.2, 4.2],
-  top: [0.01, 4.6, 0.01],
+  threeQuarter: [2.6, 1.8, 2.7],
+  front: [-3.4, 1.1, 0.01],
+  side: [0.01, 1.1, 3.8],
+  top: [0.01, 4.2, 0.01],
 };
 
 const CAMERA_TARGET: Vec3 = [0, 0.3, 0];
@@ -70,9 +70,19 @@ class ViewerErrorBoundary extends Component<ViewerErrorBoundaryProps, ViewerErro
 
 function CameraRig({ preset }: { preset: CameraPreset }) {
   const controls = useRef<CameraControls>(null);
+  const initialized = useRef(false);
+  const { camera } = useThree();
 
   useEffect(() => {
     const [x, y, z] = CAMERA_POSITIONS[preset];
+
+    if (!initialized.current) {
+      camera.position.set(x, y, z);
+      camera.lookAt(CAMERA_TARGET[0], CAMERA_TARGET[1], CAMERA_TARGET[2]);
+      camera.updateProjectionMatrix();
+      initialized.current = true;
+    }
+
     void controls.current?.setLookAt(
       x,
       y,
@@ -82,7 +92,7 @@ function CameraRig({ preset }: { preset: CameraPreset }) {
       CAMERA_TARGET[2],
       true,
     );
-  }, [preset]);
+  }, [preset, camera]);
 
   return (
     <CameraControls
@@ -201,6 +211,7 @@ type PartGroupProps = {
   name: string;
   explode: number;
   selected: boolean;
+  focused: boolean;
   dimmed: boolean;
   transparentMode: boolean;
   showLabels: boolean;
@@ -212,6 +223,7 @@ function PartGroup({
   name,
   explode,
   selected,
+  focused,
   dimmed,
   transparentMode,
   showLabels,
@@ -229,9 +241,10 @@ function PartGroup({
   const external = !view.internal;
   const baseOpacity = transparentMode && external ? (selected ? 0.45 : 0.18) : 1;
   const opacity = dimmed && !selected && !hovered ? 0.08 : baseOpacity;
-  const emissive = selected ? "#d93a2f" : hovered ? "#f0b35a" : "#000000";
-  const emissiveIntensity = selected ? 0.4 : hovered ? 0.15 : 0;
-  const edgeColor = selected ? "#f0b35a" : hovered ? "#d93a2f" : "#161616";
+  const isFocused = focused && !selected && !hovered && !dimmed;
+  const emissive = selected ? "#d93a2f" : hovered ? "#f0b35a" : isFocused ? "#5a1f18" : "#000000";
+  const emissiveIntensity = selected ? 0.4 : hovered ? 0.15 : isFocused ? 0.18 : 0;
+  const edgeColor = selected ? "#f0b35a" : hovered ? "#d93a2f" : isFocused ? "#d93a2f" : "#161616";
   const labelVisible = !dimmed && (showLabels || selected || hovered);
 
   return (
@@ -274,7 +287,11 @@ function PartGroup({
           style={{ pointerEvents: "none" }}
           zIndexRange={[20, 0]}
         >
-          <span className={`viewer-label ${selected ? "is-selected" : ""}`}>{name}</span>
+          <span
+            className={`viewer-label ${selected ? "is-selected" : ""} ${isFocused ? "is-focused" : ""}`}
+          >
+            {name}
+          </span>
         </Html>
       ) : null}
     </group>
@@ -311,6 +328,7 @@ function EngineModel({
             name={part.name}
             explode={explode}
             selected={selectedPartId === view.partId}
+            focused={focusPartIds ? focusPartIds.has(view.partId) : false}
             dimmed={focusPartIds ? !focusPartIds.has(view.partId) : false}
             transparentMode={transparent}
             showLabels={showLabels}
@@ -353,9 +371,9 @@ export default function EngineViewer({
     <div className="viewer-canvas" data-testid="viewer-canvas">
       <ViewerErrorBoundary>
         <Canvas
-          shadows
+          shadows="percentage"
           dpr={[1, 1.75]}
-          camera={{ position: CAMERA_POSITIONS.threeQuarter, fov: 40, near: 0.1, far: 60 }}
+          camera={{ position: CAMERA_POSITIONS.threeQuarter, fov: 38, near: 0.1, far: 60 }}
           gl={{ antialias: true, powerPreference: "high-performance" }}
           performance={{ min: 0.5 }}
           onPointerMissed={() => onSelectPart(null)}

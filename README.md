@@ -6,7 +6,7 @@ Motor Aberto é um laboratório aberto de mecânica automotiva. A ideia é permi
 
 O primeiro veículo é o **Volkswagen Gol CLi 1.6 1995 (G2/AB9, “Gol Bola”)**, motor **AP-1600 código UNC**, injeção eletrônica monoponto (CFI/TBI), 81 cv. É o carro do pai do autor, usado como objeto de estudo — sem desmontar o carro de uso diário.
 
-> Status: **MVP em construção com viewer 3D placeholder**. O catálogo, o schema, a validação, os testes e a vista explodida já funcionam. Os modelos 3D reais entram depois da modelagem/fotogrametria.
+> Status: **MVP em construção com viewer 3D placeholder e procedimentos guiados**. O catálogo, o schema, a validação, os testes, a vista explodida e o player de etapas já funcionam. Os modelos 3D reais entram depois da modelagem/fotogrametria.
 
 ## Por que
 
@@ -22,6 +22,7 @@ Aprender mecânica é caro e arriscado: ferramentas, espaço, medo de quebrar a 
 
 - **25 peças** do motor AP-1600, organizadas em **12 montagens** e **1 sistema**.
 - **2 procedimentos** guiados em rascunho: junta da tampa de válvulas e junta do cárter.
+- **Player de procedimentos** com etapas, ferramentas, segurança, progresso, destaque das peças no 3D e conclusão salva no navegador.
 - **Vista 3D explodida** com geometria placeholder: 25 peças mapeadas, slider de explosão, rótulos, seleção, transparência para ver internos e 4 câmeras.
 - **Schema Zod** para veículo, sistema, montagem, peça e procedimento.
 - **Content lint** que valida referências, IDs, ciclo da árvore, fontes e privacidade.
@@ -60,6 +61,7 @@ pnpm model:switch hard   # Step 5 para tarefas 3D
 motor-aberto/
 ├─ apps/web/                         # catálogo + viewer 3D (React + Vite + R3F)
 │  └─ src/viewer/                    # EngineViewer, partViews, explode
+│  └─ src/procedures/                # player guiado + utils + testes
 ├─ content/
 │  └─ vehicles/gol-1995-cli-16/
 │     ├─ vehicle.json                # ficha pública (sem placa/VIN/RENAVAM)
@@ -82,6 +84,7 @@ motor-aberto/
 
 - [docs/references.md](docs/references.md) — catálogos, manuais e links úteis, com cobertura, preço, status e cuidados legais.
 - [docs/viewer.md](docs/viewer.md) — arquitetura do viewer 3D, eixos, peças mapeadas, debug e como trocar o placeholder por GLB real.
+- [docs/procedures.md](docs/procedures.md) — player guiado, foco das peças, progresso local e próximos passos.
 - [docs/model-routing.md](docs/model-routing.md) — presets de modelo, troca via API local e monitor de usage do Go.
 
 ## Princípios
@@ -115,4 +118,4 @@ Os identificadores do veículo foram usados apenas para confirmar a variante. O 
 
 ## Próximo passo
 
-O próximo incremento é trocar a **geometria placeholder** do viewer pelos modelos reais do long block (Blender/fotogrametria), mantendo o mesmo contrato `partId` → nó do GLB. Depois entram os internos com corte e o fallback 2.5D. Ver [docs/viewer.md](docs/viewer.md) e [docs/roadmap.md](docs/roadmap.md).
+O próximo incremento é trocar a **geometria placeholder** do viewer pelos modelos reais do long block (Blender/fotogrametria), mantendo o mesmo contrato `partId` → nó do GLB. Depois entram os internos com corte, o modo desafio dos procedimentos e o fallback 2.5D. Ver [docs/viewer.md](docs/viewer.md), [docs/procedures.md](docs/procedures.md) e [docs/roadmap.md](docs/roadmap.md).

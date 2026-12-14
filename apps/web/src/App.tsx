@@ -1,13 +1,14 @@
 import type { Assembly, Part, Source } from "@motor-aberto/schema";
 import type { ReactNode } from "react";
-import { lazy, Suspense, useMemo, useState } from "react";
+import { useMemo, useState } from "react";
 import { catalog, collectDescendantIds } from "./content";
+import ProceduresView from "./procedures/ProceduresView";
 import type { CameraPreset } from "./viewer/EngineViewer";
+import LazyEngineViewer from "./viewer/LazyEngineViewer";
 import { PART_VIEW_BY_ID, PART_VIEWS } from "./viewer/partViews";
+import { ViewerControls } from "./viewer/ViewerControls";
 
-const EngineViewer = lazy(() => import("./viewer/EngineViewer"));
-
-type ViewMode = "catalog" | "3d";
+type ViewMode = "catalog" | "3d" | "procedures";
 
 type AssemblyNodeProps = {
   assembly: Assembly;
@@ -168,95 +169,6 @@ function PartDetail({
   );
 }
 
-const CAMERA_OPTIONS: Array<{ id: CameraPreset; label: string }> = [
-  { id: "threeQuarter", label: "3/4" },
-  { id: "front", label: "Frente" },
-  { id: "side", label: "Lado" },
-  { id: "top", label: "Topo" },
-];
-
-type ViewerControlsProps = {
-  explode: number;
-  onExplodeChange: (value: number) => void;
-  showLabels: boolean;
-  onToggleLabels: () => void;
-  transparent: boolean;
-  onToggleTransparent: () => void;
-  camera: CameraPreset;
-  onCameraChange: (camera: CameraPreset) => void;
-  onReset: () => void;
-};
-
-function ViewerControls({
-  explode,
-  onExplodeChange,
-  showLabels,
-  onToggleLabels,
-  transparent,
-  onToggleTransparent,
-  camera,
-  onCameraChange,
-  onReset,
-}: ViewerControlsProps) {
-  return (
-    <div className="viewer-toolbar">
-      <div className="viewer-control viewer-control--range">
-        <label htmlFor="explode">Explodir</label>
-        <input
-          id="explode"
-          type="range"
-          min={0}
-          max={100}
-          step={5}
-          value={explode}
-          aria-label="Explodir o motor"
-          onChange={(event) => onExplodeChange(Number(event.target.value))}
-        />
-        <span className="viewer-control__value">{explode}%</span>
-      </div>
-
-      <button
-        type="button"
-        className="viewer-toggle"
-        aria-pressed={showLabels}
-        onClick={onToggleLabels}
-      >
-        Rótulos
-      </button>
-
-      <button
-        type="button"
-        className="viewer-toggle"
-        aria-pressed={transparent}
-        onClick={onToggleTransparent}
-      >
-        Ver internos
-      </button>
-
-      <fieldset className="viewer-cameras">
-        <legend>Câmera</legend>
-        {CAMERA_OPTIONS.map((option) => (
-          <button
-            key={option.id}
-            type="button"
-            className="viewer-toggle"
-            aria-pressed={camera === option.id}
-            onClick={() => onCameraChange(option.id)}
-          >
-            {option.label}
-          </button>
-        ))}
-      </fieldset>
-
-      <button type="button" className="viewer-reset" onClick={onReset}>
-        Resetar
-      </button>
-
-      <span className="viewer-placeholder-badge">Geometria placeholder</span>
-    </div>
-  );
-}
-
 function ViewerParts({
   parts,
   selectedPartId,
@@ -374,13 +286,19 @@ export default function App() {
   };
 
   const title =
-    viewMode === "3d" ? "Vista 3D — long block" : (selectedAssembly?.name ?? "Motor AP-1600");
+    viewMode === "procedures"
+      ? "Procedimentos guiados"
+      : viewMode === "3d"
+        ? "Vista 3D — long block"
+        : (selectedAssembly?.name ?? "Motor AP-1600");
 
   const subtitle =
-    viewMode === "3d"
-      ? "Geometria esquemática para validar explosão, seleção, rótulos e câmera. As dimensões reais entram com o catálogo e a modelagem."
-      : (selectedAssembly?.description ??
-        "Explore o long block do AP-1600: cárter, bloco, cabeçote, tampa de válvulas e os componentes que fazem o motor funcionar.");
+    viewMode === "procedures"
+      ? "Pratique a sequência de desmontagem/montagem com ferramentas, segurança e destaque das peças no 3D."
+      : viewMode === "3d"
+        ? "Geometria esquemática para validar explosão, seleção, rótulos e câmera. As dimensões reais entram com o catálogo e a modelagem."
+        : (selectedAssembly?.description ??
+          "Explore o long block do AP-1600: cárter, bloco, cabeçote, tampa de válvulas e os componentes que fazem o motor funcionar.");
 
   return (
     <>
@@ -408,7 +326,7 @@ export default function App() {
         </div>
       </header>
 
-      <main className="shell">
+      <main className={`shell ${viewMode === "procedures" ? "shell--procedures" : ""}`}>
         <aside className="sidebar" aria-label="Sistemas e montagens">
           <label className="sr-only" htmlFor="part-search">
             Buscar peça
@@ -474,6 +392,16 @@ export default function App() {
             >
               Vista 3D
             </button>
+            <button
+              type="button"
+              role="tab"
+              id="tab-procedures"
+              aria-selected={viewMode === "procedures"}
+              aria-controls="panel-procedures"
+              onClick={() => setViewMode("procedures")}
+            >
+              Procedimentos
+            </button>
           </div>
 
           <div className="breadcrumb">
@@ -482,7 +410,12 @@ export default function App() {
             </span>
             <span aria-hidden="true">/</span>
             <span>{catalog.vehicle.engine.family}</span>
-            {viewMode === "3d" ? (
+            {viewMode === "procedures" ? (
+              <>
+                <span aria-hidden="true">/</span>
+                <strong>Procedimentos</strong>
+              </>
+            ) : viewMode === "3d" ? (
               <>
                 <span aria-hidden="true">/</span>
                 <strong>3D</strong>
@@ -498,7 +431,17 @@ export default function App() {
           <h1 className="page-title">{title}</h1>
           <p className="page-subtitle">{subtitle}</p>
 
-          {viewMode === "3d" ? (
+          {viewMode === "procedures" ? (
+            <div role="tabpanel" id="panel-procedures" aria-labelledby="tab-procedures">
+              <ProceduresView
+                parts={catalog.parts}
+                procedures={catalog.procedures}
+                systemName={catalog.system.name}
+                selectedPartId={selectedPartId}
+                onSelectPart={setSelectedPartId}
+              />
+            </div>
+          ) : viewMode === "3d" ? (
             <div
               className="viewer-panel"
               data-testid="viewer-shell"
@@ -515,18 +458,16 @@ export default function App() {
                 {viewerParts.length} de {PART_VIEWS.length} peças mapeadas · geometria placeholder
               </div>
 
-              <Suspense fallback={<div className="viewer-loading">Carregando viewer 3D…</div>}>
-                <EngineViewer
-                  parts={catalog.parts}
-                  selectedPartId={selectedPartId}
-                  onSelectPart={setSelectedPartId}
-                  explode={explode / 100}
-                  showLabels={showLabels}
-                  transparent={transparent}
-                  cameraPreset={cameraPreset}
-                  focusPartIds={focusPartIds}
-                />
-              </Suspense>
+              <LazyEngineViewer
+                parts={catalog.parts}
+                selectedPartId={selectedPartId}
+                onSelectPart={setSelectedPartId}
+                explode={explode / 100}
+                showLabels={showLabels}
+                transparent={transparent}
+                cameraPreset={cameraPreset}
+                focusPartIds={focusPartIds}
+              />
 
               <ViewerControls
                 explode={explode}
@@ -618,14 +559,18 @@ export default function App() {
                 MA
               </div>
               <p>
-                {viewMode === "3d"
-                  ? "Selecione uma peça no 3D ou na lista de peças."
-                  : "Selecione uma peça para ver a ficha técnica."}
+                {viewMode === "procedures"
+                  ? "Inicie um procedimento para ver as ferramentas, a segurança e as peças destacadas."
+                  : viewMode === "3d"
+                    ? "Selecione uma peça no 3D ou na lista de peças."
+                    : "Selecione uma peça para ver a ficha técnica."}
               </p>
               <p className="placeholder__hint">
-                {viewMode === "3d"
-                  ? "Arraste para girar, use a roda para zoom."
-                  : "A vista 3D do long block está disponível na aba ao lado."}
+                {viewMode === "procedures"
+                  ? "O progresso fica salvo neste navegador."
+                  : viewMode === "3d"
+                    ? "Arraste para girar, use a roda para zoom."
+                    : "A vista 3D do long block está disponível na aba ao lado."}
               </p>
               {viewMode === "catalog" ? (
                 <button type="button" className="empty__button" onClick={() => setViewMode("3d")}>

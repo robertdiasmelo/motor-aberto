@@ -13,6 +13,9 @@ test-results/
 *.private.json
 content/vehicles/*/private/
 
+# Manuais e catálogos comprados são referência privada; nunca versionar.
+manual/
+
 .DS_Store
 Thumbs.db
 *.log

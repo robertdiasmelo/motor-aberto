@@ -56,6 +56,18 @@ O teste `apps/web/src/viewer/partViews.test.ts` garante que:
 | Resetar                 | Zera explosão, rótulos, transparência e volta a 3/4              |
 | Chips                   | Selecionam uma peça; peças internas ativam “Ver internos”        |
 
+## Modo procedimento
+
+Quando um procedimento está ativo, o viewer recebe `focusPartIds`:
+
+- peças fora do foco ficam com opacidade 0,08;
+- peças do foco recebem contorno vermelho e leve emissão;
+- a peça selecionada mantém o destaque mais forte;
+- se a etapa não citar peças, todas as peças do procedimento entram em foco;
+- peças internas ativam automaticamente a transparência.
+
+O player e o viewer compartilham o mesmo `partId`, então não há mapeamento duplicado.
+
 ## Debug API
 
 O viewer expõe `window.__motorAberto` para testes:

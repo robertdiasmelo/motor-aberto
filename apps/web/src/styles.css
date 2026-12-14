@@ -709,6 +709,11 @@ button {
   color: #fff;
 }
 
+.viewer-label.is-focused {
+  border-color: rgba(217, 58, 47, 0.7);
+  color: #fff;
+}
+
 /* Detail */
 
 .detail {
@@ -841,6 +846,444 @@ button {
   font-size: 11px;
 }
 
+/* Procedimentos */
+
+.shell.shell--procedures {
+  grid-template-columns: minmax(0, 1fr) 360px;
+}
+
+.shell--procedures .sidebar {
+  display: none;
+}
+
+.procedure-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+  gap: 12px;
+}
+
+.procedure-intro {
+  grid-column: 1 / -1;
+  display: grid;
+  gap: 4px;
+  padding: 16px;
+  border: 1px solid rgba(217, 58, 47, 0.35);
+  border-radius: var(--radius);
+  background: rgba(217, 58, 47, 0.07);
+}
+
+.procedure-intro strong {
+  font-size: 15px;
+}
+
+.procedure-intro span {
+  color: var(--muted);
+  font-size: 12.5px;
+  line-height: 1.5;
+}
+
+.procedure-card {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 18px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  background: var(--panel);
+}
+
+.procedure-card__top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.procedure-card__system {
+  color: var(--accent-2);
+  font-family: var(--font-mono);
+  font-size: 9px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+.procedure-card h2 {
+  margin: 0;
+  font-size: 20px;
+  letter-spacing: -0.01em;
+  line-height: 1.2;
+}
+
+.procedure-card__meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  color: var(--muted);
+  font-family: var(--font-mono);
+  font-size: 9px;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.procedure-card__parts {
+  margin: 0;
+  color: #ddd6ca;
+  font-size: 12.5px;
+  line-height: 1.5;
+}
+
+.procedure-card__safety {
+  margin: 0;
+  color: #8f8980;
+  font-size: 11px;
+}
+
+.procedure-card__start {
+  margin-top: auto;
+  padding: 9px 12px;
+  border: 0;
+  border-radius: 4px;
+  background: var(--accent);
+  color: #fff;
+  font-weight: 650;
+  cursor: pointer;
+}
+
+.procedure-card__start:hover {
+  background: #e3483c;
+}
+
+.procedure-player {
+  display: grid;
+  gap: 12px;
+}
+
+.procedure-player__header {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  gap: 12px;
+  align-items: start;
+}
+
+.procedure-back {
+  padding: 6px 0;
+  border: 0;
+  background: transparent;
+  color: var(--muted);
+  font-family: var(--font-mono);
+  font-size: 9px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  cursor: pointer;
+}
+
+.procedure-back:hover {
+  color: var(--text);
+}
+
+.procedure-player__eyebrow {
+  color: var(--accent-2);
+  font-family: var(--font-mono);
+  font-size: 9px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+.procedure-player__header h2 {
+  margin: 4px 0 0;
+  font-size: 22px;
+  line-height: 1.15;
+}
+
+.procedure-progress {
+  height: 6px;
+  overflow: hidden;
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  background: #101010;
+}
+
+.procedure-progress span {
+  display: block;
+  height: 100%;
+  background: var(--accent);
+  transition: width 160ms ease;
+}
+
+.procedure-player__meta {
+  color: #8f8980;
+  font-family: var(--font-mono);
+  font-size: 9px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+.procedure-steps {
+  display: flex;
+  gap: 6px;
+  margin: 0;
+  padding: 0 0 4px;
+  overflow-x: auto;
+  list-style: none;
+}
+
+.procedure-steps li {
+  flex: 0 0 auto;
+}
+
+.procedure-steps__button {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  max-width: 220px;
+  padding: 6px 8px;
+  border: 1px solid var(--border);
+  border-radius: 3px;
+  background: var(--panel);
+  color: #8f8980;
+  font-size: 10px;
+  text-align: left;
+  cursor: pointer;
+}
+
+.procedure-steps__button:hover {
+  border-color: var(--border-strong);
+  color: var(--text);
+}
+
+.procedure-steps__button.is-current {
+  border-color: var(--accent);
+  background: rgba(217, 58, 47, 0.12);
+  color: var(--text);
+}
+
+.procedure-steps__button.is-done {
+  border-color: rgba(110, 231, 168, 0.35);
+  color: var(--success);
+}
+
+.procedure-steps__number {
+  display: grid;
+  place-items: center;
+  width: 18px;
+  height: 18px;
+  flex: 0 0 18px;
+  border: 1px solid currentColor;
+  border-radius: 50%;
+  font-family: var(--font-mono);
+  font-size: 9px;
+}
+
+.procedure-viewer .viewer-canvas {
+  height: 420px;
+}
+
+.procedure-step {
+  display: grid;
+  grid-template-columns: 40px minmax(0, 1fr);
+  gap: 14px;
+  padding: 18px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  background: var(--panel);
+}
+
+.procedure-step__number {
+  display: grid;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  background: rgba(217, 58, 47, 0.14);
+  color: var(--accent-2);
+  font-family: var(--font-mono);
+  font-size: 14px;
+  font-weight: 700;
+}
+
+.procedure-step__content h3 {
+  margin: 0 0 6px;
+  font-size: 18px;
+}
+
+.procedure-step__content p {
+  margin: 0;
+  color: #ddd6ca;
+  font-size: 13px;
+  line-height: 1.6;
+}
+
+.procedure-step__tools {
+  margin-top: 10px;
+  color: var(--muted);
+  font-size: 11px;
+}
+
+.procedure-step__warning,
+.procedure-step__verification {
+  margin-top: 10px;
+  padding: 9px 10px;
+  border: 1px solid;
+  border-radius: 4px;
+  font-size: 11.5px;
+  line-height: 1.5;
+}
+
+.procedure-step__warning {
+  border-color: rgba(242, 181, 68, 0.4);
+  background: rgba(242, 181, 68, 0.07);
+  color: #f2c879;
+}
+
+.procedure-step__verification {
+  border-color: rgba(110, 231, 168, 0.35);
+  background: rgba(110, 231, 168, 0.06);
+  color: #9be8bd;
+}
+
+.procedure-info {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+}
+
+.procedure-info__card {
+  padding: 14px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  background: var(--panel);
+}
+
+.procedure-info__card h3 {
+  margin: 0 0 8px;
+  color: #8f8980;
+  font-family: var(--font-mono);
+  font-size: 9px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+.procedure-info__card ul {
+  display: grid;
+  gap: 4px;
+  margin: 0;
+  padding-left: 16px;
+  color: #ddd6ca;
+  font-size: 11.5px;
+  line-height: 1.5;
+}
+
+.procedure-info__tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px;
+}
+
+.procedure-info__tags span {
+  padding: 3px 6px;
+  border: 1px solid var(--border-strong);
+  border-radius: 3px;
+  color: var(--muted);
+  font-family: var(--font-mono);
+  font-size: 9px;
+}
+
+.procedure-nav {
+  display: flex;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.procedure-nav__button {
+  padding: 9px 14px;
+  border: 1px solid var(--border-strong);
+  border-radius: 4px;
+  background: #101010;
+  color: var(--text);
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.procedure-nav__button:disabled {
+  cursor: not-allowed;
+  opacity: 0.4;
+}
+
+.procedure-nav__button.procedure-nav__primary {
+  border-color: var(--accent);
+  background: var(--accent);
+  color: #fff;
+}
+
+.procedure-nav__button:hover:not(:disabled) {
+  border-color: var(--accent-2);
+}
+
+.procedure-nav__button.procedure-nav__primary:hover {
+  background: #e3483c;
+}
+
+.procedure-complete {
+  display: grid;
+  place-items: center;
+  gap: 8px;
+  padding: 28px;
+  border: 1px solid rgba(110, 231, 168, 0.35);
+  border-radius: var(--radius);
+  background: rgba(110, 231, 168, 0.05);
+  text-align: center;
+}
+
+.procedure-complete__mark {
+  display: grid;
+  place-items: center;
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  background: rgba(110, 231, 168, 0.14);
+  color: var(--success);
+  font-size: 24px;
+}
+
+.procedure-complete h2 {
+  margin: 0;
+  font-size: 22px;
+}
+
+.procedure-complete p {
+  max-width: 60ch;
+  margin: 0;
+  color: var(--muted);
+  font-size: 12.5px;
+  line-height: 1.5;
+}
+
+.procedure-complete__actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 8px;
+  margin-top: 8px;
+}
+
+.procedure-complete__button {
+  padding: 8px 12px;
+  border: 1px solid var(--border-strong);
+  border-radius: 4px;
+  background: #101010;
+  color: var(--text);
+  cursor: pointer;
+}
+
+.procedure-complete__button:hover {
+  border-color: var(--accent-2);
+}
+
+.procedure-empty {
+  color: var(--muted);
+  font-size: 13px;
+}
+
 /* Footer */
 
 .footer {
@@ -875,6 +1318,30 @@ button {
     padding: 16px;
   }
 
+  .shell.shell--procedures {
+    grid-template-columns: 1fr;
+  }
+
+  .procedure-list {
+    grid-template-columns: 1fr;
+  }
+
+  .procedure-player__header {
+    grid-template-columns: 1fr;
+  }
+
+  .procedure-info {
+    grid-template-columns: 1fr;
+  }
+
+  .procedure-step {
+    grid-template-columns: 1fr;
+  }
+
+  .procedure-viewer .viewer-canvas {
+    height: 340px;
+  }
+
   .sidebar {
     position: static;
     max-height: none;
@@ -900,6 +1367,14 @@ button {
 @media (max-width: 520px) {
   .grid {
     grid-template-columns: 1fr;
+  }
+
+  .procedure-nav {
+    flex-direction: column;
+  }
+
+  .procedure-nav__button {
+    width: 100%;
   }
 
   .part-card {

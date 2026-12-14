@@ -13,8 +13,9 @@ content/ (JSON versionado)
    │     └─ testes (Vitest)
    │
    └─ apps/web (React + Vite)
-         ├─ catálogo (atual)
-         └─ viewer 3D (próximo)
+         ├─ catálogo
+         ├─ viewer 3D (placeholder, lazy)
+         └─ procedimentos guiados
 ```
 
 O conteúdo é a fonte da verdade. O app não tem dados hardcoded: ele importa o JSON, valida com Zod e renderiza. Se o conteúdo estiver inválido, o build falha.
@@ -26,10 +27,10 @@ O conteúdo é a fonte da verdade. O app não tem dados hardcoded: ele importa o
 | Linguagem        | TypeScript estrito                  | Contratos e refatoração segura     |
 | Schema           | Zod                                 | Validação em runtime + tipos       |
 | Frontend         | React + Vite                        | Ecossistema, velocidade, PWA       |
-| 3D (próximo)     | Three.js + React Three Fiber + Drei | Melhor ecossistema web 3D          |
+| 3D               | Three.js + React Three Fiber + Drei | Melhor ecossistema web 3D          |
 | Estilo           | CSS próprio (por enquanto)          | Controle visual e zero dependência |
 | Testes           | Vitest                              | Rápido, integrado ao Vite          |
-| E2E (próximo)    | Playwright                          | Fluxo real no navegador            |
+| E2E              | Playwright                          | Fluxo real no navegador            |
 | Conteúdo 3D      | Blender + FreeCAD + Meshroom/COLMAP | Pipeline aberto                    |
 | CI/CD            | GitHub Actions                      | Grátis para repositório público    |
 | Deploy (próximo) | Cloudflare Pages                    | CDN global e preview por PR        |
@@ -54,21 +55,33 @@ Unity/Unreal entram apenas se um dia precisarmos de física real de montagem ou 
 6. Rodar `pnpm content:lint` e os testes.
 7. Abrir PR; o CI valida e o preview mostra o resultado.
 
-## Viewer 3D (próximo)
+## Viewer 3D
 
-- Formato: glTF/GLB com Draco/Meshopt e texturas KTX2.
-- Cada nó do GLB tem `userData.partId` apontando para o JSON.
-- Vista explodida: vetor `explode` por montagem/peça + animação.
-- Labels: overlay HTML com oclusão.
-- Corte: planos de clipping e materiais fantasma.
+- Estado atual: geometria placeholder para as 25 peças do motor.
+- Carregamento lazy em chunk separado (`LazyEngineViewer`).
+- Formato futuro: glTF/GLB com Draco/Meshopt e texturas KTX2.
+- Cada nó do GLB terá `userData.partId` apontando para o JSON.
+- Vista explodida: vetor `explode` por peça + animação.
+- Labels: overlay HTML.
+- Foco de procedimento: peças fora do passo ficam esmaecidas; peças do passo recebem contorno vermelho.
+- Corte: planos de clipping e materiais fantasma (próximo).
 - Performance: LOD, instancing, lazy loading por sistema, fallback 2.5D em aparelhos fracos.
+
+## Procedimentos guiados
+
+- `apps/web/src/procedures/ProceduresView.tsx` consome o JSON de procedimentos.
+- O player controla etapa atual, progresso, navegação e conclusão.
+- O viewer recebe `focusPartIds` da etapa e destaca as peças correspondentes.
+- Peças internas ativam a transparência automaticamente.
+- O progresso é salvo em `localStorage`; não há backend nem dado pessoal.
+- Os procedimentos atuais são rascunhos e serão revisados pelo mecânico.
 
 ## Testes
 
 - **Schema:** contratos válidos e inválidos.
 - **Conteúdo:** IDs únicos, referências, árvore sem ciclo, fontes, privacidade.
 - **Componentes:** renderização do catálogo.
-- **E2E (próximo):** abrir veículo → sistema → peça → procedimento.
+- **E2E:** abrir veículo → sistema → peça → procedimento; explosão, rótulos, internos, câmera, conclusão, persistência e mobile.
 - **Visual (próximo):** screenshot de câmera fixa + pixelmatch.
 - **Performance (próximo):** budget de GLB/textura e Lighthouse.
 
@@ -80,7 +93,8 @@ Unity/Unreal entram apenas se um dia precisarmos de física real de montagem ou 
 
 ## Orçamento de performance (meta)
 
-- Primeira carga do catálogo: < 200 KB gzip.
+- Primeira carga do catálogo: ~110 KB gzip.
+- Chunk 3D lazy: ~265 KB gzip.
 - Modelo 3D por sistema: < 8 MB (com Draco).
 - Texturas: < 2 MB por sistema (KTX2).
 - 60 fps em Android intermediário; fallback 2.5D abaixo disso.
