@@ -4,27 +4,34 @@ O OpenCode expõe uma API local para trocar o modelo da sessão:
 
 ```http
 POST /api/session/{sessionID}/model
-{ "model": { "providerID": "opencode-go", "id": "step-5", "variant": "high" } }
+{ "model": { "providerID": "opencode-go", "id": "deepseek-v4.1-flash", "variant": "high" } }
 ```
 
 A troca vale **a partir da próxima chamada de modelo**. O agente pode chamar essa rota via `opencode api`, então consegue alternar modelos durante o trabalho.
 
+## Política de custo (orçamento apertado)
+
+- **Padrão:** `deepseek-v4.1-flash` (`high`). É o melhor custo-benefício do plano Go e deve cobrir o dia a dia (UI, conteúdo, testes, scripts, manutenção).
+- **Raciocínio extra:** `deepseek-v4-pro` (`high`) — mesma família, mais raciocínio, teto bem menor que frontier. Usar só quando o Flash realmente travar; voltar ao padrão em seguida.
+- **Grátis:** modelos `-free` do Go, como `muse-ember-1.1-free`, para docs, rascunhos, pesquisa e tarefas mecânicas; não consomem o teto pago.
+- **Desativado:** `kimi-k3.1-pro` (antigo preset `frontier`), `step-5` e demais modelos caros. O script retorna erro para `frontier`; **não usar** sem autorização explícita do usuário.
+- **Nunca** usar modelos do provider `opencode` (Console pay-as-you-go) sem aviso de que consomem credits fora do teto do Go.
+
 ## Presets do projeto
 
-| Preset     | Modelo                | Variante | Quando usar                                                     |
-| ---------- | --------------------- | -------- | --------------------------------------------------------------- |
-| `default`  | `deepseek-v4.1-flash` | `high`   | CRUD, UI, conteúdo, testes, tarefas do dia a dia                |
-| `hard`     | `step-5`              | `high`   | Viewer 3D, R3F, refactors, pipeline, bugs de média complexidade |
-| `frontier` | `kimi-k3.1-pro`       | `high`   | Arquitetura difícil, debug que não cede, decisão de longo prazo |
-| `docs`     | `muse-ember-1.1-free` | `max`    | Documentação, rascunhos, pesquisa, conteúdo sem código sensível |
+| Preset        | Modelo                | Variante | Quando usar                                                           |
+| ------------- | --------------------- | -------- | --------------------------------------------------------------------- |
+| `default`     | `deepseek-v4.1-flash` | `high`   | Uso normal: CRUD, UI, conteúdo, testes, scripts, tarefas do dia a dia |
+| `pro`         | `deepseek-v4-pro`     | `high`   | Raciocínio extra pontual; `hard` é alias legado                       |
+| `docs`/`free` | `muse-ember-1.1-free` | `max`    | Documentação, rascunhos, pesquisa, tarefas mecânicas (grátis)         |
+| `frontier`    | —                     | —        | **Desativado** (Kimi 3.1 Pro); retorna erro                           |
 
 Comandos:
 
 ```bash
 pnpm model:status
 pnpm model:switch default
-pnpm model:switch hard
-pnpm model:switch frontier
+pnpm model:switch pro
 pnpm model:switch docs
 ```
 
@@ -43,17 +50,23 @@ pnpm go:usage
 
 ## Política de troca
 
-A troca é feita **pelo próprio agente**, de forma automática em limites de tarefa; o usuário não precisa trocar o modelo manualmente nem ser lembrado de voltar ao padrão.
-
-1. Comece no `default`.
-2. Avalie a tarefa antes de começar e suba para `hard` quando ela envolver 3D, arquitetura de viewer, refactor amplo ou bug que o Flash não resolve.
-3. Suba para `frontier` só quando `hard` travar ou a decisão for realmente crítica; volte assim que terminar.
-4. Use `docs` para documentação e rascunhos; é grátis e não consome allowance.
+1. Comece e permaneça no `default` para a maior parte das tarefas.
+2. Suba para `pro` somente em dificuldade real que o Flash não resolveu, e volte ao `default` logo depois do limite da tarefa.
+3. Use `docs`/`free` para documentação, rascunhos e tarefas mecânicas — é grátis e não consome allowance.
+4. Nunca use `frontier`/Kimi 3.1 ou outros modelos caros sem pedido explícito do usuário.
 5. Antes e depois de sessões pesadas, rode `pnpm go:usage` (e `pnpm model:status` para conferir a sessão).
-6. Se o mensal passar de ~70%, volte ao `default` e priorize modelos gratuitos/baratos.
-7. Se a janela de 5h passar de ~80%, pare ou use `docs` até resetar.
-8. Troque em **limites de tarefa**, não no meio de uma resposta longa.
-9. Ao concluir a tarefa, avalie se ainda precisa do preset superior e **volte ao `default` automaticamente**; relate a troca apenas em uma linha, sem pedir ação ao usuário.
+6. Se a janela de 5h passar de ~80% ou o mês de ~60%, pare e priorize modelos gratuitos/leves.
+7. Troque em **limites de tarefa**, não no meio de uma resposta longa.
+8. Ao concluir a tarefa, avalie se ainda precisa do preset superior e **volte ao `default` automaticamente**; relate a troca apenas em uma linha, sem pedir ação ao usuário.
+
+## Técnicas de economia e melhor resultado
+
+1. **Planejar antes de agir:** definir o objetivo e resolver o máximo em poucos turnos, com ferramentas independentes em paralelo.
+2. **Trabalho determinístico fora do LLM:** scripts (Python/Node/Blender), `grep`/`sed` direcionados, `gltfpack`, `pngquant`/otimização de assets, lint/test/build locais.
+3. **Contexto enxuto:** ler apenas trechos necessários, evitar despejar logs gigantes e resumir decisões em docs do projeto.
+4. **Reaproveitar:** assets, caches, scripts e resultados já gerados; não regenerar geometria/texturas sem necessidade.
+5. **Verificar localmente:** unitários, E2E e screenshots antes de pedir nova rodada ao usuário.
+6. **Um passo por vez quando for procedimento manual interativo**, conforme a regra global.
 
 ## Limites
 

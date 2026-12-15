@@ -12,17 +12,20 @@ case "$preset" in
   default)
     model='{"providerID":"opencode-go","id":"deepseek-v4.1-flash","variant":"high"}'
     ;;
-  hard)
-    model='{"providerID":"opencode-go","id":"step-5","variant":"high"}'
+  pro|hard)
+    # Raciocínio extra da mesma família; 'hard' mantido como alias para compatibilidade.
+    # step-5/GLM/Kimi frontier ficam desativados por política de custo.
+    model='{"providerID":"opencode-go","id":"deepseek-v4-pro","variant":"high"}'
     ;;
   frontier)
-    model='{"providerID":"opencode-go","id":"kimi-k3.1-pro","variant":"high"}'
+    echo "Preset 'frontier' (Kimi 3.1 Pro) desativado por política de custo. Use 'pro' ou 'docs'." >&2
+    exit 2
     ;;
-  docs)
+  docs|free)
     model='{"providerID":"opencode-go","id":"muse-ember-1.1-free","variant":"max"}'
     ;;
   *)
-    echo "Uso: $0 {status|default|hard|frontier|docs}" >&2
+    echo "Uso: $0 {status|default|pro|hard|docs|free}" >&2
     exit 1
     ;;
 esac
