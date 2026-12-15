@@ -44,9 +44,11 @@ O viewer do carro completo usa o conteúdo público como fonte de verdade e conv
 - pneu **175/70 R13**: largura 175 mm, diâmetro externo calculado de **575,2 mm** e aro de **330,2 mm**;
 - furação **4×100**, cubo **57,1 mm** e offset de referência **ET38**;
 - balanços do blockout: dianteiro aproximado de **760 mm** e traseiro de **579 mm**, calibrados pela silhueta de referência e pelo entre-eixos;
-- solo do modelo em Y=0; frente em −X, traseira em +X e entrada de ar no lado +Z.
+- solo do modelo em Y=0; frente em −X, traseira em +X e entrada de ar no lado +Z;
+- **proporções da carroceria conferidas contra fotos reais do G2 2 portas** (banco local em `manual/images/`, índice em `manual/images/INDEX.md`): cintura dos vidros em ~**0,93 m** (≈66% da altura), base do teto em ~**1,30 m**, teto plano longo até a traseira e hatch inclinado (~x = −0,28 a +1,36 m no teto; ~1,39 → 1,72 m na tampa traseira);
+- faróis retangulares integrados à grade preta, para-choques na cor da carroceria com lábio inferior escuro, lanternas verticais com seção inferior âmbar, friso lateral preto, maçanetas, tampa de combustível no lado direito (convenção do modelo), retrovisores na linha da cintura, antena no para-lama dianteiro esquerdo e rodas 13" com calotas metálicas.
 
-A silhueta lateral/frontal/t superior foi baseada no blueprint do Gol G2 GTI 1996 de getoutlines (CC BY 4.0), usado apenas como referência visual — o GTI tem detalhes diferentes do CLi. As medidas vem do `vehicle.json`, da Ficha Completa e de referências técnicas da plataforma G2. O blockout continua ilustrativo e não substitui desenho de engenharia ou medição no carro.
+A silhueta lateral/frontal/t superior foi baseada no blueprint do Gol G2 GTI 1996 de getoutlines (CC BY 4.0), usado apenas como referência visual — o GTI tem detalhes diferentes do CLi. As medidas vem do `vehicle.json`, da Ficha Completa e de referências técnicas da plataforma G2, além do banco local de fotos reais. O blockout continua ilustrativo e não substitui desenho de engenharia ou medição no carro.
 
 ## O que está confirmado
 

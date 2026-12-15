@@ -115,16 +115,17 @@ function archTrimShape(outerRadius: number, innerRadius: number, segments = 18):
 }
 
 const lowerBodyProfile: Vec2[] = [
-  [-1.9035, 0.74],
-  [-1.84, 0.9],
-  [-1.62, 1.0],
-  [-1.25, 1.09],
-  [-0.95, 1.15],
-  [-0.55, 1.16],
-  [1.15, 1.16],
-  [1.65, 1.05],
-  [1.82, 0.86],
-  [1.9035, 0.8],
+  [-1.9035, 0.76],
+  [-1.84, 0.82],
+  [-1.62, 0.87],
+  [-1.25, 0.91],
+  [-0.95, 0.95],
+  [-0.3, 0.94],
+  [0.7, 0.94],
+  [1.15, 0.95],
+  [1.72, 0.98],
+  [1.84, 0.86],
+  [1.9035, 0.78],
   [1.9, 0.56],
   [1.88, 0.3],
   [1.8, 0.2],
@@ -143,32 +144,41 @@ for (let index = 0; index <= 16; index += 1) {
 lowerBodyProfile.push([FRONT_AXLE_X - 0.36, 0.2], [-1.8, 0.2], [-1.88, 0.3], [-1.9035, 0.5]);
 
 const cabinProfile: Vec2[] = [
-  [-0.95, 1.15],
-  [-0.72, 1.38],
-  [-0.55, 1.411],
+  [-0.95, 0.95],
+  [-0.32, 1.38],
+  [-0.16, 1.411],
   [0.55, 1.411],
-  [0.95, 1.38],
-  [1.35, 1.22],
-  [1.65, 1.05],
-  [1.15, 1.16],
+  [1.25, 1.4],
+  [1.39, 1.36],
+  [1.72, 0.98],
+  [1.15, 0.95],
 ];
 
 const frontSideWindow: Vec2[] = [
-  [-0.82, 1.16],
-  [-0.58, 1.34],
-  [0.15, 1.35],
-  [0.18, 1.16],
+  [-0.83, 0.96],
+  [-0.43, 1.3],
+  [0.12, 1.31],
+  [0.55, 1.31],
+  [0.57, 0.96],
 ];
 
 const rearSideWindow: Vec2[] = [
-  [0.28, 1.16],
-  [0.26, 1.35],
-  [0.86, 1.32],
-  [1.12, 1.16],
+  [0.67, 0.96],
+  [0.69, 1.3],
+  [1.1, 1.3],
+  [1.38, 1.02],
+  [1.34, 0.96],
 ];
 
-const glassFinish: Finish = { color: "#111b27", metalness: 0.25, roughness: 0.16 };
+const glassFinish: Finish = { color: "#0e1722", metalness: 0.4, roughness: 0.12 };
+const bodyPaint: Finish = { color: "#a82923", metalness: 0.36, roughness: 0.42 };
+const bodyHighlight: Finish = { color: "#b5352c", metalness: 0.36, roughness: 0.4 };
 const bodyDark: Finish = { color: "#24262a", metalness: 0.25, roughness: 0.62 };
+const bodyTrim: Finish = { color: "#1d2024", metalness: 0.18, roughness: 0.72 };
+const bodySeam: Finish = { color: "#6f1915", metalness: 0.35, roughness: 0.5 };
+const lightLens: Finish = { color: "#e8e5d5", metalness: 0.15, roughness: 0.18 };
+const tailRed: Finish = { color: "#8e1f1a", metalness: 0.22, roughness: 0.28 };
+const badgeSilver: Finish = { color: "#c8cdd1", metalness: 0.82, roughness: 0.28 };
 
 /**
  * Blockout calibrado do Gol G2/AB9 1995, em metros e com o solo em Y=0.
@@ -185,23 +195,23 @@ export const VEHICLE_SYSTEMS: VehicleSystem[] = [
       "Bloco, cabeçote, cárter e internos. Já disponível com peças detalhadas e procedimentos.",
     color: "#d93a2f",
     status: "detailed",
-    labelPosition: [-1.0, 1.12, 0],
+    labelPosition: [-1.0, 1.02, 0],
     meshes: [
-      roundedBox([0.78, 0.42, 0.48], [-1.0, 0.57, 0], 0.045),
-      roundedBox([0.72, 0.16, 0.44], [-1.0, 0.84, 0], 0.025),
-      roundedBox([0.66, 0.08, 0.38], [-1.0, 0.96, 0], 0.02),
+      roundedBox([0.78, 0.42, 0.48], [-1.0, 0.51, 0], 0.045),
+      roundedBox([0.72, 0.16, 0.44], [-1.0, 0.78, 0], 0.025),
+      roundedBox([0.66, 0.08, 0.38], [-1.0, 0.9, 0], 0.02),
       tube(
         [
-          [-1.08, 0.82, 0.27],
-          [-0.88, 0.9, 0.28],
-          [-0.7, 0.82, 0.2],
+          [-1.08, 0.76, 0.27],
+          [-0.88, 0.84, 0.28],
+          [-0.7, 0.76, 0.2],
         ],
         0.035,
       ),
       tube(
         [
-          [-1.12, 0.78, -0.24],
-          [-0.9, 0.65, -0.3],
+          [-1.12, 0.74, -0.24],
+          [-0.9, 0.62, -0.3],
           [-0.68, 0.42, -0.34],
         ],
         0.03,
@@ -214,27 +224,27 @@ export const VEHICLE_SYSTEMS: VehicleSystem[] = [
     description: "Radiador, mangueiras, bomba d'água, termostato, reservatório e ventoinha.",
     color: "#4c9fe6",
     status: "blockout",
-    labelPosition: [-1.68, 0.98, 0.05],
+    labelPosition: [-1.68, 0.92, 0.05],
     meshes: [
-      roundedBox([0.09, 0.48, 0.95], [-1.7, 0.62, 0], 0.02),
-      cylinder(0.18, 0.18, 0.08, [-1.6, 0.62, 0], [0, 0, HALF_PI]),
+      roundedBox([0.09, 0.46, 0.95], [-1.7, 0.58, 0], 0.02),
+      cylinder(0.18, 0.18, 0.08, [-1.6, 0.58, 0], [0, 0, HALF_PI]),
       tube(
         [
-          [-1.65, 0.84, 0.28],
-          [-1.35, 0.94, 0.25],
-          [-1.05, 0.84, 0.24],
+          [-1.65, 0.8, 0.28],
+          [-1.35, 0.88, 0.25],
+          [-1.05, 0.8, 0.24],
         ],
         0.035,
       ),
       tube(
         [
-          [-1.65, 0.4, -0.2],
-          [-1.3, 0.38, -0.15],
-          [-1.0, 0.5, -0.12],
+          [-1.65, 0.38, -0.2],
+          [-1.3, 0.36, -0.15],
+          [-1.0, 0.48, -0.12],
         ],
         0.03,
       ),
-      roundedBox([0.17, 0.17, 0.13], [-1.38, 0.92, -0.5], 0.02),
+      roundedBox([0.17, 0.17, 0.13], [-1.38, 0.86, -0.5], 0.02),
     ],
   },
   {
@@ -276,12 +286,12 @@ export const VEHICLE_SYSTEMS: VehicleSystem[] = [
         ],
         0.022,
       ),
-      roundedBox([0.32, 0.13, 0.25], [-1.18, 0.94, 0.24], 0.02),
+      roundedBox([0.32, 0.13, 0.25], [-1.18, 0.84, 0.24], 0.02),
       tube(
         [
-          [-1.34, 0.91, 0.45],
-          [-1.25, 0.93, 0.34],
-          [-1.18, 0.94, 0.28],
+          [-1.34, 0.81, 0.45],
+          [-1.25, 0.83, 0.34],
+          [-1.18, 0.84, 0.28],
         ],
         0.035,
       ),
@@ -293,17 +303,17 @@ export const VEHICLE_SYSTEMS: VehicleSystem[] = [
     description: "Bateria, distribuidor, bobina, velas, alternador e chicotes.",
     color: "#d5cf58",
     status: "blockout",
-    labelPosition: [-1.3, 1.02, -0.45],
+    labelPosition: [-1.3, 0.94, -0.45],
     meshes: [
       roundedBox([0.22, 0.17, 0.16], [-1.43, 0.7, -0.54], 0.02),
-      cylinder(0.055, 0.055, 0.1, [-1.02, 1.04, -0.18]),
-      cylinder(0.04, 0.04, 0.12, [-0.82, 1.0, -0.4]),
+      cylinder(0.055, 0.055, 0.1, [-1.02, 0.94, -0.18]),
+      cylinder(0.04, 0.04, 0.12, [-0.82, 0.92, -0.4]),
       cylinder(0.1, 0.1, 0.14, [-1.42, 0.52, -0.22], [0, 0, HALF_PI]),
       tube(
         [
-          [-1.02, 1.06, -0.18],
-          [-1.18, 1.02, -0.12],
-          [-1.3, 0.98, -0.06],
+          [-1.02, 0.96, -0.18],
+          [-1.18, 0.92, -0.12],
+          [-1.3, 0.88, -0.06],
         ],
         0.012,
       ),
@@ -423,12 +433,13 @@ export const VEHICLE_SYSTEMS: VehicleSystem[] = [
     color: "#8d98a6",
     status: "blockout",
     labelPosition: [0.2, 0.62, 0.78],
-    meshes: [-1.1435, 1.3245].flatMap((x): MeshSpec[] =>
+    meshes: [FRONT_AXLE_X, REAR_AXLE_X].flatMap((x): MeshSpec[] =>
       [-1, 1].flatMap((side): MeshSpec[] => {
         const trackHalf =
           x === FRONT_AXLE_X ? VEHICLE_DIMENSIONS.frontTrack / 2 : VEHICLE_DIMENSIONS.rearTrack / 2;
         const z = side * trackHalf;
         const outerZ = z + (side * VEHICLE_DIMENSIONS.tireWidth) / 2;
+        const hubcapZ = outerZ + side * 0.01;
         return [
           cylinder(
             WHEEL_RADIUS,
@@ -437,51 +448,49 @@ export const VEHICLE_SYSTEMS: VehicleSystem[] = [
             [x, WHEEL_Y, z],
             [HALF_PI, 0, 0],
             {
-              color: "#16181b",
+              color: "#15171a",
               metalness: 0.05,
-              roughness: 0.9,
+              roughness: 0.92,
             },
           ),
-          cylinder(
-            VEHICLE_DIMENSIONS.rimDiameter / 2,
-            VEHICLE_DIMENSIONS.rimDiameter / 2,
-            0.185,
-            [x, WHEEL_Y, z],
-            [HALF_PI, 0, 0],
-            {
-              color: "#b8bec6",
-              metalness: 0.85,
-              roughness: 0.28,
-            },
-          ),
-          cylinder(0.065, 0.065, 0.195, [x, WHEEL_Y, z], [HALF_PI, 0, 0], {
-            color: "#6f767e",
-            metalness: 0.8,
-            roughness: 0.34,
-          }),
-          torus(0.245, 0.032, [x, WHEEL_Y, outerZ], {
+          torus(0.258, 0.024, [x, WHEEL_Y, outerZ - side * 0.01], {
             color: "#202226",
             metalness: 0.05,
             roughness: 0.86,
           }),
-          torus(0.15, 0.012, [x, WHEEL_Y, outerZ + side * 0.005], {
-            color: "#d5dae0",
-            metalness: 0.9,
-            roughness: 0.22,
+          cylinder(0.164, 0.164, 0.178, [x, WHEEL_Y, z], [HALF_PI, 0, 0], {
+            color: "#b8bec6",
+            metalness: 0.82,
+            roughness: 0.3,
+          }),
+          cylinder(0.158, 0.158, 0.022, [x, WHEEL_Y, hubcapZ], [HALF_PI, 0, 0], {
+            color: "#d2d6da",
+            metalness: 0.8,
+            roughness: 0.26,
+          }),
+          cylinder(0.044, 0.044, 0.028, [x, WHEEL_Y, hubcapZ + side * 0.008], [HALF_PI, 0, 0], {
+            color: "#e1e4e6",
+            metalness: 0.85,
+            roughness: 0.24,
+          }),
+          torus(0.044, 0.006, [x, WHEEL_Y, hubcapZ + side * 0.022], {
+            color: "#6f767e",
+            metalness: 0.8,
+            roughness: 0.34,
           }),
           ...Array.from({ length: 4 }, (_, index): MeshSpec => {
             const angle = (index / 4) * Math.PI * 2 + Math.PI / 4;
             return cylinder(
-              0.012,
-              0.012,
-              0.02,
+              0.014,
+              0.014,
+              0.014,
               [
-                x + Math.cos(angle) * 0.045,
-                WHEEL_Y + Math.sin(angle) * 0.045,
-                outerZ + side * 0.008,
+                x + Math.cos(angle) * 0.108,
+                WHEEL_Y + Math.sin(angle) * 0.108,
+                hubcapZ + side * 0.014,
               ],
               [HALF_PI, 0, 0],
-              { color: "#4f555c", metalness: 0.88, roughness: 0.3 },
+              { color: "#3c4248", metalness: 0.6, roughness: 0.45 },
             );
           }),
         ];
@@ -497,96 +506,127 @@ export const VEHICLE_SYSTEMS: VehicleSystem[] = [
     labelPosition: [0.3, 1.58, 0],
     meshes: [
       extrude(lowerBodyProfile, BODY_HALF_WIDTH * 2, [0, 0, 0], undefined, {
-        color: "#a82923",
-        metalness: 0.35,
-        roughness: 0.42,
-        bevel: 0.015,
+        ...bodyPaint,
+        bevel: 0.018,
         bevelSegments: 2,
       }),
       extrude(cabinProfile, CABIN_HALF_WIDTH * 2, [0, 0, 0], undefined, {
-        color: "#a82923",
-        metalness: 0.35,
-        roughness: 0.42,
-        bevel: 0.015,
+        ...bodyPaint,
+        bevel: 0.018,
         bevelSegments: 2,
       }),
-      roundedBox([1.45, 0.03, 1.3], [0, 1.395, 0], 0.012, undefined, {
+      roundedBox([1.4, 0.028, 1.3], [0.54, 1.397, 0], 0.015, undefined, {
         color: "#7d1f1a",
-        metalness: 0.35,
-        roughness: 0.45,
+        metalness: 0.36,
+        roughness: 0.44,
       }),
-      roundedBox([0.95, 0.03, 1.3], [-1.28, 1.075, 0], 0.012, [0, 0, 0.03], {
-        color: "#b5352c",
-        metalness: 0.35,
-        roughness: 0.42,
-      }),
+      roundedBox([0.88, 0.028, 1.3], [-1.39, 0.885, 0], 0.015, [0, 0, 0.14], bodyHighlight),
       extrude(frontSideWindow, 0.012, [0, 0, CABIN_HALF_WIDTH + 0.006], undefined, glassFinish),
       extrude(frontSideWindow, 0.012, [0, 0, -CABIN_HALF_WIDTH - 0.018], undefined, glassFinish),
       extrude(rearSideWindow, 0.012, [0, 0, CABIN_HALF_WIDTH + 0.006], undefined, glassFinish),
       extrude(rearSideWindow, 0.012, [0, 0, -CABIN_HALF_WIDTH - 0.018], undefined, glassFinish),
-      roundedBox([0.035, 0.36, 1.3], [-0.835, 1.265, 0], 0.015, [0, 0, -0.764], glassFinish),
-      roundedBox([0.035, 0.8, 1.25], [1.3, 1.18, 0], 0.015, [0, 0, -2.09], glassFinish),
-      roundedBox([0.16, 0.18, 1.6], [-1.84, 0.42, 0], 0.045, undefined, bodyDark),
-      roundedBox([0.16, 0.18, 1.6], [1.84, 0.42, 0], 0.045, undefined, bodyDark),
-      roundedBox([0.035, 0.18, 0.56], [-1.904, 0.72, 0], 0.015, undefined, bodyDark),
-      roundedBox([0.04, 0.18, 0.42], [-1.9, 0.8, 0.52], 0.025, undefined, {
-        color: "#e8e3cf",
-        metalness: 0.15,
-        roughness: 0.2,
-      }),
-      roundedBox([0.04, 0.18, 0.42], [-1.9, 0.8, -0.52], 0.025, undefined, {
-        color: "#e8e3cf",
-        metalness: 0.15,
-        roughness: 0.2,
-      }),
-      roundedBox([0.045, 0.1, 0.12], [-1.905, 0.69, 0.7], 0.015, undefined, {
-        color: "#d98b2b",
-        metalness: 0.2,
+      roundedBox([0.032, 0.76, 1.3], [-0.635, 1.165, 0], 0.012, [0, 0, -0.972], glassFinish),
+      roundedBox([0.032, 0.51, 1.24], [1.555, 1.17, 0], 0.012, [0, 0, 0.715], glassFinish),
+      roundedBox([0.12, 0.024, 1.2], [-0.92, 0.958, 0], 0.01, undefined, bodyTrim),
+      roundedBox([0.16, 0.17, 1.64], [-1.84, 0.42, 0], 0.045, undefined, bodyPaint),
+      roundedBox([0.16, 0.17, 1.64], [1.84, 0.42, 0], 0.045, undefined, bodyPaint),
+      roundedBox([0.13, 0.055, 1.58], [-1.84, 0.335, 0], 0.022, undefined, bodyDark),
+      roundedBox([0.13, 0.055, 1.58], [1.84, 0.335, 0], 0.022, undefined, bodyDark),
+      roundedBox([0.032, 0.11, 0.68], [-1.904, 0.72, 0], 0.012, undefined, bodyDark),
+      cylinder(0.075, 0.075, 0.022, [-1.923, 0.72, 0], [0, 0, HALF_PI], badgeSilver),
+      cylinder(0.045, 0.045, 0.026, [-1.928, 0.72, 0], [0, 0, HALF_PI], {
+        color: "#5f666d",
+        metalness: 0.82,
         roughness: 0.3,
       }),
-      roundedBox([0.045, 0.1, 0.12], [-1.905, 0.69, -0.7], 0.015, undefined, {
-        color: "#d98b2b",
+      roundedBox([0.045, 0.16, 0.46], [-1.895, 0.72, 0.5], 0.03, undefined, lightLens),
+      roundedBox([0.045, 0.16, 0.46], [-1.895, 0.72, -0.5], 0.03, undefined, lightLens),
+      roundedBox([0.016, 0.08, 0.09], [-1.92, 0.72, 0.66], 0.015, undefined, {
+        color: "#d6d9d1",
         metalness: 0.2,
-        roughness: 0.3,
+        roughness: 0.25,
       }),
-      roundedBox([0.04, 0.3, 0.18], [1.905, 0.86, 0.62], 0.025, undefined, {
-        color: "#8e1f1a",
+      roundedBox([0.016, 0.08, 0.09], [-1.92, 0.72, -0.66], 0.015, undefined, {
+        color: "#d6d9d1",
         metalness: 0.2,
-        roughness: 0.28,
+        roughness: 0.25,
       }),
-      roundedBox([0.04, 0.3, 0.18], [1.905, 0.86, -0.62], 0.025, undefined, {
-        color: "#8e1f1a",
+      roundedBox([0.03, 0.055, 0.78], [-1.914, 0.36, 0], 0.014, undefined, bodyDark),
+      roundedBox([0.024, 0.08, 0.3], [-1.923, 0.46, 0], 0.01, undefined, {
+        color: "#131416",
         metalness: 0.2,
-        roughness: 0.28,
+        roughness: 0.6,
       }),
-      box([2.9, 0.035, 0.02], [0.05, 1.16, BODY_HALF_WIDTH + 0.012], undefined, bodyDark),
-      box([2.9, 0.035, 0.02], [0.05, 1.16, -BODY_HALF_WIDTH - 0.012], undefined, bodyDark),
-      roundedBox([0.16, 0.1, 0.08], [-0.72, 1.14, 0.86], 0.025, undefined, bodyDark),
-      roundedBox([0.16, 0.1, 0.08], [-0.72, 1.14, -0.86], 0.025, undefined, bodyDark),
+      roundedBox([0.045, 0.34, 0.2], [1.89, 0.78, 0.6], 0.028, undefined, tailRed),
+      roundedBox([0.045, 0.34, 0.2], [1.89, 0.78, -0.6], 0.028, undefined, tailRed),
+      roundedBox([0.014, 0.085, 0.17], [1.914, 0.675, 0.6], 0.014, undefined, {
+        color: "#b86a2f",
+        metalness: 0.22,
+        roughness: 0.32,
+      }),
+      roundedBox([0.014, 0.085, 0.17], [1.914, 0.675, -0.6], 0.014, undefined, {
+        color: "#b86a2f",
+        metalness: 0.22,
+        roughness: 0.32,
+      }),
+      roundedBox([0.03, 0.018, 0.36], [1.69, 1.05, 0.17], 0.008, undefined, bodyDark),
+      roundedBox([0.024, 0.08, 0.3], [1.923, 0.46, 0], 0.01, undefined, {
+        color: "#131416",
+        metalness: 0.2,
+        roughness: 0.6,
+      }),
       roundedBox(
-        [0.14, 0.035, 0.025],
-        [0.02, 1.04, BODY_HALF_WIDTH + 0.015],
-        0.01,
+        [1.68, 0.036, 0.022],
+        [0.14, 0.6, BODY_HALF_WIDTH + 0.008],
+        0.012,
         undefined,
-        bodyDark,
+        bodyTrim,
       ),
       roundedBox(
-        [0.14, 0.035, 0.025],
-        [0.02, 1.04, -BODY_HALF_WIDTH - 0.015],
-        0.01,
+        [1.68, 0.036, 0.022],
+        [0.14, 0.6, -BODY_HALF_WIDTH - 0.008],
+        0.012,
         undefined,
-        bodyDark,
+        bodyTrim,
       ),
-      ...[FRONT_AXLE_X, REAR_AXLE_X].flatMap((x): MeshSpec[] =>
-        [-1, 1].flatMap((side): MeshSpec[] => [
+      box([0.008, 0.64, 0.012], [-0.7, 0.62, BODY_HALF_WIDTH + 0.003], undefined, bodySeam),
+      box([0.008, 0.64, 0.012], [-0.7, 0.62, -BODY_HALF_WIDTH - 0.003], undefined, bodySeam),
+      box([0.008, 0.64, 0.012], [0.63, 0.62, BODY_HALF_WIDTH + 0.003], undefined, bodySeam),
+      box([0.008, 0.64, 0.012], [0.63, 0.62, -BODY_HALF_WIDTH - 0.003], undefined, bodySeam),
+      roundedBox(
+        [0.17, 0.04, 0.028],
+        [0.4, 0.8, BODY_HALF_WIDTH + 0.018],
+        0.012,
+        undefined,
+        bodyTrim,
+      ),
+      roundedBox(
+        [0.17, 0.04, 0.028],
+        [0.4, 0.8, -BODY_HALF_WIDTH - 0.018],
+        0.012,
+        undefined,
+        bodyTrim,
+      ),
+      roundedBox([0.13, 0.13, 0.014], [1.05, 0.74, -BODY_HALF_WIDTH - 0.006], 0.02, undefined, {
+        color: "#9b261f",
+        metalness: 0.36,
+        roughness: 0.45,
+      }),
+      roundedBox([0.14, 0.095, 0.07], [-0.74, 0.98, 0.86], 0.03, undefined, bodyDark),
+      roundedBox([0.14, 0.095, 0.07], [-0.74, 0.98, -0.86], 0.03, undefined, bodyDark),
+      roundedBox([0.05, 0.03, 0.09], [-0.76, 0.94, 0.81], 0.012, undefined, bodyDark),
+      roundedBox([0.05, 0.03, 0.09], [-0.76, 0.94, -0.81], 0.012, undefined, bodyDark),
+      cylinder(0.006, 0.006, 0.38, [-1.05, 1.14, 0.74], [0.16, 0, -0.14], bodyDark),
+      ...[-1, 1].flatMap((side): MeshSpec[] =>
+        [FRONT_AXLE_X, REAR_AXLE_X].map((x) =>
           extrude(
             archTrimShape(0.39, 0.345),
             0.025,
             [x, WHEEL_Y, side * (BODY_HALF_WIDTH + 0.005)],
             undefined,
-            { color: "#7d211d", metalness: 0.35, roughness: 0.5 },
+            { color: "#8f2620", metalness: 0.36, roughness: 0.48 },
           ),
-        ]),
+        ),
       ),
     ],
   },

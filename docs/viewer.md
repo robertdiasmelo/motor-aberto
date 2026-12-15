@@ -7,7 +7,7 @@ O viewer atual é um **vertical slice com geometria procedural detalhada** (aind
 - 25 peças mapeadas em `apps/web/src/viewer/partViews.ts`.
 - Alternância **Motor detalhado ↔ Carro completo** no mesmo viewer.
 - Carro completo em blockout calibrado com 11 sistemas selecionáveis; tocar em um sistema destaca-o e apaga os demais sem perder o contexto do veículo (`vehicleSystems.ts` / `VehicleBlockout.tsx`).
-- Carroceria do Gol G2 com silhueta de hatch, para-choques, faróis, lanternas, vidros, retrovisores e caixas de roda; medidas em metros vindas do `vehicle.json` (3.807 × 1.647 × 1.411 m, entre-eixos 2.468 m, bitolas 1.388/1.384 m e pneus 175/70 R13).
+- Carroceria do Gol G2 com silhueta de hatch ajustada por fotos reais (cintura baixa, cabine mais alta, teto longo e hatch íngreme), para-choques na cor, faróis retangulares, grade preta, lanternas verticais, e vidros, retrovisores, frisos, maçanetas, tampa de combustível, antena e caixas de roda; rodas 13" com calotas metálicas. Medidas em metros vindas do `vehicle.json` (3.807 × 1.647 × 1.411 m, entre-eixos 2.468 m, bitolas 1.388/1.384 m e pneus 175/70 R13).
 - 19 peças externas + 6 internas (comando, válvulas, virabrequim, pistões, bielas, bomba de óleo).
 - Geometria procedural detalhada: caixas arredondadas, extrusões com furos (juntas), tornos (pistões), engrenagens (volante, polias), correia plana varrida (timing belt), tubos curvos (coletores, mangueiras) e molas helicoidais.
 - Materiais metálicos com variações locais de cor/rugosidade (ferro fundido, alumínio, aço usinado, borracha, cobre) e iluminação de estúdio com `Environment`/`Lightformer` + sombras de contato.

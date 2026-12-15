@@ -153,3 +153,15 @@ Usadas para a ficha pública do veículo. Não cobrem peças, torques ou procedi
 - Use-os para **conferir fatos** e citar página/grupo; não copie as pranchas.
 - O app público deve ter **3D, textos e ilustrações próprios**.
 - Se o projeto virar comercial, vale consultar um advogado ou buscar uma licença oficial.
+
+## Banco de imagens de referência (local)
+
+As imagens baixadas pelo proprietário ficam em `manual/images/` (pasta ignorada pelo Git; não redistribuir). O índice completo, com nomes normalizados, séries e uso recomendado, está em `manual/images/INDEX.md`.
+
+- **Fotos reais do Gol G2 2 portas** em três séries principais: prata CLi 1.6, azul (anúncio/showroom) e vinho (anúncio), além de fotos de cofre, interior, detalhes e parte inferior.
+- **Referências de maior valor para a carroceria:** perfis laterais `exterior-side-left-01.jpg`, `exterior-side-right-01.jpg`, `exterior-side-left-02.jpg` e `exterior-side-right-02.jpg`; frentes `exterior-front-01.jpg`, `exterior-front-02.jpg`, `exterior-front-03.jpg`; traseiras `exterior-rear-01.jpg`, `exterior-rear-02.jpg` e `exterior-rear-detail-01.jpg`.
+- **Cofre do motor:** `engine-bay-01.jpg` a `engine-bay-11.jpg` (atenção: algumas fotos são de versões/anos diferentes do G2; o filtro de ar redondo e o layout longitudinal do AP aparecem em várias).
+- **Detalhes e parte inferior:** tampa de combustível, estepe 175/70 R13, caixa de roda traseira, tanque de combustível, linha de escape e assoalho.
+- **Imagens geradas pelo Gemini:** `gemini-exploded-engine-parts-es.jpeg` (diagrama explodido com rótulos em espanhol) e `gemini-red-gol-front-engine-bay.jpeg` (frente/cofre de Gol vermelho). São referência **visual apenas**: servem para ideias de composição, layering e cores; não são fonte de medidas, peças, torques ou funcionamento. O diagrama tem imprecisões (por exemplo, filtro de ar oval em vez do redondo do CFI, rótulos e algumas formas genéricas).
+- **Uso no blockout:** os perfis laterais confirmaram a proporção real da carroceria — cintura em ~0,93 m (≈66% de 1,411 m), base do teto em ~1,30 m, teto plano longo até a traseira (~x = −0,28 a +1,36 m) e porta traseira/hatch inclinada (~1,39 → 1,72 m). Isso corrigiu o modelo anterior, que tinha cintura alta (~1,16 m) e cabine curta/traseira fastback.
+- **Privacidade:** as fotos podem mostrar placas de terceiros; ficam apenas locais e não entram em docs, build ou Git.
