@@ -43,19 +43,22 @@ pnpm go:usage
 
 ## Política de troca
 
+A troca é feita **pelo próprio agente**, de forma automática em limites de tarefa; o usuário não precisa trocar o modelo manualmente nem ser lembrado de voltar ao padrão.
+
 1. Comece no `default`.
-2. Suba para `hard` quando a tarefa envolver 3D, arquitetura de viewer, refactor amplo ou bug que o Flash não resolve.
+2. Avalie a tarefa antes de começar e suba para `hard` quando ela envolver 3D, arquitetura de viewer, refactor amplo ou bug que o Flash não resolve.
 3. Suba para `frontier` só quando `hard` travar ou a decisão for realmente crítica; volte assim que terminar.
 4. Use `docs` para documentação e rascunhos; é grátis e não consome allowance.
-5. Antes e depois de sessões pesadas, rode `pnpm go:usage`.
+5. Antes e depois de sessões pesadas, rode `pnpm go:usage` (e `pnpm model:status` para conferir a sessão).
 6. Se o mensal passar de ~70%, volte ao `default` e priorize modelos gratuitos/baratos.
 7. Se a janela de 5h passar de ~80%, pare ou use `docs` até resetar.
 8. Troque em **limites de tarefa**, não no meio de uma resposta longa.
+9. Ao concluir a tarefa, avalie se ainda precisa do preset superior e **volte ao `default` automaticamente**; relate a troca apenas em uma linha, sem pedir ação ao usuário.
 
 ## Limites
 
-- A API troca o modelo da sessão; o usuário ainda pode sobrescrever pelo `/models`.
-- O agente não roda um daemon em background. A troca acontece quando ele decide, em um ponto seguro.
+- A API troca o modelo da sessão; o usuário ainda pode sobrescrever pelo `/models`, mas a operação normal é automática e feita pelo agente.
+- O agente não roda um daemon em background. A troca acontece quando ele decide, em um ponto seguro (limite de tarefa), avaliando necessidade e consumo.
 - Sem o OAuth conectado e sem chave pessoal, o `go:usage` não funciona; o `model:status` continua mostrando os tokens locais.
 - O endpoint de troca é experimental na API local; se o servidor reiniciar, confira o modelo com `pnpm model:status`.
 
