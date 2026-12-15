@@ -25,6 +25,49 @@ test.describe("lista de peças", () => {
   });
 });
 
+test.describe("modo desafio", () => {
+  test("valida a ordem das etapas e salva o melhor resultado", async ({ page }) => {
+    await page.goto("/");
+    await page.getByRole("tab", { name: "Procedimentos" }).click();
+    await page.getByTestId("challenge-start").first().click();
+
+    const player = page.getByTestId("procedure-player");
+    await expect(player).toHaveAttribute("data-mode", "challenge");
+    await expect(page.getByTestId("challenge-board")).toBeVisible();
+    await expect(page.getByTestId("challenge-option")).toHaveCount(7);
+    await expect(page.locator(".procedure-steps")).toHaveCount(0);
+
+    await page.getByTestId("challenge-option").filter({ hasText: "Confira o resultado" }).click();
+    await expect(page.getByTestId("challenge-feedback")).toBeVisible();
+
+    const steps = [
+      "Prepare o carro",
+      "Limpe a região",
+      "Remova a tampa",
+      "Remova a junta antiga",
+      "Instale a junta nova",
+      "Recoloque e aperte",
+      "Confira o resultado",
+    ];
+
+    for (const title of steps) {
+      await page.getByTestId("challenge-option").filter({ hasText: title }).click();
+    }
+
+    const result = page.getByTestId("challenge-result");
+    await expect(result).toBeVisible();
+    await expect(page.getByTestId("challenge-score")).toContainText("6");
+    await expect(page.getByTestId("challenge-score")).toContainText("/7");
+
+    await page.reload();
+    await page.getByRole("tab", { name: "Procedimentos" }).click();
+    const card = page.locator(
+      '[data-testid="procedure-card"][data-procedure-id="proc.engine.valve-cover-gasket"]',
+    );
+    await expect(card.getByTestId("challenge-best")).toContainText("6/7");
+  });
+});
+
 test.describe("quiz", () => {
   test("responde 10 perguntas e mostra o resultado", async ({ page }) => {
     await page.goto("/");

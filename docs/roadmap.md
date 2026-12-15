@@ -55,7 +55,7 @@
 - [x] Progresso salvo no navegador.
 - [x] Lista de peças por procedimento com OEM, cópia e CSV.
 - [x] Quiz de identificação com 10 perguntas geradas do catálogo.
-- [ ] Validação de ordem / modo desafio.
+- [x] Validação de ordem / modo desafio.
 - [ ] Torques e números OEM revisados pelo mecânico.
 
 **Critério de aceite:** 80% de acerto em um quiz de 20 perguntas e execução correta de 3 procedimentos.

@@ -12,6 +12,24 @@ O player de procedimentos transforma o catálogo em uma sequência prática de a
 6. O usuário avança, volta ou pula para uma etapa pelo trilho numerado.
 7. Ao concluir, o progresso é salvo em `localStorage` e o card exibe “concluído”.
 
+## Modo desafio
+
+Cada procedimento também pode ser iniciado em **Modo desafio**:
+
+1. As etapas aparecem embaralhadas, só com o título da ação.
+2. O usuário escolhe qual é o próximo passo; a instrução, ferramentas e avisos só são revelados depois do acerto.
+3. Um erro mostra feedback imediato e conta para o placar; a etapa só pontua como “de primeira” se for escolhida sem erro desde a etapa anterior.
+4. Ao completar a sequência, o desafio é concluído com percentual de acertos de primeira, total de tentativas erradas e melhor resultado.
+5. O melhor resultado fica salvo por procedimento em `localStorage` e aparece no card; concluir o desafio também marca o procedimento como concluído.
+
+A chave usada no navegador é:
+
+```text
+motor-aberto:challenge-best
+```
+
+Formato: objeto `procedimentoId → { firstTry, total }`. A ordem embaralhada é gerada no cliente e nunca altera a ordem canônica do conteúdo.
+
 ## Conteúdo
 
 Os procedimentos ficam em:
@@ -59,8 +77,8 @@ A lista pode ser copiada como texto ou baixada em CSV (`;`), pronta para levar �
 
 ## Testes
 
-- Unitários: foco das peças, cálculo de progresso e última etapa.
-- E2E: lista, início, avanço/volta, conclusão, persistência após reload, destaque da peça, segurança, ferramentas e mobile.
+- Unitários: foco das peças, cálculo de progresso, última etapa, embaralhamento, validação de ordem e placar do desafio.
+- E2E: lista, início, avanço/volta, conclusão, persistência após reload, destaque da peça, segurança, ferramentas, modo desafio e mobile.
 
 ```bash
 pnpm test
@@ -69,8 +87,7 @@ pnpm test:e2e
 
 ## Próximos passos
 
-- Modo desafio: esconder a instrução e validar a ordem das ações.
-- Quiz de identificação das peças.
 - Torques e números OEM reais após a revisão do mecânico.
 - Animações de remoção/instalação por etapa.
 - Modelos GLB reais no lugar do placeholder.
+- Expansão do modo desafio para prazos e dicas progressivas (opcional).

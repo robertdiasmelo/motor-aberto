@@ -23,6 +23,7 @@ Aprender mecânica é caro e arriscado: ferramentas, espaço, medo de quebrar a 
 - **25 peças** do motor AP-1600, organizadas em **12 montagens** e **1 sistema**, com **números OEM extraídos e cruzados nos dois catálogos VW** (em revisão).
 - **2 procedimentos** guiados em rascunho: junta da tampa de válvulas e junta do cárter.
 - **Player de procedimentos** com etapas, ferramentas, segurança, progresso, destaque das peças no 3D e conclusão salva no navegador.
+- **Modo desafio** nos procedimentos: etapas embaralhadas, validação de ordem, feedback imediato e melhor resultado salvo no navegador.
 - **Lista de peças** por procedimento, com OEM do catálogo VW, cópia em texto e download CSV.
 - **Quiz de identificação** com 10 perguntas geradas do catálogo, feedback imediato e melhor resultado salvo no navegador.
 - **Vista 3D explodida** com geometria placeholder: 25 peças mapeadas, slider de explosão, rótulos, seleção, transparência para ver internos e 4 câmeras.
@@ -122,4 +123,4 @@ Os identificadores do veículo foram usados apenas para confirmar a variante. O 
 
 ## Próximo passo
 
-O próximo incremento é trocar a **geometria placeholder** do viewer pelos modelos reais do long block (Blender/fotogrametria), mantendo o mesmo contrato `partId` → nó do GLB. Depois entram os internos com corte, o modo desafio dos procedimentos e o fallback 2.5D. Ver [docs/viewer.md](docs/viewer.md), [docs/procedures.md](docs/procedures.md), [docs/quiz.md](docs/quiz.md) e [docs/roadmap.md](docs/roadmap.md).
+O próximo incremento é trocar a **geometria placeholder** do viewer pelos modelos reais do long block (Blender/fotogrametria), mantendo o mesmo contrato `partId` → nó do GLB. Depois entram os internos com corte e o fallback 2.5D. Ver [docs/viewer.md](docs/viewer.md), [docs/procedures.md](docs/procedures.md), [docs/quiz.md](docs/quiz.md) e [docs/roadmap.md](docs/roadmap.md).
