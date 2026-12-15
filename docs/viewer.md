@@ -5,7 +5,9 @@ O viewer atual é um **vertical slice com geometria procedural detalhada** (aind
 ## O que já funciona
 
 - 25 peças mapeadas em `apps/web/src/viewer/partViews.ts`.
-- 19 peças externas + 6 internas (câmaras, comando, válvulas, virabrequim, pistões, bielas, bomba de óleo).
+- Alternância **Motor detalhado ↔ Carro completo** no mesmo viewer.
+- Carro completo em blockout com 10 sistemas selecionáveis; tocar em um sistema destaca-o e apaga os demais sem perder o contexto do veículo (`vehicleSystems.ts` / `VehicleBlockout.tsx`).
+- 19 peças externas + 6 internas (comando, válvulas, virabrequim, pistões, bielas, bomba de óleo).
 - Geometria procedural detalhada: caixas arredondadas, extrusões com furos (juntas), tornos (pistões), engrenagens (volante, polias), correia plana varrida (timing belt), tubos curvos (coletores, mangueiras) e molas helicoidais.
 - Materiais metálicos com variações locais de cor/rugosidade (ferro fundido, alumínio, aço usinado, borracha, cobre) e iluminação de estúdio com `Environment`/`Lightformer` + sombras de contato.
 - Slider de explosão 0–100%.
@@ -49,15 +51,19 @@ O teste `apps/web/src/viewer/partViews.test.ts` garante que:
 2. todo `partId` das views existe no catálogo;
 3. não há peça sem malha nem transformação inválida.
 
+## Contrato do veículo e ocorrências
+
+O [ADR 0003](adr/0003-lego-occurrences-vehicle-scene.md) define o modelo `Part` (definição) + `Occurrence` (instância com quantidade) + `Relation` (fixação, vedação, encaixe e conexão). A ficha da peça já mostra quantidade e “Encaixes e conexões”. O blockout do carro usa o mesmo invólucro de câmera, materiais, iluminação e renderização sob demanda do motor; no futuro, os sistemas serão compostos por GLBs no referencial do veículo.
+
 ## Controles
 
 | Controle                | Efeito                                                           |
 | ----------------------- | ---------------------------------------------------------------- |
-| Explodir                | Aplica `explode * view.explode` em cada peça                     |
+| Separar peças           | Aplica `explode * view.explode` em cada peça                     |
 | Rótulos                 | Mostra o nome de todas as peças visíveis                         |
 | Ver internos            | Torna o bloco/cabeçote/cárter transparentes e revela os internos |
 | 3/4, Frente, Lado, Topo | Move a `CameraControls` com transição                            |
-| Resetar                 | Zera explosão, rótulos, transparência e volta a 3/4              |
+| Redefinir               | Zera explosão, rótulos, transparência/destaque e volta a 3/4     |
 | Chips                   | Selecionam uma peça; peças internas ativam “Ver internos”        |
 
 ## Modo procedimento
@@ -79,7 +85,7 @@ O viewer expõe `window.__motorAberto` para testes:
 ```ts
 window.__motorAberto?.selectPart("part.engine.crankcase");
 window.__motorAberto?.getState();
-// { selectedPartId, explode, showLabels, transparent, camera }
+// { selectedPartId, explode, showLabels, transparent, camera, scene, selectedSystemId }
 ```
 
 Ele é registrado no `useEffect` e removido no cleanup.
@@ -103,7 +109,7 @@ Tipos de malha disponíveis em `MeshSpec` (`partViews.ts`): `box`, `roundedBox`,
 - O viewer é carregado em **chunk separado** via `React.lazy`.
 - As malhas procedurais de cada peça são fundidas por acabamento (cor/metalness/roughness) em `apps/web/src/viewer/meshGeometry.ts` e guardadas em cache: as 324 malhas viraram 126 lotes, com uma `BufferGeometry` por acabamento e `frameloop="demand"` (só renderiza em mudança de câmera/seleção/explosão).
 - Sem shadow map por malha; a sombra de contato é calculada uma vez (`ContactShadows` com `frames={1}`).
-- Build atual: catálogo ~434 KB (128 KB gzip); viewer ~1,07 MB (287 KB gzip).
+- Build atual: catálogo ~463 KB (135 KB gzip); viewer ~1,07 MB (289 KB gzip).
 - Próximos passos: LOD, compressão Draco/Meshopt, texturas KTX2, `AdaptiveDpr` e fallback 2.5D em aparelhos fracos.
 - Metas: 60 fps em Android intermediário; < 8 MB de GLB por sistema; < 2 MB de textura por sistema.
 
@@ -114,4 +120,4 @@ pnpm test        # unitários, incluindo o mapeamento 25/25
 pnpm test:e2e    # Playwright: catálogo, 3D, explosão, rótulos, internos, câmera e mobile
 ```
 
-O E2E usa `data-testid="viewer-shell"` e atributos `data-selected-part`, `data-explode`, `data-labels`, `data-transparent` e `data-camera` para evitar testes frágeis de pixel.
+O E2E usa `data-testid="viewer-shell"` e atributos `data-selected-part`, `data-explode`, `data-labels`, `data-transparent`, `data-camera`, `data-scene` e `data-selected-system` para evitar testes frágeis de pixel.

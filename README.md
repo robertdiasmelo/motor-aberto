@@ -27,7 +27,8 @@ Aprender mecânica é caro e arriscado: ferramentas, espaço, medo de quebrar a 
 - **Modo desafio** nos procedimentos: etapas embaralhadas, validação de ordem, feedback imediato e melhor resultado salvo no navegador.
 - **Lista de peças** por procedimento, com OEM do catálogo VW, cópia em texto e download CSV.
 - **Quiz de identificação** com 10 perguntas geradas do catálogo, feedback imediato e melhor resultado salvo no navegador.
-- **Vista 3D explodida** com geometria procedural detalhada: 25 peças mapeadas, formas mecânicas (bloco com nervuras, cárter estampado, cabeçote com dutos, tampa com respiro/tampa de óleo, correia plana, engrenagens, virabrequim, pistões, molas), materiais metálicos e iluminação de estúdio, controle “Separar peças”, rótulos, seleção, transparência para ver internos e 4 câmeras.
+- **Modelo Lego embrionário**: peças-tipo, ocorrências com quantidade e relações mecânicas (fixação, vedação, encaixe e conexão); a ficha mostra “Encaixes e conexões”.
+- **Vista 3D explodida** com geometria procedural detalhada: 25 peças mapeadas, formas mecânicas (bloco com nervuras, cárter estampado, cabeçote com dutos, tampa com respiro/tampa de óleo, correia plana, engrenagens, virabrequim, pistões, molas), materiais metálicos e iluminação de estúdio, controle “Separar peças”, rótulos, seleção, transparência para ver internos e 4 câmeras. O mesmo viewer alterna para o **carro completo em blockout**, com 10 sistemas selecionáveis e destaque dentro do todo.
 - **Schema Zod** para veículo, sistema, montagem, peça e procedimento.
 - **Content lint** que valida referências, IDs, ciclo da árvore, fontes e privacidade.
 - **Testes unitários** de schema, conteúdo e mapeamento 3D.
@@ -90,7 +91,8 @@ motor-aberto/
 
 - [docs/references.md](docs/references.md) — catálogos, manuais e links úteis, com cobertura, preço, status e cuidados legais.
 - [docs/technical-data.md](docs/technical-data.md) — dados técnicos consolidados: identificação, capacidades, fluidos, torques, sincronismo e o que ainda depende de conferência física.
-- [docs/viewer.md](docs/viewer.md) — arquitetura do viewer 3D, eixos, peças mapeadas, debug e como trocar a geometria procedural por GLB real.
+- [docs/viewer.md](docs/viewer.md) — arquitetura do viewer 3D, motor/carro em blockout, eixos, peças mapeadas, debug e como trocar a geometria procedural por GLB real.
+- [docs/adr/0003-lego-occurrences-vehicle-scene.md](docs/adr/0003-lego-occurrences-vehicle-scene.md) — contrato de ocorrências, relações e cena única do veículo.
 - [docs/ux.md](docs/ux.md) — decisões de usabilidade mobile-first, onboarding, ajuda, linguagem e acessibilidade.
 - [docs/procedures.md](docs/procedures.md) — player guiado, foco das peças, progresso local e lista de peças.
 - [docs/quiz.md](docs/quiz.md) — tipos de pergunta, pontuação e melhor resultado.

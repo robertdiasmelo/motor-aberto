@@ -8,6 +8,8 @@
 | Sistema      | `system`  | `engine`                         |
 | Montagem     | `asm.`    | `asm.engine.cylinder-head`       |
 | Peça         | `part.`   | `part.engine.crankshaft`         |
+| Ocorrência   | `occ.`    | `occ.engine.head-bolts`          |
+| Relação      | `rel.`    | `rel.engine.head-gasket.seals`   |
 | Procedimento | `proc.`   | `proc.engine.valve-cover-gasket` |
 | Fonte        | livre     | `manual-reparacoes-gol`          |
 
@@ -21,7 +23,7 @@ Ficha pública: marca, modelo, geração, ano, versão, motor, transmissão, dim
 
 ### Sistema
 
-Agrupa um conjunto funcional (motor, arrefecimento, suspensão, freios...). Contém a árvore de montagens.
+Agrupa um conjunto funcional (motor, arrefecimento, suspensão, freios...). Contém a árvore de montagens, as ocorrências posicionadas e as relações mecânicas entre elas.
 
 ### Montagem
 
@@ -32,10 +34,19 @@ Nó da árvore: “long block”, “bloco”, “cabeçote”, “tampa de vál
 A unidade de conhecimento. Campos obrigatórios:
 
 - `name`, `slug`, `function`, `location`;
+- `kind` (tipo: estrutural, fixador, vedação, junta, móvel, bomba etc.);
 - `review`, `confidence`;
 - `sources` (IDs de fonte).
 
 Campos opcionais: material, números OEM, ferramentas, avisos, notas de serviço, dificuldade, mídia, tags.
+
+### Ocorrência
+
+Instância de uma peça-tipo em uma montagem. Campos: `id`, `assemblyId`, `partId`, `quantity` (padrão 1) e, quando houver GLB, `nodeNames`. A definição da peça é reutilizada; a ocorrência informa quantas unidades existem e onde estão. Toda peça publicada precisa de ao menos uma ocorrência.
+
+### Relação
+
+Aresta mecânica entre ocorrências: `fastens` (fixa), `sealsBetween` (veda), `matesWith` (encaixa), `connectsFluid`, `connectsElectrical` ou `connectsMechanical`. Tem `from`, `to[]` e descrição opcional. Pode cruzar sistemas sem duplicar a peça.
 
 ### Procedimento
 
@@ -56,6 +67,10 @@ Regras do lint:
 - `verified` exige pelo menos uma fonte e um revisor.
 - `confidence: high` com status `draft` gera aviso.
 - `verified` com `confidence: low` gera aviso.
+- toda peça precisa de ocorrência;
+- ocorrência deve apontar para peça e montagem existentes e coerentes;
+- relação deve apontar para ocorrências existentes;
+- `quantity` deve corresponder ao número de `nodeNames` quando informado.
 
 ## Fontes
 
@@ -69,11 +84,12 @@ O bundle público não pode conter `vin`, `plate`, `renavam`, `engineNumber` ou 
 
 1. Escolha a montagem em `systems/<sistema>.json`.
 2. Adicione o objeto em `parts/<sistema>.json`.
-3. Preencha `function` e `location` em português didático.
-4. Adicione fontes em `sources.json` (se já existirem).
-5. Marque `review.status` como `draft`.
-6. Rode `pnpm content:lint` e `pnpm test`.
-7. Peça a revisão do mecânico antes de marcar `verified`.
+3. Preencha `kind`, `function` e `location` em português didático.
+4. Crie a ocorrência em `systems/<sistema>.json` com `assemblyId`, `partId` e `quantity`.
+5. Adicione fontes em `sources.json` (se já existirem).
+6. Marque `review.status` como `draft`.
+7. Rode `pnpm content:lint` e `pnpm test`.
+8. Peça a revisão do mecânico antes de marcar `verified`.
 
 ## Como adicionar um procedimento
 

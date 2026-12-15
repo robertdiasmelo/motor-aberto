@@ -1,6 +1,7 @@
 import { describe, expect, it } from "vitest";
 import { buildPartGeometry, getPartGeometry } from "./meshGeometry";
-import { PART_VIEWS } from "./partViews";
+import { PART_VIEWS, type PartView } from "./partViews";
+import { VEHICLE_SYSTEMS } from "./vehicleSystems";
 
 describe("meshGeometry", () => {
   it("agrupa as malhas por acabamento reduzindo draw calls", () => {
@@ -26,6 +27,30 @@ describe("meshGeometry", () => {
     }
 
     expect(totalBuckets).toBeLessThan(totalMeshes);
+  });
+
+  it("gera blockouts para todos os sistemas do veículo", () => {
+    expect(VEHICLE_SYSTEMS).toHaveLength(10);
+
+    for (const system of VEHICLE_SYSTEMS) {
+      const view: PartView = {
+        partId: `system.${system.id}`,
+        position: [0, 0, 0],
+        explode: [0, 0, 0],
+        color: system.color,
+        metalness: 0.35,
+        roughness: 0.5,
+        meshes: system.meshes,
+      };
+      const geometry = buildPartGeometry(view);
+
+      expect(system.meshes.length).toBeGreaterThan(0);
+      expect(geometry.buckets.length).toBeGreaterThan(0);
+      for (const bucket of geometry.buckets) {
+        expect(bucket.geometry.getAttribute("position").count).toBeGreaterThan(0);
+        bucket.geometry.dispose();
+      }
+    }
   });
 
   it("reaproveita a geometria em cache para a mesma peça", () => {

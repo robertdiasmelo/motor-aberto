@@ -14,7 +14,7 @@ content/ (JSON versionado)
    │
    └─ apps/web (React + Vite)
          ├─ catálogo
-         ├─ viewer 3D (placeholder, lazy)
+         ├─ viewer 3D (motor + carro em blockout, lazy)
          ├─ procedimentos guiados + lista de peças
          └─ quiz de identificação
 ```
@@ -58,10 +58,10 @@ Unity/Unreal entram apenas se um dia precisarmos de física real de montagem ou 
 
 ## Viewer 3D
 
-- Estado atual: geometria placeholder para as 25 peças do motor.
+- Estado atual: geometria procedural para as 25 peças do motor + carro completo em blockout com destaque de sistemas.
 - Carregamento lazy em chunk separado (`LazyEngineViewer`).
 - Formato futuro: glTF/GLB com Draco/Meshopt e texturas KTX2.
-- Cada nó do GLB terá `userData.partId` apontando para o JSON.
+- Cada nó do GLB terá metadados `partId`/`occurrenceId`/`systemId`/`assemblyId` apontando para o JSON.
 - Vista explodida: vetor `explode` por peça + animação.
 - Labels: overlay HTML.
 - Foco de procedimento: peças fora do passo ficam esmaecidas; peças do passo recebem contorno vermelho.
@@ -75,7 +75,7 @@ Unity/Unreal entram apenas se um dia precisarmos de física real de montagem ou 
 - O viewer recebe `focusPartIds` da etapa e destaca as peças correspondentes.
 - Peças internas ativam a transparência automaticamente.
 - O progresso é salvo em `localStorage`; não há backend nem dado pessoal.
-- Os procedimentos atuais são rascunhos e serão revisados pelo mecânico.
+- Os procedimentos atuais foram revisados contra manuais; a conferência física no veículo ainda está pendente.
 
 ## Quiz e lista de peças
 

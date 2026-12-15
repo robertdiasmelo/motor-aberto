@@ -1,0 +1,64 @@
+import { expect, test } from "@playwright/test";
+
+test.describe("modelo Lego", () => {
+  test("ficha explica quantidade e conexões mecânicas", async ({ page }) => {
+    await page.goto("/");
+    await page.locator('[data-testid="part-card"][data-part-id="part.engine.head-bolts"]').click();
+
+    await expect(page.getByRole("heading", { name: "Parafusos do cabeçote" })).toBeVisible();
+    await expect(page.getByText("10 unidades", { exact: true })).toBeVisible();
+
+    const connections = page.getByTestId("part-connections");
+    await expect(connections).toContainText("Fixa");
+    await expect(connections).toContainText("Cabeçote");
+    await expect(connections).toContainText("Bloco do motor");
+  });
+
+  test("carro completo destaca sistemas e abre o motor detalhado", async ({ page }) => {
+    await page.goto("/");
+    await page.getByRole("tab", { name: "Vista 3D" }).click();
+    await page.getByRole("button", { name: "Carro completo" }).click();
+
+    const shell = page.getByTestId("viewer-shell");
+    await expect(shell).toHaveAttribute("data-scene", "vehicle");
+    await expect(page.getByTestId("vehicle-system-chip")).toHaveCount(10);
+    await expect(page.getByLabel("Explodir o motor")).toHaveCount(0);
+
+    await page.locator('[data-testid="vehicle-system-chip"][data-system-id="cooling"]').click();
+    await expect(shell).toHaveAttribute("data-selected-system", "cooling");
+    const systemInfo = page.locator(".vehicle-system-info");
+    await expect(systemInfo.getByRole("heading", { name: "Arrefecimento" })).toBeVisible();
+    await expect(systemInfo).toContainText("Radiador");
+
+    await page.locator('[data-testid="vehicle-system-chip"][data-system-id="engine"]').click();
+    await expect(shell).toHaveAttribute("data-selected-system", "engine");
+    await page.getByRole("button", { name: "Abrir motor detalhado" }).click();
+
+    await expect(shell).toHaveAttribute("data-scene", "system");
+    await expect(page.getByTestId("viewer-part-chip")).toHaveCount(25);
+    await expect(page.getByLabel("Explodir o motor")).toBeVisible();
+  });
+});
+
+test.describe("modelo Lego mobile", () => {
+  test.use({ viewport: { width: 390, height: 844 } });
+
+  test("seleciona um sistema no carro sem rolagem horizontal", async ({ page }) => {
+    await page.goto("/");
+    await page.getByRole("tab", { name: "Vista 3D" }).click();
+    await page.getByRole("button", { name: "Carro completo" }).click();
+    await page.locator('[data-testid="vehicle-system-chip"][data-system-id="suspension"]').click();
+
+    await expect(page.getByTestId("viewer-shell")).toHaveAttribute(
+      "data-selected-system",
+      "suspension",
+    );
+    await expect(page.locator(".vehicle-system-info")).toContainText("Suspensão e direção");
+
+    const widths = await page.evaluate(() => ({
+      scroll: document.documentElement.scrollWidth,
+      client: document.documentElement.clientWidth,
+    }));
+    expect(widths.scroll).toBeLessThanOrEqual(widths.client);
+  });
+});

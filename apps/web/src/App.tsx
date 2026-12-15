@@ -6,10 +6,11 @@ import { catalog, collectDescendantIds, getPartConnections, type PartConnection 
 import ProceduresView from "./procedures/ProceduresView";
 import QuizView from "./quiz/QuizView";
 import { normalizeSearch } from "./search";
-import type { CameraPreset } from "./viewer/EngineViewer";
+import type { CameraPreset, ViewerScene } from "./viewer/EngineViewer";
 import LazyEngineViewer from "./viewer/LazyEngineViewer";
 import { PART_VIEW_BY_ID, PART_VIEWS } from "./viewer/partViews";
 import { ViewerControls } from "./viewer/ViewerControls";
+import { VEHICLE_SYSTEM_BY_ID, VEHICLE_SYSTEMS } from "./viewer/vehicleSystems";
 
 type ViewMode = "catalog" | "3d" | "procedures" | "quiz";
 type ReviewStatus = Part["review"]["status"];
@@ -318,6 +319,80 @@ function ViewerParts({
   );
 }
 
+function VehicleSystemsPanel({
+  selectedSystemId,
+  onSelectSystem,
+  onOpenEngine,
+}: {
+  selectedSystemId: string | null;
+  onSelectSystem: (systemId: string | null) => void;
+  onOpenEngine: () => void;
+}) {
+  const selectedSystem = selectedSystemId ? VEHICLE_SYSTEM_BY_ID.get(selectedSystemId) : undefined;
+
+  return (
+    <div className="vehicle-systems-panel">
+      <fieldset className="viewer-parts vehicle-systems">
+        <legend>Sistemas do carro — toque para destacar</legend>
+        {VEHICLE_SYSTEMS.map((system) => (
+          <button
+            key={system.id}
+            type="button"
+            className="viewer-chip vehicle-system-chip"
+            data-testid="vehicle-system-chip"
+            data-system-id={system.id}
+            aria-pressed={selectedSystemId === system.id}
+            onClick={() => onSelectSystem(selectedSystemId === system.id ? null : system.id)}
+          >
+            <span
+              className="vehicle-system-chip__dot"
+              style={{ backgroundColor: system.color }}
+              aria-hidden="true"
+            />
+            {system.name}
+            <span className={`badge${system.status === "detailed" ? " badge--verified" : ""}`}>
+              {system.status === "detailed" ? "detalhado" : "prévia"}
+            </span>
+          </button>
+        ))}
+      </fieldset>
+
+      <div className="vehicle-system-info" aria-live="polite">
+        {selectedSystem ? (
+          <>
+            <div className="vehicle-system-info__title">
+              <span
+                className="vehicle-system-chip__dot"
+                style={{ backgroundColor: selectedSystem.color }}
+                aria-hidden="true"
+              />
+              <h2>{selectedSystem.name}</h2>
+              <span
+                className={`badge${selectedSystem.status === "detailed" ? " badge--verified" : ""}`}
+              >
+                {selectedSystem.status === "detailed" ? "detalhado" : "prévia"}
+              </span>
+            </div>
+            <p>{selectedSystem.description}</p>
+            {selectedSystem.id === "engine" ? (
+              <button type="button" className="primary-button" onClick={onOpenEngine}>
+                Abrir motor detalhado
+              </button>
+            ) : (
+              <p className="vehicle-system-info__hint">
+                Esta é uma prévia da posição e do formato geral do sistema no carro. As peças e o
+                modelo detalhado entram nas próximas etapas.
+              </p>
+            )}
+          </>
+        ) : (
+          <p>Toque em um sistema no carro ou na lista acima para destacá-lo.</p>
+        )}
+      </div>
+    </div>
+  );
+}
+
 function StartGuide({
   onOpen3D,
   onOpenProcedures,
@@ -399,8 +474,9 @@ function HelpSheet({ onClose }: { onClose: () => void }) {
             <div>
               <strong>Vista 3D</strong>
               <p>
-                Arraste para girar e use a roda ou dois dedos para aproximar. Toque em uma peça para
-                selecionar e use “Separar peças” para ver o motor em partes.
+                Arraste para girar e use a roda ou dois dedos para aproximar. Alterne entre “Motor
+                detalhado” e “Carro completo”; toque em uma peça ou sistema para selecionar e use
+                “Separar peças” para abrir o motor.
               </p>
             </div>
           </li>
@@ -455,6 +531,8 @@ export default function App() {
   const [helpOpen, setHelpOpen] = useState(false);
   const [procedurePlayerActive, setProcedurePlayerActive] = useState(false);
   const [detailSheetOpen, setDetailSheetOpen] = useState(false);
+  const [viewerScene, setViewerScene] = useState<ViewerScene>("system");
+  const [selectedSystemId, setSelectedSystemId] = useState<string | null>(null);
 
   const closeDetails = () => {
     setSelectedPartId(null);
@@ -560,6 +638,8 @@ export default function App() {
       setTransparent(true);
     }
     setViewMode("3d");
+    setViewerScene("system");
+    setSelectedSystemId(null);
     setDetailSheetOpen(false);
     setFiltersOpen(false);
     setProcedurePlayerActive(false);
@@ -578,11 +658,27 @@ export default function App() {
     setDetailSheetOpen(partId !== null);
   };
 
+  const handleViewerSceneChange = (scene: ViewerScene) => {
+    setViewerScene(scene);
+    setSelectedPartId(null);
+    setDetailSheetOpen(false);
+    if (scene === "vehicle") {
+      setTransparent(false);
+    }
+  };
+
+  const handleSelectSystem = (systemId: string | null) => {
+    setSelectedSystemId(systemId);
+    setSelectedPartId(null);
+    setDetailSheetOpen(false);
+  };
+
   const resetViewer = () => {
     setExplode(0);
     setShowLabels(false);
     setTransparent(false);
     setCameraPreset("threeQuarter");
+    setSelectedSystemId(null);
   };
 
   const title =
@@ -591,7 +687,9 @@ export default function App() {
       : viewMode === "procedures"
         ? "Procedimentos guiados"
         : viewMode === "3d"
-          ? "Vista 3D do motor"
+          ? viewerScene === "vehicle"
+            ? "Carro completo em 3D"
+            : "Motor AP-1600 em 3D"
           : (selectedAssembly?.name ?? "Motor AP-1600");
 
   const subtitle =
@@ -600,7 +698,9 @@ export default function App() {
       : viewMode === "procedures"
         ? "Siga o passo a passo com ferramentas, cuidados e a peça destacada no 3D. O progresso fica salvo neste aparelho."
         : viewMode === "3d"
-          ? "Arraste para girar e use a roda ou dois dedos para aproximar. Toque em uma peça para saber o que ela faz e use “Separar peças” para ver o motor em partes."
+          ? viewerScene === "vehicle"
+            ? "Veja onde cada sistema fica no Gol e toque em um sistema para destacá-lo no carro. O motor já está detalhado; os demais aparecem como prévia 3D enquanto são modelados."
+            : "Arraste para girar e use a roda ou dois dedos para aproximar. Toque em uma peça para saber o que ela faz e use “Separar peças” para ver o motor em partes."
           : (selectedAssembly?.description ??
             "Toque em uma peça para ver para que serve, onde fica e como ela aparece no 3D do motor AP-1600.");
 
@@ -799,12 +899,37 @@ export default function App() {
               data-labels={showLabels}
               data-transparent={transparent}
               data-camera={cameraPreset}
+              data-scene={viewerScene}
+              data-selected-system={selectedSystemId ?? ""}
               role="tabpanel"
               id="panel-3d"
               aria-labelledby="tab-3d"
             >
+              <fieldset className="scene-switch" aria-label="Cena 3D">
+                <button
+                  type="button"
+                  className="scene-switch__button"
+                  aria-pressed={viewerScene === "system"}
+                  onClick={() => handleViewerSceneChange("system")}
+                >
+                  <Icon name="cube" />
+                  Motor detalhado
+                </button>
+                <button
+                  type="button"
+                  className="scene-switch__button"
+                  aria-pressed={viewerScene === "vehicle"}
+                  onClick={() => handleViewerSceneChange("vehicle")}
+                >
+                  <Icon name="listChecks" />
+                  Carro completo
+                </button>
+              </fieldset>
+
               <div className="results" aria-live="polite">
-                {viewerParts.length} de {PART_VIEWS.length} peças disponíveis · modelo ilustrativo
+                {viewerScene === "vehicle"
+                  ? `${VEHICLE_SYSTEMS.length} sistemas no carro · motor detalhado + prévias 3D dos demais`
+                  : `${viewerParts.length} de ${PART_VIEWS.length} peças disponíveis · modelo ilustrativo`}
               </div>
 
               <LazyEngineViewer
@@ -816,11 +941,15 @@ export default function App() {
                 transparent={transparent}
                 cameraPreset={cameraPreset}
                 focusPartIds={focusPartIds}
+                sceneMode={viewerScene}
+                selectedSystemId={selectedSystemId}
+                onSelectSystem={handleSelectSystem}
               />
 
               <p className="viewer-hint">
-                Arraste para girar · use a roda ou dois dedos para aproximar · toque em uma peça
-                para ver os detalhes.
+                {viewerScene === "vehicle"
+                  ? "Toque em um sistema para destacá-lo no carro · use os botões abaixo para alternar entre o carro e o motor detalhado."
+                  : "Arraste para girar · use a roda ou dois dedos para aproximar · toque em uma peça para ver os detalhes."}
               </p>
 
               <ViewerControls
@@ -833,9 +962,21 @@ export default function App() {
                 camera={cameraPreset}
                 onCameraChange={setCameraPreset}
                 onReset={resetViewer}
+                variant={viewerScene}
               />
 
-              {viewerParts.length > 0 ? (
+              {viewerScene === "vehicle" ? (
+                <VehicleSystemsPanel
+                  selectedSystemId={selectedSystemId}
+                  onSelectSystem={handleSelectSystem}
+                  onOpenEngine={() => {
+                    setViewerScene("system");
+                    setSelectedSystemId(null);
+                    setSelectedPartId(null);
+                    setDetailSheetOpen(false);
+                  }}
+                />
+              ) : viewerParts.length > 0 ? (
                 <ViewerParts
                   parts={viewerParts}
                   selectedPartId={selectedPartId}
@@ -954,14 +1095,18 @@ export default function App() {
                 {viewMode === "procedures"
                   ? "Inicie um procedimento para ver ferramentas, cuidados e a peça destacada."
                   : viewMode === "3d"
-                    ? "Selecione uma peça no motor ou na lista para ver os detalhes."
+                    ? viewerScene === "vehicle"
+                      ? "Selecione um sistema no carro ou na lista para vê-lo em destaque."
+                      : "Selecione uma peça no motor ou na lista para ver os detalhes."
                     : "Toque em uma peça para ver a ficha técnica."}
               </p>
               <p className="placeholder__hint">
                 {viewMode === "procedures"
                   ? "O progresso fica salvo neste aparelho."
                   : viewMode === "3d"
-                    ? "Arraste para girar e use dois dedos para aproximar."
+                    ? viewerScene === "vehicle"
+                      ? "As prévias 3D mostram onde os sistemas ficam; o motor já pode ser aberto em detalhe."
+                      : "Arraste para girar e use dois dedos para aproximar."
                     : "Você também pode buscar pelo nome ou filtrar por parte do motor."}
               </p>
               {viewMode === "catalog" ? (

@@ -14,8 +14,10 @@ import { Component, Suspense, useEffect, useMemo, useRef, useState } from "react
 import { explodePosition, type Vec3 } from "./explode.js";
 import { getPartGeometry } from "./meshGeometry.js";
 import { PART_VIEWS, type PartView } from "./partViews.js";
+import VehicleBlockout from "./VehicleBlockout.js";
 
 export type CameraPreset = "threeQuarter" | "front" | "side" | "top";
+export type ViewerScene = "system" | "vehicle";
 
 export type EngineViewerProps = {
   parts: Part[];
@@ -26,6 +28,9 @@ export type EngineViewerProps = {
   transparent: boolean;
   cameraPreset: CameraPreset;
   focusPartIds?: ReadonlySet<string> | null;
+  sceneMode?: ViewerScene;
+  selectedSystemId?: string | null;
+  onSelectSystem?: (systemId: string | null) => void;
 };
 
 declare global {
@@ -38,19 +43,59 @@ declare global {
         showLabels: boolean;
         transparent: boolean;
         camera: CameraPreset;
+        scene: ViewerScene;
+        selectedSystemId: string | null;
       };
     };
   }
 }
 
-const CAMERA_POSITIONS: Record<CameraPreset, Vec3> = {
-  threeQuarter: [2.6, 1.8, 2.7],
-  front: [-3.4, 1.1, 0.01],
-  side: [0.01, 1.1, 3.8],
-  top: [0.01, 4.2, 0.01],
+type SceneCameraConfig = {
+  positions: Record<CameraPreset, Vec3>;
+  target: Vec3;
+  minDistance: number;
+  maxDistance: number;
+  floorY: number;
+  gridSize: number;
+  fadeDistance: number;
+  fogNear: number;
+  fogFar: number;
 };
 
-const CAMERA_TARGET: Vec3 = [0, 0.3, 0];
+const SCENE_CAMERAS: Record<ViewerScene, SceneCameraConfig> = {
+  system: {
+    positions: {
+      threeQuarter: [2.6, 1.8, 2.7],
+      front: [-3.4, 1.1, 0.01],
+      side: [0.01, 1.1, 3.8],
+      top: [0.01, 4.2, 0.01],
+    },
+    target: [0, 0.3, 0],
+    minDistance: 1.3,
+    maxDistance: 10,
+    floorY: -1.045,
+    gridSize: 10,
+    fadeDistance: 9,
+    fogNear: 8,
+    fogFar: 20,
+  },
+  vehicle: {
+    positions: {
+      threeQuarter: [-4.6, 2.6, 5.0],
+      front: [-6.8, 1.8, 0.01],
+      side: [0.01, 1.8, 6.9],
+      top: [0.01, 7.6, 0.01],
+    },
+    target: [0, -0.08, 0],
+    minDistance: 2.5,
+    maxDistance: 18,
+    floorY: -0.95,
+    gridSize: 18,
+    fadeDistance: 17,
+    fogNear: 10,
+    fogFar: 26,
+  },
+};
 
 type ViewerErrorBoundaryProps = { children: ReactNode };
 type ViewerErrorBoundaryState = { hasError: boolean };
@@ -76,39 +121,34 @@ class ViewerErrorBoundary extends Component<ViewerErrorBoundaryProps, ViewerErro
   }
 }
 
-function CameraRig({ preset }: { preset: CameraPreset }) {
+function CameraRig({ preset, sceneMode }: { preset: CameraPreset; sceneMode: ViewerScene }) {
   const controls = useRef<CameraControls>(null);
-  const initialized = useRef(false);
+  const currentScene = useRef<ViewerScene | null>(null);
   const { camera } = useThree();
+  const config = SCENE_CAMERAS[sceneMode];
 
   useEffect(() => {
-    const [x, y, z] = CAMERA_POSITIONS[preset];
+    const [x, y, z] = config.positions[preset];
+    const [tx, ty, tz] = config.target;
+    const sceneChanged = currentScene.current !== sceneMode;
 
-    if (!initialized.current) {
+    if (sceneChanged) {
       camera.position.set(x, y, z);
-      camera.lookAt(CAMERA_TARGET[0], CAMERA_TARGET[1], CAMERA_TARGET[2]);
+      camera.lookAt(tx, ty, tz);
       camera.updateProjectionMatrix();
-      initialized.current = true;
+      currentScene.current = sceneMode;
     }
 
-    void controls.current?.setLookAt(
-      x,
-      y,
-      z,
-      CAMERA_TARGET[0],
-      CAMERA_TARGET[1],
-      CAMERA_TARGET[2],
-      true,
-    );
-  }, [preset, camera]);
+    void controls.current?.setLookAt(x, y, z, tx, ty, tz, !sceneChanged);
+  }, [preset, sceneMode, camera, config]);
 
   return (
     <CameraControls
       ref={controls}
       makeDefault
       smoothTime={0.25}
-      minDistance={1.3}
-      maxDistance={10}
+      minDistance={config.minDistance}
+      maxDistance={config.maxDistance}
     />
   );
 }
@@ -286,7 +326,11 @@ export default function EngineViewer({
   transparent,
   cameraPreset,
   focusPartIds = null,
+  sceneMode = "system",
+  selectedSystemId = null,
+  onSelectSystem,
 }: EngineViewerProps) {
+  const cameraConfig = SCENE_CAMERAS[sceneMode];
   useEffect(() => {
     window.__motorAberto = {
       selectPart: onSelectPart,
@@ -296,13 +340,24 @@ export default function EngineViewer({
         showLabels,
         transparent,
         camera: cameraPreset,
+        scene: sceneMode,
+        selectedSystemId,
       }),
     };
 
     return () => {
       delete window.__motorAberto;
     };
-  }, [onSelectPart, selectedPartId, explode, showLabels, transparent, cameraPreset]);
+  }, [
+    onSelectPart,
+    selectedPartId,
+    explode,
+    showLabels,
+    transparent,
+    cameraPreset,
+    sceneMode,
+    selectedSystemId,
+  ]);
 
   return (
     <div className="viewer-canvas" data-testid="viewer-canvas">
@@ -310,13 +365,24 @@ export default function EngineViewer({
         <Canvas
           frameloop="demand"
           dpr={[1, 1.75]}
-          camera={{ position: CAMERA_POSITIONS.threeQuarter, fov: 38, near: 0.1, far: 60 }}
+          camera={{
+            position: SCENE_CAMERAS.system.positions.threeQuarter,
+            fov: 38,
+            near: 0.1,
+            far: 60,
+          }}
           gl={{ antialias: true, powerPreference: "high-performance" }}
           performance={{ min: 0.5 }}
-          onPointerMissed={() => onSelectPart(null)}
+          onPointerMissed={() => {
+            if (sceneMode === "vehicle") {
+              onSelectSystem?.(null);
+            } else {
+              onSelectPart(null);
+            }
+          }}
         >
           <color attach="background" args={["#0b0c0e"]} />
-          <fog attach="fog" args={["#0b0c0e", 8, 20]} />
+          <fog attach="fog" args={["#0b0c0e", cameraConfig.fogNear, cameraConfig.fogFar]} />
 
           <ambientLight intensity={0.26} />
           <hemisphereLight args={["#eef2f7", "#151516", 0.55]} />
@@ -350,21 +416,30 @@ export default function EngineViewer({
           </Environment>
 
           <Suspense fallback={null}>
-            <EngineModel
-              parts={parts}
-              selectedPartId={selectedPartId}
-              onSelectPart={onSelectPart}
-              explode={explode}
-              showLabels={showLabels}
-              transparent={transparent}
-              focusPartIds={focusPartIds}
-            />
+            {sceneMode === "vehicle" ? (
+              <VehicleBlockout
+                selectedSystemId={selectedSystemId}
+                onSelectSystem={(systemId) => onSelectSystem?.(systemId)}
+                showLabels={showLabels}
+              />
+            ) : (
+              <EngineModel
+                parts={parts}
+                selectedPartId={selectedPartId}
+                onSelectPart={onSelectPart}
+                explode={explode}
+                showLabels={showLabels}
+                transparent={transparent}
+                focusPartIds={focusPartIds}
+              />
+            )}
           </Suspense>
 
           <ContactShadows
-            position={[0, -1.045, 0]}
+            key={sceneMode}
+            position={[0, cameraConfig.floorY, 0]}
             opacity={0.5}
-            scale={8}
+            scale={sceneMode === "vehicle" ? 11 : 8}
             blur={2.4}
             far={3.2}
             resolution={256}
@@ -373,20 +448,20 @@ export default function EngineViewer({
           />
 
           <Grid
-            position={[0, -1.05, 0]}
-            args={[10, 10]}
+            position={[0, cameraConfig.floorY - 0.005, 0]}
+            args={[cameraConfig.gridSize, cameraConfig.gridSize]}
             cellSize={0.2}
             cellThickness={0.6}
             cellColor="#232426"
             sectionSize={1}
             sectionThickness={1}
             sectionColor="#383a3d"
-            fadeDistance={9}
+            fadeDistance={cameraConfig.fadeDistance}
             fadeStrength={1}
             infiniteGrid
           />
 
-          <CameraRig preset={cameraPreset} />
+          <CameraRig preset={cameraPreset} sceneMode={sceneMode} />
         </Canvas>
       </ViewerErrorBoundary>
     </div>

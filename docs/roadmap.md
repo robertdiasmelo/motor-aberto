@@ -29,6 +29,18 @@
 
 **Critério de aceite:** um iniciante identifica as quatro peças principais e explica a função de cada uma sem ajuda, usando os modelos reais.
 
+## Fase 1.5 — Fundação Lego e carro completo (concluída)
+
+- [x] Schema de `Part.kind`, `Occurrence` e `Relation` com validação de cobertura e referências.
+- [x] 25 ocorrências e 21 relações mecânicas no motor.
+- [x] Ficha da peça com quantidade, tipo e encaixes/conexões.
+- [x] Viewer genérico com modos motor detalhado e carro completo em blockout.
+- [x] Destaque/isolamento de 10 sistemas dentro do carro.
+- [ ] Substituir os blockouts por GLBs reais por sistema, mantendo o mesmo contrato.
+- [ ] Expandir micropeças (parafusos, arruelas, retentores, o-rings, molas e buchas) em novas ocorrências.
+
+**Critério de aceite:** o usuário navega do carro para um sistema, entende o que ele reúne e identifica as peças do motor sem sair do contexto do veículo.
+
 ## Fase 2 — Internos do motor
 
 - Virabrequim, pistões, bielas, anéis, bronzinas, comando, válvulas, tuchos.

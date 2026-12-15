@@ -18,6 +18,7 @@ export type ViewerControlsProps = {
   camera: CameraPreset;
   onCameraChange: (camera: CameraPreset) => void;
   onReset: () => void;
+  variant?: "system" | "vehicle";
 };
 
 export function ViewerControls({
@@ -30,51 +31,62 @@ export function ViewerControls({
   camera,
   onCameraChange,
   onReset,
+  variant = "system",
 }: ViewerControlsProps) {
   return (
     <div className="viewer-toolbar">
       <div className="viewer-toolbar__row viewer-toolbar__row--primary">
-        <div className="viewer-control viewer-control--range">
-          <label htmlFor="explode">
-            <Icon name="expand" />
-            Separar peças
-          </label>
-          <input
-            id="explode"
-            type="range"
-            min={0}
-            max={100}
-            step={5}
-            value={explode}
-            aria-label="Explodir o motor"
-            onChange={(event) => onExplodeChange(Number(event.target.value))}
-          />
-          <output htmlFor="explode" className="viewer-control__value">
-            {explode}%
-          </output>
-        </div>
+        {variant === "system" ? (
+          <div className="viewer-control viewer-control--range">
+            <label htmlFor="explode">
+              <Icon name="expand" />
+              Separar peças
+            </label>
+            <input
+              id="explode"
+              type="range"
+              min={0}
+              max={100}
+              step={5}
+              value={explode}
+              aria-label="Explodir o motor"
+              onChange={(event) => onExplodeChange(Number(event.target.value))}
+            />
+            <output htmlFor="explode" className="viewer-control__value">
+              {explode}%
+            </output>
+          </div>
+        ) : null}
 
-        <div className="viewer-toolbar__toggles">
+        <div
+          className={`viewer-toolbar__toggles${variant === "vehicle" ? " viewer-toolbar__toggles--single" : ""}`}
+        >
           <button
             type="button"
             className="viewer-toggle"
             aria-pressed={showLabels}
-            title="Mostrar o nome das peças no motor"
+            title={
+              variant === "system"
+                ? "Mostrar o nome das peças no motor"
+                : "Mostrar o nome dos sistemas no carro"
+            }
             onClick={onToggleLabels}
           >
             <Icon name="tag" />
             Rótulos
           </button>
-          <button
-            type="button"
-            className="viewer-toggle"
-            aria-pressed={transparent}
-            title="Deixar o motor transparente para ver as peças internas"
-            onClick={onToggleTransparent}
-          >
-            <Icon name="eye" />
-            Ver internos
-          </button>
+          {variant === "system" ? (
+            <button
+              type="button"
+              className="viewer-toggle"
+              aria-pressed={transparent}
+              title="Deixar o motor transparente para ver as peças internas"
+              onClick={onToggleTransparent}
+            >
+              <Icon name="eye" />
+              Ver internos
+            </button>
+          ) : null}
         </div>
       </div>
 
@@ -104,7 +116,9 @@ export function ViewerControls({
           Redefinir
         </button>
 
-        <span className="viewer-placeholder-badge">3D ilustrativo</span>
+        <span className="viewer-placeholder-badge">
+          {variant === "system" ? "3D ilustrativo" : "Carro em prévia 3D"}
+        </span>
       </div>
     </div>
   );
