@@ -1,6 +1,7 @@
-import type { Assembly, Part, Source } from "@motor-aberto/schema";
+import type { Assembly, Confidence, Part, Source } from "@motor-aberto/schema";
 import type { ReactNode } from "react";
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
+import { Icon, type IconName } from "./components/Icon";
 import { catalog, collectDescendantIds } from "./content";
 import ProceduresView from "./procedures/ProceduresView";
 import QuizView from "./quiz/QuizView";
@@ -11,6 +12,26 @@ import { PART_VIEW_BY_ID, PART_VIEWS } from "./viewer/partViews";
 import { ViewerControls } from "./viewer/ViewerControls";
 
 type ViewMode = "catalog" | "3d" | "procedures" | "quiz";
+type ReviewStatus = Part["review"]["status"];
+
+const REVIEW_LABELS: Record<ReviewStatus, string> = {
+  draft: "em revisão",
+  reviewed: "revisado",
+  verified: "verificado",
+};
+
+const CONFIDENCE_LABELS: Record<Confidence, string> = {
+  low: "confiança baixa",
+  medium: "confiança média",
+  high: "confiança alta",
+};
+
+const VIEW_TABS: Array<{ id: ViewMode; label: string; icon: IconName }> = [
+  { id: "catalog", label: "Catálogo", icon: "book" },
+  { id: "3d", label: "Vista 3D", icon: "cube" },
+  { id: "procedures", label: "Procedimentos", icon: "listChecks" },
+  { id: "quiz", label: "Quiz", icon: "quiz" },
+];
 
 type AssemblyNodeProps = {
   assembly: Assembly;
@@ -49,8 +70,12 @@ function AssemblyNode({ assembly, depth, selectedId, onSelect }: AssemblyNodePro
   );
 }
 
-function ReviewBadge({ status }: { status: "draft" | "reviewed" | "verified" }) {
-  return <span className={`badge badge--${status}`}>{status}</span>;
+function ReviewBadge({ status }: { status: ReviewStatus }) {
+  return <span className={`badge badge--${status}`}>{REVIEW_LABELS[status]}</span>;
+}
+
+function ConfidenceBadge({ confidence }: { confidence: Confidence }) {
+  return <span className={`badge badge--${confidence}`}>{CONFIDENCE_LABELS[confidence]}</span>;
 }
 
 function DetailSection({ title, children }: { title: string; children: ReactNode }) {
@@ -65,11 +90,15 @@ function DetailSection({ title, children }: { title: string; children: ReactNode
 function PartDetail({
   part,
   mode,
+  sheetOpen,
   onOpen3D,
+  onClose,
 }: {
   part: Part;
   mode: ViewMode;
+  sheetOpen: boolean;
   onOpen3D: () => void;
+  onClose: () => void;
 }) {
   const assembly = catalog.assemblyById.get(part.assemblyId);
   const view = PART_VIEW_BY_ID.get(part.id);
@@ -79,19 +108,39 @@ function PartDetail({
     .filter((source): source is Source => source !== undefined);
 
   return (
-    <aside className="detail" aria-label={`Detalhes de ${part.name}`}>
-      <span className="detail__eyebrow">{assembly?.name ?? "Peça"}</span>
+    <aside
+      className={`detail detail--part${sheetOpen ? " is-sheet-open" : ""}`}
+      aria-label={`Detalhes de ${part.name}`}
+    >
+      <div className="detail__top">
+        <span className="detail__eyebrow">{assembly?.name ?? "Peça"}</span>
+        <button
+          type="button"
+          className="icon-button detail__close"
+          aria-label="Fechar detalhes"
+          onClick={onClose}
+        >
+          <Icon name="close" />
+        </button>
+      </div>
       <h2>{part.name}</h2>
       <p className="detail__location">{part.location}</p>
 
       <div className="badges">
         <ReviewBadge status={part.review.status} />
-        <span className={`badge badge--${part.confidence}`}>{part.confidence}</span>
+        <ConfidenceBadge confidence={part.confidence} />
         {part.difficulty ? <span className="badge">nível {part.difficulty}/5</span> : null}
-        {has3D ? <span className="badge">3D procedural</span> : null}
+        {has3D ? <span className="badge badge--info">3D ilustrativo</span> : null}
       </div>
 
-      <DetailSection title="Função">
+      {mode === "catalog" ? (
+        <button type="button" className="detail__cta" disabled={!has3D} onClick={onOpen3D}>
+          <Icon name="cube" />
+          {has3D ? "Ver no 3D" : "Sem 3D disponível"}
+        </button>
+      ) : null}
+
+      <DetailSection title="Para que serve">
         <p>{part.function}</p>
       </DetailSection>
 
@@ -122,7 +171,7 @@ function PartDetail({
       ) : null}
 
       {part.warnings.length > 0 ? (
-        <DetailSection title="Avisos">
+        <DetailSection title="Cuidados">
           <ul>
             {part.warnings.map((warning) => (
               <li key={warning}>{warning}</li>
@@ -139,7 +188,7 @@ function PartDetail({
             ))}
           </ul>
         ) : (
-          <p>Sem fonte registrada (rascunho).</p>
+          <p>Fonte ainda não cadastrada.</p>
         )}
       </DetailSection>
 
@@ -147,25 +196,21 @@ function PartDetail({
         <p>{part.review.notes ?? "Aguardando revisão técnica."}</p>
       </DetailSection>
 
-      <DetailSection title="3D">
+      <DetailSection title="No 3D">
         <p>
           {!has3D
-            ? "Ainda sem geometria 3D."
+            ? "Esta peça ainda não tem modelo em 3D."
             : view.internal
-              ? "Peça interna: ative “Ver internos” para visualizar."
-              : "Geometria procedural detalhada disponível no viewer."}
+              ? "Peça interna: ative “Ver internos” no 3D para enxergá-la."
+              : "Modelo ilustrativo disponível na vista 3D do motor."}
         </p>
       </DetailSection>
 
-      {mode === "catalog" ? (
-        <button type="button" className="detail__cta" disabled={!has3D} onClick={onOpen3D}>
-          {has3D ? "Ver no 3D" : "Sem geometria 3D ainda"}
-        </button>
-      ) : (
+      {mode !== "catalog" ? (
         <p className="detail__viewer-note">
-          Geometria procedural esquemática. As dimensões reais entram depois da modelagem/GLB.
+          O modelo 3D é ilustrativo: ajuda a localizar as peças, mas não serve para medidas.
         </p>
-      )}
+      ) : null}
       <p className="detail__id">{part.id}</p>
     </aside>
   );
@@ -182,7 +227,7 @@ function ViewerParts({
 }) {
   return (
     <fieldset className="viewer-parts">
-      <legend>Peças com geometria 3D</legend>
+      <legend>Peças do motor — toque para selecionar</legend>
       {parts.map((part) => (
         <button
           key={part.id}
@@ -200,6 +245,130 @@ function ViewerParts({
   );
 }
 
+function StartGuide({
+  onOpen3D,
+  onOpenProcedures,
+}: {
+  onOpen3D: () => void;
+  onOpenProcedures: () => void;
+}) {
+  return (
+    <section className="start-guide" aria-labelledby="start-guide-title">
+      <div className="start-guide__head">
+        <span className="eyebrow">Comece por aqui</span>
+        <h2 id="start-guide-title">Entenda o motor sem complicação</h2>
+      </div>
+      <ol className="start-guide__steps">
+        <li>
+          <span className="start-guide__number">1</span>
+          <span>Busque ou toque em uma peça.</span>
+        </li>
+        <li>
+          <span className="start-guide__number">2</span>
+          <span>Leia para que serve e veja onde ela fica.</span>
+        </li>
+        <li>
+          <span className="start-guide__number">3</span>
+          <span>Abra no 3D ou siga um procedimento passo a passo.</span>
+        </li>
+      </ol>
+      <div className="start-guide__actions">
+        <button type="button" className="secondary-button" onClick={onOpen3D}>
+          <Icon name="cube" />
+          Explorar em 3D
+        </button>
+        <button type="button" className="secondary-button" onClick={onOpenProcedures}>
+          <Icon name="listChecks" />
+          Ver procedimentos
+        </button>
+      </div>
+    </section>
+  );
+}
+
+function HelpSheet({ onClose }: { onClose: () => void }) {
+  return (
+    <>
+      <button
+        type="button"
+        className="sheet-backdrop"
+        aria-label="Fechar ajuda"
+        onClick={onClose}
+      />
+      <section className="help-sheet" role="dialog" aria-modal="true" aria-labelledby="help-title">
+        <div className="help-sheet__head">
+          <div>
+            <span className="eyebrow">Ajuda rápida</span>
+            <h2 id="help-title">Como usar o Motor Aberto</h2>
+          </div>
+          <button type="button" className="icon-button" aria-label="Fechar ajuda" onClick={onClose}>
+            <Icon name="close" />
+          </button>
+        </div>
+
+        <ul className="help-list">
+          <li>
+            <span className="help-list__icon">
+              <Icon name="book" />
+            </span>
+            <div>
+              <strong>Catálogo</strong>
+              <p>
+                Busque uma peça pelo nome ou toque nela para ver onde fica, para que serve e quais
+                ferramentas são usadas.
+              </p>
+            </div>
+          </li>
+          <li>
+            <span className="help-list__icon">
+              <Icon name="cube" />
+            </span>
+            <div>
+              <strong>Vista 3D</strong>
+              <p>
+                Arraste para girar e use a roda ou dois dedos para aproximar. Toque em uma peça para
+                selecionar e use “Separar peças” para ver o motor em partes.
+              </p>
+            </div>
+          </li>
+          <li>
+            <span className="help-list__icon">
+              <Icon name="listChecks" />
+            </span>
+            <div>
+              <strong>Procedimentos</strong>
+              <p>
+                Escolha um guia e siga as etapas. Use “Próxima” e “Anterior” para navegar; o
+                progresso fica salvo neste aparelho.
+              </p>
+            </div>
+          </li>
+          <li>
+            <span className="help-list__icon">
+              <Icon name="quiz" />
+            </span>
+            <div>
+              <strong>Quiz</strong>
+              <p>
+                Responda 10 perguntas rápidas para testar o que aprendeu sobre as peças do motor.
+              </p>
+            </div>
+          </li>
+        </ul>
+
+        <p className="help-sheet__note">
+          Conteúdo educativo baseado em manuais do veículo. Não substitui o manual do fabricante nem
+          a avaliação de um profissional.
+        </p>
+
+        <button type="button" className="primary-button" onClick={onClose}>
+          Entendi
+        </button>
+      </section>
+    </>
+  );
+}
+
 export default function App() {
   const [selectedAssemblyId, setSelectedAssemblyId] = useState<string | null>(null);
   const [selectedPartId, setSelectedPartId] = useState<string | null>(null);
@@ -209,6 +378,35 @@ export default function App() {
   const [showLabels, setShowLabels] = useState(false);
   const [transparent, setTransparent] = useState(false);
   const [cameraPreset, setCameraPreset] = useState<CameraPreset>("threeQuarter");
+  const [filtersOpen, setFiltersOpen] = useState(false);
+  const [helpOpen, setHelpOpen] = useState(false);
+  const [procedurePlayerActive, setProcedurePlayerActive] = useState(false);
+  const [detailSheetOpen, setDetailSheetOpen] = useState(false);
+
+  const closeDetails = () => {
+    setSelectedPartId(null);
+    setDetailSheetOpen(false);
+  };
+
+  useEffect(() => {
+    const handleKeyDown = (event: KeyboardEvent) => {
+      if (event.key !== "Escape") {
+        return;
+      }
+
+      if (helpOpen) {
+        setHelpOpen(false);
+      } else if (filtersOpen) {
+        setFiltersOpen(false);
+      } else if (detailSheetOpen) {
+        setSelectedPartId(null);
+        setDetailSheetOpen(false);
+      }
+    };
+
+    window.addEventListener("keydown", handleKeyDown);
+    return () => window.removeEventListener("keydown", handleKeyDown);
+  }, [helpOpen, filtersOpen, detailSheetOpen]);
 
   const activeAssemblyIds = useMemo(() => {
     if (!selectedAssemblyId) {
@@ -260,9 +458,27 @@ export default function App() {
     ? catalog.assemblyById.get(selectedAssemblyId)
     : undefined;
 
+  const changeViewMode = (mode: ViewMode) => {
+    setViewMode(mode);
+    setFiltersOpen(false);
+    setDetailSheetOpen(false);
+    if (mode !== "procedures") {
+      setProcedurePlayerActive(false);
+    }
+  };
+
   const handleAssemblySelect = (id: string) => {
     setSelectedAssemblyId((current) => (current === id ? null : id));
     setSelectedPartId(null);
+    setDetailSheetOpen(false);
+    setFiltersOpen(false);
+  };
+
+  const handleAllParts = () => {
+    setSelectedAssemblyId(null);
+    setSelectedPartId(null);
+    setDetailSheetOpen(false);
+    setFiltersOpen(false);
   };
 
   const openPartIn3D = (part: Part) => {
@@ -271,13 +487,22 @@ export default function App() {
       setTransparent(true);
     }
     setViewMode("3d");
+    setDetailSheetOpen(false);
+    setFiltersOpen(false);
+    setProcedurePlayerActive(false);
   };
 
   const handleViewerPartSelect = (part: Part) => {
     setSelectedPartId(part.id);
+    setDetailSheetOpen(true);
     if (PART_VIEW_BY_ID.get(part.id)?.internal) {
       setTransparent(true);
     }
+  };
+
+  const handleViewerSelectPart = (partId: string | null) => {
+    setSelectedPartId(partId);
+    setDetailSheetOpen(partId !== null);
   };
 
   const resetViewer = () => {
@@ -293,18 +518,22 @@ export default function App() {
       : viewMode === "procedures"
         ? "Procedimentos guiados"
         : viewMode === "3d"
-          ? "Vista 3D — long block"
+          ? "Vista 3D do motor"
           : (selectedAssembly?.name ?? "Motor AP-1600");
 
   const subtitle =
     viewMode === "quiz"
-      ? "Fixe o nome, a função e a montagem de cada peça com perguntas geradas do próprio catálogo."
+      ? "Responda 10 perguntas geradas do catálogo para fixar o nome, a função e a montagem de cada peça."
       : viewMode === "procedures"
-        ? "Pratique a sequência de desmontagem/montagem com ferramentas, segurança e destaque das peças no 3D."
+        ? "Siga o passo a passo com ferramentas, cuidados e a peça destacada no 3D. O progresso fica salvo neste aparelho."
         : viewMode === "3d"
-          ? "Geometria procedural detalhada para validar explosão, seleção, rótulos, câmera, materiais e luz. As dimensões reais entram com a modelagem/GLB."
+          ? "Arraste para girar e use a roda ou dois dedos para aproximar. Toque em uma peça para saber o que ela faz e use “Separar peças” para ver o motor em partes."
           : (selectedAssembly?.description ??
-            "Explore o long block do AP-1600: cárter, bloco, cabeçote, tampa de válvulas e os componentes que fazem o motor funcionar.");
+            "Toque em uma peça para ver para que serve, onde fica e como ela aparece no 3D do motor AP-1600.");
+
+  const showPageHeading = !(viewMode === "procedures" && procedurePlayerActive);
+  const backdropVisible =
+    selectedPart !== undefined && detailSheetOpen && (viewMode === "catalog" || viewMode === "3d");
 
   return (
     <>
@@ -321,43 +550,83 @@ export default function App() {
             </div>
           </div>
         </div>
-        <div className="header__stats">
-          <span>
-            <strong>{catalog.parts.length}</strong> peças
-          </span>
-          <span>
-            <strong>{catalog.procedures.length}</strong> procedimentos
-          </span>
-          <span className="badge badge--draft">MVP</span>
+        <div className="header__actions">
+          <div className="header__stats">
+            <span>
+              <strong>{catalog.parts.length}</strong> peças
+            </span>
+            <span>
+              <strong>{catalog.procedures.length}</strong> guias
+            </span>
+          </div>
+          <button
+            type="button"
+            className="help-button"
+            aria-expanded={helpOpen}
+            onClick={() => {
+              setHelpOpen((current) => !current);
+              setFiltersOpen(false);
+            }}
+          >
+            <Icon name="help" />
+            <span>Ajuda</span>
+          </button>
         </div>
       </header>
 
       <main
-        className={`shell ${viewMode === "procedures" ? "shell--procedures" : ""} ${viewMode === "quiz" ? "shell--quiz" : ""}`}
+        className={`shell shell--${viewMode} ${viewMode === "procedures" ? "shell--procedures" : ""} ${viewMode === "quiz" ? "shell--quiz" : ""}`}
       >
-        <aside className="sidebar" aria-label="Sistemas e montagens">
-          <label className="sr-only" htmlFor="part-search">
-            Buscar peça
-          </label>
-          <input
-            id="part-search"
-            className="search"
-            type="search"
-            placeholder="Buscar peça, função, tag..."
-            value={query}
-            onChange={(event) => setQuery(event.target.value)}
+        {filtersOpen ? (
+          <button
+            type="button"
+            className="sheet-backdrop sheet-backdrop--filters"
+            aria-label="Fechar painel de filtros"
+            onClick={() => setFiltersOpen(false)}
           />
+        ) : null}
+
+        <aside
+          className={`sidebar${filtersOpen ? " is-open" : ""}`}
+          id="filters-panel"
+          aria-label="Sistemas e filtros"
+        >
+          <div className="sidebar__mobile-head">
+            <strong>Buscar e filtrar</strong>
+            <button
+              type="button"
+              className="icon-button"
+              aria-label="Fechar busca e filtros"
+              onClick={() => setFiltersOpen(false)}
+            >
+              <Icon name="close" />
+            </button>
+          </div>
+
+          <div className="search-field">
+            <label className="search-field__label" htmlFor="part-search">
+              Buscar peça
+            </label>
+            <div className="search-field__control">
+              <Icon name="search" />
+              <input
+                id="part-search"
+                className="search"
+                type="search"
+                placeholder="Ex.: cárter, junta, vazamento"
+                value={query}
+                onChange={(event) => setQuery(event.target.value)}
+              />
+            </div>
+          </div>
 
           <div className="sidebar__section">
-            <div className="sidebar__eyebrow">Motor AP-1600</div>
+            <div className="sidebar__eyebrow">Partes do motor</div>
             <button
               type="button"
               className="tree__button tree__button--all"
               aria-pressed={selectedAssemblyId === null}
-              onClick={() => {
-                setSelectedAssemblyId(null);
-                setSelectedPartId(null);
-              }}
+              onClick={handleAllParts}
             >
               <span className="tree__label">Todas as peças</span>
               <span className="tree__count">{catalog.parts.length}</span>
@@ -374,85 +643,63 @@ export default function App() {
           </div>
 
           <p className="sidebar__note">
-            Conteúdo revisado contra manuais. Conferência física no veículo pendente.
+            Conteúdo baseado em manuais do veículo. Confirme sempre no seu carro antes de mexer.
           </p>
         </aside>
 
         <section className="main">
-          <div className="mode-tabs" role="tablist" aria-label="Modo de visualização">
-            <button
-              type="button"
-              role="tab"
-              id="tab-catalog"
-              aria-selected={viewMode === "catalog"}
-              aria-controls="panel-catalog"
-              onClick={() => setViewMode("catalog")}
-            >
-              Catálogo
-            </button>
-            <button
-              type="button"
-              role="tab"
-              id="tab-3d"
-              aria-selected={viewMode === "3d"}
-              aria-controls="panel-3d"
-              onClick={() => setViewMode("3d")}
-            >
-              Vista 3D
-            </button>
-            <button
-              type="button"
-              role="tab"
-              id="tab-procedures"
-              aria-selected={viewMode === "procedures"}
-              aria-controls="panel-procedures"
-              onClick={() => setViewMode("procedures")}
-            >
-              Procedimentos
-            </button>
-            <button
-              type="button"
-              role="tab"
-              id="tab-quiz"
-              aria-selected={viewMode === "quiz"}
-              aria-controls="panel-quiz"
-              onClick={() => setViewMode("quiz")}
-            >
-              Quiz
-            </button>
+          <div className="mode-tabs" role="tablist" aria-label="Áreas do Motor Aberto">
+            {VIEW_TABS.map((tab) => (
+              <button
+                key={tab.id}
+                type="button"
+                role="tab"
+                id={`tab-${tab.id}`}
+                aria-selected={viewMode === tab.id}
+                aria-controls={`panel-${tab.id}`}
+                onClick={() => changeViewMode(tab.id)}
+              >
+                <Icon name={tab.icon} className="mode-tabs__icon" />
+                {tab.label}
+              </button>
+            ))}
           </div>
 
-          <div className="breadcrumb">
-            <span>
-              {catalog.vehicle.model} {catalog.vehicle.trim}
-            </span>
-            <span aria-hidden="true">/</span>
-            <span>{catalog.vehicle.engine.family}</span>
-            {viewMode === "quiz" ? (
-              <>
+          {showPageHeading ? (
+            <div className="page-heading">
+              <div className="breadcrumb">
+                <span>
+                  {catalog.vehicle.model} {catalog.vehicle.trim}
+                </span>
                 <span aria-hidden="true">/</span>
-                <strong>Quiz</strong>
-              </>
-            ) : viewMode === "procedures" ? (
-              <>
-                <span aria-hidden="true">/</span>
-                <strong>Procedimentos</strong>
-              </>
-            ) : viewMode === "3d" ? (
-              <>
-                <span aria-hidden="true">/</span>
-                <strong>3D</strong>
-              </>
-            ) : selectedAssembly ? (
-              <>
-                <span aria-hidden="true">/</span>
-                <strong>{selectedAssembly.name}</strong>
-              </>
-            ) : null}
-          </div>
+                <span>{catalog.vehicle.engine.family}</span>
+                {viewMode === "quiz" ? (
+                  <>
+                    <span aria-hidden="true">/</span>
+                    <strong>Quiz</strong>
+                  </>
+                ) : viewMode === "procedures" ? (
+                  <>
+                    <span aria-hidden="true">/</span>
+                    <strong>Procedimentos</strong>
+                  </>
+                ) : viewMode === "3d" ? (
+                  <>
+                    <span aria-hidden="true">/</span>
+                    <strong>3D</strong>
+                  </>
+                ) : selectedAssembly ? (
+                  <>
+                    <span aria-hidden="true">/</span>
+                    <strong>{selectedAssembly.name}</strong>
+                  </>
+                ) : null}
+              </div>
 
-          <h1 className="page-title">{title}</h1>
-          <p className="page-subtitle">{subtitle}</p>
+              <h1 className="page-title">{title}</h1>
+              <p className="page-subtitle">{subtitle}</p>
+            </div>
+          ) : null}
 
           {viewMode === "quiz" ? (
             <div role="tabpanel" id="panel-quiz" aria-labelledby="tab-quiz">
@@ -467,6 +714,7 @@ export default function App() {
                 systemName={catalog.system.name}
                 selectedPartId={selectedPartId}
                 onSelectPart={setSelectedPartId}
+                onPlayerChange={setProcedurePlayerActive}
               />
             </div>
           ) : viewMode === "3d" ? (
@@ -483,19 +731,24 @@ export default function App() {
               aria-labelledby="tab-3d"
             >
               <div className="results" aria-live="polite">
-                {viewerParts.length} de {PART_VIEWS.length} peças mapeadas · geometria procedural
+                {viewerParts.length} de {PART_VIEWS.length} peças disponíveis · modelo ilustrativo
               </div>
 
               <LazyEngineViewer
                 parts={catalog.parts}
                 selectedPartId={selectedPartId}
-                onSelectPart={setSelectedPartId}
+                onSelectPart={handleViewerSelectPart}
                 explode={explode / 100}
                 showLabels={showLabels}
                 transparent={transparent}
                 cameraPreset={cameraPreset}
                 focusPartIds={focusPartIds}
               />
+
+              <p className="viewer-hint">
+                Arraste para girar · use a roda ou dois dedos para aproximar · toque em uma peça
+                para ver os detalhes.
+              </p>
 
               <ViewerControls
                 explode={explode}
@@ -516,14 +769,37 @@ export default function App() {
                   onSelect={handleViewerPartSelect}
                 />
               ) : (
-                <p className="viewer-empty">Nenhuma peça mapeada nesta montagem.</p>
+                <p className="viewer-empty">Nenhuma peça disponível nesta parte do motor.</p>
               )}
             </div>
           ) : (
             <div role="tabpanel" id="panel-catalog" aria-labelledby="tab-catalog">
+              <button
+                type="button"
+                className="mobile-filter-button"
+                aria-expanded={filtersOpen}
+                aria-controls="filters-panel"
+                onClick={() => setFiltersOpen(true)}
+              >
+                <Icon name="filter" />
+                Buscar e filtrar
+                {query.trim() ? (
+                  <span className="mobile-filter-button__badge">filtro ativo</span>
+                ) : null}
+              </button>
+
+              {!query.trim() && !selectedAssemblyId ? (
+                <StartGuide
+                  onOpen3D={() => changeViewMode("3d")}
+                  onOpenProcedures={() => changeViewMode("procedures")}
+                />
+              ) : null}
+
               <div className="results" aria-live="polite">
                 {filteredParts.length} peça{filteredParts.length === 1 ? "" : "s"}
                 {query.trim() ? ` para “${query.trim()}”` : ""}
+                {!query.trim() && selectedAssembly ? ` em ${selectedAssembly.name}` : ""}
+                {!query.trim() ? " · toque em uma peça para ver a ficha" : ""}
               </div>
 
               {filteredParts.length > 0 ? (
@@ -540,16 +816,17 @@ export default function App() {
                         data-testid="part-card"
                         data-part-id={part.id}
                         aria-pressed={isSelected}
-                        onClick={() => setSelectedPartId(part.id)}
+                        onClick={() => {
+                          setSelectedPartId(part.id);
+                          setDetailSheetOpen(true);
+                        }}
                       >
                         <span className="part-card__assembly">{assembly?.name ?? "Peça"}</span>
                         <span className="part-card__title">{part.name}</span>
                         <span className="part-card__body">{part.function}</span>
                         <span className="badges">
                           <ReviewBadge status={part.review.status} />
-                          <span className={`badge badge--${part.confidence}`}>
-                            {part.confidence}
-                          </span>
+                          <ConfidenceBadge confidence={part.confidence} />
                         </span>
                       </button>
                     );
@@ -558,6 +835,9 @@ export default function App() {
               ) : (
                 <div className="empty">
                   <p>Nenhuma peça encontrada com esse filtro.</p>
+                  <p className="empty__hint">
+                    Tente buscar por outro nome, como “cárter”, “junta” ou “óleo”.
+                  </p>
                   <button
                     type="button"
                     className="empty__button"
@@ -574,34 +854,49 @@ export default function App() {
           )}
         </section>
 
+        {backdropVisible ? (
+          <button
+            type="button"
+            className="sheet-backdrop sheet-backdrop--detail"
+            aria-label="Fechar ficha da peça"
+            onClick={closeDetails}
+          />
+        ) : null}
+
         {selectedPart ? (
           <PartDetail
             part={selectedPart}
             mode={viewMode}
+            sheetOpen={detailSheetOpen}
             onOpen3D={() => openPartIn3D(selectedPart)}
+            onClose={closeDetails}
           />
         ) : (
           <aside className="detail detail--placeholder" aria-label="Nenhuma peça selecionada">
             <div className="placeholder">
-              <div className="placeholder__mark" aria-hidden="true">
-                MA
+              <div className="placeholder__icon" aria-hidden="true">
+                <Icon name="cube" size={26} />
               </div>
               <p>
                 {viewMode === "procedures"
-                  ? "Inicie um procedimento para ver as ferramentas, a segurança e as peças destacadas."
+                  ? "Inicie um procedimento para ver ferramentas, cuidados e a peça destacada."
                   : viewMode === "3d"
-                    ? "Selecione uma peça no 3D ou na lista de peças."
-                    : "Selecione uma peça para ver a ficha técnica."}
+                    ? "Selecione uma peça no motor ou na lista para ver os detalhes."
+                    : "Toque em uma peça para ver a ficha técnica."}
               </p>
               <p className="placeholder__hint">
                 {viewMode === "procedures"
-                  ? "O progresso fica salvo neste navegador."
+                  ? "O progresso fica salvo neste aparelho."
                   : viewMode === "3d"
-                    ? "Arraste para girar, use a roda para zoom."
-                    : "A vista 3D do long block está disponível na aba ao lado."}
+                    ? "Arraste para girar e use dois dedos para aproximar."
+                    : "Você também pode buscar pelo nome ou filtrar por parte do motor."}
               </p>
               {viewMode === "catalog" ? (
-                <button type="button" className="empty__button" onClick={() => setViewMode("3d")}>
+                <button
+                  type="button"
+                  className="empty__button"
+                  onClick={() => changeViewMode("3d")}
+                >
                   Abrir vista 3D
                 </button>
               ) : null}
@@ -612,8 +907,10 @@ export default function App() {
 
       <footer className="footer">
         <span>Motor Aberto · projeto educacional independente, sem vínculo com a Volkswagen.</span>
-        <span>Conteúdo revisado contra manuais · não substitui o manual do fabricante.</span>
+        <span>Conteúdo baseado em manuais · não substitui o manual do fabricante.</span>
       </footer>
+
+      {helpOpen ? <HelpSheet onClose={() => setHelpOpen(false)} /> : null}
     </>
   );
 }

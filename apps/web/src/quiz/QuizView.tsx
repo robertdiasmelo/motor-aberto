@@ -1,5 +1,6 @@
 import type { Assembly, Part } from "@motor-aberto/schema";
 import { useEffect, useState } from "react";
+import { Icon } from "../components/Icon";
 import { buildQuiz, type QuizQuestion } from "./quiz";
 
 const BEST_KEY = "motor-aberto:quiz-best";
@@ -75,20 +76,21 @@ export default function QuizView({ parts, assemblies }: { parts: Part[]; assembl
     return (
       <div className="quiz-shell" data-testid="quiz-shell">
         <div className="quiz-intro">
-          <span className="quiz-eyebrow">Fixação ativa</span>
-          <h2>Quiz de identificação</h2>
+          <span className="quiz-eyebrow">Teste rápido</span>
+          <h2>Teste de 10 perguntas</h2>
           <p>
-            {QUESTION_COUNT} perguntas geradas do catálogo: função, montagem, apelidos e “qual não
-            pertence”.
+            Cada pergunta usa as peças deste motor: função, montagem, apelidos e “qual não
+            pertence”. Você vê na hora se acertou e entende o porquê.
           </p>
           <div className="quiz-stats">
-            <span>{parts.length} peças no baralho</span>
+            <span>{parts.length} peças para revisar</span>
             <span>
-              Melhor: {best}/{QUESTION_COUNT}
+              Melhor resultado: {best}/{QUESTION_COUNT}
             </span>
           </div>
           <button type="button" className="quiz-start" data-testid="quiz-start" onClick={start}>
             Começar
+            <Icon name="arrowRight" />
           </button>
         </div>
       </div>
@@ -151,7 +153,9 @@ export default function QuizView({ parts, assemblies }: { parts: Part[]; assembl
         <span>
           Pergunta {index + 1} de {questions.length}
         </span>
-        <span>{score} acerto(s)</span>
+        <span>
+          {score} {score === 1 ? "acerto" : "acertos"}
+        </span>
       </div>
 
       <h2 className="quiz-question">{current.prompt}</h2>
@@ -197,6 +201,7 @@ export default function QuizView({ parts, assemblies }: { parts: Part[]; assembl
           onClick={next}
         >
           {index + 1 === questions.length ? "Ver resultado" : "Próxima"}
+          <Icon name="arrowRight" />
         </button>
       </div>
     </div>

@@ -23,15 +23,16 @@ Aprender mecânica é caro e arriscado: ferramentas, espaço, medo de quebrar a 
 - **25 peças** do motor AP-1600, organizadas em **12 montagens** e **1 sistema**, com **números OEM extraídos e cruzados nos dois catálogos VW** e dados técnicos revisados contra manuais (em revisão).
 - **Dados técnicos consolidados** ([docs/technical-data.md](docs/technical-data.md)): torques, sequências, folgas, capacidades e fluidos com fonte e nível de confiança — cabeçote 40 Nm + 60 Nm + 180°, cárter 20 Nm, bujão 30 Nm, tampa de válvulas 10 Nm, óleo 3,5 L com filtro, arrefecimento ~6,0 L, correia dentada e sincronismo.
 - **3 procedimentos** revisados contra manuais: junta da tampa de válvulas, junta do cárter e troca da correia dentada, com torque exibido em cada etapa.
-- **Player de procedimentos** com etapas, ferramentas, segurança, progresso, destaque das peças no 3D e conclusão salva no navegador.
+- **Player de procedimentos** com instrução da etapa antes do 3D no celular, barra fixa de avanço/volta, ferramentas, segurança, progresso, destaque das peças e conclusão salva no navegador.
 - **Modo desafio** nos procedimentos: etapas embaralhadas, validação de ordem, feedback imediato e melhor resultado salvo no navegador.
 - **Lista de peças** por procedimento, com OEM do catálogo VW, cópia em texto e download CSV.
 - **Quiz de identificação** com 10 perguntas geradas do catálogo, feedback imediato e melhor resultado salvo no navegador.
-- **Vista 3D explodida** com geometria procedural detalhada: 25 peças mapeadas, formas mecânicas (bloco com nervuras, cárter estampado, cabeçote com dutos, tampa com respiro/tampa de óleo, correia plana, engrenagens, virabrequim, pistões, molas), materiais metálicos e iluminação de estúdio, slider de explosão, rótulos, seleção, transparência para ver internos e 4 câmeras.
+- **Vista 3D explodida** com geometria procedural detalhada: 25 peças mapeadas, formas mecânicas (bloco com nervuras, cárter estampado, cabeçote com dutos, tampa com respiro/tampa de óleo, correia plana, engrenagens, virabrequim, pistões, molas), materiais metálicos e iluminação de estúdio, controle “Separar peças”, rótulos, seleção, transparência para ver internos e 4 câmeras.
 - **Schema Zod** para veículo, sistema, montagem, peça e procedimento.
 - **Content lint** que valida referências, IDs, ciclo da árvore, fontes e privacidade.
 - **Testes unitários** de schema, conteúdo e mapeamento 3D.
-- **Testes E2E** com Playwright para catálogo, viewer, explosão, rótulos, internos, câmera e mobile.
+- **Usabilidade mobile-first para iniciantes**: barra de navegação inferior estilo app, filtros em painel deslizante, ficha da peça em folha inferior, instruções antes do 3D, ajuda rápida (“Como usar”), linguagem sem jargão, alvos de toque ≥ 44 px, contraste e foco visível.
+- **Testes E2E** com Playwright para catálogo, viewer, explosão, rótulos, internos, câmera, mobile-first (painéis, ordem da etapa, ajuda) e persistência.
 - **Navegador de catálogo** em React + Vite.
 - **Roteamento de modelos** e monitor de usage do Go (`docs/model-routing.md`).
 - **CI** no GitHub Actions.
@@ -89,7 +90,8 @@ motor-aberto/
 
 - [docs/references.md](docs/references.md) — catálogos, manuais e links úteis, com cobertura, preço, status e cuidados legais.
 - [docs/technical-data.md](docs/technical-data.md) — dados técnicos consolidados: identificação, capacidades, fluidos, torques, sincronismo e o que ainda depende de conferência física.
-- [docs/viewer.md](docs/viewer.md) — arquitetura do viewer 3D, eixos, peças mapeadas, debug e como trocar o placeholder por GLB real.
+- [docs/viewer.md](docs/viewer.md) — arquitetura do viewer 3D, eixos, peças mapeadas, debug e como trocar a geometria procedural por GLB real.
+- [docs/ux.md](docs/ux.md) — decisões de usabilidade mobile-first, onboarding, ajuda, linguagem e acessibilidade.
 - [docs/procedures.md](docs/procedures.md) — player guiado, foco das peças, progresso local e lista de peças.
 - [docs/quiz.md](docs/quiz.md) — tipos de pergunta, pontuação e melhor resultado.
 - [docs/model-routing.md](docs/model-routing.md) — presets de modelo, troca via API local e monitor de usage do Go.
@@ -125,4 +127,4 @@ Os identificadores do veículo foram usados apenas para confirmar a variante. O 
 
 ## Próximo passo
 
-O próximo incremento é trocar a **geometria placeholder** do viewer pelos modelos reais do long block (Blender/fotogrametria), mantendo o mesmo contrato `partId` → nó do GLB. Depois entram os internos com corte e o fallback 2.5D. Ver [docs/viewer.md](docs/viewer.md), [docs/procedures.md](docs/procedures.md), [docs/quiz.md](docs/quiz.md) e [docs/roadmap.md](docs/roadmap.md).
+O próximo incremento é trocar a **geometria procedural** do viewer pelos modelos reais do long block (Blender/fotogrametria), mantendo o mesmo contrato `partId` → nó do GLB. Depois entram os internos com corte e o fallback 2.5D. Ver [docs/viewer.md](docs/viewer.md), [docs/procedures.md](docs/procedures.md), [docs/quiz.md](docs/quiz.md) e [docs/roadmap.md](docs/roadmap.md).

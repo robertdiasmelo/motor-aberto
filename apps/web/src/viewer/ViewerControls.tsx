@@ -1,3 +1,4 @@
+import { Icon } from "../components/Icon";
 import type { CameraPreset } from "./EngineViewer";
 
 const CAMERA_OPTIONS: Array<{ id: CameraPreset; label: string }> = [
@@ -32,59 +33,79 @@ export function ViewerControls({
 }: ViewerControlsProps) {
   return (
     <div className="viewer-toolbar">
-      <div className="viewer-control viewer-control--range">
-        <label htmlFor="explode">Explodir</label>
-        <input
-          id="explode"
-          type="range"
-          min={0}
-          max={100}
-          step={5}
-          value={explode}
-          aria-label="Explodir o motor"
-          onChange={(event) => onExplodeChange(Number(event.target.value))}
-        />
-        <span className="viewer-control__value">{explode}%</span>
-      </div>
+      <div className="viewer-toolbar__row viewer-toolbar__row--primary">
+        <div className="viewer-control viewer-control--range">
+          <label htmlFor="explode">
+            <Icon name="expand" />
+            Separar peças
+          </label>
+          <input
+            id="explode"
+            type="range"
+            min={0}
+            max={100}
+            step={5}
+            value={explode}
+            aria-label="Explodir o motor"
+            onChange={(event) => onExplodeChange(Number(event.target.value))}
+          />
+          <output htmlFor="explode" className="viewer-control__value">
+            {explode}%
+          </output>
+        </div>
 
-      <button
-        type="button"
-        className="viewer-toggle"
-        aria-pressed={showLabels}
-        onClick={onToggleLabels}
-      >
-        Rótulos
-      </button>
-
-      <button
-        type="button"
-        className="viewer-toggle"
-        aria-pressed={transparent}
-        onClick={onToggleTransparent}
-      >
-        Ver internos
-      </button>
-
-      <fieldset className="viewer-cameras">
-        <legend>Câmera</legend>
-        {CAMERA_OPTIONS.map((option) => (
+        <div className="viewer-toolbar__toggles">
           <button
-            key={option.id}
             type="button"
             className="viewer-toggle"
-            aria-pressed={camera === option.id}
-            onClick={() => onCameraChange(option.id)}
+            aria-pressed={showLabels}
+            title="Mostrar o nome das peças no motor"
+            onClick={onToggleLabels}
           >
-            {option.label}
+            <Icon name="tag" />
+            Rótulos
           </button>
-        ))}
-      </fieldset>
+          <button
+            type="button"
+            className="viewer-toggle"
+            aria-pressed={transparent}
+            title="Deixar o motor transparente para ver as peças internas"
+            onClick={onToggleTransparent}
+          >
+            <Icon name="eye" />
+            Ver internos
+          </button>
+        </div>
+      </div>
 
-      <button type="button" className="viewer-reset" onClick={onReset}>
-        Resetar
-      </button>
+      <div className="viewer-toolbar__row viewer-toolbar__row--secondary">
+        <fieldset className="viewer-cameras">
+          <legend>Ângulo da câmera</legend>
+          {CAMERA_OPTIONS.map((option) => (
+            <button
+              key={option.id}
+              type="button"
+              className="viewer-toggle"
+              aria-pressed={camera === option.id}
+              onClick={() => onCameraChange(option.id)}
+            >
+              {option.label}
+            </button>
+          ))}
+        </fieldset>
 
-      <span className="viewer-placeholder-badge">Geometria procedural</span>
+        <button
+          type="button"
+          className="viewer-reset"
+          title="Voltar o 3D para a posição inicial"
+          onClick={onReset}
+        >
+          <Icon name="reset" />
+          Redefinir
+        </button>
+
+        <span className="viewer-placeholder-badge">3D ilustrativo</span>
+      </div>
     </div>
   );
 }

@@ -5,7 +5,7 @@ const EngineViewer = lazy(() => import("./EngineViewer"));
 
 export default function LazyEngineViewer(props: EngineViewerProps) {
   return (
-    <Suspense fallback={<div className="viewer-loading">Carregando viewer 3D…</div>}>
+    <Suspense fallback={<div className="viewer-loading">Carregando o motor em 3D…</div>}>
       <EngineViewer {...props} />
     </Suspense>
   );

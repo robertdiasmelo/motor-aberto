@@ -221,7 +221,6 @@ function PartGroup({
         <Html
           position={view.labelOffset ?? [0, 0.4, 0]}
           center
-          distanceFactor={7}
           style={{ pointerEvents: "none" }}
           zIndexRange={[20, 0]}
         >

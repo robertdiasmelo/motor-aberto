@@ -1,5 +1,6 @@
 import type { Assembly, Part, Procedure, ProcedureStep } from "@motor-aberto/schema";
 import { useEffect, useMemo, useState } from "react";
+import { Icon } from "../components/Icon";
 import type { CameraPreset } from "../viewer/EngineViewer";
 import LazyEngineViewer from "../viewer/LazyEngineViewer";
 import { PART_VIEW_BY_ID } from "../viewer/partViews";
@@ -18,6 +19,13 @@ import { getProcedureProgress, getStepFocusParts, isLastStep } from "./procedure
 const STORAGE_KEY = "motor-aberto:completed-procedures";
 const CHALLENGE_BEST_KEY = "motor-aberto:challenge-best";
 type ProcedureMode = "guided" | "challenge";
+type ProcedureReviewStatus = "draft" | "reviewed" | "verified";
+
+const REVIEW_LABELS: Record<ProcedureReviewStatus, string> = {
+  draft: "em revisão",
+  reviewed: "revisado",
+  verified: "verificado",
+};
 
 type ProceduresViewProps = {
   parts: Part[];
@@ -26,6 +34,7 @@ type ProceduresViewProps = {
   systemName: string;
   selectedPartId: string | null;
   onSelectPart: (partId: string | null) => void;
+  onPlayerChange?: (active: boolean) => void;
 };
 
 function readCompletedIds(): string[] {
@@ -83,6 +92,7 @@ export default function ProceduresView({
   systemName,
   selectedPartId,
   onSelectPart,
+  onPlayerChange,
 }: ProceduresViewProps) {
   const [procedureId, setProcedureId] = useState<string | null>(null);
   const [stepIndex, setStepIndex] = useState(0);
@@ -104,6 +114,12 @@ export default function ProceduresView({
   const [challengeFinished, setChallengeFinished] = useState(false);
   const [challengeBest, setChallengeBest] =
     useState<Record<string, ChallengeBest>>(readChallengeBest);
+
+  const playerActive = procedureId !== null;
+
+  useEffect(() => {
+    onPlayerChange?.(playerActive);
+  }, [playerActive, onPlayerChange]);
 
   const partsById = useMemo(() => new Map(parts.map((part) => [part.id, part])), [parts]);
   const assemblyById = useMemo(
@@ -183,7 +199,14 @@ export default function ProceduresView({
 
   const focusPartsAttribute = activeFocusPartIds ? Array.from(activeFocusPartIds).join(",") : "";
 
+  const scrollToTop = () => {
+    if (typeof window !== "undefined") {
+      window.scrollTo({ top: 0, behavior: "auto" });
+    }
+  };
+
   const startProcedure = (next: Procedure, nextMode: ProcedureMode = "guided") => {
+    scrollToTop();
     setProcedureId(next.id);
     setMode(nextMode);
     setStepIndex(0);
@@ -250,6 +273,7 @@ export default function ProceduresView({
     }
 
     if (isLastStep(procedure, stepIndex)) {
+      scrollToTop();
       setCompleted(true);
       setCompletedIds((current) =>
         current.includes(procedure.id) ? current : [...current, procedure.id],
@@ -258,10 +282,12 @@ export default function ProceduresView({
       return;
     }
 
+    scrollToTop();
     setStepIndex((current) => Math.min(current + 1, procedure.steps.length - 1));
   };
 
   const previousStep = () => {
+    scrollToTop();
     setStepIndex((current) => Math.max(0, current - 1));
     setCompleted(false);
   };
@@ -273,6 +299,7 @@ export default function ProceduresView({
   };
 
   const backToList = () => {
+    scrollToTop();
     setProcedureId(null);
     setMode("guided");
     setStepIndex(0);
@@ -329,11 +356,16 @@ export default function ProceduresView({
     return (
       <div className="procedure-list" data-testid="procedure-list">
         <div className="procedure-intro">
-          <strong>Pratique antes de abrir o carro.</strong>
-          <span>
-            Siga a sequência, confira ferramentas e segurança, e use o 3D para localizar cada peça.
-            No modo desafio, você escolhe a ordem das etapas sem ver a instrução antes.
-          </span>
+          <div className="procedure-intro__icon" aria-hidden="true">
+            <Icon name="wrench" size={22} />
+          </div>
+          <div>
+            <strong>Pratique antes de mexer no carro.</strong>
+            <span>
+              Escolha um guia, confira as ferramentas e os cuidados e siga o passo a passo com a
+              peça destacada no 3D. No modo desafio, você testa se lembra a ordem das etapas.
+            </span>
+          </div>
         </div>
 
         {procedures.map((item) => {
@@ -355,14 +387,16 @@ export default function ProceduresView({
                 {isCompleted ? (
                   <span className="badge badge--verified">concluído</span>
                 ) : (
-                  <span className="badge badge--draft">rascunho</span>
+                  <span className={`badge badge--${item.review.status}`}>
+                    {REVIEW_LABELS[item.review.status]}
+                  </span>
                 )}
               </div>
 
               <h2>{item.title}</h2>
 
               <div className="procedure-card__meta">
-                <span>nível {item.difficulty}/5</span>
+                <span>Nível {item.difficulty} de 5</span>
                 <span>{item.estimatedMinutes} min</span>
                 <span>{item.steps.length} etapas</span>
               </div>
@@ -385,6 +419,7 @@ export default function ProceduresView({
                   onClick={() => startProcedure(item, "guided")}
                 >
                   Iniciar procedimento
+                  <Icon name="arrowRight" />
                 </button>
                 <button
                   type="button"
@@ -433,17 +468,20 @@ export default function ProceduresView({
     >
       <div className="procedure-player__header">
         <button type="button" className="procedure-back" onClick={backToList}>
-          ← Procedimentos
+          <Icon name="arrowLeft" />
+          Voltar aos procedimentos
         </button>
         <div>
           <span className="procedure-player__eyebrow">{systemName}</span>
           <h2>{procedure.title}</h2>
         </div>
         <div className="badges">
-          <span className="badge">nível {procedure.difficulty}/5</span>
+          <span className="badge">Nível {procedure.difficulty} de 5</span>
           <span className="badge">{procedure.estimatedMinutes} min</span>
           {isChallenge ? <span className="badge badge--challenge">modo desafio</span> : null}
-          <span className="badge badge--draft">rascunho</span>
+          <span className={`badge badge--${procedure.review.status}`}>
+            {REVIEW_LABELS[procedure.review.status]}
+          </span>
         </div>
       </div>
 
@@ -499,35 +537,6 @@ export default function ProceduresView({
           })}
         </ol>
       )}
-
-      <div
-        className="procedure-viewer"
-        data-testid="procedure-viewer"
-        data-focus-parts={focusPartsAttribute}
-      >
-        <LazyEngineViewer
-          parts={parts}
-          selectedPartId={selectedPartId}
-          onSelectPart={onSelectPart}
-          explode={explode / 100}
-          showLabels={showLabels}
-          transparent={transparent}
-          cameraPreset={cameraPreset}
-          focusPartIds={activeFocusPartIds}
-        />
-      </div>
-
-      <ViewerControls
-        explode={explode}
-        onExplodeChange={setExplode}
-        showLabels={showLabels}
-        onToggleLabels={() => setShowLabels((current) => !current)}
-        transparent={transparent}
-        onToggleTransparent={() => setTransparent((current) => !current)}
-        camera={cameraPreset}
-        onCameraChange={setCameraPreset}
-        onReset={resetViewer}
-      />
 
       {isChallenge ? (
         challengeFinished ? (
@@ -710,6 +719,35 @@ export default function ProceduresView({
         </article>
       )}
 
+      <div
+        className="procedure-viewer"
+        data-testid="procedure-viewer"
+        data-focus-parts={focusPartsAttribute}
+      >
+        <LazyEngineViewer
+          parts={parts}
+          selectedPartId={selectedPartId}
+          onSelectPart={onSelectPart}
+          explode={explode / 100}
+          showLabels={showLabels}
+          transparent={transparent}
+          cameraPreset={cameraPreset}
+          focusPartIds={activeFocusPartIds}
+        />
+      </div>
+
+      <ViewerControls
+        explode={explode}
+        onExplodeChange={setExplode}
+        showLabels={showLabels}
+        onToggleLabels={() => setShowLabels((current) => !current)}
+        transparent={transparent}
+        onToggleTransparent={() => setTransparent((current) => !current)}
+        camera={cameraPreset}
+        onCameraChange={setCameraPreset}
+        onReset={resetViewer}
+      />
+
       <div className="procedure-info">
         <section className="procedure-info__card">
           <h3>Segurança</h3>
@@ -739,7 +777,7 @@ export default function ProceduresView({
           aria-controls="procedure-parts"
           onClick={() => setShowParts((current) => !current)}
         >
-          {showParts ? "Ocultar lista de peças" : "Lista de peças"}
+          {showParts ? "Ocultar lista de peças" : "Ver lista de peças"}
         </button>
       </div>
 
@@ -749,15 +787,20 @@ export default function ProceduresView({
             <div>
               <h3>Lista de peças</h3>
               <p>
-                {procedureParts.length} {procedureParts.length === 1 ? "item" : "itens"} · OEM
-                extraído do catálogo VW
+                {procedureParts.length} {procedureParts.length === 1 ? "item" : "itens"} · códigos
+                de referência do catálogo VW
               </p>
             </div>
             <div className="procedure-parts__actions">
               <button type="button" className="procedure-parts__button" onClick={copyParts}>
                 {partsCopied ? "Copiado" : "Copiar lista"}
               </button>
-              <button type="button" className="procedure-parts__button" onClick={downloadPartsCsv}>
+              <button
+                type="button"
+                className="procedure-parts__button"
+                title="Baixar a lista em planilha CSV"
+                onClick={downloadPartsCsv}
+              >
                 Baixar CSV
               </button>
             </div>
@@ -768,7 +811,7 @@ export default function ProceduresView({
               <thead>
                 <tr>
                   <th>Peça</th>
-                  <th>OEM</th>
+                  <th>Código OEM</th>
                   <th>Montagem</th>
                 </tr>
               </thead>
@@ -790,30 +833,31 @@ export default function ProceduresView({
           </div>
 
           <p className="procedure-parts__disclaimer">
-            OEMs em rascunho. Confirmar pela VIN/ano e com o mecânico antes de comprar.
+            Códigos de referência. Confirme o código com o ano e o número do chassi do seu carro, e
+            consulte um mecânico antes de comprar.
           </p>
         </section>
       ) : null}
 
-      {isChallenge ? null : (
+      {!isChallenge && !completed ? (
         <div className="procedure-nav">
           <button
             type="button"
             className="procedure-nav__button"
             onClick={previousStep}
-            disabled={stepIndex === 0 || completed}
+            disabled={stepIndex === 0}
           >
             Anterior
           </button>
           <button
             type="button"
             className="procedure-nav__button procedure-nav__primary"
-            onClick={completed ? restartProcedure : nextStep}
+            onClick={nextStep}
           >
-            {completed ? "Refazer" : isLastStep(procedure, stepIndex) ? "Concluir" : "Próxima"}
+            {isLastStep(procedure, stepIndex) ? "Concluir" : "Próxima"}
           </button>
         </div>
-      )}
+      ) : null}
     </div>
   );
 }
