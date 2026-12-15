@@ -61,8 +61,9 @@ Checklist do módulo do motor AP-1600. Em **15/12/2026** a maior parte das dúvi
 
 - [x] Passo a passo da troca da junta da tampa de válvulas atualizado com manual (torque 10 Nm, junta seca, aperto em cruz).
 - [x] Passo a passo da troca da junta do cárter atualizado com manual (parafusos M6 20 Nm, bujão 30 Nm, junta seca, óleo 3,5 L com filtro).
+- [x] Passo a passo da troca da correia dentada criado com sincronismo OT/comando/rotor, tensor 45 Nm, tensão ~90°, 2 giros de conferência e bomba d'água pela correia de acessórios (manual AP1800, manual de reparação Gol, Haynes e ContiTech).
 - [ ] Conferência final no veículo físico (fotos/medidas) e, se possível, acompanhamento por quem já tenha feito o serviço; risco de segurança ou usinagem continuam com o mecânico.
-- [ ] Apontar ferramentas especiais necessárias para serviços além dos dois procedimentos atuais (ex.: contra-apoio para parafuso da polia do virabrequim, torquímetro angular para cabeçote).
+- [ ] Apontar ferramentas especiais necessárias para serviços além dos três procedimentos atuais (ex.: contra-apoio para parafuso da polia do virabrequim, torquímetro angular para cabeçote).
 - [ ] Apontar erros comuns que quebram a peça por serviço (base: manual AP1800/Haynes; ex.: reutilizar parafuso do cabeçote, girar motor com correia fora de fase, excesso de vedante no cárter).
 - [x] Riscos de segurança principais estão registrados nos procedimentos (motor frio, cavaletes, descarte de óleo, não girar motor fora de fase).
 

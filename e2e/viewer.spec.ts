@@ -130,6 +130,17 @@ test.describe("procedimentos", () => {
     await expect(player.getByRole("heading", { name: "Ferramentas" })).toBeVisible();
   });
 
+  test("abre o procedimento da correia dentada", async ({ page }) => {
+    await page.getByRole("button", { name: "Iniciar procedimento" }).nth(2).click();
+
+    await expect(page.getByTestId("procedure-player")).toHaveAttribute(
+      "data-procedure-id",
+      "proc.engine.timing-belt",
+    );
+    await expect(page.getByText(/Etapa 1 de 10/)).toBeVisible();
+    await expect(page.getByTestId("procedure-viewer")).toBeVisible();
+  });
+
   test("mostra o torque de referência da etapa", async ({ page }) => {
     await page.getByRole("button", { name: "Iniciar procedimento" }).first().click();
 

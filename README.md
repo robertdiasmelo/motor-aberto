@@ -22,7 +22,7 @@ Aprender mecânica é caro e arriscado: ferramentas, espaço, medo de quebrar a 
 
 - **25 peças** do motor AP-1600, organizadas em **12 montagens** e **1 sistema**, com **números OEM extraídos e cruzados nos dois catálogos VW** e dados técnicos revisados contra manuais (em revisão).
 - **Dados técnicos consolidados** ([docs/technical-data.md](docs/technical-data.md)): torques, sequências, folgas, capacidades e fluidos com fonte e nível de confiança — cabeçote 40 Nm + 60 Nm + 180°, cárter 20 Nm, bujão 30 Nm, tampa de válvulas 10 Nm, óleo 3,5 L com filtro, arrefecimento ~6,0 L, correia dentada e sincronismo.
-- **2 procedimentos** revisados contra manuais: junta da tampa de válvulas e junta do cárter, com torque exibido em cada etapa.
+- **3 procedimentos** revisados contra manuais: junta da tampa de válvulas, junta do cárter e troca da correia dentada, com torque exibido em cada etapa.
 - **Player de procedimentos** com etapas, ferramentas, segurança, progresso, destaque das peças no 3D e conclusão salva no navegador.
 - **Modo desafio** nos procedimentos: etapas embaralhadas, validação de ordem, feedback imediato e melhor resultado salvo no navegador.
 - **Lista de peças** por procedimento, com OEM do catálogo VW, cópia em texto e download CSV.
@@ -73,7 +73,7 @@ motor-aberto/
 │     ├─ sources.json                # fontes citadas
 │     ├─ systems/engine.json         # árvore de montagens do motor
 │     ├─ parts/engine.json           # 25 peças do motor
-│     └─ procedures/engine.json      # 2 procedimentos em rascunho
+│     └─ procedures/engine.json      # 3 procedimentos revisados contra manuais
 ├─ packages/schema/                  # contratos Zod
 ├─ packages/content/                 # loader + validador
 ├─ e2e/                              # Playwright

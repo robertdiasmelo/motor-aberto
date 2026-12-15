@@ -208,5 +208,169 @@
       "status": "reviewed",
       "notes": "Passo a passo e torques conferidos contra o manual técnico AP 1800 (VW/Ford), o manual de reparação Gol G2 e o Haynes Golf/Jetta Mk2 1.6/1.8 8V em 15/12/2026; conferência física no veículo pendente."
     }
+  },
+  {
+    "id": "proc.engine.timing-belt",
+    "vehicleId": "gol-1995-cli-16",
+    "systemId": "engine",
+    "title": "Trocar a correia dentada",
+    "slug": "trocar-a-correia-dentada",
+    "difficulty": 4,
+    "estimatedMinutes": 90,
+    "tools": [
+      "chave 10 mm",
+      "chave 13 mm",
+      "chave 15 mm",
+      "chave 19 mm",
+      "chave Allen 6 mm",
+      "torquímetro",
+      "ferramenta para tensionar o tensor (ou alicate de bico)"
+    ],
+    "partIds": [
+      "part.engine.timing-belt",
+      "part.engine.timing-tensioner",
+      "part.engine.water-pump",
+      "part.engine.camshaft",
+      "part.engine.crankshaft",
+      "part.engine.valves"
+    ],
+    "safety": [
+      "Trabalhe com o motor frio e em local plano.",
+      "Nunca gire o virabrequim com a correia dentada removida: risco de colisão entre pistões e válvulas.",
+      "Desconecte o polo negativo da bateria antes de trabalhar na região.",
+      "Confira o sincronismo duas vezes antes de dar partida."
+    ],
+    "steps": [
+      {
+        "id": "proc.engine.timing-belt.step-1",
+        "order": 1,
+        "title": "Prepare o motor",
+        "instruction": "Estacione em local plano, desligue o motor e espere esfriar. Desconecte o polo negativo da bateria.",
+        "partIds": [],
+        "tools": []
+      },
+      {
+        "id": "proc.engine.timing-belt.step-2",
+        "order": 2,
+        "title": "Posicione no PMS e confira as marcas",
+        "instruction": "Gire o motor manualmente até a marca OT do volante alinhar-se à referência. Confira a marca da polia do comando na face superior do cabeçote e o rotor do distribuidor apontando para o cilindro 1.",
+        "partIds": ["part.engine.crankshaft", "part.engine.camshaft", "part.engine.valves"],
+        "tools": ["chave 19 mm"],
+        "warning": "Não gire o virabrequim com a correia removida: risco de colisão entre pistões e válvulas."
+      },
+      {
+        "id": "proc.engine.timing-belt.step-3",
+        "order": 3,
+        "title": "Libere o acesso à correia",
+        "instruction": "Remova a tampa superior da distribuição, a correia de acessórios e a polia da bomba d'água. Solte os 4 parafusos Allen da polia do virabrequim e remova a tampa inferior.",
+        "partIds": ["part.engine.water-pump", "part.engine.crankshaft", "part.engine.timing-belt"],
+        "tools": ["chave 10 mm", "chave 13 mm", "chave Allen 6 mm"],
+        "warning": "A bomba d'água é acionada pela correia de acessórios (Poly-V), não pela correia dentada. Guarde os parafusos e a posição das peças."
+      },
+      {
+        "id": "proc.engine.timing-belt.step-4",
+        "order": 4,
+        "title": "Solte o tensor e remova a correia",
+        "instruction": "Afrouxe a porca do tensor e remova a correia dentada. Evite movimentar o virabrequim e o comando depois de removê-la.",
+        "partIds": ["part.engine.timing-tensioner", "part.engine.timing-belt"],
+        "tools": ["ferramenta para tensionar o tensor (ou alicate de bico)"],
+        "warning": "Sem a correia, não gire o motor: há risco de colisão pistão × válvula."
+      },
+      {
+        "id": "proc.engine.timing-belt.step-5",
+        "order": 5,
+        "title": "Instale a correia nova",
+        "instruction": "Instale a correia nova no sentido de rotação do motor, começando pela polia do virabrequim e deixando a parte mais frouxa junto ao tensor. Mantenha as marcas de sincronismo alinhadas.",
+        "partIds": [
+          "part.engine.timing-belt",
+          "part.engine.timing-tensioner",
+          "part.engine.crankshaft",
+          "part.engine.camshaft"
+        ],
+        "tools": []
+      },
+      {
+        "id": "proc.engine.timing-belt.step-6",
+        "order": 6,
+        "title": "Tensione e aperte o tensor",
+        "instruction": "Tensione a correia até que possa ser torcida cerca de 90° entre as polias do comando e intermediária. Aperte a porca do tensor a 45 Nm.",
+        "partIds": ["part.engine.timing-tensioner", "part.engine.timing-belt"],
+        "tools": ["torquímetro", "ferramenta para tensionar o tensor (ou alicate de bico)"],
+        "torque": {
+          "value": 45,
+          "unit": "Nm",
+          "notes": "Porca M10 do tensor — manual técnico AP 1800 p. 104, manual de reparação Gol p. 53 e Haynes 1.6/1.8 8V."
+        }
+      },
+      {
+        "id": "proc.engine.timing-belt.step-7",
+        "order": 7,
+        "title": "Confira com dois giros",
+        "instruction": "Dê 2 giros manuais completos no motor e reconfira as marcas OT/comando/rotor e a tensão (~90°). Se necessário, ajuste e reaperte a porca do tensor a 45 Nm.",
+        "partIds": [
+          "part.engine.timing-belt",
+          "part.engine.timing-tensioner",
+          "part.engine.camshaft",
+          "part.engine.crankshaft",
+          "part.engine.valves"
+        ],
+        "tools": ["torquímetro"],
+        "torque": {
+          "value": 45,
+          "unit": "Nm",
+          "notes": "Reapertar a porca do tensor após o ajuste de tensão — manual técnico AP 1800 p. 104 e Haynes."
+        },
+        "verification": "Marcas OT, comando e rotor alinhadas após 2 giros; correia torce cerca de 90° entre as polias."
+      },
+      {
+        "id": "proc.engine.timing-belt.step-8",
+        "order": 8,
+        "title": "Monte as tampas da distribuição",
+        "instruction": "Recoloque as tampas inferior e superior da distribuição e aperte os parafusos a 10 Nm.",
+        "partIds": ["part.engine.timing-belt", "part.engine.timing-tensioner"],
+        "tools": ["chave 10 mm", "torquímetro"],
+        "torque": {
+          "value": 10,
+          "unit": "Nm",
+          "notes": "Parafusos das tampas da distribuição — manual de reparação Gol p. 53 e Haynes 1.6/1.8 8V."
+        }
+      },
+      {
+        "id": "proc.engine.timing-belt.step-9",
+        "order": 9,
+        "title": "Recoloque a polia do virabrequim e os acessórios",
+        "instruction": "Recoloque a polia do virabrequim com os 4 parafusos Allen a 20 Nm, a polia da bomba d'água e a correia de acessórios.",
+        "partIds": ["part.engine.crankshaft", "part.engine.water-pump"],
+        "tools": ["chave Allen 6 mm", "torquímetro"],
+        "torque": {
+          "value": 20,
+          "unit": "Nm",
+          "notes": "Parafusos da polia do virabrequim — Haynes 1.6/1.8 8V (polia V-belt); ContiTech cita 25 Nm em AP Total Flex — conferir no manual da unidade."
+        }
+      },
+      {
+        "id": "proc.engine.timing-belt.step-10",
+        "order": 10,
+        "title": "Confira o funcionamento",
+        "instruction": "Confira novamente o sincronismo, conecte a bateria e ligue o motor. Observe ruídos, vibração da correia e estabilidade da marcha lenta.",
+        "partIds": [
+          "part.engine.timing-belt",
+          "part.engine.timing-tensioner",
+          "part.engine.camshaft"
+        ],
+        "tools": [],
+        "verification": "Motor liga sem ruído anormal de correia, marcha lenta estável e sincronismo confirmado. Se houver pistola de ponto, conferir o ponto de ignição conforme o manual (referência: 9° APMS na marcha lenta)."
+      }
+    ],
+    "sources": [
+      "manual-ap1800-vw-ford",
+      "manual-reparacion-gol-g2",
+      "manual-haynes-golf-jetta-mk2",
+      "contitech-manual-correias-2015"
+    ],
+    "review": {
+      "status": "reviewed",
+      "notes": "Passo a passo e torques conferidos contra o manual técnico AP 1800 (VW/Ford), o manual de reparação Gol G2, o Haynes Golf/Jetta Mk2 1.6/1.8 8V e o manual ContiTech de correias em 15/12/2026; conferência física no veículo pendente."
+    }
   }
 ]

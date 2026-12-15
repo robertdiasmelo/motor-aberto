@@ -1,6 +1,6 @@
 # Procedimentos guiados
 
-O player de procedimentos transforma o catálogo em uma sequência prática de aprendizado. Ele já funciona com o viewer placeholder e com os dois procedimentos em rascunho do AP-1600.
+O player de procedimentos transforma o catálogo em uma sequência prática de aprendizado. Ele já funciona com o viewer placeholder e com três procedimentos do AP-1600: junta da tampa de válvulas, junta do cárter e troca da correia dentada.
 
 ## Fluxo
 
@@ -45,7 +45,7 @@ Cada procedimento tem:
 - `steps` com `order`, `title`, `instruction`, `partIds`, `tools`, `torque`, `warning` e `verification`;
 - `sources` e `review`.
 
-Os dois procedimentos atuais estão com status `reviewed`: passo a passo e torques conferidos contra o manual técnico AP 1800 (VW/Ford), o manual de reparação Gol G2 e o Haynes Golf/Jetta Mk2 1.6/1.8 8V. Torques de referência: tampa de válvulas **10 Nm**; parafusos M6 do cárter **20 Nm**; bujão do cárter **30 Nm**. A etapa mostra o torque no player (modo guiado e modo desafio). Onde há divergência entre fontes, a observação aparece junto ao torque. Falta apenas a conferência física no veículo.
+Os três procedimentos atuais estão com status `reviewed`: passo a passo e torques conferidos contra o manual técnico AP 1800 (VW/Ford), o manual de reparação Gol G2, o Haynes Golf/Jetta Mk2 1.6/1.8 8V e o manual ContiTech de correias. Torques de referência: tampa de válvulas **10 Nm**; parafusos M6 do cárter **20 Nm**; bujão do cárter **30 Nm**; porca do tensor da correia **45 Nm**; polia do virabrequim **20 Nm** (com observação de divergência); tampas da distribuição **10 Nm**. A etapa mostra o torque no player (modo guiado e modo desafio). Onde há divergência entre fontes, a observação aparece junto ao torque. Falta apenas a conferência física no veículo.
 
 ## Regras de foco
 

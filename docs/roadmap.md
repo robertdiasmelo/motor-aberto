@@ -6,7 +6,7 @@
 - [x] Schema Zod de veículo, sistema, montagem, peça e procedimento.
 - [x] Ficha pública do Gol CLi 1.6 1995.
 - [x] 25 peças do motor AP-1600 em 12 montagens.
-- [x] 2 procedimentos em rascunho.
+- [x] 2 procedimentos em rascunho (hoje são 3 revisados contra manuais).
 - [x] Content lint + testes.
 - [x] Navegador de catálogo.
 - [x] CI.
@@ -33,7 +33,7 @@
 - Virabrequim, pistões, bielas, anéis, bronzinas, comando, válvulas, tuchos.
 - Bloco em corte/transparência.
 - Animação do ciclo de quatro tempos.
-- Procedimento: troca da correia dentada e sincronização.
+- [x] Procedimento: troca da correia dentada e sincronização (`proc.engine.timing-belt`, revisado contra manuais).
 
 **Critério de aceite:** o usuário entende a relação entre pistão, biela, virabrequim, comando e correia.
 

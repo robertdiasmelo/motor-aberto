@@ -15,7 +15,7 @@ describe("conteúdo do Gol 1995", () => {
     expect(bundle.systems).toHaveLength(1);
     expect(bundle.systems[0]?.assemblies).toHaveLength(12);
     expect(bundle.parts).toHaveLength(25);
-    expect(bundle.procedures).toHaveLength(2);
+    expect(bundle.procedures).toHaveLength(3);
   });
 
   it("não tem erros de validação", async () => {
@@ -63,13 +63,20 @@ describe("conteúdo do Gol 1995", () => {
     const crankcase = bundle.procedures.find(
       (procedure) => procedure.id === "proc.engine.crankcase-gasket",
     );
+    const timingBelt = bundle.procedures.find(
+      (procedure) => procedure.id === "proc.engine.timing-belt",
+    );
 
     const valveCoverTorque = valveCover?.steps.find((step) => step.order === 6)?.torque;
     const sumpBoltsTorque = crankcase?.steps.find((step) => step.order === 6)?.torque;
     const drainPlugTorque = crankcase?.steps.find((step) => step.order === 7)?.torque;
+    const tensionerTorque = timingBelt?.steps.find((step) => step.order === 6)?.torque;
+    const pulleyTorque = timingBelt?.steps.find((step) => step.order === 9)?.torque;
 
     expect(valveCoverTorque).toMatchObject({ value: 10, unit: "Nm" });
     expect(sumpBoltsTorque).toMatchObject({ value: 20, unit: "Nm" });
     expect(drainPlugTorque).toMatchObject({ value: 30, unit: "Nm" });
+    expect(tensionerTorque).toMatchObject({ value: 45, unit: "Nm" });
+    expect(pulleyTorque).toMatchObject({ value: 20, unit: "Nm" });
   });
 });
