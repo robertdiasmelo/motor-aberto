@@ -23,6 +23,40 @@ describe("partViews", () => {
       expect(view.explode.every((value) => Number.isFinite(value))).toBe(true);
     }
   });
+
+  it("usa malhas detalhadas com dimensões finitas", () => {
+    const meshTypes = new Set<string>();
+
+    for (const view of PART_VIEWS) {
+      for (const mesh of view.meshes) {
+        meshTypes.add(mesh.type);
+
+        const numbers: number[] = [];
+        if ("size" in mesh) numbers.push(...mesh.size);
+        if ("radius" in mesh && mesh.radius !== undefined) numbers.push(mesh.radius);
+        if ("height" in mesh) numbers.push(mesh.height);
+        if ("depth" in mesh) numbers.push(mesh.depth);
+        if ("width" in mesh) numbers.push(mesh.width);
+        if ("thickness" in mesh) numbers.push(mesh.thickness);
+        if ("shape" in mesh) numbers.push(...mesh.shape.flat());
+        if ("profile" in mesh) numbers.push(...mesh.profile.flat());
+        if ("points" in mesh) numbers.push(...mesh.points.flat());
+        if (mesh.position) numbers.push(...mesh.position);
+        if (mesh.rotation) numbers.push(...mesh.rotation);
+        if (mesh.scale) numbers.push(...mesh.scale);
+
+        expect(numbers.every((value) => Number.isFinite(value))).toBe(true);
+        expect(numbers.filter((value) => value > 0).length).toBeGreaterThan(0);
+      }
+    }
+
+    expect(meshTypes.has("roundedBox")).toBe(true);
+    expect(meshTypes.has("extrude")).toBe(true);
+    expect(meshTypes.has("lathe")).toBe(true);
+    expect(meshTypes.has("gear")).toBe(true);
+    expect(meshTypes.has("belt")).toBe(true);
+    expect(meshTypes.has("tube")).toBe(true);
+  });
 });
 
 describe("explodePosition", () => {

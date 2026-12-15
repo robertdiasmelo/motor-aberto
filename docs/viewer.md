@@ -1,11 +1,13 @@
 # Viewer 3D
 
-O viewer atual é um **vertical slice com geometria placeholder**. Ele valida o contrato entre conteúdo e 3D, a interação e os testes antes de investir em modelagem real.
+O viewer atual é um **vertical slice com geometria procedural detalhada** (ainda sem GLBs reais). Ele valida o contrato entre conteúdo e 3D, a interação e os testes antes de investir em modelagem real, mas já entrega leitura mecânica plausível.
 
 ## O que já funciona
 
 - 25 peças mapeadas em `apps/web/src/viewer/partViews.ts`.
 - 19 peças externas + 6 internas (câmaras, comando, válvulas, virabrequim, pistões, bielas, bomba de óleo).
+- Geometria procedural detalhada: caixas arredondadas, extrusões com furos (juntas), tornos (pistões), engrenagens (volante, polias), correia plana varrida (timing belt), tubos curvos (coletores, mangueiras) e molas helicoidais.
+- Materiais metálicos com variações locais de cor/rugosidade (ferro fundido, alumínio, aço usinado, borracha, cobre) e iluminação de estúdio com `Environment`/`Lightformer` + sombras de contato.
 - Slider de explosão 0–100%.
 - Seleção por clique no 3D ou por chip na lista.
 - Rótulos por peça.
@@ -13,6 +15,8 @@ O viewer atual é um **vertical slice com geometria placeholder**. Ele valida o 
 - 4 câmeras: 3/4, frente, lado e topo.
 - Ficha lateral sincronizada.
 - Erro boundary para aparelhos sem WebGL.
+
+> A geometria continua **esquemática e não dimensional**: serve para leitura, navegação e estudo de relação entre peças. Os GLBs reais (Blender/fotogrametria) entram depois mantendo o contrato `partId` → peça.
 
 ## Eixos
 
@@ -86,16 +90,20 @@ Ele é registrado no `useEffect` e removido no cleanup.
 2. Exporte GLB com Draco/Meshopt e texturas KTX2.
 3. Nomeie o nó raiz com o `partId` (ex.: `part.engine.crankcase`).
 4. Adicione `model.glb` + `nodeName` na view.
-5. No `PartGroup`, substitua as malhas placeholder pelo `<primitive object={gltf.scene} />` ou pelo nó correspondente.
+5. No `PartGroup`, substitua as malhas procedurais pelo `<primitive object={gltf.scene} />` ou pelo nó correspondente.
 6. Mantenha `position`/`explode` como offsets relativos ao nó do GLB.
 7. Rode `pnpm test` e `pnpm test:e2e`.
 
-Enquanto o GLB real não chega, a geometria placeholder não deve ser usada para medidas. Ela é esquemática.
+Enquanto o GLB real não chega, a geometria procedural não deve ser usada para medidas. Ela é esquemática.
+
+Tipos de malha disponíveis em `MeshSpec` (`partViews.ts`): `box`, `roundedBox`, `cylinder`, `torus`, `sphere`, `tube`, `extrude` (com furos), `lathe`, `gear` e `belt`. Cada malha pode sobrescrever `color`, `metalness`, `roughness`, `position`, `rotation` e `scale`; há ambiente de estúdio (`Environment` + `Lightformer`), três luzes direcionais coloridas e `ContactShadows` para dar volume e contraste ao metal sem custo de shadow map por malha.
 
 ## Performance
 
 - O viewer é carregado em **chunk separado** via `React.lazy`.
-- Build atual: catálogo ~108 KB gzip; viewer ~265 KB gzip.
+- As malhas procedurais de cada peça são fundidas por acabamento (cor/metalness/roughness) em `apps/web/src/viewer/meshGeometry.ts` e guardadas em cache: as 324 malhas viraram 126 lotes, com uma `BufferGeometry` por acabamento e `frameloop="demand"` (só renderiza em mudança de câmera/seleção/explosão).
+- Sem shadow map por malha; a sombra de contato é calculada uma vez (`ContactShadows` com `frames={1}`).
+- Build atual: catálogo ~434 KB (128 KB gzip); viewer ~1,07 MB (287 KB gzip).
 - Próximos passos: LOD, compressão Draco/Meshopt, texturas KTX2, `AdaptiveDpr` e fallback 2.5D em aparelhos fracos.
 - Metas: 60 fps em Android intermediário; < 8 MB de GLB por sistema; < 2 MB de textura por sistema.
 

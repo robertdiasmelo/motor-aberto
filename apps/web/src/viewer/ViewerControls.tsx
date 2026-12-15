@@ -84,7 +84,7 @@ export function ViewerControls({
         Resetar
       </button>
 
-      <span className="viewer-placeholder-badge">Geometria placeholder</span>
+      <span className="viewer-placeholder-badge">Geometria procedural</span>
     </div>
   );
 }

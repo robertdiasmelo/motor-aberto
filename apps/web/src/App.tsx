@@ -88,7 +88,7 @@ function PartDetail({
         <ReviewBadge status={part.review.status} />
         <span className={`badge badge--${part.confidence}`}>{part.confidence}</span>
         {part.difficulty ? <span className="badge">nível {part.difficulty}/5</span> : null}
-        {has3D ? <span className="badge">3D placeholder</span> : null}
+        {has3D ? <span className="badge">3D procedural</span> : null}
       </div>
 
       <DetailSection title="Função">
@@ -153,7 +153,7 @@ function PartDetail({
             ? "Ainda sem geometria 3D."
             : view.internal
               ? "Peça interna: ative “Ver internos” para visualizar."
-              : "Geometria placeholder disponível no viewer."}
+              : "Geometria procedural detalhada disponível no viewer."}
         </p>
       </DetailSection>
 
@@ -163,7 +163,7 @@ function PartDetail({
         </button>
       ) : (
         <p className="detail__viewer-note">
-          Geometria esquemática. As dimensões reais entram depois da modelagem.
+          Geometria procedural esquemática. As dimensões reais entram depois da modelagem/GLB.
         </p>
       )}
       <p className="detail__id">{part.id}</p>
@@ -302,7 +302,7 @@ export default function App() {
       : viewMode === "procedures"
         ? "Pratique a sequência de desmontagem/montagem com ferramentas, segurança e destaque das peças no 3D."
         : viewMode === "3d"
-          ? "Geometria esquemática para validar explosão, seleção, rótulos e câmera. As dimensões reais entram com o catálogo e a modelagem."
+          ? "Geometria procedural detalhada para validar explosão, seleção, rótulos, câmera, materiais e luz. As dimensões reais entram com a modelagem/GLB."
           : (selectedAssembly?.description ??
             "Explore o long block do AP-1600: cárter, bloco, cabeçote, tampa de válvulas e os componentes que fazem o motor funcionar.");
 
@@ -483,7 +483,7 @@ export default function App() {
               aria-labelledby="tab-3d"
             >
               <div className="results" aria-live="polite">
-                {viewerParts.length} de {PART_VIEWS.length} peças mapeadas · geometria placeholder
+                {viewerParts.length} de {PART_VIEWS.length} peças mapeadas · geometria procedural
               </div>
 
               <LazyEngineViewer

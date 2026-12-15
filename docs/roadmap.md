@@ -21,6 +21,7 @@
 - [x] Câmeras 3/4, frente, lado e topo.
 - [x] Modo transparente para revelar os internos.
 - [x] Testes unitários do mapeamento e E2E do fluxo.
+- [x] Geometria procedural detalhada (formas mecânicas, materiais, environment e sombras) mantendo o contrato `partId`.
 - [ ] Modelar ou escanear cárter, bloco, cabeçote, tampa de válvulas e juntas.
 - [ ] Substituir os placeholders pelos GLB reais, mantendo o mesmo contrato.
 - [ ] Fallback 2.5D para aparelhos fracos.
