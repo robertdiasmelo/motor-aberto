@@ -19,7 +19,7 @@ IDs são estáveis e nunca mudam depois de publicados. Se uma peça for renomead
 
 ### Veículo
 
-Ficha pública: marca, modelo, geração, ano, versão, motor, transmissão, dimensões, suspensão, freios, pneus. **Não** inclui placa, VIN, RENAVAM ou número do motor.
+Ficha pública: marca, modelo, geração, ano, versão, motor, transmissão, dimensões (incluindo bitolas e vão livre quando conhecidos), suspensão, freios e pneus (medidas, furação e cubo quando conhecidos). **Não** inclui placa, VIN, RENAVAM ou número do motor.
 
 ### Sistema
 

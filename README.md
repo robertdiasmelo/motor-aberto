@@ -28,7 +28,7 @@ Aprender mecânica é caro e arriscado: ferramentas, espaço, medo de quebrar a 
 - **Lista de peças** por procedimento, com OEM do catálogo VW, cópia em texto e download CSV.
 - **Quiz de identificação** com 10 perguntas geradas do catálogo, feedback imediato e melhor resultado salvo no navegador.
 - **Modelo Lego embrionário**: peças-tipo, ocorrências com quantidade e relações mecânicas (fixação, vedação, encaixe e conexão); a ficha mostra “Encaixes e conexões”.
-- **Vista 3D explodida** com geometria procedural detalhada: 25 peças mapeadas, formas mecânicas (bloco com nervuras, cárter estampado, cabeçote com dutos, tampa com respiro/tampa de óleo, correia plana, engrenagens, virabrequim, pistões, molas), materiais metálicos e iluminação de estúdio, controle “Separar peças”, rótulos, seleção, transparência para ver internos e 4 câmeras. O mesmo viewer alterna para o **carro completo em blockout**, com 10 sistemas selecionáveis e destaque dentro do todo.
+- **Vista 3D explodida** com geometria procedural detalhada: 25 peças mapeadas, formas mecânicas (bloco com nervuras, cárter estampado, cabeçote com dutos, tampa com respiro/tampa de óleo, correia plana, engrenagens, virabrequim, pistões, molas), materiais metálicos e iluminação de estúdio, controle “Separar peças”, rótulos, seleção, transparência para ver internos e 4 câmeras. O mesmo viewer alterna para o **carro completo em blockout**, com 11 sistemas selecionáveis e destaque dentro do todo.
 - **Schema Zod** para veículo, sistema, montagem, peça e procedimento.
 - **Content lint** que valida referências, IDs, ciclo da árvore, fontes e privacidade.
 - **Testes unitários** de schema, conteúdo e mapeamento 3D.

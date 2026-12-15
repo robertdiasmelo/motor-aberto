@@ -54,7 +54,7 @@ No futuro, um manifesto de cena carregará GLBs por sistema e comporá a cena do
 - 25 ocorrências para as 25 peças do motor, com quantidades reais conhecidas (10 parafusos do cabeçote, 8 válvulas, 4 pistões, 4 bielas).
 - 21 relações mecânicas no motor (juntas, parafusos, correia, pistão/biela/virabrequim, coletores, bomba de óleo/água etc.).
 - Ficha da peça mostra tipo, quantidade e “Encaixes e conexões”.
-- Carro completo em blockout com 10 sistemas selecionáveis e destaque no todo; motor continua detalhado.
+- Carro completo em blockout calibrado com 11 sistemas selecionáveis e destaque no todo; motor continua detalhado. As dimensões vêm do `vehicle.json` e a silhueta do Gol G2 é uma aproximação visual, não um modelo de engenharia.
 - Content lint valida cobertura de ocorrências, alvos de relações e coerência de quantidade × nós 3D.
 
 ## Consequências

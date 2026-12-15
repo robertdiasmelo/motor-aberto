@@ -21,7 +21,7 @@ test.describe("modelo Lego", () => {
 
     const shell = page.getByTestId("viewer-shell");
     await expect(shell).toHaveAttribute("data-scene", "vehicle");
-    await expect(page.getByTestId("vehicle-system-chip")).toHaveCount(10);
+    await expect(page.getByTestId("vehicle-system-chip")).toHaveCount(11);
     await expect(page.getByLabel("Explodir o motor")).toHaveCount(0);
 
     await page.locator('[data-testid="vehicle-system-chip"][data-system-id="cooling"]').click();

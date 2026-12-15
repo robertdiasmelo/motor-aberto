@@ -3,7 +3,7 @@ import type { ThreeEvent } from "@react-three/fiber";
 import { useEffect, useState } from "react";
 import { getPartGeometry } from "./meshGeometry.js";
 import type { PartView } from "./partViews.js";
-import { VEHICLE_SYSTEMS } from "./vehicleSystems.js";
+import { BODY_GROUND_OFFSET, VEHICLE_SYSTEMS } from "./vehicleSystems.js";
 
 const SYSTEM_VIEWS = new Map<string, PartView>(
   VEHICLE_SYSTEMS.map((system) => [
@@ -45,7 +45,7 @@ export default function VehicleBlockout({
   }, []);
 
   return (
-    <group>
+    <group position={[0, BODY_GROUND_OFFSET, 0]}>
       {VEHICLE_SYSTEMS.map((system) => {
         const view = SYSTEM_VIEWS.get(system.id);
         if (!view) {
@@ -74,6 +74,8 @@ export default function VehicleBlockout({
         const emissive = selected || hovered ? "#f0b35a" : "#000000";
         const emissiveIntensity = selected ? 0.32 : hovered ? 0.16 : 0;
         const labelVisible = showLabels || selected || hovered;
+        const showEdges = selected || hovered || isBody;
+        const edgeColor = isBody && !selected && !hovered ? "#6e2522" : "#f0b35a";
 
         return (
           // biome-ignore lint/a11y/noStaticElementInteractions: grupo 3D do React Three Fiber, não um elemento DOM
@@ -105,7 +107,7 @@ export default function VehicleBlockout({
                   emissive={emissive}
                   emissiveIntensity={emissiveIntensity}
                 />
-                {selected || hovered ? <Edges threshold={30} color="#f0b35a" /> : null}
+                {showEdges ? <Edges threshold={isBody ? 35 : 30} color={edgeColor} /> : null}
               </mesh>
             ))}
 

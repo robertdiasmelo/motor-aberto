@@ -6,7 +6,8 @@ O viewer atual é um **vertical slice com geometria procedural detalhada** (aind
 
 - 25 peças mapeadas em `apps/web/src/viewer/partViews.ts`.
 - Alternância **Motor detalhado ↔ Carro completo** no mesmo viewer.
-- Carro completo em blockout com 10 sistemas selecionáveis; tocar em um sistema destaca-o e apaga os demais sem perder o contexto do veículo (`vehicleSystems.ts` / `VehicleBlockout.tsx`).
+- Carro completo em blockout calibrado com 11 sistemas selecionáveis; tocar em um sistema destaca-o e apaga os demais sem perder o contexto do veículo (`vehicleSystems.ts` / `VehicleBlockout.tsx`).
+- Carroceria do Gol G2 com silhueta de hatch, para-choques, faróis, lanternas, vidros, retrovisores e caixas de roda; medidas em metros vindas do `vehicle.json` (3.807 × 1.647 × 1.411 m, entre-eixos 2.468 m, bitolas 1.388/1.384 m e pneus 175/70 R13).
 - 19 peças externas + 6 internas (comando, válvulas, virabrequim, pistões, bielas, bomba de óleo).
 - Geometria procedural detalhada: caixas arredondadas, extrusões com furos (juntas), tornos (pistões), engrenagens (volante, polias), correia plana varrida (timing belt), tubos curvos (coletores, mangueiras) e molas helicoidais.
 - Materiais metálicos com variações locais de cor/rugosidade (ferro fundido, alumínio, aço usinado, borracha, cobre) e iluminação de estúdio com `Environment`/`Lightformer` + sombras de contato.
@@ -109,7 +110,7 @@ Tipos de malha disponíveis em `MeshSpec` (`partViews.ts`): `box`, `roundedBox`,
 - O viewer é carregado em **chunk separado** via `React.lazy`.
 - As malhas procedurais de cada peça são fundidas por acabamento (cor/metalness/roughness) em `apps/web/src/viewer/meshGeometry.ts` e guardadas em cache: as 324 malhas viraram 126 lotes, com uma `BufferGeometry` por acabamento e `frameloop="demand"` (só renderiza em mudança de câmera/seleção/explosão).
 - Sem shadow map por malha; a sombra de contato é calculada uma vez (`ContactShadows` com `frames={1}`).
-- Build atual: catálogo ~463 KB (135 KB gzip); viewer ~1,07 MB (289 KB gzip).
+- Build atual: catálogo ~468 KB (137 KB gzip); viewer ~1,07 MB (289 KB gzip).
 - Próximos passos: LOD, compressão Draco/Meshopt, texturas KTX2, `AdaptiveDpr` e fallback 2.5D em aparelhos fracos.
 - Metas: 60 fps em Android intermediário; < 8 MB de GLB por sistema; < 2 MB de textura por sistema.
 

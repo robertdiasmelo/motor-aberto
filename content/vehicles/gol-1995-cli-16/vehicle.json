@@ -31,10 +31,18 @@
     "widthMm": 1647,
     "heightMm": 1411,
     "wheelbaseMm": 2468,
+    "frontTrackMm": 1388,
+    "rearTrackMm": 1384,
+    "groundClearanceMm": 120,
     "weightKg": 945
   },
   "wheels": {
-    "tire": "175/70 R13"
+    "tire": "175/70 R13",
+    "tireWidthMm": 175,
+    "tireDiameterMm": 575.2,
+    "rimDiameterMm": 330.2,
+    "boltPattern": "4x100",
+    "centerBoreMm": 57.1
   },
   "suspension": {
     "front": "independente McPherson",

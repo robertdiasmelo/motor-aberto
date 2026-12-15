@@ -30,7 +30,7 @@ describe("meshGeometry", () => {
   });
 
   it("gera blockouts para todos os sistemas do veículo", () => {
-    expect(VEHICLE_SYSTEMS).toHaveLength(10);
+    expect(VEHICLE_SYSTEMS).toHaveLength(11);
 
     for (const system of VEHICLE_SYSTEMS) {
       const view: PartView = {

@@ -22,6 +22,9 @@ export const DimensionsSchema = z
     widthMm: z.number().int().positive(),
     heightMm: z.number().int().positive(),
     wheelbaseMm: z.number().int().positive(),
+    frontTrackMm: z.number().int().positive().optional(),
+    rearTrackMm: z.number().int().positive().optional(),
+    groundClearanceMm: z.number().int().positive().optional(),
     weightKg: z.number().positive().optional(),
   })
   .strict();
@@ -30,6 +33,11 @@ export const WheelsSchema = z
   .object({
     tire: z.string().min(1),
     rim: z.string().min(1).optional(),
+    tireWidthMm: z.number().positive().optional(),
+    tireDiameterMm: z.number().positive().optional(),
+    rimDiameterMm: z.number().positive().optional(),
+    boltPattern: z.string().min(1).optional(),
+    centerBoreMm: z.number().positive().optional(),
   })
   .strict();
 

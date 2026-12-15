@@ -35,7 +35,7 @@
 - [x] 25 ocorrências e 21 relações mecânicas no motor.
 - [x] Ficha da peça com quantidade, tipo e encaixes/conexões.
 - [x] Viewer genérico com modos motor detalhado e carro completo em blockout.
-- [x] Destaque/isolamento de 10 sistemas dentro do carro.
+- [x] Destaque/isolamento de 11 sistemas dentro do carro.
 - [ ] Substituir os blockouts por GLBs reais por sistema, mantendo o mesmo contrato.
 - [ ] Expandir micropeças (parafusos, arruelas, retentores, o-rings, molas e buchas) em novas ocorrências.
 
