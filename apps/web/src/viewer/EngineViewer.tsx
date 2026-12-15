@@ -7,11 +7,18 @@ import {
   Grid,
   Html,
   Lightformer,
+  useGLTF,
 } from "@react-three/drei";
 import { Canvas, type ThreeEvent, useThree } from "@react-three/fiber";
 import type { ReactNode } from "react";
 import { Component, Suspense, useEffect, useMemo, useRef, useState } from "react";
 import { ACESFilmicToneMapping } from "three";
+import {
+  AP1600_MODEL_URL,
+  applyEnginePartMaterials,
+  type EnginePartModel,
+  prepareEngineModel,
+} from "./engineModel.js";
 import { explodePosition, type Vec3 } from "./explode.js";
 import { getPartGeometry } from "./meshGeometry.js";
 import { PART_VIEWS, type PartView } from "./partViews.js";
@@ -182,6 +189,7 @@ function SurfaceMaterial({ material }: { material: MaterialProps }) {
 
 type PartGroupProps = {
   view: PartView;
+  modelPart?: EnginePartModel;
   name: string;
   explode: number;
   selected: boolean;
@@ -194,6 +202,7 @@ type PartGroupProps = {
 
 function PartGroup({
   view,
+  modelPart,
   name,
   explode,
   selected,
@@ -204,6 +213,7 @@ function PartGroup({
   onSelect,
 }: PartGroupProps) {
   const [hovered, setHovered] = useState(false);
+  const invalidate = useThree((state) => state.invalidate);
 
   useEffect(() => {
     return () => {
@@ -220,7 +230,17 @@ function PartGroup({
   const emissiveIntensity = selected ? 0.4 : hovered ? 0.15 : isFocused ? 0.18 : 0;
   const edgeColor = selected ? "#f0b35a" : hovered ? "#d93a2f" : isFocused ? "#d93a2f" : "#101010";
   const labelVisible = !dimmed && (showLabels || selected || hovered);
-  const { buckets } = getPartGeometry(view);
+  const highlight = selected || hovered || isFocused;
+
+  useEffect(() => {
+    if (!modelPart) {
+      return;
+    }
+    applyEnginePartMaterials(modelPart, opacity, emissive, emissiveIntensity);
+    invalidate();
+  }, [modelPart, opacity, emissive, emissiveIntensity, invalidate]);
+
+  const { buckets } = modelPart ? { buckets: null } : getPartGeometry(view);
 
   return (
     // biome-ignore lint/a11y/noStaticElementInteractions: grupo 3D do React Three Fiber, não um elemento DOM
@@ -240,23 +260,27 @@ function PartGroup({
         document.body.style.cursor = "auto";
       }}
     >
-      {buckets.map((bucket) => (
-        <mesh key={bucket.key} geometry={bucket.geometry}>
-          <SurfaceMaterial
-            material={{
-              color: bucket.color,
-              metalness: bucket.metalness,
-              roughness: bucket.roughness,
-              opacity,
-              emissive,
-              emissiveIntensity,
-              edgeColor,
-              showEdges: selected || hovered || isFocused,
-            }}
-          />
-          {selected || hovered || isFocused ? <Edges threshold={26} color={edgeColor} /> : null}
-        </mesh>
-      ))}
+      {modelPart ? (
+        <primitive object={modelPart.object} />
+      ) : (
+        buckets?.map((bucket) => (
+          <mesh key={bucket.key} geometry={bucket.geometry}>
+            <SurfaceMaterial
+              material={{
+                color: bucket.color,
+                metalness: bucket.metalness,
+                roughness: bucket.roughness,
+                opacity,
+                emissive,
+                emissiveIntensity,
+                edgeColor,
+                showEdges: highlight,
+              }}
+            />
+            {highlight ? <Edges threshold={26} color={edgeColor} /> : null}
+          </mesh>
+        ))
+      )}
 
       {labelVisible ? (
         <Html
@@ -286,6 +310,8 @@ function EngineModel({
   focusPartIds,
 }: Omit<EngineViewerProps, "cameraPreset">) {
   const partsById = useMemo(() => new Map(parts.map((part) => [part.id, part])), [parts]);
+  const { scene: apScene } = useGLTF(AP1600_MODEL_URL);
+  const engineParts = useMemo(() => prepareEngineModel(apScene), [apScene]);
 
   return (
     <group>
@@ -303,6 +329,7 @@ function EngineModel({
           <PartGroup
             key={view.partId}
             view={view}
+            modelPart={engineParts.get(view.partId)}
             name={part.name}
             explode={explode}
             selected={selectedPartId === view.partId}
@@ -394,6 +421,12 @@ export default function EngineViewer({
           <directionalLight position={[4.5, 6, 3.5]} intensity={2.8} color="#fff8ef" />
           <directionalLight position={[-4, 2.5, -4]} intensity={1.1} color="#f3c58c" />
           <directionalLight position={[0, 4, -5]} intensity={0.85} color="#7ea8ff" />
+          {sceneMode === "system" ? (
+            <>
+              <directionalLight position={[-2.4, 2.6, 5.2]} intensity={2.6} color="#fff6ee" />
+              <directionalLight position={[1.5, -2.4, 3]} intensity={0.9} color="#c7d4ff" />
+            </>
+          ) : null}
           <pointLight position={[0, -2, 0]} intensity={0.32} color="#d93a2f" />
 
           <Environment resolution={256} frames={1}>

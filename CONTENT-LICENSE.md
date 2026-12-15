@@ -16,7 +16,8 @@ Não estão cobertos por esta licença:
 
 - manuais, catálogos, imagens, vídeos, marcas e outros materiais de terceiros citados como fonte;
 - nomes e números de peças de fabricantes;
-- marcas registradas, incluindo Volkswagen, Gol e AP.
+- marcas registradas, incluindo Volkswagen, Gol e AP;
+- o modelo 3D `apps/web/public/models/gol-g2.glb`, derivado da obra “2000 Volkswagen Gol” de Car Simulator 2-Preview, licenciada em CC BY 4.0 (crédito detalhado em `docs/references.md` e `apps/web/public/models/README.md`).
 
 Esses materiais permanecem com seus respectivos proprietários e são usados apenas como referência educacional, com citação da fonte. Não redistribua cópias integrais de manuais proprietários neste repositório.
 

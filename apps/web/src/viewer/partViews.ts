@@ -1,4 +1,6 @@
 import type { Vec3 } from "./explode.js";
+import type { PartModel } from "./partModels.js";
+import { PART_MODEL_BY_ID } from "./partModels.js";
 
 const HALF_PI = Math.PI / 2;
 const TAU = Math.PI * 2;
@@ -86,6 +88,8 @@ export type PartView = {
   internal?: boolean;
   labelOffset?: Vec3;
   meshes: MeshSpec[];
+  /** Modelo GLB detalhado; as malhas procedurais continuam como fallback. */
+  model?: PartModel;
 };
 
 const roundedBox = (
@@ -1452,6 +1456,16 @@ export const PART_VIEWS: PartView[] = [
     ],
   },
 ];
+
+for (const view of PART_VIEWS) {
+  const model = PART_MODEL_BY_ID.get(view.partId);
+  view.model = model;
+  if (model) {
+    view.position = model.position;
+    view.explode = [model.explode[0] * 0.62, model.explode[1] * 0.62, model.explode[2] * 0.62];
+    view.labelOffset = model.labelOffset;
+  }
+}
 
 export const PART_VIEW_BY_ID: ReadonlyMap<string, PartView> = new Map(
   PART_VIEWS.map((view) => [view.partId, view]),
