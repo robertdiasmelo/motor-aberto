@@ -4,7 +4,7 @@ Checklist do módulo do motor AP-1600. Em **15/12/2026** a maior parte das dúvi
 
 ## Identificação e variante
 
-- [ ] Confirmar no CRV/manual do proprietário a potência desta unidade. Fontes públicas 1995/1996 convergem para **76 cv a 5.500 rpm** e **12,3 kgfm a 3.500 rpm** (Gol CLi 1.6 1995, taxa 10:1, tuchos hidráulicos); o proprietário informa 81 cv, o manual argentino Gol 95 lista 79 cv DIN e a Volda lista 72 cv para o UNC.
+- [x] Potência confirmada pelo **CRV do veículo: 81 cv** (campo POT — `081CV`). Fichas públicas de 1995/1996 listam 76 cv a 5.500 rpm, o manual argentino lista 79 cv DIN e a Volda lista 72 cv para o UNC; a divergência fica registrada, mas prevalece o documento da unidade (81 cv). Torque de referência: 12,3 kgfm a 3.500 rpm (fichas).
 - [x] Código do motor **UNC** confirmado no catálogo 2008 (`UNC 103 011 12 11/22`) e no manual de reparação Gol (prefixo UNC, comando `026 12`). O número completo do motor não é versionado.
 - [x] Aplicação do catálogo para a 505 é **gasolina, injeção CFI monoponto com central EEC-IV** `377 906 021 BE` (cancelada), relé `325 911 261 4`, distribuidor Bosch `026 905 215 32`, módulo TFI/Dignition `377 907 401` (cancelado). Confirmar visualmente o fabricante gravado na central e no corpo de borboleta apenas se for trocar alguma peça.
 - [x] O catálogo 2008 separa `505 base` de `505+MMX`, `505+658`, `505+083+658`, `505+573+658+624`. Pela faixa de aplicação (505 base 01/09/94–30/09/96), a unidade 1995 se enquadra na **505 base**. Conferir a etiqueta do veículo/CRV antes de comprar peças que mudam nas variantes (`+MMX/+658`: tampa de válvulas, cabeçote, válvulas, comando, bomba de óleo).

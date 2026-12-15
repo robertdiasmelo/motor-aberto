@@ -10,6 +10,7 @@ describe("conteúdo do Gol 1995", () => {
     expect(bundle.vehicle.model).toBe("Gol");
     expect(bundle.vehicle.engine.family).toBe("AP-1600");
     expect(bundle.vehicle.engine.code).toBe("UNC");
+    expect(bundle.vehicle.engine.powerCv).toBe(81);
     expect(bundle.vehicle.engine.displacementCc).toBe(1596);
     expect(bundle.systems).toHaveLength(1);
     expect(bundle.systems[0]?.assemblies).toHaveLength(12);

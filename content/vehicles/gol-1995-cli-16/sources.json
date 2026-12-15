@@ -170,6 +170,14 @@
     "notes": "Compilação brasileira de oficina com medidas e torques dos motores AP 1.6/1.8/2.0: compressão 10–12 bar (gasolina), folgas, tampa de válvulas 15 Nm, polia da bomba d'água 20 Nm. Fonte de baixa/média confiabilidade; usada apenas como contraprova e para registrar divergências (tampa 10 × 15 Nm), não como fonte única."
   },
   {
+    "id": "crv-veiculo",
+    "type": "other",
+    "title": "CRV — Certificado de Registro e Licenciamento do Veículo (documento do proprietário)",
+    "accessedAt": "2026-12-15",
+    "license": "Documento privado do proprietário; identificadores (placa, VIN, RENAVAM) não são versionados.",
+    "notes": "Campo CAP/POT/CIL.: POT 081CV. Usado para confirmar a potência de fábrica desta unidade (81 cv); nenhum identificador do veículo é copiado para o repositório."
+  },
+  {
     "id": "mecanico-revisor",
     "type": "interview",
     "title": "Revisão técnica — mecânico parceiro",
