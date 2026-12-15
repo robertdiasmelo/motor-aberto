@@ -712,11 +712,11 @@ export default function App() {
     <>
       <header className="header">
         <div className="brand">
-          <div className="brand__mark" aria-hidden="true">
-            MA
-          </div>
+          <img className="brand__mark" src="/brand/icon.svg" width={42} height={42} alt="" />
           <div>
-            <div className="brand__title">Motor Aberto</div>
+            <div className="brand__title">
+              Motor <span>Aberto</span>
+            </div>
             <div className="brand__subtitle">
               {catalog.vehicle.make} {catalog.vehicle.model} {catalog.vehicle.trim}{" "}
               {catalog.vehicle.year} · {catalog.vehicle.engine.family}

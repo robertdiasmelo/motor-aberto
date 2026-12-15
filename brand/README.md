@@ -1,6 +1,6 @@
-# Motor Aberto — Marca e Design System (proposta v1.0)
+# Motor Aberto — Marca e Design System (v1.0 aplicada)
 
-Pasta candidata para aprovação. **Nada aqui foi aplicado ainda ao app** (o favicon, o logotipo no cabeçalho e os tokens de `apps/web/src/styles.css` continuam os atuais).
+A identidade foi aprovada e aplicada ao app em 15/12/2026. Esta pasta continua sendo a fonte de referência da marca; os arquivos de runtime ficam em `apps/web/public/`.
 
 ## Arquivos
 
@@ -26,9 +26,10 @@ pnpm brand:preview
 
 **“Pistão em blocos”**: um pistão construído com três massas separadas por pequenos vãos — coroa, anel e saia — ligado por uma biela a um olhal de manivela. Os vãos lembram peças de Lego e vista explodida; a biela e o olhal trazem movimento e mecânica; o conjunto é compacto o suficiente para virar favicon. O vermelho é o mesmo `#D93A2F` já usado no app, acompanhado de marfim `#F7F1E7`.
 
-## O que será aplicado após aprovação
+## O que foi aplicado
 
-- Favicon e `apple-touch-icon` no `apps/web/index.html`.
-- Logotipo no cabeçalho e na página de apresentação atual (substituindo o bloco “MA”).
-- Tokens de cor, tipografia, espaço e raio em `apps/web/src/styles.css` + carregamento das fontes Saira / Saira Condensed / JetBrains Mono.
-- Estados de foco, botões, badges e navegação mobile seguindo os tokens.
+- Favicon SVG/ICO/PNGs, `apple-touch-icon.png`, ícones PWA e `site.webmanifest` em `apps/web/public/` e referenciados em `apps/web/index.html`.
+- Logotipo (símbolo) no cabeçalho do app, substituindo o bloco “MA”, com wordmark em Saira Condensed.
+- Fontes Saira, Saira Condensed e JetBrains Mono carregadas em `apps/web/index.html`.
+- Tokens do design system importados em `apps/web/src/styles.css` (`@import "../../../brand/tokens.css"`), com títulos, fichas, cartões, procedimentos, quiz e ajuda usando a tipografia display e a paleta oficial.
+- Página de apresentação mantida como referência visual em `presentation/`.

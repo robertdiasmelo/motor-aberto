@@ -34,6 +34,7 @@ Aprender mecânica é caro e arriscado: ferramentas, espaço, medo de quebrar a 
 - **Testes unitários** de schema, conteúdo e mapeamento 3D.
 - **Usabilidade mobile-first para iniciantes**: barra de navegação inferior estilo app, filtros em painel deslizante, ficha da peça em folha inferior, instruções antes do 3D, ajuda rápida (“Como usar”), linguagem sem jargão, alvos de toque ≥ 44 px, contraste e foco visível.
 - **Testes E2E** com Playwright para catálogo, viewer, explosão, rótulos, internos, câmera, mobile-first (painéis, ordem da etapa, ajuda) e persistência.
+- **Identidade visual própria**: símbolo “Pistão em blocos”, logotipo vetorial, favicon/app icons, manifest, fontes Saira / Saira Condensed / JetBrains Mono e design system documentado em `brand/`.
 - **Navegador de catálogo** em React + Vite.
 - **Roteamento de modelos** e monitor de usage do Go (`docs/model-routing.md`).
 - **CI** no GitHub Actions.
@@ -94,6 +95,7 @@ motor-aberto/
 - [docs/viewer.md](docs/viewer.md) — arquitetura do viewer 3D, motor/carro em blockout, eixos, peças mapeadas, debug e como trocar a geometria procedural por GLB real.
 - [docs/adr/0003-lego-occurrences-vehicle-scene.md](docs/adr/0003-lego-occurrences-vehicle-scene.md) — contrato de ocorrências, relações e cena única do veículo.
 - [docs/ux.md](docs/ux.md) — decisões de usabilidade mobile-first, onboarding, ajuda, linguagem e acessibilidade.
+- [brand/README.md](brand/README.md) e [brand/design-system.md](brand/design-system.md) — identidade visual, logotipo, favicon, tokens e regras de marca aplicados.
 - [docs/procedures.md](docs/procedures.md) — player guiado, foco das peças, progresso local e lista de peças.
 - [docs/quiz.md](docs/quiz.md) — tipos de pergunta, pontuação e melhor resultado.
 - [docs/model-routing.md](docs/model-routing.md) — presets de modelo, troca via API local e monitor de usage do Go.

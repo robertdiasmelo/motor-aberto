@@ -1,6 +1,6 @@
 # Design System — Motor Aberto
 
-Versão candidata 1.0. Tema principal escuro, com tema claro de apoio para papel/impressão. A identidade parte da oficina à noite: carvão quente, marfim e o vermelho de oficina que o app já usa.
+Versão 1.0 — aprovada e aplicada em 15/12/2026. Tema principal escuro, com tema claro de apoio para papel/impressão. A identidade parte da oficina à noite: carvão quente, marfim e o vermelho de oficina que o app já usa.
 
 ## 1. Logotipo e símbolo
 
@@ -78,10 +78,10 @@ Escala em `tokens.css` (`--text-display-xl` até `--text-micro`). Corpo entre 15
 - `prefers-reduced-motion` desliga animações/transições.
 - Áreas de toque ≥ 44 px; sem rolagem horizontal em 320–390 px.
 
-## 7. Aplicação futura (após aprovação)
+## 7. Aplicação no projeto
 
-1. Copiar tokens para `apps/web/src/styles.css` (ou importar `brand/tokens.css`).
-2. Substituir o bloco “MA” pelo lockup horizontal (desktop) / símbolo (mobile) no cabeçalho.
-3. Adicionar favicon, `favicon.ico` e `apple-touch-icon` no `index.html`.
-4. Trocar `Inter` por Saira/Saira Condensed/JetBrains Mono com fallback local.
-5. Revisar botões, badges, abas e painéis contra os tokens; rodar `pnpm lint`, `pnpm test`, `pnpm test:e2e` e conferir visual em desktop/mobile.
+1. `brand/tokens.css` é importado por `apps/web/src/styles.css` e os tokens legados são mapeados para os novos.
+2. O cabeçalho usa `/brand/icon.svg` + wordmark em Saira Condensed com “ABERTO” em vermelho.
+3. Favicon, `favicon.ico`, PNGs, `apple-touch-icon.png`, ícones PWA e `site.webmanifest` estão em `apps/web/public/` e referenciados em `apps/web/index.html`.
+4. Fontes Saira, Saira Condensed e JetBrains Mono são carregadas em `apps/web/index.html` com fallback do sistema.
+5. Títulos, fichas, cartões, procedimentos, quiz e ajuda usam a tipografia display; botões, badges, abas e painéis seguem os tokens. Verificações: `pnpm lint`, `pnpm typecheck`, `pnpm test`, `pnpm test:e2e`.

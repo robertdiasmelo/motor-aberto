@@ -36,7 +36,7 @@
           <a href="#favicon">Favicon</a>
           <a href="#design-system">Design system</a>
         </nav>
-        <span class="status-pill">Aguardando aprovação</span>
+        <span class="status-pill status-pill--done">Aprovado · aplicado</span>
       </div>
     </header>
 
@@ -61,9 +61,9 @@
               <span><b>03</b> Design system</span>
             </div>
             <p class="approval-note">
-              <strong>Prévia isolada.</strong> Nada desta proposta foi aplicado ao app ainda. O
-              favicon, o logotipo do cabeçalho e as cores atuais continuam intactos até sua
-              aprovação.
+              <strong>Identidade aprovada e aplicada.</strong> Favicon, manifest, logotipo no
+              cabeçalho, fontes e tokens do design system já estão no app. Esta página permanece
+              como guia visual da marca.
             </p>
           </div>
 
@@ -664,7 +664,7 @@
           <div class="system-block reveal">
             <div class="system-block__head">
               <h3>Aplicação em componentes</h3>
-              <span class="mono-label">AMOSTRA · NÃO APLICADO AO APP</span>
+              <span class="mono-label">AMOSTRA · TOKENS APLICADOS</span>
             </div>
             <div class="components-grid">
               <article class="component-demo">
@@ -728,20 +728,19 @@
       <section class="section section--approval" id="aprovacao">
         <div class="wrap approval-layout">
           <div class="approval-copy reveal">
-            <p class="eyebrow">06 · Decisão</p>
-            <h2 class="section__title">Pronto para aprovar?</h2>
+            <p class="eyebrow">06 · Aplicação</p>
+            <h2 class="section__title">Identidade aprovada</h2>
             <p class="section__lead">
-              Esta página é uma proposta isolada. Se aprovar o símbolo, o logotipo, o favicon e o
-              design system, eu aplico tudo de uma vez no app: cabeçalho, favicon, fontes, tokens e
-              componentes, rodando as verificações e E2E antes do commit.
+              A proposta foi aprovada e aplicada ao app: cabeçalho, favicon, manifest, fontes,
+              tokens e tipografia. Esta página continua sendo a referência visual da marca.
             </p>
             <div class="approval-actions">
-              <span class="approval-pill">Aguardando sua análise</span>
+              <span class="approval-pill approval-pill--done">Aplicado ao sistema</span>
               <span class="mono-label">ARQUIVOS EM brand/</span>
             </div>
           </div>
           <div class="approval-card reveal">
-            <h3>O que muda depois do “aprovado”</h3>
+            <h3>O que foi aplicado</h3>
             <ul>
               <li>Favicon, ICO e Apple touch icon no <code>apps/web/index.html</code>.</li>
               <li>Lockup Motor Aberto no cabeçalho (desktop) e símbolo compacto no mobile.</li>
@@ -749,10 +748,10 @@
               <li>Fontes Saira / Saira Condensed / JetBrains Mono com fallback local.</li>
               <li>Componentes e estados revisados contra o novo sistema.</li>
             </ul>
-            <h3>O que fica intocado até lá</h3>
+            <h3>O que permanece intocado</h3>
             <p>
-              O app atual, seus textos, testes e o favicon existente. Nada foi alterado fora desta
-              pasta <code>brand/</code>.
+              O conteúdo, os procedimentos e os testes existentes continuam como estavam; a
+              identidade foi adicionada sem remover funcionalidades.
             </p>
           </div>
         </div>
