@@ -386,7 +386,10 @@ function VehicleSystemsPanel({
             )}
           </>
         ) : (
-          <p>Toque em um sistema no carro ou na lista acima para destacá-lo.</p>
+          <p>
+            Toque em um sistema para destacá-lo. Ao escolher um sistema interno, a carroceria fica
+            transparente para mostrar as peças dentro do carro.
+          </p>
         )}
       </div>
     </div>
@@ -699,7 +702,7 @@ export default function App() {
         ? "Siga o passo a passo com ferramentas, cuidados e a peça destacada no 3D. O progresso fica salvo neste aparelho."
         : viewMode === "3d"
           ? viewerScene === "vehicle"
-            ? "Veja onde cada sistema fica no Gol e toque em um sistema para destacá-lo no carro. O motor já está detalhado; os demais aparecem como prévia 3D enquanto são modelados."
+            ? "Veja o Gol completo em 3D ou toque em um sistema para abrir a carroceria e destacá-lo. O motor já está detalhado; os demais aparecem como prévia 3D enquanto são modelados."
             : "Arraste para girar e use a roda ou dois dedos para aproximar. Toque em uma peça para saber o que ela faz e use “Separar peças” para ver o motor em partes."
           : (selectedAssembly?.description ??
             "Toque em uma peça para ver para que serve, onde fica e como ela aparece no 3D do motor AP-1600.");
@@ -948,7 +951,7 @@ export default function App() {
 
               <p className="viewer-hint">
                 {viewerScene === "vehicle"
-                  ? "Toque em um sistema para destacá-lo no carro · use os botões abaixo para alternar entre o carro e o motor detalhado."
+                  ? "Toque em um sistema para destacá-lo · a carroceria fica transparente para mostrar os sistemas internos. Use os botões abaixo para alternar entre o carro e o motor detalhado."
                   : "Arraste para girar · use a roda ou dois dedos para aproximar · toque em uma peça para ver os detalhes."}
               </p>
 

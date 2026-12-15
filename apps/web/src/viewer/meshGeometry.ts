@@ -26,6 +26,8 @@ export type PartMaterialBucket = {
   color: string;
   metalness: number;
   roughness: number;
+  clearcoat: number;
+  envMapIntensity: number;
   geometry: BufferGeometry;
 };
 
@@ -305,6 +307,8 @@ export function buildPartGeometry(view: PartView): PartGeometry {
       color: string;
       metalness: number;
       roughness: number;
+      clearcoat: number;
+      envMapIntensity: number;
       geometries: BufferGeometry[];
     }
   >();
@@ -313,11 +317,13 @@ export function buildPartGeometry(view: PartView): PartGeometry {
     const color = mesh.color ?? view.color;
     const metalness = mesh.metalness ?? view.metalness ?? 0.5;
     const roughness = mesh.roughness ?? view.roughness ?? 0.5;
-    const key = `${color}|${metalness}|${roughness}`;
+    const clearcoat = mesh.clearcoat ?? 0;
+    const envMapIntensity = mesh.envMapIntensity ?? 1;
+    const key = `${color}|${metalness}|${roughness}|${clearcoat}|${envMapIntensity}`;
     let bucket = buckets.get(key);
 
     if (!bucket) {
-      bucket = { key, color, metalness, roughness, geometries: [] };
+      bucket = { key, color, metalness, roughness, clearcoat, envMapIntensity, geometries: [] };
       buckets.set(key, bucket);
     }
 
@@ -350,6 +356,8 @@ export function buildPartGeometry(view: PartView): PartGeometry {
       color: bucket.color,
       metalness: bucket.metalness,
       roughness: bucket.roughness,
+      clearcoat: bucket.clearcoat,
+      envMapIntensity: bucket.envMapIntensity,
       geometry,
     });
   }

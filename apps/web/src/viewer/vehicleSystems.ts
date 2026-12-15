@@ -48,6 +48,8 @@ type Finish = {
   color?: string;
   metalness?: number;
   roughness?: number;
+  clearcoat?: number;
+  envMapIntensity?: number;
 };
 
 type ExtrudeFinish = Finish & {
@@ -123,8 +125,9 @@ const lowerBodyProfile: Vec2[] = [
   [-0.3, 0.94],
   [0.7, 0.94],
   [1.15, 0.95],
-  [1.72, 0.98],
-  [1.84, 0.86],
+  [1.72, 0.975],
+  [1.84, 0.93],
+  [1.895, 0.87],
   [1.9035, 0.78],
   [1.9, 0.56],
   [1.88, 0.3],
@@ -147,11 +150,10 @@ const cabinProfile: Vec2[] = [
   [-0.95, 0.95],
   [-0.32, 1.38],
   [-0.16, 1.411],
-  [0.55, 1.411],
-  [1.25, 1.4],
-  [1.39, 1.36],
-  [1.72, 0.98],
-  [1.15, 0.95],
+  [1.2, 1.411],
+  [1.32, 1.39],
+  [1.85, 0.93],
+  [1.15, 0.93],
 ];
 
 const frontSideWindow: Vec2[] = [
@@ -170,14 +172,40 @@ const rearSideWindow: Vec2[] = [
   [1.34, 0.96],
 ];
 
-const glassFinish: Finish = { color: "#0e1722", metalness: 0.4, roughness: 0.12 };
-const bodyPaint: Finish = { color: "#a82923", metalness: 0.36, roughness: 0.42 };
-const bodyHighlight: Finish = { color: "#b5352c", metalness: 0.36, roughness: 0.4 };
-const bodyDark: Finish = { color: "#24262a", metalness: 0.25, roughness: 0.62 };
-const bodyTrim: Finish = { color: "#1d2024", metalness: 0.18, roughness: 0.72 };
-const bodySeam: Finish = { color: "#6f1915", metalness: 0.35, roughness: 0.5 };
-const lightLens: Finish = { color: "#e8e5d5", metalness: 0.15, roughness: 0.18 };
-const tailRed: Finish = { color: "#8e1f1a", metalness: 0.22, roughness: 0.28 };
+const glassFinish: Finish = {
+  color: "#09131c",
+  metalness: 0.3,
+  roughness: 0.08,
+  clearcoat: 0.35,
+  envMapIntensity: 0.25,
+};
+const bodyPaint: Finish = {
+  color: "#a52620",
+  metalness: 0.34,
+  roughness: 0.3,
+  clearcoat: 1,
+};
+const bodyHighlight: Finish = {
+  color: "#b22d26",
+  metalness: 0.34,
+  roughness: 0.28,
+  clearcoat: 1,
+};
+const bodyDark: Finish = { color: "#1c1e22", metalness: 0.25, roughness: 0.66 };
+const bodyTrim: Finish = { color: "#15171a", metalness: 0.18, roughness: 0.76 };
+const bodySeam: Finish = { color: "#56130f", metalness: 0.3, roughness: 0.5 };
+const lightLens: Finish = {
+  color: "#dfe4df",
+  metalness: 0.28,
+  roughness: 0.08,
+  clearcoat: 1,
+};
+const tailRed: Finish = {
+  color: "#9a1f19",
+  metalness: 0.3,
+  roughness: 0.12,
+  clearcoat: 1,
+};
 const badgeSilver: Finish = { color: "#c8cdd1", metalness: 0.82, roughness: 0.28 };
 
 /**
@@ -467,6 +495,7 @@ export const VEHICLE_SYSTEMS: VehicleSystem[] = [
             color: "#d2d6da",
             metalness: 0.8,
             roughness: 0.26,
+            clearcoat: 0.6,
           }),
           cylinder(0.044, 0.044, 0.028, [x, WHEEL_Y, hubcapZ + side * 0.008], [HALF_PI, 0, 0], {
             color: "#e1e4e6",
@@ -515,116 +544,140 @@ export const VEHICLE_SYSTEMS: VehicleSystem[] = [
         bevel: 0.018,
         bevelSegments: 2,
       }),
-      roundedBox([1.4, 0.028, 1.3], [0.54, 1.397, 0], 0.015, undefined, {
-        color: "#7d1f1a",
-        metalness: 0.36,
-        roughness: 0.44,
+      roundedBox([1.36, 0.028, 1.3], [0.52, 1.397, 0], 0.015, undefined, {
+        color: "#8f1f19",
+        metalness: 0.32,
+        roughness: 0.3,
+        clearcoat: 1,
       }),
       roundedBox([0.88, 0.028, 1.3], [-1.39, 0.885, 0], 0.015, [0, 0, 0.14], bodyHighlight),
-      extrude(frontSideWindow, 0.012, [0, 0, CABIN_HALF_WIDTH + 0.006], undefined, glassFinish),
-      extrude(frontSideWindow, 0.012, [0, 0, -CABIN_HALF_WIDTH - 0.018], undefined, glassFinish),
-      extrude(rearSideWindow, 0.012, [0, 0, CABIN_HALF_WIDTH + 0.006], undefined, glassFinish),
-      extrude(rearSideWindow, 0.012, [0, 0, -CABIN_HALF_WIDTH - 0.018], undefined, glassFinish),
-      roundedBox([0.032, 0.76, 1.3], [-0.635, 1.165, 0], 0.012, [0, 0, -0.972], glassFinish),
-      roundedBox([0.032, 0.51, 1.24], [1.555, 1.17, 0], 0.012, [0, 0, 0.715], glassFinish),
+      roundedBox([1.34, 0.022, 0.016], [0.52, 1.392, 0.69], 0.006, undefined, bodyTrim),
+      roundedBox([1.34, 0.022, 0.016], [0.52, 1.392, -0.69], 0.006, undefined, bodyTrim),
+      extrude(frontSideWindow, 0.008, [0, 0, CABIN_HALF_WIDTH + 0.022], undefined, glassFinish),
+      extrude(frontSideWindow, 0.008, [0, 0, -CABIN_HALF_WIDTH - 0.022], undefined, glassFinish),
+      extrude(rearSideWindow, 0.008, [0, 0, CABIN_HALF_WIDTH + 0.022], undefined, glassFinish),
+      extrude(rearSideWindow, 0.008, [0, 0, -CABIN_HALF_WIDTH - 0.022], undefined, glassFinish),
+      roundedBox([0.032, 0.74, 1.28], [-0.652, 1.185, 0], 0.012, [0, 0, -0.972], glassFinish),
+      roundedBox([0.028, 0.62, 1.2], [1.598, 1.176, 0], 0.012, [0, 0, 0.856], glassFinish),
       roundedBox([0.12, 0.024, 1.2], [-0.92, 0.958, 0], 0.01, undefined, bodyTrim),
-      roundedBox([0.16, 0.17, 1.64], [-1.84, 0.42, 0], 0.045, undefined, bodyPaint),
-      roundedBox([0.16, 0.17, 1.64], [1.84, 0.42, 0], 0.045, undefined, bodyPaint),
-      roundedBox([0.13, 0.055, 1.58], [-1.84, 0.335, 0], 0.022, undefined, bodyDark),
-      roundedBox([0.13, 0.055, 1.58], [1.84, 0.335, 0], 0.022, undefined, bodyDark),
-      roundedBox([0.032, 0.11, 0.68], [-1.904, 0.72, 0], 0.012, undefined, bodyDark),
-      cylinder(0.075, 0.075, 0.022, [-1.923, 0.72, 0], [0, 0, HALF_PI], badgeSilver),
-      cylinder(0.045, 0.045, 0.026, [-1.928, 0.72, 0], [0, 0, HALF_PI], {
+      roundedBox([0.18, 0.17, 1.64], [-1.855, 0.42, 0], 0.045, undefined, bodyPaint),
+      roundedBox([0.18, 0.17, 1.64], [1.855, 0.42, 0], 0.045, undefined, bodyPaint),
+      roundedBox([0.14, 0.055, 1.58], [-1.85, 0.335, 0], 0.022, undefined, bodyDark),
+      roundedBox([0.14, 0.055, 1.58], [1.85, 0.335, 0], 0.022, undefined, bodyDark),
+      roundedBox([0.032, 0.115, 0.5], [-1.93, 0.72, 0], 0.012, undefined, bodyDark),
+      box([0.012, 0.008, 0.44], [-1.948, 0.752, 0], undefined, {
+        color: "#454b52",
+        metalness: 0.72,
+        roughness: 0.32,
+      }),
+      box([0.012, 0.008, 0.44], [-1.948, 0.688, 0], undefined, {
+        color: "#454b52",
+        metalness: 0.72,
+        roughness: 0.32,
+      }),
+      cylinder(0.075, 0.075, 0.024, [-1.95, 0.72, 0], [0, 0, HALF_PI], {
+        ...badgeSilver,
+        clearcoat: 0.6,
+      }),
+      cylinder(0.045, 0.045, 0.028, [-1.956, 0.72, 0], [0, 0, HALF_PI], {
         color: "#5f666d",
         metalness: 0.82,
         roughness: 0.3,
       }),
-      roundedBox([0.045, 0.16, 0.46], [-1.895, 0.72, 0.5], 0.03, undefined, lightLens),
-      roundedBox([0.045, 0.16, 0.46], [-1.895, 0.72, -0.5], 0.03, undefined, lightLens),
-      roundedBox([0.016, 0.08, 0.09], [-1.92, 0.72, 0.66], 0.015, undefined, {
+      roundedBox([0.05, 0.16, 0.46], [-1.935, 0.72, 0.5], 0.03, undefined, lightLens),
+      roundedBox([0.05, 0.16, 0.46], [-1.935, 0.72, -0.5], 0.03, undefined, lightLens),
+      roundedBox([0.016, 0.08, 0.09], [-1.955, 0.72, 0.66], 0.015, undefined, {
         color: "#d6d9d1",
         metalness: 0.2,
         roughness: 0.25,
       }),
-      roundedBox([0.016, 0.08, 0.09], [-1.92, 0.72, -0.66], 0.015, undefined, {
+      roundedBox([0.016, 0.08, 0.09], [-1.955, 0.72, -0.66], 0.015, undefined, {
         color: "#d6d9d1",
         metalness: 0.2,
         roughness: 0.25,
       }),
-      roundedBox([0.03, 0.055, 0.78], [-1.914, 0.36, 0], 0.014, undefined, bodyDark),
-      roundedBox([0.024, 0.08, 0.3], [-1.923, 0.46, 0], 0.01, undefined, {
+      roundedBox([0.03, 0.055, 0.78], [-1.94, 0.36, 0], 0.014, undefined, bodyDark),
+      roundedBox([0.024, 0.08, 0.3], [-1.948, 0.46, 0], 0.01, undefined, {
         color: "#131416",
         metalness: 0.2,
         roughness: 0.6,
       }),
-      roundedBox([0.045, 0.34, 0.2], [1.89, 0.78, 0.6], 0.028, undefined, tailRed),
-      roundedBox([0.045, 0.34, 0.2], [1.89, 0.78, -0.6], 0.028, undefined, tailRed),
-      roundedBox([0.014, 0.085, 0.17], [1.914, 0.675, 0.6], 0.014, undefined, {
+      roundedBox([0.05, 0.36, 0.22], [1.93, 0.775, 0.59], 0.028, undefined, tailRed),
+      roundedBox([0.05, 0.36, 0.22], [1.93, 0.775, -0.59], 0.028, undefined, tailRed),
+      roundedBox([0.014, 0.1, 0.19], [1.959, 0.66, 0.59], 0.014, undefined, {
         color: "#b86a2f",
         metalness: 0.22,
         roughness: 0.32,
       }),
-      roundedBox([0.014, 0.085, 0.17], [1.914, 0.675, -0.6], 0.014, undefined, {
+      roundedBox([0.014, 0.1, 0.19], [1.959, 0.66, -0.59], 0.014, undefined, {
         color: "#b86a2f",
         metalness: 0.22,
         roughness: 0.32,
       }),
-      roundedBox([0.03, 0.018, 0.36], [1.69, 1.05, 0.17], 0.008, undefined, bodyDark),
-      roundedBox([0.024, 0.08, 0.3], [1.923, 0.46, 0], 0.01, undefined, {
+      roundedBox([0.03, 0.02, 0.34], [1.75, 1.055, 0.14], 0.008, [0, 0, 0.856], bodyDark),
+      cylinder(0.072, 0.072, 0.022, [1.938, 0.8, 0], [0, 0, HALF_PI], {
+        ...badgeSilver,
+        clearcoat: 0.6,
+      }),
+      cylinder(0.043, 0.043, 0.026, [1.943, 0.8, 0], [0, 0, HALF_PI], {
+        color: "#5f666d",
+        metalness: 0.82,
+        roughness: 0.3,
+      }),
+      roundedBox([0.024, 0.08, 0.3], [1.935, 0.46, 0], 0.01, undefined, {
         color: "#131416",
         metalness: 0.2,
         roughness: 0.6,
       }),
       roundedBox(
         [1.68, 0.036, 0.022],
-        [0.14, 0.6, BODY_HALF_WIDTH + 0.008],
+        [0.14, 0.6, BODY_HALF_WIDTH + 0.026],
         0.012,
         undefined,
         bodyTrim,
       ),
       roundedBox(
         [1.68, 0.036, 0.022],
-        [0.14, 0.6, -BODY_HALF_WIDTH - 0.008],
+        [0.14, 0.6, -BODY_HALF_WIDTH - 0.026],
         0.012,
         undefined,
         bodyTrim,
       ),
-      box([0.008, 0.64, 0.012], [-0.7, 0.62, BODY_HALF_WIDTH + 0.003], undefined, bodySeam),
-      box([0.008, 0.64, 0.012], [-0.7, 0.62, -BODY_HALF_WIDTH - 0.003], undefined, bodySeam),
-      box([0.008, 0.64, 0.012], [0.63, 0.62, BODY_HALF_WIDTH + 0.003], undefined, bodySeam),
-      box([0.008, 0.64, 0.012], [0.63, 0.62, -BODY_HALF_WIDTH - 0.003], undefined, bodySeam),
+      box([0.008, 0.64, 0.012], [-0.7, 0.62, BODY_HALF_WIDTH + 0.022], undefined, bodySeam),
+      box([0.008, 0.64, 0.012], [-0.7, 0.62, -BODY_HALF_WIDTH - 0.022], undefined, bodySeam),
+      box([0.008, 0.64, 0.012], [0.63, 0.62, BODY_HALF_WIDTH + 0.022], undefined, bodySeam),
+      box([0.008, 0.64, 0.012], [0.63, 0.62, -BODY_HALF_WIDTH - 0.022], undefined, bodySeam),
       roundedBox(
         [0.17, 0.04, 0.028],
-        [0.4, 0.8, BODY_HALF_WIDTH + 0.018],
+        [0.4, 0.8, BODY_HALF_WIDTH + 0.03],
         0.012,
         undefined,
         bodyTrim,
       ),
       roundedBox(
         [0.17, 0.04, 0.028],
-        [0.4, 0.8, -BODY_HALF_WIDTH - 0.018],
+        [0.4, 0.8, -BODY_HALF_WIDTH - 0.03],
         0.012,
         undefined,
         bodyTrim,
       ),
-      roundedBox([0.13, 0.13, 0.014], [1.05, 0.74, -BODY_HALF_WIDTH - 0.006], 0.02, undefined, {
-        color: "#9b261f",
-        metalness: 0.36,
-        roughness: 0.45,
+      roundedBox([0.13, 0.13, 0.014], [1.05, 0.74, -BODY_HALF_WIDTH - 0.024], 0.02, undefined, {
+        ...bodyPaint,
+        color: "#8f201a",
       }),
-      roundedBox([0.14, 0.095, 0.07], [-0.74, 0.98, 0.86], 0.03, undefined, bodyDark),
-      roundedBox([0.14, 0.095, 0.07], [-0.74, 0.98, -0.86], 0.03, undefined, bodyDark),
-      roundedBox([0.05, 0.03, 0.09], [-0.76, 0.94, 0.81], 0.012, undefined, bodyDark),
-      roundedBox([0.05, 0.03, 0.09], [-0.76, 0.94, -0.81], 0.012, undefined, bodyDark),
+      roundedBox([0.12, 0.09, 0.085], [-0.62, 0.99, 0.86], 0.03, undefined, bodyPaint),
+      roundedBox([0.12, 0.09, 0.085], [-0.62, 0.99, -0.86], 0.03, undefined, bodyPaint),
+      roundedBox([0.05, 0.035, 0.09], [-0.65, 0.955, 0.81], 0.012, undefined, bodyDark),
+      roundedBox([0.05, 0.035, 0.09], [-0.65, 0.955, -0.81], 0.012, undefined, bodyDark),
       cylinder(0.006, 0.006, 0.38, [-1.05, 1.14, 0.74], [0.16, 0, -0.14], bodyDark),
       ...[-1, 1].flatMap((side): MeshSpec[] =>
         [FRONT_AXLE_X, REAR_AXLE_X].map((x) =>
           extrude(
             archTrimShape(0.39, 0.345),
             0.025,
-            [x, WHEEL_Y, side * (BODY_HALF_WIDTH + 0.005)],
+            [x, WHEEL_Y, side * (BODY_HALF_WIDTH + 0.028)],
             undefined,
-            { color: "#8f2620", metalness: 0.36, roughness: 0.48 },
+            { color: "#8b211b", metalness: 0.32, roughness: 0.34, clearcoat: 1 },
           ),
         ),
       ),

@@ -27,9 +27,11 @@ export type VehicleBlockoutProps = {
 };
 
 /**
- * Blockout do carro completo. A carroceria é fantasma para que os sistemas
- * dentro dela continuem visíveis; selecionar um sistema destaca-o e apaga os
- * demais sem perder o contexto do veículo.
+ * Cena do veículo completo.
+ *
+ * Sem sistema selecionado, o carro aparece sólido (pintura com clearcoat,
+ * vidros reflexivos e rodas). Ao selecionar um sistema interno, a carroceria
+ * vira um raio-X translúcido e o sistema escolhido é destacado dentro do carro.
  */
 export default function VehicleBlockout({
   selectedSystemId,
@@ -44,6 +46,9 @@ export default function VehicleBlockout({
     };
   }, []);
 
+  const bodySelected = selectedSystemId === "body";
+  const inspecting = selectedSystemId !== null && !bodySelected;
+
   return (
     <group position={[0, BODY_GROUND_OFFSET, 0]}>
       {VEHICLE_SYSTEMS.map((system) => {
@@ -52,30 +57,47 @@ export default function VehicleBlockout({
           return null;
         }
 
+        const isBody = system.id === "body";
+        const isWheels = system.id === "wheels";
+
+        // No modo sólido só renderizamos a carroceria e as rodas: os sistemas
+        // internos ficam ocultos pela lataria e economizam draw calls.
+        if (!inspecting && !isBody && !isWheels) {
+          return null;
+        }
+
         const { buckets } = getPartGeometry(view);
         const selected = selectedSystemId === system.id;
         const hovered = hoveredSystemId === system.id;
-        const dimmed = selectedSystemId !== null && !selected && !hovered;
-        const isBody = system.id === "body";
-        const baseOpacity = isBody ? 0.22 : 0.92;
-        const opacity = dimmed
-          ? isBody
-            ? 0.06
-            : 0.1
-          : selected
-            ? isBody
-              ? 0.48
-              : 1
-            : hovered
-              ? isBody
-                ? 0.35
-                : 1
-              : baseOpacity;
+
+        let opacity: number;
+        if (!inspecting) {
+          opacity = isBody ? 1 : selected || isWheels ? 1 : 0.95;
+        } else if (isBody) {
+          opacity = hovered ? 0.3 : 0.14;
+        } else if (selected) {
+          opacity = 1;
+        } else if (hovered) {
+          opacity = 1;
+        } else if (isWheels) {
+          opacity = 0.22;
+        } else {
+          opacity = 0.07;
+        }
+
         const emissive = selected || hovered ? "#f0b35a" : "#000000";
-        const emissiveIntensity = selected ? 0.32 : hovered ? 0.16 : 0;
+        const emissiveIntensity = selected
+          ? isBody
+            ? 0.08
+            : 0.28
+          : hovered
+            ? isBody
+              ? 0.06
+              : 0.14
+            : 0;
         const labelVisible = showLabels || selected || hovered;
-        const showEdges = selected || hovered || isBody;
-        const edgeColor = isBody && !selected && !hovered ? "#6e2522" : "#f0b35a";
+        const showEdges = selected || hovered || (isBody && inspecting);
+        const edgeColor = isBody && inspecting && !selected && !hovered ? "#6e2522" : "#f0b35a";
 
         return (
           // biome-ignore lint/a11y/noStaticElementInteractions: grupo 3D do React Three Fiber, não um elemento DOM
@@ -96,17 +118,38 @@ export default function VehicleBlockout({
             }}
           >
             {buckets.map((bucket) => (
-              <mesh key={bucket.key} geometry={bucket.geometry} renderOrder={isBody ? -1 : 0}>
-                <meshStandardMaterial
-                  color={bucket.color}
-                  metalness={bucket.metalness}
-                  roughness={bucket.roughness}
-                  transparent={opacity < 1}
-                  opacity={opacity}
-                  depthWrite={opacity > 0.5}
-                  emissive={emissive}
-                  emissiveIntensity={emissiveIntensity}
-                />
+              <mesh
+                key={bucket.key}
+                geometry={bucket.geometry}
+                renderOrder={isBody && inspecting ? 4 : isBody ? 0 : 1}
+              >
+                {bucket.clearcoat > 0 ? (
+                  <meshPhysicalMaterial
+                    color={bucket.color}
+                    metalness={bucket.metalness}
+                    roughness={bucket.roughness}
+                    clearcoat={bucket.clearcoat}
+                    clearcoatRoughness={0.08}
+                    envMapIntensity={1.15 * bucket.envMapIntensity}
+                    transparent={opacity < 1}
+                    opacity={opacity}
+                    depthWrite={opacity > 0.5}
+                    emissive={emissive}
+                    emissiveIntensity={emissiveIntensity}
+                  />
+                ) : (
+                  <meshStandardMaterial
+                    color={bucket.color}
+                    metalness={bucket.metalness}
+                    roughness={bucket.roughness}
+                    envMapIntensity={0.95 * bucket.envMapIntensity}
+                    transparent={opacity < 1}
+                    opacity={opacity}
+                    depthWrite={opacity > 0.5}
+                    emissive={emissive}
+                    emissiveIntensity={emissiveIntensity}
+                  />
+                )}
                 {showEdges ? <Edges threshold={isBody ? 35 : 30} color={edgeColor} /> : null}
               </mesh>
             ))}

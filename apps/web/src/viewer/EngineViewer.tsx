@@ -11,6 +11,7 @@ import {
 import { Canvas, type ThreeEvent, useThree } from "@react-three/fiber";
 import type { ReactNode } from "react";
 import { Component, Suspense, useEffect, useMemo, useRef, useState } from "react";
+import { ACESFilmicToneMapping } from "three";
 import { explodePosition, type Vec3 } from "./explode.js";
 import { getPartGeometry } from "./meshGeometry.js";
 import { PART_VIEWS, type PartView } from "./partViews.js";
@@ -373,6 +374,10 @@ export default function EngineViewer({
           }}
           gl={{ antialias: true, powerPreference: "high-performance" }}
           performance={{ min: 0.5 }}
+          onCreated={({ gl }) => {
+            gl.toneMapping = ACESFilmicToneMapping;
+            gl.toneMappingExposure = 1.12;
+          }}
           onPointerMissed={() => {
             if (sceneMode === "vehicle") {
               onSelectSystem?.(null);
@@ -386,25 +391,39 @@ export default function EngineViewer({
 
           <ambientLight intensity={0.26} />
           <hemisphereLight args={["#eef2f7", "#151516", 0.55]} />
-          <directionalLight position={[4.5, 6, 3.5]} intensity={2.6} color="#fff2df" />
-          <directionalLight position={[-4, 2.5, -4]} intensity={1.25} color="#f0b35a" />
+          <directionalLight position={[4.5, 6, 3.5]} intensity={2.8} color="#fff8ef" />
+          <directionalLight position={[-4, 2.5, -4]} intensity={1.1} color="#f3c58c" />
           <directionalLight position={[0, 4, -5]} intensity={0.85} color="#7ea8ff" />
           <pointLight position={[0, -2, 0]} intensity={0.32} color="#d93a2f" />
 
-          <Environment resolution={128} frames={1}>
+          <Environment resolution={256} frames={1}>
             <Lightformer
               form="rect"
-              intensity={2.4}
-              color="#fff5e8"
+              intensity={2.6}
+              color="#fffaf2"
               position={[4, 5, 4]}
-              scale={[5, 5, 1]}
+              scale={[6, 4, 1]}
             />
             <Lightformer
               form="rect"
-              intensity={1.1}
-              color="#ffd5a3"
-              position={[-5, 2, -3]}
-              scale={[4, 4, 1]}
+              intensity={1.8}
+              color="#f7f8ff"
+              position={[0, 7, 0]}
+              scale={[8, 3, 1]}
+            />
+            <Lightformer
+              form="rect"
+              intensity={1.2}
+              color="#ffe0ba"
+              position={[-5, 2.5, -3]}
+              scale={[4, 3, 1]}
+            />
+            <Lightformer
+              form="rect"
+              intensity={0.9}
+              color="#c9d9ff"
+              position={[0, 3, -6]}
+              scale={[7, 2, 1]}
             />
             <Lightformer
               form="ring"
@@ -438,11 +457,11 @@ export default function EngineViewer({
           <ContactShadows
             key={sceneMode}
             position={[0, cameraConfig.floorY, 0]}
-            opacity={0.5}
+            opacity={sceneMode === "vehicle" ? 0.62 : 0.5}
             scale={sceneMode === "vehicle" ? 11 : 8}
-            blur={2.4}
+            blur={2.2}
             far={3.2}
-            resolution={256}
+            resolution={sceneMode === "vehicle" ? 512 : 256}
             frames={1}
             color="#000000"
           />

@@ -12,6 +12,8 @@ type MeshFinish = {
   color?: string;
   metalness?: number;
   roughness?: number;
+  clearcoat?: number;
+  envMapIntensity?: number;
 };
 
 export type MeshSpec =

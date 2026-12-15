@@ -6,11 +6,11 @@ O viewer atual é um **vertical slice com geometria procedural detalhada** (aind
 
 - 25 peças mapeadas em `apps/web/src/viewer/partViews.ts`.
 - Alternância **Motor detalhado ↔ Carro completo** no mesmo viewer.
-- Carro completo em blockout calibrado com 11 sistemas selecionáveis; tocar em um sistema destaca-o e apaga os demais sem perder o contexto do veículo (`vehicleSystems.ts` / `VehicleBlockout.tsx`).
+- Carro completo em blockout calibrado com 11 sistemas selecionáveis. Por padrão o carro aparece **sólido** (pintura com clearcoat, vidros escuros reflexivos, calotas metálicas e iluminação de estúdio com ACES); ao selecionar um sistema interno, a carroceria vira raio-X translúcido e o sistema escolhido é destacado (`vehicleSystems.ts` / `VehicleBlockout.tsx`).
 - Carroceria do Gol G2 com silhueta de hatch ajustada por fotos reais (cintura baixa, cabine mais alta, teto longo e hatch íngreme), para-choques na cor, faróis retangulares, grade preta, lanternas verticais, e vidros, retrovisores, frisos, maçanetas, tampa de combustível, antena e caixas de roda; rodas 13" com calotas metálicas. Medidas em metros vindas do `vehicle.json` (3.807 × 1.647 × 1.411 m, entre-eixos 2.468 m, bitolas 1.388/1.384 m e pneus 175/70 R13).
 - 19 peças externas + 6 internas (comando, válvulas, virabrequim, pistões, bielas, bomba de óleo).
 - Geometria procedural detalhada: caixas arredondadas, extrusões com furos (juntas), tornos (pistões), engrenagens (volante, polias), correia plana varrida (timing belt), tubos curvos (coletores, mangueiras) e molas helicoidais.
-- Materiais metálicos com variações locais de cor/rugosidade (ferro fundido, alumínio, aço usinado, borracha, cobre) e iluminação de estúdio com `Environment`/`Lightformer` + sombras de contato.
+- Materiais metálicos com variações locais de cor/rugosidade (ferro fundido, alumínio, aço usinado, borracha, cobre), clearcoat opcional para pintura/vidros/lentes e `envMapIntensity` por acabamento; iluminação de estúdio com `Environment`/`Lightformer`, tone mapping ACES e sombras de contato.
 - Slider de explosão 0–100%.
 - Seleção por clique no 3D ou por chip na lista.
 - Rótulos por peça.
@@ -103,12 +103,12 @@ Ele é registrado no `useEffect` e removido no cleanup.
 
 Enquanto o GLB real não chega, a geometria procedural não deve ser usada para medidas. Ela é esquemática.
 
-Tipos de malha disponíveis em `MeshSpec` (`partViews.ts`): `box`, `roundedBox`, `cylinder`, `torus`, `sphere`, `tube`, `extrude` (com furos), `lathe`, `gear` e `belt`. Cada malha pode sobrescrever `color`, `metalness`, `roughness`, `position`, `rotation` e `scale`; há ambiente de estúdio (`Environment` + `Lightformer`), três luzes direcionais coloridas e `ContactShadows` para dar volume e contraste ao metal sem custo de shadow map por malha.
+Tipos de malha disponíveis em `MeshSpec` (`partViews.ts`): `box`, `roundedBox`, `cylinder`, `torus`, `sphere`, `tube`, `extrude` (com furos), `lathe`, `gear` e `belt`. Cada malha pode sobrescrever `color`, `metalness`, `roughness`, `clearcoat`, `envMapIntensity`, `position`, `rotation` e `scale`; há ambiente de estúdio (`Environment` + `Lightformer`), três luzes direcionais coloridas e `ContactShadows` para dar volume e contraste ao metal sem custo de shadow map por malha.
 
 ## Performance
 
 - O viewer é carregado em **chunk separado** via `React.lazy`.
-- As malhas procedurais de cada peça são fundidas por acabamento (cor/metalness/roughness) em `apps/web/src/viewer/meshGeometry.ts` e guardadas em cache: as 324 malhas viraram 126 lotes, com uma `BufferGeometry` por acabamento e `frameloop="demand"` (só renderiza em mudança de câmera/seleção/explosão).
+- As malhas procedurais de cada peça são fundidas por acabamento (cor/metalness/roughness/clearcoat/envMapIntensity) em `apps/web/src/viewer/meshGeometry.ts` e guardadas em cache, com uma `BufferGeometry` por acabamento e `frameloop="demand"` (só renderiza em mudança de câmera/seleção/explosão).
 - Sem shadow map por malha; a sombra de contato é calculada uma vez (`ContactShadows` com `frames={1}`).
 - Build atual: catálogo ~468 KB (137 KB gzip); viewer ~1,07 MB (289 KB gzip).
 - Próximos passos: LOD, compressão Draco/Meshopt, texturas KTX2, `AdaptiveDpr` e fallback 2.5D em aparelhos fracos.
