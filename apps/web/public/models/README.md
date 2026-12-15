@@ -16,3 +16,13 @@ blender --background --factory-startup --python tools/blender/build_ap1600.py
 npx gltfpack -i apps/web/public/models/ap1600.glb -o /tmp/ap1600-packed.glb -cc -kn -km -ke
 mv /tmp/ap1600-packed.glb apps/web/public/models/ap1600.glb
 ```
+
+## `underbody.glb`
+
+Gerado por [`tools/blender/build_underbody.py`](../../../tools/blender/build_underbody.py) (próprio, CC BY-SA 4.0), 856 KB com Meshopt. Contém os sistemas `system.body` (assoalho estampado, túnel, travessas, escudos térmicos, caixa de estepe), `system.exhaust` (downpipe, flexível, catalisador, ressonador, silencioso oval, ponteira e suportes), `system.fuel` (tanque estampado com cintas, pescoço, linhas e filtro), `system.transmission` (embreagem, câmbio 5m, diferencial, semi-eixos e coifas), `system.suspension` (McPherson com molas helicoidais, bandejas, barra estabilizadora, direção, eixo de torção traseiro, molas e amortecedores) e `system.brakes` (discos, pinças, tambores, linhas, cilindro mestre e booster). Para regenerar:
+
+```bash
+blender --background --factory-startup --python tools/blender/build_underbody.py
+npx gltfpack -i apps/web/public/models/underbody.glb -o /tmp/underbody-packed.glb -cc -kn -km -ke
+mv /tmp/underbody-packed.glb apps/web/public/models/underbody.glb
+```

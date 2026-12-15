@@ -8,6 +8,11 @@ const CAMERA_OPTIONS: Array<{ id: CameraPreset; label: string }> = [
   { id: "top", label: "Topo" },
 ];
 
+const VEHICLE_CAMERA_OPTIONS: Array<{ id: CameraPreset; label: string }> = [
+  ...CAMERA_OPTIONS,
+  { id: "under", label: "Embaixo" },
+];
+
 export type ViewerControlsProps = {
   explode: number;
   onExplodeChange: (value: number) => void;
@@ -93,7 +98,7 @@ export function ViewerControls({
       <div className="viewer-toolbar__row viewer-toolbar__row--secondary">
         <fieldset className="viewer-cameras">
           <legend>Ângulo da câmera</legend>
-          {CAMERA_OPTIONS.map((option) => (
+          {(variant === "vehicle" ? VEHICLE_CAMERA_OPTIONS : CAMERA_OPTIONS).map((option) => (
             <button
               key={option.id}
               type="button"

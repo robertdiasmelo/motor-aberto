@@ -1,5 +1,7 @@
 import {
   Box3,
+  BufferAttribute,
+  BufferGeometry,
   Color,
   Group,
   Mesh,
@@ -19,6 +21,80 @@ export type GolModelParts = {
 };
 
 const PAINT_COLOR = "#a52822";
+
+function openBlackUnderside(mesh: Mesh, worldMatrix: import("three").Matrix4): void {
+  const geo = mesh.geometry;
+  const pos = geo.attributes.position;
+  if (!pos) {
+    return;
+  }
+  const index = geo.index;
+  const a = new Vector3();
+  const b = new Vector3();
+  const c = new Vector3();
+  const ab = new Vector3();
+  const ac = new Vector3();
+
+  const isUnderside = (i0: number, i1: number, i2: number): boolean => {
+    a.fromBufferAttribute(pos, i0).applyMatrix4(worldMatrix);
+    b.fromBufferAttribute(pos, i1).applyMatrix4(worldMatrix);
+    c.fromBufferAttribute(pos, i2).applyMatrix4(worldMatrix);
+    if (a.y >= 0.17 || b.y >= 0.17 || c.y >= 0.17) {
+      return false;
+    }
+    ab.subVectors(b, a);
+    ac.subVectors(c, a);
+    return ab.cross(ac).y < -0.01;
+  };
+
+  if (index) {
+    const kept: number[] = [];
+    for (let t = 0; t < index.count; t += 3) {
+      const i0 = index.getX(t);
+      const i1 = index.getX(t + 1);
+      const i2 = index.getX(t + 2);
+      if (!isUnderside(i0, i1, i2)) {
+        kept.push(i0, i1, i2);
+      }
+    }
+    if (kept.length === index.count) {
+      return;
+    }
+    geo.setIndex(kept);
+  } else {
+    const positions: number[] = [];
+    const normals: number[] = [];
+    const uvs: number[] = [];
+    const normal = geo.attributes.normal;
+    const uv = geo.attributes.uv;
+    for (let t = 0; t < pos.count; t += 3) {
+      if (isUnderside(t, t + 1, t + 2)) {
+        continue;
+      }
+      for (const i of [t, t + 1, t + 2]) {
+        positions.push(pos.getX(i), pos.getY(i), pos.getZ(i));
+        if (normal) {
+          normals.push(normal.getX(i), normal.getY(i), normal.getZ(i));
+        }
+        if (uv) {
+          uvs.push(uv.getX(i), uv.getY(i));
+        }
+      }
+    }
+    const updated = new BufferGeometry();
+    updated.setAttribute("position", new BufferAttribute(new Float32Array(positions), 3));
+    if (normal && normals.length) {
+      updated.setAttribute("normal", new BufferAttribute(new Float32Array(normals), 3));
+    }
+    if (uv && uvs.length) {
+      updated.setAttribute("uv", new BufferAttribute(new Float32Array(uvs), 2));
+    }
+    mesh.geometry = updated;
+    return;
+  }
+  geo.computeBoundingBox();
+  geo.computeBoundingSphere();
+}
 
 function isWheelMesh(mesh: Mesh, center: Vector3, size: Vector3): boolean {
   const materialName = Array.isArray(mesh.material) ? mesh.material[0]?.name : mesh.material.name;
@@ -122,6 +198,9 @@ export function prepareGolModel(source: Object3D): GolModelParts {
     const wheel = isWheelMesh(mesh, wheelCenter, wheelSize);
     const material = Array.isArray(mesh.material) ? mesh.material[0] : mesh.material;
     const materialName = material?.name ?? "";
+    if (!wheel && materialName === "Black") {
+      openBlackUnderside(mesh, mesh.matrix.clone());
+    }
 
     if (wheel && materialName === "Metallic") {
       mesh.material = rim;

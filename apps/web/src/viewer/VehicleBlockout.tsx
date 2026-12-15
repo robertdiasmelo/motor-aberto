@@ -7,6 +7,12 @@ import { applyGolMaterialState, GOL_MODEL_URL, prepareGolModel } from "./golMode
 import { getPartGeometry } from "./meshGeometry.js";
 import { PART_MODEL_BY_ID } from "./partModels.js";
 import type { PartView } from "./partViews.js";
+import {
+  applyUnderbodyMaterials,
+  prepareUnderbodyModel,
+  UNDERBODY_MODEL_URL,
+  type UnderbodySystemId,
+} from "./underbodyModel.js";
 import { BODY_GROUND_OFFSET, VEHICLE_SYSTEMS } from "./vehicleSystems.js";
 
 const SYSTEM_VIEWS = new Map<string, PartView>(
@@ -89,6 +95,8 @@ export default function VehicleBlockout({
   const [hoveredSystemId, setHoveredSystemId] = useState<string | null>(null);
   const { scene } = useGLTF(GOL_MODEL_URL);
   const model = useMemo(() => prepareGolModel(scene), [scene]);
+  const { scene: underbodyScene } = useGLTF(UNDERBODY_MODEL_URL);
+  const underbody = useMemo(() => prepareUnderbodyModel(underbodyScene), [underbodyScene]);
   const invalidate = useThree((state) => state.invalidate);
 
   useEffect(() => {
@@ -100,6 +108,7 @@ export default function VehicleBlockout({
 
   const bodySelected = selectedSystemId === "body";
   const inspecting = selectedSystemId !== null && !bodySelected;
+  const bodyFloorPart = underbody.get("body");
   const bodyOpacity = inspecting ? (hoveredSystemId === "body" ? 0.3 : 0.14) : 1;
   const wheelsOpacity = inspecting
     ? selectedSystemId === "wheels"
@@ -125,6 +134,39 @@ export default function VehicleBlockout({
     invalidate();
   }, [model, bodyOpacity, wheelsOpacity, selectedSystemId, hoveredSystemId, invalidate]);
 
+  useEffect(() => {
+    for (const part of underbody.values()) {
+      const id = part.systemId;
+      let opacity = 1;
+      let emissive = "#000000";
+      let emissiveIntensity = 0;
+
+      if (id === "body") {
+        if (inspecting) {
+          opacity = hoveredSystemId === "body" ? 0.3 : 0.14;
+        }
+        if (selectedSystemId === "body" || hoveredSystemId === "body") {
+          emissive = "#f0b35a";
+          emissiveIntensity = selectedSystemId === "body" ? 0.16 : 0.06;
+        }
+      } else if (inspecting) {
+        const selected = selectedSystemId === id;
+        const hovered = hoveredSystemId === id;
+        opacity = selected || hovered ? 1 : 0.08;
+        if (selected || hovered) {
+          emissive = "#f0b35a";
+          emissiveIntensity = selected ? 0.24 : 0.12;
+        }
+      } else if (hoveredSystemId === id) {
+        emissive = "#f0b35a";
+        emissiveIntensity = 0.12;
+      }
+
+      applyUnderbodyMaterials(part, opacity, emissive, emissiveIntensity);
+    }
+    invalidate();
+  }, [underbody, inspecting, selectedSystemId, hoveredSystemId, invalidate]);
+
   return (
     <group position={[0, BODY_GROUND_OFFSET, 0]}>
       {/* biome-ignore lint/a11y/noStaticElementInteractions: objeto 3D interativo do React Three Fiber, não um elemento DOM */}
@@ -144,6 +186,27 @@ export default function VehicleBlockout({
           document.body.style.cursor = "auto";
         }}
       />
+
+      {bodyFloorPart ? (
+        // biome-ignore lint/a11y/noStaticElementInteractions: grupo 3D do React Three Fiber, não um elemento DOM
+        <group
+          onClick={(event: ThreeEvent<MouseEvent>) => {
+            event.stopPropagation();
+            onSelectSystem("body");
+          }}
+          onPointerOver={(event: ThreeEvent<PointerEvent>) => {
+            event.stopPropagation();
+            setHoveredSystemId("body");
+            document.body.style.cursor = "pointer";
+          }}
+          onPointerOut={() => {
+            setHoveredSystemId(null);
+            document.body.style.cursor = "auto";
+          }}
+        >
+          <primitive object={bodyFloorPart.object} renderOrder={0} />
+        </group>
+      ) : null}
 
       {VEHICLE_SYSTEMS.filter((system) => system.id === "body" || system.id === "wheels").map(
         (system) => {
@@ -177,18 +240,34 @@ export default function VehicleBlockout({
           return null;
         }
 
+        const underbodyPart = underbody.get(system.id as UnderbodySystemId);
+
         // No modo sólido só o GLB aparece: os sistemas internos ficam ocultos
-        // pela lataria e economizam draw calls.
-        if (!inspecting) {
+        // pela lataria, exceto os componentes do underbody (visíveis por baixo).
+        if (!inspecting && !underbodyPart) {
           return null;
         }
 
         const { buckets } = getPartGeometry(view);
         const selected = selectedSystemId === system.id;
         const hovered = hoveredSystemId === system.id;
-        const opacity = selected || hovered ? 1 : 0.07;
-        const emissive = selected || hovered ? "#f0b35a" : "#000000";
-        const emissiveIntensity = selected ? 0.28 : hovered ? 0.14 : 0;
+        const opacity = !inspecting ? 1 : selected || hovered ? 1 : 0.08;
+        const emissive = !inspecting
+          ? hovered
+            ? "#f0b35a"
+            : "#000000"
+          : selected || hovered
+            ? "#f0b35a"
+            : "#000000";
+        const emissiveIntensity = !inspecting
+          ? hovered
+            ? 0.12
+            : 0
+          : selected
+            ? 0.24
+            : hovered
+              ? 0.12
+              : 0;
         const labelVisible = showLabels || selected || hovered;
         const showEdges = selected || hovered;
 
@@ -216,8 +295,11 @@ export default function VehicleBlockout({
                 emissive={emissive}
                 emissiveIntensity={emissiveIntensity}
               />
+            ) : underbodyPart ? (
+              <primitive object={underbodyPart.object} />
             ) : null}
             {system.id !== "engine" &&
+              !underbodyPart &&
               buckets.map((bucket) => (
                 <mesh key={bucket.key} geometry={bucket.geometry} renderOrder={1}>
                   {bucket.clearcoat > 0 ? (

@@ -24,7 +24,7 @@ import { getPartGeometry } from "./meshGeometry.js";
 import { PART_VIEWS, type PartView } from "./partViews.js";
 import VehicleBlockout from "./VehicleBlockout.js";
 
-export type CameraPreset = "threeQuarter" | "front" | "side" | "top";
+export type CameraPreset = "threeQuarter" | "front" | "side" | "top" | "under";
 export type ViewerScene = "system" | "vehicle";
 
 export type EngineViewerProps = {
@@ -77,6 +77,7 @@ const SCENE_CAMERAS: Record<ViewerScene, SceneCameraConfig> = {
       front: [-3.4, 1.1, 0.01],
       side: [0.01, 1.1, 3.8],
       top: [0.01, 4.2, 0.01],
+      under: [0.01, -1.6, 3.8],
     },
     target: [0, 0.3, 0],
     minDistance: 1.3,
@@ -93,6 +94,7 @@ const SCENE_CAMERAS: Record<ViewerScene, SceneCameraConfig> = {
       front: [-6.8, 1.8, 0.01],
       side: [0.01, 1.8, 6.9],
       top: [0.01, 7.6, 0.01],
+      under: [3.4, -2.9, 4.1],
     },
     target: [0, -0.08, 0],
     minDistance: 2.5,
@@ -426,7 +428,12 @@ export default function EngineViewer({
               <directionalLight position={[-2.4, 2.6, 5.2]} intensity={2.6} color="#fff6ee" />
               <directionalLight position={[1.5, -2.4, 3]} intensity={0.9} color="#c7d4ff" />
             </>
-          ) : null}
+          ) : (
+            <>
+              <directionalLight position={[1.2, -3.2, 2.2]} intensity={2.7} color="#eef3fa" />
+              <directionalLight position={[-1.8, -2.4, -2.4]} intensity={1.35} color="#dce5ef" />
+            </>
+          )}
           <pointLight position={[0, -2, 0]} intensity={0.32} color="#d93a2f" />
 
           <Environment resolution={256} frames={1}>
@@ -487,31 +494,35 @@ export default function EngineViewer({
             )}
           </Suspense>
 
-          <ContactShadows
-            key={sceneMode}
-            position={[0, cameraConfig.floorY, 0]}
-            opacity={sceneMode === "vehicle" ? 0.62 : 0.5}
-            scale={sceneMode === "vehicle" ? 11 : 8}
-            blur={2.2}
-            far={3.2}
-            resolution={sceneMode === "vehicle" ? 512 : 256}
-            frames={1}
-            color="#000000"
-          />
+          {!(sceneMode === "vehicle" && cameraPreset === "under") ? (
+            <ContactShadows
+              key={sceneMode}
+              position={[0, cameraConfig.floorY, 0]}
+              opacity={sceneMode === "vehicle" ? 0.62 : 0.5}
+              scale={sceneMode === "vehicle" ? 11 : 8}
+              blur={2.2}
+              far={3.2}
+              resolution={sceneMode === "vehicle" ? 512 : 256}
+              frames={1}
+              color="#000000"
+            />
+          ) : null}
 
-          <Grid
-            position={[0, cameraConfig.floorY - 0.005, 0]}
-            args={[cameraConfig.gridSize, cameraConfig.gridSize]}
-            cellSize={0.2}
-            cellThickness={0.6}
-            cellColor="#232426"
-            sectionSize={1}
-            sectionThickness={1}
-            sectionColor="#383a3d"
-            fadeDistance={cameraConfig.fadeDistance}
-            fadeStrength={1}
-            infiniteGrid
-          />
+          {!(sceneMode === "vehicle" && cameraPreset === "under") ? (
+            <Grid
+              position={[0, cameraConfig.floorY - 0.005, 0]}
+              args={[cameraConfig.gridSize, cameraConfig.gridSize]}
+              cellSize={0.2}
+              cellThickness={0.6}
+              cellColor="#232426"
+              sectionSize={1}
+              sectionThickness={1}
+              sectionColor="#383a3d"
+              fadeDistance={cameraConfig.fadeDistance}
+              fadeStrength={1}
+              infiniteGrid
+            />
+          ) : null}
 
           <CameraRig preset={cameraPreset} sceneMode={sceneMode} />
         </Canvas>

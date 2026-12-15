@@ -1,0 +1,735 @@
+"""Motor Aberto — underbody/suspension/brakes/exhaust/fuel/transmission GLB.
+
+Gera `apps/web/public/models/underbody.glb` com nós `system.<id>` nas
+coordenadas do Gol G2 (frente −X, solo em Y=0, chão em ~0,14 m):
+- system.body: assoalho estampado, túnel, travessas, escudos térmicos;
+- system.exhaust: downpipe, catalisador, tubulação, silencioso, ponteira;
+- system.fuel: tanque estampado, cintas, pescoço, linhas e filtro;
+- system.transmission: câmbio 5m, embreagem, diferenciais e homocinéticas;
+- system.suspension: McPherson, braços, barras, direção e eixo traseiro;
+- system.brakes: discos, pinças, tambores, linhas, cilindro mestre e booster.
+
+Uso (Blender 4.3 headless):
+  blender --background --factory-startup --python tools/blender/build_underbody.py
+"""
+
+from __future__ import annotations
+
+import math
+from pathlib import Path
+
+import bpy
+from mathutils import Matrix, Vector
+
+ROOT = Path(__file__).resolve().parents[2]
+OUT = ROOT / "apps" / "web" / "public" / "models"
+OUT.mkdir(parents=True, exist_ok=True)
+
+FRONT_AXLE = -1.1435
+REAR_AXLE = 1.3245
+WHEEL_Y = 0.2876
+FRONT_TRACK_HALF = 0.694
+REAR_TRACK_HALF = 0.692
+
+bpy.ops.object.select_all(action="SELECT")
+bpy.ops.object.delete(use_global=False)
+
+GROUPS: dict[str, list[bpy.types.Object]] = {}
+CURRENT_GROUP = "body"
+
+
+def set_group(group: str):
+    global CURRENT_GROUP
+    CURRENT_GROUP = group
+    GROUPS.setdefault(group, [])
+
+
+def rgb(hex_color: str) -> tuple[float, float, float, float]:
+    h = hex_color.lstrip("#")
+    vals = [int(h[i : i + 2], 16) / 255 for i in (0, 2, 4)]
+    return tuple(v / 12.92 if v <= 0.04045 else ((v + 0.055) / 1.055) ** 2.4 for v in vals) + (1.0,)
+
+
+def material(name: str, color: str, metal=0.0, rough=0.5):
+    m = bpy.data.materials.new(name)
+    m.use_nodes = True
+    bsdf = m.node_tree.nodes.get("Principled BSDF")
+    bsdf.inputs["Base Color"].default_value = rgb(color)
+    bsdf.inputs["Metallic"].default_value = metal
+    bsdf.inputs["Roughness"].default_value = rough
+    m.diffuse_color = rgb(color)
+    return m
+
+
+M = {
+    "undercoat": material("Fundo protetor (antivibração)", "#30343a", 0.08, 0.76),
+    "floor": material("Aço estampado do assoalho", "#5b626a", 0.56, 0.56),
+    "floor_light": material("Aço estampado claro", "#727a83", 0.6, 0.46),
+    "steel": material("Aço usinado", "#b0b8c0", 0.88, 0.26),
+    "steel_dark": material("Aço forjado escuro", "#5f666f", 0.74, 0.4),
+    "zinc": material("Parafusos zincados", "#c0c6cc", 0.86, 0.26),
+    "exhaust": material("Aço inox do escape", "#bcc3c9", 0.9, 0.26),
+    "exhaust_mid": material("Aço aluminizado", "#8d949b", 0.84, 0.36),
+    "muffler": material("Silencioso aluminizado", "#c3c9ce", 0.82, 0.32),
+    "cast": material("Ferro fundido", "#4f555c", 0.68, 0.58),
+    "alu": material("Alumínio fundido", "#8d97a0", 0.74, 0.4),
+    "alu_light": material("Alumínio usinado", "#adb6be", 0.78, 0.3),
+    "rubber": material("Borracha", "#141619", 0.0, 0.9),
+    "bush": material("Bucha de borracha", "#22252a", 0.02, 0.82),
+    "spring": material("Mola de aço", "#6a727b", 0.7, 0.32),
+    "shock": material("Amortecedor preto", "#2e3238", 0.28, 0.5),
+    "tank": material("Tanque de combustível preto", "#26292e", 0.14, 0.62),
+    "tank_rib": material("Ressalto do tanque", "#3a3f46", 0.12, 0.58),
+    "brake": material("Disco de freio usinado", "#b2b9bf", 0.94, 0.22),
+    "drum": material("Tambor de freio fundido", "#40464d", 0.72, 0.48),
+    "caliper": material("Pinça de freio", "#343b42", 0.5, 0.4),
+    "caliper_red": material("Pinça pintada", "#8f2b26", 0.38, 0.34),
+    "line": material("Tubulação de freio/combustível", "#b28a5e", 0.82, 0.3),
+    "line_steel": material("Tubulação de aço", "#8c949c", 0.86, 0.3),
+    "plastic": material("Plástico preto", "#191b1e", 0.05, 0.52),
+    "label_white": material("Reservatório translúcido", "#cec9b7", 0.1, 0.35),
+    "copper": material("Cobre/latão", "#b27a43", 0.84, 0.3),
+}
+
+
+def finish(obj, mat=None, bevel=0.0, segments=3, smooth=True):
+    if mat is not None:
+        obj.data.materials.append(mat)
+    if bevel > 0:
+        mod = obj.modifiers.new("Bevel", "BEVEL")
+        mod.width = bevel
+        mod.segments = segments
+        mod.limit_method = "ANGLE"
+        bpy.context.view_layer.objects.active = obj
+        bpy.ops.object.modifier_apply(modifier=mod.name)
+    if smooth:
+        for poly in obj.data.polygons:
+            poly.use_smooth = True
+        mod = obj.modifiers.new("WeightedNormal", "WEIGHTED_NORMAL")
+        mod.keep_sharp = True
+        mod.weight = 40
+        bpy.context.view_layer.objects.active = obj
+        try:
+            bpy.ops.object.modifier_apply(modifier=mod.name)
+        except RuntimeError:
+            obj.modifiers.remove(mod)
+    GROUPS[CURRENT_GROUP].append(obj)
+    return obj
+
+
+def box(name, center, size, mat, bevel=0.003, rot=None):
+    bpy.ops.mesh.primitive_cube_add(size=1, location=Vector(center))
+    obj = bpy.context.object
+    obj.name = name
+    obj.scale = Vector(size)
+    if rot:
+        obj.rotation_euler = rot
+    bpy.ops.object.transform_apply(location=False, rotation=False, scale=True)
+    return finish(obj, mat, bevel)
+
+
+def cyl(name, center, radius, depth, mat, axis="Y", vertices=40, bevel=0.0015, radius2=None):
+    direction = {"X": Vector((1, 0, 0)), "Y": Vector((0, 1, 0)), "Z": Vector((0, 0, 1))}[axis]
+    rot = Vector((0, 0, 1)).rotation_difference(direction).to_euler()
+    if radius2 is not None and radius2 != radius:
+        bpy.ops.mesh.primitive_cone_add(
+            vertices=vertices,
+            radius1=radius,
+            radius2=radius2,
+            depth=depth,
+            location=Vector(center),
+            rotation=rot,
+        )
+    else:
+        bpy.ops.mesh.primitive_cylinder_add(
+            vertices=vertices, radius=radius, depth=depth, location=Vector(center), rotation=rot
+        )
+    obj = bpy.context.object
+    obj.name = name
+    return finish(obj, mat, bevel)
+
+
+def rod(name, a, b, radius, mat, vertices=24, bevel=0.001):
+    a, b = Vector(a), Vector(b)
+    d = b - a
+    obj = cyl(name, (a + b) / 2, radius, d.length, mat, "Y", vertices, bevel)
+    obj.rotation_euler = Vector((0, 1, 0)).rotation_difference(d.normalized()).to_euler()
+    return obj
+
+
+def torus(name, center, major, minor, mat, axis="Y", segments=48, minor_segments=10):
+    direction = {"X": Vector((1, 0, 0)), "Y": Vector((0, 1, 0)), "Z": Vector((0, 0, 1))}[axis]
+    rot = Vector((0, 0, 1)).rotation_difference(direction).to_euler()
+    bpy.ops.mesh.primitive_torus_add(
+        major_segments=segments,
+        minor_segments=minor_segments,
+        location=Vector(center),
+        rotation=rot,
+        major_radius=major,
+        minor_radius=minor,
+    )
+    obj = bpy.context.object
+    obj.name = name
+    return finish(obj, mat, 0)
+
+
+def sphere(name, center, radius, mat, scale=(1, 1, 1)):
+    bpy.ops.mesh.primitive_uv_sphere_add(segments=28, ring_count=14, radius=radius, location=Vector(center))
+    obj = bpy.context.object
+    obj.name = name
+    obj.scale = scale
+    bpy.ops.object.transform_apply(location=False, rotation=False, scale=True)
+    return finish(obj, mat, 0)
+
+
+def tube(name, points, radius, mat, closed=False, poly=False, resolution=8, bevel_res=2):
+    curve = bpy.data.curves.new(name, "CURVE")
+    curve.dimensions = "3D"
+    curve.resolution_u = resolution
+    curve.bevel_depth = radius
+    curve.bevel_resolution = bevel_res
+    if poly:
+        spline = curve.splines.new("POLY")
+        spline.points.add(len(points) - 1)
+        for p, co in zip(spline.points, points):
+            p.co = (*co, 1)
+    else:
+        spline = curve.splines.new("BEZIER")
+        spline.bezier_points.add(len(points) - 1)
+        for p, co in zip(spline.bezier_points, points):
+            p.co = Vector(co)
+            p.handle_left_type = "AUTO"
+            p.handle_right_type = "AUTO"
+    spline.use_cyclic_u = closed
+    obj = bpy.data.objects.new(name, curve)
+    bpy.context.collection.objects.link(obj)
+    bpy.context.view_layer.objects.active = obj
+    obj.select_set(True)
+    bpy.ops.object.convert(target="MESH")
+    obj = bpy.context.object
+    obj.select_set(False)
+    return finish(obj, mat, 0)
+
+
+def helix(name, center, radius, pitch, turns, wire, mat, axis="Y"):
+    steps = max(32, int(turns * 20))
+    pts = []
+    for i in range(steps + 1):
+        t = i / steps
+        a = t * turns * 2 * math.pi
+        h = (t - 0.5) * turns * pitch
+        if axis == "Y":
+            pts.append((center[0] + radius * math.cos(a), center[1] + h, center[2] + radius * math.sin(a)))
+        elif axis == "X":
+            pts.append((center[0] + h, center[1] + radius * math.cos(a), center[2] + radius * math.sin(a)))
+        else:
+            pts.append((center[0] + radius * math.cos(a), center[1] + radius * math.sin(a), center[2] + h))
+    return tube(name, pts, wire, mat, poly=True, bevel_res=2)
+
+
+def bolt(name, center, radius=0.008, length=0.022, mat=None, axis="Y"):
+    mat = mat or M["zinc"]
+    direction = {"X": Vector((1, 0, 0)), "Y": Vector((0, 1, 0)), "Z": Vector((0, 0, 1))}[axis]
+    c = Vector(center)
+    cyl(name + "-shaft", c, radius * 0.6, length, mat, axis, 16, 0.0005)
+    cyl(name + "-washer", c + direction * (length * 0.45), radius * 1.35, radius * 0.35, mat, axis, 20, 0.0005)
+    cyl(name + "-head", c + direction * (length * 0.45 + radius * 0.65), radius, radius * 1.05, mat, axis, 6, 0.0008)
+
+
+def bolt_circle(name, center, radius, count, br=0.006, length=0.014, axis="X", mat=None):
+    for i in range(count):
+        a = i * 2 * math.pi / count
+        if axis == "X":
+            p = (center[0], center[1] + radius * math.cos(a), center[2] + radius * math.sin(a))
+        elif axis == "Y":
+            p = (center[0] + radius * math.cos(a), center[1], center[2] + radius * math.sin(a))
+        else:
+            p = (center[0] + radius * math.cos(a), center[1] + radius * math.sin(a), center[2])
+        bolt(f"{name}-{i}", p, br, length, mat, axis)
+
+
+def boolean(obj, cutter, operation="DIFFERENCE"):
+    bpy.context.view_layer.objects.active = obj
+    mod = obj.modifiers.new("Boolean", "BOOLEAN")
+    mod.operation = operation
+    mod.solver = "EXACT"
+    mod.object = cutter
+    bpy.ops.object.modifier_apply(modifier=mod.name)
+    if cutter in GROUPS[CURRENT_GROUP]:
+        GROUPS[CURRENT_GROUP].remove(cutter)
+    bpy.data.objects.remove(cutter, do_unlink=True)
+    return obj
+
+
+def cv_boot(name, a, b, r1, r2, mat=None):
+    mat = mat or M["rubber"]
+    a, b = Vector(a), Vector(b)
+    d = b - a
+    length = d.length
+    direction = d.normalized()
+    # three bellows rings along the shaft
+    for i, t in enumerate((0.18, 0.5, 0.82)):
+        r = r1 + (r2 - r1) * t
+        center = a + d * t
+        obj = torus(f"{name}-bellows-{i}", tuple(center), r, r * 0.34, mat, "Y")
+        obj.rotation_euler = Vector((0, 1, 0)).rotation_difference(direction).to_euler()
+    # soft cone core
+    obj = cyl(
+        name + "-core",
+        tuple((a + b) / 2),
+        max(r1, r2) * 0.76,
+        length,
+        mat,
+        "Y",
+        24,
+        0.001,
+        radius2=min(r1, r2) * 0.56,
+    )
+    obj.rotation_euler = Vector((0, 1, 0)).rotation_difference(direction).to_euler()
+    # clamps
+    for p, r in ((a, r1), (b, r2)):
+        clamp = torus(name + "-clamp", tuple(p), r * 0.82, 0.0025, M["steel"], "Y")
+        clamp.rotation_euler = Vector((0, 1, 0)).rotation_difference(direction).to_euler()
+
+
+# ---------------------------------------------------------------- BODY / FLOOR PAN
+def build_floor():
+    set_group("body")
+    pan = box("assoalho-estampado", (0, 0.139, 0), (3.62, 0.012, 1.52), M["undercoat"], 0.004)
+    # wheel arch cutouts only at the sides
+    for axle_x in (FRONT_AXLE, REAR_AXLE):
+        for side in (-1, 1):
+            cutter = cyl(
+                "corte-caixa-roda",
+                (axle_x, WHEEL_Y, side * 0.71),
+                0.385,
+                0.62,
+                None,
+                "Z",
+                48,
+                0,
+            )
+            boolean(pan, cutter)
+    # transmission tunnel (bulge down)
+    box("tunel-transmissao", (-0.22, 0.119, 0), (1.95, 0.052, 0.23), M["floor"], 0.018)
+    box("tunel-reforco", (-0.22, 0.109, 0), (1.65, 0.012, 0.14), M["undercoat"], 0.005)
+    # longitudinal stamped ribs
+    for side in (-1, 1):
+        for z in (0.17, 0.31, 0.45, 0.58):
+            for x0, x1 in ((-0.85, 0.25), (0.35, 0.72)):
+                box(
+                    "ressalto-longitudinal",
+                    ((x0 + x1) / 2, 0.131, side * z),
+                    (x1 - x0, 0.008, 0.022),
+                    M["floor_light"],
+                    0.004,
+                )
+    # crossmembers
+    for x, width in ((-0.88, 1.48), (-0.34, 1.46), (0.22, 1.46), (0.62, 1.46), (1.12, 1.32)):
+        box("travessa-assoalho", (x, 0.122, 0), (0.055, 0.025, width), M["floor"], 0.008)
+        for side in (-1, 1):
+            bolt("travessa-parafuso", (x, 0.11, side * (width / 2 - 0.05)), 0.006, 0.018, M["zinc"], "Y")
+    # side rails / jacking points
+    for side in (-1, 1):
+        box("longarina-lateral", (-0.1, 0.126, side * 0.735), (2.35, 0.04, 0.035), M["steel_dark"], 0.01)
+        for x in (-0.95, 0.95):
+            box("ponto-macaco", (x, 0.113, side * 0.735), (0.075, 0.028, 0.07), M["steel"], 0.006)
+            bolt("macaco-parafuso", (x, 0.098, side * 0.735), 0.008, 0.014, M["zinc"], "Y")
+    # floor seam rivets
+    for side in (-1, 1):
+        for x in (-1.3, -0.6, 0.1, 0.75, 1.45):
+            cyl("rebite-assoalho", (x, 0.14, side * 0.68), 0.009, 0.004, M["steel"], "Y", 16, 0.0005)
+    # spare wheel well / rear floor
+    cyl("caixa-estepe", (1.56, 0.163, 0.0), 0.215, 0.045, M["floor"], "Y", 48, 0.006)
+    torus("caixa-estepe-aba", (1.56, 0.142, 0.0), 0.215, 0.007, M["steel_dark"], "Y")
+    cyl("caixa-estepe-centro", (1.56, 0.137, 0.0), 0.07, 0.01, M["undercoat"], "Y", 32, 0.002)
+    # heat shields above exhaust path
+    for x, z, length in ((-0.55, -0.37, 0.46), (0.15, -0.37, 0.55), (1.05, -0.54, 0.62)):
+        box("escudo-termico", (x, 0.157, z), (length, 0.008, 0.17), M["exhaust_mid"], 0.004)
+        for dx in (-length * 0.35, length * 0.35):
+            cyl("escudo-rebite", (x + dx, 0.151, z), 0.006, 0.003, M["steel"], "Y", 12, 0.0005)
+    # front and rear tow eyes / subframe mounting
+    for x, dirx in ((-1.73, -1), (1.78, 1)):
+        box("suporte-reboque", (x, 0.16, 0.42 * dirx), (0.06, 0.035, 0.08), M["steel_dark"], 0.006)
+
+
+# ---------------------------------------------------------------- EXHAUST
+def build_exhaust():
+    set_group("exhaust")
+    # manifold/downpipe flange and flexible coupling
+    box("escape-flange-coletor", (-1.45, 0.345, -0.245), (0.012, 0.105, 0.12), M["exhaust_mid"], 0.004, (0.4, 0, 0.25))
+    for dy in (-0.035, 0.035):
+        bolt("escape-flange-parafuso", (-1.462, 0.345 + dy, -0.245), 0.0065, 0.026, M["zinc"], "X")
+    tube(
+        "escape-downpipe",
+        [(-1.44, 0.34, -0.245), (-1.36, 0.265, -0.29), (-1.27, 0.20, -0.345), (-1.14, 0.178, -0.37)],
+        0.026,
+        M["exhaust_mid"],
+    )
+    # flex braid
+    cyl("escape-flexivel", (-1.07, 0.176, -0.372), 0.034, 0.12, M["exhaust"], "X", 32, 0.003)
+    for x in (-1.115, -1.105, -1.095, -1.085, -1.075, -1.065, -1.055, -1.045, -1.035):
+        torus("escape-flexivel-malha", (x, 0.176, -0.372), 0.034, 0.0035, M["exhaust_mid"], "X", 28, 6)
+    cyl("escape-flexivel-tranca", (-1.13, 0.176, -0.372), 0.036, 0.022, M["steel"], "X", 28, 0.002)
+    # catalytic converter
+    cyl("catalisador-corpo", (-0.64, 0.18, -0.375), 0.052, 0.34, M["exhaust_mid"], "X", 40, 0.004)
+    cyl("catalisador-cone-frontal", (-0.87, 0.179, -0.375), 0.034, 0.10, M["exhaust_mid"], "X", 32, 0.002, radius2=0.052)
+    cyl("catalisador-cone-traseiro", (-0.41, 0.179, -0.375), 0.052, 0.10, M["exhaust_mid"], "X", 32, 0.002, radius2=0.034)
+    for x, r in ((-0.82, 0.056), (-0.46, 0.056)):
+        torus("catalisador-cinta", (x, 0.18, -0.375), r, 0.006, M["exhaust"], "X", 36, 8)
+        for z in (-0.33, -0.42):
+            bolt("catalisador-suporte", (x, 0.18, z), 0.005, 0.03, M["steel"], "Z")
+    tube("escape-tubo-medio", [(-0.36, 0.178, -0.375), (0.15, 0.17, -0.375), (0.55, 0.17, -0.39), (0.78, 0.18, -0.52)], 0.025, M["exhaust"])
+    # small middle resonator
+    cyl("escape-ressonador", (0.12, 0.17, -0.375), 0.047, 0.28, M["exhaust_mid"], "X", 36, 0.004)
+    cyl("escape-ressonador-cone-a", (-0.07, 0.17, -0.375), 0.025, 0.08, M["exhaust_mid"], "X", 24, 0.002, radius2=0.047)
+    cyl("escape-ressonador-cone-b", (0.31, 0.17, -0.375), 0.047, 0.08, M["exhaust_mid"], "X", 24, 0.002, radius2=0.025)
+    # pipe squeezes around tank to left/rear
+    tube("escape-tubo-traseiro", [(0.72, 0.18, -0.50), (0.98, 0.195, -0.56), (1.16, 0.20, -0.56)], 0.024, M["exhaust"])
+    # rear oval muffler
+    box("silencioso-traseiro", (1.43, 0.205, -0.56), (0.56, 0.17, 0.26), M["muffler"], 0.065, None)
+    # seam weld around muffler
+    for x in (1.29, 1.57):
+        box("silencioso-cinta", (x, 0.205, -0.56), (0.016, 0.182, 0.272), M["exhaust"], 0.006)
+    torus("silencioso-bocal-entrada", (1.153, 0.20, -0.56), 0.031, 0.005, M["exhaust"], "X", 28, 8)
+    torus("silencioso-bocal-saida", (1.708, 0.20, -0.56), 0.031, 0.005, M["exhaust"], "X", 28, 8)
+    # tailpipe with chrome tip
+    tube("escape-ponteira", [(1.70, 0.20, -0.56), (1.80, 0.195, -0.575), (1.87, 0.19, -0.62)], 0.025, M["exhaust"])
+    cyl("escape-ponteira-cromada", (1.855, 0.19, -0.612), 0.031, 0.085, M["steel"], "X", 32, 0.003)
+    cyl("escape-ponteira-furo", (1.899, 0.19, -0.612), 0.023, 0.004, M["undercoat"], "X", 28, 0)
+    # hangers, rubber rings and clamps
+    for x, z, y in ((0.15, -0.375, 0.17), (0.95, -0.56, 0.195), (1.37, -0.56, 0.205), (1.62, -0.56, 0.205), (1.05, -0.375, 0.175)):
+        torus("escape-abracadeira", (x, y, z), 0.032, 0.005, M["steel"], "X", 24, 6)
+        rod("escape-suporte", (x, y + 0.025, z), (x, y + 0.085, z), 0.004, M["steel"])
+        torus("escape-coxim-borracha", (x, y + 0.075, z), 0.018, 0.007, M["rubber"], "Z", 20, 8)
+    # bolts on pipe flanges
+    for x in (-0.34, 0.36):
+        cyl("escape-flange-tubo", (x, 0.175, -0.375), 0.035, 0.012, M["exhaust"], "X", 28, 0.002)
+        for dy in (-0.04, 0.04):
+            bolt("escape-flange-tubo-parafuso", (x, 0.175 + dy, -0.375), 0.005, 0.022, M["zinc"], "Z")
+
+
+# ---------------------------------------------------------------- FUEL TANK & LINES
+def build_fuel():
+    set_group("fuel")
+    # tank body with rounded corners (black anti-noise coating)
+    box("tanque-combustivel", (0.98, 0.245, 0.0), (0.54, 0.20, 0.94), M["tank"], 0.065)
+    # stamped bottom ribs (visible from below)
+    for z in (-0.31, -0.15, 0.15, 0.31):
+        box("tanque-ressalto-long", (0.98, 0.143, z), (0.42, 0.008, 0.026), M["tank_rib"], 0.006)
+    for x in (0.84, 0.98, 1.12):
+        box("tanque-ressalto-transv", (x, 0.143, 0.0), (0.028, 0.008, 0.72), M["tank_rib"], 0.006)
+    # central oval stamping like the reference underbody photo
+    for r in (0.13, 0.19):
+        obj = torus("tanque-oval", (0.98, 0.141, 0.0), r, 0.008, M["tank_rib"], "Y", 48, 8)
+        obj.scale = (1.0, 0.3, 1.45)
+        bpy.context.view_layer.objects.active = obj
+        bpy.ops.object.select_all(action="DESELECT")
+        obj.select_set(True)
+        bpy.ops.object.transform_apply(location=False, rotation=False, scale=True)
+    cyl("tanque-boss", (0.98, 0.142, 0.0), 0.065, 0.014, M["tank_rib"], "Y", 36, 0.004)
+    # tank straps
+    for x in (0.82, 1.14):
+        box("tanque-cinta", (x, 0.248, 0.0), (0.035, 0.222, 0.965), M["steel"], 0.006)
+        box("tanque-cinta-fundo", (x, 0.136, 0.0), (0.038, 0.012, 0.94), M["steel"], 0.004)
+        for side in (-1, 1):
+            box("tanque-cinta-orelha", (x, 0.335, side * 0.465), (0.05, 0.035, 0.055), M["steel_dark"], 0.006)
+            bolt("tanque-cinta-parafuso", (x, 0.36, side * 0.465), 0.006, 0.018, M["zinc"], "Y")
+    # filler neck and hose to right rear body
+    tube("tanque-pescoco", [(1.22, 0.30, -0.42), (1.32, 0.40, -0.58), (1.24, 0.56, -0.74), (1.08, 0.70, -0.79)], 0.024, M["rubber"])
+    torus("tanque-pescoco-abracadeira", (1.265, 0.47, -0.67), 0.031, 0.006, M["steel"], "X", 24, 8)
+    cyl("tanque-bocal", (1.05, 0.72, -0.795), 0.045, 0.055, M["steel"], "X", 32, 0.004)
+    cyl("tanque-tampa", (1.02, 0.72, -0.795), 0.052, 0.02, M["plastic"], "X", 32, 0.003)
+    # fuel lines along floor tunnel
+    tube("combustivel-linha-alimentacao", [(0.72, 0.24, -0.18), (0.35, 0.16, -0.22), (-0.4, 0.16, -0.23), (-0.95, 0.19, -0.22), (-1.15, 0.30, -0.18)], 0.0075, M["line"])
+    tube("combustivel-linha-retorno", [(0.72, 0.22, -0.13), (0.25, 0.155, -0.17), (-0.5, 0.155, -0.18), (-0.95, 0.185, -0.17), (-1.14, 0.29, -0.14)], 0.006, M["line_steel"])
+    tube("combustivel-linha-evap", [(0.75, 0.27, -0.42), (0.4, 0.17, -0.31), (-0.3, 0.165, -0.3), (-0.95, 0.20, -0.25)], 0.0045, M["plastic"])
+    for x, z in ((0.45, -0.21), (0.0, -0.21), (-0.55, -0.21), (-1.0, -0.2)):
+        box("combustivel-clipe", (x, 0.155, z), (0.025, 0.018, 0.075), M["plastic"], 0.004)
+    # inline fuel filter
+    cyl("combustivel-filtro", (0.56, 0.19, -0.27), 0.029, 0.105, M["alu_light"], "X", 32, 0.004)
+    torus("combustivel-filtro-cinta", (0.56, 0.19, -0.27), 0.031, 0.004, M["steel"], "X", 24, 6)
+    box("combustivel-filtro-suporte", (0.56, 0.225, -0.27), (0.055, 0.045, 0.012), M["steel_dark"], 0.004)
+    # tank sender / top module cap
+    cyl("tanque-boia-flange", (0.98, 0.355, 0.02), 0.065, 0.012, M["plastic"], "Y", 32, 0.004)
+    bolt_circle("tanque-boia-parafusos", (0.98, 0.365, 0.02), 0.05, 6, 0.004, 0.01, "Y")
+
+
+# ---------------------------------------------------------------- TRANSMISSION
+def build_transmission():
+    set_group("transmission")
+    # bellhousing
+    cyl("cambio-campanula", (-0.60, 0.41, 0.0), 0.215, 0.15, M["alu"], "X", 56, 0.006)
+    torus("cambio-campanula-aba", (-0.53, 0.41, 0.0), 0.215, 0.012, M["alu_light"], "X", 56, 10)
+    bolt_circle("cambio-campanula-parafusos", (-0.532, 0.41, 0.0), 0.185, 10, 0.007, 0.018, "X")
+    # ribbed gearbox main case
+    box("cambio-carcaca", (-0.32, 0.405, 0.0), (0.44, 0.30, 0.36), M["alu"], 0.045)
+    for z in (-0.155, 0.155):
+        for x in (-0.48, -0.36, -0.24, -0.12):
+            box("cambio-nervura-vertical", (x, 0.41, z), (0.018, 0.24, 0.016), M["alu_light"], 0.004)
+        box("cambio-nervura-long", (-0.32, 0.53, z), (0.36, 0.018, 0.016), M["alu_light"], 0.004)
+    for x in (-0.50, -0.14):
+        for z in (-0.14, 0.14):
+            bolt("cambio-parafuso", (x, 0.55, z), 0.0065, 0.024, M["zinc"], "Y")
+    # differential side covers / output flanges
+    for side in (-1, 1):
+        cyl("cambio-diferencial-tampa", (-0.42, 0.36, side * 0.18), 0.11, 0.075, M["alu"], "Z", 40, 0.005)
+        cyl("cambio-saida-flange", (-0.42, 0.355, side * 0.235), 0.058, 0.025, M["steel"], "Z", 32, 0.003)
+        bolt_circle("cambio-flange-parafusos", (-0.42, 0.355, side * 0.25), 0.043, 6, 0.0045, 0.012, "Z")
+        # CV shaft to front wheel hub
+        hub = (FRONT_AXLE + 0.01, WHEEL_Y, side * (FRONT_TRACK_HALF - 0.095))
+        inner = (-0.44, 0.35, side * 0.27)
+        mid = (-0.86, 0.305, side * 0.43)
+        cv_boot("homocinetica-interna", inner, (-0.55, 0.34, side * 0.295), 0.043, 0.028)
+        rod("semi-eixo", inner, hub, 0.019, M["steel"], 24)
+        cv_boot("homocinetica-externa", mid, hub, 0.03, 0.042)
+    # rear/tail housing and selector turret
+    cyl("cambio-cauda", (-0.06, 0.40, 0.0), 0.105, 0.20, M["alu"], "X", 40, 0.01)
+    torus("cambio-cauda-aba", (0.035, 0.40, 0.0), 0.102, 0.009, M["alu_light"], "X", 40, 8)
+    cyl("cambio-torre-seletora", (-0.28, 0.565, 0.05), 0.045, 0.055, M["alu"], "Y", 32, 0.005)
+    rod("cambio-alavanca", (-0.28, 0.59, 0.05), (-0.18, 0.66, 0.12), 0.006, M["steel"])
+    # drain/fill plugs
+    cyl("cambio-bujao-dreno", (-0.36, 0.255, 0.05), 0.024, 0.016, M["steel"], "Y", 6, 0.003)
+    cyl("cambio-bujao-nivel", (-0.30, 0.41, 0.185), 0.022, 0.016, M["steel"], "Z", 6, 0.003)
+    # clutch fork / bracket and cables
+    box("embreagem-garfo", (-0.59, 0.36, 0.215), (0.12, 0.025, 0.035), M["steel_dark"], 0.006, (0, 0, 0.25))
+    tube("embreagem-cabo", [(-0.58, 0.36, 0.24), (-0.45, 0.48, 0.32), (-0.12, 0.66, 0.34), (0.4, 0.66, 0.28)], 0.0055, M["plastic"])
+    tube("velocimetro-cabo", [(-0.02, 0.39, -0.11), (0.1, 0.3, -0.16), (0.35, 0.2, -0.22)], 0.0045, M["plastic"])
+    # rear mount on tunnel crossmember
+    box("cambio-suporte-traseiro", (0.02, 0.34, 0.0), (0.10, 0.09, 0.28), M["steel_dark"], 0.012)
+    cyl("cambio-coxim", (0.02, 0.325, 0.0), 0.048, 0.065, M["bush"], "Z", 32, 0.006)
+    rod("cambio-coxim-parafuso", (0.02, 0.325, -0.05), (0.02, 0.325, 0.05), 0.01, M["steel"], 16)
+
+
+# ---------------------------------------------------------------- SUSPENSION & STEERING
+def build_suspension():
+    set_group("suspension")
+    # front subframe
+    box("subchassi-travessa", (-1.02, 0.175, 0.0), (0.10, 0.055, 1.02), M["steel_dark"], 0.015)
+    for side in (-1, 1):
+        box("subchassi-longarina", (-1.08, 0.18, side * 0.42), (0.55, 0.045, 0.06), M["steel_dark"], 0.012)
+        for x in (-1.3, -0.84):
+            bolt("subchassi-parafuso", (x, 0.20, side * 0.42), 0.008, 0.03, M["zinc"], "Y")
+        # lower wishbone (A-arm) + bushings + ball joint
+        outer = (FRONT_AXLE, 0.235, side * 0.555)
+        inner_front = (-1.30, 0.19, side * 0.36)
+        inner_rear = (-0.85, 0.19, side * 0.36)
+        rod("bandeja-dianteira-braco-a", inner_front, outer, 0.023, M["steel_dark"], 20)
+        rod("bandeja-dianteira-braco-b", inner_rear, outer, 0.023, M["steel_dark"], 20)
+        box("bandeja-reforco", (-1.075, 0.212, side * 0.455), (0.28, 0.012, 0.115), M["steel_dark"], 0.01, (0.05, -0.55 * side, 0))
+        for x in (-1.305, -0.845):
+            cyl("bandeja-bucha", (x, 0.185, side * 0.36), 0.036, 0.06, M["bush"], "Z", 32, 0.006)
+            bolt("bandeja-parafuso", (x, 0.185, side * 0.36), 0.007, 0.08, M["steel"], "Z")
+        sphere("bandeja-pivo", outer, 0.034, M["steel"], (1, 1, 1))
+        torus("bandeja-coifa", (outer[0], outer[1] - 0.02, outer[2]), 0.032, 0.008, M["rubber"], "Y")
+        # steering knuckle/hub carrier
+        cyl("manga-eixo-cubo", (FRONT_AXLE, WHEEL_Y, side * 0.575), 0.074, 0.075, M["steel"], "Z", 40, 0.006)
+        box("manga-eixo-suporte", (FRONT_AXLE - 0.02, 0.35, side * 0.555), (0.075, 0.19, 0.035), M["steel_dark"], 0.012)
+        box("manga-braco-direcao", (FRONT_AXLE + 0.075, 0.285, side * 0.52), (0.09, 0.032, 0.03), M["steel_dark"], 0.008, (0, 0, -0.35 * side))
+        # MacPherson strut with coil spring and top mount
+        strut_bottom = (FRONT_AXLE + 0.01, 0.34, side * 0.565)
+        strut_top = (FRONT_AXLE + 0.04, 0.70, side * 0.505)
+        rod("mcpherson-corpo", strut_bottom, strut_top, 0.029, M["shock"], 28)
+        rod("mcpherson-haste", (FRONT_AXLE + 0.02, 0.47, side * 0.552), strut_top, 0.013, M["steel"], 20)
+        rod("mcpherson-embolo", (strut_bottom[0], strut_bottom[1] + 0.02, strut_bottom[2]), (FRONT_AXLE + 0.025, 0.52, side * 0.548), 0.009, M["steel"], 16)
+        cyl("mcpherson-batente", (FRONT_AXLE + 0.03, 0.58, side * 0.53), 0.04, 0.075, M["rubber"], "Y", 28, 0.008)
+        cyl("mcpherson-prato-mola-baixo", (FRONT_AXLE + 0.025, 0.43, side * 0.548), 0.087, 0.018, M["steel_dark"], "Y", 36, 0.004)
+        cyl("mcpherson-prato-mola-cima", (FRONT_AXLE + 0.04, 0.655, side * 0.505), 0.083, 0.018, M["steel_dark"], "Y", 36, 0.004)
+        helix("mcpherson-mola", (FRONT_AXLE + 0.03, 0.54, side * 0.525), 0.073, 0.034, 7.0, 0.009, M["spring"], "Y")
+        cyl("mcpherson-coxim-superior", (FRONT_AXLE + 0.04, 0.69, side * 0.50), 0.058, 0.032, M["bush"], "Y", 36, 0.006)
+        cyl("mcpherson-prato-superior", (FRONT_AXLE + 0.04, 0.715, side * 0.50), 0.07, 0.014, M["steel"], "Y", 36, 0.003)
+        bolt_circle("mcpherson-fixacao", (FRONT_AXLE + 0.04, 0.725, side * 0.50), 0.05, 3, 0.006, 0.018, "Y")
+    # front anti-roll bar
+    tube("barra-estabilizadora-dianteira", [(-1.31, 0.22, 0.55), (-1.34, 0.20, 0.40), (-1.31, 0.19, 0.0), (-1.34, 0.20, -0.40), (-1.31, 0.22, -0.55)], 0.015, M["steel_dark"])
+    for side in (-1, 1):
+        torus("barra-bucha", (-1.32, 0.196, side * 0.30), 0.019, 0.008, M["bush"], "X", 24, 8)
+        rod("barra-link", (-1.31, 0.22, side * 0.55), (-1.24, 0.22, side * 0.60), 0.007, M["steel"])
+    # steering rack & pinion, tie rods, column
+    cyl("direcao-carcaca", (-1.0, 0.285, 0.0), 0.036, 0.72, M["alu"], "Z", 40, 0.004)
+    for side in (-1, 1):
+        cv_boot("direcao-fole", (-1.0, 0.285, side * 0.37), (-1.0, 0.28, side * 0.49), 0.028, 0.025)
+        rod("direcao-tirante", (-1.0, 0.28, side * 0.49), (FRONT_AXLE + 0.085, 0.285, side * 0.515), 0.011, M["steel"], 16)
+        sphere("direcao-rotula", (FRONT_AXLE + 0.085, 0.285, side * 0.515), 0.022, M["steel"])
+        box("direcao-suporte", (-1.0, 0.235, side * 0.28), (0.06, 0.10, 0.045), M["steel_dark"], 0.008)
+    cyl("direcao-pinhao", (-1.0, 0.32, -0.20), 0.042, 0.12, M["alu_light"], "Y", 32, 0.005)
+    tube("direcao-coluna", [(-1.0, 0.36, -0.20), (-0.88, 0.48, -0.18), (-0.62, 0.68, 0.18)], 0.017, M["steel"],)
+    sphere("direcao-junta", (-0.62, 0.68, 0.18), 0.032, M["bush"])
+    # rear torsion beam / trailing arms
+    for side in (-1, 1):
+        pivot = (0.86, 0.26, side * 0.545)
+        hub = (REAR_AXLE, WHEEL_Y, side * 0.57)
+        cyl("traseira-bucha-eixo", (0.86, 0.265, side * 0.51), 0.055, 0.095, M["bush"], "Z", 36, 0.008)
+        cyl("traseira-bucha-manga", (0.86, 0.265, side * 0.51), 0.032, 0.105, M["steel"], "Z", 32, 0.004)
+        bolt("traseira-bucha-parafuso", (0.86, 0.265, side * 0.51), 0.011, 0.12, M["steel"], "Z")
+        # trailing arm body
+        box("traseira-braco-arrastao", (1.10, 0.275, side * 0.56), (0.48, 0.085, 0.075), M["steel_dark"], 0.018)
+        rod("traseira-braco-reforco", pivot, hub, 0.036, M["steel_dark"], 24)
+        box("traseira-braco-suporte-mola", (1.10, 0.32, side * 0.56), (0.19, 0.025, 0.11), M["steel_dark"], 0.008)
+        # rear coil spring between trailing arm and body
+        cyl("traseira-prato-mola-baixo", (1.10, 0.345, side * 0.56), 0.082, 0.018, M["steel_dark"], "Y", 36, 0.004)
+        cyl("traseira-prato-mola-cima", (1.10, 0.615, side * 0.545), 0.082, 0.02, M["bush"], "Y", 36, 0.006)
+        helix("traseira-mola", (1.10, 0.48, side * 0.553), 0.07, 0.038, 6.5, 0.009, M["spring"], "Y")
+        # rear telescopic shock absorber
+        sh_bottom = (REAR_AXLE - 0.04, 0.295, side * 0.495)
+        sh_top = (REAR_AXLE - 0.18, 0.66, side * 0.43)
+        rod("traseira-amortecedor", sh_bottom, sh_top, 0.027, M["shock"], 28)
+        rod("traseira-amortecedor-haste", (REAR_AXLE - 0.07, 0.39, side * 0.478), sh_top, 0.012, M["steel"], 20)
+        cyl("traseira-amortecedor-batente", (REAR_AXLE - 0.08, 0.42, side * 0.475), 0.036, 0.075, M["rubber"], "Y", 28, 0.008)
+        for p in (sh_bottom, sh_top):
+            sphere("traseira-amortecedor-olhal", p, 0.03, M["bush"])
+        # rear hub spindle
+        cyl("traseira-cubo", (REAR_AXLE, WHEEL_Y, side * 0.585), 0.074, 0.085, M["steel"], "Z", 36, 0.006)
+    # torsion beam across car
+    box("traseira-eixo-torcao", (1.31, 0.285, 0.0), (0.10, 0.10, 1.14), M["steel_dark"], 0.028)
+    for side in (-1, 1):
+        box("traseira-eixo-aba", (1.31, 0.285, side * 0.50), (0.14, 0.13, 0.055), M["steel_dark"], 0.012)
+        cyl("traseira-limite-borracha", (1.23, 0.34, side * 0.40), 0.035, 0.055, M["rubber"], "Y", 24, 0.008)
+    # rear brake hose brackets / axle clips
+    for z in (-0.2, 0.2):
+        box("traseira-clipe-linha", (1.28, 0.335, z), (0.04, 0.02, 0.03), M["plastic"], 0.004)
+
+
+# ---------------------------------------------------------------- BRAKES
+def build_brakes():
+    set_group("brakes")
+    # brake booster + master cylinder on left firewall
+    cyl("freio-booster", (-0.62, 0.69, 0.42), 0.125, 0.11, M["shock"], "X", 48, 0.012)
+    torus("freio-booster-aba", (-0.565, 0.69, 0.42), 0.117, 0.012, M["steel"], "X", 48, 8)
+    cyl("freio-cilindro-mestre", (-0.47, 0.69, 0.42), 0.045, 0.16, M["alu_light"], "X", 40, 0.005)
+    cyl("freio-cilindro-tampa", (-0.382, 0.69, 0.42), 0.052, 0.02, M["steel"], "X", 32, 0.003)
+    box("freio-reservatorio", (-0.48, 0.775, 0.42), (0.12, 0.075, 0.09), M["label_white"], 0.025)
+    box("freio-reservatorio-tampa", (-0.48, 0.82, 0.42), (0.10, 0.02, 0.075), M["plastic"], 0.012)
+    for dz in (-0.03, 0.03):
+        cyl("freio-reservatorio-bocal", (-0.48, 0.735, 0.42 + dz), 0.018, 0.045, M["label_white"], "Y", 20, 0.004)
+    bolt_circle("freio-booster-parafusos", (-0.56, 0.69, 0.42), 0.10, 4, 0.006, 0.018, "X")
+    # front brake discs + calipers + shields
+    for side in (-1, 1):
+        z = side * (FRONT_TRACK_HALF - 0.115)
+        cyl("freio-disco-dianteiro", (FRONT_AXLE, WHEEL_Y, z), 0.137, 0.022, M["brake"], "Z", 56, 0.003)
+        cyl("freio-disco-dianteiro-pista", (FRONT_AXLE, WHEEL_Y, z + side * 0.012), 0.121, 0.004, M["steel"], "Z", 56, 0.001)
+        for k in range(24):
+            a = k * math.pi / 12
+            cyl("freio-disco-ventilacao", (FRONT_AXLE + 0.102 * math.cos(a), WHEEL_Y + 0.102 * math.sin(a), z + side * 0.014), 0.0055, 0.002, M["undercoat"], "Z", 12, 0)
+        cyl("freio-disco-chapeu", (FRONT_AXLE, WHEEL_Y, z - side * 0.025), 0.066, 0.055, M["steel_dark"], "Z", 40, 0.005)
+        cyl("freio-disco-aba", (FRONT_AXLE, WHEEL_Y, z - side * 0.05), 0.082, 0.008, M["steel"], "Z", 40, 0.003)
+        bolt_circle("freio-disco-cubo-parafusos", (FRONT_AXLE, WHEEL_Y, z - side * 0.052), 0.055, 4, 0.006, 0.012, "Z")
+        # caliper floating around disc edge
+        cal_angle = -0.55 + (0.55 if side < 0 else -0.55)
+        cx = FRONT_AXLE + 0.112 * math.cos(cal_angle)
+        cy = WHEEL_Y + 0.112 * math.sin(cal_angle)
+        box("freio-pinca", (cx, cy, z), (0.085, 0.15, 0.07), M["caliper_red"], 0.018, (0, 0, cal_angle))
+        box("freio-pinca-pastilha", (cx - 0.02 * math.cos(cal_angle), cy - 0.02 * math.sin(cal_angle), z), (0.045, 0.09, 0.082), M["steel_dark"], 0.004, (0, 0, cal_angle))
+        cyl("freio-pinca-pistao", (cx, cy, z + side * 0.04), 0.028, 0.022, M["alu"], "Z", 28, 0.004)
+        cyl("freio-sangria", (cx + 0.035 * math.cos(cal_angle), cy + 0.035 * math.sin(cal_angle), z + side * 0.02), 0.007, 0.026, M["zinc"], "Y", 12, 0.001)
+        tube("freio-mangueira-dianteira", [(cx, cy + 0.04, z + side * 0.035), (cx + 0.07, cy + 0.16, side * 0.44), (FRONT_AXLE + 0.22, 0.52, side * 0.40)], 0.006, M["rubber"])
+        # disc splash shield
+        cyl("freio-escudo-dianteiro", (FRONT_AXLE, WHEEL_Y, z - side * 0.055), 0.155, 0.006, M["steel_dark"], "Z", 48, 0.003)
+    # rear drum brakes
+    for side in (-1, 1):
+        z = side * (REAR_TRACK_HALF - 0.105)
+        cyl("freio-tambor-traseiro", (REAR_AXLE, WHEEL_Y, z), 0.139, 0.068, M["drum"], "Z", 48, 0.006)
+        cyl("freio-tambor-face", (REAR_AXLE, WHEEL_Y, z + side * 0.035), 0.133, 0.006, M["steel_dark"], "Z", 48, 0.003)
+        cyl("freio-tambor-centro", (REAR_AXLE, WHEEL_Y, z + side * 0.04), 0.064, 0.012, M["steel"], "Z", 36, 0.003)
+        bolt_circle("freio-tambor-parafusos", (REAR_AXLE, WHEEL_Y, z + side * 0.045), 0.048, 4, 0.005, 0.012, "Z")
+        cyl("freio-espelho-traseiro", (REAR_AXLE, WHEEL_Y, z - side * 0.044), 0.151, 0.008, M["steel_dark"], "Z", 48, 0.004)
+        box("freio-cilindro-roda", (REAR_AXLE + 0.06, WHEEL_Y + 0.05, z + side * 0.005), (0.055, 0.038, 0.03), M["alu"], 0.007)
+        box("freio-alavanca-freio-mao", (REAR_AXLE - 0.02, WHEEL_Y - 0.07, z + side * 0.035), (0.035, 0.09, 0.018), M["steel_dark"], 0.004)
+        tube("freio-mangueira-traseira", [(REAR_AXLE + 0.01, WHEEL_Y + 0.06, side * 0.49), (REAR_AXLE - 0.08, 0.38, side * 0.42), (1.15, 0.36, side * 0.32)], 0.006, M["rubber"])
+    # brake lines from master to rear along tunnel and to front calipers
+    tube("freio-linha-traseira-esq", [(-0.40, 0.70, 0.42), (-0.34, 0.46, 0.34), (-0.25, 0.19, 0.30), (0.3, 0.165, 0.24), (0.85, 0.20, 0.18), (1.28, 0.33, 0.2)], 0.0055, M["line"])
+    tube("freio-linha-traseira-dir", [(-0.40, 0.70, 0.42), (-0.34, 0.48, 0.28), (-0.2, 0.17, -0.18), (0.3, 0.16, -0.2), (0.85, 0.20, -0.22), (1.28, 0.33, -0.2)], 0.0055, M["line"])
+    tube("freio-linha-dianteira-esq", [(-0.39, 0.68, 0.44), (-0.55, 0.55, 0.52), (-0.85, 0.44, 0.45), (-1.08, 0.38, 0.42)], 0.0055, M["line"])
+    tube("freio-linha-dianteira-dir", [(-0.39, 0.68, 0.40), (-0.6, 0.52, 0.3), (-0.9, 0.35, 0.2), (-1.25, 0.25, -0.3), (-1.25, 0.28, -0.5)], 0.0055, M["line"])
+    # handbrake cables along tunnel to rear drums
+    for side in (-1, 1):
+        tube("freio-cabo-mao", [(-0.25, 0.22, 0.12 * side), (0.25, 0.165, 0.12 * side), (0.85, 0.18, 0.25 * side), (1.25, 0.25, side * 0.47)], 0.005, M["plastic"])
+    # proportioning valve and brackets
+    cyl("freio-valvula-proporcionadora", (1.12, 0.31, 0.09), 0.03, 0.08, M["alu_light"], "X", 28, 0.004)
+    box("freio-valvula-suporte", (1.12, 0.33, 0.09), (0.06, 0.02, 0.045), M["steel_dark"], 0.004)
+
+
+def build_all():
+    build_floor()
+    build_exhaust()
+    build_fuel()
+    build_transmission()
+    build_suspension()
+    build_brakes()
+
+
+build_all()
+
+# eleva o assoalho para ~0,285 m (altura real do piso do Gol) — os componentes
+# ficam pendurados abaixo dele e deixam de ser cobertos por uma chapa lisa.
+for obj in GROUPS.get("body", []):
+    obj.location.y += 0.145
+
+# join each system, bake coordinates to Blender Z-up (glTF export goes back to Y-up)
+TO_BLENDER = Matrix.Rotation(math.pi / 2, 4, "X")
+exported = []
+for sys_id, objects in GROUPS.items():
+    if not objects:
+        continue
+    bpy.ops.object.select_all(action="DESELECT")
+    for obj in objects:
+        obj.select_set(True)
+    bpy.context.view_layer.objects.active = objects[0]
+    bpy.ops.object.join()
+    obj = bpy.context.object
+    obj.name = f"system.{sys_id}"
+    bpy.ops.object.transform_apply(location=True, rotation=True, scale=True)
+    obj.data.transform(TO_BLENDER)
+    obj.location = (0, 0, 0)
+    exported.append(obj)
+
+bpy.ops.object.select_all(action="DESELECT")
+for obj in exported:
+    obj.select_set(True)
+bpy.context.view_layer.objects.active = exported[0]
+bpy.ops.export_scene.gltf(
+    filepath=str(OUT / "underbody.glb"),
+    export_format="GLB",
+    use_selection=True,
+    export_apply=True,
+    export_yup=True,
+    export_materials="EXPORT",
+    export_cameras=False,
+    export_lights=False,
+)
+print(f"[UNDERBODY] exportado {OUT / 'underbody.glb'}", flush=True)
+
+# Preview Cycles: vista de baixo 3/4 e traseira inferior
+scene = bpy.context.scene
+scene.render.engine = "CYCLES"
+scene.cycles.samples = 32
+scene.cycles.use_denoising = True
+scene.render.resolution_x = 1400
+scene.render.resolution_y = 1000
+scene.render.resolution_percentage = 100
+scene.world.color = (0.07, 0.07, 0.07)
+scene.view_settings.view_transform = "AgX"
+scene.view_settings.look = "AgX - Medium High Contrast"
+for name, loc, power, size in [
+    ("key", (-1.8, -2.2, -1.9), 800, 1.4),
+    ("fill", (1.9, -1.4, -1.2), 500, 1.2),
+    ("rim", (0.5, 1.5, -2.0), 650, 1.2),
+]:
+    data = bpy.data.lights.new(name, "AREA")
+    data.energy = power
+    data.shape = "DISK"
+    data.size = size
+    obj = bpy.data.objects.new(name, data)
+    scene.collection.objects.link(obj)
+    obj.location = loc
+    obj.rotation_euler = (Vector((0, 0, -0.2)) - obj.location).to_track_quat("-Z", "Y").to_euler()
+cam_data = bpy.data.cameras.new("preview")
+cam = bpy.data.objects.new("preview", cam_data)
+scene.collection.objects.link(cam)
+scene.camera = cam
+cam_data.type = "ORTHO"
+cam_data.ortho_scale = 4.9
+cam.location = (-2.1, -3.1, -2.2)
+cam.rotation_euler = (Vector((0, 0, -0.2)) - cam.location).to_track_quat("-Z", "Y").to_euler()
+scene.render.filepath = "/tmp/opencode/underbody-preview.png"
+bpy.ops.render.render(write_still=True)
+print("[UNDERBODY] preview", flush=True)

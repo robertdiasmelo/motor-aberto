@@ -7,7 +7,8 @@ O viewer atual é um **vertical slice com geometria procedural detalhada** (aind
 - 25 peças mapeadas em `apps/web/src/viewer/partViews.ts`.
 - Alternância **Motor detalhado ↔ Carro completo** no mesmo viewer.
 - Carro completo em blockout calibrado com 11 sistemas selecionáveis. Por padrão o carro aparece **sólido** (pintura com clearcoat, vidros escuros reflexivos, calotas metálicas e iluminação de estúdio com ACES); ao selecionar um sistema interno, a carroceria vira raio-X translúcido e o sistema escolhido é destacado (`vehicleSystems.ts` / `VehicleBlockout.tsx`).
-- Carroceria do Gol G2 renderizada a partir do GLB licenciado `public/models/gol-g2.glb` (CC BY 4.0, créditos em `docs/references.md`), com pintura vermelha clearcoat, vidros escuros, interior, faróis/lanternas texturizados e rodas/calotas pretas; a malha é separada em carroceria e rodas para seleção/raio-X. Dimensões normalizadas para as medidas do `vehicle.json` (3.807 × 1.647 × 1.411 m, entre-eixos 2.468 m, bitolas 1.388/1.384 m e pneus 175/70 R13).
+- Carroceria do Gol G2 renderizada a partir do GLB licenciado `public/models/gol-g2.glb` (CC BY 4.0, créditos em `docs/references.md`), com pintura vermelha clearcoat, vidros escuros, interior, faróis/lanternas texturizados e rodas/calotas pretas; a malha é separada em carroceria e rodas para seleção/raio-X, e a chapa preta lisa do assoalho do GLB é recortada em runtime para revelar o underbody detalhado. Dimensões normalizadas para as medidas do `vehicle.json` (3.807 × 1.647 × 1.411 m, entre-eixos 2.468 m, bitolas 1.388/1.384 m e pneus 175/70 R13).
+- Underbody próprio em `public/models/underbody.glb` (`tools/blender/build_underbody.py`, CC BY-SA 4.0): assoalho estampado com nervuras, túnel, travessas, caixa de estepe e escudos térmicos; escape completo (downpipe, flexível, catalisador, ressonador, silencioso, ponteira e suportes); tanque estampado com cintas, pescoço, linhas e filtro; câmbio 5m, diferencial, semi-eixos e coifas; suspensão McPherson com molas helicoidais, bandejas, barra estabilizadora e direção; eixo de torção traseiro com molas/amortecedores; freios a disco dianteiros, tambores traseiros, linhas, cilindro mestre e servo. Os 6 sistemas (`body`, `exhaust`, `fuel`, `transmission`, `suspension`, `brakes`) são selecionáveis e recebem destaque no raio-X.
 - 19 peças externas + 6 internas (comando, válvulas, virabrequim, pistões, bielas, bomba de óleo).
 - Motor AP-1600 em GLB próprio (`public/models/ap1600.glb`, gerado por `tools/blender/build_ap1600.py`): 25 peças separadas por `partId` com bloco usinado por booleanos, camisas, galerias, cabeçote 8V com dutos e câmaras, molas de válvula helicoidais, virabrequim com contrapesos, pistões com anéis, bielas, correia dentada com dentes, polias, tensor, coletor 4×1, TBI, filtros, bomba d’água e volante com cremalheira. As malhas procedurais antigas permanecem como fallback.
 - Materiais metálicos com variações locais de cor/rugosidade (ferro fundido, alumínio, aço usinado, borracha, cobre), clearcoat opcional para pintura/vidros/lentes e `envMapIntensity` por acabamento; iluminação de estúdio com `Environment`/`Lightformer`, tone mapping ACES e sombras de contato.
@@ -15,7 +16,7 @@ O viewer atual é um **vertical slice com geometria procedural detalhada** (aind
 - Seleção por clique no 3D ou por chip na lista.
 - Rótulos por peça.
 - Modo transparente para ver os internos.
-- 4 câmeras: 3/4, frente, lado e topo.
+- Câmeras: 3/4, frente, lado e topo no motor; no carro completo há também **Embaixo**, que oculta grade/sombra do piso para mostrar o underbody.
 - Ficha lateral sincronizada.
 - Erro boundary para aparelhos sem WebGL.
 
