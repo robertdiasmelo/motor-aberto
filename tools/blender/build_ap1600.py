@@ -52,24 +52,27 @@ def material(name: str, color: str, metal=0.0, rough=0.5, coat=0.0):
 
 
 M = {
-    "iron": material("Ferro fundido — bloco/coletor", "#555b61", 0.68, 0.58),
-    "iron_dark": material("Ferro fundido escuro", "#343a40", 0.62, 0.66),
-    "alu": material("Alumínio fundido", "#828d97", 0.72, 0.44),
-    "alu_light": material("Alumínio usinado", "#a6b0ba", 0.78, 0.34),
-    "steel": material("Aço usinado", "#a5adb5", 0.9, 0.23),
-    "steel_dark": material("Aço estampado", "#626b73", 0.76, 0.42),
-    "zinc": material("Parafusos zincados", "#8f969e", 0.88, 0.28),
-    "black": material("Plástico/baquelite preto", "#17191d", 0.08, 0.5),
-    "rubber": material("Borracha", "#141619", 0.0, 0.88),
-    "gasket": material("Junta de fibra", "#3b3027", 0.05, 0.9),
-    "copper": material("Cobre/latão", "#b17b44", 0.82, 0.3),
-    "belt": material("Correia de borracha", "#15181b", 0.02, 0.82),
-    "yellow": material("Manopla amarela", "#e5a52c", 0.08, 0.42),
-    "filter": material("Filtro branco", "#d7d9d5", 0.18, 0.42),
-    "filter_band": material("Faixa do filtro", "#31495f", 0.3, 0.44),
-    "ceramic": material("Cerâmica de vela", "#e4e1d7", 0.08, 0.3),
-    "red": material("Cabo vermelho", "#9c2722", 0.05, 0.52),
-    "spring": material("Molas de aço", "#b3bac1", 0.9, 0.2),
+    "iron": material("Ferro fundido — bloco/coletor", "#6e767e", 0.62, 0.56),
+    "iron_dark": material("Ferro fundido escuro", "#4a5158", 0.58, 0.66),
+    "alu": material("Alumínio fundido", "#9da7b0", 0.72, 0.42),
+    "alu_light": material("Alumínio usinado", "#c2cad2", 0.78, 0.3),
+    "steel": material("Aço usinado", "#b9c1c9", 0.9, 0.22),
+    "steel_dark": material("Aço estampado", "#747d86", 0.76, 0.4),
+    "zinc": material("Parafusos zincados", "#d5dbe1", 0.9, 0.24),
+    "black": material("Plástico/baquelite preto", "#1b1e22", 0.05, 0.48),
+    "rubber": material("Borracha", "#17191c", 0.0, 0.86),
+    "gasket": material("Junta de fibra", "#5a4638", 0.05, 0.88),
+    "copper": material("Cobre/latão", "#c08a50", 0.84, 0.28),
+    "belt": material("Correia de borracha", "#181b1f", 0.02, 0.82),
+    "yellow": material("Manopla amarela", "#f0b331", 0.08, 0.4),
+    "filter": material("Filtro branco", "#e2e4e1", 0.12, 0.38),
+    "filter_band": material("Faixa do filtro", "#2f5f8a", 0.25, 0.4),
+    "ceramic": material("Cerâmica de vela", "#eeeae0", 0.08, 0.28),
+    "red": material("Cabo/vedação vermelha", "#b02e28", 0.05, 0.5),
+    "blue": material("Mangueira/vedação azul", "#2d6ca3", 0.12, 0.48),
+    "orange": material("Conector laranja", "#c56a2b", 0.12, 0.46),
+    "spring": material("Molas de aço", "#bcc3ca", 0.9, 0.19),
+    "exhaust": material("Coletor de escape fundido", "#786f68", 0.55, 0.62),
 }
 
 
@@ -296,6 +299,45 @@ def bolt_circle(name, center, radius, count, bolt_radius=0.004, length=0.016, ax
         bolt(f"{name}-{i}", p, bolt_radius, length, mat, axis, thread=False)
 
 
+def stud_nut(name, center, radius=0.005, length=0.026, mat=None, axis="Z", nut_mat=None):
+    mat = mat or M["zinc"]
+    bolt(name + "-stud", center, radius, length, mat, axis, head=False)
+    direction = {"X": Vector((1, 0, 0)), "Y": Vector((0, 1, 0)), "Z": Vector((0, 0, 1))}[axis]
+    c = Vector(center) + direction * (length * 0.35)
+    cyl(name + "-washer", c, radius * 1.35, radius * 0.32, nut_mat or mat, axis, 24, 0.0004)
+    cyl(name + "-nut", c + direction * radius * 0.7, radius, radius * 1.05, nut_mat or mat, axis, 6, 0.0007)
+
+
+def port_flange(name, x, y, z, side, stud_y=0.027):
+    box(name + "-flange", (x, y, z), (0.058, 0.058, 0.006), M["alu_light"], 0.002)
+    cyl(name + "-gasket", (x, y, z + side * 0.004), 0.025, 0.003, M["gasket"], "Z", 32, 0.0006)
+    cyl(name + "-port", (x, y, z + side * 0.006), 0.019, 0.002, M["iron_dark"], "Z", 32, 0)
+    for dy in (-stud_y, stud_y):
+        stud_nut(name + "-stud", (x, y + dy, z + side * 0.010), 0.0048, 0.024, axis="Z")
+
+
+def text3d(name, body, size, center, mat, rot=(-math.pi / 2, 0.0, 0.0)):
+    curve = bpy.data.curves.new(name, "FONT")
+    curve.body = body
+    curve.align_x = "CENTER"
+    curve.align_y = "CENTER"
+    curve.size = size * U
+    curve.extrude = 0.0025 * U
+    curve.bevel_depth = 0.0008 * U
+    curve.bevel_resolution = 1
+    curve.resolution_u = 3
+    obj = bpy.data.objects.new(name, curve)
+    bpy.context.collection.objects.link(obj)
+    obj.location = Vector(center) * U
+    obj.rotation_euler = rot
+    bpy.context.view_layer.objects.active = obj
+    obj.select_set(True)
+    bpy.ops.object.convert(target="MESH")
+    obj = bpy.context.object
+    obj.select_set(False)
+    return finish(obj, mat, 0)
+
+
 BORE_X = [-0.1365, -0.0455, 0.0455, 0.1365]
 HEAD_BOLTS = [(x, z) for x in [-0.18, -0.09, 0.0, 0.09, 0.18] for z in [-0.105, 0.105]]
 
@@ -335,6 +377,56 @@ def build_block():
     cyl("furo-virabrequim", (-0.288, 0.04, 0), 0.018, 0.008, M["steel_dark"], "X", 32, 0.001)
     cyl("boss-filtro", (0.17, 0.08, 0.158), 0.028, 0.028, M["iron"], "Z", 40, 0.003)
     cyl("rosca-filtro", (0.17, 0.08, 0.175), 0.009, 0.012, M["steel"], "Z", 24, 0.001)
+    for side in (-1, 1):
+        z = side * 0.158
+        # vertical and diagonal casting ribs
+        for x in [-0.245, -0.18, -0.115, -0.05, 0.015, 0.08, 0.145, 0.21]:
+            box("nervura-vertical-bloco", (x, 0.12, side * 0.155), (0.012, 0.16, 0.008), M["iron"], 0.002)
+        for x, ang in [(-0.20, 0.62), (-0.08, -0.62), (0.06, 0.62), (0.18, -0.62)]:
+            box("nervura-diagonal-bloco", (x, 0.085, side * 0.155), (0.10, 0.009, 0.007), M["iron"], 0.002, (0, 0, ang))
+        # oil gallery / coolant plugs
+        for x, y in [(-0.23, 0.175), (-0.09, 0.175), (0.05, 0.175), (0.19, 0.175)]:
+            cyl("tampao-galeria", (x, y, side * 0.159), 0.009, 0.008, M["copper"], "Z", 6, 0.001)
+        # freeze plugs with raised lip
+        for x in [-0.17, 0.0, 0.17]:
+            torus("selo-lip", (x, 0.125, side * 0.160), 0.025, 0.0022, M["iron"], "Z", 32, 8)
+            cyl("selo-centro", (x, 0.125, side * 0.159), 0.021, 0.006, M["steel_dark"], "Z", 32, 0.001)
+        # engine mount reinforcement + bolts
+        for x in [-0.2, 0.2]:
+            for dx in (-0.022, 0.022):
+                bolt("suporte-motor-parafuso", (x + dx, 0.085, side * 0.172), 0.005, 0.018, M["zinc"], "Z")
+        # coolant drain / core boss lower side
+        cyl("bujao-lateral-bloco", (0.23, 0.05, side * 0.159), 0.012, 0.010, M["copper"], "Z", 6, 0.001)
+    # deck coolant passages, dowels and oil restrictor
+    for x in [-0.091, 0.0, 0.091]:
+        for z in [-0.085, 0.085]:
+            cyl("passagem-agua-deck", (x, 0.2365, z), 0.007, 0.003, M["black"], "Y", 20, 0)
+    for x, z in [(-0.25, -0.13), (0.25, -0.13), (-0.25, 0.13), (0.25, 0.13)]:
+        cyl("pino-guia-cabecote", (x, 0.236, z), 0.0045, 0.008, M["steel"], "Y", 20, 0.0005)
+    cyl("restritor-oleo", (0.15, 0.236, 0.0), 0.005, 0.004, M["copper"], "Y", 20, 0.0005)
+    # starter pocket on exhaust side
+    cyl("alojamento-motor-partida", (0.17, 0.03, -0.158), 0.043, 0.018, M["iron"], "Z", 44, 0.004)
+    cyl("furo-motor-partida", (0.17, 0.03, -0.169), 0.028, 0.005, M["iron_dark"], "Z", 36, 0)
+    torus("aba-motor-partida", (0.17, 0.03, -0.168), 0.040, 0.003, M["iron_dark"], "Z", 36, 8)
+    for dy in (-0.04, 0.04):
+        bolt("motor-partida-parafuso", (0.17, 0.03 + dy, -0.166), 0.0055, 0.018, M["zinc"], "Z")
+    # fuel pump boss + oil pressure sender boss
+    cyl("boss-bomba-combustivel", (-0.08, 0.11, 0.158), 0.030, 0.018, M["iron"], "Z", 36, 0.003)
+    torus("boss-bomba-aba", (-0.08, 0.11, 0.168), 0.027, 0.003, M["iron_dark"], "Z", 32, 8)
+    cyl("furo-bomba-combustivel", (-0.08, 0.11, 0.169), 0.016, 0.004, M["iron_dark"], "Z", 24, 0)
+    for dy in (-0.024, 0.024):
+        bolt("bomba-combustivel-parafuso", (-0.08, 0.11 + dy, 0.17), 0.0045, 0.016, M["zinc"], "Z")
+    cyl("boss-pressao-oleo", (0.08, 0.19, 0.158), 0.018, 0.022, M["iron"], "Z", 32, 0.002)
+    cyl("sensor-pressao-oleo", (0.08, 0.19, 0.175), 0.012, 0.018, M["copper"], "Z", 28, 0.002)
+    box("conector-pressao", (0.08, 0.19, 0.188), (0.016, 0.012, 0.012), M["black"], 0.002)
+    # front timing cover plate detail
+    for y, z in [(0.04, 0.10), (0.04, -0.10), (0.16, 0.10), (0.16, -0.10), (0.10, 0.0)]:
+        bolt("capa-distribuicao-parafuso", (-0.292, y, z), 0.0055, 0.016, M["zinc"], "X")
+    torus("retentor-virabrequim", (-0.289, 0.04, 0.0), 0.030, 0.004, M["rubber"], "X", 40, 8)
+    torus("retentor-comando", (-0.289, 0.10, 0.095), 0.024, 0.0035, M["rubber"], "X", 36, 8)
+    # rear main flange bolts + oil pan rail bolts
+    bolt_circle("flange-traseira-parafusos", (0.286, 0.04, 0.0), 0.078, 8, 0.005, 0.016, "X")
+    torus("retentor-traseiro", (0.285, 0.04, 0.0), 0.058, 0.004, M["rubber"], "X", 48, 8)
     register("part.engine.block", (0, 0, 0), (0, 0, 0), (0, 0.66, 0))
 
 
@@ -352,6 +444,18 @@ def build_crankcase():
     for x in [-0.23, -0.14, -0.05, 0.04, 0.13, 0.22]:
         for z in [-0.137, 0.137]:
             bolt("carter-parafuso", (x, 0.005, z), 0.005, 0.012, M["zinc"], "Y", thread=False)
+    for z in [-0.137, 0.137]:
+        bolt("carter-parafuso-central", (0.0, 0.005, z), 0.005, 0.012, M["zinc"], "Y", thread=False)
+    for x in [-0.18, -0.06, 0.06, 0.18]:
+        for z in [-0.137, 0.137]:
+            box("carter-reforco", (x, -0.012, z), (0.018, 0.022, 0.006), M["steel_dark"], 0.002)
+    # dreno e boss
+    cyl("carter-boss-dreno", (0.12, -0.158, 0.09), 0.015, 0.014, M["steel_dark"], "Y", 28, 0.002)
+    cyl("carter-tampao-dreno", (0.12, -0.166, 0.09), 0.011, 0.006, M["zinc"], "Y", 6, 0.001)
+    torus("carter-anel-dreno", (0.12, -0.163, 0.09), 0.011, 0.0018, M["copper"], "Y", 24, 6)
+    box("carter-plaqueta", (-0.05, -0.155, 0.0), (0.14, 0.004, 0.045), M["steel"], 0.002)
+    for x in (-0.11, 0.01):
+        cyl("carter-plaqueta-rebite", (x, -0.158, 0.0), 0.004, 0.003, M["steel_dark"], "Y", 12, 0.0005)
     register("part.engine.crankcase", (0, -0.11, 0), (0, -1.0, 0), (0, -0.26, 0))
 
 
@@ -397,6 +501,35 @@ def build_head():
     cyl("saida-agua", (-0.255, 0.29, 0.10), 0.022, 0.06, M["alu"], "Z", 40, 0.003)
     cyl("saida-agua-flange", (-0.255, 0.29, 0.133), 0.029, 0.008, M["alu_light"], "Z", 40, 0.001)
     bolt_circle("saida-agua-parafusos", (-0.255, 0.29, 0.139), 0.023, 3, 0.0035, 0.009, "Z")
+    # flanges e prisioneiros de admissão/escape em cada cilindro
+    for x in BORE_X:
+        for side, z in ((1, 0.158), (-1, -0.158)):
+            box("cabecote-flange-porta", (x, 0.282, z), (0.060, 0.060, 0.008), M["alu_light"], 0.002)
+            cyl("cabecote-junta-porta", (x, 0.282, z + side * 0.005), 0.026, 0.004, M["gasket"], "Z", 32, 0.0005)
+            cyl("cabecote-porta-furo", (x, 0.282, z + side * 0.007), 0.019, 0.002, M["iron_dark"], "Z", 32, 0)
+            for dy in (-0.027, 0.027):
+                stud_nut("cabecote-prisioneiro", (x, 0.282 + dy, z + side * 0.010), 0.0048, 0.024, axis="Z")
+        # spark plug complete (ceramic + hex + terminal)
+        cyl("vela-corpo", (x, 0.365, 0.0), 0.009, 0.016, M["steel"], "Y", 6, 0.001)
+        cyl("vela-isolador", (x, 0.382, 0.0), 0.0065, 0.032, M["ceramic"], "Y", 24, 0.001)
+        for k in range(3):
+            torus("vela-isolador-anel", (x, 0.384 + k * 0.006, 0.0), 0.0068, 0.0012, M["ceramic"], "Y", 20, 6)
+        cyl("vela-terminal", (x, 0.402, 0.0), 0.0035, 0.010, M["steel"], "Y", 18, 0.0005)
+        cyl("vela-eletrodo", (x, 0.341, 0.0), 0.002, 0.010, M["steel_dark"], "Y", 12, 0.0003)
+    # casting ribs along the head sides
+    for side in (-1, 1):
+        for y in (0.255, 0.32):
+            box("cabecote-nervura-long", (0, y, side * 0.153), (0.48, 0.012, 0.008), M["alu"], 0.002)
+        for x in [-0.20, -0.09, 0.02, 0.13, 0.22]:
+            box("cabecote-nervura-vert", (x, 0.29, side * 0.153), (0.012, 0.095, 0.008), M["alu"], 0.002)
+    # thermostat housing/coolant pipe with clamp and sender
+    tube("cabecote-tubo-agua", [(-0.255, 0.29, 0.13), (-0.28, 0.34, 0.15), (-0.32, 0.36, 0.18)], 0.018, M["alu"])
+    torus("cabecote-tubo-abracadeira", (-0.31, 0.355, 0.175), 0.021, 0.004, M["steel"], "Y", 24, 8)
+    cyl("cabecote-sensor-temp", (-0.23, 0.30, -0.118), 0.012, 0.022, M["copper"], "Z", 28, 0.002)
+    box("cabecote-sensor-conector", (-0.23, 0.30, -0.135), (0.015, 0.012, 0.014), M["black"], 0.002)
+    for x in [-0.19, -0.06, 0.07, 0.20]:
+        cyl("cabecote-tampao-fundicao", (x, 0.248, 0.154), 0.008, 0.006, M["copper"], "Z", 6, 0.001)
+        cyl("cabecote-tampao-fundicao", (x, 0.248, -0.154), 0.008, 0.006, M["copper"], "Z", 6, 0.001)
     register("part.engine.cylinder-head", (0, 0.292, 0), (0, 0.8, 0), (0, 0.30, 0))
 
 
@@ -439,6 +572,27 @@ def build_valve_cover():
         box("tampa-oleo-knurl", (0.15 + 0.032 * math.cos(a), 0.457, -0.045 + 0.032 * math.sin(a)), (0.003, 0.014, 0.003), M["black"], 0.0005)
     cyl("respiro", (-0.19, 0.438, 0.06), 0.009, 0.035, M["black"], "Y", 24, 0.001)
     tube("mangueira-respiro", [(-0.19, 0.455, 0.06), (-0.22, 0.47, 0.075), (-0.27, 0.45, 0.13)], 0.008, M["rubber"])
+    torus("mangueira-respiro-abracadeira", (-0.205, 0.46, 0.066), 0.0105, 0.0025, M["steel"], "Y", 20, 6)
+    cyl("respiro-tampa", (-0.19, 0.45, 0.06), 0.014, 0.008, M["black"], "Y", 24, 0.002)
+    # gravata/bocal de óleo com detalhe interno e vedação
+    torus("bocal-oleo-vedacao", (0.15, 0.448, -0.045), 0.026, 0.003, M["rubber"], "Y", 32, 8)
+    for i in range(12):
+        a = i * 2 * math.pi / 12
+        box("tampa-oleo-aba", (0.15 + 0.035 * math.cos(a), 0.457, -0.045 + 0.035 * math.sin(a)), (0.010, 0.012, 0.005), M["black"], 0.001, (0, -a, 0))
+    # reforços e placa central fundida
+    for x in [-0.15, 0.0, 0.15]:
+        box("tampa-nervura-transversal", (x, 0.437, 0), (0.018, 0.010, 0.22), M["alu"], 0.003)
+    box("tampa-placa", (0.0, 0.438, 0.085), (0.20, 0.008, 0.045), M["alu_light"], 0.003)
+    # parafusos adicionais do perímetro e buchas
+    for x in [-0.16, 0.16]:
+        for z in [-0.126, 0.126]:
+            torus("tampa-arruela", (x, 0.365, z), 0.009, 0.003, M["rubber"], "Y", 20, 6)
+    # placa central rebaixada com inscrição AP 1600 em relevo
+    box("tampa-plaqueta-fundo", (-0.06, 0.443, 0.0), (0.27, 0.006, 0.085), M["alu_light"], 0.004)
+    text3d("tampa-texto-ap1600", "AP 1600", 0.038, (-0.06, 0.447, 0.0), M["steel_dark"])
+    # pequenos detalhes de fundição: números de cilindros e seta de fluxo
+    for i, x in enumerate(BORE_X):
+        text3d(f"tampa-cil-{i+1}", str(4 - i), 0.020, (x * 0.55, 0.446, -0.045), M["steel_dark"])
     register("part.engine.valve-cover", (0, 0.397, 0), (0, 1.4, 0), (0, 0.26, 0))
 
 
@@ -463,6 +617,20 @@ def build_camshaft():
     for i in range(16):
         a = i * 2 * math.pi / 16
         box("comando-dente", (0.255, 0.33 + 0.021 * math.cos(a), 0.021 * math.sin(a)), (0.018, 0.004, 0.004), M["steel"], 0)
+    # furos de lubrificação nos mancais e pinos
+    for x in [-0.225, -0.1125, 0.0, 0.1125, 0.225]:
+        for zsign in (-1, 1):
+            cyl("comando-furo-oleo", (x, 0.33 + zsign * 0.0135, 0), 0.0022, 0.003, M["black"], "Z", 12, 0)
+    # excêntrico da bomba de combustível e engrenagem do distribuidor
+    exc = cyl("comando-excentrico", (0.185, 0.33, 0), 0.020, 0.012, M["steel"], "X", 40, 0.001)
+    exc.scale = (1, 1.25, 0.8)
+    cyl("comando-engrenagem-distribuidor", (0.215, 0.33, 0), 0.017, 0.014, M["steel_dark"], "X", 32, 0.001)
+    for i in range(12):
+        a = i * 2 * math.pi / 12
+        box("comando-dente-distribuidor", (0.215, 0.33 + 0.0175 * math.cos(a), 0.0175 * math.sin(a)), (0.014, 0.0035, 0.0035), M["steel"], 0)
+    box("comando-placa-empuxo", (-0.205, 0.33, 0.0), (0.010, 0.052, 0.045), M["steel_dark"], 0.003)
+    for dz in (-0.018, 0.018):
+        bolt("comando-placa-parafuso", (-0.212, 0.33, dz), 0.005, 0.012, M["zinc"], "X")
     register("part.engine.camshaft", (0, 0.33, 0), (0, 1.65, 0), (0, 0.22, 0))
 
 
@@ -480,6 +648,12 @@ def build_valves():
             cyl("valvula-trava", (x, 0.331, z), 0.012, 0.006, M["steel"], "Y", 32, 0.0007, radius2=0.009)
             for dx in [-0.004, 0.004]:
                 box("valvula-cunha", (x + dx, 0.334, z), (0.003, 0.004, 0.006), M["steel_dark"], 0.0003)
+            # contra-mola interna, vedador de haste e arruela de assento
+            helix("valvula-contra-mola", (x, 0.305, z), 0.0065, 0.0058, 5.2, 0.0011, M["spring"], "Y")
+            torus("valvula-vedador-haste", (x, 0.283, z), 0.0075, 0.0022, M["rubber"], "Y", 24, 6)
+            torus("valvula-assento-mola", (x, 0.278, z), 0.0135, 0.0018, M["steel"], "Y", 24, 6)
+            for k in range(3):
+                torus("valvula-mola-espira", (x, 0.305, z), 0.011, 0.0018, M["steel_dark"], "Y", 20, 5)
     register("part.engine.valves", (0, 0.272, 0), (0, 1.1, 0), (0, 0.25, 0))
 
 
@@ -552,6 +726,20 @@ def build_timing_belt():
         bolt("polia-parafuso", (-0.342, x, y), 0.008, 0.018, M["zinc"], "X", thread=False)
     cyl("polia-intermediaria", (-0.323, 0.10, 0.095), 0.034, 0.016, M["steel_dark"], "X", 40, 0.001)
     bolt("polia-intermediaria-parafuso", (-0.336, 0.10, 0.095), 0.006, 0.014, M["zinc"], "X", thread=False)
+    # detalhes das polias: furações de alívio, rebites e marcas de sincronismo
+    for x, y, r, count in [(0.035, 0, 0.047, 4), (0.33, 0, 0.066, 5)]:
+        for i in range(count):
+            a = i * 2 * math.pi / count
+            rp = r * 0.52
+            cyl("polia-alivio", (-0.342, x + rp * math.cos(a), y + rp * math.sin(a)), r * 0.11, 0.004, M["black"], "X", 20, 0)
+        for i in range(3):
+            a = i * 2 * math.pi / 3 + 0.5
+            bolt("polia-cubo-parafuso", (-0.344, x + r * 0.28 * math.cos(a), y + r * 0.28 * math.sin(a)), 0.004, 0.014, M["zinc"], "X", thread=False)
+        torus("polia-flange", (-0.334, x, y), r * 0.93, 0.003, M["steel"], "X", 40, 8)
+    box("marca-sincronismo-cam", (-0.337, 0.395, 0.0), (0.006, 0.012, 0.006), M["copper"], 0.001)
+    box("marca-sincronismo-crank", (-0.337, 0.035, 0.050), (0.006, 0.010, 0.006), M["copper"], 0.001)
+    # cobertura/guia da correia
+    box("guia-correia", (-0.345, 0.27, 0.135), (0.012, 0.16, 0.018), M["steel_dark"], 0.004, (0, 0, -0.35))
     register("part.engine.timing-belt", (0, 0, 0), (-1.05, 0.15, 0), (-0.88, 0.95, 0))
 
 
@@ -581,6 +769,13 @@ def build_crankshaft():
     cyl("virabrequim-flange", (0.285, 0.035, 0), 0.047, 0.016, M["steel"], "X", 56, 0.001)
     cyl("virabrequim-rolamento-piloto", (0.294, 0.035, 0), 0.010, 0.004, M["copper"], "X", 32, 0.0005)
     bolt_circle("virabrequim-flange-parafusos", (0.295, 0.035, 0), 0.033, 6, 0.004, 0.010, "X")
+    for x in [-0.23, -0.115, 0.0, 0.115, 0.23]:
+        cyl("virabrequim-furo-oleo-mancal", (x, 0.035 + 0.024, 0), 0.0032, 0.005, M["black"], "Y", 12, 0)
+    for x in BORE_X:
+        cyl("virabrequim-furo-oleo-pino", (x, 0.035 - 0.0387, 0.0215), 0.0032, 0.005, M["black"], "Z", 12, 0)
+        for dx in (-0.028, 0.028):
+            box("virabrequim-chanfro", (x + dx, 0.06, 0), (0.020, 0.012, 0.052), M["steel_dark"], 0.006, (0, 0, 0))
+    torus("virabrequim-assento-retentor", (0.265, 0.035, 0), 0.026, 0.0025, M["steel_dark"], "X", 40, 8)
     register("part.engine.crankshaft", (0, 0.035, 0), (0, -1.45, 0), (0, 0.25, 0))
 
 
@@ -608,6 +803,15 @@ def build_pistons():
             torus("pistao-trava", (x, 0.14, z), 0.0085, 0.0009, M["steel_dark"], "Z")
         for z in [-0.031, 0.031]:
             box("pistao-janela", (x, 0.126, z), (0.026, 0.018, 0.004), M["iron_dark"], 0.003)
+        # frisos/encaixe dos anéis, cobertura antifricção do saia e marca STD
+        for y in (0.158, 0.164, 0.170):
+            torus("pistao-canal-anel", (x, y, 0), 0.0406, 0.0005, M["iron_dark"], "Y", 48, 6)
+        for z in (-0.038, 0.038):
+            box("pistao-pelicula-saia", (x, 0.132, z), (0.046, 0.024, 0.002), M["black"], 0.010)
+        for k in range(4):
+            z = -0.015 + k * 0.010
+            cyl("pistao-furo-oleo", (x - 0.020, 0.160, z), 0.0018, 0.004, M["black"], "X", 10, 0)
+        box("pistao-marca", (x + 0.021, 0.180, 0.0), (0.006, 0.001, 0.006), M["steel_dark"], 0.0005)
     register("part.engine.piston", (0, 0.14, 0), (0, 1.0, 0), (0, 0.24, 0))
 
 
@@ -625,6 +829,12 @@ def build_rods():
         box("biela-tampa", (x, big_y - 0.018, 0), (0.045, 0.014, 0.032), M["steel_dark"], 0.002)
         for dx in [-0.019, 0.019]:
             bolt("biela-parafuso", (x + dx, big_y - 0.012, 0), 0.005, 0.024, M["zinc"], "Y", thread=False)
+            cyl("biela-porca", (x + dx, big_y - 0.033, 0), 0.0065, 0.008, M["zinc"], "Y", 6, 0.001)
+        for z in (-0.009, 0.009):
+            box("biela-alma-rebaixo", (x, mid, z), (0.004, small_y - big_y - 0.045, 0.008), M["steel_dark"], 0.0015)
+        cyl("biela-furo-oleo", (x + 0.008, small_y - 0.02, 0), 0.0025, 0.006, M["black"], "Z", 12, 0)
+        box("biela-lingua", (x, big_y + 0.015, 0.017), (0.010, 0.018, 0.003), M["steel_dark"], 0.001)
+        box("biela-numeracao", (x, mid + 0.03, 0.012), (0.007, 0.007, 0.001), M["copper"], 0.0003)
     register("part.engine.connecting-rod", (0, 0.07, 0), (0, -1.1, 0), (0, 0.28, 0))
 
 
@@ -635,8 +845,19 @@ def build_oil_pump():
     cyl("bomba-eixo", (0.14, 0.068, 0.155), 0.006, 0.03, M["steel"], "Y", 24, 0.0005)
     tube("bomba-pescoco", [(0.14, 0.03, 0.16), (0.14, -0.015, 0.16), (0.10, -0.075, 0.12)], 0.009, M["steel_dark"])
     box("bomba-peneira", (0.10, -0.083, 0.12), (0.055, 0.012, 0.04), M["steel_dark"], 0.003)
-    for i in range(6):
-        box("bomba-peneira-malha", (0.10, -0.09, 0.103 + i * 0.006), (0.048, 0.002, 0.0015), M["steel"], 0.0003)
+    for i in range(9):
+        box("bomba-peneira-malha", (0.10, -0.09, 0.101 + i * 0.0048), (0.048, 0.002, 0.0015), M["steel"], 0.0003)
+    for k in range(7):
+        box("bomba-peneira-malha-long", (0.077 + k * 0.0075, -0.091, 0.12), (0.0015, 0.002, 0.038), M["steel"], 0.0003)
+    box("bomba-peneira-aro", (0.10, -0.091, 0.12), (0.056, 0.006, 0.042), M["steel_dark"], 0.004)
+    cyl("bomba-engrenagem", (0.14, 0.068, 0.155), 0.016, 0.008, M["steel"], "Y", 28, 0.001)
+    for i in range(10):
+        a = i * 2 * math.pi / 10
+        box("bomba-engrenagem-dente", (0.14 + 0.016 * math.cos(a), 0.068, 0.155 + 0.016 * math.sin(a)), (0.004, 0.007, 0.004), M["steel_dark"], 0)
+    for x in (0.12, 0.16):
+        for y in (0.026, 0.064):
+            bolt("bomba-corpo-parafuso", (x, y, 0.183), 0.004, 0.010, M["zinc"], "Z")
+    box("bomba-suporte", (0.11, 0.02, 0.17), (0.018, 0.04, 0.04), M["steel_dark"], 0.004)
     register("part.engine.oil-pump", (0.14, 0.045, 0.155), (0.5, -1.0, 0.35), (0, 0.24, 0))
 
 
@@ -655,6 +876,15 @@ def build_oil_filter():
     for i in range(6):
         a = i * math.pi / 3
         cyl("filtro-entrada", (0.17 + 0.017 * math.cos(a), 0.08 + 0.017 * math.sin(a), 0.157), 0.003, 0.003, M["black"], "Z", 16, 0)
+    # frisos de aperto manual, base de montagem e 4 parafusos
+    for i in range(20):
+        a = i * 2 * math.pi / 20
+        box("filtro-friso", (0.17 + 0.0298 * math.cos(a), 0.08 + 0.0298 * math.sin(a), 0.194), (0.004, 0.004, 0.028), M["steel"], 0.0008, (0, 0, a))
+    cyl("filtro-base", (0.17, 0.08, 0.153), 0.037, 0.008, M["steel_dark"], "Z", 48, 0.002)
+    bolt_circle("filtro-base-parafusos", (0.17, 0.08, 0.148), 0.030, 4, 0.0045, 0.014, "Z")
+    for i in range(4):
+        a = i * math.pi / 2 + 0.3
+        cyl("filtro-pintura", (0.17 + 0.0301 * math.cos(a), 0.08 + 0.0301 * math.sin(a), 0.226), 0.0028, 0.001, M["filter_band"], "Z", 12, 0)
     register("part.engine.oil-filter", (0.17, 0.08, 0.20), (0.75, -0.7, 0.8), (0, 0.22, 0))
 
 
@@ -665,6 +895,12 @@ def build_dipstick():
     box("vareta-lamina", (0.19, 0.10, 0.14), (0.006, 0.16, 0.0018), M["steel"], 0.0003)
     for y in [0.055, 0.075]:
         box("vareta-marca", (0.19, y, 0.141), (0.005, 0.0012, 0.0005), M["black"], 0.0001)
+    for y in [0.061, 0.068, 0.075]:
+        box("vareta-hatch", (0.19, y, 0.142), (0.004, 0.001, 0.0005), M["steel_dark"], 0.0001, (0, 0, 0.5))
+    cyl("vareta-batente", (0.192, 0.115, 0.142), 0.009, 0.022, M["rubber"], "Y", 24, 0.002)
+    box("vareta-suporte", (0.20, 0.185, 0.148), (0.025, 0.016, 0.022), M["steel_dark"], 0.003)
+    bolt("vareta-suporte-parafuso", (0.20, 0.185, 0.165), 0.005, 0.014, M["zinc"], "Z")
+    cyl("vareta-grip", (0.22, 0.386, 0.16), 0.010, 0.016, M["yellow"], "Y", 24, 0.002)
     register("part.engine.dipstick", (0.19, 0.22, 0.14), (0.7, 0.5, 0.65), (0, 0.42, 0))
 
 
@@ -680,6 +916,19 @@ def build_water_pump():
     cyl("bomba-agua-saida", (-0.30, 0.19, 0.10), 0.014, 0.045, M["alu"], "Y", 32, 0.002)
     for dx, dy in [(-0.03, -0.03), (0.03, -0.03), (-0.03, 0.03), (0.03, 0.03)]:
         bolt("bomba-agua-parafuso", (-0.30 + dx, 0.13 + dy, 0.142), 0.005, 0.014, M["zinc"], "Z", thread=False)
+        bolt("bomba-agua-parafuso-traseiro", (-0.30 + dx, 0.13 + dy, 0.062), 0.005, 0.014, M["zinc"], "Z", thread=False)
+    # flange/junta do bloco, nervuras radiais e cubo com parafusos
+    box("bomba-agua-flange-bloco", (-0.268, 0.13, 0.10), (0.008, 0.115, 0.11), M["alu_light"], 0.003)
+    cyl("bomba-agua-junta", (-0.263, 0.13, 0.10), 0.052, 0.004, M["gasket"], "X", 48, 0.0005)
+    for i in range(8):
+        a = i * 2 * math.pi / 8
+        box("bomba-agua-nervura", (-0.345, 0.13 + 0.043 * math.cos(a), 0.10 + 0.043 * math.sin(a)), (0.022, 0.007, 0.007), M["alu"], 0.0015, (a, 0, 0))
+    cyl("bomba-agua-cubo-hub", (-0.398, 0.13, 0.10), 0.020, 0.012, M["steel_dark"], "X", 36, 0.002)
+    bolt_circle("bomba-agua-polia-parafusos", (-0.404, 0.13, 0.10), 0.016, 4, 0.0038, 0.010, "X")
+    for z in (-0.024, 0.024):
+        torus("bomba-agua-canal", (-0.385, 0.13, 0.10 + z), 0.055, 0.0022, M["steel"], "X", 40, 6)
+    torus("bomba-agua-mangueira-aba", (-0.30, 0.10, 0.176), 0.019, 0.0035, M["steel"], "Z", 28, 8)
+    tube("bomba-agua-bypass", [(-0.30, 0.18, 0.13), (-0.27, 0.22, 0.14), (-0.22, 0.25, 0.12)], 0.007, M["alu"],)
     register("part.engine.water-pump", (-0.31, 0.13, 0.10), (-1.0, -0.2, 0.65), (0, 0.30, 0))
 
 
@@ -698,6 +947,26 @@ def build_intake_manifold():
         for z in [0.215, 0.285]:
             bolt("adm-parafuso", (x, 0.402, z), 0.005, 0.014, M["zinc"], "Y", thread=False)
     cyl("adm-vacuo", (0.10, 0.355, 0.295), 0.004, 0.025, M["copper"], "Z", 20, 0.0006)
+    # flanges com prisioneiros/porcas em cada corredor
+    for x in BORE_X:
+        box("adm-flange-corredor", (x, 0.282, 0.158), (0.058, 0.058, 0.007), M["alu_light"], 0.002)
+        for dy in (-0.026, 0.026):
+            stud_nut("adm-prisioneiro", (x, 0.282 + dy, 0.167), 0.0048, 0.024, axis="Z")
+    # plenum com nervuras, reforços e bocal de vácuo do servo freio
+    for x in [-0.11, -0.04, 0.04, 0.11]:
+        box("adm-plenum-nervura", (x, 0.387, 0.25), (0.014, 0.008, 0.082), M["alu_light"], 0.002)
+    box("adm-reforco-traseiro", (0, 0.348, 0.297), (0.30, 0.055, 0.008), M["alu"], 0.002)
+    cyl("adm-servo-freio", (-0.09, 0.355, 0.292), 0.008, 0.032, M["copper"], "Z", 24, 0.001)
+    tube("adm-mangueira-servo", [(-0.09, 0.355, 0.30), (-0.10, 0.38, 0.34), (-0.14, 0.42, 0.38)], 0.008, M["rubber"])
+    torus("adm-mangueira-abracadeira", (-0.092, 0.36, 0.31), 0.010, 0.0025, M["steel"], "Y", 20, 6)
+    # válvula PCV e respiro do cárter
+    cyl("adm-pcv", (0.12, 0.33, 0.24), 0.011, 0.045, M["steel_dark"], "Y", 28, 0.002)
+    tube("adm-pcv-mangueira", [(0.12, 0.31, 0.24), (0.13, 0.27, 0.22), (0.10, 0.25, 0.18)], 0.008, M["rubber"])
+    for dx in (-0.045, 0.045):
+        for z in (-0.045, 0.045):
+            cyl("adm-plenum-parafuso", (dx, 0.39, 0.25 + z), 0.005, 0.008, M["zinc"], "Y", 6, 0.001)
+    # suporte de fixação ao cabeçote
+    box("adm-suporte", (-0.16, 0.31, 0.24), (0.05, 0.012, 0.055), M["steel_dark"], 0.003, (0, 0, 0.3))
     register("part.engine.intake-manifold", (0, 0.33, 0.22), (0, 0.2, 1.1), (0, 0.48, 0.18))
 
 
@@ -720,6 +989,37 @@ def build_throttle_body():
     for x in [-0.045, 0.045]:
         for z in [0.205, 0.295]:
             bolt("tbi-parafuso", (x, 0.405, z), 0.005, 0.018, M["zinc"], "Y", thread=False)
+    # corpo escalonado com flanges, bore, borboleta e eixo visíveis
+    torus("tbi-aba-inferior", (0, 0.402, 0.25), 0.043, 0.005, M["alu_light"], "Y", 48, 10)
+    torus("tbi-aba-superior", (0, 0.468, 0.25), 0.052, 0.005, M["alu_light"], "Y", 48, 10)
+    torus("tbi-bocal-ressalto", (0, 0.482, 0.25), 0.051, 0.0035, M["alu"], "Y", 48, 8)
+    cyl("tbi-eixo-tampa", (0.0, 0.447, 0.25), 0.016, 0.012, M["steel_dark"], "Z", 24, 0.002)
+    # TPS, regulador de pressão, atuador de marcha lenta e conectores
+    box("tbi-tps", (-0.058, 0.445, 0.25), (0.028, 0.050, 0.042), M["black"], 0.005)
+    box("tbi-tps-conector", (-0.075, 0.445, 0.25), (0.014, 0.022, 0.026), M["blue"], 0.003)
+    cyl("tbi-regulador-pressao", (0.055, 0.462, 0.25), 0.021, 0.036, M["steel_dark"], "X", 32, 0.003)
+    cyl("tbi-regulador-tampa", (0.075, 0.462, 0.25), 0.016, 0.010, M["black"], "X", 28, 0.002)
+    tube("tbi-regulador-retorno", [(0.078, 0.462, 0.25), (0.105, 0.47, 0.24), (0.14, 0.44, 0.23)], 0.004, M["rubber"])
+    box("tbi-marcha-lenta", (0, 0.455, 0.205), (0.034, 0.036, 0.030), M["steel_dark"], 0.005)
+    cyl("tbi-marcha-parafuso", (0.022, 0.455, 0.205), 0.007, 0.010, M["zinc"], "X", 6, 0.001)
+    # alavanca, cames, molas e suporte do cabo
+    box("tbi-alavanca-aux", (0.02, 0.447, 0.312), (0.050, 0.008, 0.016), M["steel_dark"], 0.002, (0, 0, 0.35))
+    cyl("tbi-pino-alavanca", (0.02, 0.447, 0.312), 0.0045, 0.022, M["steel"], "Z", 20, 0.0005)
+    helix("tbi-mola-retorno", (0.0, 0.447, 0.307), 0.012, 0.004, 5, 0.0014, M["spring"], "Z")
+    box("tbi-suporte-cabo-aux", (0.04, 0.462, 0.312), (0.045, 0.022, 0.004), M["steel_dark"], 0.001)
+    # entradas/saídas de combustível, arrefecimento e vácuo com mangueiras
+    for z in (0.225, 0.275):
+        cyl("tbi-combustivel-rosca", (0.048, 0.47, z), 0.005, 0.028, M["copper"], "X", 18, 0.001)
+        torus("tbi-combustivel-anel", (0.060, 0.47, z), 0.006, 0.0015, M["steel"], "X", 16, 6)
+    for x in (-0.045, 0.045):
+        cyl("tbi-agua-bocal", (x, 0.417, 0.202), 0.0065, 0.026, M["copper"], "Z", 20, 0.001)
+        tube("tbi-agua-mangueira", [(x, 0.417, 0.212), (x * 1.2, 0.414, 0.24), (x * 1.5, 0.41, 0.27)], 0.0045, M["rubber"])
+        torus("tbi-agua-abracadeira", (x, 0.417, 0.213), 0.0065, 0.0015, M["steel"], "Z", 16, 5)
+    cyl("tbi-vacuo-bocal", (0.0, 0.447, 0.188), 0.005, 0.022, M["copper"], "Z", 18, 0.0008)
+    cyl("tbi-vacuo-capless", (0.0, 0.447, 0.178), 0.006, 0.010, M["rubber"], "Z", 18, 0.001)
+    # prisioneiro do filtro de ar e porca borboleta
+    cyl("tbi-prisioneiro-filtro", (0.0, 0.497, 0.25), 0.004, 0.030, M["steel"], "Y", 16, 0.0005)
+    cyl("tbi-porca-borboleta", (0.0, 0.513, 0.25), 0.009, 0.008, M["zinc"], "Y", 12, 0.001)
     register("part.engine.throttle-body", (0, 0.43, 0.25), (0, 0.5, 1.3), (0, 0.32, 0))
 
 
@@ -737,6 +1037,24 @@ def build_exhaust_manifold():
     for x in [-0.032, 0, 0.032]:
         bolt("esc-prisioneiro", (x, 0.18, -0.325), 0.005, 0.025, M["zinc"], "Z", thread=False)
     tube("esc-downpipe", [(0, 0.18, -0.33), (0, 0.13, -0.36), (0, 0.07, -0.36)], 0.027, M["steel_dark"])
+    # use cast-iron material on runners/collector by adding detail flanges, studs and heat riser
+    for x in BORE_X:
+        box("esc-flange-placa", (x, 0.282, -0.157), (0.058, 0.058, 0.007), M["iron"], 0.002)
+        for dy in (-0.026, 0.026):
+            stud_nut("esc-prisioneiro", (x, 0.282 + dy, -0.166), 0.0048, 0.024, axis="Z")
+        cyl("esc-junta", (x, 0.282, -0.162), 0.024, 0.003, M["gasket"], "Z", 28, 0.0005)
+    # heat riser tube along manifold to intake side
+    tube("esc-tubo-heat-riser", [(-0.18, 0.25, -0.19), (-0.22, 0.31, -0.10), (-0.25, 0.36, 0.02)], 0.008, M["iron_dark"])
+    # cast reinforcement ribs on collector and flange bolts with springs
+    for z in (-0.30, -0.26):
+        box("esc-coletor-nervura", (0, 0.18, z), (0.14, 0.012, 0.008), M["iron_dark"], 0.002)
+    for x in (-0.032, 0.0, 0.032):
+        stud_nut("esc-flange-saida-prisioneiro", (x, 0.18, -0.35), 0.005, 0.028, axis="Z")
+        helix("esc-mola-flange", (x, 0.18, -0.325), 0.0075, 0.004, 3.2, 0.0012, M["spring"], "Z")
+    # O2/lambda boss plug and heat shield tab
+    cyl("esc-boss-sonda", (0.07, 0.18, -0.27), 0.014, 0.025, M["iron"], "X", 28, 0.002)
+    cyl("esc-tampao-sonda", (0.088, 0.18, -0.27), 0.010, 0.008, M["copper"], "X", 6, 0.001)
+    box("esc-aba-escudo", (-0.05, 0.22, -0.27), (0.055, 0.012, 0.035), M["steel_dark"], 0.003)
     register("part.engine.exhaust-manifold", (0, 0.24, -0.22), (0, 0.2, -1.1), (0, 0.48, -0.2))
 
 
@@ -747,6 +1065,16 @@ def build_engine_mount():
     bolt("coxim-parafuso", (0.18, -0.05, -0.23), 0.009, 0.045, M["zinc"], "Z", thread=False)
     for x in [0.15, 0.21]:
         bolt("coxim-fixacao", (x, -0.02, -0.17), 0.007, 0.022, M["zinc"], "Y", thread=False)
+    # braço estampado, furo de alívio, nervuras e arruelas
+    box("coxim-braco-superior", (0.18, -0.018, -0.165), (0.16, 0.016, 0.070), M["steel_dark"], 0.004)
+    cyl("coxim-alivio", (0.18, -0.018, -0.165), 0.020, 0.004, M["black"], "Z", 28, 0)
+    for x in (0.13, 0.23):
+        box("coxim-aba", (x, -0.05, -0.165), (0.014, 0.09, 0.055), M["steel_dark"], 0.004)
+        bolt("coxim-aba-parafuso", (x, -0.03, -0.135), 0.006, 0.018, M["zinc"], "Y")
+    torus("coxim-arruela-grande", (0.18, -0.05, -0.238), 0.016, 0.003, M["steel"], "Z", 28, 8)
+    for i in range(8):
+        a = i * 2 * math.pi / 8
+        box("coxim-borracha-nervura", (0.18 + 0.031 * math.cos(a), -0.05 + 0.031 * math.sin(a), -0.195), (0.006, 0.006, 0.050), M["rubber"], 0.001, (0, 0, a))
     register("part.engine.engine-mount", (0.18, -0.05, -0.195), (0.4, -0.6, -0.85), (0, 0.28, 0))
 
 
@@ -763,6 +1091,15 @@ def build_flywheel():
         a = i * 2 * math.pi / 5 + 0.3
         cyl("volante-furo-balanceamento", (0.332, 0.035 + 0.098 * math.cos(a), 0.098 * math.sin(a)), 0.006, 0.002, M["black"], "X", 20, 0)
     box("volante-marca", (0.334, 0.035 + 0.115, 0), (0.002, 0.008, 0.003), M["copper"], 0.0003)
+    # usinagem da pista de atrito (anéis concêntricos), passo do anel e pinos
+    for r in (0.060, 0.078, 0.096, 0.110):
+        torus("volante-pista-usinada", (0.3335, 0.035, 0), r, 0.0012, M["steel_dark"], "X", 64, 6)
+    torus("volante-aba-externa", (0.315, 0.035, 0), 0.126, 0.003, M["steel_dark"], "X", 64, 8)
+    for i in range(10):
+        a = i * 2 * math.pi / 10 + 0.1
+        cyl("volante-furo-pequeno", (0.332, 0.035 + 0.083 * math.cos(a), 0.083 * math.sin(a)), 0.0035, 0.002, M["black"], "X", 16, 0)
+    for a in (0.2, 2.3):
+        cyl("volante-pino", (0.333, 0.035 + 0.124 * math.cos(a), 0.124 * math.sin(a)), 0.005, 0.005, M["steel"], "X", 18, 0.001)
     register("part.engine.flywheel", (0.315, 0.035, 0), (1.25, 0.1, 0), (0, 0.5, 0))
 
 
@@ -887,7 +1224,7 @@ cam.rotation_euler = (Vector((0, 0, 0.18)) - cam.location).to_track_quat("-Z", "
 
 for p in PARTS:
     part_objects[p["id"]].location = Vector(p["origin"]) * U
-scene.render.filepath = str(OUT / "ap1600-assembled.png")
+scene.render.filepath = "/tmp/opencode/ap1600-assembled.png"
 bpy.ops.render.render(write_still=True)
 
 for p in PARTS:
@@ -895,6 +1232,6 @@ for p in PARTS:
 cam_data.ortho_scale = 4.4
 cam.location = (-2.5, -2.8, 1.7)
 cam.rotation_euler = (Vector((0, 0, 0.28)) - cam.location).to_track_quat("-Z", "Y").to_euler()
-scene.render.filepath = str(OUT / "ap1600-exploded.png")
+scene.render.filepath = "/tmp/opencode/ap1600-exploded.png"
 bpy.ops.render.render(write_still=True)
 print("[AP1600] previews renderizados", flush=True)

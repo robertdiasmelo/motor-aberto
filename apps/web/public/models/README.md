@@ -7,9 +7,9 @@
 - **Alterações no Motor Aberto:** conversão para GLB com texturas recuperadas, dimensões normalizadas para 3,807 m, pintura externa trocada para vermelho com clearcoat, rodas/calotas em preto, separação entre carroceria e rodas para raio-X/seleção, compressão Meshopt via `gltfpack`.
 - **Observação:** o asset representa um Gol G2 de duas portas usado como referência visual; medidas técnicas e informações mecânicas continuam vindo do catálogo/manuais do projeto, não do modelo de terceiros.
 
-## `ap1600.glb` (e `apps/web/src/viewer/ap1600-manifest.json`)
+## `ap1600.glb` (2,4 MB, ~627 mil triângulos; manifesto em `apps/web/src/viewer/ap1600-manifest.json`)
 
-Gerados pelo script próprio [`tools/blender/build_ap1600.py`](../../../tools/blender/build_ap1600.py) (Blender 4.3 headless), com 25 nós nomeados pelo `partId`, materiais PBR e compressão Meshopt. O conteúdo é original do Motor Aberto (CC BY-SA 4.0). Para regenerar:
+Gerados pelo script próprio [`tools/blender/build_ap1600.py`](../../../tools/blender/build_ap1600.py) (Blender 4.3 headless), com 25 nós nomeados pelo `partId`, materiais PBR e compressão Meshopt. Inclui bloco com nervuras/fundidos/plugues, cabeçote 8V com flanges, prisioneiros e velas completas, tampa de válvulas com inscrição “AP 1600” em relevo, corpo de borboleta CFI com TPS/regulador/atuador/mangueiras, coletores com flanges e prisioneiros, correia e polias com furações, filtro com frisos, bomba d’água com cubo/parafusos, virabrequim/pistões/bielas com detalhes usinados e volante com pista de atrito. O conteúdo é original do Motor Aberto (CC BY-SA 4.0). Para regenerar:
 
 ```bash
 blender --background --factory-startup --python tools/blender/build_ap1600.py

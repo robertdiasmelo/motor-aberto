@@ -64,7 +64,7 @@ export function prepareEngineModel(source: Object3D): Map<string, EnginePartMode
         clone.name = `${sourceMaterial.name || "material"}-${partId}`;
         const standard = clone as Material & { envMapIntensity?: number };
         if (standard.envMapIntensity !== undefined) {
-          standard.envMapIntensity = 1.65;
+          standard.envMapIntensity = 1.85;
         }
         materialClones.set(sourceMaterial, clone);
         materials.push(clone);

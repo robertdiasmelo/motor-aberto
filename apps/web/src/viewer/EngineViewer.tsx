@@ -73,7 +73,7 @@ type SceneCameraConfig = {
 const SCENE_CAMERAS: Record<ViewerScene, SceneCameraConfig> = {
   system: {
     positions: {
-      threeQuarter: [2.6, 1.8, 2.7],
+      threeQuarter: [-2.55, 1.75, 2.95],
       front: [-3.4, 1.1, 0.01],
       side: [0.01, 1.1, 3.8],
       top: [0.01, 4.2, 0.01],
