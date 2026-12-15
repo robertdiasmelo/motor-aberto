@@ -20,7 +20,11 @@
       "slug": "bloco",
       "description": "Estrutura principal de ferro fundido que abriga cilindros, virabrequim e mancais.",
       "order": 1,
-      "explode": { "x": 0, "y": 0, "z": 0 }
+      "explode": {
+        "x": 0,
+        "y": 0,
+        "z": 0
+      }
     },
     {
       "id": "asm.engine.crankcase",
@@ -29,7 +33,11 @@
       "slug": "carter",
       "description": "Reservatório de óleo e proteção inferior do motor.",
       "order": 1,
-      "explode": { "x": 0, "y": -1.2, "z": 0 }
+      "explode": {
+        "x": 0,
+        "y": -1.2,
+        "z": 0
+      }
     },
     {
       "id": "asm.engine.lubrication",
@@ -38,7 +46,11 @@
       "slug": "lubrificacao",
       "description": "Bomba, filtro e vareta de óleo.",
       "order": 2,
-      "explode": { "x": 0.9, "y": -0.4, "z": 0 }
+      "explode": {
+        "x": 0.9,
+        "y": -0.4,
+        "z": 0
+      }
     },
     {
       "id": "asm.engine.flywheel",
@@ -47,7 +59,11 @@
       "slug": "volante",
       "description": "Volante e região de acoplamento com a embreagem.",
       "order": 3,
-      "explode": { "x": 0.8, "y": 0, "z": 0 }
+      "explode": {
+        "x": 0.8,
+        "y": 0,
+        "z": 0
+      }
     },
     {
       "id": "asm.engine.cylinder-head",
@@ -56,7 +72,11 @@
       "slug": "cabecote",
       "description": "Câmaras de combustão, válvulas, comando e dutos de admissão e escape.",
       "order": 2,
-      "explode": { "x": 0, "y": 0.9, "z": 0 }
+      "explode": {
+        "x": 0,
+        "y": 0.9,
+        "z": 0
+      }
     },
     {
       "id": "asm.engine.valve-cover",
@@ -65,7 +85,11 @@
       "slug": "tampa-de-valvulas",
       "description": "Cobertura superior do cabeçote e vedação de óleo.",
       "order": 1,
-      "explode": { "x": 0, "y": 1.6, "z": 0 }
+      "explode": {
+        "x": 0,
+        "y": 1.6,
+        "z": 0
+      }
     },
     {
       "id": "asm.engine.timing",
@@ -74,7 +98,11 @@
       "slug": "sincronizacao",
       "description": "Correia dentada, tensor e polias que sincronizam virabrequim e comando.",
       "order": 3,
-      "explode": { "x": -0.9, "y": 0.2, "z": 0 }
+      "explode": {
+        "x": -0.9,
+        "y": 0.2,
+        "z": 0
+      }
     },
     {
       "id": "asm.engine.intake",
@@ -83,7 +111,11 @@
       "slug": "admissao",
       "description": "Coletor de admissão e corpo de borboleta monoponto.",
       "order": 4,
-      "explode": { "x": 0, "y": 0.3, "z": 1.0 }
+      "explode": {
+        "x": 0,
+        "y": 0.3,
+        "z": 1.0
+      }
     },
     {
       "id": "asm.engine.exhaust",
@@ -92,7 +124,11 @@
       "slug": "escape",
       "description": "Coletor de escape e saída dos gases.",
       "order": 5,
-      "explode": { "x": 0, "y": 0.2, "z": -1.0 }
+      "explode": {
+        "x": 0,
+        "y": 0.2,
+        "z": -1.0
+      }
     },
     {
       "id": "asm.engine.auxiliaries",
@@ -101,7 +137,11 @@
       "slug": "auxiliares",
       "description": "Bomba d'água e acessórios acionados pelo motor.",
       "order": 6,
-      "explode": { "x": 1.1, "y": 0.1, "z": 0 }
+      "explode": {
+        "x": 1.1,
+        "y": 0.1,
+        "z": 0
+      }
     },
     {
       "id": "asm.engine.mounts",
@@ -110,7 +150,312 @@
       "slug": "fixacao",
       "description": "Coxins que fixam o motor à carroceria.",
       "order": 7,
-      "explode": { "x": 0, "y": -0.6, "z": 0 }
+      "explode": {
+        "x": 0,
+        "y": -0.6,
+        "z": 0
+      }
+    }
+  ],
+  "occurrences": [
+    {
+      "id": "occ.engine.block",
+      "assemblyId": "asm.engine.block",
+      "partId": "part.engine.block",
+      "quantity": 1
+    },
+    {
+      "id": "occ.engine.crankcase",
+      "assemblyId": "asm.engine.crankcase",
+      "partId": "part.engine.crankcase",
+      "quantity": 1
+    },
+    {
+      "id": "occ.engine.crankcase-plug",
+      "assemblyId": "asm.engine.crankcase",
+      "partId": "part.engine.crankcase-plug",
+      "quantity": 1
+    },
+    {
+      "id": "occ.engine.crankcase-gasket",
+      "assemblyId": "asm.engine.crankcase",
+      "partId": "part.engine.crankcase-gasket",
+      "quantity": 1
+    },
+    {
+      "id": "occ.engine.cylinder-head",
+      "assemblyId": "asm.engine.cylinder-head",
+      "partId": "part.engine.cylinder-head",
+      "quantity": 1
+    },
+    {
+      "id": "occ.engine.head-gasket",
+      "assemblyId": "asm.engine.cylinder-head",
+      "partId": "part.engine.head-gasket",
+      "quantity": 1
+    },
+    {
+      "id": "occ.engine.head-bolts",
+      "assemblyId": "asm.engine.cylinder-head",
+      "partId": "part.engine.head-bolts",
+      "quantity": 10
+    },
+    {
+      "id": "occ.engine.valve-cover",
+      "assemblyId": "asm.engine.valve-cover",
+      "partId": "part.engine.valve-cover",
+      "quantity": 1
+    },
+    {
+      "id": "occ.engine.valve-cover-gasket",
+      "assemblyId": "asm.engine.valve-cover",
+      "partId": "part.engine.valve-cover-gasket",
+      "quantity": 1
+    },
+    {
+      "id": "occ.engine.camshaft",
+      "assemblyId": "asm.engine.cylinder-head",
+      "partId": "part.engine.camshaft",
+      "quantity": 1
+    },
+    {
+      "id": "occ.engine.valves",
+      "assemblyId": "asm.engine.cylinder-head",
+      "partId": "part.engine.valves",
+      "quantity": 8
+    },
+    {
+      "id": "occ.engine.timing-belt",
+      "assemblyId": "asm.engine.timing",
+      "partId": "part.engine.timing-belt",
+      "quantity": 1
+    },
+    {
+      "id": "occ.engine.timing-tensioner",
+      "assemblyId": "asm.engine.timing",
+      "partId": "part.engine.timing-tensioner",
+      "quantity": 1
+    },
+    {
+      "id": "occ.engine.crankshaft",
+      "assemblyId": "asm.engine.block",
+      "partId": "part.engine.crankshaft",
+      "quantity": 1
+    },
+    {
+      "id": "occ.engine.piston",
+      "assemblyId": "asm.engine.block",
+      "partId": "part.engine.piston",
+      "quantity": 4
+    },
+    {
+      "id": "occ.engine.connecting-rod",
+      "assemblyId": "asm.engine.block",
+      "partId": "part.engine.connecting-rod",
+      "quantity": 4
+    },
+    {
+      "id": "occ.engine.oil-pump",
+      "assemblyId": "asm.engine.lubrication",
+      "partId": "part.engine.oil-pump",
+      "quantity": 1
+    },
+    {
+      "id": "occ.engine.oil-filter",
+      "assemblyId": "asm.engine.lubrication",
+      "partId": "part.engine.oil-filter",
+      "quantity": 1
+    },
+    {
+      "id": "occ.engine.dipstick",
+      "assemblyId": "asm.engine.lubrication",
+      "partId": "part.engine.dipstick",
+      "quantity": 1
+    },
+    {
+      "id": "occ.engine.water-pump",
+      "assemblyId": "asm.engine.auxiliaries",
+      "partId": "part.engine.water-pump",
+      "quantity": 1
+    },
+    {
+      "id": "occ.engine.intake-manifold",
+      "assemblyId": "asm.engine.intake",
+      "partId": "part.engine.intake-manifold",
+      "quantity": 1
+    },
+    {
+      "id": "occ.engine.throttle-body",
+      "assemblyId": "asm.engine.intake",
+      "partId": "part.engine.throttle-body",
+      "quantity": 1
+    },
+    {
+      "id": "occ.engine.exhaust-manifold",
+      "assemblyId": "asm.engine.exhaust",
+      "partId": "part.engine.exhaust-manifold",
+      "quantity": 1
+    },
+    {
+      "id": "occ.engine.engine-mount",
+      "assemblyId": "asm.engine.mounts",
+      "partId": "part.engine.engine-mount",
+      "quantity": 1
+    },
+    {
+      "id": "occ.engine.flywheel",
+      "assemblyId": "asm.engine.flywheel",
+      "partId": "part.engine.flywheel",
+      "quantity": 1
+    }
+  ],
+  "relations": [
+    {
+      "id": "rel.engine.head-gasket.seals",
+      "type": "sealsBetween",
+      "from": "occ.engine.head-gasket",
+      "to": ["occ.engine.block", "occ.engine.cylinder-head"],
+      "description": "Veda a união entre o bloco e o cabeçote."
+    },
+    {
+      "id": "rel.engine.head-bolts.fastens",
+      "type": "fastens",
+      "from": "occ.engine.head-bolts",
+      "to": ["occ.engine.cylinder-head", "occ.engine.head-gasket", "occ.engine.block"],
+      "description": "Prendem o cabeçote ao bloco e comprimem a junta do cabeçote."
+    },
+    {
+      "id": "rel.engine.valve-cover-gasket.seals",
+      "type": "sealsBetween",
+      "from": "occ.engine.valve-cover-gasket",
+      "to": ["occ.engine.valve-cover", "occ.engine.cylinder-head"],
+      "description": "Veda a tampa de válvulas contra o cabeçote."
+    },
+    {
+      "id": "rel.engine.camshaft.mates",
+      "type": "matesWith",
+      "from": "occ.engine.camshaft",
+      "to": ["occ.engine.cylinder-head"],
+      "description": "Gira apoiado no cabeçote e aciona as válvulas."
+    },
+    {
+      "id": "rel.engine.valves.mates",
+      "type": "matesWith",
+      "from": "occ.engine.valves",
+      "to": ["occ.engine.cylinder-head", "occ.engine.camshaft"],
+      "description": "Assentam no cabeçote e são abertas pelo comando."
+    },
+    {
+      "id": "rel.engine.crankcase-gasket.seals",
+      "type": "sealsBetween",
+      "from": "occ.engine.crankcase-gasket",
+      "to": ["occ.engine.block", "occ.engine.crankcase"],
+      "description": "Veda a união do cárter com o bloco."
+    },
+    {
+      "id": "rel.engine.crankcase-plug.mates",
+      "type": "matesWith",
+      "from": "occ.engine.crankcase-plug",
+      "to": ["occ.engine.crankcase"],
+      "description": "Rosqueia no furo de dreno do cárter."
+    },
+    {
+      "id": "rel.engine.timing-belt.connects",
+      "type": "connectsMechanical",
+      "from": "occ.engine.timing-belt",
+      "to": ["occ.engine.crankshaft", "occ.engine.camshaft"],
+      "description": "Sincroniza a rotação do virabrequim com o comando."
+    },
+    {
+      "id": "rel.engine.timing-tensioner.mates",
+      "type": "matesWith",
+      "from": "occ.engine.timing-tensioner",
+      "to": ["occ.engine.timing-belt"],
+      "description": "Mantém a tensão da correia dentada."
+    },
+    {
+      "id": "rel.engine.piston.mates",
+      "type": "matesWith",
+      "from": "occ.engine.piston",
+      "to": ["occ.engine.connecting-rod", "occ.engine.block"],
+      "description": "Desliza no cilindro e recebe a biela."
+    },
+    {
+      "id": "rel.engine.connecting-rod.mates",
+      "type": "matesWith",
+      "from": "occ.engine.connecting-rod",
+      "to": ["occ.engine.piston", "occ.engine.crankshaft"],
+      "description": "Liga o pistão ao moente do virabrequim."
+    },
+    {
+      "id": "rel.engine.crankshaft.mates",
+      "type": "matesWith",
+      "from": "occ.engine.crankshaft",
+      "to": ["occ.engine.block"],
+      "description": "Gira nos mancais do bloco."
+    },
+    {
+      "id": "rel.engine.oil-filter.mates",
+      "type": "matesWith",
+      "from": "occ.engine.oil-filter",
+      "to": ["occ.engine.block"],
+      "description": "Rosqueia no bloco e filtra o óleo antes de retornar aos mancais."
+    },
+    {
+      "id": "rel.engine.oil-pump.mates",
+      "type": "matesWith",
+      "from": "occ.engine.oil-pump",
+      "to": ["occ.engine.block", "occ.engine.crankcase"],
+      "description": "Recolhe o óleo do cárter e envia pelas galerias do bloco."
+    },
+    {
+      "id": "rel.engine.dipstick.mates",
+      "type": "matesWith",
+      "from": "occ.engine.dipstick",
+      "to": ["occ.engine.block", "occ.engine.crankcase"],
+      "description": "Entra pelo bloco até o cárter para conferir o nível de óleo."
+    },
+    {
+      "id": "rel.engine.water-pump.connects-fluid",
+      "type": "connectsFluid",
+      "from": "occ.engine.water-pump",
+      "to": ["occ.engine.block", "occ.engine.cylinder-head"],
+      "description": "Circula o líquido de arrefecimento pelo bloco e pelo cabeçote."
+    },
+    {
+      "id": "rel.engine.intake-manifold.mates",
+      "type": "matesWith",
+      "from": "occ.engine.intake-manifold",
+      "to": ["occ.engine.cylinder-head", "occ.engine.throttle-body"],
+      "description": "Leva o ar admitido do corpo de borboleta até os dutos do cabeçote."
+    },
+    {
+      "id": "rel.engine.throttle-body.mates",
+      "type": "matesWith",
+      "from": "occ.engine.throttle-body",
+      "to": ["occ.engine.intake-manifold"],
+      "description": "Controla a entrada de ar e mistura o combustível no sistema CFI/TBI."
+    },
+    {
+      "id": "rel.engine.exhaust-manifold.mates",
+      "type": "matesWith",
+      "from": "occ.engine.exhaust-manifold",
+      "to": ["occ.engine.cylinder-head"],
+      "description": "Recolhe os gases de escape dos dutos do cabeçote."
+    },
+    {
+      "id": "rel.engine.flywheel.mates",
+      "type": "matesWith",
+      "from": "occ.engine.flywheel",
+      "to": ["occ.engine.crankshaft"],
+      "description": "Fixa-se ao virabrequim e leva o giro à embreagem."
+    },
+    {
+      "id": "rel.engine.engine-mount.mates",
+      "type": "matesWith",
+      "from": "occ.engine.engine-mount",
+      "to": ["occ.engine.block"],
+      "description": "Fixa o motor à carroceria e absorve vibrações."
     }
   ]
 }

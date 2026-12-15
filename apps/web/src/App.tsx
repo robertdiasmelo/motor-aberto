@@ -1,8 +1,8 @@
-import type { Assembly, Confidence, Part, Source } from "@motor-aberto/schema";
+import type { Assembly, Confidence, Part, PartKind, Source } from "@motor-aberto/schema";
 import type { ReactNode } from "react";
 import { useEffect, useMemo, useState } from "react";
 import { Icon, type IconName } from "./components/Icon";
-import { catalog, collectDescendantIds } from "./content";
+import { catalog, collectDescendantIds, getPartConnections, type PartConnection } from "./content";
 import ProceduresView from "./procedures/ProceduresView";
 import QuizView from "./quiz/QuizView";
 import { normalizeSearch } from "./search";
@@ -24,6 +24,48 @@ const CONFIDENCE_LABELS: Record<Confidence, string> = {
   low: "confiança baixa",
   medium: "confiança média",
   high: "confiança alta",
+};
+
+const KIND_LABELS: Record<PartKind, string> = {
+  structural: "estrutural",
+  fastener: "fixador",
+  seal: "vedação",
+  gasket: "junta",
+  bearing: "rolamento",
+  bushing: "bucha",
+  rotating: "móvel",
+  valve: "válvula",
+  spring: "mola",
+  belt: "correia",
+  pulley: "polia",
+  pump: "bomba",
+  filter: "filtro",
+  hose: "mangueira",
+  pipe: "tubulação",
+  electrical: "elétrico",
+  sensor: "sensor",
+  actuator: "atuador",
+  bracket: "suporte",
+  mount: "coxim",
+  other: "outro",
+};
+
+const RELATION_SOURCE_LABELS: Record<PartConnection["type"], string> = {
+  fastens: "Fixa",
+  sealsBetween: "Veda",
+  matesWith: "Encaixa em",
+  connectsFluid: "Conduz fluido para",
+  connectsElectrical: "Conecta eletricamente",
+  connectsMechanical: "Transmite movimento para",
+};
+
+const RELATION_TARGET_LABELS: Record<PartConnection["type"], string> = {
+  fastens: "Fixado por",
+  sealsBetween: "Vedado por",
+  matesWith: "Encaixa com",
+  connectsFluid: "Recebe fluido de",
+  connectsElectrical: "Conectado a",
+  connectsMechanical: "Recebe movimento de",
 };
 
 const VIEW_TABS: Array<{ id: ViewMode; label: string; icon: IconName }> = [
@@ -103,6 +145,9 @@ function PartDetail({
   const assembly = catalog.assemblyById.get(part.assemblyId);
   const view = PART_VIEW_BY_ID.get(part.id);
   const has3D = view !== undefined;
+  const occurrences = catalog.occurrencesByPartId.get(part.id) ?? [];
+  const occurrence = occurrences[0];
+  const connections = getPartConnections(part.id);
   const partSources = part.sources
     .map((sourceId) => catalog.sourceById.get(sourceId))
     .filter((source): source is Source => source !== undefined);
@@ -130,6 +175,12 @@ function PartDetail({
         <ReviewBadge status={part.review.status} />
         <ConfidenceBadge confidence={part.confidence} />
         {part.difficulty ? <span className="badge">nível {part.difficulty}/5</span> : null}
+        {part.kind !== "other" ? (
+          <span className="badge badge--kind">{KIND_LABELS[part.kind]}</span>
+        ) : null}
+        {occurrence && occurrence.quantity > 1 ? (
+          <span className="badge badge--info">{occurrence.quantity} unidades</span>
+        ) : null}
         {has3D ? <span className="badge badge--info">3D ilustrativo</span> : null}
       </div>
 
@@ -143,6 +194,28 @@ function PartDetail({
       <DetailSection title="Para que serve">
         <p>{part.function}</p>
       </DetailSection>
+
+      {connections.length > 0 ? (
+        <DetailSection title="Encaixes e conexões">
+          <ul className="detail__connections" data-testid="part-connections">
+            {connections.map((connection) => (
+              <li key={connection.id}>
+                <span className="detail__relation-label">
+                  {connection.direction === "from"
+                    ? RELATION_SOURCE_LABELS[connection.type]
+                    : RELATION_TARGET_LABELS[connection.type]}
+                </span>
+                <span>
+                  {connection.otherNames.length > 0
+                    ? connection.otherNames.join(" · ")
+                    : "Peça ainda não identificada"}
+                </span>
+                {connection.description ? <small>{connection.description}</small> : null}
+              </li>
+            ))}
+          </ul>
+        </DetailSection>
+      ) : null}
 
       {part.material ? (
         <DetailSection title="Material">

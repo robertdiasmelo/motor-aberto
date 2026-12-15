@@ -16,6 +16,40 @@ describe("conteúdo do Gol 1995", () => {
     expect(bundle.systems[0]?.assemblies).toHaveLength(12);
     expect(bundle.parts).toHaveLength(25);
     expect(bundle.procedures).toHaveLength(3);
+    expect(bundle.systems[0]?.occurrences).toHaveLength(25);
+    expect(bundle.systems[0]?.relations).toHaveLength(21);
+    expect(bundle.parts.every((part) => part.kind !== undefined)).toBe(true);
+  });
+
+  it("tem ocorrências com quantidade e relações mecânicas válidas", async () => {
+    const bundle = await loadBundle("gol-1995-cli-16");
+    const system = bundle.systems[0];
+    const headBolts = system?.occurrences.find(
+      (occurrence) => occurrence.partId === "part.engine.head-bolts",
+    );
+    const headGasket = system?.relations.find(
+      (relation) => relation.id === "rel.engine.head-gasket.seals",
+    );
+
+    expect(headBolts?.quantity).toBe(10);
+    expect(headGasket).toMatchObject({
+      type: "sealsBetween",
+      from: "occ.engine.head-gasket",
+      to: ["occ.engine.block", "occ.engine.cylinder-head"],
+    });
+  });
+
+  it("falha quando uma relação aponta para ocorrência inexistente", async () => {
+    const bundle = await loadBundle("gol-1995-cli-16");
+    const broken = structuredClone(bundle);
+    const relation = broken.systems[0]?.relations[0];
+    if (!relation) {
+      throw new Error("Relação de teste não encontrada.");
+    }
+    relation.from = "occ.missing";
+
+    const report = validateBundle(broken);
+    expect(report.errors.join("\n")).toContain('origem inexistente "occ.missing"');
   });
 
   it("não tem erros de validação", async () => {

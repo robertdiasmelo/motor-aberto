@@ -8,11 +8,36 @@ import {
   SourceSchema,
 } from "./common.js";
 
+export const PartKindSchema = z.enum([
+  "structural",
+  "fastener",
+  "seal",
+  "gasket",
+  "bearing",
+  "bushing",
+  "rotating",
+  "valve",
+  "spring",
+  "belt",
+  "pulley",
+  "pump",
+  "filter",
+  "hose",
+  "pipe",
+  "electrical",
+  "sensor",
+  "actuator",
+  "bracket",
+  "mount",
+  "other",
+]);
+
 export const PartSchema = z
   .object({
     id: IdSchema,
     systemId: IdSchema,
     assemblyId: IdSchema,
+    kind: PartKindSchema.default("other"),
     name: z.string().min(1),
     slug: SlugSchema,
     aliases: z.array(z.string().min(1)).default([]),
@@ -35,3 +60,4 @@ export const PartSchema = z
 export const PartListSchema = z.array(PartSchema).min(1);
 
 export type Part = z.infer<typeof PartSchema>;
+export type PartKind = z.infer<typeof PartKindSchema>;

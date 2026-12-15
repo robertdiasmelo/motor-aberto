@@ -30,7 +30,8 @@
     },
     "confidence": "medium",
     "tags": ["bloco", "estrutura"],
-    "oemNumbers": ["027 103 011 12"]
+    "oemNumbers": ["027 103 011 12"],
+    "kind": "structural"
   },
   {
     "id": "part.engine.crankcase",
@@ -64,7 +65,8 @@
     },
     "confidence": "medium",
     "tags": ["lubrificação", "bloco"],
-    "oemNumbers": ["048 103 601 1"]
+    "oemNumbers": ["048 103 601 1"],
+    "kind": "structural"
   },
   {
     "id": "part.engine.crankcase-plug",
@@ -98,7 +100,8 @@
     },
     "confidence": "high",
     "tags": ["lubrificação", "cárter"],
-    "oemNumbers": ["N 908 560 01"]
+    "oemNumbers": ["N 908 560 01"],
+    "kind": "fastener"
   },
   {
     "id": "part.engine.crankcase-gasket",
@@ -130,7 +133,8 @@
     },
     "confidence": "medium",
     "tags": ["lubrificação", "vedação"],
-    "oemNumbers": ["026 103 609 2", "041 103 609"]
+    "oemNumbers": ["026 103 609 2", "041 103 609"],
+    "kind": "gasket"
   },
   {
     "id": "part.engine.cylinder-head",
@@ -164,7 +168,8 @@
     },
     "confidence": "medium",
     "tags": ["cabeçote", "estrutura"],
-    "oemNumbers": ["026 103 351 10"]
+    "oemNumbers": ["026 103 351 10"],
+    "kind": "structural"
   },
   {
     "id": "part.engine.head-gasket",
@@ -196,7 +201,8 @@
     },
     "confidence": "high",
     "tags": ["cabeçote", "vedação"],
-    "oemNumbers": ["050 103 383 A", "026 103 383 3"]
+    "oemNumbers": ["050 103 383 A", "026 103 383 3"],
+    "kind": "gasket"
   },
   {
     "id": "part.engine.head-bolts",
@@ -229,7 +235,8 @@
     },
     "confidence": "high",
     "tags": ["cabeçote", "fixação"],
-    "oemNumbers": ["049 103 385 A", "049 103 385 3"]
+    "oemNumbers": ["049 103 385 A", "049 103 385 3"],
+    "kind": "fastener"
   },
   {
     "id": "part.engine.valve-cover",
@@ -264,7 +271,8 @@
     },
     "confidence": "medium",
     "tags": ["cabeçote", "vedação"],
-    "oemNumbers": ["026 103 469 26"]
+    "oemNumbers": ["026 103 469 26"],
+    "kind": "structural"
   },
   {
     "id": "part.engine.valve-cover-gasket",
@@ -298,7 +306,8 @@
     },
     "confidence": "medium",
     "tags": ["cabeçote", "vedação"],
-    "oemNumbers": ["026 103 483 1", "026 103 483 2"]
+    "oemNumbers": ["026 103 483 1", "026 103 483 2"],
+    "kind": "gasket"
   },
   {
     "id": "part.engine.camshaft",
@@ -334,7 +343,8 @@
     },
     "confidence": "medium",
     "tags": ["cabeçote", "distribuição"],
-    "oemNumbers": ["026 109 101 12"]
+    "oemNumbers": ["026 109 101 12"],
+    "kind": "rotating"
   },
   {
     "id": "part.engine.valves",
@@ -370,7 +380,8 @@
     },
     "confidence": "medium",
     "tags": ["cabeçote", "distribuição"],
-    "oemNumbers": ["035 109 601 G", "026 109 611 A"]
+    "oemNumbers": ["035 109 601 G", "026 109 611 A"],
+    "kind": "valve"
   },
   {
     "id": "part.engine.timing-belt",
@@ -405,7 +416,8 @@
     },
     "confidence": "medium",
     "tags": ["distribuição", "manutenção"],
-    "oemNumbers": ["026 109 119 C", "056 109 119 A"]
+    "oemNumbers": ["026 109 119 C", "056 109 119 A"],
+    "kind": "belt"
   },
   {
     "id": "part.engine.timing-tensioner",
@@ -439,7 +451,8 @@
     },
     "confidence": "high",
     "tags": ["distribuição", "manutenção"],
-    "oemNumbers": ["026 109 243 E"]
+    "oemNumbers": ["026 109 243 E"],
+    "kind": "pulley"
   },
   {
     "id": "part.engine.crankshaft",
@@ -474,7 +487,8 @@
     },
     "confidence": "medium",
     "tags": ["internos", "bloco"],
-    "oemNumbers": ["026 105 101 3"]
+    "oemNumbers": ["026 105 101 3"],
+    "kind": "rotating"
   },
   {
     "id": "part.engine.piston",
@@ -508,7 +522,8 @@
     },
     "confidence": "medium",
     "tags": ["internos", "bloco"],
-    "oemNumbers": ["026 107 103 12"]
+    "oemNumbers": ["026 107 103 12"],
+    "kind": "rotating"
   },
   {
     "id": "part.engine.connecting-rod",
@@ -541,7 +556,8 @@
     },
     "confidence": "medium",
     "tags": ["internos", "bloco"],
-    "oemNumbers": ["026 105 401 B"]
+    "oemNumbers": ["026 105 401 B"],
+    "kind": "rotating"
   },
   {
     "id": "part.engine.oil-pump",
@@ -575,7 +591,8 @@
     },
     "confidence": "medium",
     "tags": ["lubrificação"],
-    "oemNumbers": ["026 115 105 A"]
+    "oemNumbers": ["026 115 105 A"],
+    "kind": "pump"
   },
   {
     "id": "part.engine.oil-filter",
@@ -611,7 +628,8 @@
     },
     "confidence": "medium",
     "tags": ["lubrificação", "manutenção"],
-    "oemNumbers": ["026 115 561 3"]
+    "oemNumbers": ["026 115 561 3"],
+    "kind": "filter"
   },
   {
     "id": "part.engine.dipstick",
@@ -642,7 +660,8 @@
     },
     "confidence": "medium",
     "tags": ["lubrificação", "inspeção"],
-    "oemNumbers": ["026 115 611 4"]
+    "oemNumbers": ["026 115 611 4"],
+    "kind": "other"
   },
   {
     "id": "part.engine.water-pump",
@@ -679,7 +698,8 @@
     },
     "confidence": "medium",
     "tags": ["arrefecimento", "auxiliares"],
-    "oemNumbers": ["026 121 035", "026 121 005 Q"]
+    "oemNumbers": ["026 121 035", "026 121 005 Q"],
+    "kind": "pump"
   },
   {
     "id": "part.engine.intake-manifold",
@@ -711,7 +731,8 @@
     },
     "confidence": "medium",
     "tags": ["admissão"],
-    "oemNumbers": ["026 129 711 16"]
+    "oemNumbers": ["026 129 711 16"],
+    "kind": "pipe"
   },
   {
     "id": "part.engine.throttle-body",
@@ -742,7 +763,8 @@
     },
     "confidence": "medium",
     "tags": ["alimentação", "admissão"],
-    "oemNumbers": ["026 133 063 43", "026 198 065 2", "026 133 065 5"]
+    "oemNumbers": ["026 133 063 43", "026 198 065 2", "026 133 065 5"],
+    "kind": "actuator"
   },
   {
     "id": "part.engine.exhaust-manifold",
@@ -774,7 +796,8 @@
     },
     "confidence": "medium",
     "tags": ["escape"],
-    "oemNumbers": ["026 129 587 13", "026 129 587 16"]
+    "oemNumbers": ["026 129 587 13", "026 129 587 16"],
+    "kind": "pipe"
   },
   {
     "id": "part.engine.engine-mount",
@@ -806,7 +829,8 @@
     },
     "confidence": "medium",
     "tags": ["fixação", "vibração"],
-    "oemNumbers": ["377 199 381 E", "377 199 382 E"]
+    "oemNumbers": ["377 199 381 E", "377 199 382 E"],
+    "kind": "mount"
   },
   {
     "id": "part.engine.flywheel",
@@ -839,6 +863,7 @@
     },
     "confidence": "medium",
     "tags": ["transmissão", "embreagem"],
-    "oemNumbers": ["026 105 269 E"]
+    "oemNumbers": ["026 105 269 E"],
+    "kind": "rotating"
   }
 ]

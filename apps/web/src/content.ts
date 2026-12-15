@@ -1,4 +1,4 @@
-import type { Assembly, Source } from "@motor-aberto/schema";
+import type { Assembly, Occurrence, Relation, Source } from "@motor-aberto/schema";
 import {
   PartListSchema,
   ProcedureListSchema,
@@ -23,11 +23,12 @@ if (!system) {
   throw new Error("Sistema do motor não encontrado no conteúdo.");
 }
 
-const assemblyById = new Map(system.assemblies.map((assembly) => [assembly.id, assembly]));
+const allAssemblies = systems.flatMap((entry) => entry.assemblies);
+const assemblyById = new Map(allAssemblies.map((assembly) => [assembly.id, assembly]));
 const sourceById = new Map(sources.map((source) => [source.id, source]));
 const childrenByParent = new Map<string | undefined, Assembly[]>();
 
-for (const assembly of system.assemblies) {
+for (const assembly of allAssemblies) {
   const siblings = childrenByParent.get(assembly.parentId) ?? [];
   siblings.push(assembly);
   childrenByParent.set(assembly.parentId, siblings);
@@ -47,6 +48,27 @@ for (const part of parts) {
   }
 }
 
+const occurrences = systems.flatMap((entry) => entry.occurrences);
+const relations = systems.flatMap((entry) => entry.relations);
+const occurrenceById = new Map(occurrences.map((occurrence) => [occurrence.id, occurrence]));
+const partById = new Map(parts.map((part) => [part.id, part]));
+const occurrencesByPartId = new Map<string, Occurrence[]>();
+
+for (const occurrence of occurrences) {
+  const entries = occurrencesByPartId.get(occurrence.partId) ?? [];
+  entries.push(occurrence);
+  occurrencesByPartId.set(occurrence.partId, entries);
+}
+
+export type PartConnection = {
+  id: string;
+  type: Relation["type"];
+  direction: "from" | "to";
+  otherOccurrences: Occurrence[];
+  otherNames: string[];
+  description?: string;
+};
+
 export const catalog = {
   vehicle,
   system,
@@ -58,8 +80,57 @@ export const catalog = {
   sourceById,
   childrenByParent,
   partCountByAssembly,
+  occurrences,
+  relations,
+  occurrenceById,
+  occurrencesByPartId,
   roots: childrenByParent.get(undefined) ?? [],
 };
+
+export function getPartConnections(partId: string): PartConnection[] {
+  const ownOccurrences = occurrencesByPartId.get(partId) ?? [];
+  const connections: PartConnection[] = [];
+
+  for (const relation of relations) {
+    const sourceOwn = ownOccurrences.some((occurrence) => occurrence.id === relation.from);
+    const targetOwn = ownOccurrences.filter((occurrence) => relation.to.includes(occurrence.id));
+
+    if (sourceOwn) {
+      const others = relation.to
+        .map((id) => occurrenceById.get(id))
+        .filter((occurrence): occurrence is Occurrence => occurrence !== undefined);
+      connections.push({
+        id: relation.id,
+        type: relation.type,
+        direction: "from",
+        otherOccurrences: others,
+        otherNames: others
+          .map((occurrence) => partById.get(occurrence.partId)?.name)
+          .filter((name): name is string => Boolean(name)),
+        description: relation.description,
+      });
+    }
+
+    if (targetOwn.length > 0) {
+      const source = occurrenceById.get(relation.from);
+      const others = source
+        ? [source]
+        : ownOccurrences.filter((occurrence) => relation.to.includes(occurrence.id));
+      connections.push({
+        id: `${relation.id}.incoming`,
+        type: relation.type,
+        direction: "to",
+        otherOccurrences: others,
+        otherNames: others
+          .map((occurrence) => partById.get(occurrence.partId)?.name)
+          .filter((name): name is string => Boolean(name)),
+        description: relation.description,
+      });
+    }
+  }
+
+  return connections;
+}
 
 export function collectDescendantIds(assemblyId: string): string[] {
   const ids: string[] = [];

@@ -1,4 +1,4 @@
-import type { Assembly, Part, Procedure } from "@motor-aberto/schema";
+import type { Assembly, Occurrence, Part, Procedure, System } from "@motor-aberto/schema";
 import type { VehicleBundle } from "./load.js";
 
 export type ValidationReport = {
@@ -147,6 +147,84 @@ function checkAssemblyTree(
   }
 }
 
+function checkOccurrencesAndRelations(
+  systems: readonly System[],
+  assemblies: readonly { systemId: string; assembly: Assembly }[],
+  parts: readonly Part[],
+  errors: string[],
+): void {
+  const assemblyToSystem = new Map(assemblies.map((entry) => [entry.assembly.id, entry.systemId]));
+  const partById = new Map(parts.map((part) => [part.id, part]));
+  const occurrenceById = new Map<string, Occurrence>();
+  const occurrences = systems.flatMap((system) =>
+    system.occurrences.map((occurrence) => ({ systemId: system.id, occurrence })),
+  );
+
+  checkUnique(
+    occurrences.map((entry) => entry.occurrence),
+    "Ocorrência",
+    errors,
+  );
+
+  for (const { systemId, occurrence } of occurrences) {
+    const label = `ocorrência ${occurrence.id}`;
+    if (assemblyToSystem.get(occurrence.assemblyId) !== systemId) {
+      errors.push(`${label}: montagem não pertence ao sistema "${systemId}".`);
+    }
+
+    const part = partById.get(occurrence.partId);
+    if (!part) {
+      errors.push(`${label}: peça inexistente "${occurrence.partId}".`);
+    } else {
+      if (part.systemId !== systemId) {
+        errors.push(`${label}: peça não pertence ao sistema "${systemId}".`);
+      }
+      if (part.assemblyId !== occurrence.assemblyId) {
+        errors.push(`${label}: montagem diferente da peça "${part.assemblyId}".`);
+      }
+    }
+
+    if (occurrence.nodeNames && occurrence.nodeNames.length !== occurrence.quantity) {
+      errors.push(
+        `${label}: quantidade ${occurrence.quantity} não corresponde a ${occurrence.nodeNames.length} nós 3D.`,
+      );
+    }
+
+    occurrenceById.set(occurrence.id, occurrence);
+  }
+
+  for (const part of parts) {
+    const hasOccurrence = occurrences.some((entry) => entry.occurrence.partId === part.id);
+    if (!hasOccurrence) {
+      errors.push(`peça ${part.id}: nenhuma ocorrência na montagem.`);
+    }
+  }
+
+  const relations = systems.flatMap((system) =>
+    system.relations.map((relation) => ({ systemId: system.id, relation })),
+  );
+  checkUnique(
+    relations.map((entry) => entry.relation),
+    "Relação",
+    errors,
+  );
+
+  for (const { relation } of relations) {
+    const label = `relação ${relation.id}`;
+    if (!occurrenceById.has(relation.from)) {
+      errors.push(`${label}: origem inexistente "${relation.from}".`);
+    }
+    if (relation.to.includes(relation.from)) {
+      errors.push(`${label}: origem não pode aparecer também como destino.`);
+    }
+    for (const target of relation.to) {
+      if (!occurrenceById.has(target)) {
+        errors.push(`${label}: destino inexistente "${target}".`);
+      }
+    }
+  }
+}
+
 export function validateBundle(bundle: VehicleBundle): ValidationReport {
   const errors: string[] = [];
   const warnings: string[] = [];
@@ -182,6 +260,8 @@ export function validateBundle(bundle: VehicleBundle): ValidationReport {
     }
     checkAssemblyTree(system.id, system.assemblies, errors, warnings);
   }
+
+  checkOccurrencesAndRelations(bundle.systems, assemblies, bundle.parts, errors);
 
   for (const part of bundle.parts) {
     const label = `peça ${part.id}`;
@@ -249,6 +329,8 @@ export function summarize(bundle: VehicleBundle): {
   systems: number;
   assemblies: number;
   parts: number;
+  occurrences: number;
+  relations: number;
   procedures: number;
   drafts: number;
 } {
@@ -260,6 +342,8 @@ export function summarize(bundle: VehicleBundle): {
     systems: bundle.systems.length,
     assemblies: bundle.systems.reduce((sum, system) => sum + system.assemblies.length, 0),
     parts: bundle.parts.length,
+    occurrences: bundle.systems.reduce((sum, system) => sum + system.occurrences.length, 0),
+    relations: bundle.systems.reduce((sum, system) => sum + system.relations.length, 0),
     procedures: bundle.procedures.length,
     drafts,
   };

@@ -4105,3 +4105,48 @@ button {
     padding: 10px 12px;
   }
 }
+
+/* Tipo de peça e relações mecânicas do modelo Lego */
+
+.badge--kind {
+  border-color: rgba(156, 199, 255, 0.3);
+  background: rgba(156, 199, 255, 0.06);
+  color: #c4dcff;
+}
+
+.detail__connections {
+  display: grid;
+  gap: 10px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.detail__connections li {
+  display: grid;
+  gap: 3px;
+  padding: 10px 11px;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  background: #121212;
+}
+
+.detail__relation-label {
+  color: var(--accent-2);
+  font-family: var(--font-mono);
+  font-size: 9px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+.detail__connections li > span:nth-child(2) {
+  color: #e2dbcf;
+  font-size: 13px;
+  line-height: 1.45;
+}
+
+.detail__connections small {
+  color: #a8a196;
+  font-size: 11.5px;
+  line-height: 1.45;
+}

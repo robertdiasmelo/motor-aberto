@@ -13,7 +13,7 @@ async function main(): Promise<void> {
     `Veículo: ${bundle.vehicle.make} ${bundle.vehicle.model} ${bundle.vehicle.trim} ${bundle.vehicle.year} (${bundle.vehicle.id})`,
   );
   console.log(
-    `Sistemas: ${stats.systems} | Montagens: ${stats.assemblies} | Peças: ${stats.parts} | Procedimentos: ${stats.procedures}`,
+    `Sistemas: ${stats.systems} | Montagens: ${stats.assemblies} | Peças: ${stats.parts} | Ocorrências: ${stats.occurrences} | Relações: ${stats.relations} | Procedimentos: ${stats.procedures}`,
   );
   console.log(`Rascunhos: ${stats.drafts}`);
   console.log("");
