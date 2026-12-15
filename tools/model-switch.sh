@@ -12,15 +12,12 @@ case "$preset" in
   default)
     model='{"providerID":"opencode-go","id":"deepseek-v4.1-flash","variant":"high"}'
     ;;
-  pro|hard|frontier)
-    echo "Preset '$preset' desativado: projeto travado em deepseek-v4.1-flash (1214). Use 'default' ou 'docs'." >&2
+  pro|hard|frontier|docs|free)
+    echo "Preset '$preset' desativado: use deepseek-v4.1-flash (1214) para tudo. Use 'default'." >&2
     exit 2
     ;;
-  docs|free)
-    model='{"providerID":"opencode-go","id":"muse-ember-1.1-free","variant":"max"}'
-    ;;
   *)
-    echo "Uso: $0 {status|default|docs|free}" >&2
+    echo "Uso: $0 {status|default}" >&2
     exit 1
     ;;
 esac

@@ -7,30 +7,28 @@ POST /api/session/{sessionID}/model
 { "model": { "providerID": "opencode-go", "id": "deepseek-v4.1-flash", "variant": "high" } }
 ```
 
-A troca vale **a partir da próxima chamada de modelo**. O agente pode chamar essa rota via `opencode api`, então consegue alternar modelos durante o trabalho — mas neste projeto o modelo está **travado** por política de custo.
+A troca vale **a partir da próxima chamada de modelo**. Neste projeto o modelo está **travado em `deepseek-v4.1-flash` (1214) para literalmente tudo** — código, 3D, arquitetura, debugging, conteúdo, docs, rascunhos, pesquisa e tarefas simples.
 
 ## Política de custo (orçamento apertado)
 
-- **Modelo travado:** `opencode-go/deepseek-v4.1-flash` (`high`, DeepSeek V4.1 Flash 1214) para todas as tarefas de código, 3D, arquitetura, debugging e conteúdo.
-- **Desativados:** `deepseek-v4-pro` (não é percebido como significativamente superior ao Flash e custa bem mais), Kimi K3.1 Pro, Kimi, GLM, Step-5 e modelos do Console pago. Os presets `pro`, `hard` e `frontier` retornam erro.
-- **Grátis:** `muse-ember-1.1-free` (`docs`/`free`) para documentação, rascunhos, pesquisa e tarefas mecânicas; não consome o teto pago.
-- **Nunca** usar modelos do provider `opencode` (Console pay-as-you-go) sem autorização explícita; consomem credits fora do teto do Go.
+- **Modelo único:** `opencode-go/deepseek-v4.1-flash` (`high`, DeepSeek V4.1 Flash 1214). Os limites do 1214 são generosos; não há motivo para alternar.
+- **Sem modelos gratuitos:** não usar `-free` (`muse-ember-1.1-free` etc.) nem mesmo para tarefas simples ou documentação.
+- **Desativados:** `deepseek-v4-pro`, Kimi K3.1 Pro, Kimi, GLM, Step-5 e modelos do Console pago (`opencode/...`). Todos os presets alternativos retornam erro.
+- **Nunca** trocar de modelo manualmente ou via `/models` para outro modelo.
 
 ## Presets do projeto
 
-| Preset        | Modelo                | Variante | Quando usar                                                   |
-| ------------- | --------------------- | -------- | ------------------------------------------------------------- |
-| `default`     | `deepseek-v4.1-flash` | `high`   | Todas as tarefas de código, 3D, arquitetura, bugs e conteúdo  |
-| `docs`/`free` | `muse-ember-1.1-free` | `max`    | Documentação, rascunhos, pesquisa, tarefas mecânicas (grátis) |
-| `pro`/`hard`  | —                     | —        | **Desativado** (DeepSeek V4 Pro)                              |
-| `frontier`    | —                     | —        | **Desativado** (Kimi K3.1 Pro)                                |
+| Preset                                    | Modelo                | Variante | Quando usar                              |
+| ----------------------------------------- | --------------------- | -------- | ---------------------------------------- |
+| `default`                                 | `deepseek-v4.1-flash` | `high`   | **Tudo** (único preset ativo)            |
+| `status`                                  | —                     | —        | Mostra o modelo atual e tokens da sessão |
+| `pro`, `hard`, `frontier`, `docs`, `free` | —                     | —        | **Desativados**; retornam erro           |
 
 Comandos:
 
 ```bash
 pnpm model:status
 pnpm model:switch default
-pnpm model:switch docs
 ```
 
 `model:status` mostra o modelo atual, tokens e custo local da sessão.
@@ -48,12 +46,11 @@ pnpm go:usage
 
 ## Política de troca
 
-1. Permanecer no `default` (`deepseek-v4.1-flash`) para todas as tarefas de engenharia.
-2. Usar `docs`/`free` apenas para documentação, rascunhos e tarefas mecânicas — é grátis e não consome allowance.
-3. Presets `pro`, `hard` e `frontier` estão bloqueados no script; não trocar manualmente para modelos pagos mais caros.
+1. Permanecer no `default` (`deepseek-v4.1-flash`) para todas as tarefas, sem exceção.
+2. Não usar modelos `-free` nem qualquer outro modelo alternativo.
+3. Presets `pro`, `hard`, `frontier`, `docs` e `free` estão bloqueados no script.
 4. Antes e depois de sessões pesadas, rodar `pnpm go:usage` (e `pnpm model:status` para conferir a sessão).
-5. Se a janela de 5h passar de ~80% ou o mês de ~60%, reduzir o ritmo e priorizar modelos gratuitos/leves.
-6. Trocar apenas em limite de tarefa e nunca no meio de uma resposta longa.
+5. Se a janela de 5h passar de ~80% ou o mês de ~60%, reduzir o ritmo dentro do próprio 1214 (contexto enxuto, menos rodadas, mais trabalho determinístico), sem migrar para outros modelos.
 
 ## Técnicas de economia e melhor resultado
 
