@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img" aria-label="Motor Aberto">
+  <title>Motor Aberto</title>
+  <rect width="512" height="512" fill="#D93A2F"/>
+  <g transform="translate(72 69) scale(5.5)">
+  <g fill="#F7F1E7">
+    <rect x="17" y="10" width="30" height="8" rx="4"/>
+    <rect x="18" y="21" width="28" height="4.5" rx="2.25"/>
+    <path d="M20 28.5h24l-3 10.5H23z"/>
+    <path d="M30.8 39h5.4l6.6 10.5-4.7 3.2z"/>
+  </g>
+  <circle cx="42" cy="50" r="6" fill="none" stroke="#F7F1E7" stroke-width="4.2"/></g>
+</svg>

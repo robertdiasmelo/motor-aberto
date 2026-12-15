@@ -1,0 +1,774 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#0f0f0f" />
+    <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml" />
+    <meta
+      name="description"
+      content="Proposta de identidade visual e design system do Motor Aberto — símbolo Pistão em blocos, logotipo, favicon e tokens."
+    />
+    <title>Motor Aberto — Identidade visual (proposta)</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700&family=Saira+Condensed:wght@700;800&family=Saira:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="../tokens.css" />
+    <link rel="stylesheet" href="./presentation.css" />
+    <script src="./presentation.js" defer></script>
+  </head>
+  <body>
+    <a class="skip-link" href="#conteudo">Pular para o conteúdo</a>
+
+    <header class="topbar">
+      <div class="topbar__inner">
+        <a class="topbar__brand" href="#inicio" aria-label="Motor Aberto — início">
+          <img src="../assets/icon.svg" width="34" height="34" alt="" />
+          <span>Motor Aberto</span>
+        </a>
+        <nav class="topbar__nav" aria-label="Seções da proposta">
+          <a href="#conceito">Conceito</a>
+          <a href="#simbolo">Símbolo</a>
+          <a href="#logotipo">Logotipo</a>
+          <a href="#favicon">Favicon</a>
+          <a href="#design-system">Design system</a>
+        </nav>
+        <span class="status-pill">Aguardando aprovação</span>
+      </div>
+    </header>
+
+    <main id="conteudo">
+      <section class="hero" id="inicio">
+        <div class="hero__grid" aria-hidden="true"></div>
+        <div class="wrap hero__layout">
+          <div class="hero__copy reveal">
+            <p class="eyebrow">Identidade visual · proposta 01 · 2026</p>
+            <h1 class="hero__title">
+              Motor<br />
+              <span>Aberto</span>
+            </h1>
+            <p class="hero__tagline">Abra o carro. Entenda cada peça.</p>
+            <p class="hero__lead">
+              Uma marca de oficina para quem quer entender mecânica sem mistério: forte como uma
+              peça de ferro, clara como uma vista explodida e modular como um brinquedo de montar.
+            </p>
+            <div class="hero__meta">
+              <span><b>01</b> Símbolo vetorial</span>
+              <span><b>02</b> Favicon &amp; app icon</span>
+              <span><b>03</b> Design system</span>
+            </div>
+            <p class="approval-note">
+              <strong>Prévia isolada.</strong> Nada desta proposta foi aplicado ao app ainda. O
+              favicon, o logotipo do cabeçalho e as cores atuais continuam intactos até sua
+              aprovação.
+            </p>
+          </div>
+
+          <div class="hero__stage reveal reveal--delay">
+            <div class="hero__stage-head">
+              <span class="mono-label">SÍMBOLO + WORDMARK</span>
+              <span class="mono-label">SVG / ESCALA LIVRE</span>
+            </div>
+            <div class="hero__logo">
+              <img
+                src="../assets/logo-horizontal-dark.svg"
+                width="396"
+                height="88"
+                alt="Logotipo Motor Aberto: símbolo de pistão em blocos e wordmark MOTOR ABERTO"
+              />
+            </div>
+            <div class="hero__corners" aria-hidden="true">
+              <i></i><i></i><i></i><i></i>
+            </div>
+            <div class="hero__specs">
+              <div>
+                <span class="spec__k">Vermelho</span>
+                <span class="spec__v">#D93A2F</span>
+              </div>
+              <div>
+                <span class="spec__k">Marfim</span>
+                <span class="spec__v">#F7F1E7</span>
+              </div>
+              <div>
+                <span class="spec__k">Grid</span>
+                <span class="spec__v">64 × 64</span>
+              </div>
+              <div>
+                <span class="spec__k">Raio do ícone</span>
+                <span class="spec__v">23,4%</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="section" id="conceito">
+        <div class="wrap">
+          <header class="section__head reveal">
+            <span class="section__index">01</span>
+            <div>
+              <p class="eyebrow">Conceito</p>
+              <h2 class="section__title">Pistão em blocos</h2>
+            </div>
+            <p class="section__lead">
+              O símbolo nasce de um pistão visto de frente, montado com três massas separadas e
+              ligado a uma biela com olhal de manivela. Os vãos entre as peças são propositais:
+              lembram blocos de montar, vista explodida e a ideia de abrir o motor para entender.
+            </p>
+          </header>
+
+          <div class="concept-grid">
+            <figure class="concept-diagram reveal">
+              <div class="blueprint-grid" aria-hidden="true"></div>
+              <div class="blueprint-mark">
+                <img src="../assets/icon.svg" width="230" height="230" alt="" />
+              </div>
+              <span class="callout callout--coroa"><i></i>01 · Coroa</span>
+              <span class="callout callout--anel"><i></i>02 · Anel</span>
+              <span class="callout callout--saia"><i></i>03 · Saia</span>
+              <span class="callout callout--biela"><i></i>04 · Biela</span>
+              <span class="callout callout--olhal"><i></i>05 · Olhal</span>
+              <figcaption class="blueprint-caption" id="concept-diagram-caption">FIG. 01 — GEOMETRIA DO SÍMBOLO</figcaption>
+            </figure>
+
+            <div class="concept-notes">
+              <article class="principle reveal">
+                <span class="principle__num">01</span>
+                <div>
+                  <h3>Peças separadas</h3>
+                  <p>
+                    Três massas com intervalos limpos representam módulos, encaixes e a vista
+                    explodida que o app quer ensinar.
+                  </p>
+                </div>
+              </article>
+              <article class="principle reveal">
+                <span class="principle__num">02</span>
+                <div>
+                  <h3>Movimento de verdade</h3>
+                  <p>
+                    A biela inclinada e o olhal da manivela dão direção e energia ao símbolo — é
+                    um mecanismo, não um ícone estático de engrenagem.
+                  </p>
+                </div>
+              </article>
+              <article class="principle reveal">
+                <span class="principle__num">03</span>
+                <div>
+                  <h3>Aberto por natureza</h3>
+                  <p>
+                    O olhal vazado e os vãos deixam o desenho respirar e reforçam acessibilidade,
+                    clareza e a ideia de “abrir para ver dentro”.
+                  </p>
+                </div>
+              </article>
+              <article class="principle principle--accent reveal">
+                <span class="principle__num">→</span>
+                <div>
+                  <h3>O vermelho continua</h3>
+                  <p>
+                    Mantivemos o <code>#D93A2F</code> que já identifica o projeto. O marfim
+                    <code>#F7F1E7</code> dá contraste e o âmbar <code>#F0B35A</code> faz o papel
+                    de luz de instrumento.
+                  </p>
+                </div>
+              </article>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="section section--surface" id="simbolo">
+        <div class="wrap">
+          <header class="section__head reveal">
+            <span class="section__index">02</span>
+            <div>
+              <p class="eyebrow">Símbolo</p>
+              <h2 class="section__title">Um ícone, várias superfícies</h2>
+            </div>
+            <p class="section__lead">
+              O mesmo desenho funciona no cabeçalho, no favicon, no ícone do app e em papel. O
+              bloco vermelho arredondado é a versão principal; o glifo solto serve quando o
+              contexto já carrega a marca.
+            </p>
+          </header>
+
+          <div class="variants-grid">
+            <article class="variant-card variant-card--dark reveal">
+              <div class="variant-card__art">
+                <img src="../assets/icon.svg" width="154" height="154" alt="Símbolo principal" />
+              </div>
+              <div class="variant-card__meta">
+                <h3>Primário</h3>
+                <p>Vermelho <code>#D93A2F</code> + marfim <code>#F7F1E7</code>. Fundo escuro.</p>
+              </div>
+            </article>
+            <article class="variant-card variant-card--paper reveal">
+              <div class="variant-card__art">
+                <img
+                  src="../assets/icon-inverse.svg"
+                  width="154"
+                  height="154"
+                  alt="Símbolo invertido para fundo claro"
+                />
+              </div>
+              <div class="variant-card__meta">
+                <h3>Inverso</h3>
+                <p>Marfim + vermelho. Para papel, impressão e superfícies claras.</p>
+              </div>
+            </article>
+            <article class="variant-card variant-card--dark reveal">
+              <div class="variant-card__art variant-card__art--glyph">
+                <img
+                  src="../assets/glyph-ivory.svg"
+                  width="118"
+                  height="118"
+                  alt="Glifo solto marfim"
+                />
+              </div>
+              <div class="variant-card__meta">
+                <h3>Glifo marfim</h3>
+                <p>Só o pistão, sem caixa. Para fundos escuros já marcados.</p>
+              </div>
+            </article>
+            <article class="variant-card variant-card--paper reveal">
+              <div class="variant-card__art variant-card__art--glyph">
+                <img
+                  src="../assets/glyph-red.svg"
+                  width="118"
+                  height="118"
+                  alt="Glifo solto vermelho"
+                />
+              </div>
+              <div class="variant-card__meta">
+                <h3>Glifo vermelho</h3>
+                <p>Só o pistão em vermelho. Para papel e aplicações monocromáticas.</p>
+              </div>
+            </article>
+          </div>
+
+          <div class="size-strip reveal">
+            <div class="size-strip__head">
+              <h3>Teste de redução</h3>
+              <span class="mono-label">FAVICON 16 px → UI 96 px</span>
+            </div>
+            <div class="size-strip__row">
+              <figure>
+                <img src="../assets/icon.svg" width="16" height="16" alt="Ícone 16 px" />
+                <figcaption>16</figcaption>
+              </figure>
+              <figure>
+                <img src="../assets/icon.svg" width="24" height="24" alt="Ícone 24 px" />
+                <figcaption>24</figcaption>
+              </figure>
+              <figure>
+                <img src="../assets/icon.svg" width="32" height="32" alt="Ícone 32 px" />
+                <figcaption>32</figcaption>
+              </figure>
+              <figure>
+                <img src="../assets/icon.svg" width="48" height="48" alt="Ícone 48 px" />
+                <figcaption>48</figcaption>
+              </figure>
+              <figure>
+                <img src="../assets/icon.svg" width="64" height="64" alt="Ícone 64 px" />
+                <figcaption>64</figcaption>
+              </figure>
+              <figure>
+                <img src="../assets/icon.svg" width="96" height="96" alt="Ícone 96 px" />
+                <figcaption>96</figcaption>
+              </figure>
+            </div>
+            <p class="size-strip__note">
+              A 16 px os intervalos entre as massas ficam mais sutis, por isso o favicon usa a
+              mesma construção com traços grossos e sem detalhes finos. Em 32 px ou mais a leitura
+              do pistão e do olhal é imediata.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <section class="section" id="logotipo">
+        <div class="wrap">
+          <header class="section__head reveal">
+            <span class="section__index">03</span>
+            <div>
+              <p class="eyebrow">Logotipo</p>
+              <h2 class="section__title">Motor Aberto em duas escalas</h2>
+            </div>
+            <p class="section__lead">
+              O wordmark usa Saira Condensed ExtraBold em caixa alta, com “MOTOR” neutro e
+              “ABERTO” em vermelho. O lockup horizontal é o padrão para cabeçalhos; a versão
+              vertical funciona em capas, camisetas e materiais sociais.
+            </p>
+          </header>
+
+          <div class="logo-stage logo-stage--dark reveal" data-logo-stage>
+            <div class="logo-stage__bar">
+              <span class="mono-label" data-stage-label>LOCKUP HORIZONTAL · TEMA ESCURO</span>
+              <fieldset class="stage-controls" aria-label="Alternar fundo do logotipo">
+                <button type="button" data-set-logo-theme="dark" aria-pressed="true">Escuro</button>
+                <button type="button" data-set-logo-theme="light" aria-pressed="false">Papel</button>
+              </fieldset>
+            </div>
+            <div class="logo-stage__art">
+              <img
+                class="logo-horizontal-img"
+                src="../assets/logo-horizontal-dark.svg"
+                width="792"
+                height="176"
+                alt="Lockup horizontal Motor Aberto em fundo escuro"
+              />
+            </div>
+            <div class="logo-stage__foot">
+              <span>Área de proteção: altura da coroa</span>
+              <span>Largura mínima: 120 px</span>
+              <a
+                href="../assets/logo-horizontal-dark.svg"
+                download
+                data-stage-download
+              >Baixar SVG escuro ↗</a>
+            </div>
+          </div>
+
+          <div class="logo-pair">
+            <article class="logo-card logo-card--paper reveal">
+              <div class="logo-card__head">
+                <span class="mono-label">LOCKUP VERTICAL · PAPEL</span>
+                <a href="../assets/logo-stacked-light.svg" download>SVG ↗</a>
+              </div>
+              <img
+                src="../assets/logo-stacked-light.svg"
+                width="280"
+                height="160"
+                alt="Lockup vertical Motor Aberto em fundo de papel"
+              />
+            </article>
+            <article class="logo-rules reveal">
+              <h3>Regras de uso</h3>
+              <ul>
+                <li>
+                  <strong>Área de proteção:</strong> mantenha ao menos a altura da coroa do pistão
+                  livre ao redor do logo.
+                </li>
+                <li>
+                  <strong>Tamanho mínimo:</strong> lockup horizontal 120 px; vertical 88 px;
+                  símbolo 16 px.
+                </li>
+                <li>
+                  <strong>Cores:</strong> use os arquivos oficiais. Não aplique gradiente, sombra
+                  ou contorno no símbolo.
+                </li>
+                <li>
+                  <strong>Fundo:</strong> escuro, marfim ou branco. Sobre foto, use uma base sólida
+                  ou escura para garantir leitura.
+                </li>
+                <li>
+                  <strong>Não faça:</strong> rotacionar, esticar, trocar a fonte do wordmark ou
+                  separar as peças do pistão.
+                </li>
+              </ul>
+            </article>
+          </div>
+
+          <div class="logo-downloads reveal">
+            <a href="../assets/logo-horizontal-dark.svg" download>
+              <span>horizontal-dark.svg</span><small>Lockup para fundo escuro</small>
+            </a>
+            <a href="../assets/logo-horizontal-light.svg" download>
+              <span>horizontal-light.svg</span><small>Lockup para fundo claro</small>
+            </a>
+            <a href="../assets/logo-stacked-dark.svg" download>
+              <span>stacked-dark.svg</span><small>Vertical fundo escuro</small>
+            </a>
+            <a href="../assets/logo-stacked-light.svg" download>
+              <span>stacked-light.svg</span><small>Vertical fundo claro</small>
+            </a>
+            <a href="../assets/icon.svg" download>
+              <span>icon.svg</span><small>Símbolo principal</small>
+            </a>
+            <a href="../assets/icon-inverse.svg" download>
+              <span>icon-inverse.svg</span><small>Símbolo inverso</small>
+            </a>
+          </div>
+        </div>
+      </section>
+
+      <section class="section section--surface" id="favicon">
+        <div class="wrap">
+          <header class="section__head reveal">
+            <span class="section__index">04</span>
+            <div>
+              <p class="eyebrow">Favicon &amp; app icon</p>
+              <h2 class="section__title">Reconhecível em 16 pixels</h2>
+            </div>
+            <p class="section__lead">
+              O favicon usa o símbolo principal em SVG e ganha versões PNG/ICO para navegadores
+              antigos e instalação como PWA. O ícone de app usa fundo vermelho cheio para
+              funcionar com máscaras arredondadas do Android e do iOS.
+            </p>
+          </header>
+
+          <div class="favicon-grid">
+            <div class="browser-mock reveal">
+              <div class="browser-mock__tabs">
+                <div class="tab tab--active">
+                  <img src="../assets/favicon.svg" width="16" height="16" alt="" />
+                  <span>Motor Aberto — Gol CLi 1.6 1995</span>
+                  <i>×</i>
+                </div>
+                <div class="tab">
+                  <img src="../assets/favicon.svg" width="16" height="16" alt="" />
+                  <span>Nova aba</span>
+                </div>
+              </div>
+              <div class="browser-mock__bar">
+                <span class="browser-mock__dot"></span>
+                <span class="mono-label">https://motoraberto.app</span>
+              </div>
+              <div class="browser-mock__page">
+                <div class="mini-brand">
+                  <img src="../assets/icon.svg" width="42" height="42" alt="" />
+                  <div>
+                    <strong>MOTOR ABERTO</strong>
+                    <span>Abra o carro. Entenda cada peça.</span>
+                  </div>
+                </div>
+                <div class="mini-lines" aria-hidden="true">
+                  <i></i><i></i><i></i><i></i><i></i>
+                </div>
+              </div>
+            </div>
+
+            <div class="appicon-panel reveal">
+              <div class="appicon-panel__head">
+                <span class="mono-label">APP ICON · PWA</span>
+                <span class="mono-label">MASKABLE + APPLE TOUCH</span>
+              </div>
+              <div class="appicon-row">
+                <figure>
+                  <img
+                    src="../assets/icon-512.png"
+                    width="112"
+                    height="112"
+                    alt="Ícone de app 512 px"
+                  />
+                  <figcaption>512 · maskable</figcaption>
+                </figure>
+                <figure>
+                  <img
+                    src="../assets/icon-192.png"
+                    width="84"
+                    height="84"
+                    alt="Ícone de app 192 px"
+                  />
+                  <figcaption>192</figcaption>
+                </figure>
+                <figure class="appicon-mask">
+                  <img
+                    src="../assets/icon-180.png"
+                    width="72"
+                    height="72"
+                    alt="Ícone Apple touch 180 px"
+                  />
+                  <figcaption>180 · iOS mask</figcaption>
+                </figure>
+              </div>
+              <div class="favicon-files">
+                <span class="file-chip">favicon.svg</span>
+                <span class="file-chip">favicon.ico</span>
+                <span class="file-chip">favicon-16.png</span>
+                <span class="file-chip">favicon-32.png</span>
+                <span class="file-chip">favicon-48.png</span>
+                <span class="file-chip">icon-192.png</span>
+                <span class="file-chip">icon-512.png</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="section" id="design-system">
+        <div class="wrap">
+          <header class="section__head reveal">
+            <span class="section__index">05</span>
+            <div>
+              <p class="eyebrow">Design system</p>
+              <h2 class="section__title">Tinta, metal e luz de instrumento</h2>
+            </div>
+            <p class="section__lead">
+              Um sistema enxuto e industrial: carvão quente, marfim, vermelho de oficina e âmbar
+              de painel. A geometria é reta, o espaçamento segue grade de 4 px, o toque mínimo é
+              44 px e o foco é sempre visível. Tokens em <code>brand/tokens.css</code> e
+              <code>brand/tokens.json</code>.
+            </p>
+          </header>
+
+          <div class="system-block reveal">
+            <div class="system-block__head">
+              <h3>Paleta</h3>
+              <span class="mono-label">CLIQUE EM UM TOKEN PARA COPIAR O HEX</span>
+            </div>
+            <div class="swatch-grid">
+              <button type="button" class="swatch swatch--wide" data-hex="#D93A2F">
+                <span class="swatch__chip" style="background: #d93a2f"></span>
+                <span class="swatch__body">
+                  <span class="swatch__name">Vermelho de oficina</span>
+                  <span class="swatch__hex">#D93A2F</span>
+                  <span class="swatch__role">Marca, primário, seleção</span>
+                </span>
+              </button>
+              <button type="button" class="swatch" data-hex="#BC2D24">
+                <span class="swatch__chip" style="background: #bc2d24"></span>
+                <span class="swatch__body">
+                  <span class="swatch__name">Vermelho hover</span>
+                  <span class="swatch__hex">#BC2D24</span>
+                </span>
+              </button>
+              <button type="button" class="swatch" data-hex="#F06054">
+                <span class="swatch__chip" style="background: #f06054"></span>
+                <span class="swatch__body">
+                  <span class="swatch__name">Vermelho texto</span>
+                  <span class="swatch__hex">#F06054</span>
+                </span>
+              </button>
+              <button type="button" class="swatch" data-hex="#0F0F0F">
+                <span class="swatch__chip" style="background: #0f0f0f"></span>
+                <span class="swatch__body">
+                  <span class="swatch__name">Carvão 950</span>
+                  <span class="swatch__hex">#0F0F0F</span>
+                </span>
+              </button>
+              <button type="button" class="swatch" data-hex="#171717">
+                <span class="swatch__chip" style="background: #171717"></span>
+                <span class="swatch__body">
+                  <span class="swatch__name">Carvão 850</span>
+                  <span class="swatch__hex">#171717</span>
+                </span>
+              </button>
+              <button type="button" class="swatch" data-hex="#2C2C2C">
+                <span class="swatch__chip" style="background: #2c2c2c"></span>
+                <span class="swatch__body">
+                  <span class="swatch__name">Borda</span>
+                  <span class="swatch__hex">#2C2C2C</span>
+                </span>
+              </button>
+              <button type="button" class="swatch" data-hex="#F7F1E7">
+                <span class="swatch__chip" style="background: #f7f1e7"></span>
+                <span class="swatch__body">
+                  <span class="swatch__name">Marfim</span>
+                  <span class="swatch__hex">#F7F1E7</span>
+                </span>
+              </button>
+              <button type="button" class="swatch" data-hex="#A39D93">
+                <span class="swatch__chip" style="background: #a39d93"></span>
+                <span class="swatch__body">
+                  <span class="swatch__name">Texto mutado</span>
+                  <span class="swatch__hex">#A39D93</span>
+                </span>
+              </button>
+              <button type="button" class="swatch" data-hex="#F0B35A">
+                <span class="swatch__chip" style="background: #f0b35a"></span>
+                <span class="swatch__body">
+                  <span class="swatch__name">Âmbar instrumento</span>
+                  <span class="swatch__hex">#F0B35A</span>
+                </span>
+              </button>
+              <button type="button" class="swatch" data-hex="#6EE7A8">
+                <span class="swatch__chip" style="background: #6ee7a8"></span>
+                <span class="swatch__body">
+                  <span class="swatch__name">Sucesso</span>
+                  <span class="swatch__hex">#6EE7A8</span>
+                </span>
+              </button>
+              <button type="button" class="swatch" data-hex="#F2B544">
+                <span class="swatch__chip" style="background: #f2b544"></span>
+                <span class="swatch__body">
+                  <span class="swatch__name">Atenção</span>
+                  <span class="swatch__hex">#F2B544</span>
+                </span>
+              </button>
+            </div>
+            <p class="contrast-note">
+              <strong>Contraste:</strong> marfim sobre carvão 17,06:1 · mutado sobre carvão 7,12:1
+              · vermelho texto <code>#F06054</code> sobre carvão 5,94:1 · vermelho de marca sobre
+              marfim 4,07:1 (texto grande e gráficos).
+            </p>
+          </div>
+
+          <div class="system-block reveal">
+            <div class="system-block__head">
+              <h3>Tipografia</h3>
+              <span class="mono-label">DISPLAY · INTERFACE · TÉCNICO</span>
+            </div>
+            <div class="type-grid">
+              <article class="type-card">
+                <span class="type-card__role">Display / wordmark · Saira Condensed 800</span>
+                <p class="type-display">Motor Aberto</p>
+                <p class="type-meta">ABCDEFGHIJKLMNOPQRSTUVWXYZ · 0123456789</p>
+              </article>
+              <article class="type-card">
+                <span class="type-card__role">Interface / corpo · Saira 400–700</span>
+                <p class="type-body">
+                  Cada peça tem uma função, uma posição e uma história. O texto existe para
+                  explicar sem assustar quem está começando.
+                </p>
+                <p class="type-meta">Corpo 15–16 px · entrelinha 1,55 · medida ≤ 72 ch</p>
+              </article>
+              <article class="type-card">
+                <span class="type-card__role">Técnico / rótulos · JetBrains Mono</span>
+                <p class="type-mono">TORQUE 10 Nm · OEM 026 103 469 26 · ETAPA 06 / 07</p>
+                <p class="type-meta">Rótulos em caixa alta · tracking 0,14em · mínimo 11 px</p>
+              </article>
+            </div>
+          </div>
+
+          <div class="token-strip">
+            <article class="token-card reveal">
+              <h3>Grade &amp; espaçamento</h3>
+              <div class="space-scale">
+                <span style="--bar: 4">4</span>
+                <span style="--bar: 8">8</span>
+                <span style="--bar: 12">12</span>
+                <span style="--bar: 16">16</span>
+                <span style="--bar: 24">24</span>
+                <span style="--bar: 32">32</span>
+                <span style="--bar: 48">48</span>
+              </div>
+              <p>Base 4 px. Layout: 1600 px máx. · sidebar 280 · ficha 360 · nav mobile 62.</p>
+            </article>
+            <article class="token-card reveal">
+              <h3>Raios &amp; toque</h3>
+              <div class="radius-row">
+                <span style="--r: 2px">2</span>
+                <span style="--r: 4px">4</span>
+                <span style="--r: 6px">6</span>
+                <span style="--r: 8px">8</span>
+                <span style="--r: 12px">12</span>
+              </div>
+              <p>Geometria reta no app. Raio 23,4% só no ícone/app icon. Toque ≥ 44 px.</p>
+            </article>
+            <article class="token-card reveal">
+              <h3>Movimento &amp; foco</h3>
+              <div class="motion-row">
+                <span><b>120</b> fast</span>
+                <span><b>180</b> base</span>
+                <span><b>280</b> slow</span>
+              </div>
+              <p>Easing suave <code>cubic-bezier(.2,0,0,1)</code>. Foco âmbar 2 px com offset 2 px.</p>
+            </article>
+          </div>
+
+          <div class="system-block reveal">
+            <div class="system-block__head">
+              <h3>Aplicação em componentes</h3>
+              <span class="mono-label">AMOSTRA · NÃO APLICADO AO APP</span>
+            </div>
+            <div class="components-grid">
+              <article class="component-demo">
+                <span class="mono-label">BOTÕES</span>
+                <div class="button-row">
+                  <button type="button" class="demo-btn demo-btn--primary" disabled>
+                    Iniciar procedimento
+                  </button>
+                  <button type="button" class="demo-btn" disabled>Modo desafio</button>
+                  <button type="button" class="demo-btn demo-btn--ghost" disabled>Cancelar</button>
+                </div>
+              </article>
+              <article class="component-demo">
+                <span class="mono-label">SELOS</span>
+                <div class="badge-row">
+                  <span class="demo-badge demo-badge--reviewed">revisado</span>
+                  <span class="demo-badge">confiança média</span>
+                  <span class="demo-badge demo-badge--verified">concluído</span>
+                  <span class="demo-badge demo-badge--warning">atenção</span>
+                </div>
+              </article>
+              <article class="component-demo component-demo--wide">
+                <span class="mono-label">CAMPO DE BUSCA</span>
+                <label class="demo-field">
+                  <span>Buscar peça</span>
+                  <input
+                    type="search"
+                    placeholder="Ex.: cárter, junta, vazamento"
+                    aria-label="Exemplo de campo de busca"
+                    disabled
+                  />
+                </label>
+              </article>
+              <article class="component-demo">
+                <span class="mono-label">PAINEL TÉCNICO</span>
+                <div class="demo-torque">
+                  <strong>Torque:</strong> 10 Nm — Haynes 1.6/1.8 8V; conferir divergência de 15 Nm.
+                </div>
+                <div class="demo-warning">
+                  <strong>Atenção:</strong> não aperte demais; a tampa pode deformar.
+                </div>
+              </article>
+              <article class="component-demo">
+                <span class="mono-label">CABEÇALHO DO APP · PRÉVIA</span>
+                <div class="demo-header">
+                  <div class="demo-header__brand">
+                    <img src="../assets/icon.svg" width="40" height="40" alt="" />
+                    <div>
+                      <strong>MOTOR ABERTO</strong>
+                      <span>Volkswagen Gol CLi 1995 · AP-1600</span>
+                    </div>
+                  </div>
+                  <span class="demo-header__count">25 peças · 3 guias</span>
+                </div>
+              </article>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="section section--approval" id="aprovacao">
+        <div class="wrap approval-layout">
+          <div class="approval-copy reveal">
+            <p class="eyebrow">06 · Decisão</p>
+            <h2 class="section__title">Pronto para aprovar?</h2>
+            <p class="section__lead">
+              Esta página é uma proposta isolada. Se aprovar o símbolo, o logotipo, o favicon e o
+              design system, eu aplico tudo de uma vez no app: cabeçalho, favicon, fontes, tokens e
+              componentes, rodando as verificações e E2E antes do commit.
+            </p>
+            <div class="approval-actions">
+              <span class="approval-pill">Aguardando sua análise</span>
+              <span class="mono-label">ARQUIVOS EM brand/</span>
+            </div>
+          </div>
+          <div class="approval-card reveal">
+            <h3>O que muda depois do “aprovado”</h3>
+            <ul>
+              <li>Favicon, ICO e Apple touch icon no <code>apps/web/index.html</code>.</li>
+              <li>Lockup Motor Aberto no cabeçalho (desktop) e símbolo compacto no mobile.</li>
+              <li>Tokens de cor, tipografia, espaço e raio aplicados em <code>styles.css</code>.</li>
+              <li>Fontes Saira / Saira Condensed / JetBrains Mono com fallback local.</li>
+              <li>Componentes e estados revisados contra o novo sistema.</li>
+            </ul>
+            <h3>O que fica intocado até lá</h3>
+            <p>
+              O app atual, seus textos, testes e o favicon existente. Nada foi alterado fora desta
+              pasta <code>brand/</code>.
+            </p>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="footer">
+      <div class="wrap footer__inner">
+        <div class="footer__brand">
+          <img src="../assets/icon.svg" width="28" height="28" alt="" />
+          <span>Motor Aberto — proposta de identidade v1.0 · 2026</span>
+        </div>
+        <span>Pistão em blocos · #D93A2F · #F7F1E7 · #F0B35A</span>
+      </div>
+    </footer>
+
+    <div class="copy-toast" role="status" aria-live="polite" hidden></div>
+  </body>
+</html>
