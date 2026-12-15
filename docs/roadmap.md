@@ -56,7 +56,8 @@
 - [x] Lista de peças por procedimento com OEM, cópia e CSV.
 - [x] Quiz de identificação com 10 perguntas geradas do catálogo.
 - [x] Validação de ordem / modo desafio.
-- [ ] Torques e números OEM revisados pelo mecânico.
+- [x] Torques, folgas, capacidades e dados técnicos preenchidos a partir de manuais e fontes técnicas ([technical-data.md](technical-data.md)); revisão no veículo físico pendente.
+- [ ] Números OEM validados pela VIN/ano/etiqueta e peças instaladas conferidas no veículo.
 
 **Critério de aceite:** 80% de acerto em um quiz de 20 perguntas e execução correta de 3 procedimentos.
 

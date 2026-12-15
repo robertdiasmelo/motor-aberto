@@ -374,7 +374,7 @@ export default function App() {
           </div>
 
           <p className="sidebar__note">
-            Conteúdo em rascunho. Revisão técnica e torques pendentes.
+            Conteúdo revisado contra manuais. Conferência física no veículo pendente.
           </p>
         </aside>
 
@@ -612,7 +612,7 @@ export default function App() {
 
       <footer className="footer">
         <span>Motor Aberto · projeto educacional independente, sem vínculo com a Volkswagen.</span>
-        <span>Conteúdo em rascunho · não substitui o manual do fabricante.</span>
+        <span>Conteúdo revisado contra manuais · não substitui o manual do fabricante.</span>
       </footer>
     </>
   );

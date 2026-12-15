@@ -29,7 +29,7 @@ O motor é o primeiro sistema do produto. Ele foi dividido em camadas para permi
 
 ## Status
 
-Todas as 25 peças estão `draft` e `confidence: medium` (ou `low` quando o material não foi confirmado). Nenhuma foi publicada como `verified` ainda. O próximo passo é a revisão com o mecânico parceiro e o preenchimento de torques, números OEM e materiais.
+As 25 peças estão `reviewed` (conferidas contra catálogos e manuais em 15/12/2026) e com `confidence` medium/high; nenhuma foi publicada como `verified` ainda. Torques, folgas, capacidades e materiais estão consolidados em [technical-data.md](technical-data.md) e preenchidos nas peças e nos procedimentos. O próximo passo é a conferência física no veículo real (fotos, etiqueta e peças instaladas) e, só no último caso, a validação do mecânico para usinagem/retífica ou dúvidas de segurança.
 
 ## O que o viewer precisa mostrar primeiro
 
@@ -42,12 +42,11 @@ Para o long block, a vista explodida deve deixar claro:
 - o coletor de admissão e o de escape ficam em lados opostos;
 - os coxins fixam o conjunto na carroceria.
 
-## Pendências para o mecânico
+## Pendências para o veículo físico (mecânico só no último caso)
 
-Ver [research-questions.md](research-questions.md). As prioridades são:
+Ver [research-questions.md](research-questions.md). As prioridades agora são:
 
-1. Torque e sequência do cabeçote.
-2. Torque da tampa de válvulas e do cárter.
-3. Material da tampa de válvulas.
-4. Números OEM das peças de desgaste.
-5. Fotos do motor real.
+1. Confirmar potência (76 × 81 cv) e etiqueta 505 base no CRV/manual do proprietário.
+2. Fotos e medidas do motor real para mapa do cofre e modelagem 3D.
+3. Conferir visualmente peças instaladas (central/corpo CFI, catalisador/sonda lambda, DH/AC, marcação do bloco).
+4. Usinagem/retífica e divergências de torque (parafuso do virabrequim, porca de biela, tampa de válvulas) ficam com oficina especializada/mecânico se o manual da unidade não esclarecer.

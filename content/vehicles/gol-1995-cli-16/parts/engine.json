@@ -13,14 +13,20 @@
       "Peça estrutural: retífica e inspeção de trincas exigem oficina especializada.",
       "Catálogo VW Gol G2, grupo 103-10: 027 103 011 12 para GOL 2 PORTAS 505 (01/09/94-30/09/96), com marcação 11 (azul) ou 22 (rosa).",
       "O catálogo 2008 lista o mesmo bloco com o prefixo do motor: UNC 103 011 12 11 (azul) e UNC 103 011 12 22 (rosa), confirmando o código UNC na aplicação 505.",
-      "Número OEM conforme catálogo; confirmar a marcação no bloco e a VIN/ano com o mecânico."
+      "Número OEM conforme catálogo; conferir a marcação física no bloco (11 azul / 22 rosa) e o código UNC. O manual de reparação Gol também identifica o prefixo UNC e o comando 026 12."
     ],
     "warnings": ["Não apoie o motor no bloco sem proteção; a peça pode trincar ou deformar."],
     "difficulty": 5,
-    "sources": ["catalogo-pecas-gol-g2-catalogoeservico", "catalogo-pecas-gol-saveiro-2008"],
+    "sources": [
+      "catalogo-pecas-gol-g2-catalogoeservico",
+      "catalogo-pecas-gol-saveiro-2008",
+      "manual-reparacion-gol-g2",
+      "manual-ap1800-vw-ford",
+      "manual-haynes-golf-jetta-mk2"
+    ],
     "review": {
-      "status": "draft",
-      "notes": "Aguardando revisão do mecânico parceiro."
+      "status": "reviewed",
+      "notes": "Conferido contra catálogos e manuais em 15/12/2026; conferência física no veículo pendente."
     },
     "confidence": "medium",
     "tags": ["bloco", "estrutura"],
@@ -37,18 +43,24 @@
     "location": "Parte inferior do bloco, abaixo do virabrequim.",
     "material": "Aço estampado",
     "serviceNotes": [
-      "A junta e o bujão devem ser inspecionados a cada troca de óleo.",
-      "Torque dos parafusos e do bujão: confirmar no manual.",
+      "Parafusos M6 de fixação do cárter: 20 Nm, em cruz e em duas etapas (manual técnico AP 1800 p. 104; Haynes Golf/Jetta Mk2 1.6/1.8 8V).",
+      "Use junta nova seca; o manual Haynes orienta não aplicar adesivo. Excesso de vedante pode obstruir a bomba de óleo.",
       "Catálogo 103-10: 048 103 601 1 para GOL 2 PORTAS 505/529 (01/09/94-30/09/96), entre outras aplicações.",
-      "O catálogo 2008 não repete o cárter no grupo AP (lista a peça para o Gol 4P 222 diesel); o catálogo de 1.832 páginas lista 505/529. Confirmar no motor."
+      "O catálogo 2008 não repete o cárter no grupo AP (lista a peça para o Gol 4P 222 diesel); o catálogo de 1.832 páginas lista 505/529. Conferir a peça no motor."
     ],
     "tools": ["chave 10 mm", "chave 13 mm", "torquímetro"],
     "warnings": ["Não solte o bujão com o óleo quente.", "Descarte o óleo em local autorizado."],
     "difficulty": 2,
-    "sources": ["catalogo-pecas-gol-g2-catalogoeservico", "catalogo-pecas-gol-saveiro-2008"],
+    "sources": [
+      "catalogo-pecas-gol-g2-catalogoeservico",
+      "catalogo-pecas-gol-saveiro-2008",
+      "manual-ap1800-vw-ford",
+      "manual-reparacion-gol-g2",
+      "manual-haynes-golf-jetta-mk2"
+    ],
     "review": {
-      "status": "draft",
-      "notes": "Aguardando revisão do mecânico parceiro."
+      "status": "reviewed",
+      "notes": "Conferido contra catálogos e manuais em 15/12/2026; conferência física no veículo pendente."
     },
     "confidence": "medium",
     "tags": ["lubrificação", "bloco"],
@@ -65,20 +77,26 @@
     "location": "Parte inferior do cárter.",
     "material": "Aço",
     "serviceNotes": [
-      "Usa anel de vedação; troque o anel a cada drenagem.",
-      "Torque: confirmar no manual.",
-      "Catálogo 103-10 (refs. 27-28): bujão N 908 560 01 (M14x1,5) + anel de vedação N 013 849 2 (A14x20) para GOL 2 PORTAS 505/529 (01/09/94-30/09/96).",
+      "Torque: 30 Nm (manual técnico AP 1800 p. 104; Haynes; manual de reparação Gol p. 68).",
+      "Usa anel de vedação N 013 849 2 (A14x20); troque o anel a cada drenagem.",
+      "Catálogo 103-10 (refs. 27-28): bujão N 908 560 01 (M14x1,5) + anel de vedação N 013 849 2 para GOL 2 PORTAS 505/529 (01/09/94-30/09/96).",
       "O catálogo 2008 repete o bujão N 908 560 01 em outros grupos (AT, diesel 1.6L e 1.9L), mas não lista o cárter no grupo AP."
     ],
     "tools": ["chave sextavada conforme a medida", "torquímetro"],
     "warnings": ["Óleo quente pode queimar.", "Não aperte demais para não espanar a rosca."],
     "difficulty": 1,
-    "sources": ["catalogo-pecas-gol-g2-catalogoeservico", "catalogo-pecas-gol-saveiro-2008"],
+    "sources": [
+      "catalogo-pecas-gol-g2-catalogoeservico",
+      "catalogo-pecas-gol-saveiro-2008",
+      "manual-ap1800-vw-ford",
+      "manual-reparacion-gol-g2",
+      "manual-haynes-golf-jetta-mk2"
+    ],
     "review": {
-      "status": "draft",
-      "notes": "Aguardando revisão do mecânico parceiro."
+      "status": "reviewed",
+      "notes": "Conferido contra catálogos e manuais em 15/12/2026; conferência física no veículo pendente."
     },
-    "confidence": "medium",
+    "confidence": "high",
     "tags": ["lubrificação", "cárter"],
     "oemNumbers": ["N 908 560 01"]
   },
@@ -92,19 +110,23 @@
     "function": "Veda a união entre o cárter e o bloco, evitando vazamento de óleo.",
     "location": "Entre o cárter e a parte inferior do bloco.",
     "serviceNotes": [
-      "Limpe as superfícies antes de instalar.",
-      "Alguns motores usam vedante além da junta; confirmar no manual.",
-      "026 103 609 2: 505/522/529 a partir de 26/02/96 (até 30/09/96 no AP).",
+      "Troque a junta a cada remoção do cárter; instale seca, sem adesivo (Haynes Golf/Jetta Mk2 1.6/1.8 8V).",
       "041 103 609: 505/528/529 até 25/02/96 (também 521/522 e 504).",
-      "O catálogo 2008 não lista a junta no grupo AP (lista 041 103 609 no diesel 222); confirmar a data de produção da unidade."
+      "026 103 609 2: 505/522/529 a partir de 26/02/96 (até 30/09/96 no AP).",
+      "O catálogo 2008 não lista a junta no grupo AP (lista 041 103 609 no diesel 222); conferir a data de produção da unidade para escolher a junta."
     ],
     "tools": ["espátula", "limpa juntas", "torquímetro"],
     "warnings": ["Não use excesso de vedante: o excesso pode obstruir a bomba de óleo."],
     "difficulty": 3,
-    "sources": ["catalogo-pecas-gol-g2-catalogoeservico", "catalogo-pecas-gol-saveiro-2008"],
+    "sources": [
+      "catalogo-pecas-gol-g2-catalogoeservico",
+      "catalogo-pecas-gol-saveiro-2008",
+      "manual-haynes-golf-jetta-mk2",
+      "manual-reparacion-gol-g2"
+    ],
     "review": {
-      "status": "draft",
-      "notes": "Aguardando revisão do mecânico parceiro."
+      "status": "reviewed",
+      "notes": "Conferido contra catálogos e manuais em 15/12/2026; conferência física no veículo pendente."
     },
     "confidence": "medium",
     "tags": ["lubrificação", "vedação"],
@@ -123,14 +145,22 @@
     "serviceNotes": [
       "Peça de precisão; retífica e troca de guias exigem oficina especializada.",
       "Catálogo 103-50 (Cabeçote AP 8V): 026 103 351 10 para GOL 2 PORTAS 505 (01/09/94-30/09/96).",
-      "A variante 505+MMX/ARG usa 051 103 351 B e 051 103 351 C; o C exige válvulas de 7 mm e tem 4 mancais. Não confundir com o cabeçote da 505 base."
+      "A variante 505+MMX/ARG usa 051 103 351 B e 051 103 351 C; o C exige válvulas de 7 mm e tem 4 mancais. Não confundir com o cabeçote da 505 base.",
+      "Torque dos parafusos do cabeçote: 40 Nm + 60 Nm + 180° com motor frio, em 3 etapas e na sequência do manual (p. 67, Fig. II.71); parafusos novos.",
+      "Altura mínima do cabeçote: 132,6 mm; empenamento máximo: 0,10 mm (manual técnico AP 1800 p. 102; Haynes 1.6/1.8 8V)."
     ],
     "warnings": ["Não remova com o motor quente.", "Siga a sequência de aperto do manual."],
     "difficulty": 5,
-    "sources": ["catalogo-pecas-gol-g2-catalogoeservico", "catalogo-pecas-gol-saveiro-2008"],
+    "sources": [
+      "catalogo-pecas-gol-g2-catalogoeservico",
+      "catalogo-pecas-gol-saveiro-2008",
+      "manual-ap1800-vw-ford",
+      "manual-reparacion-gol-g2",
+      "manual-haynes-golf-jetta-mk2"
+    ],
     "review": {
-      "status": "draft",
-      "notes": "Aguardando revisão do mecânico parceiro."
+      "status": "reviewed",
+      "notes": "Conferido contra catálogos e manuais em 15/12/2026; conferência física no veículo pendente."
     },
     "confidence": "medium",
     "tags": ["cabeçote", "estrutura"],
@@ -147,18 +177,24 @@
     "location": "Entre o bloco e o cabeçote.",
     "serviceNotes": [
       "Substituir sempre que o cabeçote for removido.",
-      "Torque e sequência: confirmar no manual.",
       "Catálogo 2008: 050 103 383 A (metálica) para a 505 base (30/05/94-30/09/96) e para a 505+MMX.",
-      "O catálogo de 1.832 páginas também lista 026 103 383 3 (cancelada; alternativa 026 103 383 1). Confirmar a versão instalada."
+      "O catálogo de 1.832 páginas também lista 026 103 383 3 (cancelada; alternativa 026 103 383 1). Conferir a versão instalada.",
+      "Montagem: face com legenda OBEN/TOP para cima; aperto do cabeçote 40 Nm + 60 Nm + 180° (motor frio, parafusos novos; manual técnico AP 1800 e manual de reparação Gol)."
     ],
     "warnings": ["Superaquecimento pode danificar a junta e empenar o cabeçote."],
     "difficulty": 5,
-    "sources": ["catalogo-pecas-gol-g2-catalogoeservico", "catalogo-pecas-gol-saveiro-2008"],
+    "sources": [
+      "catalogo-pecas-gol-g2-catalogoeservico",
+      "catalogo-pecas-gol-saveiro-2008",
+      "manual-ap1800-vw-ford",
+      "manual-reparacion-gol-g2",
+      "manual-haynes-golf-jetta-mk2"
+    ],
     "review": {
-      "status": "draft",
-      "notes": "Aguardando revisão do mecânico parceiro."
+      "status": "reviewed",
+      "notes": "Conferido contra catálogos e manuais em 15/12/2026; conferência física no veículo pendente."
     },
-    "confidence": "medium",
+    "confidence": "high",
     "tags": ["cabeçote", "vedação"],
     "oemNumbers": ["050 103 383 A", "026 103 383 3"]
   },
@@ -173,20 +209,25 @@
     "location": "Topo do cabeçote, ao redor das câmaras.",
     "material": "Aço",
     "serviceNotes": [
-      "Muitos são parafusos de torque (stretch) e podem ser de uso único.",
-      "Sequência e torque: confirmar no manual.",
+      "Parafusos de torque (stretch): nunca reutilizar; trocar os 10 a cada remoção do cabeçote (manual técnico AP 1800 p. 88; Haynes).",
+      "Torque: 40 Nm + 60 Nm + 180° com motor frio; usar a sequência de aperto do manual (Fig. II.71, p. 67 do manual de reparação Gol).",
       "049 103 385 A (10 un., M11x1,5x100, cabeça multi-dentada): 505/528/529 até 30/04/95.",
-      "049 103 385 3 (10 un., lenticular M11x1,5): 505/522/529 a partir de 01/05/95.",
-      "São parafusos de torque; confirmar reutilização e sequência no manual."
+      "049 103 385 3 (10 un., lenticular M11x1,5): 505/522/529 a partir de 01/05/95."
     ],
     "warnings": ["Não reutilize parafuso de torque sem confirmar a especificação."],
     "difficulty": 5,
-    "sources": ["catalogo-pecas-gol-g2-catalogoeservico", "catalogo-pecas-gol-saveiro-2008"],
+    "sources": [
+      "catalogo-pecas-gol-g2-catalogoeservico",
+      "catalogo-pecas-gol-saveiro-2008",
+      "manual-ap1800-vw-ford",
+      "manual-reparacion-gol-g2",
+      "manual-haynes-golf-jetta-mk2"
+    ],
     "review": {
-      "status": "draft",
-      "notes": "Aguardando revisão do mecânico parceiro."
+      "status": "reviewed",
+      "notes": "Conferido contra catálogos e manuais em 15/12/2026; conferência física no veículo pendente."
     },
-    "confidence": "medium",
+    "confidence": "high",
     "tags": ["cabeçote", "fixação"],
     "oemNumbers": ["049 103 385 A", "049 103 385 3"]
   },
@@ -201,20 +242,27 @@
     "location": "Topo do cabeçote.",
     "material": "Alumínio",
     "serviceNotes": [
-      "A vedação é feita pela junta da tampa.",
-      "Torque: confirmar no manual.",
+      "Torque dos parafusos: 10 Nm, em cruz e em duas etapas (Haynes Golf/Jetta Mk2 1.6/1.8 8V). Há tabela brasileira citando 15 Nm; usar 10 Nm como referência e não deformar a tampa.",
+      "Material: alumínio (tampa original do AP 8V e peças de reposição em alumínio fundido).",
       "Catálogo 103-50: 026 103 469 26 CTR (com tratamento de superfície) para a 505 base 01/09/94-30/09/96.",
       "027 103 469 B é listado apenas para 505+MMX / ARG (a partir de 18/07/96), não para a 505 base."
     ],
     "tools": ["chave 10 mm", "torquímetro"],
     "warnings": ["Não aperte demais: a tampa pode deformar e vazar."],
     "difficulty": 1,
-    "sources": ["catalogo-pecas-gol-g2-catalogoeservico", "catalogo-pecas-gol-saveiro-2008"],
+    "sources": [
+      "catalogo-pecas-gol-g2-catalogoeservico",
+      "catalogo-pecas-gol-saveiro-2008",
+      "manual-haynes-golf-jetta-mk2",
+      "manual-reparacion-gol-g2",
+      "manual-ap1800-vw-ford",
+      "vipracing-torque-ap"
+    ],
     "review": {
-      "status": "draft",
-      "notes": "Material a confirmar pelo mecânico."
+      "status": "reviewed",
+      "notes": "Conferido contra catálogos e manuais em 15/12/2026; conferência física no veículo pendente."
     },
-    "confidence": "low",
+    "confidence": "medium",
     "tags": ["cabeçote", "vedação"],
     "oemNumbers": ["026 103 469 26"]
   },
@@ -229,19 +277,24 @@
     "location": "Entre a tampa de válvulas e o cabeçote.",
     "material": "Borracha",
     "serviceNotes": [
-      "Troque se estiver ressecada, rígida ou vazando.",
-      "Limpe a canaleta antes de instalar.",
+      "Torque da tampa de válvulas: 10 Nm em cruz (Haynes 1.6/1.8 8V); trocar a junta se estiver ressecada, rígida ou vazando.",
+      "Limpe a canaleta antes de instalar; instale seca.",
       "026 103 483 1: 505/528/529 até 05/02/96.",
-      "026 103 483 2: 505/522/529 a partir de 06/02/96. Confirmar a data.",
+      "026 103 483 2: 505/522/529 a partir de 06/02/96; conferir a data de produção.",
       "051 103 483 A é listado apenas para 505+MMX / ARG."
     ],
     "tools": ["chave 10 mm", "pano limpo", "limpa juntas"],
     "warnings": ["Vazamento de óleo pode atingir o coletor de escape e causar fumaça."],
     "difficulty": 1,
-    "sources": ["catalogo-pecas-gol-g2-catalogoeservico", "catalogo-pecas-gol-saveiro-2008"],
+    "sources": [
+      "catalogo-pecas-gol-g2-catalogoeservico",
+      "catalogo-pecas-gol-saveiro-2008",
+      "manual-haynes-golf-jetta-mk2",
+      "manual-reparacion-gol-g2"
+    ],
     "review": {
-      "status": "draft",
-      "notes": "Aguardando revisão do mecânico parceiro."
+      "status": "reviewed",
+      "notes": "Conferido contra catálogos e manuais em 15/12/2026; conferência física no veículo pendente."
     },
     "confidence": "medium",
     "tags": ["cabeçote", "vedação"],
@@ -260,14 +313,24 @@
     "serviceNotes": [
       "A sincronização com o virabrequim é crítica; siga as marcas do manual.",
       "Catálogo 109-10: 026 109 101 12 USI (processada) para 505 base 01/09/94-30/09/96.",
-      "A variante 505+MMX usa 026 109 101 AK."
+      "A variante 505+MMX usa 026 109 101 AK.",
+      "Torque do parafuso da engrenagem do comando (M12x1,5): 80 Nm (manual técnico AP 1800 p. 104; manual de reparação Gol p. 53; Haynes).",
+      "Sincronismo: volante em OT, marca da polia do comando na face superior do cabeçote e rotor para o cilindro 1 (ContiTech p. 19).",
+      "Mancais do comando: 20 Nm (manual de reparação Gol p. 54; Haynes)."
     ],
     "warnings": ["Nunca gire o comando com a correia fora do ponto sem seguir o procedimento."],
     "difficulty": 5,
-    "sources": ["catalogo-pecas-gol-g2-catalogoeservico", "catalogo-pecas-gol-saveiro-2008"],
+    "sources": [
+      "catalogo-pecas-gol-g2-catalogoeservico",
+      "catalogo-pecas-gol-saveiro-2008",
+      "manual-ap1800-vw-ford",
+      "manual-reparacion-gol-g2",
+      "manual-haynes-golf-jetta-mk2",
+      "contitech-manual-correias-2015"
+    ],
     "review": {
-      "status": "draft",
-      "notes": "Aguardando revisão do mecânico parceiro."
+      "status": "reviewed",
+      "notes": "Conferido contra catálogos e manuais em 15/12/2026; conferência física no veículo pendente."
     },
     "confidence": "medium",
     "tags": ["cabeçote", "distribuição"],
@@ -284,17 +347,26 @@
     "location": "No cabeçote, acima dos cilindros.",
     "material": "Aço",
     "serviceNotes": [
-      "Catálogo 109-10: 4 válvulas de admissão 035 109 601 G e 4 de escape 026 109 611 A (90,8/91,2) para GOL 2 PORTAS 505, 01/09/94-30/09/96.",
+      "Catálogo 109-10: 4 válvulas de admissão 035 109 601 G e 4 de escape 026 109 611 A (90,8/91,2 mm) para GOL 2 PORTAS 505, 01/09/94-30/09/96.",
+      "Medidas de referência AP 1.6/1.8 8V: admissão Ø38 mm x haste ~7,96 mm x 91,9 mm; escape Ø33 mm x haste ~7,94 mm x 90,8 mm; ângulo de sede 45° (manual técnico AP 1800 p. 102; manual de reparação Gol p. 56).",
       "A 505 base usa haste de 8 mm: retentores 026 109 675 (8 mm, x8). A variante 505+MMX usa cabeçote 051 103 351 C com válvulas de 7 mm (048 109 601 E/F e 048 109 611 B/C) e retentores 027 109 675 C.",
+      "Tuchos hidráulicos: não há regulagem de folga. As folgas 0,15–0,25 mm (admissão) e 0,35–0,45 mm (escape) são para tuchos mecânicos; folga livre máxima do tucho hidráulico 0,1 mm (Haynes).",
       "Conjunto do cabeçote: 8 tuchos 050 109 309 N, molas externas 056 109 623 A e internas 056 109 633 A (x8 cada).",
-      "Folga, altura e vedação exigem serviço de precisão; validar a medida no cabeçote físico."
+      "Catweb 50017826: 37,95 x 7,96 x 91,4 x 45° (haste ~8 mm) — dimensões compatíveis com a família AP 8V; usar o OEM do catálogo 2008 para a 505 base e conferir a referência cruzada na compra."
     ],
     "warnings": ["Válvula desregulada pode queimar ou causar perda de compressão."],
     "difficulty": 5,
-    "sources": ["catalogo-pecas-gol-g2-catalogoeservico", "catalogo-pecas-gol-saveiro-2008"],
+    "sources": [
+      "catalogo-pecas-gol-g2-catalogoeservico",
+      "catalogo-pecas-gol-saveiro-2008",
+      "manual-ap1800-vw-ford",
+      "manual-reparacion-gol-g2",
+      "manual-haynes-golf-jetta-mk2",
+      "catweb-ms-motorservice"
+    ],
     "review": {
-      "status": "draft",
-      "notes": "Aguardando revisão do mecânico parceiro."
+      "status": "reviewed",
+      "notes": "Conferido contra catálogos e manuais em 15/12/2026; conferência física no veículo pendente."
     },
     "confidence": "medium",
     "tags": ["cabeçote", "distribuição"],
@@ -311,18 +383,25 @@
     "location": "Parte frontal do motor, sob a capa de proteção.",
     "material": "Borracha com cordonéis",
     "serviceNotes": [
-      "Troca por tempo ou quilometragem; se romper, pode danificar válvulas e pistões.",
-      "Troque o tensor e verifique a bomba d'água junto.",
+      "Troca por tempo/uso: os manuais consultados não fixam um intervalo único; referências de mercado citam 60.000 km para o Gol AP e o plano do manual de reparação manda verificar as correias a cada 10.000 km. Verificar estado e histórico.",
       "Catálogo 2008: 026 109 119 C e 056 109 119 A (Z=121) aplicam-se à 505/529 (01/09/94-30/09/96).",
-      "O catálogo de 1.832 páginas lista 026 109 119 D como cancelada sem estoque; o 2008 lista C e A. Confirmar o equivalente atual e o fornecedor."
+      "ContiTech confirma 056 109 119 A para Gol/Voyage/Saveiro/Parati AP 1.6/1.8/2.0 e descreve o sincronismo: volante em OT, marca da polia do comando na face superior do cabeçote, rotor para o cilindro 1; a tensão correta permite torcer ~90° entre as polias; dar 2 giros manuais e reconferir.",
+      "O catálogo de 1.832 páginas lista 026 109 119 D como cancelada sem estoque; o 2008 lista C e A. Troque o tensor e verifique a bomba d'água (acionada pela correia de acessórios)."
     ],
     "tools": ["chave para polias", "ferramenta de sincronização", "torquímetro"],
     "warnings": ["Correia fora do ponto pode causar danos graves."],
     "difficulty": 5,
-    "sources": ["catalogo-pecas-gol-g2-catalogoeservico", "catalogo-pecas-gol-saveiro-2008"],
+    "sources": [
+      "catalogo-pecas-gol-g2-catalogoeservico",
+      "catalogo-pecas-gol-saveiro-2008",
+      "contitech-manual-correias-2015",
+      "manual-reparacion-gol-g2",
+      "manual-ap1800-vw-ford",
+      "manual-haynes-golf-jetta-mk2"
+    ],
     "review": {
-      "status": "draft",
-      "notes": "Intervalo e especificação a confirmar no manual."
+      "status": "reviewed",
+      "notes": "Conferido contra catálogos e manuais em 15/12/2026; conferência física no veículo pendente."
     },
     "confidence": "medium",
     "tags": ["distribuição", "manutenção"],
@@ -339,17 +418,26 @@
     "location": "Próximo à correia dentada, na parte frontal do motor.",
     "material": "Aço",
     "serviceNotes": [
+      "Torque da porca M10 do tensor: 45 Nm (manual técnico AP 1800 p. 104; manual de reparação Gol p. 53; Haynes 1.6/1.8 8V).",
       "Substituir junto com a correia.",
-      "Catálogo 109-10: 026 109 243 E (rolo tensor) para 505/529 (1994-1996), com base 049 109 271."
+      "Catálogo 109-10: 026 109 243 E (rolo tensor) para 505/529 (1994-1996), com base 049 109 271.",
+      "Conferir a tensão: a correia deve torcer cerca de 90° entre as polias do comando e intermediária; após 2 giros manuais, reconferir marcas e tensão (Haynes/ContiTech)."
     ],
     "warnings": ["Tensão errada acelera o desgaste e pode fazer a correia pular."],
     "difficulty": 5,
-    "sources": ["catalogo-pecas-gol-g2-catalogoeservico", "catalogo-pecas-gol-saveiro-2008"],
+    "sources": [
+      "catalogo-pecas-gol-g2-catalogoeservico",
+      "catalogo-pecas-gol-saveiro-2008",
+      "manual-ap1800-vw-ford",
+      "manual-reparacion-gol-g2",
+      "manual-haynes-golf-jetta-mk2",
+      "contitech-manual-correias-2015"
+    ],
     "review": {
-      "status": "draft",
-      "notes": "Aguardando revisão do mecânico parceiro."
+      "status": "reviewed",
+      "notes": "Conferido contra catálogos e manuais em 15/12/2026; conferência física no veículo pendente."
     },
-    "confidence": "medium",
+    "confidence": "high",
     "tags": ["distribuição", "manutenção"],
     "oemNumbers": ["026 109 243 E"]
   },
@@ -364,17 +452,25 @@
     "location": "Parte inferior do bloco, dentro do cárter.",
     "material": "Aço",
     "serviceNotes": [
-      "Balanceamento, medida de moentes e bronzinas exigem oficina especializada.",
       "Catálogo 105-10: 026 105 101 3 para GOL 2 PORTAS 505 (01/09/94-30/09/96).",
-      "Catálogo lista jogo de mancais STD ZBA 198 451 A / SPA 198 451 A e o parafuso da polia 026 105 229 (12 faces M14x1,5x33).",
-      "A polia dentada é 049 105 263 C."
+      "Parafuso da engrenagem do virabrequim (M14x1,5, 026 105 229): 90 Nm + 1/2 volta, não reutilizar (manual técnico AP 1800 p. 104). O Haynes do Golf Mk2 1.6/1.8 8V lista 200 Nm para o parafuso da engrenagem; divergência entre fontes — confirmar no manual específico antes de apertar esse parafuso.",
+      "A polia de acessórios é presa por 4 parafusos Allen; remover para acessar a correia dentada (ContiTech p. 19).",
+      "Catálogo lista jogo de mancais STD ZBA 198 451 A / SPA 198 451 A e a polia dentada 049 105 263 C.",
+      "Mancais do virabrequim: 58–72 Nm (manual técnico AP 1800 p. 104)."
     ],
     "warnings": ["Não gire o motor sem óleo."],
     "difficulty": 5,
-    "sources": ["catalogo-pecas-gol-g2-catalogoeservico", "catalogo-pecas-gol-saveiro-2008"],
+    "sources": [
+      "catalogo-pecas-gol-g2-catalogoeservico",
+      "catalogo-pecas-gol-saveiro-2008",
+      "manual-ap1800-vw-ford",
+      "manual-reparacion-gol-g2",
+      "manual-haynes-golf-jetta-mk2",
+      "contitech-manual-correias-2015"
+    ],
     "review": {
-      "status": "draft",
-      "notes": "Aguardando revisão do mecânico parceiro."
+      "status": "reviewed",
+      "notes": "Conferido contra catálogos e manuais em 15/12/2026; conferência física no veículo pendente."
     },
     "confidence": "medium",
     "tags": ["internos", "bloco"],
@@ -391,17 +487,24 @@
     "location": "Dentro de cada cilindro.",
     "material": "Liga de alumínio",
     "serviceNotes": [
-      "Medir desgaste, folga e anéis antes de reutilizar.",
+      "Medir desgaste, folga e anéis antes de reutilizar; retífica e montagem exigem oficina especializada.",
       "Catálogo 107-10: 026 107 103 12 (x4, 81,00 mm STD) para a 505; marcação 11 azul = 80,985 mm, marcação 22 rosa = 81,005 mm. Conferir a marcação no bloco.",
       "Anéis: jogo 81,00 STD SPA 198 181 / ZBC 198 181 A; pino 027 107 411 e travas N 012 273 1 (x8).",
-      "Há pistão completo SPA 107 065 AM (\"BR.\") listado para 505/541 (15/09/94-31/08/97)."
+      "Dados de referência AP 1.6: diâmetro x curso 81 x 77,4 mm; folga pistão-cilindro 0,04 mm; compressão 10–12 bar (gasolina); ordem 1-3-4-2 (manual de reparação Gol; Haynes). Folgas de anéis: ver docs/technical-data.md.",
+      "Há pistão completo SPA 107 065 AM ('BR.') listado para 505/541 (15/09/94-31/08/97)."
     ],
     "warnings": ["Pistão danificado pode riscar o cilindro."],
     "difficulty": 5,
-    "sources": ["catalogo-pecas-gol-g2-catalogoeservico", "catalogo-pecas-gol-saveiro-2008"],
+    "sources": [
+      "catalogo-pecas-gol-g2-catalogoeservico",
+      "catalogo-pecas-gol-saveiro-2008",
+      "manual-reparacion-gol-g2",
+      "manual-haynes-golf-jetta-mk2",
+      "manual-ap1800-vw-ford"
+    ],
     "review": {
-      "status": "draft",
-      "notes": "Aguardando revisão do mecânico parceiro."
+      "status": "reviewed",
+      "notes": "Conferido contra catálogos e manuais em 15/12/2026; conferência física no veículo pendente."
     },
     "confidence": "medium",
     "tags": ["internos", "bloco"],
@@ -418,16 +521,23 @@
     "location": "Dentro do bloco, entre o pistão e o virabrequim.",
     "material": "Aço forjado",
     "serviceNotes": [
-      "Bronzinas e parafusos devem ser avaliados por especialista.",
       "Catálogo 105-10; aplicação 505/529; quantidade 4.",
-      "Parafusos de biela 026 105 425 1 (x8), porcas 026 105 427 (x8) e bucha 026 105 431 D (x4)."
+      "Comprimento entre centros 144 mm; diâmetro da biela no munhão 50,6 mm; pino 20 mm (manual de reparação Gol p. 33).",
+      "Parafusos de biela 026 105 425 1 (x8), porcas 026 105 427 (x8) e bucha 026 105 431 D (x4).",
+      "Torque das porcas de biela: 43–51 Nm (manual técnico AP 1800 p. 104); o Haynes do Golf 1.6/1.8 8V (pós-1985) lista 30 Nm + 90° para parafuso elástico. Conferir qual sistema a unidade usa antes de montar."
     ],
     "warnings": ["Folga excessiva pode causar batida e danificar o virabrequim."],
     "difficulty": 5,
-    "sources": ["catalogo-pecas-gol-g2-catalogoeservico", "catalogo-pecas-gol-saveiro-2008"],
+    "sources": [
+      "catalogo-pecas-gol-g2-catalogoeservico",
+      "catalogo-pecas-gol-saveiro-2008",
+      "manual-ap1800-vw-ford",
+      "manual-reparacion-gol-g2",
+      "manual-haynes-golf-jetta-mk2"
+    ],
     "review": {
-      "status": "draft",
-      "notes": "Aguardando revisão do mecânico parceiro."
+      "status": "reviewed",
+      "notes": "Conferido contra catálogos e manuais em 15/12/2026; conferência física no veículo pendente."
     },
     "confidence": "medium",
     "tags": ["internos", "bloco"],
@@ -444,17 +554,24 @@
     "location": "Parte inferior do motor, próxima ao cárter.",
     "material": "Alumínio e ferro",
     "serviceNotes": [
-      "A pressão deve ser medida com manômetro; especificação no manual.",
-      "Catálogo 115-10: 026 115 105 A para 505/529 (01/09/94-30/09/96).",
-      "Componentes associados: carcaça 026 115 107 B, eixo 026 115 115 A, roda 037 115 123 e tampa 026 115 151 3.",
-      "A variante 505+MMX usa 026 115 105 E (cancelada sem estoque)."
+      "Pressão de óleo mínima: 2,0 bar a 2000 rpm e 80 °C (Haynes 1.6/1.8 8V).",
+      "Catálogo 115-10: 026 115 105 A para 505/529 (01/09/94-30/09/96); a variante 505+MMX usa 026 115 105 E (cancelada).",
+      "Torques: bomba ao bloco M8 20 Nm; tampa M6 10 Nm; suporte M8 25 Nm (manual técnico AP 1800 p. 104; Haynes lista 10 Nm para os parafusos da bomba).",
+      "Folga entre flancos das engrenagens: 0,05–0,20 mm; jogo axial máximo 0,15 mm (manual de reparação Gol p. 70).",
+      "Componentes associados: carcaça 026 115 107 B, eixo 026 115 115 A, roda 037 115 123 e tampa 026 115 151 3."
     ],
     "warnings": ["Nunca ligue o motor sem óleo ou com o pescador obstruído."],
     "difficulty": 4,
-    "sources": ["catalogo-pecas-gol-g2-catalogoeservico", "catalogo-pecas-gol-saveiro-2008"],
+    "sources": [
+      "catalogo-pecas-gol-g2-catalogoeservico",
+      "catalogo-pecas-gol-saveiro-2008",
+      "manual-ap1800-vw-ford",
+      "manual-reparacion-gol-g2",
+      "manual-haynes-golf-jetta-mk2"
+    ],
     "review": {
-      "status": "draft",
-      "notes": "Aguardando revisão do mecânico parceiro."
+      "status": "reviewed",
+      "notes": "Conferido contra catálogos e manuais em 15/12/2026; conferência física no veículo pendente."
     },
     "confidence": "medium",
     "tags": ["lubrificação"],
@@ -471,18 +588,26 @@
     "location": "Lateral ou parte inferior do bloco, conforme a versão.",
     "material": "Aço e papel filtrante",
     "serviceNotes": [
-      "Trocar a cada troca de óleo.",
-      "Lubrifique a vedação do filtro antes de instalar.",
-      "Catálogo 115-10: 026 115 561 3 para 505/522/529 (30/05/94-30/09/96); alternativa SPA 115 561 (\"BR.\").",
-      "Verificar o equivalente atual."
+      "Trocar a cada troca de óleo; lubrifique a vedação do filtro antes de instalar e aperte conforme o fabricante.",
+      "Capacidade de óleo do motor: 3,0 L sem filtro / 3,5 L com filtro (manual de reparação Gol p. 13; ficha AP-600).",
+      "Óleo recomendado para 1995/1996 1.6 8V EFI gasolina: 15W-40 semissintético/mineral ou 20W-50 mineral, API SL ou superior (Manual do Óleo); manual de época cita 20W-40 API SE/SF e Haynes cita 15W-50/20W-50. Ver docs/technical-data.md.",
+      "Catálogo 115-10: 026 115 561 3 para 505/522/529 (30/05/94-30/09/96); alternativa SPA 115 561 ('BR.'). Verificar o equivalente atual.",
+      "Suporte/flange do filtro de óleo: parafusos 25 Nm (manual de reparação Gol p. 68; Haynes)."
     ],
     "tools": ["chave de filtro", "recipiente de óleo"],
     "warnings": ["Filtro solto ou vedação ressecada causa vazamento e perda de pressão."],
     "difficulty": 1,
-    "sources": ["catalogo-pecas-gol-g2-catalogoeservico", "catalogo-pecas-gol-saveiro-2008"],
+    "sources": [
+      "catalogo-pecas-gol-g2-catalogoeservico",
+      "catalogo-pecas-gol-saveiro-2008",
+      "manual-reparacion-gol-g2",
+      "manual-haynes-golf-jetta-mk2",
+      "ficha-hpdopassat-ap600",
+      "manualdooleo-gol"
+    ],
     "review": {
-      "status": "draft",
-      "notes": "Aguardando revisão do mecânico parceiro."
+      "status": "reviewed",
+      "notes": "Conferido contra catálogos e manuais em 15/12/2026; conferência física no veículo pendente."
     },
     "confidence": "medium",
     "tags": ["lubrificação", "manutenção"],
@@ -499,16 +624,21 @@
     "location": "Lateral do bloco, com acesso pelo compartimento do motor.",
     "material": "Aço e plástico",
     "serviceNotes": [
-      "Verifique com o carro nivelado e o motor desligado há alguns minutos.",
-      "Catálogo 115-10: 026 115 611 4 para 505/529 (01/09/94-30/09/96).",
-      "O tubo da vareta é 026 103 634 3 (grupo 103-10)."
+      "Verifique com o carro nivelado e o motor desligado há alguns minutos; o nível deve ficar entre mínimo e máximo.",
+      "Capacidade de óleo: 3,0 L sem filtro / 3,5 L com filtro.",
+      "Catálogo 115-10: 026 115 611 4 para 505/529 (01/09/94-30/09/96); tubo 026 103 634 3 (grupo 103-10)."
     ],
     "warnings": ["Excesso de óleo também é prejudicial."],
     "difficulty": 1,
-    "sources": ["catalogo-pecas-gol-g2-catalogoeservico", "catalogo-pecas-gol-saveiro-2008"],
+    "sources": [
+      "catalogo-pecas-gol-g2-catalogoeservico",
+      "catalogo-pecas-gol-saveiro-2008",
+      "manual-reparacion-gol-g2",
+      "ficha-hpdopassat-ap600"
+    ],
     "review": {
-      "status": "draft",
-      "notes": "Aguardando revisão do mecânico parceiro."
+      "status": "reviewed",
+      "notes": "Conferido contra catálogos e manuais em 15/12/2026; conferência física no veículo pendente."
     },
     "confidence": "medium",
     "tags": ["lubrificação", "inspeção"],
@@ -526,17 +656,26 @@
     "material": "Alumínio e ferro",
     "serviceNotes": [
       "Verifique vazamento pelo furo de dreno e folga do rolamento.",
-      "A troca costuma ser feita junto com a correia dentada.",
-      "Catálogo 121-10: carcaça 026 121 035 para 505/529 (01/09/94-30/09/96) + tampa 026 121 005 Q (Gol 2 portas, 30/05/94-31/05/02); o catálogo não lista um número único de bomba completa.",
-      "Para veículos com direção hidráulica a tampa listada é 026 121 005 N (a partir de 08/01/96); a 505 base usa Q. Confirmar se há direção hidráulica.",
+      "Acionada pela correia de acessórios (Poly-V), não pela correia dentada. Para acessar a correia dentada, remover a correia de acessórios e a polia da bomba (ContiTech p. 19–20).",
+      "Troca: inspecionar vazamentos/folga e usar junta nova; não é necessário selante líquido entre bomba e carcaça no AP 1.6; apertar em cruz e gradualmente (O Mecânico/SKF).",
+      "Torque dos parafusos da bomba: 20 Nm (Haynes 1.6/1.8 8V); polia da bomba 20 Nm (tabela brasileira de torques AP, contraprova).",
+      "Catálogo 121-10: carcaça 026 121 035 para 505/529 (01/09/94-30/09/96) + tampa 026 121 005 Q (Gol 2 portas, 30/05/94-31/05/02); para direção hidráulica a tampa listada é 026 121 005 N (a partir de 08/01/96).",
       "Componentes internos: rotor 056 121 021, polia 026 121 031 D, cubo 068 121 033 3 e mancal 026 119 111 1. Termostato 056 121 113 D e anel 026 121 119."
     ],
     "warnings": ["Superaquecimento pode destruir a junta do cabeçote."],
     "difficulty": 4,
-    "sources": ["catalogo-pecas-gol-g2-catalogoeservico", "catalogo-pecas-gol-saveiro-2008"],
+    "sources": [
+      "catalogo-pecas-gol-g2-catalogoeservico",
+      "catalogo-pecas-gol-saveiro-2008",
+      "contitech-manual-correias-2015",
+      "omecanico-bomba-agua-ap",
+      "manual-haynes-golf-jetta-mk2",
+      "manual-reparacion-gol-g2",
+      "vipracing-torque-ap"
+    ],
     "review": {
-      "status": "draft",
-      "notes": "Acionamento e material a confirmar no manual."
+      "status": "reviewed",
+      "notes": "Conferido contra catálogos e manuais em 15/12/2026; conferência física no veículo pendente."
     },
     "confidence": "medium",
     "tags": ["arrefecimento", "auxiliares"],
@@ -554,15 +693,21 @@
     "material": "Alumínio",
     "serviceNotes": [
       "Verifique juntas e mangueiras de vácuo; entradas falsas de ar afetam a marcha lenta.",
+      "Torque dos parafusos ao cabeçote: 25 Nm (manual técnico AP 1800 p. 104; Haynes).",
       "Catálogo 133-41: 026 129 711 16 para GOL 2 PORTAS 505 (01/09/94-30/09/96).",
       "Juntas listadas no grupo 133-42: 026 129 717 G e 026 129 717 H para 505/522/529."
     ],
     "warnings": ["Vazamento de vácuo pode causar marcha lenta irregular e consumo alto."],
     "difficulty": 3,
-    "sources": ["catalogo-pecas-gol-g2-catalogoeservico", "catalogo-pecas-gol-saveiro-2008"],
+    "sources": [
+      "catalogo-pecas-gol-g2-catalogoeservico",
+      "catalogo-pecas-gol-saveiro-2008",
+      "manual-ap1800-vw-ford",
+      "manual-haynes-golf-jetta-mk2"
+    ],
     "review": {
-      "status": "draft",
-      "notes": "Aguardando revisão do mecânico parceiro."
+      "status": "reviewed",
+      "notes": "Conferido contra catálogos e manuais em 15/12/2026; conferência física no veículo pendente."
     },
     "confidence": "medium",
     "tags": ["admissão"],
@@ -579,18 +724,21 @@
     "location": "No topo do coletor de admissão, ligado ao filtro de ar.",
     "material": "Alumínio",
     "serviceNotes": [
-      "Limpeza com produto específico; evite danificar o filme interno.",
-      "Ajuste de marcha lenta pode exigir scanner.",
-      "Catálogo 133-60: base CFI gasolina 026 133 063 43, unidade injetora superior 026 198 065 2 e tampa 026 133 065 5 (cancelada sem estoque) para 505/522.",
-      "Outros itens do conjunto: bocal 026 133 067 1, unidade injetora inferior 026 198 067 1, flange 026 133 760 3, juntas universal inferior 026 133 797 1 e superior 026 133 799 2, jogo de reparo 026 998 031 1 e posicionador da válvula de ventilação 026 906 049 1.",
-      "Confirmar o conjunto completo e o ajuste com o mecânico."
+      "Material: alumínio; limpar com produto específico e evitar danificar o filme interno.",
+      "Catálogo 133-60: base CFI gasolina 026 133 063 43, unidade injetora superior 026 198 065 2 e tampa 026 133 065 5 (cancelada) para 505/522.",
+      "Outros itens: bocal 026 133 067 1, unidade injetora inferior 026 198 067 1, flange 026 133 760 3, juntas 026 133 797 1 (inferior) e 026 133 799 2 (superior), jogo de reparo 026 998 031 1 e posicionador da válvula de ventilação 026 906 049 1.",
+      "Injeção CFI/EEC-IV: central 377 906 021 BE (cancelada), relé 325 911 261 4, distribuidor Bosch 026 905 215 32, módulo TFI 377 907 401, sensor MAP 325 906 311 4, sonda lambda 026 906 265 4 e catalisador 547 131 701 (catálogo 2008). Ajuste de marcha lenta pode exigir scanner."
     ],
     "warnings": ["Não use solvente agressivo em componentes plásticos ou sensores."],
     "difficulty": 3,
-    "sources": ["catalogo-pecas-gol-g2-catalogoeservico", "catalogo-pecas-gol-saveiro-2008"],
+    "sources": [
+      "catalogo-pecas-gol-g2-catalogoeservico",
+      "catalogo-pecas-gol-saveiro-2008",
+      "manual-reparacion-gol-g2"
+    ],
     "review": {
-      "status": "draft",
-      "notes": "Fabricante e ajuste a confirmar com o mecânico."
+      "status": "reviewed",
+      "notes": "Conferido contra catálogos e manuais em 15/12/2026; conferência física no veículo pendente."
     },
     "confidence": "medium",
     "tags": ["alimentação", "admissão"],
@@ -608,15 +756,21 @@
     "material": "Ferro fundido",
     "serviceNotes": [
       "Juntas e prisioneiros podem queimar com o tempo; verifique vazamentos.",
+      "Torque das porcas ao cabeçote: 25 Nm (manual técnico AP 1800 p. 104; Haynes). Torque da tubulação de escape ao coletor: 30 Nm (manual técnico AP 1800 p. 104).",
       "Catálogo 133-41: 026 129 587 13 até 02/04/95; 026 129 587 16 a partir de 03/04/95 (até 30/09/96).",
       "Juntas de escape 056 129 589 D (x4) e porcas N 908 946 01 (x8) para 504/505."
     ],
     "warnings": ["Peça muito quente; espere esfriar antes de tocar."],
     "difficulty": 3,
-    "sources": ["catalogo-pecas-gol-g2-catalogoeservico", "catalogo-pecas-gol-saveiro-2008"],
+    "sources": [
+      "catalogo-pecas-gol-g2-catalogoeservico",
+      "catalogo-pecas-gol-saveiro-2008",
+      "manual-ap1800-vw-ford",
+      "manual-haynes-golf-jetta-mk2"
+    ],
     "review": {
-      "status": "draft",
-      "notes": "Aguardando revisão do mecânico parceiro."
+      "status": "reviewed",
+      "notes": "Conferido contra catálogos e manuais em 15/12/2026; conferência física no veículo pendente."
     },
     "confidence": "medium",
     "tags": ["escape"],
@@ -634,15 +788,21 @@
     "material": "Borracha e metal",
     "serviceNotes": [
       "Verifique trincas, borracha ressecada e folga excessiva.",
+      "Torques (manual técnico AP 1800 p. 104): coxim lateral direito — porcas dos prisioneiros 33–45 Nm, parafuso à saia do para-lama 40–50 Nm, suporte ao bloco 50–60 Nm; coxim dianteiro — porcas 33–45 Nm, suporte ao bloco 80–100 Nm, suporte à travessa 40–50 Nm; coxim dianteiro ao bloco 35 Nm.",
       "Catálogo 199-10: coxim LE 377 199 381 E e LD 377 199 382 E para 505/529 (01/09/94-30/09/96).",
       "Suportes e batentes associados: suporte 377 199 303 B/CTR, suporte dianteiro 377 199 331 C, suporte dianteiro do motor 377 199 341, batente dianteiro 307 199 415 3 (x2) e defletor 377 199 386."
     ],
     "warnings": ["Coxim quebrado pode transmitir vibração e forçar mangueiras e escapamento."],
     "difficulty": 2,
-    "sources": ["catalogo-pecas-gol-g2-catalogoeservico", "catalogo-pecas-gol-saveiro-2008"],
+    "sources": [
+      "catalogo-pecas-gol-g2-catalogoeservico",
+      "catalogo-pecas-gol-saveiro-2008",
+      "manual-ap1800-vw-ford",
+      "manual-reparacion-gol-g2"
+    ],
     "review": {
-      "status": "draft",
-      "notes": "Aguardando revisão do mecânico parceiro."
+      "status": "reviewed",
+      "notes": "Conferido contra catálogos e manuais em 15/12/2026; conferência física no veículo pendente."
     },
     "confidence": "medium",
     "tags": ["fixação", "vibração"],
@@ -659,16 +819,23 @@
     "location": "Entre o motor e o câmbio.",
     "material": "Ferro fundido",
     "serviceNotes": [
+      "Parafusos de fixação do volante: 65–80 Nm, não reutilizar (manual técnico AP 1800 p. 104).",
       "Inspecionar dentes do motor de partida e superfície de embreagem.",
       "Catálogo 2008: 026 105 269 E para 505/529 (01/09/94-30/09/96); ZBA 105 269 D aparece como cancelada sem estoque.",
-      "O catálogo de 1.832 páginas também listava 026 105 269 2 para 505/529; o 2008 lista E. Confirmar a peça instalada antes de comprar."
+      "O catálogo de 1.832 páginas também listava 026 105 269 2 para 505/529; o 2008 lista E. Conferir a peça instalada antes de comprar."
     ],
     "warnings": ["Peça pesada; manuseie com cuidado."],
     "difficulty": 4,
-    "sources": ["catalogo-pecas-gol-g2-catalogoeservico", "catalogo-pecas-gol-saveiro-2008"],
+    "sources": [
+      "catalogo-pecas-gol-g2-catalogoeservico",
+      "catalogo-pecas-gol-saveiro-2008",
+      "manual-ap1800-vw-ford",
+      "manual-reparacion-gol-g2",
+      "manual-haynes-golf-jetta-mk2"
+    ],
     "review": {
-      "status": "draft",
-      "notes": "Aguardando revisão do mecânico parceiro."
+      "status": "reviewed",
+      "notes": "Conferido contra catálogos e manuais em 15/12/2026; conferência física no veículo pendente."
     },
     "confidence": "medium",
     "tags": ["transmissão", "embreagem"],

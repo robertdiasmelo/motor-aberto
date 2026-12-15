@@ -46,13 +46,13 @@
 
 ## O que ainda precisa de confirmação
 
-- Se o código de modelo **505** do catálogo é exatamente esta unidade (confirmar pela VIN/CRV) e se é **505 base** ou variante `+MMX`, `+658`, `+083+658`, `+573+658+624` (o catálogo 2008 separa as variantes; tampa de válvulas, cabeçote e válvulas mudam).
-- Potência exata de fábrica desta unidade (81 cv × 72 cv do catálogo Volda × 86 cv em fontes de 1995).
-- Presença de direção hidráulica (muda a tampa da bomba d'água: `026 121 005 N` com DH × `Q` sem DH) e ar-condicionado.
-- Fabricante gravado na central e no corpo de borboleta (o catálogo usa a designação EEC-IV; confirmar a peça física).
-- Confirmação física de catalisador e sonda lambda no veículo (listados no catálogo para a 505).
-- Torques, capacidades, sequências e validação dos OEMs extraídos.
-- Materiais de algumas peças (tampa de válvulas, coletores).
+- CRV/manual do proprietário: potência exata desta unidade — fontes públicas 1995/1996 convergem para **76 cv a 5.500 rpm** (12,3 kgfm a 3.500 rpm), mas o proprietário informa 81 cv, o manual argentino Gol 95 lista 79 cv DIN e a Volda lista 72 cv.
+- Etiqueta/CRV: o código de modelo **505** é compatível com esta unidade; pela faixa 01/09/94–30/09/96 do catálogo 2008, trata-se de **505 base** (as variantes `+MMX`, `+658`, `+083+658`, `+573+658+624` mudam tampa de válvulas, cabeçote, válvulas e comando). Conferir a etiqueta antes de comprar essas peças.
+- Inspeção visual: direção hidráulica (muda a tampa da bomba d'água: `026 121 005 N` com DH × `026 121 005 Q` sem DH), ar-condicionado, catalisador e sonda lambda instalados, fabricante gravado na central/corpo de borboleta e marcação do bloco (11 azul / 22 rosa).
+- Fotos e medidas do motor real para o mapa do cofre e modelagem 3D.
+- Divergências de torque que dependem do manual específico da unidade: tampa de válvulas (10 × 15 Nm), parafuso da engrenagem do virabrequim (90 Nm + 1/2 volta × 200 Nm), porcas de biela (43–51 Nm × 30 Nm + 90°).
+
+Torques, capacidades, materiais, sequências e dados de inspeção já pesquisados estão em [technical-data.md](technical-data.md).
 
 ## Fontes consultadas
 
@@ -62,6 +62,7 @@
 - Informações do proprietário (variante, código do motor, potência).
 - Catálogo de Peças Volkswagen Gol G2 (1994–2002), 1.832 páginas — referência privada em `manual/`.
 - Catálogo de Peças e Acessórios Gol/Saveiro 1994–2002, Edição 06/2008, 2.124 páginas — referência privada em `manual/`.
+- Manual Técnico do Motor AP 1800 (Treinamento de Serviço VW/Ford), Manual de Reparación y Ajustes Gol G2 (Editorial Cosmopolita), Haynes VW Golf & Jetta Mk2 (1.6/1.8 8V) e Continental ContiTech — Manual Técnico de Correias Dentadas (2015): dados consolidados em [technical-data.md](technical-data.md) e fontes em [references.md](references.md).
 
 ## Privacidade
 

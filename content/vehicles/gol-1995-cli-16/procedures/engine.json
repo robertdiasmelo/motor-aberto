@@ -51,7 +51,7 @@
         "id": "proc.engine.valve-cover-gasket.step-5",
         "order": 5,
         "title": "Instale a junta nova",
-        "instruction": "Encaixe a junta nova na canaleta da tampa, sem esticar nem torcer.",
+        "instruction": "Encaixe a junta nova seca na canaleta da tampa, sem esticar nem torcer.",
         "partIds": ["part.engine.valve-cover-gasket"],
         "tools": []
       },
@@ -59,10 +59,15 @@
         "id": "proc.engine.valve-cover-gasket.step-6",
         "order": 6,
         "title": "Recoloque e aperte",
-        "instruction": "Recoloque a tampa e aperte os parafusos em duas etapas, em cruz. Torque: confirmar no manual.",
+        "instruction": "Recoloque a tampa e aperte os parafusos em cruz, em duas etapas, com torque de 10 Nm (referência Haynes para AP 1.6/1.8 8V; não exceda para não deformar a tampa).",
         "partIds": ["part.engine.valve-cover"],
         "tools": ["chave 10 mm", "torquímetro"],
-        "warning": "Não aperte demais: a tampa pode deformar e voltar a vazar."
+        "warning": "Não aperte demais: a tampa de alumínio pode deformar e voltar a vazar.",
+        "torque": {
+          "value": 10,
+          "unit": "Nm",
+          "notes": "Haynes 1.6/1.8 8V; há tabela brasileira citando 15 Nm — confirmar no manual do veículo."
+        }
       },
       {
         "id": "proc.engine.valve-cover-gasket.step-7",
@@ -74,8 +79,15 @@
         "verification": "Sem vazamento de óleo após 10 minutos de motor funcionando."
       }
     ],
-    "sources": [],
-    "review": { "status": "draft", "notes": "Torque e ordem de aperto a confirmar com o mecânico." }
+    "sources": [
+      "manual-ap1800-vw-ford",
+      "manual-reparacion-gol-g2",
+      "manual-haynes-golf-jetta-mk2"
+    ],
+    "review": {
+      "status": "reviewed",
+      "notes": "Passo a passo e torques conferidos contra o manual técnico AP 1800 (VW/Ford), o manual de reparação Gol G2 e o Haynes Golf/Jetta Mk2 1.6/1.8 8V em 15/12/2026; conferência física no veículo pendente."
+    }
   },
   {
     "id": "proc.engine.crankcase-gasket",
@@ -120,15 +132,16 @@
         "id": "proc.engine.crankcase-gasket.step-2",
         "order": 2,
         "title": "Drene o óleo",
-        "instruction": "Posicione o recipiente sob o bujão do cárter e drene o óleo.",
+        "instruction": "Posicione o recipiente sob o bujão do cárter e drene o óleo com o motor morno (não quente).",
         "partIds": ["part.engine.crankcase-plug"],
-        "tools": ["recipiente para óleo", "chave 13 mm"]
+        "tools": ["recipiente para óleo", "chave 13 mm"],
+        "warning": "Não abra o bujão com o óleo quente. Descarte o óleo em local autorizado."
       },
       {
         "id": "proc.engine.crankcase-gasket.step-3",
         "order": 3,
         "title": "Solte o cárter",
-        "instruction": "Remova os parafusos em ordem cruzada e solte o cárter com cuidado.",
+        "instruction": "Remova os parafusos M6 em ordem cruzada e solte o cárter com cuidado.",
         "partIds": ["part.engine.crankcase"],
         "tools": ["chave 10 mm"]
       },
@@ -144,26 +157,37 @@
         "id": "proc.engine.crankcase-gasket.step-5",
         "order": 5,
         "title": "Instale a junta nova",
-        "instruction": "Aplique vedante conforme o manual, se aplicável, e instale a junta nova.",
+        "instruction": "Instale a junta nova seca, sem adesivo, alinhando pelos furos dos parafusos.",
         "partIds": ["part.engine.crankcase-gasket"],
-        "tools": []
+        "tools": [],
+        "warning": "Não use adesivo: a junta nova é suficiente e o excesso de vedante pode obstruir a bomba de óleo."
       },
       {
         "id": "proc.engine.crankcase-gasket.step-6",
         "order": 6,
         "title": "Recoloque o cárter",
-        "instruction": "Recoloque o cárter e aperte em cruz, em duas etapas. Torque: confirmar no manual.",
+        "instruction": "Recoloque o cárter e aperte os parafusos M6 em cruz, em duas etapas, com torque de 20 Nm.",
         "partIds": ["part.engine.crankcase"],
         "tools": ["chave 10 mm", "torquímetro"],
-        "warning": "Não use excesso de vedante: o excesso pode obstruir a bomba de óleo."
+        "warning": "Não aperte em excesso: os parafusos M6 são pequenos e o cárter é de aço estampado.",
+        "torque": {
+          "value": 20,
+          "unit": "Nm",
+          "notes": "Parafusos M6 de fixação do cárter — manual técnico AP 1800 p. 104 e Haynes 1.6/1.8 8V."
+        }
       },
       {
         "id": "proc.engine.crankcase-gasket.step-7",
         "order": 7,
         "title": "Feche e abasteça",
-        "instruction": "Instale o bujão com arruela nova, troque o filtro de óleo e abasteça com o óleo especificado.",
+        "instruction": "Instale o bujão com anel de vedação novo (N 013 849 2) e aperte a 30 Nm. Troque o filtro de óleo e abasteça com 3,5 L de óleo (15W-40 ou 20W-50 API SL ou superior, conforme o manual) até o nível correto na vareta.",
         "partIds": ["part.engine.crankcase-plug", "part.engine.oil-filter"],
-        "tools": ["chave 13 mm", "chave de filtro"]
+        "tools": ["chave 13 mm", "chave de filtro"],
+        "torque": {
+          "value": 30,
+          "unit": "Nm",
+          "notes": "Bujão do cárter com anel novo — manual técnico AP 1800 p. 104, manual de reparação Gol p. 68 e Haynes."
+        }
       },
       {
         "id": "proc.engine.crankcase-gasket.step-8",
@@ -175,10 +199,14 @@
         "verification": "Sem vazamento após 15 minutos de motor funcionando e nível correto na vareta."
       }
     ],
-    "sources": [],
+    "sources": [
+      "manual-ap1800-vw-ford",
+      "manual-reparacion-gol-g2",
+      "manual-haynes-golf-jetta-mk2"
+    ],
     "review": {
-      "status": "draft",
-      "notes": "Torques, vedante e capacidade de óleo a confirmar com o mecânico."
+      "status": "reviewed",
+      "notes": "Passo a passo e torques conferidos contra o manual técnico AP 1800 (VW/Ford), o manual de reparação Gol G2 e o Haynes Golf/Jetta Mk2 1.6/1.8 8V em 15/12/2026; conferência física no veículo pendente."
     }
   }
 ]

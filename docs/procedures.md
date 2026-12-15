@@ -42,10 +42,10 @@ Cada procedimento tem:
 
 - `title`, `slug`, `difficulty`, `estimatedMinutes`;
 - `tools`, `partIds`, `safety`;
-- `steps` com `order`, `title`, `instruction`, `partIds`, `tools`, `warning` e `verification`;
+- `steps` com `order`, `title`, `instruction`, `partIds`, `tools`, `torque`, `warning` e `verification`;
 - `sources` e `review`.
 
-Os dois procedimentos atuais são **rascunhos**. Torques não foram inventados; onde falta, a instrução manda confirmar no manual.
+Os dois procedimentos atuais estão com status `reviewed`: passo a passo e torques conferidos contra o manual técnico AP 1800 (VW/Ford), o manual de reparação Gol G2 e o Haynes Golf/Jetta Mk2 1.6/1.8 8V. Torques de referência: tampa de válvulas **10 Nm**; parafusos M6 do cárter **20 Nm**; bujão do cárter **30 Nm**. A etapa mostra o torque no player (modo guiado e modo desafio). Onde há divergência entre fontes, a observação aparece junto ao torque. Falta apenas a conferência física no veículo.
 
 ## Regras de foco
 
@@ -87,7 +87,8 @@ pnpm test:e2e
 
 ## Próximos passos
 
-- Torques e números OEM reais após a revisão do mecânico.
+- Conferência física das peças e torques no veículo real.
 - Animações de remoção/instalação por etapa.
 - Modelos GLB reais no lugar do placeholder.
 - Expansão do modo desafio para prazos e dicas progressivas (opcional).
+- Novos procedimentos (ex.: correia dentada), usando os dados de [technical-data.md](technical-data.md).

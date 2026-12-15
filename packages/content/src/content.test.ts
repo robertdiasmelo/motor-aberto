@@ -53,4 +53,22 @@ describe("conteúdo do Gol 1995", () => {
       expect(orders).toEqual(orders.map((_, index) => index + 1));
     }
   });
+
+  it("preenche os torques de referência dos procedimentos", async () => {
+    const bundle = await loadBundle("gol-1995-cli-16");
+    const valveCover = bundle.procedures.find(
+      (procedure) => procedure.id === "proc.engine.valve-cover-gasket",
+    );
+    const crankcase = bundle.procedures.find(
+      (procedure) => procedure.id === "proc.engine.crankcase-gasket",
+    );
+
+    const valveCoverTorque = valveCover?.steps.find((step) => step.order === 6)?.torque;
+    const sumpBoltsTorque = crankcase?.steps.find((step) => step.order === 6)?.torque;
+    const drainPlugTorque = crankcase?.steps.find((step) => step.order === 7)?.torque;
+
+    expect(valveCoverTorque).toMatchObject({ value: 10, unit: "Nm" });
+    expect(sumpBoltsTorque).toMatchObject({ value: 20, unit: "Nm" });
+    expect(drainPlugTorque).toMatchObject({ value: 30, unit: "Nm" });
+  });
 });

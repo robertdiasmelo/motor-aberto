@@ -129,4 +129,16 @@ test.describe("procedimentos", () => {
     await expect(player.getByRole("heading", { name: "Segurança" })).toBeVisible();
     await expect(player.getByRole("heading", { name: "Ferramentas" })).toBeVisible();
   });
+
+  test("mostra o torque de referência da etapa", async ({ page }) => {
+    await page.getByRole("button", { name: "Iniciar procedimento" }).first().click();
+
+    for (let index = 0; index < 5; index += 1) {
+      await page.getByRole("button", { name: "Próxima" }).click();
+    }
+
+    await expect(page.getByTestId("procedure-player")).toHaveAttribute("data-step", "6");
+    await expect(page.getByTestId("step-torque")).toContainText("10 Nm");
+    await expect(page.getByTestId("step-torque")).toContainText("Haynes");
+  });
 });

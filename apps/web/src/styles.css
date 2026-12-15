@@ -1159,6 +1159,21 @@ button {
   font-size: 11px;
 }
 
+.procedure-step__torque {
+  margin-top: 10px;
+  padding: 9px 10px;
+  border: 1px solid rgba(156, 199, 255, 0.4);
+  border-radius: 4px;
+  background: rgba(156, 199, 255, 0.07);
+  color: #b9d7ff;
+  font-size: 12px;
+  line-height: 1.5;
+}
+
+.procedure-step__torque span {
+  color: var(--muted);
+}
+
 .procedure-step__warning,
 .procedure-step__verification {
   margin-top: 10px;

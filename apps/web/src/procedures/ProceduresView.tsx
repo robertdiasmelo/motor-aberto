@@ -633,6 +633,16 @@ export default function ProceduresView({
                     </div>
                   ) : null}
 
+                  {lastConfirmedStep.torque ? (
+                    <div className="procedure-step__torque" data-testid="step-torque">
+                      <strong>Torque:</strong> {lastConfirmedStep.torque.value}{" "}
+                      {lastConfirmedStep.torque.unit}
+                      {lastConfirmedStep.torque.notes ? (
+                        <span> — {lastConfirmedStep.torque.notes}</span>
+                      ) : null}
+                    </div>
+                  ) : null}
+
                   {lastConfirmedStep.warning ? (
                     <div className="procedure-step__warning">
                       <strong>Atenção:</strong> {lastConfirmedStep.warning}
@@ -675,6 +685,13 @@ export default function ProceduresView({
             {step.tools.length > 0 ? (
               <div className="procedure-step__tools">
                 <strong>Ferramentas:</strong> {step.tools.join(" · ")}
+              </div>
+            ) : null}
+
+            {step.torque ? (
+              <div className="procedure-step__torque" data-testid="step-torque">
+                <strong>Torque:</strong> {step.torque.value} {step.torque.unit}
+                {step.torque.notes ? <span> — {step.torque.notes}</span> : null}
               </div>
             ) : null}
 

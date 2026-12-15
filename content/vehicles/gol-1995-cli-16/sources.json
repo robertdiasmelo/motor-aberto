@@ -89,9 +89,90 @@
     "notes": "Catálogo online gratuito da Volda para transmissão/suspensão/direção. Produto consultado: Pivô PI173. A lista de aplicações inclui GOL G-2 IE/MI AP 1600 UNC 72CV GASOLINA 1995-1997 e PARATI G-2 CLI/ATLI AP 1600 UNC 72CV 1995-1996. Útil para o módulo de suspensão/direção e para confirmar o código UNC; a potência de 72 cv diverge do informado (81 cv) e precisa de validação."
   },
   {
+    "id": "manual-ap1800-vw-ford",
+    "type": "manual",
+    "title": "Manual Técnico — Motor AP 1800 (Treinamento de Serviço Volkswagen/Ford)",
+    "url": "https://www.volkspage.net/technik/manuaisecatalogos/03/manual_ap1800.pdf",
+    "accessedAt": "2026-12-15",
+    "license": "Referência privada; não redistribuir. PDF público de terceiros; cópia local em manual/ (ignorada pelo Git).",
+    "notes": "101 páginas, digitalização em português do material de treinamento de serviço VW/Ford para AP 1800/AP 1800S (mesma família EA827 do AP-1600). Páginas 99–104 usadas para especificações e torques: cabeçote 40 Nm + 60 Nm + 180° (motor frio, parafusos novos), bujão do cárter 30 Nm, parafusos do cárter M6 20 Nm, engrenagem do virabrequim 90 Nm + 1/2 volta (não reutilizar), engrenagem do comando 80 Nm, engrenagem intermediária 80 Nm, porca do tensor 45 Nm, velas 25 Nm, capacidade de arrefecimento 6,0 L com aquecedor, mistura 40% aditivo N-052.774-A060 / 60% água, termostato 85–89 °C (gasolina)."
+  },
+  {
+    "id": "manual-reparacion-gol-g2",
+    "type": "manual",
+    "title": "Manual de Reparación y Ajustes — Gol (AB9/Gol 95) — Editorial Cosmopolita",
+    "url": "https://www.volkspage.net/technik/manuaisecatalogos/02/manualdereparacionysjustes_vwgolg2.pdf",
+    "accessedAt": "2026-12-15",
+    "license": "Referência privada; não redistribuir. PDF público de terceiros; cópia local em manual/ (ignorada pelo Git).",
+    "notes": "388 páginas, espanhol, digitalizado (não pesquisável). Cobre Gol GL/Gol 95/GLi/GTi com motores AP 1.6/1.8/2.0 e injeção CFI/EFI; prefixo de motor UNC identificado na tabela do comando (p. 55). Usado para: torque do cabeçote 40/60 Nm + 180° (p. 55 e 67), sequência de aperto (p. 67, Fig. II.71), engrenagem do comando/intermediária 80 Nm, tensor 45 Nm, tampa da distribuição 10 Nm, suporte do filtro de óleo 25 Nm, interruptor de pressão 25 Nm, cárter 20 Nm e bujão 30 Nm (p. 68), dimensões e folgas de válvulas (p. 56), plano de manutenção (p. 360–364) e capacidades: óleo 3,0 L sem filtro / 3,5 L com filtro, câmbio 2,0 L, arrefecimento 6,2 L (p. 13)."
+  },
+  {
+    "id": "manual-haynes-golf-jetta-mk2",
+    "type": "manual",
+    "title": "Haynes — VW Golf & Jetta Service and Repair Manual (Mk2, motores 1.6/1.8 8V EA827)",
+    "url": "http://www.type17.net/type17_infos/doc/golf_2/Golf2_Repair_Manual.pdf",
+    "accessedAt": "2026-12-15",
+    "license": "Referência privada; não redistribuir. PDF público de terceiros; cópia local em manual/ (ignorada pelo Git).",
+    "notes": "310 páginas, inglês, capítulo 2C (1.6/1.8 8V) com tabela de torques: tampa de válvulas 10 Nm, parafusos do cárter 20 Nm, bujão do cárter 30 Nm, polia do tensor 45 Nm, engrenagem do comando 80 Nm, bomba d'água 20 Nm, cabeçote 40 Nm + 60 Nm + 180° (motor frio, parafusos novos); cárter sem adesivo e com junta nova; válvulas 38/33 mm e haste ~8 mm; tuchos hidráulicos sem regulagem; pressão de óleo mínima 2,0 bar a 2000 rpm/80 °C. Capacidades do Golf Mk2 (4,0 L de óleo com filtro, 6,3 L de arrefecimento) usadas só como referência da família EA827; confirmar diferenças Gol × Golf."
+  },
+  {
+    "id": "contitech-manual-correias-2015",
+    "type": "manual",
+    "title": "Continental ContiTech — Manual Técnico de Correias Dentadas (Brasil, 2015)",
+    "url": "http://www.lacarolamentos.com.br/admin/wp-content/uploads/2016/06/manual-tecnico-correias-automotivas.pdf",
+    "accessedAt": "2026-12-15",
+    "license": "Referência privada; não redistribuir. PDF público do fabricante; cópia local em manual/ (ignorada pelo Git).",
+    "notes": "Manual do fabricante Continental ContiTech. Seção 'Motor AP 1.6/1.8/2.0 8 válvulas' (p. 19–21): sincronismo com volante em OT, marca da polia do comando na face superior do cabeçote e rotor apontando para o cilindro 1; remover correia do alternador e polia da bomba d'água para acessar a correia dentada; polia do virabrequim fixada por 4 parafusos Allen; tensão por flexão (torcer ~90°); dar 2 giros manuais e reconferir. Tabela de aplicação confirma 056 109 119 A para Gol/Voyage/Saveiro/Parati AP 1.6/1.8/2.0."
+  },
+  {
+    "id": "omecanico-bomba-agua-ap",
+    "type": "web",
+    "title": "Revista O Mecânico — Troca da bomba d'água do motor AP 1.6 8V (apoio técnico SKF)",
+    "url": "https://omecanico.com.br/troca-da-bomba-dagua-do-volkswagen-gol",
+    "accessedAt": "2026-12-15",
+    "license": "Consulta educacional; não redistribuir.",
+    "notes": "Procedimento em Gol 1997 AP 1.6 8V (150 mil km), com apoio técnico da SKF. Confirma que a bomba d'água é acionada pela correia de acessórios (remover correia de acessórios e polia da bomba), que não é necessário selante líquido na junta da bomba no AP 1.6 e que o aperto deve ser gradual e cruzado."
+  },
+  {
+    "id": "ficha-hpdopassat-ap600",
+    "type": "web",
+    "title": "HP do Passat — Motor AP-600 (ficha técnica)",
+    "url": "https://www.hpdopassat.com.br/motor-ap-600",
+    "accessedAt": "2026-12-15",
+    "license": "Consulta educacional; não redistribuir.",
+    "notes": "Ficha técnica detalhada do AP-600 1.6 (EA827), motores UN gasolina/UP álcool: diâmetro 81 mm, curso 77,4 mm, 1596 cm³, taxa 8,5:1 (gasolina), ordem 1-3-4-2, óleo 3,0 L sem filtro / 3,5 L com filtro, consumo máximo 1 L/1000 km, arrefecimento 5,4 L sem ar-quente / 6,1 L com ar-quente, termostato 78–82 °C gasolina, velas Bosch W8D/NGK BP5ES, folga 0,6–0,8 mm. Aplicar ao AP-1600 CFI com cautela (carburado × injetado)."
+  },
+  {
+    "id": "manual-proprietario-gol-g2",
+    "type": "manual",
+    "title": "Volkswagen do Brasil — Manual de Instruções Gol (G2; edição não datada)",
+    "url": "https://onlycars.com.br/wp-content/uploads/2024/02/manual-proprietario-gol-bola-g2-vw.pdf",
+    "accessedAt": "2026-12-15",
+    "license": "Referência privada; não redistribuir. PDF público de terceiros; cópia local em manual/ (ignorada pelo Git).",
+    "notes": "144 páginas, português, digitalizado. Exemplo de manual do Gol G2, mas a seção 7-02 descreve injeção multiponto digital e catalisador, indicando edição de G2 posterior (não o CFI 1995). Usado apenas para conferir estrutura de dados técnicos, alinhamento e orientações gerais; não usar como fonte primária de valores específicos do CLi 1.6 CFI 1995."
+  },
+  {
+    "id": "manualdooleo-gol",
+    "type": "web",
+    "title": "Manual do Óleo — tabela do Volkswagen Gol",
+    "url": "https://www.manualdooleo.com.br/tabela-oleo/volkswagen/gol",
+    "accessedAt": "2026-12-15",
+    "license": "Consulta educacional; não redistribuir.",
+    "notes": "Tabela de óleo por motor/ano: Gol 1.6 8V EFI gasolina 1995–1996 usa 3,5 L, 15W-40 semissintético/mineral ou 20W-50 mineral, API SL ou superior. Agregador que declara usar manuais oficiais; coerente com a capacidade de 3,5 L do manual de reparação Gol."
+  },
+  {
+    "id": "vipracing-torque-ap",
+    "type": "web",
+    "title": "Medidas de montagem e torque de aperto para Motores AP (VIP Racing/Área Técnica)",
+    "url": "https://pt.scribd.com/document/692163418/Medidas-de-montagem-e-torque-de-aperto-para-Motores-AP",
+    "accessedAt": "2026-12-15",
+    "license": "Consulta educacional; não redistribuir.",
+    "notes": "Compilação brasileira de oficina com medidas e torques dos motores AP 1.6/1.8/2.0: compressão 10–12 bar (gasolina), folgas, tampa de válvulas 15 Nm, polia da bomba d'água 20 Nm. Fonte de baixa/média confiabilidade; usada apenas como contraprova e para registrar divergências (tampa 10 × 15 Nm), não como fonte única."
+  },
+  {
     "id": "mecanico-revisor",
     "type": "interview",
     "title": "Revisão técnica — mecânico parceiro",
-    "notes": "Validação prática de peças, procedimentos, ferramentas e torques."
+    "notes": "Validação prática de peças, procedimentos, ferramentas e torques. Reservada para dúvidas de segurança, peças internas ou divergências que não se resolvam por manual/inspeção."
   }
 ]

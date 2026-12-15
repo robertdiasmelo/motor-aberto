@@ -45,13 +45,13 @@
     "rear": "tambor"
   },
   "notes": [
-    "Variante confirmada pelo proprietário: CLi 1.6 1995, motor AP-1600 código UNC, 81 cv, injeção monoponto CFI/TBI.",
-    "Algumas fontes listam 86 cv para a linha 1995 e 81 cv para 1996; a ficha desta unidade será confirmada com o manual/CRV.",
-    "O catálogo Volda lista a aplicação Gol G2 AP 1600 UNC 1995-1997 com 72 cv; a divergência de potência será confirmada com o manual/CRV/mecânico.",
-    "Os catálogos VW Gol G2 (1.832 páginas) e Gol/Saveiro 1994-2002 (Edição 06/2008, 2.124 páginas) identificam a aplicação do Gol 2 portas AP 1.6 como código de modelo 505 (01/09/94-30/09/96); os números OEM foram extraídos e cruzados, ficando em rascunho até a validação pela VIN/ano.",
-    "O catálogo 2008 traz o código UNC no número do bloco (UNC 103 011 12 11 azul / UNC 103 011 12 22 rosa) e lista motor completo AP 1.6L CFI 026 100 066 50 e motor parcial 026 100 031 47 para a 505.",
-    "O catálogo 2008 distingue a 505 base das variantes 505+MMX, 505+658, 505+083+658 e 505+573+658+624; confirmar o código/etiqueta da unidade antes de comprar peças (ex.: tampa de válvulas e válvulas mudam na 505+MMX).",
-    "O catálogo 2008 descreve a injeção CFI como central EEC-IV (377 906 021 BE, cancelada) com relé EEC-IV CFI 325 911 261 4, distribuidor eletrônico Bosch 026 905 215 32, módulo TFI/Dignition 377 907 401 (cancelado), sensor de pressão 325 906 311 4, sonda lambda 026 906 265 4 e catalisador 547 131 701; confirmar as peças instaladas no veículo.",
+    "Variante confirmada pelo proprietário: CLi 1.6 1995, motor AP-1600 código UNC, injeção monoponto CFI/TBI. O proprietário informa 81 cv.",
+    "Potência: fontes públicas da ficha 1995/1996 (Carros na Web, Ficha Completa, Turbo Notícias e ficha do Gol CLi 1995) convergem para 76 cv a 5.500 rpm e 12,3 kgfm a 3.500 rpm; o manual argentino Gol 95 lista 79 cv DIN (AP 1600i) e o catálogo Volda lista 72 cv para o UNC. Confirmar no CRV/manual do proprietário antes de alterar a ficha.",
+    "Os catálogos VW Gol G2 (1.832 páginas) e Gol/Saveiro 1994-2002 (Edição 06/2008, 2.124 páginas) identificam a aplicação do Gol 2 portas AP 1.6 como código de modelo 505 (01/09/94-30/09/96). Pela faixa de aplicação, a unidade 1995 se enquadra na 505 base; conferir etiqueta/CRV antes de comprar peças que mudam nas variantes +MMX/+658 (tampa de válvulas, cabeçote, válvulas, comando).",
+    "O catálogo 2008 traz o código UNC no número do bloco (UNC 103 011 12 11 azul / UNC 103 011 12 22 rosa) e lista motor completo AP 1.6L CFI 026 100 066 50 e motor parcial 026 100 031 47 para a 505. O manual de reparação Gol também identifica o prefixo UNC e o comando 026 12.",
+    "O catálogo 2008 descreve a injeção CFI como central EEC-IV (377 906 021 BE, cancelada) com relé EEC-IV CFI 325 911 261 4, distribuidor eletrônico Bosch 026 905 215 32, módulo TFI/Dignition 377 907 401 (cancelado), sensor de pressão 325 906 311 4, sonda lambda 026 906 265 4 e catalisador 547 131 701. São referências de catálogo; conferir as peças instaladas no veículo.",
+    "Torques, capacidades, folgas e especificações conferidos contra o Manual Técnico AP 1800 (VW/Ford), o Manual de Reparación y Ajustes Gol G2, o Haynes Golf/Jetta Mk2 1.6/1.8 8V e o manual ContiTech de correias: ver docs/technical-data.md. Valores principais: cabeçote 40 Nm + 60 Nm + 180° (motor frio, parafusos novos), tampa de válvulas 10 Nm, parafusos do cárter M6 20 Nm, bujão do cárter 30 Nm, engrenagem do comando 80 Nm, porca do tensor 45 Nm, velas 25 Nm; óleo 3,0 L sem filtro / 3,5 L com filtro; arrefecimento ~6,0 L com aquecedor (40% aditivo / 60% água).",
+    "A bomba d'água é acionada pela correia de acessórios (Poly-V), não pela correia dentada; a correia dentada sincroniza virabrequim, comando e árvore intermediária.",
     "Identificadores do veículo (placa, VIN, RENAVAM e número do motor) não são versionados."
   ],
   "sources": [
@@ -59,10 +59,18 @@
     "ficha-fichacompleta",
     "ficha-turbonoticias",
     "catalogo-pecas-gol-g2-catalogoeservico",
-    "catalogo-pecas-gol-saveiro-2008"
+    "catalogo-pecas-gol-saveiro-2008",
+    "manual-ap1800-vw-ford",
+    "manual-reparacion-gol-g2",
+    "manual-haynes-golf-jetta-mk2",
+    "contitech-manual-correias-2015",
+    "omecanico-bomba-agua-ap",
+    "ficha-hpdopassat-ap600",
+    "manualdooleo-gol",
+    "vipracing-torque-ap"
   ],
   "review": {
-    "status": "draft",
-    "notes": "Ficha baseada em fontes públicas e informação do proprietário; aguardando validação do mecânico revisor."
+    "status": "reviewed",
+    "notes": "Ficha conferida contra catálogos e manuais em 15/12/2026. Pendências são de conferência física/documental (CRV, etiqueta do modelo, peças instaladas), não de consulta ao mecânico."
   }
 }
