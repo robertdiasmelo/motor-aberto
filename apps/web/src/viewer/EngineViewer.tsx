@@ -11,11 +11,21 @@ import {
   useGLTF,
   useProgress,
 } from "@react-three/drei";
-import { Canvas, type ThreeEvent, useThree } from "@react-three/fiber";
+import { Canvas, type ThreeEvent, useFrame, useThree } from "@react-three/fiber";
 import { EffectComposer, N8AO, ToneMapping } from "@react-three/postprocessing";
 import { ToneMappingMode } from "postprocessing";
 import type { KeyboardEvent as ReactKeyboardEvent, ReactNode, RefObject } from "react";
-import { Component, Suspense, useCallback, useEffect, useMemo, useRef, useState } from "react";
+import {
+  Component,
+  createContext,
+  Suspense,
+  useCallback,
+  useContext,
+  useEffect,
+  useMemo,
+  useRef,
+  useState,
+} from "react";
 import { ACESFilmicToneMapping } from "three";
 import { recordDiagnostic } from "../diagnostics.js";
 import {
@@ -28,6 +38,13 @@ import { getPartGeometry } from "./meshGeometry.js";
 import type { PartView } from "./partViews.js";
 import VehicleBlockout from "./VehicleBlockout.js";
 import type { VehicleViewerProfile } from "./vehicleProfiles.js";
+import {
+  nextQualityTier,
+  shouldDegradeForFps,
+  VIEWER_QUALITY_PROFILES,
+  type ViewerQualityProfile,
+  type ViewerQualityTier,
+} from "./viewerQuality.js";
 
 export type CameraPreset = "threeQuarter" | "front" | "side" | "top" | "under";
 export type ViewerScene = "system" | "vehicle";
@@ -60,6 +77,7 @@ declare global {
         scene: ViewerScene;
         selectedSystemId: string | null;
         cameraPosition: number[] | null;
+        qualityTier: ViewerQualityTier;
       };
     };
   }
@@ -187,7 +205,7 @@ function CameraRig({
   const controls = controlsRef;
   const currentScene = useRef<ViewerScene | null>(null);
   const { camera } = useThree();
-  const { lowPower } = useViewerQuality();
+  const { profile } = useViewerQuality();
   const config = SCENE_CAMERAS[sceneMode];
 
   useEffect(() => {
@@ -203,21 +221,36 @@ function CameraRig({
       currentScene.current = sceneMode;
     }
 
-    void currentControls?.setLookAt(x, y, z, tx, ty, tz, !sceneChanged && !lowPower);
-  }, [preset, sceneMode, camera, config, lowPower, controlsRef]);
+    void currentControls?.setLookAt(x, y, z, tx, ty, tz, !sceneChanged && profile.smoothCamera);
+  }, [preset, sceneMode, camera, config, profile.smoothCamera, controlsRef]);
 
   return (
     <CameraControls
       ref={controls}
       makeDefault
-      smoothTime={lowPower ? 0 : 0.25}
+      smoothTime={profile.smoothCamera ? 0.25 : 0}
       minDistance={config.minDistance}
       maxDistance={config.maxDistance}
     />
   );
 }
 
-function useViewerQuality() {
+type ViewerQualityState = {
+  compact: boolean;
+  lowPower: boolean;
+  tier: ViewerQualityTier;
+  profile: ViewerQualityProfile;
+};
+
+const ViewerQualityContext = createContext<ViewerQualityState | null>(null);
+
+function ViewerQualityProvider({
+  requestedTier,
+  children,
+}: {
+  requestedTier: ViewerQualityTier;
+  children: ReactNode;
+}) {
   const width = useThree((state) => state.size.width);
   const gl = useThree((state) => state.gl);
   const softwareRenderer = useMemo(() => {
@@ -228,29 +261,89 @@ function useViewerQuality() {
       : "";
     return /swiftshader|llvmpipe|software/i.test(renderer);
   }, [gl]);
-  return { compact: width < 600, lowPower: softwareRenderer || width < 600 };
+  const compact = width < 600;
+  const lowPower = softwareRenderer || compact;
+  const tier: ViewerQualityTier = lowPower ? "low" : requestedTier;
+  const value = useMemo<ViewerQualityState>(
+    () => ({
+      compact,
+      lowPower,
+      tier,
+      profile: VIEWER_QUALITY_PROFILES[tier],
+    }),
+    [compact, lowPower, tier],
+  );
+
+  return <ViewerQualityContext.Provider value={value}>{children}</ViewerQualityContext.Provider>;
+}
+
+function useViewerQuality(): ViewerQualityState {
+  const value = useContext(ViewerQualityContext);
+  if (!value) {
+    throw new Error("useViewerQuality precisa estar dentro de ViewerQualityProvider.");
+  }
+  return value;
+}
+
+function QualityProbe({
+  onForceTier,
+  onDegrade,
+}: {
+  onForceTier: (tier: ViewerQualityTier) => void;
+  onDegrade: () => void;
+}) {
+  const { lowPower, tier } = useViewerQuality();
+  const probe = useRef({ frames: 0, elapsed: 0 });
+
+  useEffect(() => {
+    if (lowPower) {
+      onForceTier("low");
+    }
+  }, [lowPower, onForceTier]);
+
+  useFrame((_state, delta) => {
+    if (lowPower || tier === "low") {
+      return;
+    }
+    // Descarta o primeiro frame depois de uma pausa no frameloop "demand".
+    if (!(delta > 0 && delta <= 0.25)) {
+      return;
+    }
+    probe.current.frames += 1;
+    probe.current.elapsed += delta;
+    if (probe.current.frames >= 45 && probe.current.elapsed >= 1.2) {
+      const fps = probe.current.frames / probe.current.elapsed;
+      probe.current.frames = 0;
+      probe.current.elapsed = 0;
+      if (shouldDegradeForFps(fps)) {
+        onDegrade();
+      }
+    }
+  });
+
+  return null;
 }
 
 function ViewerAdaptiveDpr() {
-  const { lowPower } = useViewerQuality();
-  if (lowPower) {
+  const { profile } = useViewerQuality();
+  if (!profile.adaptiveDpr) {
     return null;
   }
   return <AdaptiveDpr pixelated={false} />;
 }
 
 function ViewerEffects() {
-  const { lowPower } = useViewerQuality();
+  const { profile } = useViewerQuality();
 
   return (
-    <EffectComposer multisampling={lowPower ? 0 : 4} enableNormalPass={false}>
+    <EffectComposer multisampling={profile.multisampling} enableNormalPass={false}>
       <N8AO
-        halfRes={lowPower}
-        quality={lowPower ? "low" : "high"}
+        halfRes={profile.ambientOcclusionHalfRes}
+        quality={profile.ambientOcclusionQuality}
         aoRadius={0.18}
         distanceFalloff={1.05}
         intensity={2.0}
-        denoiseSamples={lowPower ? 4 : 8}
+        denoiseSamples={profile.ambientOcclusionDenoiseSamples}
         denoiseRadius={10}
         color="#07080a"
       />
@@ -268,7 +361,7 @@ function ViewerLighting({
   fogNear: number;
   fogFar: number;
 }) {
-  const { lowPower } = useViewerQuality();
+  const { profile } = useViewerQuality();
 
   return (
     <>
@@ -281,8 +374,8 @@ function ViewerLighting({
         position={sceneMode === "system" ? [-3.6, 5.2, 3.8] : [4.5, 6, 3.5]}
         intensity={sceneMode === "system" ? 2.35 : 2.8}
         color={sceneMode === "system" ? "#fff6ea" : "#fff8ef"}
-        castShadow={sceneMode === "system" && !lowPower}
-        shadow-mapSize={[2048, 2048]}
+        castShadow={sceneMode === "system" && profile.directionalShadows}
+        shadow-mapSize={[profile.shadowMapSize, profile.shadowMapSize]}
         shadow-camera-left={-2.1}
         shadow-camera-right={2.1}
         shadow-camera-top={2.4}
@@ -316,7 +409,7 @@ function ViewerLighting({
       )}
       <pointLight position={[0, -2, 0]} intensity={0.18} color="#d93a2f" />
 
-      <Environment resolution={lowPower ? 256 : 512} frames={1}>
+      <Environment resolution={profile.environmentResolution} frames={1}>
         <Lightformer
           form="rect"
           intensity={2.7}
@@ -556,6 +649,7 @@ export default function EngineViewer({
   const cameraConfig = SCENE_CAMERAS[sceneMode];
   const [scenePending, setScenePending] = useState(false);
   const [retryKey, setRetryKey] = useState(0);
+  const [qualityTier, setQualityTier] = useState<ViewerQualityTier>("high");
   const cameraControlsRef = useRef<CameraControls>(null);
   const { active: loadingActive, progress } = useProgress();
   const loading = scenePending || loadingActive;
@@ -565,6 +659,14 @@ export default function EngineViewer({
     setScenePending(false);
     setRetryKey((current) => current + 1);
   }, [viewerProfile]);
+
+  const handleForceQualityTier = useCallback((tier: ViewerQualityTier) => {
+    setQualityTier((current) => (current === tier ? current : tier));
+  }, []);
+
+  const handleDegradeQuality = useCallback(() => {
+    setQualityTier((current) => nextQualityTier(current) ?? current);
+  }, []);
 
   const handleViewerKeyDown = (event: ReactKeyboardEvent<HTMLElement>) => {
     const controls = cameraControlsRef.current;
@@ -612,6 +714,7 @@ export default function EngineViewer({
         scene: sceneMode,
         selectedSystemId,
         cameraPosition: cameraControlsRef.current?.camera.position.toArray() ?? null,
+        qualityTier,
       }),
     };
 
@@ -627,6 +730,7 @@ export default function EngineViewer({
     cameraPreset,
     sceneMode,
     selectedSystemId,
+    qualityTier,
   ]);
 
   return (
@@ -638,6 +742,7 @@ export default function EngineViewer({
       aria-label={`Modelo 3D interativo: ${viewerProfile.detailedSceneLabel}. Use as setas do teclado para girar, + e − para aproximar ou afastar, e os botões da lista para selecionar peças.`}
       aria-keyshortcuts="ArrowLeft ArrowRight ArrowUp ArrowDown + -"
       aria-busy={loading}
+      data-quality-tier={qualityTier}
       onKeyDown={handleViewerKeyDown}
       onPointerDown={(event) => {
         if (event.pointerType === "mouse") {
@@ -663,7 +768,7 @@ export default function EngineViewer({
         <Canvas
           shadows="percentage"
           frameloop="demand"
-          dpr={[1, 1.75]}
+          dpr={VIEWER_QUALITY_PROFILES[qualityTier].dpr}
           camera={{
             position: SCENE_CAMERAS.system.positions.threeQuarter,
             fov: 38,
@@ -684,68 +789,75 @@ export default function EngineViewer({
             }
           }}
         >
-          <ViewerLighting
-            sceneMode={sceneMode}
-            fogNear={cameraConfig.fogNear}
-            fogFar={cameraConfig.fogFar}
-          />
-
-          <Suspense fallback={<SceneLoadingFallback onLoadingChange={setScenePending} />}>
-            {sceneMode === "vehicle" ? (
-              <VehicleBlockout
-                viewerProfile={viewerProfile}
-                selectedSystemId={selectedSystemId}
-                onSelectSystem={(systemId) => onSelectSystem?.(systemId)}
-                showLabels={showLabels}
-              />
-            ) : (
-              <EngineModel
-                parts={parts}
-                viewerProfile={viewerProfile}
-                selectedPartId={selectedPartId}
-                onSelectPart={onSelectPart}
-                explode={explode}
-                showLabels={showLabels}
-                transparent={transparent}
-                focusPartIds={focusPartIds}
-              />
-            )}
-          </Suspense>
-
-          {!(sceneMode === "vehicle" && cameraPreset === "under") ? (
-            <ContactShadows
-              key={sceneMode}
-              position={[0, cameraConfig.floorY, 0]}
-              opacity={sceneMode === "vehicle" ? 0.62 : 0.5}
-              scale={sceneMode === "vehicle" ? 11 : 8}
-              blur={2.2}
-              far={3.2}
-              resolution={sceneMode === "vehicle" ? 512 : 256}
-              frames={1}
-              color="#000000"
+          <ViewerQualityProvider requestedTier={qualityTier}>
+            <QualityProbe onForceTier={handleForceQualityTier} onDegrade={handleDegradeQuality} />
+            <ViewerLighting
+              sceneMode={sceneMode}
+              fogNear={cameraConfig.fogNear}
+              fogFar={cameraConfig.fogFar}
             />
-          ) : null}
 
-          {!(sceneMode === "vehicle" && cameraPreset === "under") ? (
-            <Grid
-              position={[0, cameraConfig.floorY - 0.005, 0]}
-              args={[cameraConfig.gridSize, cameraConfig.gridSize]}
-              cellSize={0.2}
-              cellThickness={0.6}
-              cellColor="#232426"
-              sectionSize={1}
-              sectionThickness={1}
-              sectionColor="#383a3d"
-              fadeDistance={cameraConfig.fadeDistance}
-              fadeStrength={1}
-              infiniteGrid
+            <Suspense fallback={<SceneLoadingFallback onLoadingChange={setScenePending} />}>
+              {sceneMode === "vehicle" ? (
+                <VehicleBlockout
+                  viewerProfile={viewerProfile}
+                  selectedSystemId={selectedSystemId}
+                  onSelectSystem={(systemId) => onSelectSystem?.(systemId)}
+                  showLabels={showLabels}
+                />
+              ) : (
+                <EngineModel
+                  parts={parts}
+                  viewerProfile={viewerProfile}
+                  selectedPartId={selectedPartId}
+                  onSelectPart={onSelectPart}
+                  explode={explode}
+                  showLabels={showLabels}
+                  transparent={transparent}
+                  focusPartIds={focusPartIds}
+                />
+              )}
+            </Suspense>
+
+            {!(sceneMode === "vehicle" && cameraPreset === "under") ? (
+              <ContactShadows
+                key={sceneMode}
+                position={[0, cameraConfig.floorY, 0]}
+                opacity={sceneMode === "vehicle" ? 0.62 : 0.5}
+                scale={sceneMode === "vehicle" ? 11 : 8}
+                blur={2.2}
+                far={3.2}
+                resolution={sceneMode === "vehicle" ? 512 : 256}
+                frames={1}
+                color="#000000"
+              />
+            ) : null}
+
+            {!(sceneMode === "vehicle" && cameraPreset === "under") ? (
+              <Grid
+                position={[0, cameraConfig.floorY - 0.005, 0]}
+                args={[cameraConfig.gridSize, cameraConfig.gridSize]}
+                cellSize={0.2}
+                cellThickness={0.6}
+                cellColor="#232426"
+                sectionSize={1}
+                sectionThickness={1}
+                sectionColor="#383a3d"
+                fadeDistance={cameraConfig.fadeDistance}
+                fadeStrength={1}
+                infiniteGrid
+              />
+            ) : null}
+
+            <ViewerEffects />
+            <ViewerAdaptiveDpr />
+
+            <CameraRig
+              preset={cameraPreset}
+              sceneMode={sceneMode}
+              controlsRef={cameraControlsRef}
             />
-          ) : null}
-
-          <ViewerEffects />
-          <ViewerAdaptiveDpr />
-
-          <CameraRig preset={cameraPreset} sceneMode={sceneMode} controlsRef={cameraControlsRef} />
+          </ViewerQualityProvider>
         </Canvas>
       </ViewerErrorBoundary>
     </section>

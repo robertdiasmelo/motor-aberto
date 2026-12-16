@@ -11,6 +11,9 @@ test.describe("vista 3D", () => {
     await expect(page.getByTestId("viewer-shell")).toBeVisible();
     await expect(page.locator("canvas")).toBeVisible();
     await expect(page.getByTestId("viewer-part-chip")).toHaveCount(25);
+    await expect
+      .poll(() => page.evaluate(() => window.__motorAberto?.getState().qualityTier))
+      .toBe("low");
   });
 
   test("seleciona o cárter pela lista", async ({ page }) => {
