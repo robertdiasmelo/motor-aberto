@@ -40,6 +40,32 @@ test.describe("vista 3D", () => {
     await expect(shell).toHaveAttribute("data-camera", "front");
   });
 
+  test("câmera gira e aproxima pelo teclado", async ({ page }) => {
+    const viewer = page.getByTestId("viewer-canvas");
+    await viewer.focus();
+    await expect(viewer).toBeFocused();
+
+    await expect
+      .poll(() => page.evaluate(() => window.__motorAberto?.getState().cameraPosition))
+      .not.toBeNull();
+
+    const initial = await page.evaluate(
+      () => window.__motorAberto?.getState().cameraPosition ?? null,
+    );
+    await page.keyboard.press("ArrowRight");
+    await expect
+      .poll(() => page.evaluate(() => window.__motorAberto?.getState().cameraPosition))
+      .not.toEqual(initial);
+
+    const rotated = await page.evaluate(
+      () => window.__motorAberto?.getState().cameraPosition ?? null,
+    );
+    await page.keyboard.press("+");
+    await expect
+      .poll(() => page.evaluate(() => window.__motorAberto?.getState().cameraPosition))
+      .not.toEqual(rotated);
+  });
+
   test("abre uma peça do catálogo no 3D", async ({ page }) => {
     await page.getByRole("tab", { name: "Catálogo" }).click();
     await page.locator('[data-testid="part-card"][data-part-id="part.engine.crankcase"]').click();

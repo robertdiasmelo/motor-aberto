@@ -1,5 +1,6 @@
 import type { Part } from "@motor-aberto/schema";
 import {
+  AdaptiveDpr,
   CameraControls,
   ContactShadows,
   Edges,
@@ -13,7 +14,7 @@ import {
 import { Canvas, type ThreeEvent, useThree } from "@react-three/fiber";
 import { EffectComposer, N8AO, ToneMapping } from "@react-three/postprocessing";
 import { ToneMappingMode } from "postprocessing";
-import type { ReactNode } from "react";
+import type { KeyboardEvent as ReactKeyboardEvent, ReactNode, RefObject } from "react";
 import { Component, Suspense, useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { ACESFilmicToneMapping } from "three";
 import {
@@ -57,6 +58,7 @@ declare global {
         camera: CameraPreset;
         scene: ViewerScene;
         selectedSystemId: string | null;
+        cameraPosition: number[] | null;
       };
     };
   }
@@ -168,8 +170,16 @@ function clearViewerModelCache(viewerProfile: VehicleViewerProfile): void {
   }
 }
 
-function CameraRig({ preset, sceneMode }: { preset: CameraPreset; sceneMode: ViewerScene }) {
-  const controls = useRef<CameraControls>(null);
+function CameraRig({
+  preset,
+  sceneMode,
+  controlsRef,
+}: {
+  preset: CameraPreset;
+  sceneMode: ViewerScene;
+  controlsRef: RefObject<CameraControls | null>;
+}) {
+  const controls = controlsRef;
   const currentScene = useRef<ViewerScene | null>(null);
   const { camera } = useThree();
   const { lowPower } = useViewerQuality();
@@ -179,6 +189,7 @@ function CameraRig({ preset, sceneMode }: { preset: CameraPreset; sceneMode: Vie
     const [x, y, z] = config.positions[preset];
     const [tx, ty, tz] = config.target;
     const sceneChanged = currentScene.current !== sceneMode;
+    const currentControls = controlsRef.current;
 
     if (sceneChanged) {
       camera.position.set(x, y, z);
@@ -187,8 +198,8 @@ function CameraRig({ preset, sceneMode }: { preset: CameraPreset; sceneMode: Vie
       currentScene.current = sceneMode;
     }
 
-    void controls.current?.setLookAt(x, y, z, tx, ty, tz, !sceneChanged && !lowPower);
-  }, [preset, sceneMode, camera, config, lowPower]);
+    void currentControls?.setLookAt(x, y, z, tx, ty, tz, !sceneChanged && !lowPower);
+  }, [preset, sceneMode, camera, config, lowPower, controlsRef]);
 
   return (
     <CameraControls
@@ -213,6 +224,14 @@ function useViewerQuality() {
     return /swiftshader|llvmpipe|software/i.test(renderer);
   }, [gl]);
   return { compact: width < 600, lowPower: softwareRenderer || width < 600 };
+}
+
+function ViewerAdaptiveDpr() {
+  const { lowPower } = useViewerQuality();
+  if (lowPower) {
+    return null;
+  }
+  return <AdaptiveDpr pixelated={false} />;
 }
 
 function ViewerEffects() {
@@ -532,6 +551,7 @@ export default function EngineViewer({
   const cameraConfig = SCENE_CAMERAS[sceneMode];
   const [scenePending, setScenePending] = useState(false);
   const [retryKey, setRetryKey] = useState(0);
+  const cameraControlsRef = useRef<CameraControls>(null);
   const { active: loadingActive, progress } = useProgress();
   const loading = scenePending || loadingActive;
   const progressPercent = Math.max(0, Math.min(100, Math.round(progress)));
@@ -540,6 +560,40 @@ export default function EngineViewer({
     setScenePending(false);
     setRetryKey((current) => current + 1);
   }, [viewerProfile]);
+
+  const handleViewerKeyDown = (event: ReactKeyboardEvent<HTMLElement>) => {
+    const controls = cameraControlsRef.current;
+    if (!controls) {
+      return;
+    }
+    const rotateStep = event.shiftKey ? 0.12 : 0.28;
+    const dollyStep = event.shiftKey ? 0.35 : 0.75;
+    switch (event.key) {
+      case "ArrowLeft":
+        void controls.rotate(-rotateStep, 0, true);
+        break;
+      case "ArrowRight":
+        void controls.rotate(rotateStep, 0, true);
+        break;
+      case "ArrowUp":
+        void controls.rotate(0, -rotateStep * 0.55, true);
+        break;
+      case "ArrowDown":
+        void controls.rotate(0, rotateStep * 0.55, true);
+        break;
+      case "+":
+      case "=":
+        void controls.dolly(-dollyStep, true);
+        break;
+      case "-":
+      case "_":
+        void controls.dolly(dollyStep, true);
+        break;
+      default:
+        return;
+    }
+    event.preventDefault();
+  };
 
   useEffect(() => {
     window.__motorAberto = {
@@ -552,6 +606,7 @@ export default function EngineViewer({
         camera: cameraPreset,
         scene: sceneMode,
         selectedSystemId,
+        cameraPosition: cameraControlsRef.current?.camera.position.toArray() ?? null,
       }),
     };
 
@@ -573,8 +628,17 @@ export default function EngineViewer({
     <section
       className="viewer-canvas"
       data-testid="viewer-canvas"
-      aria-label={`Modelo 3D interativo: ${viewerProfile.detailedSceneLabel}`}
+      // biome-ignore lint/a11y/noNoninteractiveTabindex: cena 3D interativa com controles de câmera por teclado
+      tabIndex={0}
+      aria-label={`Modelo 3D interativo: ${viewerProfile.detailedSceneLabel}. Use as setas do teclado para girar, + e − para aproximar ou afastar, e os botões da lista para selecionar peças.`}
+      aria-keyshortcuts="ArrowLeft ArrowRight ArrowUp ArrowDown + -"
       aria-busy={loading}
+      onKeyDown={handleViewerKeyDown}
+      onPointerDown={(event) => {
+        if (event.pointerType === "mouse") {
+          event.currentTarget.focus({ preventScroll: true });
+        }
+      }}
     >
       {loading ? (
         <div
@@ -674,8 +738,9 @@ export default function EngineViewer({
           ) : null}
 
           <ViewerEffects />
+          <ViewerAdaptiveDpr />
 
-          <CameraRig preset={cameraPreset} sceneMode={sceneMode} />
+          <CameraRig preset={cameraPreset} sceneMode={sceneMode} controlsRef={cameraControlsRef} />
         </Canvas>
       </ViewerErrorBoundary>
     </section>

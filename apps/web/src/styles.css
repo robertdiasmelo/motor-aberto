@@ -5505,3 +5505,9 @@ a.brand:hover .brand__title span {
     min-height: 44px;
   }
 }
+
+/* Foco visível e operação por teclado na cena 3D */
+.viewer-canvas:focus-visible {
+  outline: 2px solid var(--accent-2);
+  outline-offset: 2px;
+}

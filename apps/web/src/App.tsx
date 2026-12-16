@@ -505,9 +505,10 @@ function HelpSheet({ onClose }: { onClose: () => void }) {
             <div>
               <strong>Vista 3D</strong>
               <p>
-                Arraste para girar e use a roda ou dois dedos para aproximar. Alterne entre o
-                sistema detalhado e “Carro completo”; toque em uma peça ou sistema para selecionar e
-                use “Separar peças” para abrir o conjunto.
+                Arraste para girar e use a roda ou dois dedos para aproximar. No teclado, foque a
+                cena e use as setas para girar e +/− para aproximar. Alterne entre o sistema
+                detalhado e “Carro completo”; toque em uma peça ou sistema para selecionar e use
+                “Separar peças” para abrir o conjunto.
               </p>
             </div>
           </li>
@@ -1209,7 +1210,7 @@ export default function App() {
                   <p className="viewer-hint">
                     {viewerScene === "vehicle"
                       ? `Toque em um sistema para destacá-lo · a carroceria fica transparente para mostrar os sistemas internos. Use os botões abaixo para alternar entre o carro e o ${viewerProfile.detailedSceneLabel.toLowerCase()}.`
-                      : "Arraste para girar · use a roda ou dois dedos para aproximar · toque em uma peça para ver os detalhes."}
+                      : "Arraste para girar · use a roda ou dois dedos para aproximar · no teclado, setas giram e +/− aproximam · toque em uma peça para ver os detalhes."}
                   </p>
 
                   <ViewerControls
