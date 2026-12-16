@@ -24,7 +24,13 @@ Segundo ciclo de melhorias:
 - **Feedback multissensorial com opção de desligar** — sons curtos e vibração em acertos/erros/conclusões, preferências locais e toggles em Ajuda (`e0d606b`).
 - **Regressão visual** — snapshots do catálogo inicial e da cena 3D em câmera fixa no E2E (`9f8f928`).
 
-**Ainda em aberto (próximos ciclos):** verificação física/revisão humana do conteúdo (`verified`), mídia própria nas peças, code-splitting por veículo no bundle do catálogo, LOD/KTX2 e medição de FPS em dispositivo real, smoke cross-browser (Firefox/WebKit), observabilidade privacy-first e i18n.
+Terceiro ciclo de melhorias:
+
+- **Code-splitting por veículo** — metadados leves no shell, fontes/sistemas/peças/procedimentos em chunks sob demanda com cache e tela de carregamento/erro; shell caiu de ~148 KB para ~132 KB gzip e o seed de conteúdo ficou separado (~19 KB gzip) (`8327a0e`).
+- **Smoke cross-browser em Firefox** — projeto Playwright separado sem depender de WebGL, rodando no CI junto com Chromium (`2bbd654`); WebKit fica pendente de bibliotecas nativas no ambiente local.
+- **Observabilidade privacy-first** — registro local dos últimos erros (ring buffer sanitizado) + relato por e-mail montado com diagnóstico revisável, sem envio automático (`a9a07b2`).
+
+**Ainda em aberto (próximos ciclos):** verificação física/revisão humana do conteúdo (`verified`), mídia própria nas peças, LOD/KTX2 e medição de FPS em dispositivo real, smoke em WebKit, i18n e deploy real (por último, conforme definido).
 
 ---
 

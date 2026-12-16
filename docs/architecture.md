@@ -25,6 +25,8 @@ content/ (JSON versionado, um bundle por veículo)
 
 O conteúdo é a fonte da verdade. O app descobre os veículos ativos pelo manifesto e pelas pastas de conteúdo, valida com Zod no carregamento e no build. O CI bloqueia merge se `content:lint` ou os testes de schema/conteúdo falharem. Veículos novos entram como bundle + manifesto + (quando houver 3D) perfil de cena — sem espalhar `if (veiculo === "gol")` pelo app.
 
+Carregamento multi-veículo: apenas os `vehicle.json` (metadados leves) entram no shell para o seletor de coleção; fontes, sistemas, peças e procedimentos são carregados sob demanda em chunks separados por veículo (`loadVehicleCatalog` em `apps/web/src/content.ts`), com cache em memória e tela de carregamento/erro acessível no `App`. O shell ficou em ~132 KB gzip; os chunks de conteúdo do Gol somam ~19 KB gzip.
+
 Detalhes da coleção, schema de powertrain, rota, armazenamento por veículo e checklist de novo veículo: [vehicles.md](vehicles.md).
 
 ## Stack
@@ -100,6 +102,7 @@ Unity/Unreal entram apenas se um dia precisarmos de física real de montagem ou 
 - Primeira visita ao catálogo mostra um tour guiado em 3 etapas com ilustrações SVG, prática (abrir peça de exemplo, vista 3D, procedimentos), navegação e opção de pular; a conclusão fica salva no armazenamento local e o tour pode ser revisto.
 - O rodapé abre diálogos acessíveis (foco preso, fundo `inert`, fecha com Esc, devolve o foco) de **Sobre**, **Privacidade** e **Créditos e licenças**, com atribuição CC BY do modelo externo do Gol e contato público.
 - O diálogo de privacidade permite exportar o progresso em JSON, importar um backup validado, apagar somente os dados do Motor Aberto (preservando outras chaves do navegador) ou limpar pelo navegador.
+- Diagnóstico local privacy-first: `diagnostics.ts` captura erros globais (`error`/`unhandledrejection`) e boundaries de renderização em um ring buffer de até 10 entradas no `localStorage` (sem stack trace e sem envio automático). O link “Relatar um problema técnico” apenas monta um `mailto:` com resumo revisável pelo usuário.
 - Feedback multissensorial: sons curtos via WebAudio e vibração (`navigator.vibrate`) em acertos, erros e conclusões do quiz/desafio/procedimentos; preferências de som e vibração ficam em `motor-aberto:feedback-v1`, com toggles em **Ajuda**, e entram no backup local.
 - Não há recursos de terceiros em runtime: fontes Saira, Saira Condensed e JetBrains Mono são auto-hospedadas em `public/fonts/` com licenças OFL.
 
@@ -121,7 +124,7 @@ Unity/Unreal entram apenas se um dia precisarmos de física real de montagem ou 
 - **Regressão visual:** snapshots do catálogo inicial e da cena 3D do motor em câmera fixa (`e2e/visual.spec.ts`), com tolerância pequena para evitar ruído de rasterização.
 - **Acessibilidade automatizada:** `@axe-core/playwright` com tags WCAG 2.0/2.1 A/AA + best-practice; falha se houver violação séria ou crítica em catálogo, 3D, procedimentos, quiz, diálogos e mobile. Contrastes e nomes acessíveis corrigidos; fundo `inert` em modais.
 - **Budgets:** `pnpm check:budgets` valida artefatos obrigatórios do build (`sw.js`, `_headers`, `robots.txt`, `sitemap.xml`, manifest) e tamanhos (gzip/KB/MB) de catálogo, viewer, CSS e GLBs.
-- **Cross-browser (próximo):** smoke em Firefox/WebKit no CI.
+- **Cross-browser:** smoke em Firefox no CI (`e2e/smoke.spec.ts` em projeto próprio, sem depender de WebGL); smoke em WebKit fica para quando o ambiente tiver as bibliotecas nativas necessárias.
 - **Performance de runtime (próximo):** FPS/long tasks em dispositivo real, Lighthouse e monitoramento privacy-first.
 
 ## Privacidade e segurança
@@ -147,4 +150,4 @@ Valores medidos no build de referência e verificados por `pnpm check:budgets`:
 | Maior GLB individual   | 3,2 MB         | ~2,84 MB (`ap1600`)  |
 | GLBs versionados       | 8              | 4                    |
 
-Metas aspiracionais para os próximos ciclos: code-splitting por veículo no catálogo, LOD/KTX2 quando houver texturas, 60 fps em Android intermediário e fallback 2.5D abaixo disso.
+Carregamento por veículo já está dividido em chunks; metas aspiracionais para os próximos ciclos: LOD/KTX2 quando houver texturas, 60 fps em Android intermediário e fallback 2.5D abaixo disso.
