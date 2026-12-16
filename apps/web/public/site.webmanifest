@@ -1,11 +1,17 @@
 {
+  "id": "/",
   "name": "Motor Aberto",
   "short_name": "Motor Aberto",
   "description": "Laboratório aberto de mecânica automotiva — Gol CLi 1.6 1995, motor AP-1600.",
+  "lang": "pt-BR",
+  "dir": "ltr",
   "start_url": "/",
+  "scope": "/",
   "display": "standalone",
+  "orientation": "any",
   "background_color": "#0f0f0f",
   "theme_color": "#0f0f0f",
+  "categories": ["education"],
   "icons": [
     {
       "src": "/icons/icon-192.png",

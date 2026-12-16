@@ -4953,3 +4953,69 @@ a.brand:hover .brand__title span {
   -webkit-appearance: none;
   appearance: none;
 }
+
+/* ==========================================================================
+   PWA — aviso offline e atualização disponível
+   ========================================================================== */
+
+.pwa-status {
+  position: fixed;
+  right: 16px;
+  bottom: calc(16px + env(safe-area-inset-bottom));
+  z-index: 65;
+  display: grid;
+  gap: 8px;
+  max-width: min(420px, calc(100vw - 32px));
+  pointer-events: none;
+}
+
+.pwa-status__item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 10px 12px;
+  border: 1px solid var(--border-strong);
+  border-radius: 8px;
+  background: #141414;
+  box-shadow: 0 14px 34px rgba(0, 0, 0, 0.45);
+  color: var(--text);
+  font-size: 13px;
+  line-height: 1.4;
+  pointer-events: auto;
+}
+
+.pwa-status__offline {
+  border-color: rgba(240, 179, 90, 0.55);
+  color: #f4c983;
+}
+
+.pwa-status__action {
+  flex: 0 0 auto;
+  min-height: 40px;
+  padding: 8px 14px;
+  border: 1px solid var(--accent);
+  border-radius: 6px;
+  background: var(--accent);
+  color: #fff;
+  font-size: 13px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.pwa-status__action:hover {
+  background: #bf3228;
+}
+
+@media (max-width: 860px) {
+  .pwa-status {
+    right: 12px;
+    bottom: calc(var(--mobile-nav-height) + env(safe-area-inset-bottom) + 12px);
+    left: 12px;
+    max-width: none;
+  }
+
+  .pwa-status__action {
+    min-height: 44px;
+  }
+}

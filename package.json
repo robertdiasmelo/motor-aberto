@@ -18,7 +18,7 @@
     "typecheck": "tsc --noEmit",
     "test": "vitest run",
     "test:watch": "vitest",
-    "test:e2e": "playwright test",
+    "test:e2e": "pnpm build && playwright test",
     "test:e2e:ui": "playwright test --ui",
     "go:usage": "tsx tools/go-usage.ts",
     "model:switch": "bash tools/model-switch.sh",
