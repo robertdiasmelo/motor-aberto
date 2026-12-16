@@ -62,6 +62,8 @@ M = {
     "chrome": material("Emblema cromado", "#c3c9cf", 0.92, 0.18),
     "emblem_dark": material("Fundo do emblema", "#15171a", 0.35, 0.3),
     "mudflap": material("Para-barro de borracha", "#111315", 0.0, 0.88),
+    "belt": material("Cinto de segurança", "#1b1d20", 0.05, 0.82),
+    "speaker": material("Grade de alto-falante", "#18191b", 0.1, 0.62),
 }
 
 
@@ -365,10 +367,75 @@ for side in (1, -1):
         M["gauge_ring"],
         0.008,
     )
+# Rádio no console central, alto-falantes nas portas e cintos dianteiros.
+box("interior-radio-moldura", (-0.473, 0.815, 0.0), (0.016, 0.075, 0.25), M["gauge_face"], 0.008)
+box("interior-radio-visor", (-0.463, 0.83, 0.0), (0.006, 0.022, 0.14), M["interior_plastic"], 0.002)
+for dz in (-0.09, 0.09):
+    cyl_detail("interior-radio-botao", (-0.461, 0.812, dz), 0.013, 0.018, M["gauge_ring"], "X", 20, 0.003)
+for dz in (-0.03, 0.03):
+    cyl_detail("interior-radio-tecla", (-0.461, 0.792, dz), 0.008, 0.01, M["interior_plastic"], "X", 16, 0.002)
+for side in (-1, 1):
+    torus_detail(
+        f"interior-alto-falante-{side}",
+        (-0.12, 0.68, side * 0.634),
+        0.058,
+        0.008,
+        M["speaker"],
+        (0.0, math.pi / 2, 0.0),
+    )
+    box(
+        f"interior-cinto-ombro-{side}",
+        (0.165, 0.93, side * 0.245),
+        (0.012, 0.52, 0.032),
+        M["belt"],
+        0.004,
+        (0.0, 0.18, side * 0.16),
+    )
+    box(
+        f"interior-cinto-fivela-{side}",
+        (0.075, 0.63, side * 0.265),
+        (0.045, 0.06, 0.028),
+        M["interior_plastic"],
+        0.008,
+    )
+    rod_detail(
+        f"interior-cinto-fixo-{side}",
+        (0.36, 1.12, side * 0.62),
+        (0.19, 1.12, side * 0.36),
+        0.011,
+        M["belt"],
+    )
 # Retrovisor interno, quebra-sol e bandeja traseira
 box("interior-retrovisor", (-0.34, 1.305, 0.0), (0.025, 0.065, 0.19), M["interior_plastic"], 0.015)
 box("interior-retrovisor-face", (-0.322, 1.305, 0.0), (0.008, 0.052, 0.165), M["gauge_ring"], 0.006)
 box("interior-bandeja-traseira", (1.38, 0.973, 0.0), (0.46, 0.026, 1.16), M["carpet"], 0.012)
+
+# Maçanetas externas das portas (2 portas) com base escura.
+for side in (-1, 1):
+    box(
+        f"macaneta-porta-{'zmais' if side > 0 else 'zmenos'}-base",
+        (0.46, 0.815, side * 0.786),
+        (0.19, 0.052, 0.012),
+        M["emblem_dark"],
+        0.008,
+    )
+    box(
+        f"macaneta-porta-{'zmais' if side > 0 else 'zmenos'}",
+        (0.46, 0.822, side * 0.796),
+        (0.155, 0.03, 0.022),
+        M["interior_plastic"],
+        0.011,
+    )
+    cyl_detail(
+        f"macaneta-porta-{'zmais' if side > 0 else 'zmenos'}-cambao",
+        (0.535, 0.822, side * 0.801),
+        0.017,
+        0.012,
+        M["emblem_dark"],
+        "Z",
+        20,
+        0.004,
+    )
 
 # Emblemas cromados (traseiro e dianteiro) e para-barros nas quatro rodas.
 torus_detail(

@@ -488,7 +488,7 @@ export default function VehicleBlockout({
                 zIndexRange={[20, 0]}
               >
                 <span
-                  className={`viewer-label${selected ? " is-selected" : ""}${hovered ? " is-hovered" : ""}${exploded && hasSelection && !selected && !hovered ? " is-muted" : ""}`}
+                  className={`viewer-label${selected ? " is-selected" : ""}${hovered ? " is-hovered" : ""}${exploded ? " viewer-label--pin" : ""}${exploded && hasSelection && !selected && !hovered ? " is-muted" : ""}`}
                 >
                   {system.name}
                 </span>

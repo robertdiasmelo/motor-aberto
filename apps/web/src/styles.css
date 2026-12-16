@@ -5661,3 +5661,32 @@ a.brand:hover .brand__title span {
 .viewer-label.is-muted {
   opacity: 0.45;
 }
+
+/* Etiquetas da vista explodida com linha de chamada até o sistema */
+.viewer-label--pin {
+  position: relative;
+  transform: translateY(-22px);
+}
+
+.viewer-label--pin::after {
+  content: "";
+  position: absolute;
+  top: 100%;
+  left: 50%;
+  width: 1px;
+  height: 20px;
+  background: rgba(240, 179, 90, 0.65);
+}
+
+.viewer-label--pin::before {
+  content: "";
+  position: absolute;
+  top: calc(100% + 17px);
+  left: 50%;
+  width: 6px;
+  height: 6px;
+  border: 1px solid var(--accent-2);
+  border-radius: 50%;
+  background: #0c0c0c;
+  transform: translateX(-50%);
+}
