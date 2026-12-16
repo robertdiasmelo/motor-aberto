@@ -12,14 +12,21 @@ export default defineConfig({
   use: {
     baseURL: "http://127.0.0.1:4173",
     trace: "on-first-retry",
-    launchOptions: {
-      args: ["--use-gl=angle", "--use-angle=swiftshader"],
-    },
   },
   projects: [
     {
       name: "chromium",
-      use: { ...devices["Desktop Chrome"] },
+      use: {
+        ...devices["Desktop Chrome"],
+        launchOptions: {
+          args: ["--use-gl=angle", "--use-angle=swiftshader"],
+        },
+      },
+    },
+    {
+      name: "firefox",
+      testMatch: /smoke\.spec\.ts/,
+      use: { ...devices["Desktop Firefox"] },
     },
   ],
   webServer: {
