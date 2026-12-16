@@ -26,43 +26,43 @@ Ao mesmo tempo, **não está pronto para ser tratado como software profissional 
 
 ## 2. Placar de maturidade
 
-| Dimensão | Nível | Leitura curta |
-| --- | --- | --- |
-| Proposta, escopo e produto | **Bom** | Proposta clara, público definido, vertical slice coerente; cobertura funcional ainda parcial (1 sistema do carro). |
-| Curadoria técnica e conteúdo | **Bom** | 25 peças com OEM/fontes, 3 procedimentos com torques e avisos, privacidade garantida por lint; falta verificação física e mídia. |
-| Arquitetura e escalabilidade | **Razoável+** | Monorepo limpo, schema multi-powertrain e coleção preparados; bundle eager e componentes grandes limitam escala. |
-| UX / mobile-first | **Bom** | Navegação inferior, folhas mobile, estados vazios, onboarding inicial e ajuda; falta tutorial interativo e estados de erro/offline. |
-| Acessibilidade | **Bom / parcial** | Skip link, abas por teclado, foco em diálogos, fontes de peça com links, rótulos ARIA; falta axe automatizado, teclado no 3D e auditoria de contraste/toque. |
-| 3D e performance | **Bom visual / risco alto** | GLBs próprios comprimidos com Meshopt, chunk lazy, N8AO/shadows e fallback por software; custo alto, sem LOD/KTX2/FPS/budget gate. |
-| PWA, offline e SEO | **Fraco** | Manifest e ícones existem; sem service worker, cache offline, fontes locais, OG/canonical/robots/sitemap. |
-| Segurança e privacidade | **Razoável** | Sem backend, sem tracking, lint de dados privados, `noopener noreferrer`; faltam validação de URL, CSP/headers e política de privacidade no app. |
-| Qualidade de código | **Bom** | TypeScript estrito, Biome, pacotes isolados, testes; `App.tsx`/CSS grandes, docs com drift, avisos de dependência do Three. |
-| Testes | **Bom base** | 69 unitários + 32 E2E, testes de acessibilidade; sem cobertura/visual regression/cross-browser/caminho GPU. |
-| CI/CD e entrega | **Parcial** | CI roda lint/typecheck/test/content/E2E/build; sem deploy/preview, hardening de Actions, budgets ou releases. |
-| Operação, suporte e evolução | **Ausente/cedo** | Sem error tracking, métricas de produto, página de créditos/privacidade/contato, feedback ou autoria assistida de conteúdo. |
-| Licenças e conformidade | **Bom** | MIT (código), CC BY-SA 4.0 (conteúdo), CC BY 4.0 (carro) documentados; faltam créditos visíveis no app e licença explícita das fontes. |
-| Internacionalização (i18n) | **Ausente** | pt-BR hardcoded; aceitável no curto prazo, mas exige arquitetura antes de expansão. |
+| Dimensão                     | Nível                       | Leitura curta                                                                                                                                                |
+| ---------------------------- | --------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| Proposta, escopo e produto   | **Bom**                     | Proposta clara, público definido, vertical slice coerente; cobertura funcional ainda parcial (1 sistema do carro).                                           |
+| Curadoria técnica e conteúdo | **Bom**                     | 25 peças com OEM/fontes, 3 procedimentos com torques e avisos, privacidade garantida por lint; falta verificação física e mídia.                             |
+| Arquitetura e escalabilidade | **Razoável+**               | Monorepo limpo, schema multi-powertrain e coleção preparados; bundle eager e componentes grandes limitam escala.                                             |
+| UX / mobile-first            | **Bom**                     | Navegação inferior, folhas mobile, estados vazios, onboarding inicial e ajuda; falta tutorial interativo e estados de erro/offline.                          |
+| Acessibilidade               | **Bom / parcial**           | Skip link, abas por teclado, foco em diálogos, fontes de peça com links, rótulos ARIA; falta axe automatizado, teclado no 3D e auditoria de contraste/toque. |
+| 3D e performance             | **Bom visual / risco alto** | GLBs próprios comprimidos com Meshopt, chunk lazy, N8AO/shadows e fallback por software; custo alto, sem LOD/KTX2/FPS/budget gate.                           |
+| PWA, offline e SEO           | **Fraco**                   | Manifest e ícones existem; sem service worker, cache offline, fontes locais, OG/canonical/robots/sitemap.                                                    |
+| Segurança e privacidade      | **Razoável**                | Sem backend, sem tracking, lint de dados privados, `noopener noreferrer`; faltam validação de URL, CSP/headers e política de privacidade no app.             |
+| Qualidade de código          | **Bom**                     | TypeScript estrito, Biome, pacotes isolados, testes; `App.tsx`/CSS grandes, docs com drift, avisos de dependência do Three.                                  |
+| Testes                       | **Bom base**                | 69 unitários + 32 E2E, testes de acessibilidade; sem cobertura/visual regression/cross-browser/caminho GPU.                                                  |
+| CI/CD e entrega              | **Parcial**                 | CI roda lint/typecheck/test/content/E2E/build; sem deploy/preview, hardening de Actions, budgets ou releases.                                                |
+| Operação, suporte e evolução | **Ausente/cedo**            | Sem error tracking, métricas de produto, página de créditos/privacidade/contato, feedback ou autoria assistida de conteúdo.                                  |
+| Licenças e conformidade      | **Bom**                     | MIT (código), CC BY-SA 4.0 (conteúdo), CC BY 4.0 (carro) documentados; faltam créditos visíveis no app e licença explícita das fontes.                       |
+| Internacionalização (i18n)   | **Ausente**                 | pt-BR hardcoded; aceitável no curto prazo, mas exige arquitetura antes de expansão.                                                                          |
 
 ---
 
 ## 3. Evidências objetivas coletadas
 
-| Verificação | Resultado |
-| --- | --- |
-| `pnpm lint` (Biome) | 140 arquivos, 0 erros |
-| `pnpm typecheck` (`tsc --noEmit`) | 0 erros |
-| `pnpm test` (Vitest) | 14 arquivos, **69 testes** passando |
-| `pnpm content:lint` | 1 veículo ativo, 4 planejados, 0 erros, 0 avisos |
-| `pnpm test:e2e` (Playwright) | **32 testes** passando (Chromium + SwiftShader) |
-| `pnpm build` | sucesso em ~0,5 s; ver tamanhos abaixo |
-| `pnpm audit --prod` | Nenhuma vulnerabilidade conhecida reportada |
-| Bundle catálogo | `index-*.js`: 493,21 KB (144,48 KB gzip) |
-| Bundle viewer | `EngineViewer-*.js`: 1.438,56 KB (438,95 KB gzip) |
-| CSS | 67,16 KB (11,73 KB gzip) |
-| GLBs | `gol-g2.glb` 2,6 MB; `ap1600.glb` 2,9 MB; `underbody.glb` 853 KB; `gol-details.glb` 28 KB → **~6,3 MB** |
-| Motor AP-1600 | 25 peças, **772.270 triângulos**, manifesto com posições/explosões/rótulos |
-| Conteúdo Gol | 25 peças (`reviewed`), 22 fontes (17 com URL), 3 procedimentos (`reviewed`), 0 peças com mídia, 0 `verified` |
-| Maiores fontes | `tools/blender/build_ap1600.py` 1.830 linhas; `App.tsx` 1.453; `partViews.ts` 1.478; `styles.css` 4.954; `build_gol_details.py` 180 |
+| Verificação                       | Resultado                                                                                                                           |
+| --------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------- |
+| `pnpm lint` (Biome)               | 140 arquivos, 0 erros                                                                                                               |
+| `pnpm typecheck` (`tsc --noEmit`) | 0 erros                                                                                                                             |
+| `pnpm test` (Vitest)              | 14 arquivos, **69 testes** passando                                                                                                 |
+| `pnpm content:lint`               | 1 veículo ativo, 4 planejados, 0 erros, 0 avisos                                                                                    |
+| `pnpm test:e2e` (Playwright)      | **32 testes** passando (Chromium + SwiftShader)                                                                                     |
+| `pnpm build`                      | sucesso em ~0,5 s; ver tamanhos abaixo                                                                                              |
+| `pnpm audit --prod`               | Nenhuma vulnerabilidade conhecida reportada                                                                                         |
+| Bundle catálogo                   | `index-*.js`: 493,21 KB (144,48 KB gzip)                                                                                            |
+| Bundle viewer                     | `EngineViewer-*.js`: 1.438,56 KB (438,95 KB gzip)                                                                                   |
+| CSS                               | 67,16 KB (11,73 KB gzip)                                                                                                            |
+| GLBs                              | `gol-g2.glb` 2,6 MB; `ap1600.glb` 2,9 MB; `underbody.glb` 853 KB; `gol-details.glb` 28 KB → **~6,3 MB**                             |
+| Motor AP-1600                     | 25 peças, **772.270 triângulos**, manifesto com posições/explosões/rótulos                                                          |
+| Conteúdo Gol                      | 25 peças (`reviewed`), 22 fontes (17 com URL), 3 procedimentos (`reviewed`), 0 peças com mídia, 0 `verified`                        |
+| Maiores fontes                    | `tools/blender/build_ap1600.py` 1.830 linhas; `App.tsx` 1.453; `partViews.ts` 1.478; `styles.css` 4.954; `build_gol_details.py` 180 |
 
 ---
 
@@ -111,7 +111,7 @@ Ao mesmo tempo, **não está pronto para ser tratado como software profissional 
 ### P2 — Importante para qualidade profissional e escala
 
 7. **Carregamento multi-veículo é eager no bundle principal**  
-   `apps/web/src/content.ts` usa `import.meta.glob(..., { eager: true })` para todos os veículos ativos. Hoje o bundle inicial já carrega o catálogo completo (~493 KB); com os 4 laboratórios planejados (carburado, Civic G10, híbrido, elétrico) o catálogo crescerá linearmente para todos os usuários, independentemente do veículo aberto.  
+   `apps/web/src/content.ts` usa `import.meta.glob(..., { eager: true })` para todos os veículos ativos. Hoje o bundle inicial já carrega o catálogo completo (~493 KB); com os 4 laboratórios planejados (carburado, Civic G10, híbrido, elétrico) o catálogo crescerá linearmente para todos os usuários, independentemente do veículo aberto.
    **Ação:** carregar bundle por veículo sob demanda (import dinâmico/globs lazy), manter manifesto leve no shell e cachear por `vehicleId`; definir budget por veículo.
 
 8. **Componentes e CSS monolíticos**  
@@ -151,7 +151,7 @@ Ao mesmo tempo, **não está pronto para ser tratado como software profissional 
     `THREE.Clock` emite aviso de depreciação no console (bibliotecas/Drei); `pnpm audit` limpo, versões atuais. Criar rotina mensal de atualização e remover ruído de console em produção.
 
 17. **Pipeline 3D operacional**  
-    Blender 4.3 não está fixado no repo (documentado, mas não há container/toolchain pin), `npx gltfpack` baixa da rede, previews escrevem em `/tmp/opencode` (caminho de máquina) e o passo intermediário exporta GLB cru de ~20 MB que pode ser commitado por engano se o pack falhar. Os scripts têm validação de quantidade de peças, mas não budget de triângulos/tamanho nem teste de manifesto.  
+    Blender 4.3 não está fixado no repo (documentado, mas não há container/toolchain pin), `npx gltfpack` baixa da rede, previews escrevem em `/tmp/opencode` (caminho de máquina) e o passo intermediário exporta GLB cru de ~20 MB que pode ser commitado por engano se o pack falhar. Os scripts têm validação de quantidade de peças, mas não budget de triângulos/tamanho nem teste de manifesto.
     **Ação:** documentar/automatizar toolchain (script `tools/blender/README`/check de versão), saída crua em diretório ignorado, validação de triângulos/tamanho/manifesto no CI e checagem de existência dos GLBs referenciados pelos perfis.
 
 18. **Cobertura de produto / roadmap**  
@@ -162,6 +162,7 @@ Ao mesmo tempo, **não está pronto para ser tratado como software profissional 
 ## 6. Recomendações priorizadas (o que fazer depois da auditoria)
 
 ### Bloco 1 — Fundação de produto profissional (maior retorno)
+
 1. **PWA offline real**: self-host de fontes + service worker/cache de shell e GLBs + fallback offline + atualização.
 2. **Deploy/preview + segurança**: workflow Cloudflare Pages (preview por PR e produção), CSP/headers/cache, `robots.txt`/`sitemap`/OG, página de créditos/privacidade/contato.
 3. **URLs seguras + lint**: validar `http(s)` em `SourceSchema.url`/`MediaSchema.url`/links e adicionar teste de regressão.
@@ -169,11 +170,13 @@ Ao mesmo tempo, **não está pronto para ser tratado como software profissional 
 5. **CI hardening**: cobertura, axe-core, budget de bundle, visual regression, Dependabot, actions por SHA, cache Playwright e relatórios.
 
 ### Bloco 2 — Performance e escala sustentável
+
 6. **Code-splitting por veículo** no catálogo (globs lazy) e orçamento por bundle/GLB no CI.
 7. **Orçamento de renderização**: medir FPS/long tasks, `AdaptiveDpr`, LOD/meshopt por cena, KTX2 quando houver texturas, avaliar 2.5D/fallback para aparelhos fracos.
 8. **Testar o caminho de alta qualidade** em GPU/software e proteger a cena com snapshot visual e teste de contrato de manifesto/GLB.
 
 ### Bloco 3 — Conteúdo, acessibilidade e experiência
+
 9. **Fechar o Gol G2 primeiro**: concluir conferência física/mecânico, atualizar status para `verified` onde aplicável, adicionar mídia (diagramas/fotos autorais) e expandir sistemas/procedimentos/diagnóstico conforme roadmap.
 10. **Acessibilidade contínua**: axe-core no CI, contraste medido, 3D por teclado/alternativa, `inert` em modais, revisão de alvos de toque, foco em mudança de aba/rota e anúncios ao vivo.
 11. **Onboarding e retenção**: tutorial ilustrado em etapas com prática, tour no 3D, configurações locais, progresso/conquistas, export/import local.
@@ -181,6 +184,7 @@ Ao mesmo tempo, **não está pronto para ser tratado como software profissional 
 13. **i18n e metadados** se houver ambição de publicação internacional; no mínimo revisar título/description dinâmicos e OG por veículo.
 
 ### Bloco 4 — Sustentação
+
 14. **Observabilidade privacy-first**: error tracking sem PII (opt-in/agregado), métricas de conclusão de procedimentos/quiz, feedback in-app.
 15. **Pipeline 3D**: toolchain fixada/documentada, diretório raw ignorado, budgets de geometria/tamanho e validação de manifests no CI.
 16. **Docs truth pass** e rotina de atualização de dependências/releases.
