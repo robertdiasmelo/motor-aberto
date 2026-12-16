@@ -18,7 +18,13 @@ Melhorias iniciadas e concluídas logo após a auditoria:
 - **Qualidade e acessibilidade** — axe-core no E2E com 0 violações sérias/críticas, correção de contraste e nomes acessíveis, fundo `inert` em modais, cobertura mínima, budget de build/performance, Actions fixadas por SHA, cache do Playwright, artefatos e Dependabot (`2c41822`, `c34f143`).
 - **Onboarding e dados do usuário** — tour guiado em 3 etapas com ilustrações e prática salva localmente (`057575a`); exportar/importar/apagar progresso local com validação e preservação de outras chaves (`360089b`).
 
-**Ainda em aberto (próximos ciclos):** verificação física/revisão humana do conteúdo (`verified`), mídia própria nas peças, code-splitting por veículo no bundle do catálogo, LOD/KTX2/`AdaptiveDpr` e medição de FPS, navegação de câmera 3D por teclado, regressão visual e smoke cross-browser, observabilidade privacy-first e i18n.
+Segundo ciclo de melhorias:
+
+- **Cena 3D por teclado e `AdaptiveDpr`** — setas giram, +/− aproximam, foco visível e instruções acessíveis; `AdaptiveDpr` no caminho GPU (`8c2d987`).
+- **Feedback multissensorial com opção de desligar** — sons curtos e vibração em acertos/erros/conclusões, preferências locais e toggles em Ajuda (`e0d606b`).
+- **Regressão visual** — snapshots do catálogo inicial e da cena 3D em câmera fixa no E2E (`9f8f928`).
+
+**Ainda em aberto (próximos ciclos):** verificação física/revisão humana do conteúdo (`verified`), mídia própria nas peças, code-splitting por veículo no bundle do catálogo, LOD/KTX2 e medição de FPS em dispositivo real, smoke cross-browser (Firefox/WebKit), observabilidade privacy-first e i18n.
 
 ---
 

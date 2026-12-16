@@ -71,11 +71,12 @@ Unity/Unreal entram apenas se um dia precisarmos de física real de montagem ou 
 - Contrato de peças: nós nomeados pelo `partId` no GLB + manifesto do perfil (`partModelsById`, `partViewsById`); acessórios visuais ficam agrupados nesses nós.
 - Acabamento: materiais PBR reprocessados por peça (`engineFinish.ts`), micro-relevo procedural sem UVs (`surfaceDetail.ts`), N8AO, ACES e sombras PCF no caminho GPU; modo `lowPower` para renderizador software ou telas < 600 px (sem sombras direcionais, N8AO baixo, câmera instantânea, `multisampling=0`).
 - Resiliência: overlay de carregamento com progresso (`useProgress`), error boundary com “Tentar novamente” (limpa o cache do GLTF e remonta o canvas) e boundary próprio para falha do chunk lazy.
+- Acessibilidade e performance: cena focável com câmera por teclado (setas giram, +/− aproximam com `CameraControls`), `AdaptiveDpr` no caminho GPU e foco visível na cena.
 - Vista explodida: vetor `explode` por peça + animação.
 - Labels: overlay HTML.
 - Foco de procedimento: peças fora do passo ficam esmaecidas; peças do passo recebem contorno vermelho.
 - Corte: planos de clipping e materiais fantasma (próximo).
-- Performance: metas atuais e próximos passos (LOD, KTX2 para texturas, instancing, lazy loading por sistema, fallback 2.5D e navegação de câmera por teclado).
+- Performance: `AdaptiveDpr` já ativo no caminho GPU; próximos passos são LOD, KTX2 para texturas, instancing, lazy loading por sistema e fallback 2.5D.
 
 ## Procedimentos guiados
 
@@ -99,6 +100,7 @@ Unity/Unreal entram apenas se um dia precisarmos de física real de montagem ou 
 - Primeira visita ao catálogo mostra um tour guiado em 3 etapas com ilustrações SVG, prática (abrir peça de exemplo, vista 3D, procedimentos), navegação e opção de pular; a conclusão fica salva no armazenamento local e o tour pode ser revisto.
 - O rodapé abre diálogos acessíveis (foco preso, fundo `inert`, fecha com Esc, devolve o foco) de **Sobre**, **Privacidade** e **Créditos e licenças**, com atribuição CC BY do modelo externo do Gol e contato público.
 - O diálogo de privacidade permite exportar o progresso em JSON, importar um backup validado, apagar somente os dados do Motor Aberto (preservando outras chaves do navegador) ou limpar pelo navegador.
+- Feedback multissensorial: sons curtos via WebAudio e vibração (`navigator.vibrate`) em acertos, erros e conclusões do quiz/desafio/procedimentos; preferências de som e vibração ficam em `motor-aberto:feedback-v1`, com toggles em **Ajuda**, e entram no backup local.
 - Não há recursos de terceiros em runtime: fontes Saira, Saira Condensed e JetBrains Mono são auto-hospedadas em `public/fonts/` com licenças OFL.
 
 ## PWA e offline
@@ -115,10 +117,11 @@ Unity/Unreal entram apenas se um dia precisarmos de física real de montagem ou 
 - **Tipos:** TypeScript estrito (`pnpm typecheck`).
 - **Conteúdo:** `pnpm content:lint` (referências, IDs, ciclo, fontes, privacidade, manifesto e veículos ativos).
 - **Unitários (Vitest):** schema, conteúdo, mapeamento 3D, storage, quiz, procedimentos, progresso/backup e utilidades de veículo; cobertura v8 mínima de 60% statements/lines/functions e 45% branches sobre `packages/*/src` e `apps/web/src/**/*.ts` (`pnpm test:coverage`).
-- **E2E (Playwright, build de produção em `vite preview`):** catálogo, viewer 3D, exploração, procedimentos, desafio, quiz, mobile, coleção de veículos, acessibilidade por teclado, PWA/offline real, fontes locais, resiliência de carregamento/falha com retry, onboarding, privacidade/créditos e backup local.
+- **E2E (Playwright, build de produção em `vite preview`):** catálogo, viewer 3D (incluindo câmera por teclado), exploração, procedimentos, desafio, quiz, mobile, coleção de veículos, acessibilidade por teclado, PWA/offline real, fontes locais, resiliência de carregamento/falha com retry, onboarding, feedback, privacidade/créditos e backup local.
+- **Regressão visual:** snapshots do catálogo inicial e da cena 3D do motor em câmera fixa (`e2e/visual.spec.ts`), com tolerância pequena para evitar ruído de rasterização.
 - **Acessibilidade automatizada:** `@axe-core/playwright` com tags WCAG 2.0/2.1 A/AA + best-practice; falha se houver violação séria ou crítica em catálogo, 3D, procedimentos, quiz, diálogos e mobile. Contrastes e nomes acessíveis corrigidos; fundo `inert` em modais.
 - **Budgets:** `pnpm check:budgets` valida artefatos obrigatórios do build (`sw.js`, `_headers`, `robots.txt`, `sitemap.xml`, manifest) e tamanhos (gzip/KB/MB) de catálogo, viewer, CSS e GLBs.
-- **Visual e cross-browser (próximo):** screenshot de câmera fixa + pixelmatch e smoke em Firefox/WebKit.
+- **Cross-browser (próximo):** smoke em Firefox/WebKit no CI.
 - **Performance de runtime (próximo):** FPS/long tasks em dispositivo real, Lighthouse e monitoramento privacy-first.
 
 ## Privacidade e segurança
@@ -144,4 +147,4 @@ Valores medidos no build de referência e verificados por `pnpm check:budgets`:
 | Maior GLB individual   | 3,2 MB         | ~2,84 MB (`ap1600`)  |
 | GLBs versionados       | 8              | 4                    |
 
-Metas aspiracionais para os próximos ciclos: code-splitting por veículo no catálogo, LOD/`AdaptiveDpr`, KTX2 quando houver texturas, 60 fps em Android intermediário e fallback 2.5D abaixo disso.
+Metas aspiracionais para os próximos ciclos: code-splitting por veículo no catálogo, LOD/KTX2 quando houver texturas, 60 fps em Android intermediário e fallback 2.5D abaixo disso.
