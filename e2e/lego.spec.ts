@@ -89,6 +89,9 @@ test.describe("modelo Lego mobile", () => {
     );
     await expect(page.locator(".vehicle-system-info")).toContainText("Suspensão e direção");
 
+    await page.getByLabel("Explodir carro").press("End");
+    await expect(page.getByTestId("viewer-shell")).toHaveAttribute("data-explode", "100");
+
     const widths = await page.evaluate(() => ({
       scroll: document.documentElement.scrollWidth,
       client: document.documentElement.clientWidth,
