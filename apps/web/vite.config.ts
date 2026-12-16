@@ -125,7 +125,7 @@ function serviceWorkerPlugin(): Plugin {
     closeBundle() {
       const allFiles = listDistFiles(distDir);
       const precacheFiles = allFiles
-        .filter((file) => file !== "sw.js")
+        .filter((file) => file !== "sw.js" && file !== "_headers")
         .filter((file) => !file.startsWith("models/"))
         .filter((file) => !file.endsWith(".map"))
         .filter((file) => !file.endsWith(".txt"))

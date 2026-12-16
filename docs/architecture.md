@@ -27,18 +27,18 @@ Detalhes da coleção, schema de powertrain, rota, armazenamento por veículo e 
 
 ## Stack
 
-| Camada           | Escolha                             | Motivo                             |
-| ---------------- | ----------------------------------- | ---------------------------------- |
-| Linguagem        | TypeScript estrito                  | Contratos e refatoração segura     |
-| Schema           | Zod                                 | Validação em runtime + tipos       |
-| Frontend         | React + Vite                        | Ecossistema, velocidade, PWA       |
-| 3D               | Three.js + React Three Fiber + Drei | Melhor ecossistema web 3D          |
-| Estilo           | CSS próprio (por enquanto)          | Controle visual e zero dependência |
-| Testes           | Vitest                              | Rápido, integrado ao Vite          |
-| E2E              | Playwright                          | Fluxo real no navegador            |
-| Conteúdo 3D      | Blender + FreeCAD + Meshroom/COLMAP | Pipeline aberto                    |
-| CI/CD            | GitHub Actions                      | Grátis para repositório público    |
-| Deploy (próximo) | Cloudflare Pages                    | CDN global e preview por PR        |
+| Camada      | Escolha                             | Motivo                                                                                 |
+| ----------- | ----------------------------------- | -------------------------------------------------------------------------------------- |
+| Linguagem   | TypeScript estrito                  | Contratos e refatoração segura                                                         |
+| Schema      | Zod                                 | Validação em runtime + tipos                                                           |
+| Frontend    | React + Vite                        | Ecossistema, velocidade, PWA                                                           |
+| 3D          | Three.js + React Three Fiber + Drei | Melhor ecossistema web 3D                                                              |
+| Estilo      | CSS próprio (por enquanto)          | Controle visual e zero dependência                                                     |
+| Testes      | Vitest                              | Rápido, integrado ao Vite                                                              |
+| E2E         | Playwright                          | Fluxo real no navegador                                                                |
+| Conteúdo 3D | Blender + FreeCAD + Meshroom/COLMAP | Pipeline aberto                                                                        |
+| CI/CD       | GitHub Actions                      | Grátis para repositório público                                                        |
+| Deploy      | Cloudflare Pages                    | CDN global, preview por PR e headers próprios (`_headers`); ver [deploy.md](deploy.md) |
 
 ## Por que web/PWA primeiro
 
