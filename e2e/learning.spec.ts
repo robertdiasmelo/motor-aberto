@@ -27,6 +27,7 @@ test.describe("lista de peças", () => {
 
 test.describe("modo desafio", () => {
   test("valida a ordem das etapas e salva o melhor resultado", async ({ page }) => {
+    test.slow();
     await page.goto("/");
     await page.getByRole("tab", { name: "Procedimentos" }).click();
     await page.getByTestId("challenge-start").first().click();

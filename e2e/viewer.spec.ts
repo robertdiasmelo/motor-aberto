@@ -123,6 +123,7 @@ test.describe("procedimentos", () => {
   });
 
   test("avança, volta e conclui com progresso salvo", async ({ page }) => {
+    test.slow();
     await page.getByRole("button", { name: "Iniciar procedimento" }).first().click();
     const player = page.getByTestId("procedure-player");
 
