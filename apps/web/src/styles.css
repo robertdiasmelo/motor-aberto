@@ -5262,3 +5262,143 @@ a.brand:hover .brand__title span {
     width: 100%;
   }
 }
+
+/* ==========================================================================
+   Onboarding — tour guiado com etapas e prática
+   ========================================================================== */
+
+.onboarding {
+  display: grid;
+  gap: 14px;
+  margin: 0 0 16px;
+  padding: 18px 20px;
+  border: 1px solid rgba(240, 179, 90, 0.36);
+  border-radius: 10px;
+  background: linear-gradient(
+    135deg,
+    rgba(240, 179, 90, 0.08),
+    rgba(217, 58, 47, 0.06) 55%,
+    transparent
+  );
+}
+
+.onboarding__top,
+.onboarding__footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.onboarding__skip {
+  min-height: 40px;
+  padding: 6px 8px;
+  border: 0;
+  background: transparent;
+  color: var(--muted);
+  font-size: 12px;
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+  cursor: pointer;
+}
+
+.onboarding__skip:hover {
+  color: var(--text);
+}
+
+.onboarding__content {
+  display: grid;
+  grid-template-columns: minmax(0, 0.95fr) minmax(0, 1.25fr);
+  gap: 18px;
+  align-items: center;
+}
+
+.onboarding__art {
+  overflow: hidden;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  background: #0d0d0d;
+}
+
+.onboarding__art svg {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.onboarding__copy h2 {
+  margin: 0;
+  font-size: 21px;
+  letter-spacing: -0.015em;
+  line-height: 1.15;
+}
+
+.onboarding__description {
+  margin: 8px 0 0;
+  color: #ddd6ca;
+  font-size: 13px;
+  line-height: 1.55;
+}
+
+.onboarding__practice {
+  margin: 8px 0 12px;
+  color: var(--muted);
+  font-size: 12.5px;
+  line-height: 1.5;
+}
+
+.onboarding__practice strong {
+  color: var(--accent-2);
+}
+
+.onboarding__dots {
+  display: flex;
+  gap: 6px;
+}
+
+.onboarding__dot {
+  width: 22px;
+  height: 4px;
+  border-radius: 2px;
+  background: rgba(255, 255, 255, 0.16);
+}
+
+.onboarding__dot.is-current {
+  background: var(--accent-2);
+}
+
+.onboarding__actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: 8px;
+}
+
+@media (max-width: 860px) {
+  .onboarding {
+    padding: 16px;
+  }
+
+  .onboarding__content {
+    grid-template-columns: 1fr;
+    gap: 14px;
+  }
+
+  .onboarding__copy h2 {
+    font-size: 19px;
+  }
+
+  .onboarding__skip {
+    min-height: 44px;
+  }
+
+  .onboarding__actions {
+    flex: 1;
+  }
+
+  .onboarding__actions .primary-button,
+  .onboarding__actions .secondary-button {
+    flex: 1 1 auto;
+  }
+}

@@ -7,6 +7,7 @@ import type {
 import { useEffect, useMemo, useRef, useState } from "react";
 import { Icon, type IconName } from "./components/Icon";
 import { InfoSheet, type InfoTopic } from "./components/InfoSheet";
+import { OnboardingTutorial } from "./components/OnboardingTutorial";
 import { useFocusTrap } from "./components/useFocusTrap";
 import { type ActiveVehicleOption, VehicleSheet } from "./components/VehicleSheet";
 import {
@@ -450,47 +451,6 @@ function VehicleSystemsPanel({
         )}
       </div>
     </div>
-  );
-}
-
-function StartGuide({
-  onOpen3D,
-  onOpenProcedures,
-}: {
-  onOpen3D: () => void;
-  onOpenProcedures: () => void;
-}) {
-  return (
-    <section className="start-guide" aria-labelledby="start-guide-title">
-      <div className="start-guide__head">
-        <span className="eyebrow">Comece por aqui</span>
-        <h2 id="start-guide-title">Entenda a mecânica sem complicação</h2>
-      </div>
-      <ol className="start-guide__steps">
-        <li>
-          <span className="start-guide__number">1</span>
-          <span>Busque ou toque em uma peça.</span>
-        </li>
-        <li>
-          <span className="start-guide__number">2</span>
-          <span>Leia para que serve e veja onde ela fica.</span>
-        </li>
-        <li>
-          <span className="start-guide__number">3</span>
-          <span>Abra no 3D ou siga um procedimento passo a passo.</span>
-        </li>
-      </ol>
-      <div className="start-guide__actions">
-        <button type="button" className="secondary-button" onClick={onOpen3D}>
-          <Icon name="cube" />
-          Explorar em 3D
-        </button>
-        <button type="button" className="secondary-button" onClick={onOpenProcedures}>
-          <Icon name="listChecks" />
-          Ver procedimentos
-        </button>
-      </div>
-    </section>
   );
 }
 
@@ -1307,9 +1267,19 @@ export default function App() {
               </button>
 
               {!query.trim() && !selectedAssemblyId ? (
-                <StartGuide
+                <OnboardingTutorial
+                  vehicleId={catalog.vehicle.id}
+                  hasViewer={viewerProfile !== undefined}
                   onOpen3D={() => changeViewMode("3d")}
                   onOpenProcedures={() => changeViewMode("procedures")}
+                  onOpenSamplePart={() => {
+                    const sample =
+                      catalog.partById.get("part.engine.crankcase") ?? catalog.parts[0];
+                    if (sample) {
+                      setSelectedPartId(sample.id);
+                      setDetailSheetOpen(true);
+                    }
+                  }}
                 />
               ) : null}
 
