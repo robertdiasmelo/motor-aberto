@@ -17,9 +17,29 @@ IDs são estáveis e nunca mudam depois de publicados. Se uma peça for renomead
 
 ## Entidades
 
+### Coleção e manifesto
+
+Cada veículo fica em `content/vehicles/<vehicleId>/`, com `vehicle.json`, `sources.json`, `systems/`, `parts/` e `procedures/`. O `id` dentro de `vehicle.json` precisa ser igual ao nome da pasta.
+
+O arquivo `content/vehicles/catalog.json` lista:
+
+- `defaultVehicleId`: veículo aberto quando não há parâmetro na URL;
+- `featured`: ids ativos (cada um precisa ter pasta de conteúdo);
+- `planned`: laboratórios futuros, com título, época, `powertrain`, combustível/sistema de alimentação, frase de destaque, focos de aprendizado e status (`planned` ou `in_progress`).
+
+Um id não pode ser ativo e planejado ao mesmo tempo. O app web carrega os bundles ativos pelo `id` da pasta e o manifesto valida a coerência em tempo de build.
+
 ### Veículo
 
-Ficha pública: marca, modelo, geração, ano, versão, motor, transmissão, dimensões (incluindo bitolas e vão livre quando conhecidos), suspensão, freios e pneus (medidas, furação e cubo quando conhecidos). **Não** inclui placa, VIN, RENAVAM ou número do motor.
+Ficha pública: marca, modelo, geração, ano, versão, carroceria, combustível, transmissão, tração e dados dimensionais/pneus/suspensão/freios. **Não** inclui placa, VIN, RENAVAM ou número do motor.
+
+O trem de força é declarado por `powertrain` (`combustion`, `hybrid` ou `electric`) com regras de coerência no schema:
+
+- **Combustão:** `engine` obrigatório, com código, família, cilindrada, cilindros, válvulas, aspiração, `fuelSystem` (`carburetor`, `single_point_injection`, `multi_point_injection`, `direct_injection`, `other`), descrição da indução, potência e combustível.
+- **Híbrido:** `engine` + `electricMotor` + `battery`.
+- **Elétrico:** `electricMotor` + `battery`, sem `engine`, com `fuel: "eletricidade"`.
+
+`electricMotor` descreve tipo, quantidade, potência (kW), torque (Nm) e tensão opcional. `battery` descreve química, capacidade (kWh), tensão nominal opcional e notas. A trilha planejada (carburado, Civic G10, híbrido e elétrico) está em [vehicles.md](vehicles.md).
 
 ### Sistema
 
@@ -34,7 +54,7 @@ Nó da árvore: “long block”, “bloco”, “cabeçote”, “tampa de vál
 A unidade de conhecimento. Campos obrigatórios:
 
 - `name`, `slug`, `function`, `location`;
-- `kind` (tipo: estrutural, fixador, vedação, junta, móvel, bomba etc.);
+- `kind` (tipo: estrutural, fixador, vedação, junta, móvel, bomba, bateria, motor elétrico, inversor, controlador etc.);
 - `review`, `confidence`;
 - `sources` (IDs de fonte).
 

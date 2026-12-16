@@ -1,6 +1,13 @@
 import { describe, expect, it } from "vitest";
 
-import { OccurrenceSchema, PartSchema, ProcedureSchema, RelationSchema } from "./index.js";
+import {
+  OccurrenceSchema,
+  PartSchema,
+  ProcedureSchema,
+  RelationSchema,
+  VehicleCatalogManifestSchema,
+  VehicleSchema,
+} from "./index.js";
 
 const validPart = {
   id: "part.test.example",
@@ -122,5 +129,142 @@ describe("ProcedureSchema", () => {
       steps: [{ id: "step", order: "um", title: "x", instruction: "y" }],
     });
     expect(result.success).toBe(false);
+  });
+});
+
+const validVehicleBase = {
+  id: "veiculo-teste",
+  make: "Marca",
+  model: "Modelo",
+  generation: "Geração",
+  year: 2020,
+  modelYear: 2020,
+  trim: "Versão",
+  market: "BR",
+  bodyStyle: "hatch",
+  doors: 4,
+  color: "branco",
+  transmission: "automático",
+  drivetrain: "FWD",
+  fuel: "gasolina",
+  powertrain: "combustion",
+  engine: {
+    code: "TST",
+    family: "Teste-1.0",
+    displacementCc: 999,
+    cylinders: 3,
+    valves: 12,
+    aspiration: "turbo",
+    fuelSystem: "direct_injection",
+    induction: "injeção direta turbo",
+    powerCv: 120,
+    fuel: "gasolina",
+  },
+  review: { status: "draft" },
+};
+
+describe("VehicleSchema", () => {
+  it("aceita combustão, carburado e híbrido", () => {
+    expect(VehicleSchema.safeParse(validVehicleBase).success).toBe(true);
+
+    const carbureted = VehicleSchema.safeParse({
+      ...validVehicleBase,
+      engine: {
+        ...validVehicleBase.engine,
+        aspiration: "natural",
+        fuelSystem: "carburetor",
+        induction: "carburador de corpo simples",
+      },
+    });
+    expect(carbureted.success).toBe(true);
+
+    const hybrid = VehicleSchema.safeParse({
+      ...validVehicleBase,
+      powertrain: "hybrid",
+      electricMotor: { type: "permanent_magnet", powerKw: 40, torqueNm: 100 },
+      battery: { chemistry: "lítio-íon", capacityKwh: 1.5 },
+    });
+    expect(hybrid.success).toBe(true);
+  });
+
+  it("aceita elétrico sem engine, com motor e bateria", () => {
+    const { engine: _engine, ...withoutEngine } = validVehicleBase;
+    const result = VehicleSchema.safeParse({
+      ...withoutEngine,
+      fuel: "eletricidade",
+      powertrain: "electric",
+      electricMotor: { type: "permanent_magnet", count: 1, powerKw: 100, torqueNm: 220 },
+      battery: { chemistry: "LFP", capacityKwh: 40, nominalVoltageV: 350 },
+    });
+
+    expect(result.success).toBe(true);
+    if (result.success) {
+      expect(result.data.engine).toBeUndefined();
+      expect(result.data.electricMotor?.powerKw).toBe(100);
+    }
+  });
+
+  it("rejeita combinações incoerentes de trem de força", () => {
+    expect(VehicleSchema.safeParse({ ...validVehicleBase, engine: undefined }).success).toBe(false);
+    expect(VehicleSchema.safeParse({ ...validVehicleBase, powertrain: "hybrid" }).success).toBe(
+      false,
+    );
+    const { engine: _engine, ...withoutEngine } = validVehicleBase;
+    expect(
+      VehicleSchema.safeParse({
+        ...withoutEngine,
+        fuel: "eletricidade",
+        powertrain: "electric",
+        electricMotor: { powerKw: 80 },
+      }).success,
+    ).toBe(false);
+    expect(
+      VehicleSchema.safeParse({
+        ...withoutEngine,
+        powertrain: "electric",
+        fuel: "gasolina",
+        electricMotor: { powerKw: 80 },
+        battery: { chemistry: "LFP", capacityKwh: 30 },
+      }).success,
+    ).toBe(false);
+  });
+});
+
+describe("VehicleCatalogManifestSchema", () => {
+  const planned = {
+    id: "planned-electric",
+    title: "Elétrico",
+    era: "Atual",
+    powertrain: "electric",
+    fuel: "eletricidade",
+    headline: "Bateria e motor elétrico",
+    learningFocus: ["Bateria de tração"],
+  };
+
+  it("aceita coleção com ativos e planejados", () => {
+    const result = VehicleCatalogManifestSchema.safeParse({
+      defaultVehicleId: "gol-1995-cli-16",
+      featured: ["gol-1995-cli-16"],
+      planned: [planned],
+    });
+    expect(result.success).toBe(true);
+  });
+
+  it("rejeita default fora dos ativos e id ativo repetido nos planejados", () => {
+    expect(
+      VehicleCatalogManifestSchema.safeParse({
+        defaultVehicleId: "gol-1995-cli-16",
+        featured: ["outro"],
+        planned: [],
+      }).success,
+    ).toBe(false);
+
+    expect(
+      VehicleCatalogManifestSchema.safeParse({
+        defaultVehicleId: "gol-1995-cli-16",
+        featured: ["gol-1995-cli-16"],
+        planned: [{ ...planned, id: "gol-1995-cli-16" }],
+      }).success,
+    ).toBe(false);
   });
 });

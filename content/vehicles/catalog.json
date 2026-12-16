@@ -1,0 +1,65 @@
+{
+  "defaultVehicleId": "gol-1995-cli-16",
+  "featured": ["gol-1995-cli-16"],
+  "planned": [
+    {
+      "id": "planned-carbureted",
+      "title": "Carburado clássico",
+      "era": "Anos 1970–80",
+      "powertrain": "combustion",
+      "fuel": "gasolina",
+      "fuelSystem": "carburetor",
+      "headline": "Carburador, ignição convencional e ajuste manual",
+      "learningFocus": [
+        "Como o carburador mistura ar e combustível",
+        "Ignição convencional, ponto e avanço",
+        "Diagnóstico e regulagem sem eletrônica embarcada"
+      ],
+      "status": "planned"
+    },
+    {
+      "id": "planned-civic-g10",
+      "title": "Honda Civic G10",
+      "era": "10ª geração · 2016–2021",
+      "powertrain": "combustion",
+      "fuel": "gasolina",
+      "fuelSystem": "direct_injection",
+      "headline": "Motor turbo com injeção direta e câmbio CVT",
+      "learningFocus": [
+        "Turbo e injeção direta de combustível",
+        "Sensores, atuadores e gerenciamento eletrônico",
+        "Diagnóstico com OBD e sistemas de segurança"
+      ],
+      "status": "planned"
+    },
+    {
+      "id": "planned-hybrid",
+      "title": "Híbrido (HEV)",
+      "era": "Anos 2020",
+      "powertrain": "hybrid",
+      "fuel": "gasolina",
+      "fuelSystem": "multi_point_injection",
+      "headline": "Motor a combustão + motor elétrico + bateria de tração",
+      "learningFocus": [
+        "Como o sistema alterna entre combustão e eletricidade",
+        "Freio regenerativo e recuperação de energia",
+        "Bateria de tração, inversor e gestão térmica"
+      ],
+      "status": "planned"
+    },
+    {
+      "id": "planned-electric",
+      "title": "Elétrico (BEV)",
+      "era": "Atual",
+      "powertrain": "electric",
+      "fuel": "eletricidade",
+      "headline": "Bateria de tração, inversor e motor elétrico",
+      "learningFocus": [
+        "Bateria de tração, BMS e carregamento",
+        "Inversor, motor elétrico e redução única",
+        "Freio regenerativo e os sistemas que deixam de existir"
+      ],
+      "status": "planned"
+    }
+  ]
+}

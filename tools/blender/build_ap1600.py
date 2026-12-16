@@ -21,7 +21,7 @@ from mathutils import Matrix, Vector
 
 U = 2.6  # escala de visualização (1 unidade real -> 2,6 no viewer)
 ROOT = Path(__file__).resolve().parents[2]
-OUT = ROOT / "apps" / "web" / "public" / "models"
+OUT = ROOT / "apps" / "web" / "public" / "models" / "vehicles" / "gol-1995-cli-16"
 OUT.mkdir(parents=True, exist_ok=True)
 MANIFEST_OUT = ROOT / "apps" / "web" / "src" / "viewer" / "ap1600-manifest.json"
 

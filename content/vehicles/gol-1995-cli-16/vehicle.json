@@ -21,11 +21,13 @@
     "cylinders": 4,
     "valves": 8,
     "aspiration": "natural",
+    "fuelSystem": "single_point_injection",
     "induction": "injeção eletrônica monoponto (CFI/TBI)",
     "powerCv": 81,
     "torqueKgm": 12.3,
     "fuel": "gasolina"
   },
+  "powertrain": "combustion",
   "dimensions": {
     "lengthMm": 3807,
     "widthMm": 1647,

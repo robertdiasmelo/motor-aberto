@@ -1,10 +1,11 @@
-import type { Assembly, Part, Procedure, ProcedureStep } from "@motor-aberto/schema";
+import type { Assembly, Part, Procedure, ProcedureStep, System } from "@motor-aberto/schema";
 import { useEffect, useMemo, useState } from "react";
 import { Icon } from "../components/Icon";
+import { readVehicleStorage, writeVehicleStorage } from "../storage";
 import type { CameraPreset } from "../viewer/EngineViewer";
 import LazyEngineViewer from "../viewer/LazyEngineViewer";
-import { PART_VIEW_BY_ID } from "../viewer/partViews";
 import { ViewerControls } from "../viewer/ViewerControls";
+import type { VehicleViewerProfile } from "../viewer/vehicleProfiles";
 import {
   buildChallengeDeck,
   type ChallengeBest,
@@ -16,8 +17,8 @@ import {
 import { buildPartsList, partsListToCsv, partsListToText } from "./partsList";
 import { getProcedureProgress, getStepFocusParts, isLastStep } from "./procedureUtils";
 
-const STORAGE_KEY = "motor-aberto:completed-procedures";
-const CHALLENGE_BEST_KEY = "motor-aberto:challenge-best";
+const STORAGE_KEY = "completed-procedures";
+const CHALLENGE_BEST_KEY = "challenge-best";
 type ProcedureMode = "guided" | "challenge";
 type ProcedureReviewStatus = "draft" | "reviewed" | "verified";
 
@@ -28,22 +29,25 @@ const REVIEW_LABELS: Record<ProcedureReviewStatus, string> = {
 };
 
 type ProceduresViewProps = {
+  vehicleId: string;
   parts: Part[];
   procedures: Procedure[];
   assemblies: Assembly[];
-  systemName: string;
+  systems: System[];
+  viewerProfile?: VehicleViewerProfile;
   selectedPartId: string | null;
   onSelectPart: (partId: string | null) => void;
   onPlayerChange?: (active: boolean) => void;
 };
 
-function readCompletedIds(): string[] {
-  if (typeof window === "undefined") {
+function readCompletedIds(vehicleId: string): string[] {
+  const raw = readVehicleStorage(vehicleId, STORAGE_KEY);
+  if (raw === null) {
     return [];
   }
 
   try {
-    const parsed: unknown = JSON.parse(window.localStorage.getItem(STORAGE_KEY) ?? "[]");
+    const parsed: unknown = JSON.parse(raw);
     return Array.isArray(parsed)
       ? parsed.filter((value): value is string => typeof value === "string")
       : [];
@@ -52,13 +56,14 @@ function readCompletedIds(): string[] {
   }
 }
 
-function readChallengeBest(): Record<string, ChallengeBest> {
-  if (typeof window === "undefined") {
+function readChallengeBest(vehicleId: string): Record<string, ChallengeBest> {
+  const raw = readVehicleStorage(vehicleId, CHALLENGE_BEST_KEY);
+  if (raw === null) {
     return {};
   }
 
   try {
-    const parsed: unknown = JSON.parse(window.localStorage.getItem(CHALLENGE_BEST_KEY) ?? "{}");
+    const parsed: unknown = JSON.parse(raw);
 
     if (!parsed || typeof parsed !== "object" || Array.isArray(parsed)) {
       return {};
@@ -86,10 +91,12 @@ function readChallengeBest(): Record<string, ChallengeBest> {
 }
 
 export default function ProceduresView({
+  vehicleId,
   parts,
   procedures,
   assemblies,
-  systemName,
+  systems,
+  viewerProfile,
   selectedPartId,
   onSelectPart,
   onPlayerChange,
@@ -101,7 +108,7 @@ export default function ProceduresView({
   const [showLabels, setShowLabels] = useState(true);
   const [transparent, setTransparent] = useState(false);
   const [cameraPreset, setCameraPreset] = useState<CameraPreset>("threeQuarter");
-  const [completedIds, setCompletedIds] = useState<string[]>(readCompletedIds);
+  const [completedIds, setCompletedIds] = useState<string[]>(() => readCompletedIds(vehicleId));
   const [showParts, setShowParts] = useState(false);
   const [partsCopied, setPartsCopied] = useState(false);
   const [mode, setMode] = useState<ProcedureMode>("guided");
@@ -112,8 +119,9 @@ export default function ProceduresView({
   const [challengeStepHasMistake, setChallengeStepHasMistake] = useState(false);
   const [challengeWrongStepId, setChallengeWrongStepId] = useState<string | null>(null);
   const [challengeFinished, setChallengeFinished] = useState(false);
-  const [challengeBest, setChallengeBest] =
-    useState<Record<string, ChallengeBest>>(readChallengeBest);
+  const [challengeBest, setChallengeBest] = useState<Record<string, ChallengeBest>>(() =>
+    readChallengeBest(vehicleId),
+  );
 
   const playerActive = procedureId !== null;
 
@@ -126,6 +134,11 @@ export default function ProceduresView({
     () => new Map(assemblies.map((assembly) => [assembly.id, assembly])),
     [assemblies],
   );
+  const systemById = useMemo(
+    () => new Map(systems.map((system) => [system.id, system])),
+    [systems],
+  );
+  const partViewsById = viewerProfile?.partViewsById;
   const procedure = procedures.find((candidate) => candidate.id === procedureId) ?? null;
   const step = procedure?.steps[stepIndex];
   const isChallenge = mode === "challenge";
@@ -145,20 +158,12 @@ export default function ProceduresView({
   );
 
   useEffect(() => {
-    try {
-      window.localStorage.setItem(STORAGE_KEY, JSON.stringify(completedIds));
-    } catch {
-      // Modo privado ou storage cheio: o progresso apenas não persiste.
-    }
-  }, [completedIds]);
+    writeVehicleStorage(vehicleId, STORAGE_KEY, JSON.stringify(completedIds));
+  }, [completedIds, vehicleId]);
 
   useEffect(() => {
-    try {
-      window.localStorage.setItem(CHALLENGE_BEST_KEY, JSON.stringify(challengeBest));
-    } catch {
-      // Sem storage: o melhor resultado do desafio vale só para esta sessão.
-    }
-  }, [challengeBest]);
+    writeVehicleStorage(vehicleId, CHALLENGE_BEST_KEY, JSON.stringify(challengeBest));
+  }, [challengeBest, vehicleId]);
 
   useEffect(() => {
     if (!activeStep) {
@@ -170,10 +175,10 @@ export default function ProceduresView({
       onSelectPart(firstPartId);
     }
 
-    if (activeStep.partIds.some((partId) => PART_VIEW_BY_ID.get(partId)?.internal)) {
+    if (partViewsById && activeStep.partIds.some((partId) => partViewsById.get(partId)?.internal)) {
       setTransparent(true);
     }
-  }, [activeStep, onSelectPart]);
+  }, [activeStep, onSelectPart, partViewsById]);
 
   const focusPartIds = useMemo(() => {
     if (!procedure) {
@@ -374,6 +379,7 @@ export default function ProceduresView({
             .filter((name): name is string => Boolean(name));
           const isCompleted = completedIds.includes(item.id);
           const best = challengeBest[item.id];
+          const systemName = systemById.get(item.systemId)?.name ?? "Sistema";
 
           return (
             <article
@@ -441,6 +447,7 @@ export default function ProceduresView({
     return <p className="procedure-empty">Este procedimento ainda não tem etapas.</p>;
   }
 
+  const systemName = systemById.get(procedure.systemId)?.name ?? "Sistema";
   const progress = isChallenge
     ? getChallengeProgress(procedure.steps.length, challengeCompletedCount)
     : getProcedureProgress(procedure, stepIndex, completed);
@@ -724,29 +731,38 @@ export default function ProceduresView({
         data-testid="procedure-viewer"
         data-focus-parts={focusPartsAttribute}
       >
-        <LazyEngineViewer
-          parts={parts}
-          selectedPartId={selectedPartId}
-          onSelectPart={onSelectPart}
-          explode={explode / 100}
-          showLabels={showLabels}
-          transparent={transparent}
-          cameraPreset={cameraPreset}
-          focusPartIds={activeFocusPartIds}
-        />
+        {viewerProfile ? (
+          <LazyEngineViewer
+            parts={parts}
+            viewerProfile={viewerProfile}
+            selectedPartId={selectedPartId}
+            onSelectPart={onSelectPart}
+            explode={explode / 100}
+            showLabels={showLabels}
+            transparent={transparent}
+            cameraPreset={cameraPreset}
+            focusPartIds={activeFocusPartIds}
+          />
+        ) : (
+          <div className="viewer-loading" data-testid="viewer-fallback">
+            Modelo 3D deste veículo ainda está em preparação. Siga as etapas e a lista de peças.
+          </div>
+        )}
       </div>
 
-      <ViewerControls
-        explode={explode}
-        onExplodeChange={setExplode}
-        showLabels={showLabels}
-        onToggleLabels={() => setShowLabels((current) => !current)}
-        transparent={transparent}
-        onToggleTransparent={() => setTransparent((current) => !current)}
-        camera={cameraPreset}
-        onCameraChange={setCameraPreset}
-        onReset={resetViewer}
-      />
+      {viewerProfile ? (
+        <ViewerControls
+          explode={explode}
+          onExplodeChange={setExplode}
+          showLabels={showLabels}
+          onToggleLabels={() => setShowLabels((current) => !current)}
+          transparent={transparent}
+          onToggleTransparent={() => setTransparent((current) => !current)}
+          camera={cameraPreset}
+          onCameraChange={setCameraPreset}
+          onReset={resetViewer}
+        />
+      ) : null}
 
       <div className="procedure-info">
         <section className="procedure-info__card">

@@ -1,7 +1,8 @@
 import type { Mesh, MeshStandardMaterial, Object3D } from "three";
+import { GOL_UNDERBODY_MODEL_URL } from "./modelAssets.js";
 import { applySurfaceDetail, scaleSurfaceProfile, surfaceProfileFor } from "./surfaceDetail.js";
 
-export const UNDERBODY_MODEL_URL = "/models/underbody.glb";
+export const UNDERBODY_MODEL_URL = GOL_UNDERBODY_MODEL_URL;
 
 export const UNDERBODY_SYSTEM_IDS = [
   "body",

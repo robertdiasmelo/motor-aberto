@@ -1,39 +1,44 @@
 import type { Assembly, Part } from "@motor-aberto/schema";
 import { useEffect, useState } from "react";
 import { Icon } from "../components/Icon";
+import { readVehicleStorage, writeVehicleStorage } from "../storage";
 import { buildQuiz, type QuizQuestion } from "./quiz";
 
-const BEST_KEY = "motor-aberto:quiz-best";
+const BEST_KEY = "quiz-best";
 const QUESTION_COUNT = 10;
 
-function readBest(): number {
-  if (typeof window === "undefined") {
+function readBest(vehicleId: string): number {
+  const raw = readVehicleStorage(vehicleId, BEST_KEY);
+  if (raw === null) {
     return 0;
   }
-
   try {
-    const value = Number(window.localStorage.getItem(BEST_KEY) ?? "0");
+    const value = Number(raw);
     return Number.isFinite(value) && value > 0 ? value : 0;
   } catch {
     return 0;
   }
 }
 
-export default function QuizView({ parts, assemblies }: { parts: Part[]; assemblies: Assembly[] }) {
+export default function QuizView({
+  vehicleId,
+  parts,
+  assemblies,
+}: {
+  vehicleId: string;
+  parts: Part[];
+  assemblies: Assembly[];
+}) {
   const [questions, setQuestions] = useState<QuizQuestion[]>([]);
   const [index, setIndex] = useState(0);
   const [score, setScore] = useState(0);
   const [selected, setSelected] = useState<number | null>(null);
   const [finished, setFinished] = useState(false);
-  const [best, setBest] = useState(readBest);
+  const [best, setBest] = useState(() => readBest(vehicleId));
 
   useEffect(() => {
-    try {
-      window.localStorage.setItem(BEST_KEY, String(best));
-    } catch {
-      // Sem storage: o melhor resultado vale só para esta sessão.
-    }
-  }, [best]);
+    writeVehicleStorage(vehicleId, BEST_KEY, String(best));
+  }, [best, vehicleId]);
 
   const start = () => {
     setQuestions(buildQuiz(parts, assemblies, QUESTION_COUNT, Date.now()));

@@ -1,9 +1,7 @@
 import type { Group, Material, Mesh, MeshStandardMaterial, Object3D } from "three";
 import { engineFinishFor } from "./engineFinish.js";
-import { AP1600_MODEL_URL, PART_MODEL_BY_ID } from "./partModels.js";
+import type { PartModel } from "./partModels.js";
 import { applySurfaceDetail, scaleSurfaceProfile, surfaceProfileFor } from "./surfaceDetail.js";
-
-export { AP1600_MODEL_URL };
 
 export type EnginePartModel = {
   object: Object3D;
@@ -17,11 +15,14 @@ function sanitizeNodeName(name: string): string {
 }
 
 /**
- * Extrai cada peça do GLB do AP-1600 (nós nomeados `part.engine.*`) e clona
- * seus materiais para que opacidade/destaque possam variar por peça sem
- * contaminar as demais.
+ * Extrai cada peça do GLB do motor (nós nomeados `part.<sistema>.*`) a partir
+ * do manifesto do perfil e clona seus materiais para que opacidade/destaque
+ * possam variar por peça sem contaminar as demais.
  */
-export function prepareEngineModel(source: Object3D): Map<string, EnginePartModel> {
+export function prepareEngineModel(
+  source: Object3D,
+  partModels: ReadonlyMap<string, PartModel>,
+): Map<string, EnginePartModel> {
   source.updateMatrixWorld(true);
   const nodeByName = new Map<string, Object3D>();
   source.traverse((object) => {
@@ -32,7 +33,7 @@ export function prepareEngineModel(source: Object3D): Map<string, EnginePartMode
 
   const prepared = new Map<string, EnginePartModel>();
 
-  for (const [partId, model] of PART_MODEL_BY_ID) {
+  for (const [partId, model] of partModels) {
     const node =
       nodeByName.get(model.nodeName) ??
       nodeByName.get(sanitizeNodeName(model.nodeName)) ??

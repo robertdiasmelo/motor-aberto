@@ -1,17 +1,26 @@
 import { access, readdir, readFile } from "node:fs/promises";
 import { join } from "node:path";
 import { fileURLToPath } from "node:url";
-import type { Part, Procedure, Source, System, Vehicle } from "@motor-aberto/schema";
+import type {
+  Part,
+  Procedure,
+  Source,
+  System,
+  Vehicle,
+  VehicleCatalogManifest,
+} from "@motor-aberto/schema";
 import {
   PartListSchema,
   ProcedureListSchema,
   SourceListSchema,
   SystemSchema,
+  VehicleCatalogManifestSchema,
   VehicleSchema,
 } from "@motor-aberto/schema";
 import type { ZodType } from "zod";
 
 export const CONTENT_ROOT = fileURLToPath(new URL("../../../content", import.meta.url));
+export const VEHICLES_ROOT = join(CONTENT_ROOT, "vehicles");
 
 export type VehicleBundle = {
   vehicle: Vehicle;
@@ -64,9 +73,72 @@ async function readJsonArray<T>(file: string, schema: ZodType<T[]>): Promise<T[]
   return readJson(file, schema);
 }
 
+export async function listVehicleIds(): Promise<string[]> {
+  const entries = await readdir(VEHICLES_ROOT, { withFileTypes: true });
+  const ids: string[] = [];
+
+  for (const entry of entries) {
+    if (!entry.isDirectory()) {
+      continue;
+    }
+    if (await pathExists(join(VEHICLES_ROOT, entry.name, "vehicle.json"))) {
+      ids.push(entry.name);
+    }
+  }
+
+  return ids.sort((a, b) => a.localeCompare(b));
+}
+
+export async function loadVehicleCatalog(): Promise<VehicleCatalogManifest> {
+  const file = join(VEHICLES_ROOT, "catalog.json");
+  const manifest = await readJson(file, VehicleCatalogManifestSchema);
+  const activeIds = await listVehicleIds();
+  const activeSet = new Set(activeIds);
+  const issues: string[] = [];
+
+  for (const id of manifest.featured) {
+    if (!activeSet.has(id)) {
+      issues.push(
+        `featured "${id}" não tem pasta de veículo com vehicle.json em content/vehicles/${id}.`,
+      );
+    }
+  }
+
+  for (const planned of manifest.planned) {
+    if (activeSet.has(planned.id)) {
+      issues.push(
+        `planned "${planned.id}" já tem conteúdo ativo; remova de planned e inclua em featured.`,
+      );
+    }
+  }
+
+  const featuredSet = new Set(manifest.featured);
+  for (const id of activeIds) {
+    if (!featuredSet.has(id)) {
+      issues.push(
+        `veículo "${id}" tem conteúdo ativo mas não está em featured no catálogo de veículos.`,
+      );
+    }
+  }
+
+  if (issues.length > 0) {
+    throw new ContentLoadError(file, issues);
+  }
+
+  return manifest;
+}
+
 export async function loadBundle(vehicleId: string): Promise<VehicleBundle> {
-  const vehicleDir = join(CONTENT_ROOT, "vehicles", vehicleId);
-  const vehicle = await readJson(join(vehicleDir, "vehicle.json"), VehicleSchema);
+  const vehicleDir = join(VEHICLES_ROOT, vehicleId);
+  const vehicleFile = join(vehicleDir, "vehicle.json");
+  const vehicle = await readJson(vehicleFile, VehicleSchema);
+
+  if (vehicle.id !== vehicleId) {
+    throw new ContentLoadError(vehicleFile, [
+      `id "${vehicle.id}" não corresponde à pasta do veículo "${vehicleId}".`,
+    ]);
+  }
+
   const sources = await readJson(join(vehicleDir, "sources.json"), SourceListSchema);
 
   const systemsDir = join(vehicleDir, "systems");
@@ -98,6 +170,11 @@ export async function loadBundle(vehicleId: string): Promise<VehicleBundle> {
   return { vehicle, sources, systems, parts, procedures };
 }
 
+export async function loadAllBundles(): Promise<VehicleBundle[]> {
+  const ids = await listVehicleIds();
+  return Promise.all(ids.map((id) => loadBundle(id)));
+}
+
 export function getVehicleDir(vehicleId: string): string {
-  return join(CONTENT_ROOT, "vehicles", vehicleId);
+  return join(VEHICLES_ROOT, vehicleId);
 }

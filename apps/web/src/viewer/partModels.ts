@@ -1,7 +1,8 @@
 import manifest from "./ap1600-manifest.json";
 import type { Vec3 } from "./explode.js";
+import { GOL_ENGINE_MODEL_URL } from "./modelAssets.js";
 
-export const AP1600_MODEL_URL = "/models/ap1600.glb";
+export const AP1600_MODEL_URL = GOL_ENGINE_MODEL_URL;
 
 export type PartModel = {
   url: string;

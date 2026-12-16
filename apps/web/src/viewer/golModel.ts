@@ -10,9 +10,10 @@ import {
   type Object3D,
   Vector3,
 } from "three";
+import { GOL_VEHICLE_MODEL_URL } from "./modelAssets.js";
 import { VEHICLE_DIMENSIONS } from "./vehicleSystems.js";
 
-export const GOL_MODEL_URL = "/models/gol-g2.glb";
+export const GOL_MODEL_URL = GOL_VEHICLE_MODEL_URL;
 
 export type GolModelParts = {
   root: Group;

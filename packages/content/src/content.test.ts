@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { loadBundle } from "./load.js";
+import { listVehicleIds, loadAllBundles, loadBundle, loadVehicleCatalog } from "./load.js";
 import { validateBundle } from "./validate.js";
 
 describe("conteúdo do Gol 1995", () => {
@@ -8,10 +8,12 @@ describe("conteúdo do Gol 1995", () => {
 
     expect(bundle.vehicle.make).toBe("Volkswagen");
     expect(bundle.vehicle.model).toBe("Gol");
-    expect(bundle.vehicle.engine.family).toBe("AP-1600");
-    expect(bundle.vehicle.engine.code).toBe("UNC");
-    expect(bundle.vehicle.engine.powerCv).toBe(81);
-    expect(bundle.vehicle.engine.displacementCc).toBe(1596);
+    expect(bundle.vehicle.engine?.family).toBe("AP-1600");
+    expect(bundle.vehicle.engine?.code).toBe("UNC");
+    expect(bundle.vehicle.engine?.powerCv).toBe(81);
+    expect(bundle.vehicle.engine?.displacementCc).toBe(1596);
+    expect(bundle.vehicle.engine?.fuelSystem).toBe("single_point_injection");
+    expect(bundle.vehicle.powertrain).toBe("combustion");
     expect(bundle.systems).toHaveLength(1);
     expect(bundle.systems[0]?.assemblies).toHaveLength(12);
     expect(bundle.parts).toHaveLength(25);
@@ -112,5 +114,52 @@ describe("conteúdo do Gol 1995", () => {
     expect(drainPlugTorque).toMatchObject({ value: 30, unit: "Nm" });
     expect(tensionerTorque).toMatchObject({ value: 45, unit: "Nm" });
     expect(pulleyTorque).toMatchObject({ value: 20, unit: "Nm" });
+  });
+});
+
+describe("coleção de veículos", () => {
+  it("descobre os veículos ativos pela pasta de conteúdo", async () => {
+    const ids = await listVehicleIds();
+
+    expect(ids).toContain("gol-1995-cli-16");
+    expect(ids).toEqual([...ids].sort((a, b) => a.localeCompare(b)));
+  });
+
+  it("carrega o manifesto com o Gol ativo e os próximos laboratórios", async () => {
+    const manifest = await loadVehicleCatalog();
+    const plannedIds = manifest.planned.map((entry) => entry.id);
+
+    expect(manifest.defaultVehicleId).toBe("gol-1995-cli-16");
+    expect(manifest.featured).toContain("gol-1995-cli-16");
+    expect(plannedIds).toEqual([
+      "planned-carbureted",
+      "planned-civic-g10",
+      "planned-hybrid",
+      "planned-electric",
+    ]);
+    expect(manifest.planned.find((entry) => entry.id === "planned-electric")?.powertrain).toBe(
+      "electric",
+    );
+    expect(manifest.planned.find((entry) => entry.id === "planned-hybrid")?.powertrain).toBe(
+      "hybrid",
+    );
+    expect(manifest.planned.find((entry) => entry.id === "planned-carbureted")?.fuelSystem).toBe(
+      "carburetor",
+    );
+  });
+
+  it("carrega e valida todos os bundles ativos sem depender do id do Gol", async () => {
+    const bundles = await loadAllBundles();
+
+    expect(bundles.length).toBeGreaterThan(0);
+    for (const bundle of bundles) {
+      expect(validateBundle(bundle).errors).toEqual([]);
+      const manifest = await loadVehicleCatalog();
+      expect(manifest.featured).toContain(bundle.vehicle.id);
+    }
+  });
+
+  it("rejeita id de veículo inexistente com erro claro", async () => {
+    await expect(loadBundle("nao-existe")).rejects.toThrow();
   });
 });

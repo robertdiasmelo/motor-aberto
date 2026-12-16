@@ -16,21 +16,22 @@ import type { ReactNode } from "react";
 import { Component, Suspense, useEffect, useMemo, useRef, useState } from "react";
 import { ACESFilmicToneMapping } from "three";
 import {
-  AP1600_MODEL_URL,
   applyEnginePartMaterials,
   type EnginePartModel,
   prepareEngineModel,
 } from "./engineModel.js";
 import { explodePosition, type Vec3 } from "./explode.js";
 import { getPartGeometry } from "./meshGeometry.js";
-import { PART_VIEWS, type PartView } from "./partViews.js";
+import type { PartView } from "./partViews.js";
 import VehicleBlockout from "./VehicleBlockout.js";
+import type { VehicleViewerProfile } from "./vehicleProfiles.js";
 
 export type CameraPreset = "threeQuarter" | "front" | "side" | "top" | "under";
 export type ViewerScene = "system" | "vehicle";
 
 export type EngineViewerProps = {
   parts: Part[];
+  viewerProfile: VehicleViewerProfile;
   selectedPartId: string | null;
   onSelectPart: (partId: string | null) => void;
   explode: number;
@@ -327,6 +328,7 @@ function PartGroup({
 
 function EngineModel({
   parts,
+  viewerProfile,
   selectedPartId,
   onSelectPart,
   explode,
@@ -335,12 +337,15 @@ function EngineModel({
   focusPartIds,
 }: Omit<EngineViewerProps, "cameraPreset">) {
   const partsById = useMemo(() => new Map(parts.map((part) => [part.id, part])), [parts]);
-  const { scene: apScene } = useGLTF(AP1600_MODEL_URL);
-  const engineParts = useMemo(() => prepareEngineModel(apScene), [apScene]);
+  const { scene: engineScene } = useGLTF(viewerProfile.engineModelUrl);
+  const engineParts = useMemo(
+    () => prepareEngineModel(engineScene, viewerProfile.partModelsById),
+    [engineScene, viewerProfile],
+  );
 
   return (
     <group>
-      {PART_VIEWS.map((view) => {
+      {viewerProfile.partViews.map((view) => {
         if (view.internal && !transparent) {
           return null;
         }
@@ -372,6 +377,7 @@ function EngineModel({
 
 export default function EngineViewer({
   parts,
+  viewerProfile,
   selectedPartId,
   onSelectPart,
   explode,
@@ -512,6 +518,7 @@ export default function EngineViewer({
           <Suspense fallback={null}>
             {sceneMode === "vehicle" ? (
               <VehicleBlockout
+                viewerProfile={viewerProfile}
                 selectedSystemId={selectedSystemId}
                 onSelectSystem={(systemId) => onSelectSystem?.(systemId)}
                 showLabels={showLabels}
@@ -519,6 +526,7 @@ export default function EngineViewer({
             ) : (
               <EngineModel
                 parts={parts}
+                viewerProfile={viewerProfile}
                 selectedPartId={selectedPartId}
                 onSelectPart={onSelectPart}
                 explode={explode}

@@ -3,23 +3,27 @@
 ## Visão geral
 
 ```text
-content/ (JSON versionado)
+content/ (JSON versionado, um bundle por veículo)
+   │  vehicles/catalog.json (ativos + planejados)
+   │  vehicles/<vehicleId>/{vehicle,sources,systems,parts,procedures}
    │
-   ├─ Zod schemas (packages/schema)
+   ├─ Zod schemas (packages/schema) — multi-trem de força
    │
    ├─ Loader + validador (packages/content)
-   │     ├─ tools/content-lint
+   │     ├─ tools/content-lint (todos os ativos + manifesto)
    │     ├─ tools/content-tree
    │     └─ testes (Vitest)
    │
    └─ apps/web (React + Vite)
-         ├─ catálogo
-         ├─ viewer 3D (motor + carro em blockout, lazy)
+         ├─ catálogo multi-veículo (?veiculo=<id>, seletor de coleção)
+         ├─ viewer 3D por perfil de veículo (motor + carro, lazy)
          ├─ procedimentos guiados + lista de peças
          └─ quiz de identificação
 ```
 
-O conteúdo é a fonte da verdade. O app não tem dados hardcoded: ele importa o JSON, valida com Zod e renderiza. Se o conteúdo estiver inválido, o build falha.
+O conteúdo é a fonte da verdade. O app descobre os veículos ativos pelo manifesto e pelas pastas de conteúdo, valida com Zod e renderiza. Se o conteúdo estiver inválido, o build falha. Veículos novos entram como bundle + manifesto + (quando houver 3D) perfil de cena — sem espalhar `if (veiculo === "gol")` pelo app.
+
+Detalhes da coleção, schema de powertrain, rota, armazenamento por veículo e checklist de novo veículo: [vehicles.md](vehicles.md).
 
 ## Stack
 
@@ -58,8 +62,10 @@ Unity/Unreal entram apenas se um dia precisarmos de física real de montagem ou 
 
 ## Viewer 3D
 
-- Estado atual: geometria procedural para as 25 peças do motor + carro completo em blockout com destaque de sistemas.
+- Estado atual: GLB próprio do motor AP-1600 (25 peças), GLB licenciado do Gol G2 e underbody próprio; perfis por veículo em `apps/web/src/viewer/vehicleProfiles.ts`.
+- Veículos ativos sem perfil 3D mostram estado “Modelo 3D em preparação” sem quebrar catálogo/procedimentos/quiz.
 - Carregamento lazy em chunk separado (`LazyEngineViewer`).
+- Assets por veículo em `apps/web/public/models/vehicles/<vehicleId>/`.
 - Formato futuro: glTF/GLB com Draco/Meshopt e texturas KTX2.
 - Cada nó do GLB terá metadados `partId`/`occurrenceId`/`systemId`/`assemblyId` apontando para o JSON.
 - Vista explodida: vetor `explode` por peça + animação.
@@ -87,10 +93,10 @@ Unity/Unreal entram apenas se um dia precisarmos de física real de montagem ou 
 
 ## Testes
 
-- **Schema:** contratos válidos e inválidos.
-- **Conteúdo:** IDs únicos, referências, árvore sem ciclo, fontes, privacidade.
-- **Componentes:** renderização do catálogo.
-- **E2E:** abrir veículo → sistema → peça → procedimento; explosão, rótulos, internos, câmera, conclusão, persistência e mobile.
+- **Schema:** contratos válidos e inválidos, incluindo combustão, carburado, híbrido e elétrico.
+- **Conteúdo:** IDs únicos, referências, árvore sem ciclo, fontes, privacidade, descoberta de veículos e manifesto da coleção.
+- **Componentes:** renderização do catálogo, coleção multi-veículo e indexação de bundles sintéticos.
+- **E2E:** abrir veículo → sistema → peça → procedimento; explosão, rótulos, internos, câmera, conclusão, persistência, mobile e seletor de veículos.
 - **Visual (próximo):** screenshot de câmera fixa + pixelmatch.
 - **Performance (próximo):** budget de GLB/textura e Lighthouse.
 

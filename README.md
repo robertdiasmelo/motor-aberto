@@ -6,7 +6,7 @@ Motor Aberto é um laboratório aberto de mecânica automotiva. A ideia é permi
 
 O primeiro veículo é o **Volkswagen Gol CLi 1.6 1995 (G2/AB9, “Gol Bola”)**, motor **AP-1600 código UNC**, injeção eletrônica monoponto (CFI/TBI), 81 cv. É o carro do pai do autor, usado como objeto de estudo — sem desmontar o carro de uso diário.
 
-> Status: **MVP em construção com viewer 3D híbrido** — carroceria em GLB licenciado do Gol G2, underbody próprio detalhado e motor AP-1600 gerado por script no Blender com acabamento PBR técnico, procedimentos guiados, quiz e lista de peças com OEM. O catálogo, o schema, a validação, os testes, a vista explodida e o player de etapas já funcionam.
+**Status:** o primeiro vertical slice (motor AP-1600 + carro completo do Gol) está funcional. A base multi-veículo já está preparada — manifesto `content/vehicles/catalog.json`, schema de powertrain (combustão/carburado, híbrido, elétrico), rota `?veiculo=<id>`, seletor de coleção, storage isolado por veículo e perfis 3D. O **Gol G2 continua como foco principal** até o esquema dele ficar 100%; só depois entram os laboratórios planejados (carburado, Civic G10, híbrido e elétrico). Ver [docs/vehicles.md](docs/vehicles.md).
 
 ## Por que
 
@@ -29,8 +29,9 @@ Aprender mecânica é caro e arriscado: ferramentas, espaço, medo de quebrar a 
 - **Quiz de identificação** com 10 perguntas geradas do catálogo, feedback imediato e melhor resultado salvo no navegador.
 - **Modelo Lego embrionário**: peças-tipo, ocorrências com quantidade e relações mecânicas (fixação, vedação, encaixe e conexão); a ficha mostra “Encaixes e conexões”.
 - **Vista 3D explodida** com geometria detalhada e GLBs próprios: motor AP-1600 com 25 peças mapeadas, formas mecânicas (bloco com nervuras, cárter estampado, cabeçote com dutos, tampa com respiro/tampa de óleo, correia plana, engrenagens, virabrequim, pistões, molas), materiais PBR diferenciados por peça e micro-acabamento procedural sem UVs, oclusão ambiental de tela (N8AO), tone mapping ACES e iluminação de estúdio; controle “Separar peças”, rótulos, seleção, transparência para ver internos e 4 câmeras. O mesmo viewer alterna para o **carro completo** (GLB do Gol G2 + underbody próprio com suspensão, freios, escape, tanque e transmissão), com 11 sistemas selecionáveis e destaque dentro do todo; câmera “Embaixo” dedicada ao underbody.
-- **Schema Zod** para veículo, sistema, montagem, peça e procedimento.
-- **Content lint** que valida referências, IDs, ciclo da árvore, fontes e privacidade.
+- **Schema Zod** para veículo, sistema, montagem, peça e procedimento, com trem de força multi-tipo (combustão/carburado, híbrido e elétrico) e tipos de peça para bateria, motor elétrico, inversor e controlador.
+- **Base multi-veículo preparada**: manifesto `content/vehicles/catalog.json` (Gol ativo + laboratórios planejados: carburado, Civic G10, híbrido e elétrico), carregamento por bundle de pasta, rota `?veiculo=<id>` com fallback seguro, seletor de coleção no cabeçalho, progresso/quiz isolados por veículo (com migração do Gol) e perfis 3D por veículo. Novos veículos ativos sem modelo 3D mostram “Modelo 3D em preparação” sem quebrar catálogo, procedimentos ou quiz. Detalhes em [docs/vehicles.md](docs/vehicles.md).
+- **Content lint** que valida referências, IDs, ciclo da árvore, fontes, privacidade, manifesto da coleção e todos os veículos ativos.
 - **Testes unitários** de schema, conteúdo e mapeamento 3D.
 - **Usabilidade mobile-first para iniciantes**: barra de navegação inferior estilo app, filtros em painel deslizante, ficha da peça em folha inferior, instruções antes do 3D, ajuda rápida (“Como usar”), linguagem sem jargão, alvos de toque ≥ 44 px, contraste e foco visível.
 - **Testes E2E** com Playwright para catálogo, viewer, explosão, rótulos, internos, câmera, mobile-first (painéis, ordem da etapa, ajuda) e persistência.
@@ -67,16 +68,19 @@ pnpm model:switch hard   # Step 5 para tarefas 3D
 ```text
 motor-aberto/
 ├─ apps/web/                         # catálogo + viewer 3D (React + Vite + R3F)
-│  ├─ src/viewer/                    # EngineViewer, partViews, explode
+│  ├─ public/models/vehicles/        # GLBs por veículo (<vehicleId>/)
+│  ├─ src/viewer/                    # EngineViewer, perfis de veículo, partViews, explode
 │  ├─ src/procedures/                # player guiado, lista de peças e testes
 │  └─ src/quiz/                      # geração de perguntas, quiz e testes
 ├─ content/
-│  └─ vehicles/gol-1995-cli-16/
-│     ├─ vehicle.json                # ficha pública (sem placa/VIN/RENAVAM)
-│     ├─ sources.json                # fontes citadas
-│     ├─ systems/engine.json         # árvore de montagens do motor
-│     ├─ parts/engine.json           # 25 peças do motor
-│     └─ procedures/engine.json      # 3 procedimentos revisados contra manuais
+│  └─ vehicles/
+│     ├─ catalog.json                # coleção: padrão, ativos e planejados
+│     └─ gol-1995-cli-16/
+│        ├─ vehicle.json             # ficha pública (sem placa/VIN/RENAVAM)
+│        ├─ sources.json             # fontes citadas
+│        ├─ systems/engine.json      # árvore de montagens do motor
+│        ├─ parts/engine.json        # 25 peças do motor
+│        └─ procedures/engine.json   # 3 procedimentos revisados contra manuais
 ├─ packages/schema/                  # contratos Zod
 ├─ packages/content/                 # loader + validador
 ├─ e2e/                              # Playwright
@@ -92,7 +96,8 @@ motor-aberto/
 
 - [docs/references.md](docs/references.md) — catálogos, manuais e links úteis, com cobertura, preço, status e cuidados legais.
 - [docs/technical-data.md](docs/technical-data.md) — dados técnicos consolidados: identificação, capacidades, fluidos, torques, sincronismo e o que ainda depende de conferência física.
-- [docs/viewer.md](docs/viewer.md) — arquitetura do viewer 3D, motor/carro em blockout, eixos, peças mapeadas, debug e como trocar a geometria procedural por GLB real.
+- [docs/viewer.md](docs/viewer.md) — arquitetura do viewer 3D, motor/carro, perfis por veículo, eixos, peças mapeadas, debug e como trocar geometria.
+- [docs/vehicles.md](docs/vehicles.md) — coleção multi-veículo: trilha carburado → injeção → híbrido → elétrico, schema de powertrain, manifesto, rota, storage e checklist para adicionar um veículo.
 - [docs/adr/0003-lego-occurrences-vehicle-scene.md](docs/adr/0003-lego-occurrences-vehicle-scene.md) — contrato de ocorrências, relações e cena única do veículo.
 - [docs/ux.md](docs/ux.md) — decisões de usabilidade mobile-first, onboarding, ajuda, linguagem e acessibilidade.
 - [brand/README.md](brand/README.md) e [brand/design-system.md](brand/design-system.md) — identidade visual, logotipo, favicon, tokens e regras de marca aplicados.
@@ -131,4 +136,4 @@ Os identificadores do veículo foram usados apenas para confirmar a variante. O 
 
 ## Próximo passo
 
-O próximo incremento é trocar a **geometria procedural** do viewer pelos modelos reais do long block (Blender/fotogrametria), mantendo o mesmo contrato `partId` → nó do GLB. Depois entram os internos com corte e o fallback 2.5D. Ver [docs/viewer.md](docs/viewer.md), [docs/procedures.md](docs/procedures.md), [docs/quiz.md](docs/quiz.md) e [docs/roadmap.md](docs/roadmap.md).
+O foco continua no **Gol G2**: elevar o esquema dele até 100% (modelos, sistemas auxiliares, procedimentos, revisão) antes de começar os laboratórios planejados. A base para receber carburado, Civic G10, híbrido e elétrico já está pronta — veja [docs/vehicles.md](docs/vehicles.md), [docs/viewer.md](docs/viewer.md), [docs/procedures.md](docs/procedures.md), [docs/quiz.md](docs/quiz.md) e [docs/roadmap.md](docs/roadmap.md).

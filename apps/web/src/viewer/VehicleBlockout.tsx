@@ -2,57 +2,61 @@ import { Edges, Html, useGLTF } from "@react-three/drei";
 import { type ThreeEvent, useThree } from "@react-three/fiber";
 import { useEffect, useMemo, useState } from "react";
 import { Group } from "three";
-import { AP1600_MODEL_URL, applyEnginePartMaterials, prepareEngineModel } from "./engineModel.js";
-import { applyGolMaterialState, GOL_MODEL_URL, prepareGolModel } from "./golModel.js";
+import { applyEnginePartMaterials, prepareEngineModel } from "./engineModel.js";
 import { getPartGeometry } from "./meshGeometry.js";
-import { PART_MODEL_BY_ID } from "./partModels.js";
 import type { PartView } from "./partViews.js";
 import {
   applyUnderbodyMaterials,
   prepareUnderbodyModel,
-  UNDERBODY_MODEL_URL,
   type UnderbodySystemId,
 } from "./underbodyModel.js";
-import { BODY_GROUND_OFFSET, VEHICLE_SYSTEMS } from "./vehicleSystems.js";
+import type { VehicleViewerProfile } from "./vehicleProfiles.js";
+import { getVehicleSceneAdapter } from "./vehicleSceneAdapters.js";
+import type { VehicleSystem } from "./vehicleSystems.js";
 
-const SYSTEM_VIEWS = new Map<string, PartView>(
-  VEHICLE_SYSTEMS.map((system) => [
-    system.id,
-    {
-      partId: `system.${system.id}`,
-      position: [0, 0, 0],
-      explode: [0, 0, 0],
-      color: system.color,
-      metalness: 0.35,
-      roughness: 0.5,
-      meshes: system.meshes,
-    },
-  ]),
-);
+function buildSystemViews(systems: readonly VehicleSystem[]): Map<string, PartView> {
+  return new Map<string, PartView>(
+    systems.map((system) => [
+      system.id,
+      {
+        partId: `system.${system.id}`,
+        position: [0, 0, 0],
+        explode: [0, 0, 0],
+        color: system.color,
+        metalness: 0.35,
+        roughness: 0.5,
+        meshes: system.meshes,
+      },
+    ]),
+  );
+}
 
 export type VehicleBlockoutProps = {
+  viewerProfile: VehicleViewerProfile;
   selectedSystemId: string | null;
   onSelectSystem: (systemId: string | null) => void;
   showLabels: boolean;
 };
 
 function VehicleEngineModel({
+  viewerProfile,
   opacity,
   emissive,
   emissiveIntensity,
 }: {
+  viewerProfile: VehicleViewerProfile;
   opacity: number;
   emissive: string;
   emissiveIntensity: number;
 }) {
-  const { scene } = useGLTF(AP1600_MODEL_URL);
+  const { scene } = useGLTF(viewerProfile.engineModelUrl);
   const invalidate = useThree((state) => state.invalidate);
   const assembly = useMemo(() => {
-    const parts = prepareEngineModel(scene);
+    const parts = prepareEngineModel(scene, viewerProfile.partModelsById);
     const group = new Group();
-    group.name = "ap1600-vehicle";
+    group.name = `${viewerProfile.vehicleId}-engine`;
     for (const [partId, part] of parts) {
-      const model = PART_MODEL_BY_ID.get(partId);
+      const model = viewerProfile.partModelsById.get(partId);
       if (!model) {
         continue;
       }
@@ -60,7 +64,7 @@ function VehicleEngineModel({
       group.add(part.object);
     }
     return { group, parts };
-  }, [scene]);
+  }, [scene, viewerProfile]);
 
   useEffect(() => {
     for (const part of assembly.parts.values()) {
@@ -69,8 +73,10 @@ function VehicleEngineModel({
     invalidate();
   }, [assembly, opacity, emissive, emissiveIntensity, invalidate]);
 
+  const { position, scale } = viewerProfile.vehicleScene.enginePlacement;
+
   return (
-    <group position={[-0.98, 0.55, 0]} scale={0.46}>
+    <group position={position} scale={scale}>
       <primitive object={assembly.group} />
     </group>
   );
@@ -88,26 +94,34 @@ function systemFromEvent(event: ThreeEvent<MouseEvent | PointerEvent>): "body" |
  * carroceria vira um raio-X translúcido e o sistema escolhido é destacado.
  */
 export default function VehicleBlockout({
+  viewerProfile,
   selectedSystemId,
   onSelectSystem,
   showLabels,
 }: VehicleBlockoutProps) {
   const [hoveredSystemId, setHoveredSystemId] = useState<string | null>(null);
-  const { scene } = useGLTF(GOL_MODEL_URL);
-  const model = useMemo(() => prepareGolModel(scene), [scene]);
-  const { scene: underbodyScene } = useGLTF(UNDERBODY_MODEL_URL);
+  const sceneProfile = viewerProfile.vehicleScene;
+  const adapter = getVehicleSceneAdapter(sceneProfile.adapterId);
+  if (!adapter) {
+    throw new Error(`Adaptador de cena 3D não encontrado: ${sceneProfile.adapterId}`);
+  }
+  const systemViews = useMemo(() => buildSystemViews(sceneProfile.systems), [sceneProfile]);
+  const { scene } = useGLTF(sceneProfile.vehicleModelUrl);
+  const model = useMemo(() => adapter.prepareVehicleModel(scene), [adapter, scene]);
+  const { scene: underbodyScene } = useGLTF(sceneProfile.underbodyModelUrl);
   const underbody = useMemo(() => prepareUnderbodyModel(underbodyScene), [underbodyScene]);
   const invalidate = useThree((state) => state.invalidate);
 
   useEffect(() => {
-    useGLTF.preload(GOL_MODEL_URL);
+    useGLTF.preload(sceneProfile.vehicleModelUrl);
     return () => {
       document.body.style.cursor = "auto";
     };
-  }, []);
+  }, [sceneProfile.vehicleModelUrl]);
 
   const bodySelected = selectedSystemId === "body";
   const inspecting = selectedSystemId !== null && !bodySelected;
+  const applyMaterialState = adapter.applyMaterialState;
   const bodyFloorPart = underbody.get("body");
   const bodyOpacity = inspecting ? (hoveredSystemId === "body" ? 0.3 : 0.14) : 1;
   const wheelsOpacity = inspecting
@@ -119,12 +133,12 @@ export default function VehicleBlockout({
     : 1;
 
   useEffect(() => {
-    applyGolMaterialState(model.body, {
+    applyMaterialState(model.body, {
       opacity: bodyOpacity,
       emissive: selectedSystemId === "body" || hoveredSystemId === "body" ? "#f0b35a" : "#000000",
       emissiveIntensity: selectedSystemId === "body" ? 0.08 : hoveredSystemId === "body" ? 0.05 : 0,
     });
-    applyGolMaterialState(model.wheels, {
+    applyMaterialState(model.wheels, {
       opacity: wheelsOpacity,
       emissive:
         selectedSystemId === "wheels" || hoveredSystemId === "wheels" ? "#f0b35a" : "#000000",
@@ -132,7 +146,15 @@ export default function VehicleBlockout({
         selectedSystemId === "wheels" ? 0.24 : hoveredSystemId === "wheels" ? 0.12 : 0,
     });
     invalidate();
-  }, [model, bodyOpacity, wheelsOpacity, selectedSystemId, hoveredSystemId, invalidate]);
+  }, [
+    model,
+    applyMaterialState,
+    bodyOpacity,
+    wheelsOpacity,
+    selectedSystemId,
+    hoveredSystemId,
+    invalidate,
+  ]);
 
   useEffect(() => {
     for (const part of underbody.values()) {
@@ -168,7 +190,7 @@ export default function VehicleBlockout({
   }, [underbody, inspecting, selectedSystemId, hoveredSystemId, invalidate]);
 
   return (
-    <group position={[0, BODY_GROUND_OFFSET, 0]}>
+    <group position={[0, sceneProfile.groundOffset, 0]}>
       {/* biome-ignore lint/a11y/noStaticElementInteractions: objeto 3D interativo do React Three Fiber, não um elemento DOM */}
       <primitive
         object={model.root}
@@ -208,8 +230,9 @@ export default function VehicleBlockout({
         </group>
       ) : null}
 
-      {VEHICLE_SYSTEMS.filter((system) => system.id === "body" || system.id === "wheels").map(
-        (system) => {
+      {sceneProfile.systems
+        .filter((system) => system.id === "body" || system.id === "wheels")
+        .map((system) => {
           const selected = selectedSystemId === system.id;
           const hovered = hoveredSystemId === system.id;
           if (!(showLabels || selected || hovered)) {
@@ -231,11 +254,10 @@ export default function VehicleBlockout({
               </span>
             </Html>
           );
-        },
-      )}
+        })}
 
-      {VEHICLE_SYSTEMS.map((system) => {
-        const view = SYSTEM_VIEWS.get(system.id);
+      {sceneProfile.systems.map((system) => {
+        const view = systemViews.get(system.id);
         if (!view || system.id === "body" || system.id === "wheels") {
           return null;
         }
@@ -291,6 +313,7 @@ export default function VehicleBlockout({
           >
             {system.id === "engine" ? (
               <VehicleEngineModel
+                viewerProfile={viewerProfile}
                 opacity={opacity}
                 emissive={emissive}
                 emissiveIntensity={emissiveIntensity}

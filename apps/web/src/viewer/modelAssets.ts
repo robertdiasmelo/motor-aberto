@@ -1,0 +1,8 @@
+/**
+ * URLs dos assets 3D por veículo. Mantido sem imports de Three.js para ser
+ * consumido tanto pelo bundle principal (seletor/estado) quanto pelo chunk
+ * lazy do viewer.
+ */
+export const GOL_VEHICLE_MODEL_URL = "/models/vehicles/gol-1995-cli-16/gol-g2.glb";
+export const GOL_UNDERBODY_MODEL_URL = "/models/vehicles/gol-1995-cli-16/underbody.glb";
+export const GOL_ENGINE_MODEL_URL = "/models/vehicles/gol-1995-cli-16/ap1600.glb";

@@ -1,6 +1,6 @@
 """Motor Aberto — underbody/suspension/brakes/exhaust/fuel/transmission GLB.
 
-Gera `apps/web/public/models/underbody.glb` com nós `system.<id>` nas
+Gera `apps/web/public/models/vehicles/gol-1995-cli-16/underbody.glb` com nós `system.<id>` nas
 coordenadas do Gol G2 (frente −X, solo em Y=0, chão em ~0,14 m):
 - system.body: assoalho estampado, túnel, travessas, escudos térmicos;
 - system.exhaust: downpipe, catalisador, tubulação, silencioso, ponteira;
@@ -22,7 +22,7 @@ import bpy
 from mathutils import Matrix, Vector
 
 ROOT = Path(__file__).resolve().parents[2]
-OUT = ROOT / "apps" / "web" / "public" / "models"
+OUT = ROOT / "apps" / "web" / "public" / "models" / "vehicles" / "gol-1995-cli-16"
 OUT.mkdir(parents=True, exist_ok=True)
 
 FRONT_AXLE = -1.1435

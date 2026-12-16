@@ -12,6 +12,8 @@ export type IconName =
   | "arrowLeft"
   | "arrowRight"
   | "chevronRight"
+  | "chevronDown"
+  | "car"
   | "check"
   | "tag"
   | "eye"
@@ -71,6 +73,14 @@ const ICONS: Record<IconName, ReactNode> = {
   arrowLeft: <path d="M19 12H5m6-6-6 6 6 6" />,
   arrowRight: <path d="M5 12h14m-6-6 6 6-6 6" />,
   chevronRight: <path d="m9 5 7 7-7 7" />,
+  chevronDown: <path d="m6 9 6 6 6-6" />,
+  car: (
+    <>
+      <path d="M5 11.2 6.7 7a2 2 0 0 1 1.9-1.3h6.8A2 2 0 0 1 17.3 7L19 11.2" />
+      <path d="M3.5 11.5h17v5.2a1 1 0 0 1-1 1h-1.2a1 1 0 0 1-1-1v-1.3H6.7v1.3a1 1 0 0 1-1 1H4.5a1 1 0 0 1-1-1z" />
+      <path d="M7.6 14.4h.01M16.4 14.4h.01" />
+    </>
+  ),
   check: <path d="m5 12 4.5 4.5L19 7" />,
   tag: (
     <>

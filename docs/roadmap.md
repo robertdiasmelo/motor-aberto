@@ -85,12 +85,16 @@
 
 ## Fase 6 — Escala
 
-- Segundo veículo (Uno, Palio, Corsa ou Fusca).
-- Contribuições da comunidade com revisão.
-- Modo professor/turma.
-- Pacotes premium e parcerias com escolas.
+- [x] Base multi-veículo: manifesto de coleção, schema de powertrain (combustão/carburado, híbrido, elétrico), rota `?veiculo=`, seletor de coleção, storage por veículo e perfis 3D.
+- [ ] Laboratório carburado (`planned-carbureted`).
+- [ ] Laboratório Honda Civic G10 (`planned-civic-g10`).
+- [ ] Laboratório híbrido (`planned-hybrid`).
+- [ ] Laboratório elétrico (`planned-electric`).
+- [ ] Contribuições da comunidade com revisão.
+- [ ] Modo professor/turma.
+- [ ] Pacotes premium e parcerias com escolas.
 
-**Critério de aceite:** um novo veículo entra sem mudar o código do viewer, apenas com conteúdo.
+**Critério de aceite:** um novo veículo entra sem mudar o código do viewer, apenas com conteúdo; a base já cobre o contrato de conteúdo/rota/coleção e perfis de cena opcionais.
 
 ## Regra de ouro
 

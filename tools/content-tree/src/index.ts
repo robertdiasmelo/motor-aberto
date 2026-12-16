@@ -2,7 +2,7 @@ import process from "node:process";
 import { loadBundle } from "@motor-aberto/content";
 import type { Assembly } from "@motor-aberto/schema";
 
-const vehicleId = process.argv[2] ?? "gol-1995-cli-16";
+const vehicleId = process.argv[2] ?? process.env.MOTOR_ABERTO_VEHICLE ?? "gol-1995-cli-16";
 
 function groupByParent(assemblies: readonly Assembly[]): Map<string | undefined, Assembly[]> {
   const byParent = new Map<string | undefined, Assembly[]>();
@@ -44,7 +44,13 @@ async function main(): Promise<void> {
   console.log(
     `${bundle.vehicle.make} ${bundle.vehicle.model} ${bundle.vehicle.trim} ${bundle.vehicle.year} — ${system.name}`,
   );
-  console.log(`${bundle.vehicle.engine.family} ${bundle.vehicle.engine.displacementCc} cm³`);
+  console.log(
+    bundle.vehicle.engine
+      ? `${bundle.vehicle.engine.family} ${bundle.vehicle.engine.displacementCc} cm³ · ${bundle.vehicle.powertrain}`
+      : bundle.vehicle.electricMotor
+        ? `Motor elétrico ${bundle.vehicle.electricMotor.powerKw} kW · ${bundle.vehicle.powertrain}`
+        : bundle.vehicle.powertrain,
+  );
   console.log("");
 
   const walk = (assembly: Assembly, prefix: string, isLast: boolean): void => {
