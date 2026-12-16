@@ -1,4 +1,5 @@
 /* biome-ignore-all lint/style/noDescendingSpecificity: o arquivo tem uma camada final de refinamento mobile-first sobre os estilos base */
+@import "./fonts.css";
 @import "../../../brand/tokens.css";
 
 :root {

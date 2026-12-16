@@ -30,6 +30,6 @@ pnpm brand:preview
 
 - Favicon SVG/ICO/PNGs, `apple-touch-icon.png`, ícones PWA e `site.webmanifest` em `apps/web/public/` e referenciados em `apps/web/index.html`.
 - Logotipo (símbolo) no cabeçalho do app, substituindo o bloco “MA”, com wordmark em Saira Condensed.
-- Fontes Saira, Saira Condensed e JetBrains Mono carregadas em `apps/web/index.html`.
+- Fontes Saira, Saira Condensed e JetBrains Mono auto-hospedadas em `apps/web/public/fonts/` (woff2 + licenças OFL) e declaradas em `apps/web/src/fonts.css`.
 - Tokens do design system importados em `apps/web/src/styles.css` (`@import "../../../brand/tokens.css"`), com títulos, fichas, cartões, procedimentos, quiz e ajuda usando a tipografia display e a paleta oficial.
 - Página de apresentação mantida como referência visual em `presentation/`.

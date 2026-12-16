@@ -131,6 +131,7 @@ Os identificadores do veículo foram usados apenas para confirmar a variante. O 
 
 - Código: [MIT](LICENSE).
 - Conteúdo original (textos, dados, diagramas próprios): [CC BY-SA 4.0](CONTENT-LICENSE.md).
+- Fontes Saira, Saira Condensed e JetBrains Mono: [SIL Open Font License 1.1](apps/web/public/fonts/OFL-Saira.txt), auto-hospedadas em `apps/web/public/fonts/`.
 - Manuais, imagens, marcas e números de peças de terceiros pertencem aos seus donos e são citados apenas como referência educacional.
 - Volkswagen, Gol e AP são marcas de seus respectivos proprietários. Este projeto é independente e não tem vínculo com a Volkswagen.
 
