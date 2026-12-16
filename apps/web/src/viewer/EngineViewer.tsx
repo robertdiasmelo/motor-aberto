@@ -10,6 +10,8 @@ import {
   useGLTF,
 } from "@react-three/drei";
 import { Canvas, type ThreeEvent, useThree } from "@react-three/fiber";
+import { EffectComposer, N8AO, ToneMapping } from "@react-three/postprocessing";
+import { ToneMappingMode } from "postprocessing";
 import type { ReactNode } from "react";
 import { Component, Suspense, useEffect, useMemo, useRef, useState } from "react";
 import { ACESFilmicToneMapping } from "three";
@@ -160,6 +162,27 @@ function CameraRig({ preset, sceneMode }: { preset: CameraPreset; sceneMode: Vie
       minDistance={config.minDistance}
       maxDistance={config.maxDistance}
     />
+  );
+}
+
+function ViewerEffects() {
+  const width = useThree((state) => state.size.width);
+  const compact = width < 600;
+
+  return (
+    <EffectComposer multisampling={0} enableNormalPass={false}>
+      <N8AO
+        halfRes={compact}
+        quality={compact ? "low" : "high"}
+        aoRadius={0.18}
+        distanceFalloff={1.05}
+        intensity={2.3}
+        denoiseSamples={compact ? 4 : 8}
+        denoiseRadius={10}
+        color="#07080a"
+      />
+      <ToneMapping mode={ToneMappingMode.ACES_FILMIC} />
+    </EffectComposer>
   );
 }
 
@@ -535,6 +558,8 @@ export default function EngineViewer({
               infiniteGrid
             />
           ) : null}
+
+          <ViewerEffects />
 
           <CameraRig preset={cameraPreset} sceneMode={sceneMode} />
         </Canvas>

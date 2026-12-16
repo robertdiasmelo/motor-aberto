@@ -6,7 +6,7 @@ Motor Aberto é um laboratório aberto de mecânica automotiva. A ideia é permi
 
 O primeiro veículo é o **Volkswagen Gol CLi 1.6 1995 (G2/AB9, “Gol Bola”)**, motor **AP-1600 código UNC**, injeção eletrônica monoponto (CFI/TBI), 81 cv. É o carro do pai do autor, usado como objeto de estudo — sem desmontar o carro de uso diário.
 
-> Status: **MVP em construção com viewer 3D procedural detalhado (ainda sem GLBs reais), procedimentos guiados, quiz e lista de peças com OEM**. O catálogo, o schema, a validação, os testes, a vista explodida e o player de etapas já funcionam. Os modelos 3D reais entram depois da modelagem/fotogrametria.
+> Status: **MVP em construção com viewer 3D híbrido** — carroceria em GLB licenciado do Gol G2, underbody próprio detalhado e motor AP-1600 gerado por script no Blender com acabamento PBR técnico, procedimentos guiados, quiz e lista de peças com OEM. O catálogo, o schema, a validação, os testes, a vista explodida e o player de etapas já funcionam.
 
 ## Por que
 
@@ -28,7 +28,7 @@ Aprender mecânica é caro e arriscado: ferramentas, espaço, medo de quebrar a 
 - **Lista de peças** por procedimento, com OEM do catálogo VW, cópia em texto e download CSV.
 - **Quiz de identificação** com 10 perguntas geradas do catálogo, feedback imediato e melhor resultado salvo no navegador.
 - **Modelo Lego embrionário**: peças-tipo, ocorrências com quantidade e relações mecânicas (fixação, vedação, encaixe e conexão); a ficha mostra “Encaixes e conexões”.
-- **Vista 3D explodida** com geometria procedural detalhada: 25 peças mapeadas, formas mecânicas (bloco com nervuras, cárter estampado, cabeçote com dutos, tampa com respiro/tampa de óleo, correia plana, engrenagens, virabrequim, pistões, molas), materiais metálicos e iluminação de estúdio, controle “Separar peças”, rótulos, seleção, transparência para ver internos e 4 câmeras. O mesmo viewer alterna para o **carro completo em blockout**, com 11 sistemas selecionáveis e destaque dentro do todo.
+- **Vista 3D explodida** com geometria detalhada e GLBs próprios: motor AP-1600 com 25 peças mapeadas, formas mecânicas (bloco com nervuras, cárter estampado, cabeçote com dutos, tampa com respiro/tampa de óleo, correia plana, engrenagens, virabrequim, pistões, molas), materiais PBR diferenciados por peça e micro-acabamento procedural sem UVs, oclusão ambiental de tela (N8AO), tone mapping ACES e iluminação de estúdio; controle “Separar peças”, rótulos, seleção, transparência para ver internos e 4 câmeras. O mesmo viewer alterna para o **carro completo** (GLB do Gol G2 + underbody próprio com suspensão, freios, escape, tanque e transmissão), com 11 sistemas selecionáveis e destaque dentro do todo; câmera “Embaixo” dedicada ao underbody.
 - **Schema Zod** para veículo, sistema, montagem, peça e procedimento.
 - **Content lint** que valida referências, IDs, ciclo da árvore, fontes e privacidade.
 - **Testes unitários** de schema, conteúdo e mapeamento 3D.

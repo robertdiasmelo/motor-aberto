@@ -1,6 +1,6 @@
 # Viewer 3D
 
-O viewer atual é um **vertical slice com geometria procedural detalhada** (ainda sem GLBs reais). Ele valida o contrato entre conteúdo e 3D, a interação e os testes antes de investir em modelagem real, mas já entrega leitura mecânica plausível.
+O viewer atual combina o **GLB licenciado do Gol G2**, o **underbody próprio** e o **motor AP-1600 gerado por script no Blender** (com as malhas procedurais antigas como fallback). Ele mantém o contrato `partId` → peça, a exploração guiada, o raio-X e os testes automatizados.
 
 ## O que já funciona
 
@@ -12,6 +12,8 @@ O viewer atual é um **vertical slice com geometria procedural detalhada** (aind
 - 19 peças externas + 6 internas (comando, válvulas, virabrequim, pistões, bielas, bomba de óleo).
 - Motor AP-1600 em GLB próprio (`public/models/ap1600.glb`, ~627 mil triângulos, gerado por `tools/blender/build_ap1600.py`): 25 peças separadas por `partId` com bloco fundido com nervuras/plugues/bosses, cabeçote 8V com dutos, câmaras, flanges, prisioneiros e velas completas, tampa de válvulas com inscrição “AP 1600” em relevo e tampa de óleo detalhada, molas de válvula helicoidais duplas, virabrequim/pistões/bielas com detalhes usinados, correia dentada com dentes e polias com furações/marcas, tensor, TBI com TPS/regulador/atuador/mangueiras, coletores com flanges/prisioneiros, filtro com frisos e base, bomba d’água com cubo/parafusos e volante com pista de atrito e cremalheira. As malhas procedurais antigas permanecem como fallback.
 - Materiais metálicos com variações locais de cor/rugosidade (ferro fundido, alumínio, aço usinado, borracha, cobre), clearcoat opcional para pintura/vidros/lentes e `envMapIntensity` por acabamento; iluminação de estúdio com `Environment`/`Lightformer`, tone mapping ACES e sombras de contato.
+- **Acabamento PBR procedural sem UVs**: `surfaceDetail.ts` injeta ruído 3D em espaço de objeto no shader padrão para simular grão de fundição, usinagem anisotrópica, borracha, fibra de junta e papel de filtro, com variação sutil de cor/rugosidade e relevo por derivadas de tela. `engineFinish.ts` diferencia o acabamento por peça (bloco em ferro escuro fosco, cabeçote/tampa em alumínio acetinado, escape em ferro oxidado, panela em aço estampado escuro, borrachas apagadas). O underbody usa o mesmo micro-acabamento em intensidade reduzida.
+- **Pós-processamento**: `EffectComposer` com oclusão ambiental de tela **N8AO** (realça nervuras, parafusos e contatos entre peças) e `ToneMapping` ACES. Em canvas compacto (< 600 px) o N8AO cai para meio-resolução/qualidade baixa.
 - Slider de explosão 0–100%.
 - Seleção por clique no 3D ou por chip na lista.
 - Rótulos por peça.
@@ -111,8 +113,9 @@ Tipos de malha disponíveis em `MeshSpec` (`partViews.ts`): `box`, `roundedBox`,
 - O viewer é carregado em **chunk separado** via `React.lazy`.
 - As malhas procedurais de cada peça são fundidas por acabamento (cor/metalness/roughness/clearcoat/envMapIntensity) em `apps/web/src/viewer/meshGeometry.ts` e guardadas em cache, com uma `BufferGeometry` por acabamento e `frameloop="demand"` (só renderiza em mudança de câmera/seleção/explosão).
 - Sem shadow map por malha; a sombra de contato é calculada uma vez (`ContactShadows` com `frames={1}`).
-- Build atual: catálogo ~468 KB (137 KB gzip); viewer ~1,07 MB (289 KB gzip).
-- Próximos passos: LOD, compressão Draco/Meshopt, texturas KTX2, `AdaptiveDpr` e fallback 2.5D em aparelhos fracos.
+- A oclusão ambiental de tela (`N8AO`) roda dentro do `EffectComposer` e respeita `frameloop="demand"` (só recalcula em mudança de câmera, seleção, explosão ou transparência). O shader de superfície não usa texturas nem UVs: custo fixo em memória, só ruído 3D no fragment shader.
+- Build atual: catálogo ~473 KB (138 KB gzip); viewer ~1,44 MB (~438 KB gzip) com `postprocessing`, `n8ao` e shaders de acabamento.
+- Próximos passos: LOD, compressão Draco/Meshopt por sistema, texturas KTX2, `AdaptiveDpr`, desligar N8AO em aparelhos muito fracos e fallback 2.5D.
 - Metas: 60 fps em Android intermediário; < 8 MB de GLB por sistema; < 2 MB de textura por sistema.
 
 ## Testes

@@ -1,4 +1,5 @@
 import type { Mesh, MeshStandardMaterial, Object3D } from "three";
+import { applySurfaceDetail, scaleSurfaceProfile, surfaceProfileFor } from "./surfaceDetail.js";
 
 export const UNDERBODY_MODEL_URL = "/models/underbody.glb";
 
@@ -59,6 +60,10 @@ export function prepareUnderbodyModel(source: Object3D): Map<UnderbodySystemId, 
       if (!clone) {
         const cloned = sourceMaterial.clone() as MeshStandardMaterial;
         cloned.envMapIntensity = 1.45;
+        applySurfaceDetail(
+          cloned,
+          scaleSurfaceProfile(surfaceProfileFor(sourceMaterial.name), 0.58),
+        );
         clone = cloned;
         materialClones.set(sourceMaterial, clone);
         materials.push(clone);

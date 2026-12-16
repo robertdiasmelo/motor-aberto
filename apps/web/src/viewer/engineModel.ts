@@ -1,5 +1,7 @@
 import type { Group, Material, Mesh, MeshStandardMaterial, Object3D } from "three";
+import { engineFinishFor } from "./engineFinish.js";
 import { AP1600_MODEL_URL, PART_MODEL_BY_ID } from "./partModels.js";
+import { applySurfaceDetail, scaleSurfaceProfile, surfaceProfileFor } from "./surfaceDetail.js";
 
 export { AP1600_MODEL_URL };
 
@@ -66,11 +68,33 @@ export function prepareEngineModel(source: Object3D): Map<string, EnginePartMode
         clone = sourceMaterial.clone();
         clone.name = `${sourceMaterial.name || "material"}-${partId}`;
         const standard = clone as MeshStandardMaterial;
-        // Acabamento técnico: menos brilho, mais matéria e contraste de forma.
-        standard.metalness = Math.min(0.5, standard.metalness * 0.7);
-        standard.roughness = Math.min(0.84, Math.max(0.46, standard.roughness + 0.06));
-        standard.envMapIntensity = 0.78;
+        // Acabamento técnico: brilho controlado, mas com contraste real entre
+        // fundido fosco, alumínio acetinado, aço usinado e borracha.
+        standard.metalness = Math.min(0.62, standard.metalness * 0.92);
+        standard.roughness = Math.min(0.88, Math.max(0.26, standard.roughness + 0.03));
+        standard.envMapIntensity = 0.86;
         standard.flatShading = false;
+
+        const finish = engineFinishFor(partId, sourceMaterial.name);
+        if (finish) {
+          if (finish.color) {
+            standard.color.set(finish.color);
+          }
+          if (finish.metalness !== undefined) {
+            standard.metalness = finish.metalness;
+          }
+          if (finish.roughness !== undefined) {
+            standard.roughness = finish.roughness;
+          }
+          if (finish.envMapIntensity !== undefined) {
+            standard.envMapIntensity = finish.envMapIntensity;
+          }
+        }
+
+        applySurfaceDetail(
+          standard,
+          scaleSurfaceProfile(surfaceProfileFor(sourceMaterial.name), 1.35),
+        );
         materialClones.set(sourceMaterial, clone);
         materials.push(clone);
       }
