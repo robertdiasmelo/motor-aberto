@@ -14,5 +14,17 @@ export default defineConfig({
   test: {
     include: ["packages/**/*.test.ts", "apps/web/src/**/*.test.ts"],
     environment: "node",
+    coverage: {
+      provider: "v8",
+      reporter: ["text", "lcov"],
+      include: ["packages/*/src/**/*.ts", "apps/web/src/**/*.ts"],
+      exclude: ["**/*.test.ts", "**/*.d.ts"],
+      thresholds: {
+        statements: 60,
+        branches: 45,
+        functions: 60,
+        lines: 60,
+      },
+    },
   },
 });

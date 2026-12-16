@@ -8,7 +8,7 @@ export default defineConfig({
   forbidOnly: isCi,
   retries: isCi ? 2 : 0,
   timeout: 60_000,
-  reporter: "list",
+  reporter: isCi ? [["list"], ["html", { open: "never" }]] : "list",
   use: {
     baseURL: "http://127.0.0.1:4173",
     trace: "on-first-retry",
