@@ -59,6 +59,9 @@ M = {
     "gauge_face": material("Mostradores", "#0c0e10", 0.1, 0.3),
     "gauge_ring": material("Aros dos mostradores", "#9aa2aa", 0.8, 0.25),
     "carpet": material("Carpete interno", "#242629", 0.0, 0.95),
+    "chrome": material("Emblema cromado", "#c3c9cf", 0.92, 0.18),
+    "emblem_dark": material("Fundo do emblema", "#15171a", 0.35, 0.3),
+    "mudflap": material("Para-barro de borracha", "#111315", 0.0, 0.88),
 }
 
 
@@ -366,6 +369,37 @@ for side in (1, -1):
 box("interior-retrovisor", (-0.34, 1.305, 0.0), (0.025, 0.065, 0.19), M["interior_plastic"], 0.015)
 box("interior-retrovisor-face", (-0.322, 1.305, 0.0), (0.008, 0.052, 0.165), M["gauge_ring"], 0.006)
 box("interior-bandeja-traseira", (1.38, 0.973, 0.0), (0.46, 0.026, 1.16), M["carpet"], 0.012)
+
+# Emblemas cromados (traseiro e dianteiro) e para-barros nas quatro rodas.
+torus_detail(
+    "emblema-dianteiro-aro",
+    (-1.866, 0.705, 0.0),
+    0.047,
+    0.006,
+    M["chrome"],
+    (0.0, math.pi / 2, 0.0),
+)
+cyl_detail("emblema-dianteiro-fundo", (-1.862, 0.705, 0.0), 0.04, 0.01, M["emblem_dark"], "X", 32, 0.003)
+cyl_detail("emblema-dianteiro-centro", (-1.868, 0.705, 0.0), 0.014, 0.01, M["chrome"], "X", 24, 0.003)
+torus_detail(
+    "emblema-traseiro-aro",
+    (1.862, 0.8, 0.0),
+    0.044,
+    0.0055,
+    M["chrome"],
+    (0.0, math.pi / 2, 0.0),
+)
+cyl_detail("emblema-traseiro-fundo", (1.858, 0.8, 0.0), 0.037, 0.01, M["emblem_dark"], "X", 32, 0.003)
+
+for label, x in (("dianteiro", -0.835), ("traseiro", 1.635)):
+    for side in (-1, 1):
+        box(
+            f"para-barro-{label}-{'zmais' if side > 0 else 'zmenos'}",
+            (x, 0.265, side * 0.705),
+            (0.02, 0.25, 0.18),
+            M["mudflap"],
+            0.008,
+        )
 
 # Limpadores de para-brisa (palhetas e braços) e lavador no capô.
 # O para-brisa vai de (-0,95, 0,95) a (-0,32, 1,38) no referencial normalizado;

@@ -736,6 +736,19 @@ def build_cooling():
     # thermostat housing and bypass hose on engine side
     cyl("arrefecimento-termostato", (-1.08, 0.80, 0.22), 0.042, 0.07, M["alu"], "X", 28, 0.006)
     bolt_circle("arrefecimento-termostato-parafusos", (-1.045, 0.80, 0.22), 0.034, 2, 0.0045, 0.016, "X")
+    # windshield washer reservoir on the opposite side with cap, bracket and hose
+    box("arrefecimento-lavador-reservatorio", (-1.36, 0.82, 0.56), (0.13, 0.15, 0.11), M["label_white"], 0.025)
+    box("arrefecimento-lavador-tampa", (-1.36, 0.902, 0.56), (0.095, 0.022, 0.085), M["plastic_satin"], 0.009)
+    cyl("arrefecimento-lavador-bocal", (-1.36, 0.924, 0.56), 0.019, 0.024, M["plastic_satin"], "Y", 24, 0.004)
+    box("arrefecimento-lavador-suporte", (-1.36, 0.742, 0.56), (0.15, 0.014, 0.065), M["steel_dark"], 0.004)
+    for dx in (-0.055, 0.055):
+        bolt("arrefecimento-lavador-parafuso", (-1.36 + dx, 0.742, 0.56), 0.0045, 0.02, M["zinc"], "Y")
+    tube(
+        "arrefecimento-lavador-mangueira",
+        [(-1.36, 0.79, 0.61), (-1.25, 0.77, 0.63), (-1.12, 0.78, 0.58), (-1.0, 0.84, 0.5)],
+        0.006,
+        M["rubber"],
+    )
 
 
 # ---------------------------------------------------------------- LUBRICATION
