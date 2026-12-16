@@ -1,5 +1,7 @@
 import type { ReactNode } from "react";
 import { Component } from "react";
+import { CONTACT_EMAIL } from "../contact";
+import { buildProblemReportMailto, recordDiagnostic } from "../diagnostics";
 
 type AppErrorBoundaryProps = { children: ReactNode };
 type AppErrorBoundaryState = { hasError: boolean };
@@ -10,6 +12,10 @@ export class AppErrorBoundary extends Component<AppErrorBoundaryProps, AppErrorB
 
   static getDerivedStateFromError(): AppErrorBoundaryState {
     return { hasError: true };
+  }
+
+  override componentDidCatch(error: Error): void {
+    recordDiagnostic("render", "AppErrorBoundary", error);
   }
 
   override render(): ReactNode {
@@ -29,6 +35,9 @@ export class AppErrorBoundary extends Component<AppErrorBoundaryProps, AppErrorB
           >
             Recarregar página
           </button>
+          <a className="info-link" href={buildProblemReportMailto(CONTACT_EMAIL)}>
+            Relatar o problema por e-mail
+          </a>
         </div>
       );
     }

@@ -1,4 +1,6 @@
 import { useRef } from "react";
+import { CONTACT_EMAIL } from "../contact";
+import { buildProblemReportMailto } from "../diagnostics";
 import { Icon } from "./Icon";
 import { ProgressDataControls } from "./ProgressDataControls";
 import { useFocusTrap } from "./useFocusTrap";
@@ -10,8 +12,6 @@ const TOPIC_TITLES: Record<InfoTopic, { eyebrow: string; title: string }> = {
   privacy: { eyebrow: "Privacidade", title: "Seus dados ficam neste aparelho" },
   credits: { eyebrow: "Créditos e licenças", title: "Quem fez e o que pode reusar" },
 };
-
-const CONTACT_EMAIL = "crobertdmelo+motoraberto@gmail.com";
 
 type InfoSheetProps = {
   topic: InfoTopic;
@@ -69,6 +69,14 @@ function AboutContent() {
           </a>
           .
         </p>
+        <p>
+          Encontrou um erro?{" "}
+          <a className="info-link" href={buildProblemReportMailto(CONTACT_EMAIL)}>
+            Relatar um problema técnico
+          </a>{" "}
+          — abre seu e-mail com um diagnóstico local que você revisa antes de enviar. Nada é enviado
+          automaticamente.
+        </p>
       </section>
     </>
   );
@@ -87,6 +95,15 @@ function PrivacyContent() {
           Procedimentos concluídos, modo desafio, melhor pontuação do quiz e escolhas de interface
           são salvos apenas em <code>localStorage</code>, neste aparelho e neste navegador. Essas
           informações não são enviadas para nenhum servidor do projeto.
+        </p>
+      </section>
+      <section className="info-sheet__section" aria-labelledby="info-privacy-diagnostics">
+        <h3 id="info-privacy-diagnostics">Diagnóstico técnico local</h3>
+        <p>
+          O app guarda neste navegador os últimos erros técnicos (até 10 mensagens curtas, sem stack
+          trace nem dados pessoais) para facilitar um relato. Nada é enviado automaticamente: o link
+          “Relatar um problema técnico” apenas abre o seu cliente de e-mail com um resumo que você
+          pode revisar e editar. Esses dados também entram no backup local.
         </p>
       </section>
       <section className="info-sheet__section" aria-labelledby="info-privacy-pwa">

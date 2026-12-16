@@ -94,6 +94,31 @@ test.describe("sobre, privacidade e créditos", () => {
     expect(await page.evaluate(() => localStorage.getItem("outro-app:dado"))).toBe("preservar");
   });
 
+  test("registra erro local e monta relato por e-mail sem envio automático", async ({ page }) => {
+    await page.goto("/");
+    await expect(page.getByTestId("part-card")).toHaveCount(25);
+
+    await page.evaluate(() => {
+      window.dispatchEvent(
+        new ErrorEvent("error", {
+          message: "Falha de teste",
+          error: new Error("Falha de teste"),
+        }),
+      );
+    });
+    await expect
+      .poll(() => page.evaluate(() => localStorage.getItem("motor-aberto:diagnostics-v1")))
+      .toContain("Falha de teste");
+
+    await page.getByRole("button", { name: "Sobre", exact: true }).click();
+    const report = page.getByRole("link", { name: "Relatar um problema técnico" });
+    const href = await report.getAttribute("href");
+    expect(href).toMatch(/^mailto:crobertdmelo\+motoraberto@gmail\.com\?subject=/);
+    const body = decodeURIComponent(href?.split("&body=")[1] ?? "");
+    expect(body).toContain("Falha de teste");
+    expect(body).toContain("Descreva o que aconteceu");
+  });
+
   test("créditos exibem atribuição CC BY do modelo do carro", async ({ page }) => {
     await page.goto("/");
     await page.getByRole("button", { name: "Créditos e licenças" }).click();

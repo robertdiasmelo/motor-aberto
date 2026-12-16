@@ -1,4 +1,5 @@
 import { Component, lazy, type ReactNode, Suspense } from "react";
+import { recordDiagnostic } from "../diagnostics";
 import type { EngineViewerProps } from "./EngineViewer";
 
 const EngineViewer = lazy(() => import("./EngineViewer"));
@@ -11,6 +12,10 @@ class LazyViewerBoundary extends Component<LazyViewerBoundaryProps, LazyViewerBo
 
   static getDerivedStateFromError(): LazyViewerBoundaryState {
     return { hasError: true };
+  }
+
+  override componentDidCatch(error: Error): void {
+    recordDiagnostic("render", "LazyViewerBoundary", error);
   }
 
   override render(): ReactNode {

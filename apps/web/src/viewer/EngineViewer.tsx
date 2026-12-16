@@ -17,6 +17,7 @@ import { ToneMappingMode } from "postprocessing";
 import type { KeyboardEvent as ReactKeyboardEvent, ReactNode, RefObject } from "react";
 import { Component, Suspense, useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { ACESFilmicToneMapping } from "three";
+import { recordDiagnostic } from "../diagnostics.js";
 import {
   applyEnginePartMaterials,
   type EnginePartModel,
@@ -121,6 +122,10 @@ class ViewerErrorBoundary extends Component<ViewerErrorBoundaryProps, ViewerErro
 
   static getDerivedStateFromError(): ViewerErrorBoundaryState {
     return { hasError: true };
+  }
+
+  override componentDidCatch(error: Error): void {
+    recordDiagnostic("render", "ViewerErrorBoundary", error);
   }
 
   override render(): ReactNode {

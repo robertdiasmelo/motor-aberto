@@ -21,6 +21,7 @@ import {
   type VehicleCatalogModel,
   vehicleCatalogManifest,
 } from "./content";
+import { recordDiagnostic } from "./diagnostics";
 import ProceduresView from "./procedures/ProceduresView";
 import QuizView from "./quiz/QuizView";
 import { normalizeSearch } from "./search";
@@ -1442,7 +1443,8 @@ export default function App() {
           setCatalog(model);
         }
       })
-      .catch(() => {
+      .catch((error: unknown) => {
+        recordDiagnostic("error", "loadVehicleCatalog", error);
         if (!cancelled) {
           setCatalog(null);
           setLoadError("Não foi possível carregar o conteúdo deste veículo.");
