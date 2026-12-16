@@ -4,6 +4,7 @@ import type { CameraPreset } from "./EngineViewer";
 const CAMERA_OPTIONS: Array<{ id: CameraPreset; label: string }> = [
   { id: "threeQuarter", label: "3/4" },
   { id: "front", label: "Frente" },
+  { id: "rear", label: "Traseira" },
   { id: "side", label: "Lado" },
   { id: "top", label: "Topo" },
 ];

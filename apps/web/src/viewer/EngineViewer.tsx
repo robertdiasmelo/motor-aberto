@@ -47,7 +47,7 @@ import {
   type ViewerQualityTier,
 } from "./viewerQuality.js";
 
-export type CameraPreset = "threeQuarter" | "front" | "side" | "top" | "under";
+export type CameraPreset = "threeQuarter" | "front" | "rear" | "side" | "top" | "under";
 export type ViewerScene = "system" | "vehicle";
 
 export type EngineViewerProps = {
@@ -101,6 +101,7 @@ const SCENE_CAMERAS: Record<ViewerScene, SceneCameraConfig> = {
     positions: {
       threeQuarter: [-2.72, 2.0, 3.16],
       front: [-4.0, 1.35, 0.01],
+      rear: [3.7, 1.55, 2.9],
       side: [0.01, 1.35, 4.35],
       top: [0.01, 4.9, 0.45],
       under: [0.01, -1.6, 3.8],
@@ -118,6 +119,7 @@ const SCENE_CAMERAS: Record<ViewerScene, SceneCameraConfig> = {
     positions: {
       threeQuarter: [-4.6, 2.6, 5.0],
       front: [-6.8, 1.8, 0.01],
+      rear: [4.7, 2.35, 4.8],
       side: [0.01, 1.8, 6.9],
       top: [0.01, 7.6, 0.01],
       under: [3.4, -2.9, 4.1],

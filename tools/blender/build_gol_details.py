@@ -365,15 +365,6 @@ for side in (1, -1):
 # Retrovisor interno, quebra-sol e bandeja traseira
 box("interior-retrovisor", (-0.34, 1.305, 0.0), (0.025, 0.065, 0.19), M["interior_plastic"], 0.015)
 box("interior-retrovisor-face", (-0.322, 1.305, 0.0), (0.008, 0.052, 0.165), M["gauge_ring"], 0.006)
-for z in (-0.3, 0.3):
-    box(
-        "interior-quebra-sol",
-        (-0.36, 1.315, z),
-        (0.17, 0.016, 0.3),
-        M["dash_soft"],
-        0.01,
-        (0.0, 0.0, 0.12),
-    )
 box("interior-bandeja-traseira", (1.38, 0.973, 0.0), (0.46, 0.026, 1.16), M["carpet"], 0.012)
 
 # Limpadores de para-brisa (palhetas e braços) e lavador no capô.

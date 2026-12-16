@@ -61,6 +61,9 @@ test.describe("modelo Lego", () => {
     await expect(systemInfo.getByRole("heading", { name: "Arrefecimento" })).toBeVisible();
     await expect(systemInfo).toContainText("Radiador");
 
+    await page.getByRole("button", { name: "Traseira", exact: true }).click();
+    await expect(shell).toHaveAttribute("data-camera", "rear");
+
     await page.locator('[data-testid="vehicle-system-chip"][data-system-id="engine"]').click();
     await expect(shell).toHaveAttribute("data-selected-system", "engine");
     await page.getByRole("button", { name: "Abrir motor detalhado" }).click();
