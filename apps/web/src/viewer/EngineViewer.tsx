@@ -8,12 +8,13 @@ import {
   Html,
   Lightformer,
   useGLTF,
+  useProgress,
 } from "@react-three/drei";
 import { Canvas, type ThreeEvent, useThree } from "@react-three/fiber";
 import { EffectComposer, N8AO, ToneMapping } from "@react-three/postprocessing";
 import { ToneMappingMode } from "postprocessing";
 import type { ReactNode } from "react";
-import { Component, Suspense, useEffect, useMemo, useRef, useState } from "react";
+import { Component, Suspense, useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { ACESFilmicToneMapping } from "three";
 import {
   applyEnginePartMaterials,
@@ -110,7 +111,7 @@ const SCENE_CAMERAS: Record<ViewerScene, SceneCameraConfig> = {
   },
 };
 
-type ViewerErrorBoundaryProps = { children: ReactNode };
+type ViewerErrorBoundaryProps = { children: ReactNode; onRetry: () => void };
 type ViewerErrorBoundaryState = { hasError: boolean };
 
 class ViewerErrorBoundary extends Component<ViewerErrorBoundaryProps, ViewerErrorBoundaryState> {
@@ -123,14 +124,47 @@ class ViewerErrorBoundary extends Component<ViewerErrorBoundaryProps, ViewerErro
   override render(): ReactNode {
     if (this.state.hasError) {
       return (
-        <div className="viewer-error" role="alert">
-          <strong>Não foi possível iniciar o 3D.</strong>
-          <p>Seu navegador pode não ter WebGL disponível. Use o catálogo por enquanto.</p>
+        <div className="viewer-error" role="alert" data-testid="viewer-error">
+          <strong>Não foi possível carregar o 3D.</strong>
+          <p>
+            Verifique sua conexão ou se o navegador tem WebGL. Você pode continuar usando o
+            catálogo, os procedimentos e o quiz.
+          </p>
+          <button type="button" className="viewer-error__retry" onClick={this.props.onRetry}>
+            Tentar novamente
+          </button>
         </div>
       );
     }
 
     return this.props.children;
+  }
+}
+
+function SceneLoadingFallback({
+  onLoadingChange,
+}: {
+  onLoadingChange: (loading: boolean) => void;
+}) {
+  useEffect(() => {
+    onLoadingChange(true);
+    return () => onLoadingChange(false);
+  }, [onLoadingChange]);
+
+  return null;
+}
+
+function clearViewerModelCache(viewerProfile: VehicleViewerProfile): void {
+  const urls = new Set<string>([
+    viewerProfile.engineModelUrl,
+    viewerProfile.vehicleScene.vehicleModelUrl,
+    viewerProfile.vehicleScene.underbodyModelUrl,
+  ]);
+  if (viewerProfile.vehicleScene.detailsModelUrl) {
+    urls.add(viewerProfile.vehicleScene.detailsModelUrl);
+  }
+  for (const url of urls) {
+    useGLTF.clear(url);
   }
 }
 
@@ -496,6 +530,17 @@ export default function EngineViewer({
   onSelectSystem,
 }: EngineViewerProps) {
   const cameraConfig = SCENE_CAMERAS[sceneMode];
+  const [scenePending, setScenePending] = useState(false);
+  const [retryKey, setRetryKey] = useState(0);
+  const { active: loadingActive, progress } = useProgress();
+  const loading = scenePending || loadingActive;
+  const progressPercent = Math.max(0, Math.min(100, Math.round(progress)));
+  const handleRetry = useCallback(() => {
+    clearViewerModelCache(viewerProfile);
+    setScenePending(false);
+    setRetryKey((current) => current + 1);
+  }, [viewerProfile]);
+
   useEffect(() => {
     window.__motorAberto = {
       selectPart: onSelectPart,
@@ -525,13 +570,27 @@ export default function EngineViewer({
   ]);
 
   return (
-    <div
+    <section
       className="viewer-canvas"
       data-testid="viewer-canvas"
-      role="img"
       aria-label={`Modelo 3D interativo: ${viewerProfile.detailedSceneLabel}`}
+      aria-busy={loading}
     >
-      <ViewerErrorBoundary>
+      {loading ? (
+        <div
+          className="viewer-loading-overlay"
+          role="status"
+          aria-live="polite"
+          data-testid="viewer-loading-overlay"
+        >
+          <strong>Carregando modelo 3D…</strong>
+          <div className="viewer-loading-overlay__track" aria-hidden="true">
+            <span style={{ width: `${loadingActive && progress > 0 ? progressPercent : 8}%` }} />
+          </div>
+          <span>{loadingActive && progress > 0 ? `${progressPercent}%` : "preparando a cena"}</span>
+        </div>
+      ) : null}
+      <ViewerErrorBoundary key={retryKey} onRetry={handleRetry}>
         <Canvas
           shadows="percentage"
           frameloop="demand"
@@ -562,7 +621,7 @@ export default function EngineViewer({
             fogFar={cameraConfig.fogFar}
           />
 
-          <Suspense fallback={null}>
+          <Suspense fallback={<SceneLoadingFallback onLoadingChange={setScenePending} />}>
             {sceneMode === "vehicle" ? (
               <VehicleBlockout
                 viewerProfile={viewerProfile}
@@ -619,6 +678,6 @@ export default function EngineViewer({
           <CameraRig preset={cameraPreset} sceneMode={sceneMode} />
         </Canvas>
       </ViewerErrorBoundary>
-    </div>
+    </section>
   );
 }

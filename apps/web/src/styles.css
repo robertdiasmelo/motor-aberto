@@ -5019,3 +5019,129 @@ a.brand:hover .brand__title span {
     min-height: 44px;
   }
 }
+
+/* ==========================================================================
+   Resiliência — carregamento, erro do viewer e erro global
+   ========================================================================== */
+
+.viewer-loading-overlay {
+  position: absolute;
+  inset: 0;
+  z-index: 12;
+  display: grid;
+  place-content: center;
+  justify-items: center;
+  gap: 10px;
+  padding: 24px;
+  background: rgba(12, 12, 12, 0.84);
+  color: var(--text);
+  font-family: var(--font-mono);
+  font-size: 11px;
+  letter-spacing: 0.06em;
+  text-align: center;
+  text-transform: uppercase;
+  pointer-events: none;
+}
+
+.viewer-loading-overlay strong {
+  font-size: 12px;
+  letter-spacing: 0.1em;
+}
+
+.viewer-loading-overlay > span:last-child {
+  color: var(--muted);
+  font-size: 10px;
+}
+
+.viewer-loading-overlay__track {
+  width: min(220px, 60vw);
+  height: 4px;
+  overflow: hidden;
+  border-radius: 2px;
+  background: rgba(255, 255, 255, 0.12);
+}
+
+.viewer-loading-overlay__track span {
+  display: block;
+  height: 100%;
+  border-radius: 2px;
+  background: var(--accent-2);
+  transition: width 160ms ease;
+}
+
+.viewer-error__retry {
+  justify-self: center;
+  min-height: 44px;
+  margin-top: 4px;
+  padding: 10px 16px;
+  border: 1px solid var(--accent-2);
+  border-radius: 6px;
+  background: transparent;
+  color: var(--accent-2);
+  font-size: 13px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.viewer-error__retry:hover {
+  background: rgba(240, 179, 90, 0.12);
+  color: var(--text);
+}
+
+.app-error {
+  display: grid;
+  place-content: center;
+  justify-items: start;
+  gap: 12px;
+  min-height: 100vh;
+  padding: 32px 24px;
+  color: var(--text);
+}
+
+.app-error__eyebrow {
+  color: var(--accent-2);
+  font-family: var(--font-mono);
+  font-size: 11px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.app-error h1 {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: clamp(34px, 7vw, 54px);
+  letter-spacing: 0.02em;
+  line-height: 1;
+  text-transform: uppercase;
+}
+
+.app-error p {
+  max-width: 460px;
+  margin: 0;
+  color: var(--muted);
+  font-size: 14px;
+  line-height: 1.55;
+}
+
+.app-error__button {
+  min-height: 46px;
+  margin-top: 6px;
+  padding: 11px 18px;
+  border: 1px solid var(--accent);
+  border-radius: 6px;
+  background: var(--accent);
+  color: #fff;
+  font-size: 14px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.app-error__button:hover {
+  background: #bf3228;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .viewer-loading-overlay__track span {
+    transition: none;
+  }
+}
