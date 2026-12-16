@@ -1,0 +1,88 @@
+# Checklist de verificação humana — Gol G2 / AP-1600
+
+**Objetivo:** transformar o conteúdo de `reviewed` (revisado contra fontes) em `verified` (conferido por profissional/unidade física) sem inventar dados e sem expor informações privadas.
+
+> Regra do projeto: nada aqui vira `verified` automaticamente. Cada marcação precisa de revisor identificável, data e evidência (foto sem placa/VIN/RENAVAM/número do motor, medição ou página de manual com referência).
+
+## 1. Ficha do veículo e dados técnicos
+
+- [ ] Variante confirmada na unidade física (Gol CLi 1.6 1995, G2/AB9, motor AP-1600 UNC, CFI monoponto).
+- [ ] Potência/cilindrada/câmbio/combustível conferem com documento e placa de identificação do motor (sem copiar números privados para o repositório).
+- [ ] Capacidades e fluidos conferidos com manual físico + nível de óleo/arrefecimento da unidade.
+- [ ] Torques críticos conferidos em manual do fabricante ou tabela de serviço reconhecida: cabeçote (40 Nm + 60 Nm + 180°), cárter (20 Nm), bujão (30 Nm), tampa de válvulas (10 Nm), vela, polias, coxim.
+- [ ] Sequência de sincronismo (correia dentada) conferida na polia do virabrequim, comando e distribuidor; marca de PMS confirmada.
+- [ ] Ferramentas especiais e cuidados de segurança revisados por mecânico.
+
+**Revisor:** (nome/registro) **Data:** dd/mm/aaaa **Evidências:** (links/arquivos)
+
+## 2. Peças (25 do catálogo)
+
+Para cada peça marcar: **OEM** confere com catálogo/peça física; **Local** confere na unidade; **Função** descrita corretamente; **Evidência** registrada (foto sem identificadores, medição ou diagrama autoral).
+
+| #   | Peça (`partId`)                                                                                                       | OEM | Local | Função | Evidência | Revisor / data |
+| --- | --------------------------------------------------------------------------------------------------------------------- | --- | ----- | ------ | --------- | -------------- |
+| 1   | Bloco do motor (`part.engine.block`) — OEM ref.: 027 103 011 12                                                       | [ ] | [ ]   | [ ]    | [ ]       |                |
+| 2   | Cárter (`part.engine.crankcase`) — OEM ref.: 048 103 601 1                                                            | [ ] | [ ]   | [ ]    | [ ]       |                |
+| 3   | Bujão do cárter (`part.engine.crankcase-plug`) — OEM ref.: N 908 560 01                                               | [ ] | [ ]   | [ ]    | [ ]       |                |
+| 4   | Junta do cárter (`part.engine.crankcase-gasket`) — OEM ref.: 026 103 609 2, 041 103 609                               | [ ] | [ ]   | [ ]    | [ ]       |                |
+| 5   | Cabeçote (`part.engine.cylinder-head`) — OEM ref.: 026 103 351 10                                                     | [ ] | [ ]   | [ ]    | [ ]       |                |
+| 6   | Junta do cabeçote (`part.engine.head-gasket`) — OEM ref.: 050 103 383 A, 026 103 383 3                                | [ ] | [ ]   | [ ]    | [ ]       |                |
+| 7   | Parafusos do cabeçote (`part.engine.head-bolts`) — OEM ref.: 049 103 385 A, 049 103 385 3                             | [ ] | [ ]   | [ ]    | [ ]       |                |
+| 8   | Tampa de válvulas (`part.engine.valve-cover`) — OEM ref.: 026 103 469 26                                              | [ ] | [ ]   | [ ]    | [ ]       |                |
+| 9   | Junta da tampa de válvulas (`part.engine.valve-cover-gasket`) — OEM ref.: 026 103 483 1, 026 103 483 2                | [ ] | [ ]   | [ ]    | [ ]       |                |
+| 10  | Comando de válvulas (`part.engine.camshaft`) — OEM ref.: 026 109 101 12                                               | [ ] | [ ]   | [ ]    | [ ]       |                |
+| 11  | Válvulas (`part.engine.valves`) — OEM ref.: 035 109 601 G, 026 109 611 A                                              | [ ] | [ ]   | [ ]    | [ ]       |                |
+| 12  | Correia dentada (`part.engine.timing-belt`) — OEM ref.: 026 109 119 C, 056 109 119 A                                  | [ ] | [ ]   | [ ]    | [ ]       |                |
+| 13  | Tensor da correia dentada (`part.engine.timing-tensioner`) — OEM ref.: 026 109 243 E                                  | [ ] | [ ]   | [ ]    | [ ]       |                |
+| 14  | Virabrequim (`part.engine.crankshaft`) — OEM ref.: 026 105 101 3                                                      | [ ] | [ ]   | [ ]    | [ ]       |                |
+| 15  | Pistão (`part.engine.piston`) — OEM ref.: 026 107 103 12                                                              | [ ] | [ ]   | [ ]    | [ ]       |                |
+| 16  | Biela (`part.engine.connecting-rod`) — OEM ref.: 026 105 401 B                                                        | [ ] | [ ]   | [ ]    | [ ]       |                |
+| 17  | Bomba de óleo (`part.engine.oil-pump`) — OEM ref.: 026 115 105 A                                                      | [ ] | [ ]   | [ ]    | [ ]       |                |
+| 18  | Filtro de óleo (`part.engine.oil-filter`) — OEM ref.: 026 115 561 3                                                   | [ ] | [ ]   | [ ]    | [ ]       |                |
+| 19  | Vareta de óleo (`part.engine.dipstick`) — OEM ref.: 026 115 611 4                                                     | [ ] | [ ]   | [ ]    | [ ]       |                |
+| 20  | Bomba d'água (`part.engine.water-pump`) — OEM ref.: 026 121 035, 026 121 005 Q                                        | [ ] | [ ]   | [ ]    | [ ]       |                |
+| 21  | Coletor de admissão (`part.engine.intake-manifold`) — OEM ref.: 026 129 711 16                                        | [ ] | [ ]   | [ ]    | [ ]       |                |
+| 22  | Corpo de borboleta (monoponto) (`part.engine.throttle-body`) — OEM ref.: 026 133 063 43, 026 198 065 2, 026 133 065 5 | [ ] | [ ]   | [ ]    | [ ]       |                |
+| 23  | Coletor de escape (`part.engine.exhaust-manifold`) — OEM ref.: 026 129 587 13, 026 129 587 16                         | [ ] | [ ]   | [ ]    | [ ]       |                |
+| 24  | Coxim do motor (`part.engine.engine-mount`) — OEM ref.: 377 199 381 E, 377 199 382 E                                  | [ ] | [ ]   | [ ]    | [ ]       |                |
+| 25  | Volante do motor (`part.engine.flywheel`) — OEM ref.: 026 105 269 E                                                   | [ ] | [ ]   | [ ]    | [ ]       |                |
+
+## 3. Procedimentos (3)
+
+### Trocar a junta da tampa de válvulas (`proc.engine.valve-cover-gasket`)
+
+- Passos: 7 · Ferramentas citadas: 4 · Avisos: 3
+- [ ] Ordem das etapas reproduzível no carro real (sem peça sobrando ou instrução fora de sequência).
+- [ ] Ferramentas listadas são necessárias e suficientes; nenhuma ferramenta especial esquecida.
+- [ ] Avisos de segurança cobrem risco de queimadura, prensagem, apoio do veículo e torque.
+- [ ] Torques conferidos: passo 6: 10 Nm
+- [ ] Evidência/foto do passo-chave registrada sem placa/VIN/nº do motor.
+- [ ] Revisor: (nome/registro) — Data: dd/mm/aaaa
+
+### Trocar a junta do cárter (`proc.engine.crankcase-gasket`)
+
+- Passos: 8 · Ferramentas citadas: 8 · Avisos: 4
+- [ ] Ordem das etapas reproduzível no carro real (sem peça sobrando ou instrução fora de sequência).
+- [ ] Ferramentas listadas são necessárias e suficientes; nenhuma ferramenta especial esquecida.
+- [ ] Avisos de segurança cobrem risco de queimadura, prensagem, apoio do veículo e torque.
+- [ ] Torques conferidos: passo 6: 20 Nm; passo 7: 30 Nm
+- [ ] Evidência/foto do passo-chave registrada sem placa/VIN/nº do motor.
+- [ ] Revisor: (nome/registro) — Data: dd/mm/aaaa
+
+### Trocar a correia dentada (`proc.engine.timing-belt`)
+
+- Passos: 10 · Ferramentas citadas: 7 · Avisos: 4
+- [ ] Ordem das etapas reproduzível no carro real (sem peça sobrando ou instrução fora de sequência).
+- [ ] Ferramentas listadas são necessárias e suficientes; nenhuma ferramenta especial esquecida.
+- [ ] Avisos de segurança cobrem risco de queimadura, prensagem, apoio do veículo e torque.
+- [ ] Torques conferidos: passo 6: 45 Nm; passo 7: 45 Nm; passo 8: 10 Nm; passo 9: 20 Nm
+- [ ] Evidência/foto do passo-chave registrada sem placa/VIN/nº do motor.
+- [ ] Revisor: (nome/registro) — Data: dd/mm/aaaa
+
+## 4. Promoção para `verified`
+
+1. Atualizar `review.status` para `verified` apenas nos itens conferidos, preenchendo `reviewer`, `reviewedAt` e `notes` no JSON da peça/procedimento/veículo.
+2. Se houver divergência, corrigir o texto/dado primeiro e manter `reviewed` até nova conferência.
+3. Rodar `pnpm content:lint`, `pnpm test` e `pnpm typecheck`.
+4. Registrar as evidências em local privado ou em `docs/` somente após remover qualquer placa, VIN, RENAVAM ou número de motor.
+5. Atualizar `docs/audit.md` e o status no app; nunca usar `verified` como sinônimo de “ilustrativo”.
