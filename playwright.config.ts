@@ -28,6 +28,11 @@ export default defineConfig({
       testMatch: /smoke\.spec\.ts/,
       use: { ...devices["Desktop Firefox"] },
     },
+    {
+      name: "webkit",
+      testMatch: /smoke\.spec\.ts/,
+      use: { ...devices["Desktop Safari"] },
+    },
   ],
   webServer: {
     command: "pnpm --filter @motor-aberto/web preview --host 127.0.0.1 --port 4173",
