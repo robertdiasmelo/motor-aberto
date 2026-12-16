@@ -1,3 +1,4 @@
+import { readFileSync } from "node:fs";
 import { expect, test } from "@playwright/test";
 
 test.describe("sobre, privacidade e créditos", () => {
@@ -22,6 +23,73 @@ test.describe("sobre, privacidade e créditos", () => {
       await expect(dialog).toBeHidden();
       await expect(trigger).toBeFocused();
     }
+  });
+
+  test("exporta, importa e apaga o progresso local sem tocar em outras chaves", async ({
+    page,
+  }) => {
+    await page.goto("/");
+    await page.evaluate(() => {
+      localStorage.setItem("motor-aberto:quiz-best", "7");
+      localStorage.setItem(
+        "motor-aberto:gol-1995-cli-16:completed-procedures",
+        JSON.stringify(["proc.engine.valve-cover-gasket"]),
+      );
+      localStorage.setItem("outro-app:dado", "preservar");
+    });
+
+    await page.getByRole("button", { name: "Privacidade", exact: true }).click();
+    let sheet = page.getByTestId("info-sheet");
+
+    const downloadPromise = page.waitForEvent("download");
+    await sheet.getByRole("button", { name: "Exportar progresso" }).click();
+    const download = await downloadPromise;
+    expect(download.suggestedFilename()).toBe("motor-aberto-progresso.json");
+    const filePath = await download.path();
+    expect(filePath).toBeTruthy();
+    const backup = JSON.parse(readFileSync(filePath ?? "", "utf8"));
+    expect(backup.app).toBe("motor-aberto");
+    expect(backup.entries["motor-aberto:quiz-best"]).toBe("7");
+    expect(backup.entries["outro-app:dado"]).toBeUndefined();
+
+    await sheet.locator('input[type="file"]').setInputFiles({
+      name: "invalido.json",
+      mimeType: "application/json",
+      buffer: Buffer.from('{"app":"outro"}'),
+    });
+    await expect(sheet.getByRole("alert")).toContainText("não parece ser um backup");
+
+    await sheet.locator('input[type="file"]').setInputFiles({
+      name: "backup.json",
+      mimeType: "application/json",
+      buffer: Buffer.from(
+        JSON.stringify({
+          app: "motor-aberto",
+          version: 1,
+          exportedAt: new Date().toISOString(),
+          entries: { "motor-aberto:quiz-best": "10" },
+        }),
+      ),
+    });
+    await expect(sheet.getByRole("status")).toContainText("Progresso importado");
+    await page.waitForTimeout(1100);
+    await expect
+      .poll(() => page.evaluate(() => localStorage.getItem("motor-aberto:quiz-best")))
+      .toBe("10");
+    expect(await page.evaluate(() => localStorage.getItem("outro-app:dado"))).toBe("preservar");
+
+    await page.getByRole("button", { name: "Privacidade", exact: true }).click();
+    sheet = page.getByTestId("info-sheet");
+    await sheet.getByRole("button", { name: "Apagar meu progresso" }).click();
+    await expect(
+      sheet.getByRole("group", { name: "Confirmar exclusão do progresso" }),
+    ).toBeVisible();
+    await sheet.getByRole("button", { name: "Apagar tudo" }).click();
+    await page.waitForTimeout(1100);
+    await expect
+      .poll(() => page.evaluate(() => localStorage.getItem("motor-aberto:quiz-best")))
+      .toBeNull();
+    expect(await page.evaluate(() => localStorage.getItem("outro-app:dado"))).toBe("preservar");
   });
 
   test("créditos exibem atribuição CC BY do modelo do carro", async ({ page }) => {

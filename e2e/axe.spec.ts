@@ -84,6 +84,18 @@ test.describe("axe — acessibilidade automatizada", () => {
           await page.getByRole("button", { name: "Créditos e licenças", exact: true }).click();
         },
       ],
+      [
+        "fechar créditos",
+        async () => {
+          await page.keyboard.press("Escape");
+        },
+      ],
+      [
+        "privacidade",
+        async () => {
+          await page.getByRole("button", { name: "Privacidade", exact: true }).click();
+        },
+      ],
     ];
 
     const failures: Record<string, unknown> = {};

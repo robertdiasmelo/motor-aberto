@@ -5402,3 +5402,106 @@ a.brand:hover .brand__title span {
     flex: 1 1 auto;
   }
 }
+
+/* ==========================================================================
+   Dados de progresso local — exportar, importar e apagar
+   ========================================================================== */
+
+.progress-data {
+  display: grid;
+  gap: 10px;
+  margin-top: 4px;
+}
+
+.progress-data__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.progress-data__actions .secondary-button {
+  min-height: 42px;
+  padding: 8px 11px;
+  font-size: 12px;
+}
+
+.progress-data__danger {
+  border-color: rgba(240, 91, 79, 0.55);
+  color: #f6a39b;
+}
+
+.progress-data__danger:hover {
+  border-color: #f05b4f;
+  background: rgba(240, 91, 79, 0.12);
+  color: #ffd6d1;
+}
+
+.progress-data__file {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.progress-data__confirm {
+  display: grid;
+  min-width: 0;
+  gap: 8px;
+  margin: 0;
+  padding: 10px 12px;
+  border: 1px solid rgba(240, 91, 79, 0.45);
+  border-radius: 8px;
+  background: rgba(240, 91, 79, 0.07);
+}
+
+.progress-data__confirm p {
+  margin: 0;
+  color: #e8c9c5;
+  font-size: 12.5px;
+  line-height: 1.5;
+}
+
+.progress-data__status {
+  margin: 0;
+  font-size: 12px;
+  line-height: 1.45;
+}
+
+.progress-data__status[data-kind="ok"] {
+  color: var(--accent-2);
+}
+
+.progress-data__status[data-kind="error"] {
+  color: #f6a39b;
+}
+
+@media (max-width: 860px) {
+  .vehicle-switcher {
+    width: 44px;
+    height: 44px;
+  }
+
+  .help-button {
+    min-height: 44px;
+  }
+
+  .search-clear {
+    right: 1px;
+    width: 44px;
+    height: 44px;
+  }
+
+  .search-field__control .search {
+    padding-right: 46px;
+  }
+
+  .viewer-chip {
+    min-height: 44px;
+  }
+
+  .source-link {
+    min-height: 44px;
+  }
+}

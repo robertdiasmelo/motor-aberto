@@ -1,5 +1,6 @@
 import { useRef } from "react";
 import { Icon } from "./Icon";
+import { ProgressDataControls } from "./ProgressDataControls";
 import { useFocusTrap } from "./useFocusTrap";
 
 export type InfoTopic = "about" | "privacy" | "credits";
@@ -112,12 +113,13 @@ function PrivacyContent() {
         </p>
       </section>
       <section className="info-sheet__section" aria-labelledby="info-privacy-erase">
-        <h3 id="info-privacy-erase">Como apagar seu progresso</h3>
+        <h3 id="info-privacy-erase">Exportar, importar ou apagar seu progresso</h3>
         <p>
-          Limpe os dados do site/exibição do Motor Aberto nas configurações do navegador. Não há
-          conta no servidor para excluir. Em breve o app também oferecerá exportar e importar o
-          progresso local.
+          O backup é um arquivo JSON gerado e guardado por você. Importar substitui o progresso
+          atual neste aparelho; apagar remove os dados do Motor Aberto sem afetar outras chaves do
+          navegador. Também é possível limpar tudo nas configurações do navegador.
         </p>
+        <ProgressDataControls />
       </section>
       <p className="info-sheet__updated">Última atualização: dezembro de 2026.</p>
     </>
