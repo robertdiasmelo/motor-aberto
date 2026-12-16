@@ -10,6 +10,19 @@ export const SlugSchema = z
   .min(1)
   .regex(/^[a-z0-9]+(?:-[a-z0-9]+)*$/, "Slug deve ser kebab-case");
 
+/** URLs externas exibidas como links no app: apenas http(s), nunca javascript:/data:. */
+export const HttpUrlSchema = z
+  .string()
+  .min(1)
+  .refine((value) => {
+    try {
+      const url = new URL(value);
+      return url.protocol === "http:" || url.protocol === "https:";
+    } catch {
+      return false;
+    }
+  }, "URL deve usar http:// ou https://");
+
 export const SourceTypeSchema = z.enum([
   "manual",
   "catalog",
@@ -26,7 +39,7 @@ export const SourceSchema = z
     id: IdSchema,
     type: SourceTypeSchema,
     title: z.string().min(1),
-    url: z.string().min(1).optional(),
+    url: HttpUrlSchema.optional(),
     page: z.string().min(1).optional(),
     accessedAt: z.string().min(1).optional(),
     license: z.string().min(1).optional(),
@@ -77,7 +90,7 @@ export const MediaSchema = z
   .object({
     id: IdSchema,
     type: z.enum(["image", "diagram", "video", "model3d"]),
-    url: z.string().min(1),
+    url: HttpUrlSchema,
     alt: z.string().min(1),
     credit: z.string().min(1).optional(),
     license: z.string().min(1).optional(),

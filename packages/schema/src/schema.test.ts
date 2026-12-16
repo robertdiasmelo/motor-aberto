@@ -1,10 +1,12 @@
 import { describe, expect, it } from "vitest";
 
 import {
+  MediaSchema,
   OccurrenceSchema,
   PartSchema,
   ProcedureSchema,
   RelationSchema,
+  SourceSchema,
   VehicleCatalogManifestSchema,
   VehicleSchema,
 } from "./index.js";
@@ -58,6 +60,60 @@ describe("PartSchema", () => {
   it("rejeita campo desconhecido", () => {
     const result = PartSchema.safeParse({ ...validPart, campoExtra: true });
     expect(result.success).toBe(false);
+  });
+});
+
+describe("URLs de fontes e mídias", () => {
+  it("aceita links http e https", () => {
+    for (const url of ["http://example.com/catalogo", "https://example.com/manual.pdf"]) {
+      const result = SourceSchema.safeParse({
+        id: "source.test",
+        type: "web",
+        title: "Fonte de teste",
+        url,
+      });
+      expect(result.success).toBe(true);
+    }
+
+    expect(
+      MediaSchema.safeParse({
+        id: "media.test",
+        type: "diagram",
+        url: "https://example.com/diagrama.png",
+        alt: "Diagrama de teste",
+      }).success,
+    ).toBe(true);
+  });
+
+  it("rejeita esquemas perigosos e URLs relativas", () => {
+    const blocked = [
+      "javascript:alert(1)",
+      "data:text/html,<script>alert(1)</script>",
+      "file:///etc/passwd",
+      "/caminho/relativo.png",
+      "ftp://example.com/arquivo",
+      "",
+    ];
+
+    for (const url of blocked) {
+      expect(
+        SourceSchema.safeParse({
+          id: "source.test",
+          type: "web",
+          title: "Fonte de teste",
+          url,
+        }).success,
+      ).toBe(false);
+
+      expect(
+        MediaSchema.safeParse({
+          id: "media.test",
+          type: "image",
+          url,
+          alt: "Imagem de teste",
+        }).success,
+      ).toBe(false);
+    }
   });
 });
 
