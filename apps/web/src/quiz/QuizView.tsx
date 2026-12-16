@@ -1,5 +1,5 @@
 import type { Assembly, Part } from "@motor-aberto/schema";
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { Icon } from "../components/Icon";
 import { playFeedback } from "../feedback";
 import { readVehicleStorage, writeVehicleStorage } from "../storage";
@@ -36,10 +36,19 @@ export default function QuizView({
   const [selected, setSelected] = useState<number | null>(null);
   const [finished, setFinished] = useState(false);
   const [best, setBest] = useState(() => readBest(vehicleId));
+  const resultHeadingRef = useRef<HTMLHeadingElement>(null);
 
   useEffect(() => {
     writeVehicleStorage(vehicleId, BEST_KEY, String(best));
   }, [best, vehicleId]);
+
+  useEffect(() => {
+    if (!finished) {
+      return;
+    }
+    const frame = requestAnimationFrame(() => resultHeadingRef.current?.focus());
+    return () => cancelAnimationFrame(frame);
+  }, [finished]);
 
   const start = () => {
     setQuestions(buildQuiz(parts, assemblies, QUESTION_COUNT, Date.now()));
@@ -115,7 +124,7 @@ export default function QuizView({
           {score}
           <small>/{questions.length}</small>
         </div>
-        <h2>
+        <h2 ref={resultHeadingRef} tabIndex={-1}>
           {percentage >= 80
             ? "Mandou bem."
             : percentage >= 50
@@ -158,7 +167,7 @@ export default function QuizView({
         <span style={{ width: `${progress}%` }} />
       </div>
 
-      <div className="quiz-meta">
+      <div className="quiz-meta" aria-live="polite">
         <span>
           Pergunta {index + 1} de {questions.length}
         </span>

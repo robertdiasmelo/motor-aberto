@@ -139,7 +139,9 @@ test.describe("procedimentos", () => {
 
     await expect(player).toHaveAttribute("data-step", "7");
     await page.getByRole("button", { name: "Concluir" }).click();
-    await expect(page.getByRole("heading", { name: "Procedimento concluído" })).toBeVisible();
+    const completion = page.getByRole("heading", { name: "Procedimento concluído" });
+    await expect(completion).toBeVisible();
+    await expect(completion).toBeFocused();
 
     await page.reload();
     await page.getByRole("tab", { name: "Procedimentos" }).click();

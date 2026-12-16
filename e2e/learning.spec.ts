@@ -85,5 +85,6 @@ test.describe("quiz", () => {
     const result = page.getByTestId("quiz-result");
     await expect(result).toBeVisible();
     await expect(result).toContainText("/10");
+    await expect(result.getByRole("heading")).toBeFocused();
   });
 });

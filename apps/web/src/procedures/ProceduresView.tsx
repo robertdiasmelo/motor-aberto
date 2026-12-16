@@ -1,5 +1,5 @@
 import type { Assembly, Part, Procedure, ProcedureStep, System } from "@motor-aberto/schema";
-import { useEffect, useMemo, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import { Icon } from "../components/Icon";
 import { playFeedback } from "../feedback";
 import { readVehicleStorage, writeVehicleStorage } from "../storage";
@@ -125,10 +125,20 @@ export default function ProceduresView({
   );
 
   const playerActive = procedureId !== null;
+  const completionHeadingRef = useRef<HTMLHeadingElement>(null);
+  const completionVisible = mode === "challenge" ? challengeFinished : completed;
 
   useEffect(() => {
     onPlayerChange?.(playerActive);
   }, [playerActive, onPlayerChange]);
+
+  useEffect(() => {
+    if (!completionVisible) {
+      return;
+    }
+    const frame = requestAnimationFrame(() => completionHeadingRef.current?.focus());
+    return () => cancelAnimationFrame(frame);
+  }, [completionVisible]);
 
   const partsById = useMemo(() => new Map(parts.map((part) => [part.id, part])), [parts]);
   const assemblyById = useMemo(
@@ -509,7 +519,7 @@ export default function ProceduresView({
         <span style={{ width: `${progress}%` }} />
       </div>
 
-      <div className="procedure-player__meta">
+      <div className="procedure-player__meta" aria-live="polite">
         {isChallenge ? (
           <>
             {challengeFinished
@@ -561,7 +571,9 @@ export default function ProceduresView({
             <div className="procedure-complete__mark" aria-hidden="true">
               ✓
             </div>
-            <h2>Desafio concluído</h2>
+            <h2 ref={completionHeadingRef} tabIndex={-1}>
+              Desafio concluído
+            </h2>
             <div className="challenge-result__score" data-testid="challenge-score">
               {challengeFirstTry}
               <small>/{procedure.steps.length}</small>
@@ -686,7 +698,9 @@ export default function ProceduresView({
           <div className="procedure-complete__mark" aria-hidden="true">
             ✓
           </div>
-          <h2>Procedimento concluído</h2>
+          <h2 ref={completionHeadingRef} tabIndex={-1}>
+            Procedimento concluído
+          </h2>
           <p>Você concluiu “{procedure.title}”. O progresso ficou salvo neste navegador.</p>
           <div className="procedure-complete__actions">
             <button type="button" className="procedure-complete__button" onClick={restartProcedure}>

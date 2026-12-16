@@ -5593,3 +5593,66 @@ a.brand:hover .brand__title span {
   font-size: 13px;
   line-height: 1.5;
 }
+
+/* Foco programático em resultados e preferências de contraste */
+.quiz-result h2:focus,
+.procedure-complete h2:focus {
+  outline: 2px solid var(--accent-2);
+  outline-offset: 4px;
+}
+
+@media (prefers-contrast: more) {
+  :root {
+    --border: #6f6a63;
+    --border-strong: #b7afa3;
+    --muted: #d9d2c7;
+  }
+
+  .part-card,
+  .detail,
+  .sidebar,
+  .viewer-toolbar,
+  .procedure-card,
+  .quiz-shell,
+  .start-guide,
+  .onboarding {
+    border-color: var(--border-strong);
+  }
+
+  .muted,
+  .part-card__body,
+  .result,
+  .results,
+  .footer {
+    color: var(--muted);
+  }
+}
+
+@media (forced-colors: active) {
+  :root {
+    --accent: Highlight;
+    --accent-2: Highlight;
+    --text: CanvasText;
+    --muted: GrayText;
+    --border: ButtonBorder;
+    --border-strong: ButtonBorder;
+  }
+
+  :focus-visible,
+  .quiz-result h2:focus,
+  .procedure-complete h2:focus {
+    outline: 2px solid Highlight;
+    outline-offset: 2px;
+  }
+
+  .mode-tabs button[aria-selected="true"] {
+    background: Highlight;
+    color: HighlightText;
+  }
+
+  .viewer-label {
+    border-color: CanvasText;
+    background: Canvas;
+    color: CanvasText;
+  }
+}
