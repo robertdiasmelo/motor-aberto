@@ -1,7 +1,7 @@
 import { Edges, Html, useGLTF } from "@react-three/drei";
 import { type ThreeEvent, useThree } from "@react-three/fiber";
-import { useEffect, useMemo, useState } from "react";
-import { Group } from "three";
+import { useCallback, useEffect, useMemo, useState } from "react";
+import { Group, Vector3 } from "three";
 import { applyEnginePartMaterials, prepareEngineModel } from "./engineModel.js";
 import { prepareGolDetails } from "./golModel.js";
 import { getPartGeometry } from "./meshGeometry.js";
@@ -11,21 +11,31 @@ import {
   prepareUnderbodyModel,
   type UnderbodySystemId,
 } from "./underbodyModel.js";
+import { vehicleExplodeOffset } from "./vehicleExplode.js";
 import type { VehicleViewerProfile } from "./vehicleProfiles.js";
 import { getVehicleSceneAdapter } from "./vehicleSceneAdapters.js";
 import type { VehicleSystem } from "./vehicleSystems.js";
 
+const HIGHLIGHT = "#f0b35a";
+const ENGINE_BAY_SYSTEMS = new Set(["cooling", "lubrication", "ignition"]);
+
+type SystemAppearance = {
+  opacity: number;
+  emissive: string;
+  emissiveIntensity: number;
+};
+
 function buildSystemViews(systems: readonly VehicleSystem[]): Map<string, PartView> {
-  return new Map<string, PartView>(
+  return new Map(
     systems.map((system) => [
       system.id,
       {
         partId: `system.${system.id}`,
         position: [0, 0, 0],
         explode: [0, 0, 0],
-        color: system.color,
-        metalness: 0.35,
-        roughness: 0.5,
+        color: "#5f666e",
+        metalness: 0.55,
+        roughness: 0.48,
         meshes: system.meshes,
       },
     ]),
@@ -37,6 +47,7 @@ export type VehicleBlockoutProps = {
   selectedSystemId: string | null;
   onSelectSystem: (systemId: string | null) => void;
   showLabels: boolean;
+  explode: number;
 };
 
 function VehicleEngineModel({
@@ -87,18 +98,28 @@ function systemFromEvent(event: ThreeEvent<MouseEvent | PointerEvent>): "body" |
   return event.object.userData.systemId === "wheels" ? "wheels" : "body";
 }
 
+function worldOffsetToRootLocal(root: Group, offset: readonly [number, number, number]): Vector3 {
+  const local = new Vector3(offset[0], offset[1], offset[2]);
+  local.applyQuaternion(root.quaternion.clone().invert());
+  const scale = root.scale.x || 1;
+  local.divideScalar(scale);
+  return local;
+}
+
 /**
  * Cena do veículo completo com o GLB real do Gol G2 (licença CC BY 4.0).
  *
- * Sem sistema selecionado, o carro aparece sólido, com pintura clearcoat,
- * vidros escuros e rodas texturizadas. Ao selecionar um sistema interno, a
- * carroceria vira um raio-X translúcido e o sistema escolhido é destacado.
+ * Três estados de leitura:
+ * - sólido: carro fechado; underbody aparece por baixo;
+ * - foco: um sistema por vez, isolado, com carroceria fantasma mínima;
+ * - explodido: todos os sistemas separados em camadas, com rótulos.
  */
 export default function VehicleBlockout({
   viewerProfile,
   selectedSystemId,
   onSelectSystem,
   showLabels,
+  explode,
 }: VehicleBlockoutProps) {
   const [hoveredSystemId, setHoveredSystemId] = useState<string | null>(null);
   const sceneProfile = viewerProfile.vehicleScene;
@@ -129,75 +150,165 @@ export default function VehicleBlockout({
     };
   }, [sceneProfile.vehicleModelUrl]);
 
+  const exploded = explode > 0.02;
   const bodySelected = selectedSystemId === "body";
-  const inspecting = selectedSystemId !== null && !bodySelected;
+  const wheelsSelected = selectedSystemId === "wheels";
+  const hasSelection = selectedSystemId !== null;
+  const internalSelected = hasSelection && !bodySelected && !wheelsSelected;
+  const isolateMode = hasSelection && !exploded;
   const applyMaterialState = adapter.applyMaterialState;
   const bodyFloorPart = underbody.get("body");
-  const bodyOpacity = inspecting ? (hoveredSystemId === "body" ? 0.3 : 0.14) : 1;
-  const wheelsOpacity = inspecting
-    ? selectedSystemId === "wheels"
-      ? 1
-      : hoveredSystemId === "wheels"
-        ? 1
-        : 0.22
-    : 1;
+
+  // Aparência da carroceria e das rodas.
+  let bodyOpacity = 1;
+  let bodyEmissive = "#000000";
+  let bodyEmissiveIntensity = 0;
+  if (isolateMode && (internalSelected || wheelsSelected)) {
+    bodyOpacity = internalSelected ? 0.055 : 0.09;
+  } else if (exploded) {
+    if (bodySelected) {
+      bodyEmissive = HIGHLIGHT;
+      bodyEmissiveIntensity = 0.1;
+    } else if (hasSelection) {
+      bodyOpacity = 0.32;
+    }
+    if (!bodySelected && hoveredSystemId === "body") {
+      bodyEmissive = HIGHLIGHT;
+      bodyEmissiveIntensity = 0.04;
+    }
+  } else if (!hasSelection && hoveredSystemId === "body") {
+    bodyEmissive = HIGHLIGHT;
+    bodyEmissiveIntensity = 0.04;
+  }
+
+  let wheelsVisible = true;
+  let wheelsOpacity = 1;
+  let wheelsEmissive = "#000000";
+  let wheelsEmissiveIntensity = 0;
+  if (isolateMode && internalSelected) {
+    wheelsVisible = false;
+    wheelsOpacity = 0;
+  } else if (wheelsSelected) {
+    wheelsEmissive = HIGHLIGHT;
+    wheelsEmissiveIntensity = 0.22;
+  } else if (exploded) {
+    wheelsOpacity = hasSelection ? 0.35 : 1;
+    if (hoveredSystemId === "wheels") {
+      wheelsEmissive = HIGHLIGHT;
+      wheelsEmissiveIntensity = 0.1;
+    }
+  } else if (!hasSelection && hoveredSystemId === "wheels") {
+    wheelsEmissive = HIGHLIGHT;
+    wheelsEmissiveIntensity = 0.08;
+  }
 
   useEffect(() => {
     applyMaterialState(model.body, {
       opacity: bodyOpacity,
-      emissive: selectedSystemId === "body" || hoveredSystemId === "body" ? "#f0b35a" : "#000000",
-      emissiveIntensity: selectedSystemId === "body" ? 0.08 : hoveredSystemId === "body" ? 0.05 : 0,
+      emissive: bodyEmissive,
+      emissiveIntensity: bodyEmissiveIntensity,
     });
     applyMaterialState(model.wheels, {
       opacity: wheelsOpacity,
-      emissive:
-        selectedSystemId === "wheels" || hoveredSystemId === "wheels" ? "#f0b35a" : "#000000",
-      emissiveIntensity:
-        selectedSystemId === "wheels" ? 0.24 : hoveredSystemId === "wheels" ? 0.12 : 0,
+      emissive: wheelsEmissive,
+      emissiveIntensity: wheelsEmissiveIntensity,
     });
     invalidate();
   }, [
     model,
     applyMaterialState,
     bodyOpacity,
+    bodyEmissive,
+    bodyEmissiveIntensity,
     wheelsOpacity,
-    selectedSystemId,
-    hoveredSystemId,
+    wheelsEmissive,
+    wheelsEmissiveIntensity,
     invalidate,
   ]);
 
   useEffect(() => {
-    for (const part of underbody.values()) {
-      const id = part.systemId;
-      let opacity = 1;
-      let emissive = "#000000";
-      let emissiveIntensity = 0;
+    model.root.updateMatrixWorld(true);
+    model.body.position.copy(
+      worldOffsetToRootLocal(model.root, vehicleExplodeOffset("body", explode)),
+    );
+    model.wheels.position.copy(
+      worldOffsetToRootLocal(model.root, vehicleExplodeOffset("wheels", explode)),
+    );
+    for (const corner of model.wheelCorners) {
+      corner.group.position.copy(
+        worldOffsetToRootLocal(model.root, vehicleExplodeOffset(corner.name, explode)),
+      );
+    }
+    model.wheels.visible = wheelsVisible;
+    invalidate();
+  }, [model, explode, wheelsVisible, invalidate]);
 
-      if (id === "body") {
-        if (inspecting) {
-          opacity = hoveredSystemId === "body" ? 0.3 : 0.14;
+  const underbodyAppearance = useCallback(
+    (systemId: string, isUnderbodySystem = true): SystemAppearance | null => {
+      if (isolateMode) {
+        if (!internalSelected || systemId !== selectedSystemId) {
+          return null;
         }
-        if (selectedSystemId === "body" || hoveredSystemId === "body") {
-          emissive = "#f0b35a";
-          emissiveIntensity = selectedSystemId === "body" ? 0.16 : 0.06;
-        }
-      } else if (inspecting) {
-        const selected = selectedSystemId === id;
-        const hovered = hoveredSystemId === id;
-        opacity = selected || hovered ? 1 : 0.08;
-        if (selected || hovered) {
-          emissive = "#f0b35a";
-          emissiveIntensity = selected ? 0.24 : 0.12;
-        }
-      } else if (hoveredSystemId === id) {
-        emissive = "#f0b35a";
-        emissiveIntensity = 0.12;
+        return { opacity: 1, emissive: HIGHLIGHT, emissiveIntensity: 0.24 };
       }
+      if (exploded) {
+        const selected = selectedSystemId === systemId;
+        const hovered = hoveredSystemId === systemId;
+        return {
+          opacity: hasSelection && !selected ? 0.36 : 1,
+          emissive: selected || hovered ? HIGHLIGHT : "#000000",
+          emissiveIntensity: selected ? 0.24 : hovered ? 0.12 : 0,
+        };
+      }
+      if (!isUnderbodySystem || ENGINE_BAY_SYSTEMS.has(systemId)) {
+        return null;
+      }
+      const hovered = hoveredSystemId === systemId;
+      return {
+        opacity: 1,
+        emissive: hovered ? HIGHLIGHT : "#000000",
+        emissiveIntensity: hovered ? 0.1 : 0,
+      };
+    },
+    [isolateMode, internalSelected, exploded, hasSelection, selectedSystemId, hoveredSystemId],
+  );
 
-      applyUnderbodyMaterials(part, opacity, emissive, emissiveIntensity);
+  useEffect(() => {
+    for (const part of underbody.values()) {
+      if (part.systemId === "body") {
+        continue;
+      }
+      const appearance = underbodyAppearance(part.systemId);
+      if (!appearance) {
+        applyUnderbodyMaterials(part, 0, "#000000", 0);
+        continue;
+      }
+      applyUnderbodyMaterials(
+        part,
+        appearance.opacity,
+        appearance.emissive,
+        appearance.emissiveIntensity,
+      );
+    }
+    if (bodyFloorPart) {
+      applyUnderbodyMaterials(bodyFloorPart, bodyOpacity, bodyEmissive, bodyEmissiveIntensity);
     }
     invalidate();
-  }, [underbody, inspecting, selectedSystemId, hoveredSystemId, invalidate]);
+  }, [
+    underbody,
+    bodyFloorPart,
+    underbodyAppearance,
+    bodyOpacity,
+    bodyEmissive,
+    bodyEmissiveIntensity,
+    invalidate,
+  ]);
+
+  const bodyLabelVisible = showLabels || bodySelected || hoveredSystemId === "body" || exploded;
+  const wheelsLabelVisible =
+    showLabels || wheelsSelected || hoveredSystemId === "wheels" || exploded;
+  const bodyLabelOffset = vehicleExplodeOffset("body", explode);
+  const wheelsLabelOffset = vehicleExplodeOffset("wheelsLabel", explode);
 
   return (
     <group position={[0, sceneProfile.groundOffset, 0]}>
@@ -220,93 +331,96 @@ export default function VehicleBlockout({
       />
 
       {bodyFloorPart ? (
-        // biome-ignore lint/a11y/noStaticElementInteractions: grupo 3D do React Three Fiber, não um elemento DOM
-        <group
-          onClick={(event: ThreeEvent<MouseEvent>) => {
-            event.stopPropagation();
-            onSelectSystem("body");
-          }}
-          onPointerOver={(event: ThreeEvent<PointerEvent>) => {
-            event.stopPropagation();
-            setHoveredSystemId("body");
-            document.body.style.cursor = "pointer";
-          }}
-          onPointerOut={() => {
-            setHoveredSystemId(null);
-            document.body.style.cursor = "auto";
-          }}
-        >
-          <primitive object={bodyFloorPart.object} renderOrder={0} />
+        <group position={vehicleExplodeOffset("bodyFloor", explode)}>
+          {/* biome-ignore lint/a11y/noStaticElementInteractions: grupo 3D do React Three Fiber, não um elemento DOM */}
+          <group
+            onClick={(event: ThreeEvent<MouseEvent>) => {
+              event.stopPropagation();
+              onSelectSystem("body");
+            }}
+            onPointerOver={(event: ThreeEvent<PointerEvent>) => {
+              event.stopPropagation();
+              setHoveredSystemId("body");
+              document.body.style.cursor = "pointer";
+            }}
+            onPointerOut={() => {
+              setHoveredSystemId(null);
+              document.body.style.cursor = "auto";
+            }}
+          >
+            <primitive object={bodyFloorPart.object} renderOrder={0} />
+          </group>
         </group>
       ) : null}
 
-      {sceneProfile.systems
-        .filter((system) => system.id === "body" || system.id === "wheels")
-        .map((system) => {
-          const selected = selectedSystemId === system.id;
-          const hovered = hoveredSystemId === system.id;
-          if (!(showLabels || selected || hovered)) {
-            return null;
-          }
+      {bodyLabelVisible ? (
+        <Html
+          position={[
+            sceneProfile.systemsById.get("body")?.labelPosition[0] ?? 0,
+            (sceneProfile.systemsById.get("body")?.labelPosition[1] ?? 1.5) + bodyLabelOffset[1],
+            sceneProfile.systemsById.get("body")?.labelPosition[2] ?? 0,
+          ]}
+          center
+          style={{ pointerEvents: "none" }}
+          zIndexRange={[20, 0]}
+        >
+          <span
+            className={`viewer-label${bodySelected ? " is-selected" : ""}${hoveredSystemId === "body" ? " is-hovered" : ""}`}
+          >
+            {sceneProfile.systemsById.get("body")?.name ?? "Carroceria e chassi"}
+          </span>
+        </Html>
+      ) : null}
 
-          return (
-            <Html
-              key={system.id}
-              position={system.labelPosition}
-              center
-              style={{ pointerEvents: "none" }}
-              zIndexRange={[20, 0]}
-            >
-              <span
-                className={`viewer-label${selected ? " is-selected" : ""}${hovered ? " is-hovered" : ""}`}
-              >
-                {system.name}
-              </span>
-            </Html>
-          );
-        })}
+      {wheelsLabelVisible ? (
+        <Html
+          position={[
+            (sceneProfile.systemsById.get("wheels")?.labelPosition[0] ?? 0) + wheelsLabelOffset[0],
+            (sceneProfile.systemsById.get("wheels")?.labelPosition[1] ?? 0.6) +
+              wheelsLabelOffset[1],
+            (sceneProfile.systemsById.get("wheels")?.labelPosition[2] ?? 0.8) +
+              wheelsLabelOffset[2],
+          ]}
+          center
+          style={{ pointerEvents: "none" }}
+          zIndexRange={[20, 0]}
+        >
+          <span
+            className={`viewer-label${wheelsSelected ? " is-selected" : ""}${hoveredSystemId === "wheels" ? " is-hovered" : ""}`}
+          >
+            {sceneProfile.systemsById.get("wheels")?.name ?? "Rodas e pneus"}
+          </span>
+        </Html>
+      ) : null}
 
       {sceneProfile.systems.map((system) => {
+        if (system.id === "body" || system.id === "wheels") {
+          return null;
+        }
+
         const view = systemViews.get(system.id);
-        if (!view || system.id === "body" || system.id === "wheels") {
+        if (!view) {
           return null;
         }
 
         const underbodyPart = underbody.get(system.id as UnderbodySystemId);
-
-        // No modo sólido só o GLB aparece: os sistemas internos ficam ocultos
-        // pela lataria, exceto os componentes do underbody (visíveis por baixo).
-        if (!inspecting && !underbodyPart) {
+        const appearance = underbodyAppearance(system.id, Boolean(underbodyPart));
+        if (!appearance) {
           return null;
         }
 
-        const { buckets } = getPartGeometry(view);
+        const { buckets } = underbodyPart ? { buckets: null } : getPartGeometry(view);
         const selected = selectedSystemId === system.id;
         const hovered = hoveredSystemId === system.id;
-        const opacity = !inspecting ? 1 : selected || hovered ? 1 : 0.08;
-        const emissive = !inspecting
-          ? hovered
-            ? "#f0b35a"
-            : "#000000"
-          : selected || hovered
-            ? "#f0b35a"
-            : "#000000";
-        const emissiveIntensity = !inspecting
-          ? hovered
-            ? 0.12
-            : 0
-          : selected
-            ? 0.24
-            : hovered
-              ? 0.12
-              : 0;
-        const labelVisible = showLabels || selected || hovered;
+        const labelVisible = showLabels || selected || hovered || exploded;
         const showEdges = selected || hovered;
+        const offset = vehicleExplodeOffset(system.id, explode);
 
         return (
           // biome-ignore lint/a11y/noStaticElementInteractions: grupo 3D do React Three Fiber, não um elemento DOM
           <group
             key={system.id}
+            position={offset}
             onClick={(event: ThreeEvent<MouseEvent>) => {
               event.stopPropagation();
               onSelectSystem(system.id);
@@ -324,16 +438,16 @@ export default function VehicleBlockout({
             {system.id === "engine" ? (
               <VehicleEngineModel
                 viewerProfile={viewerProfile}
-                opacity={opacity}
-                emissive={emissive}
-                emissiveIntensity={emissiveIntensity}
+                opacity={appearance.opacity}
+                emissive={appearance.emissive}
+                emissiveIntensity={appearance.emissiveIntensity}
               />
             ) : underbodyPart ? (
               <primitive object={underbodyPart.object} />
             ) : null}
             {system.id !== "engine" &&
               !underbodyPart &&
-              buckets.map((bucket) => (
+              buckets?.map((bucket) => (
                 <mesh key={bucket.key} geometry={bucket.geometry} renderOrder={1}>
                   {bucket.clearcoat > 0 ? (
                     <meshPhysicalMaterial
@@ -343,11 +457,11 @@ export default function VehicleBlockout({
                       clearcoat={bucket.clearcoat}
                       clearcoatRoughness={0.08}
                       envMapIntensity={1.15 * bucket.envMapIntensity}
-                      transparent={opacity < 1}
-                      opacity={opacity}
-                      depthWrite={opacity > 0.5}
-                      emissive={emissive}
-                      emissiveIntensity={emissiveIntensity}
+                      transparent={appearance.opacity < 1}
+                      opacity={appearance.opacity}
+                      depthWrite={appearance.opacity > 0.5}
+                      emissive={appearance.emissive}
+                      emissiveIntensity={appearance.emissiveIntensity}
                     />
                   ) : (
                     <meshStandardMaterial
@@ -355,14 +469,14 @@ export default function VehicleBlockout({
                       metalness={bucket.metalness}
                       roughness={bucket.roughness}
                       envMapIntensity={0.95 * bucket.envMapIntensity}
-                      transparent={opacity < 1}
-                      opacity={opacity}
-                      depthWrite={opacity > 0.5}
-                      emissive={emissive}
-                      emissiveIntensity={emissiveIntensity}
+                      transparent={appearance.opacity < 1}
+                      opacity={appearance.opacity}
+                      depthWrite={appearance.opacity > 0.5}
+                      emissive={appearance.emissive}
+                      emissiveIntensity={appearance.emissiveIntensity}
                     />
                   )}
-                  {showEdges ? <Edges threshold={30} color="#f0b35a" /> : null}
+                  {showEdges ? <Edges threshold={30} color={HIGHLIGHT} /> : null}
                 </mesh>
               ))}
 

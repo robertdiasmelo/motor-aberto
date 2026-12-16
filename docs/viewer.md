@@ -127,3 +127,23 @@ pnpm test:e2e    # Playwright: catálogo, 3D, explosão, rótulos, internos, câ
 ```
 
 O E2E usa `data-testid="viewer-shell"` e atributos `data-selected-part`, `data-explode`, `data-labels`, `data-transparent`, `data-camera`, `data-scene` e `data-selected-system` para evitar testes frágeis de pixel.
+
+## Vista explodida do carro e foco de sistema
+
+O `VehicleBlockout` organiza o carro completo em três estados de leitura:
+
+- **Sólido** (sem sistema selecionado e `Explodir carro` em 0): carroceria fechada do GLB licenciado + detalhes próprios (faixas, placas, limpadores e lavadores), rodas no lugar e underbody visível por baixo.
+- **Foco** (um sistema selecionado, sem explodir): o sistema escolhido aparece isolado em opacidade total, com a carroceria apenas como silhueta fantasma (opacidade ~0,055, sem `depthWrite` até 1) e rodas ocultas quando o foco é interno. Hover não altera mais a cena inteira; só destaca levemente o objeto sob o cursor.
+- **Explodido** (`Explodir carro` > 0): todos os sistemas aparecem separados em camadas, com rótulos automáticos; o corpo sobe, o assoalho fica na camada intermediária, rodas saem para os quatro cantos e os demais sistemas se distribuem em X/Y/Z sem cruzar o piso. Selecionar um sistema no modo explodido mantém o contexto e reduz a opacidade dos demais para 36%.
+
+Os deslocamentos ficam em `apps/web/src/viewer/vehicleExplode.ts` (`VEHICLE_EXPLODE_OFFSETS`), com teste unitário. As quatro rodas são separadas em grupos próprios em `prepareGolModel` (`wheelCorners`), o que permite afastá-las individualmente na vista explodida.
+
+### Sistemas detalhados no underbody
+
+Além de assoalho, escape, tanque/linhas, transmissão, suspensão e freios, o `underbody.glb` agora contém conjuntos detalhados para:
+
+- **Arrefecimento** (`system.cooling`): radiador com aletas/tanques, ventoinha de 7 pás com carenagem, motor da ventoinha, hoses com abraçadeiras, reservatório com tampa e suporte, termostato com parafusos.
+- **Lubrificação** (`system.lubrication`): cárter com nervuras, flange e parafusos, bujão com anel de vedação, filtro de óleo com base/ressaltos/vedação, vareta com puxador amarelo e guia, sensor de pressão e chicote.
+- **Ignição e elétrica** (`system.ignition`): bateria com bandeja, terminais, abraçadeiras, fixador e cabos, bobina, distribuidor com tampa/torres/vacuum advance, quatro velas com cabos vermelhos, caixa de fusíveis com parafusos e chicote, malha de terra.
+
+O `gol-details.glb` ganhou limpadores de para-brisa (palhetas, braços e pivôs) e lavadores no capô. Os GLBs são gerados por `tools/blender/build_underbody.py` e `tools/blender/build_gol_details.py` e comprimidos com `gltfpack -cc -kn -km -ke` (Meshopt).

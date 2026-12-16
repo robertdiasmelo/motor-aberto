@@ -36,6 +36,12 @@ Quarto ciclo de melhorias:
 - **Smoke WebKit** — projeto Playwright adicionado e validado localmente (com bibliotecas nativas extraídas sem sudo para o cache do navegador) e `--with-deps chromium firefox webkit` no CI (`e5338bb`).
 - **Checklist de verificação humana** — documento com 25 peças, 3 procedimentos, dados técnicos e critérios de evidência para promover `reviewed` → `verified` sem expor identificadores privados (`a1f12ac`).
 
+Quinto ciclo — visual 3D (em andamento):
+
+- **Clareza do destaque de sistemas** — foco isolado com carroceria fantasma limpa (corrigido `material.needsUpdate` ao alternar transparência), sistemas não selecionados ocultos no modo foco, hover discreto, fundo sem interferência e textos de estado atualizados; `golModel` separa as quatro rodas em `wheelCorners`.
+- **Vista explodida do carro inteiro** — `vehicleExplode.ts` com deslocamentos por sistema e por roda; controle “Explodir carro” no viewer; no modo explodido todos os 11 sistemas aparecem em camadas com rótulos e seleção mantém contexto com os demais a 36%.
+- **Realismo e detalhes** — `underbody.glb` ganhou conjuntos detalhados de arrefecimento (radiador/aletas/ventoinha/hoses/abraçadeiras/reservatório/termostato), lubrificação (cárter com parafusos/bujão/filtro/vareta/sensor) e ignição/elétrica (bateria/terminais/cabos/bobina/distribuidor/velas/caixa de fusíveis/terra); `gol-details.glb` ganhou limpadores e lavadores; GLBs recompactados com Meshopt.
+
 **Ainda em aberto (próximos ciclos):** verificação física/revisão humana do conteúdo (`verified`, usando o checklist), mídia própria nas peças, LOD/KTX2 e medição de FPS em dispositivo real, i18n e deploy real (por último, conforme definido).
 
 ---

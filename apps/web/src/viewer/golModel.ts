@@ -16,10 +16,18 @@ import { VEHICLE_DIMENSIONS } from "./vehicleSystems.js";
 
 export const GOL_MODEL_URL = GOL_VEHICLE_MODEL_URL;
 
+export type WheelCornerName = "front-left" | "front-right" | "rear-left" | "rear-right";
+
+export type WheelCorner = {
+  name: WheelCornerName;
+  group: Group;
+};
+
 export type GolModelParts = {
   root: Group;
   body: Group;
   wheels: Group;
+  wheelCorners: WheelCorner[];
 };
 
 const PAINT_COLOR = "#9f211d";
@@ -191,6 +199,7 @@ export function prepareGolModel(source: Object3D): GolModelParts {
   const wheelBox = new Box3();
   const wheelCenter = new Vector3();
   const wheelSize = new Vector3();
+  const wheelMeshes: Mesh[] = [];
 
   for (const mesh of meshes) {
     wheelBox.setFromObject(mesh);
@@ -221,10 +230,35 @@ export function prepareGolModel(source: Object3D): GolModelParts {
     mesh.castShadow = true;
     mesh.receiveShadow = true;
     (wheel ? wheels : body).add(mesh);
+    if (wheel) {
+      wheelMeshes.push(mesh);
+    }
   }
 
   root.remove(content);
-  return { root, body, wheels };
+  root.updateMatrixWorld(true);
+
+  // Separa as quatro rodas em grupos próprios para a vista explodida do carro.
+  const cornerNames: WheelCornerName[] = ["front-left", "front-right", "rear-left", "rear-right"];
+  const cornerGroups = new Map<WheelCornerName, Group>();
+  for (const name of cornerNames) {
+    const group = new Group();
+    group.name = `gol-wheel-${name}`;
+    wheels.add(group);
+    cornerGroups.set(name, group);
+  }
+  for (const mesh of wheelMeshes) {
+    wheelBox.setFromObject(mesh);
+    wheelBox.getCenter(wheelCenter);
+    const name: WheelCornerName = `${wheelCenter.x < 0 ? "front" : "rear"}-${wheelCenter.z < 0 ? "left" : "right"}`;
+    cornerGroups.get(name)?.add(mesh);
+  }
+  const wheelCorners = cornerNames.map((name) => ({
+    name,
+    group: cornerGroups.get(name) as Group,
+  }));
+
+  return { root, body, wheels, wheelCorners };
 }
 
 export type GolMaterialState = {
@@ -291,9 +325,14 @@ export function applyGolMaterialState(
 
     const materials = Array.isArray(object.material) ? object.material : [object.material];
     for (const material of materials) {
-      material.transparent = opacity < 1;
+      const nextTransparent = opacity < 1;
+      const nextDepthWrite = opacity > 0.5;
+      if (material.transparent !== nextTransparent || material.depthWrite !== nextDepthWrite) {
+        material.transparent = nextTransparent;
+        material.depthWrite = nextDepthWrite;
+        material.needsUpdate = true;
+      }
       material.opacity = opacity;
-      material.depthWrite = opacity > 0.5;
 
       if ("emissive" in material) {
         const standard = material as MeshStandardMaterial;

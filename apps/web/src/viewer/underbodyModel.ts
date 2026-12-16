@@ -11,6 +11,9 @@ export const UNDERBODY_SYSTEM_IDS = [
   "transmission",
   "suspension",
   "brakes",
+  "cooling",
+  "lubrication",
+  "ignition",
 ] as const;
 
 export type UnderbodySystemId = (typeof UNDERBODY_SYSTEM_IDS)[number];

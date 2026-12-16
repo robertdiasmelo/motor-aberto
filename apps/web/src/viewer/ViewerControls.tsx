@@ -41,27 +41,25 @@ export function ViewerControls({
   return (
     <div className="viewer-toolbar">
       <div className="viewer-toolbar__row viewer-toolbar__row--primary">
-        {variant === "system" ? (
-          <div className="viewer-control viewer-control--range">
-            <label htmlFor="explode">
-              <Icon name="expand" />
-              Separar peças
-            </label>
-            <input
-              id="explode"
-              type="range"
-              min={0}
-              max={100}
-              step={5}
-              value={explode}
-              aria-label="Explodir o motor"
-              onChange={(event) => onExplodeChange(Number(event.target.value))}
-            />
-            <output htmlFor="explode" className="viewer-control__value">
-              {explode}%
-            </output>
-          </div>
-        ) : null}
+        <div className="viewer-control viewer-control--range">
+          <label htmlFor="explode">
+            <Icon name="expand" />
+            {variant === "vehicle" ? "Explodir carro" : "Separar peças"}
+          </label>
+          <input
+            id="explode"
+            type="range"
+            min={0}
+            max={100}
+            step={5}
+            value={explode}
+            aria-label={variant === "vehicle" ? "Explodir carro" : "Explodir o motor"}
+            onChange={(event) => onExplodeChange(Number(event.target.value))}
+          />
+          <output htmlFor="explode" className="viewer-control__value">
+            {explode}%
+          </output>
+        </div>
 
         <div
           className={`viewer-toolbar__toggles${variant === "vehicle" ? " viewer-toolbar__toggles--single" : ""}`}
@@ -122,7 +120,7 @@ export function ViewerControls({
         </button>
 
         <span className="viewer-placeholder-badge">
-          {variant === "system" ? "3D ilustrativo" : "Carro em prévia 3D"}
+          {variant === "system" ? "3D ilustrativo" : "Carro em 3D"}
         </span>
       </div>
     </div>

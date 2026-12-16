@@ -7,7 +7,10 @@ coordenadas do Gol G2 (frente −X, solo em Y=0, chão em ~0,14 m):
 - system.fuel: tanque estampado, cintas, pescoço, linhas e filtro;
 - system.transmission: câmbio 5m, embreagem, diferenciais e homocinéticas;
 - system.suspension: McPherson, braços, barras, direção e eixo traseiro;
-- system.brakes: discos, pinças, tambores, linhas, cilindro mestre e booster.
+- system.brakes: discos, pinças, tambores, linhas, cilindro mestre e booster;
+- system.cooling: radiador com aletas/tanques, ventoinha, hoses, abraçadeiras e reservatório;
+- system.lubrication: cárter com parafusos, bujão, filtro de óleo, vareta e sensores;
+- system.ignition: bateria com terminais/cabos, bobina, distribuidor, velas/cabos e caixa elétrica.
 
 Uso (Blender 4.3 headless):
   blender --background --factory-startup --python tools/blender/build_underbody.py
@@ -16,6 +19,7 @@ Uso (Blender 4.3 headless):
 from __future__ import annotations
 
 import math
+import os
 from pathlib import Path
 
 import bpy
@@ -89,6 +93,14 @@ M = {
     "plastic": material("Plástico preto", "#191b1e", 0.05, 0.52),
     "label_white": material("Reservatório translúcido", "#cec9b7", 0.1, 0.35),
     "copper": material("Cobre/latão", "#b27a43", 0.84, 0.3),
+    "radiator": material("Núcleo do radiador", "#6f7881", 0.72, 0.44),
+    "plastic_satin": material("Plástico semibrilho", "#1d2024", 0.06, 0.4),
+    "oil_filter": material("Filtro de óleo", "#1b3b60", 0.38, 0.42),
+    "yellow_handle": material("Puxador amarelo", "#d1a12a", 0.12, 0.46),
+    "battery": material("Caixa de bateria", "#17191d", 0.04, 0.62),
+    "cable_red": material("Cabo vermelho", "#9c2b23", 0.04, 0.5),
+    "cable_black": material("Cabo preto", "#141619", 0.04, 0.55),
+    "ceramic": material("Cerâmica de vela", "#d7d3c6", 0.04, 0.34),
 }
 
 
@@ -648,6 +660,223 @@ def build_brakes():
     box("freio-valvula-suporte", (1.12, 0.33, 0.09), (0.06, 0.02, 0.045), M["steel_dark"], 0.004)
 
 
+
+
+# ---------------------------------------------------------------- COOLING
+def build_cooling():
+    set_group("cooling")
+    # radiator core with fins, tanks and mounting brackets
+    box("radiador-nucleo", (-1.69, 0.585, 0.0), (0.045, 0.42, 0.86), M["radiator"], 0.008)
+    for row in range(9):
+        y = 0.405 + row * 0.045
+        box("radiador-aleta", (-1.715, y, 0.0), (0.006, 0.008, 0.82), M["alu_light"], 0.0015)
+    box("radiador-tanque-superior", (-1.69, 0.805, 0.0), (0.065, 0.055, 0.91), M["plastic_satin"], 0.015)
+    box("radiador-tanque-inferior", (-1.69, 0.36, 0.0), (0.065, 0.05, 0.91), M["plastic_satin"], 0.014)
+    for side in (-1, 1):
+        box("radiador-lateral", (-1.69, 0.585, side * 0.435), (0.055, 0.43, 0.035), M["plastic_satin"], 0.01)
+        box("radiador-aba-suporte", (-1.655, 0.79, side * 0.40), (0.075, 0.045, 0.03), M["steel_dark"], 0.005)
+        bolt("radiador-suporte-parafuso", (-1.655, 0.79, side * 0.40), 0.006, 0.026, M["zinc"], "Y")
+    cyl("radiador-tampa", (-1.685, 0.845, -0.28), 0.034, 0.028, M["copper"], "Y", 28, 0.004)
+    torus("radiador-tampa-aba", (-1.685, 0.858, -0.28), 0.03, 0.004, M["steel"], "Y", 24, 6)
+    # fan shroud + 7-blade fan + motor behind radiator
+    torus("ventoinha-carenagem", (-1.575, 0.585, 0.0), 0.175, 0.016, M["plastic_satin"], "X", 40, 10)
+    cyl("ventoinha-motor", (-1.49, 0.585, 0.0), 0.052, 0.09, M["steel_dark"], "X", 32, 0.008)
+    cyl("ventoinha-cubo", (-1.545, 0.585, 0.0), 0.045, 0.05, M["plastic_satin"], "X", 32, 0.005)
+    for index in range(7):
+        angle = index * 2 * math.pi / 7
+        box(
+            "ventoinha-pa",
+            (-1.545, 0.585 + math.cos(angle) * 0.105, math.sin(angle) * 0.105),
+            (0.016, 0.115, 0.045),
+            M["plastic_satin"],
+            0.004,
+            (angle, 0, 0),
+        )
+    for angle in (0, 2 * math.pi / 3, 4 * math.pi / 3):
+        rod(
+            "ventoinha-suporte",
+            (-1.585, 0.585 + math.cos(angle) * 0.16, math.sin(angle) * 0.16),
+            (-1.63, 0.585 + math.cos(angle) * 0.13, math.sin(angle) * 0.13),
+            0.006,
+            M["steel_dark"],
+        )
+    # upper and lower radiator hoses with clamps
+    tube(
+        "arrefecimento-mangueira-superior",
+        [(-1.67, 0.80, 0.28), (-1.42, 0.91, 0.27), (-1.18, 0.86, 0.23), (-1.06, 0.82, 0.20)],
+        0.026,
+        M["rubber"],
+    )
+    tube(
+        "arrefecimento-mangueira-inferior",
+        [(-1.67, 0.365, -0.18), (-1.42, 0.34, -0.2), (-1.2, 0.38, -0.15), (-1.05, 0.46, -0.12)],
+        0.024,
+        M["rubber"],
+    )
+    for name, center, radius in (
+        ("radiador", (-1.63, 0.80, 0.28), 0.029),
+        ("motor-sup", (-1.07, 0.82, 0.20), 0.029),
+        ("radiador", (-1.63, 0.365, -0.18), 0.027),
+        ("motor-inf", (-1.06, 0.46, -0.12), 0.027),
+    ):
+        torus(f"arrefecimento-abracadeira-{name}", center, radius, 0.0042, M["steel"], "X", 24, 6)
+    # expansion reservoir with cap and return hose
+    box("arrefecimento-reservatorio", (-1.36, 0.86, -0.55), (0.16, 0.11, 0.13), M["label_white"], 0.022)
+    box("arrefecimento-reservatorio-tampa", (-1.36, 0.923, -0.55), (0.125, 0.022, 0.10), M["plastic_satin"], 0.01)
+    cyl("arrefecimento-reservatorio-bocal", (-1.36, 0.945, -0.55), 0.02, 0.024, M["plastic_satin"], "Y", 24, 0.004)
+    tube(
+        "arrefecimento-mangueira-reservatorio",
+        [(-1.36, 0.815, -0.55), (-1.44, 0.79, -0.5), (-1.6, 0.79, -0.35), (-1.68, 0.80, -0.25)],
+        0.007,
+        M["rubber"],
+    )
+    box("arrefecimento-reservatorio-suporte", (-1.36, 0.795, -0.55), (0.175, 0.016, 0.07), M["steel_dark"], 0.004)
+    for dx in (-0.06, 0.06):
+        bolt("arrefecimento-reservatorio-parafuso", (-1.36 + dx, 0.795, -0.55), 0.0045, 0.02, M["zinc"], "Y")
+    # thermostat housing and bypass hose on engine side
+    cyl("arrefecimento-termostato", (-1.08, 0.80, 0.22), 0.042, 0.07, M["alu"], "X", 28, 0.006)
+    bolt_circle("arrefecimento-termostato-parafusos", (-1.045, 0.80, 0.22), 0.034, 2, 0.0045, 0.016, "X")
+
+
+# ---------------------------------------------------------------- LUBRICATION
+def build_lubrication():
+    set_group("lubrication")
+    # oil pan (cast/stamped) with flange, ribs, drain plug and fasteners
+    box("lubrificacao-carter", (-1.0, 0.255, 0.0), (0.52, 0.105, 0.34), M["steel_dark"], 0.034)
+    box("lubrificacao-carter-fundo", (-1.0, 0.195, 0.0), (0.38, 0.055, 0.25), M["alu"], 0.028)
+    box("lubrificacao-carter-aba", (-1.0, 0.315, 0.0), (0.58, 0.016, 0.40), M["steel_dark"], 0.009)
+    for z in (-0.135, -0.07, 0.07, 0.135):
+        box("lubrificacao-carter-nervura", (-1.0, 0.205, z), (0.42, 0.012, 0.014), M["alu_light"], 0.004)
+    for side in (-1, 1):
+        for x in (-1.23, -1.11, -0.99, -0.87, -0.77):
+            bolt("lubrificacao-carter-parafuso", (x, 0.322, side * 0.18), 0.0058, 0.022, M["zinc"], "Y")
+        for z in (-0.18, 0.18):
+            for x in (-1.19, -1.0, -0.81):
+                bolt("lubrificacao-carter-parafuso", (x, 0.322, z), 0.0058, 0.022, M["zinc"], "Y")
+    cyl("lubrificacao-bujao-rosca", (-1.14, 0.178, 0.08), 0.02, 0.022, M["steel"], "Y", 24, 0.003)
+    bolt("lubrificacao-bujao", (-1.14, 0.155, 0.08), 0.013, 0.03, M["zinc"], "Y")
+    torus("lubrificacao-bujao-anel", (-1.14, 0.18, 0.08), 0.019, 0.0035, M["copper"], "Y", 24, 6)
+    # oil filter canister, base, seal and lines
+    cyl("lubrificacao-filtro-base", (-0.655, 0.43, 0.27), 0.068, 0.055, M["alu"], "X", 36, 0.007)
+    cyl("lubrificacao-filtro-corpo", (-0.755, 0.43, 0.27), 0.076, 0.145, M["oil_filter"], "X", 40, 0.012)
+    for x in (-0.705, -0.775, -0.825):
+        torus("lubrificacao-filtro-ressalto", (x, 0.43, 0.27), 0.078, 0.0035, M["oil_filter"], "X", 32, 6)
+    torus("lubrificacao-filtro-vedacao", (-0.675, 0.43, 0.27), 0.071, 0.0045, M["rubber"], "X", 32, 6)
+    cyl("lubrificacao-filtro-tampa", (-0.835, 0.43, 0.27), 0.056, 0.016, M["alu_light"], "X", 28, 0.003)
+    tube(
+        "lubrificacao-linha-filtro",
+        [(-0.65, 0.43, 0.30), (-0.7, 0.5, 0.30), (-0.95, 0.55, 0.22)],
+        0.009,
+        M["line"],
+    )
+    # dipstick tube with yellow handle
+    tube(
+        "lubrificacao-vareta-tubo",
+        [(-0.97, 0.52, 0.23), (-0.9, 0.65, 0.23), (-0.78, 0.78, 0.2), (-0.72, 0.9, 0.17)],
+        0.006,
+        M["steel"],
+    )
+    torus("lubrificacao-vareta-puxador", (-0.705, 0.935, 0.165), 0.026, 0.007, M["yellow_handle"], "X", 28, 8)
+    cyl("lubrificacao-vareta-grip", (-0.735, 0.91, 0.168), 0.009, 0.055, M["yellow_handle"], "Y", 20, 0.003)
+    rod("lubrificacao-vareta-haste", (-0.705, 0.935, 0.165), (-0.73, 0.9, 0.168), 0.005, M["steel"])
+    tube(
+        "lubrificacao-vareta-guia",
+        [(-0.97, 0.52, 0.23), (-1.1, 0.45, 0.2), (-1.18, 0.34, 0.15)],
+        0.012,
+        M["alu"],
+    )
+    # oil pressure switch and lower block fittings
+    cyl("lubrificacao-sensor-pressao", (-1.16, 0.37, -0.22), 0.026, 0.05, M["copper"], "X", 24, 0.003)
+    cyl("lubrificacao-sensor-conector", (-1.195, 0.37, -0.22), 0.012, 0.022, M["plastic_satin"], "X", 20, 0.002)
+    tube(
+        "lubrificacao-chicote-sensor",
+        [(-1.2, 0.37, -0.22), (-1.25, 0.41, -0.27), (-1.33, 0.55, -0.36)],
+        0.0045,
+        M["cable_black"],
+    )
+
+
+# ---------------------------------------------------------------- IGNITION / ELECTRICAL
+def build_ignition():
+    set_group("ignition")
+    # battery: case, lid, terminals, clamps, hold-down and cables
+    box("ignicao-bateria-bandeja", (-1.42, 0.60, -0.54), (0.27, 0.028, 0.20), M["steel_dark"], 0.008)
+    box("ignicao-bateria-caixa", (-1.42, 0.705, -0.54), (0.235, 0.18, 0.17), M["battery"], 0.018)
+    box("ignicao-bateria-tampa", (-1.42, 0.801, -0.54), (0.225, 0.018, 0.16), M["plastic_satin"], 0.007)
+    box("ignicao-bateria-etiqueta", (-1.42, 0.712, -0.456), (0.11, 0.075, 0.004), M["label_white"], 0.002)
+    for z, cable in ((-0.595, "cable_red"), (-0.485, "cable_black")):
+        cyl("ignicao-bateria-terminal", (-1.42, 0.822, z), 0.013, 0.022, M["zinc"], "Y", 24, 0.003)
+        cyl("ignicao-bateria-conector", (-1.42, 0.806, z), 0.017, 0.012, M["copper"], "Y", 24, 0.003)
+        box("ignicao-bateria-abracadeira", (-1.42, 0.806, z + (0.02 if z < -0.54 else -0.02)), (0.036, 0.024, 0.045), M["steel_dark"], 0.004)
+        tube(
+            f"ignicao-cabo-{cable}",
+            [(-1.42, 0.806, z), (-1.31, 0.82, z - 0.04), (-1.18, 0.74, z - 0.08), (-1.12, 0.58, -0.33)],
+            0.008,
+            M[cable],
+        )
+    box("ignicao-bateria-fixador", (-1.42, 0.82, -0.65), (0.21, 0.015, 0.025), M["steel"], 0.003)
+    for z in (-0.645, -0.51):
+        bolt("ignicao-bateria-fixador-parafuso", (-1.42, 0.83, z), 0.005, 0.02, M["zinc"], "Y")
+    # ignition coil
+    cyl("ignicao-bobina", (-0.82, 0.88, -0.42), 0.044, 0.14, M["plastic_satin"], "Y", 32, 0.008)
+    cyl("ignicao-bobina-topo", (-0.82, 0.955, -0.42), 0.032, 0.035, M["ceramic"], "Y", 24, 0.005)
+    cyl("ignicao-bobina-conector", (-0.82, 0.975, -0.42), 0.013, 0.022, M["copper"], "Y", 20, 0.003)
+    box("ignicao-bobina-suporte", (-0.82, 0.805, -0.42), (0.065, 0.085, 0.028), M["steel_dark"], 0.005)
+    bolt("ignicao-bobina-parafuso", (-0.82, 0.80, -0.405), 0.0055, 0.022, M["zinc"], "Y")
+    tube(
+        "ignicao-cabo-bobina",
+        [(-0.82, 0.975, -0.42), (-0.86, 0.98, -0.35), (-0.93, 0.94, -0.25), (-1.02, 0.98, -0.18)],
+        0.005,
+        M["cable_red"],
+    )
+    # distributor with cap, vacuum advance and spark plug wires
+    cyl("ignicao-distribuidor-corpo", (-1.02, 0.885, -0.18), 0.056, 0.085, M["alu"], "Y", 36, 0.007)
+    cyl("ignicao-distribuidor-tampa", (-1.02, 0.95, -0.18), 0.062, 0.042, M["plastic_satin"], "Y", 36, 0.006)
+    torus("ignicao-distribuidor-aba", (-1.02, 0.93, -0.18), 0.061, 0.004, M["steel"], "Y", 32, 6)
+    cyl("ignicao-distribuidor-vacuo", (-0.945, 0.88, -0.12), 0.028, 0.075, M["alu"], "X", 24, 0.004)
+    box("ignicao-distribuidor-pressilha", (-1.02, 0.835, -0.18), (0.055, 0.012, 0.075), M["steel_dark"], 0.003)
+    bolt("ignicao-distribuidor-parafuso", (-0.965, 0.845, -0.18), 0.0045, 0.018, M["zinc"], "Y")
+    plug_positions = [
+        (-1.17, 0.985, 0.05),
+        (-1.05, 0.99, 0.10),
+        (-0.93, 0.985, 0.05),
+        (-0.81, 0.975, 0.00),
+    ]
+    for index, plug in enumerate(plug_positions):
+        angle = index * math.pi / 2 + 0.4
+        tower = (-1.02 + math.cos(angle) * 0.043, 0.965, -0.18 + math.sin(angle) * 0.043)
+        cyl(f"ignicao-distribuidor-torre-{index}", tower, 0.009, 0.03, M["ceramic"], "Y", 16, 0.002)
+        tube(
+            f"ignicao-cabo-vela-{index}",
+            [
+                tower,
+                (tower[0] - 0.04, 1.03, tower[2] + 0.07),
+                (plug[0], plug[1] + 0.12, plug[2] + 0.09),
+                plug,
+            ],
+            0.0048,
+            M["cable_red"],
+        )
+        cyl(f"ignicao-vela-{index}", plug, 0.012, 0.05, M["ceramic"], "Y", 16, 0.002)
+        cyl(f"ignicao-vela-terminal-{index}", (plug[0], plug[1] + 0.035, plug[2]), 0.008, 0.022, M["steel"], "Y", 16, 0.002)
+    # small fuse/relay box near firewall with lid screws and harness
+    box("ignicao-caixa-fusiveis", (-0.72, 0.79, -0.52), (0.13, 0.085, 0.11), M["plastic_satin"], 0.014)
+    box("ignicao-caixa-fusiveis-tampa", (-0.72, 0.838, -0.52), (0.125, 0.012, 0.105), M["plastic"], 0.008)
+    for x in (-0.762, -0.678):
+        for z in (-0.56, -0.48):
+            bolt("ignicao-caixa-fusiveis-parafuso", (x, 0.846, z), 0.004, 0.014, M["zinc"], "Y")
+    tube(
+        "ignicao-chicote-principal",
+        [(-0.72, 0.79, -0.52), (-0.66, 0.72, -0.48), (-0.55, 0.62, -0.42), (-0.38, 0.6, -0.32)],
+        0.011,
+        M["cable_black"],
+    )
+    # ground strap engine-to-body
+    box("ignicao-malha-terra", (-0.92, 0.72, -0.3), (0.014, 0.018, 0.19), M["steel_dark"], 0.002)
+    for z in (-0.39, -0.21):
+        bolt("ignicao-malha-terra-parafuso", (-0.92, 0.72, z), 0.0045, 0.018, M["zinc"], "Z")
+
+
 def build_all():
     build_floor()
     build_exhaust()
@@ -655,6 +884,9 @@ def build_all():
     build_transmission()
     build_suspension()
     build_brakes()
+    build_cooling()
+    build_lubrication()
+    build_ignition()
 
 
 build_all()
@@ -697,6 +929,10 @@ bpy.ops.export_scene.gltf(
     export_lights=False,
 )
 print(f"[UNDERBODY] exportado {OUT / 'underbody.glb'}", flush=True)
+
+if os.environ.get("UNDERBODY_SKIP_PREVIEW"):
+    print("[UNDERBODY] preview ignorado", flush=True)
+    raise SystemExit(0)
 
 # Preview Cycles: vista de baixo 3/4 e traseira inferior
 scene = bpy.context.scene

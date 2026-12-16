@@ -49,6 +49,8 @@ M = {
     "plate": material("Placa cinza", "#d9d8d2", 0.08, 0.44),
     "plate_band": material("Faixa da placa", "#25406b", 0.12, 0.42),
     "plate_text": material("Caracteres da placa", "#15171a", 0.02, 0.5),
+    "wiper_rubber": material("Palheta do limpador", "#111214", 0.02, 0.82),
+    "wiper_arm": material("Braço do limpador", "#202327", 0.45, 0.42),
 }
 
 
@@ -155,6 +157,87 @@ text3d(
     M["plate_text"],
     (0.0, math.pi / 2, 0.0),
 )
+
+# Limpadores de para-brisa (palhetas e braços) e lavador no capô.
+# O para-brisa vai de (-0,95, 0,95) a (-0,32, 1,38) no referencial normalizado;
+# o ângulo da inclinação em relação ao plano X-Y é ~0,599 rad.
+GLASS_ANGLE = 0.599
+GLASS_NORMAL = (-math.sin(GLASS_ANGLE), math.cos(GLASS_ANGLE), 0.0)
+
+
+def glass_point(x: float, z: float, offset: float = 0.0) -> tuple[float, float, float]:
+    y = 0.95 + (x + 0.95) * math.tan(GLASS_ANGLE)
+    return (
+        x + GLASS_NORMAL[0] * offset,
+        y + GLASS_NORMAL[1] * offset,
+        z,
+    )
+
+
+def rod_detail(name, a, b, radius, mat):
+    a_v, b_v = Vector(a), Vector(b)
+    direction = b_v - a_v
+    length = direction.length
+    bpy.ops.mesh.primitive_cylinder_add(
+        vertices=16,
+        radius=radius,
+        depth=length,
+        location=(a_v + b_v) / 2,
+    )
+    obj = bpy.context.object
+    obj.name = name
+    obj.rotation_euler = Vector((0, 0, 1)).rotation_difference(direction.normalized()).to_euler()
+    return finish(obj, mat, 0)
+
+
+LEFT_BLADE_CENTER = glass_point(-0.865, -0.32, 0.014)
+RIGHT_BLADE_CENTER = glass_point(-0.858, 0.27, 0.014)
+box(
+    "limpador-dianteiro-esquerdo-palheta",
+    LEFT_BLADE_CENTER,
+    (0.034, 0.016, 0.44),
+    M["wiper_rubber"],
+    0.004,
+    (0.0, 0.0, GLASS_ANGLE),
+)
+box(
+    "limpador-dianteiro-direito-palheta",
+    RIGHT_BLADE_CENTER,
+    (0.034, 0.016, 0.42),
+    M["wiper_rubber"],
+    0.004,
+    (0.0, 0.0, GLASS_ANGLE),
+)
+for label, pivot_z, blade_center in (
+    ("esquerdo", -0.02, LEFT_BLADE_CENTER),
+    ("direito", 0.16, RIGHT_BLADE_CENTER),
+):
+    pivot = glass_point(-0.925, pivot_z, 0.012)
+    rod_detail(
+        f"limpador-dianteiro-{label}-braco",
+        pivot,
+        (blade_center[0], blade_center[1] + 0.004, blade_center[2] + (-0.07 if label == "esquerdo" else 0.06)),
+        0.008,
+        M["wiper_arm"],
+    )
+    box(
+        f"limpador-dianteiro-{label}-pivo",
+        pivot,
+        (0.032, 0.026, 0.045),
+        M["wiper_arm"],
+        0.006,
+        (0.0, 0.0, GLASS_ANGLE),
+    )
+
+for side in (-1, 1):
+    box(
+        f"lavador-capo-{'zmais' if side > 0 else 'zmenos'}",
+        glass_point(-0.945, side * 0.36, 0.008),
+        (0.032, 0.014, 0.024),
+        M["wiper_arm"],
+        0.004,
+        (0.0, 0.0, GLASS_ANGLE),
+    )
 
 # Converte do referencial Y-up do viewer para Blender Z-up antes do glTF.
 TO_BLENDER = Matrix.Rotation(math.pi / 2, 4, "X")

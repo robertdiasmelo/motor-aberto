@@ -804,6 +804,7 @@ export default function EngineViewer({
                   selectedSystemId={selectedSystemId}
                   onSelectSystem={(systemId) => onSelectSystem?.(systemId)}
                   showLabels={showLabels}
+                  explode={explode}
                 />
               ) : (
                 <EngineModel

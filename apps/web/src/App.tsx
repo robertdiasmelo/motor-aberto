@@ -441,8 +441,9 @@ function VehicleSystemsPanel({
               </button>
             ) : (
               <p className="vehicle-system-info__hint">
-                Esta é uma prévia da posição e do formato geral do sistema no carro. As peças e o
-                modelo detalhado entram nas próximas etapas.
+                Conjunto 3D montado na posição real do carro. Use “Explodir carro” para vê-lo
+                separado dos demais sistemas; o catálogo peça a peça e os procedimentos deste
+                sistema entram nas próximas etapas.
               </p>
             )}
           </>
@@ -803,6 +804,8 @@ function VehicleWorkspace({
 
   const handleViewerSceneChange = (scene: ViewerScene) => {
     setViewerScene(scene);
+    setExplode(0);
+    setShowLabels(false);
     setSelectedPartId(null);
     setDetailSheetOpen(false);
     if (scene === "vehicle") {
@@ -853,7 +856,7 @@ function VehicleWorkspace({
         ? "Siga o passo a passo com ferramentas, cuidados e a peça destacada no 3D. O progresso fica salvo neste aparelho."
         : viewMode === "3d"
           ? viewerScene === "vehicle"
-            ? `Veja o ${catalog.vehicle.model} completo em 3D ou toque em um sistema para abrir a carroceria e destacá-lo. O conjunto detalhado aparece no cofre; os demais sistemas aparecem como prévia enquanto são modelados.`
+            ? `Veja o ${catalog.vehicle.model} completo em 3D, toque em um sistema para isolá-lo ou use “Explodir carro” para separar todos os sistemas em camadas.`
             : viewerProfile
               ? "Arraste para girar e use a roda ou dois dedos para aproximar. Toque em uma peça para saber o que ela faz e use “Separar peças” para ver o conjunto em partes."
               : "O modelo 3D deste veículo ainda está em preparação. Enquanto isso, use o catálogo, os procedimentos e o quiz."
@@ -1159,7 +1162,7 @@ function VehicleWorkspace({
 
                   <div className="results" aria-live="polite">
                     {viewerScene === "vehicle"
-                      ? `${viewerProfile.vehicleScene.systems.length} sistemas no carro · conjunto detalhado + prévias 3D dos demais`
+                      ? `${viewerProfile.vehicleScene.systems.length} sistemas no carro · toque para isolar ou use “Explodir carro”`
                       : `${viewerParts.length} de ${viewerProfile.partViews.length} peças disponíveis · modelo ilustrativo`}
                   </div>
 
@@ -1180,7 +1183,7 @@ function VehicleWorkspace({
 
                   <p className="viewer-hint">
                     {viewerScene === "vehicle"
-                      ? `Toque em um sistema para destacá-lo · a carroceria fica transparente para mostrar os sistemas internos. Use os botões abaixo para alternar entre o carro e o ${viewerProfile.detailedSceneLabel.toLowerCase()}.`
+                      ? `Toque em um sistema para isolá-lo · use “Explodir carro” para ver todos os sistemas separados · gire e aproxime com o mouse, os dedos ou o teclado (setas e +/−).`
                       : "Arraste para girar · use a roda ou dois dedos para aproximar · no teclado, setas giram e +/− aproximam · toque em uma peça para ver os detalhes."}
                   </p>
 
@@ -1205,6 +1208,8 @@ function VehicleWorkspace({
                       onSelectSystem={handleSelectSystem}
                       onOpenEngine={() => {
                         setViewerScene("system");
+                        setExplode(0);
+                        setShowLabels(false);
                         setSelectedSystemId(null);
                         setSelectedPartId(null);
                         setDetailSheetOpen(false);

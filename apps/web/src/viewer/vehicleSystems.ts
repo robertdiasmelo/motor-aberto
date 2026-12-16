@@ -249,9 +249,10 @@ export const VEHICLE_SYSTEMS: VehicleSystem[] = [
   {
     id: "cooling",
     name: "Arrefecimento",
-    description: "Radiador, mangueiras, bomba d'água, termostato, reservatório e ventoinha.",
+    description:
+      "Radiador com aletas e tanques, ventoinha, mangueiras com abraçadeiras, termostato e reservatório.",
     color: "#4c9fe6",
-    status: "blockout",
+    status: "detailed",
     labelPosition: [-1.68, 0.92, 0.05],
     meshes: [
       roundedBox([0.09, 0.46, 0.95], [-1.7, 0.58, 0], 0.02),
@@ -278,9 +279,10 @@ export const VEHICLE_SYSTEMS: VehicleSystem[] = [
   {
     id: "lubrication",
     name: "Lubrificação",
-    description: "Bomba de óleo, filtro, vareta e galerias que levam o óleo aos mancais.",
+    description:
+      "Cárter com parafusos e bujão, filtro de óleo, vareta com puxador, tubulações e sensor de pressão.",
     color: "#f0b35a",
-    status: "blockout",
+    status: "detailed",
     labelPosition: [-0.78, 0.34, 0.3],
     meshes: [
       roundedBox([0.54, 0.13, 0.36], [-1.0, 0.3, 0], 0.025),
@@ -301,7 +303,7 @@ export const VEHICLE_SYSTEMS: VehicleSystem[] = [
     name: "Alimentação (CFI/TBI)",
     description: "Tanque, linha de combustível, filtro de ar e corpo de borboleta.",
     color: "#e27a3f",
-    status: "blockout",
+    status: "detailed",
     labelPosition: [1.05, 0.62, 0],
     meshes: [
       roundedBox([0.56, 0.22, 0.94], [1.15, 0.36, 0], 0.04),
@@ -328,9 +330,10 @@ export const VEHICLE_SYSTEMS: VehicleSystem[] = [
   {
     id: "ignition",
     name: "Ignição e elétrica",
-    description: "Bateria, distribuidor, bobina, velas, alternador e chicotes.",
+    description:
+      "Bateria com terminais e cabos, bobina, distribuidor, velas, cabos de vela e caixa elétrica.",
     color: "#d5cf58",
-    status: "blockout",
+    status: "detailed",
     labelPosition: [-1.3, 0.94, -0.45],
     meshes: [
       roundedBox([0.22, 0.17, 0.16], [-1.43, 0.7, -0.54], 0.02),
@@ -360,7 +363,7 @@ export const VEHICLE_SYSTEMS: VehicleSystem[] = [
     name: "Escape",
     description: "Coletor, tubulação, catalisador e silencioso.",
     color: "#a98670",
-    status: "blockout",
+    status: "detailed",
     labelPosition: [0.55, 0.42, -0.42],
     meshes: [
       ...[-1.22, -1.06, -0.9, -0.74].map(
@@ -397,7 +400,7 @@ export const VEHICLE_SYSTEMS: VehicleSystem[] = [
     name: "Transmissão e embreagem",
     description: "Embreagem, caixa de marchas, diferenciais e homocinéticas.",
     color: "#b08bd8",
-    status: "blockout",
+    status: "detailed",
     labelPosition: [-0.35, 0.78, 0.1],
     meshes: [
       roundedBox([0.42, 0.36, 0.38], [-0.42, 0.5, 0], 0.04),
@@ -426,7 +429,7 @@ export const VEHICLE_SYSTEMS: VehicleSystem[] = [
     name: "Suspensão e direção",
     description: "McPherson dianteiro, eixo de torção traseiro, buchas e direção.",
     color: "#5fbfae",
-    status: "blockout",
+    status: "detailed",
     labelPosition: [1.05, 0.72, 0.45],
     meshes: [
       cylinder(0.035, 0.035, 0.52, [FRONT_AXLE_X, 0.55, 0.6]),
@@ -444,7 +447,7 @@ export const VEHICLE_SYSTEMS: VehicleSystem[] = [
     name: "Freios",
     description: "Discos dianteiros, tambores traseiros, hidráulico e freio de mão.",
     color: "#e36a8c",
-    status: "blockout",
+    status: "detailed",
     labelPosition: [-1.05, 0.62, 0.62],
     meshes: [
       cylinder(0.21, 0.21, 0.04, [FRONT_AXLE_X, WHEEL_Y, 0.66], [HALF_PI, 0, 0]),
@@ -459,7 +462,7 @@ export const VEHICLE_SYSTEMS: VehicleSystem[] = [
     name: "Rodas e pneus",
     description: "Quatro rodas 175/70 R13, aros 13'', cubo 57,1 mm e furação 4×100.",
     color: "#8d98a6",
-    status: "blockout",
+    status: "detailed",
     labelPosition: [0.2, 0.62, 0.78],
     meshes: [FRONT_AXLE_X, REAR_AXLE_X].flatMap((x): MeshSpec[] =>
       [-1, 1].flatMap((side): MeshSpec[] => {
@@ -531,7 +534,7 @@ export const VEHICLE_SYSTEMS: VehicleSystem[] = [
     name: "Carroceria e chassi",
     description: "Assoalho, carroceria, para-lamas, teto e fixações estruturais.",
     color: "#a82923",
-    status: "blockout",
+    status: "detailed",
     labelPosition: [0.3, 1.58, 0],
     meshes: [
       extrude(lowerBodyProfile, BODY_HALF_WIDTH * 2, [0, 0, 0], undefined, {
