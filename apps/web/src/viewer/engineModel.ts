@@ -94,7 +94,7 @@ export function prepareEngineModel(
 
         applySurfaceDetail(
           standard,
-          scaleSurfaceProfile(surfaceProfileFor(sourceMaterial.name), 1.35),
+          scaleSurfaceProfile(surfaceProfileFor(sourceMaterial.name), 1.75),
         );
         materialClones.set(sourceMaterial, clone);
         materials.push(clone);

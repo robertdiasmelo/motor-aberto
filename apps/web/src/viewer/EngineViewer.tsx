@@ -76,13 +76,13 @@ type SceneCameraConfig = {
 const SCENE_CAMERAS: Record<ViewerScene, SceneCameraConfig> = {
   system: {
     positions: {
-      threeQuarter: [-2.55, 1.75, 2.95],
-      front: [-3.4, 1.1, 0.01],
-      side: [0.01, 1.1, 3.8],
-      top: [0.01, 4.2, 0.01],
+      threeQuarter: [-2.72, 2.0, 3.16],
+      front: [-4.0, 1.35, 0.01],
+      side: [0.01, 1.35, 4.35],
+      top: [0.01, 4.9, 0.45],
       under: [0.01, -1.6, 3.8],
     },
-    target: [0, 0.3, 0],
+    target: [0, 0.36, 0],
     minDistance: 1.3,
     maxDistance: 10,
     floorY: -1.045,
@@ -138,6 +138,7 @@ function CameraRig({ preset, sceneMode }: { preset: CameraPreset; sceneMode: Vie
   const controls = useRef<CameraControls>(null);
   const currentScene = useRef<ViewerScene | null>(null);
   const { camera } = useThree();
+  const { lowPower } = useViewerQuality();
   const config = SCENE_CAMERAS[sceneMode];
 
   useEffect(() => {
@@ -152,38 +153,143 @@ function CameraRig({ preset, sceneMode }: { preset: CameraPreset; sceneMode: Vie
       currentScene.current = sceneMode;
     }
 
-    void controls.current?.setLookAt(x, y, z, tx, ty, tz, !sceneChanged);
-  }, [preset, sceneMode, camera, config]);
+    void controls.current?.setLookAt(x, y, z, tx, ty, tz, !sceneChanged && !lowPower);
+  }, [preset, sceneMode, camera, config, lowPower]);
 
   return (
     <CameraControls
       ref={controls}
       makeDefault
-      smoothTime={0.25}
+      smoothTime={lowPower ? 0 : 0.25}
       minDistance={config.minDistance}
       maxDistance={config.maxDistance}
     />
   );
 }
 
-function ViewerEffects() {
+function useViewerQuality() {
   const width = useThree((state) => state.size.width);
-  const compact = width < 600;
+  const gl = useThree((state) => state.gl);
+  const softwareRenderer = useMemo(() => {
+    const context = gl.getContext();
+    const extension = context.getExtension("WEBGL_debug_renderer_info");
+    const renderer = extension
+      ? String(context.getParameter(extension.UNMASKED_RENDERER_WEBGL) ?? "")
+      : "";
+    return /swiftshader|llvmpipe|software/i.test(renderer);
+  }, [gl]);
+  return { compact: width < 600, lowPower: softwareRenderer || width < 600 };
+}
+
+function ViewerEffects() {
+  const { lowPower } = useViewerQuality();
 
   return (
     <EffectComposer multisampling={0} enableNormalPass={false}>
       <N8AO
-        halfRes={compact}
-        quality={compact ? "low" : "high"}
+        halfRes={lowPower}
+        quality={lowPower ? "low" : "high"}
         aoRadius={0.18}
         distanceFalloff={1.05}
-        intensity={2.3}
-        denoiseSamples={compact ? 4 : 8}
+        intensity={2.0}
+        denoiseSamples={lowPower ? 4 : 8}
         denoiseRadius={10}
         color="#07080a"
       />
       <ToneMapping mode={ToneMappingMode.ACES_FILMIC} />
     </EffectComposer>
+  );
+}
+
+function ViewerLighting({
+  sceneMode,
+  fogNear,
+  fogFar,
+}: {
+  sceneMode: ViewerScene;
+  fogNear: number;
+  fogFar: number;
+}) {
+  const { lowPower } = useViewerQuality();
+
+  return (
+    <>
+      <color attach="background" args={["#0b0c0e"]} />
+      <fog attach="fog" args={["#0b0c0e", fogNear, fogFar]} />
+
+      <ambientLight intensity={sceneMode === "system" ? 0.15 : 0.22} />
+      <hemisphereLight args={["#eef2f7", "#151516", sceneMode === "system" ? 0.3 : 0.5]} />
+      <directionalLight
+        position={sceneMode === "system" ? [-3.6, 5.2, 3.8] : [4.5, 6, 3.5]}
+        intensity={sceneMode === "system" ? 2.35 : 2.8}
+        color={sceneMode === "system" ? "#fff6ea" : "#fff8ef"}
+        castShadow={sceneMode === "system" && !lowPower}
+        shadow-mapSize={[2048, 2048]}
+        shadow-camera-left={-2.1}
+        shadow-camera-right={2.1}
+        shadow-camera-top={2.4}
+        shadow-camera-bottom={-1.9}
+        shadow-camera-near={0.6}
+        shadow-camera-far={18}
+        shadow-bias={-0.0005}
+        shadow-normalBias={0.018}
+      />
+      <directionalLight
+        position={[-4, 2.5, -4]}
+        intensity={sceneMode === "system" ? 0.55 : 1.1}
+        color="#f3c58c"
+      />
+      <directionalLight
+        position={[0, 4, -5]}
+        intensity={sceneMode === "system" ? 1.15 : 0.85}
+        color="#86b0ff"
+      />
+      {sceneMode === "system" ? (
+        <>
+          <directionalLight position={[3.8, 2.8, 2.2]} intensity={0.58} color="#e9d2b4" />
+          <directionalLight position={[0.4, 0.9, 5.0]} intensity={0.52} color="#e3ebf5" />
+          <directionalLight position={[-2.0, -2.4, 3.2]} intensity={0.22} color="#c7d4ff" />
+        </>
+      ) : (
+        <>
+          <directionalLight position={[1.2, -3.2, 2.2]} intensity={2.7} color="#eef3fa" />
+          <directionalLight position={[-1.8, -2.4, -2.4]} intensity={1.35} color="#dce5ef" />
+        </>
+      )}
+      <pointLight position={[0, -2, 0]} intensity={0.18} color="#d93a2f" />
+
+      <Environment resolution={lowPower ? 256 : 512} frames={1}>
+        <Lightformer
+          form="rect"
+          intensity={2.7}
+          color="#fffaf2"
+          position={[4, 5, 4]}
+          scale={[6, 4, 1]}
+        />
+        <Lightformer
+          form="rect"
+          intensity={2.3}
+          color="#f7f8ff"
+          position={[0, 7, 0]}
+          scale={[8, 3, 1]}
+        />
+        <Lightformer
+          form="rect"
+          intensity={1.5}
+          color="#ffe0ba"
+          position={[-5, 2.5, -3]}
+          scale={[4, 3, 1]}
+        />
+        <Lightformer
+          form="rect"
+          intensity={1.0}
+          color="#c9d9ff"
+          position={[0, 3, -6]}
+          scale={[7, 2, 1]}
+        />
+        <Lightformer form="ring" intensity={1.1} color="#c9d9ff" position={[0, -2, 3]} scale={3} />
+      </Environment>
+    </>
   );
 }
 
@@ -427,6 +533,7 @@ export default function EngineViewer({
     >
       <ViewerErrorBoundary>
         <Canvas
+          shadows="percentage"
           frameloop="demand"
           dpr={[1, 1.75]}
           camera={{
@@ -449,76 +556,11 @@ export default function EngineViewer({
             }
           }}
         >
-          <color attach="background" args={["#0b0c0e"]} />
-          <fog attach="fog" args={["#0b0c0e", cameraConfig.fogNear, cameraConfig.fogFar]} />
-
-          <ambientLight intensity={0.22} />
-          <hemisphereLight args={["#eef2f7", "#151516", 0.5]} />
-          <directionalLight
-            position={[4.5, 6, 3.5]}
-            intensity={sceneMode === "system" ? 1.85 : 2.8}
-            color="#fff8ef"
+          <ViewerLighting
+            sceneMode={sceneMode}
+            fogNear={cameraConfig.fogNear}
+            fogFar={cameraConfig.fogFar}
           />
-          <directionalLight
-            position={[-4, 2.5, -4]}
-            intensity={sceneMode === "system" ? 0.7 : 1.1}
-            color="#f3c58c"
-          />
-          <directionalLight
-            position={[0, 4, -5]}
-            intensity={sceneMode === "system" ? 0.5 : 0.85}
-            color="#7ea8ff"
-          />
-          {sceneMode === "system" ? (
-            <>
-              <directionalLight position={[-2.4, 2.6, 5.2]} intensity={1.55} color="#fff6ee" />
-              <directionalLight position={[1.5, -2.4, 3]} intensity={0.55} color="#c7d4ff" />
-            </>
-          ) : (
-            <>
-              <directionalLight position={[1.2, -3.2, 2.2]} intensity={2.7} color="#eef3fa" />
-              <directionalLight position={[-1.8, -2.4, -2.4]} intensity={1.35} color="#dce5ef" />
-            </>
-          )}
-          <pointLight position={[0, -2, 0]} intensity={0.32} color="#d93a2f" />
-
-          <Environment resolution={256} frames={1}>
-            <Lightformer
-              form="rect"
-              intensity={2.6}
-              color="#fffaf2"
-              position={[4, 5, 4]}
-              scale={[6, 4, 1]}
-            />
-            <Lightformer
-              form="rect"
-              intensity={1.8}
-              color="#f7f8ff"
-              position={[0, 7, 0]}
-              scale={[8, 3, 1]}
-            />
-            <Lightformer
-              form="rect"
-              intensity={1.2}
-              color="#ffe0ba"
-              position={[-5, 2.5, -3]}
-              scale={[4, 3, 1]}
-            />
-            <Lightformer
-              form="rect"
-              intensity={0.9}
-              color="#c9d9ff"
-              position={[0, 3, -6]}
-              scale={[7, 2, 1]}
-            />
-            <Lightformer
-              form="ring"
-              intensity={0.9}
-              color="#c9d9ff"
-              position={[0, -2, 3]}
-              scale={3}
-            />
-          </Environment>
 
           <Suspense fallback={null}>
             {sceneMode === "vehicle" ? (
