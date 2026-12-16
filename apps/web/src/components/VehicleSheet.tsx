@@ -1,4 +1,5 @@
 import type { PlannedVehicle, Vehicle } from "@motor-aberto/schema";
+import { useRef } from "react";
 import {
   POWERTRAIN_LABELS,
   plannedVehicleMeta,
@@ -6,6 +7,7 @@ import {
   vehicleTitle,
 } from "../vehicleCollection";
 import { Icon } from "./Icon";
+import { useFocusTrap } from "./useFocusTrap";
 
 export type ActiveVehicleOption = {
   id: string;
@@ -28,6 +30,9 @@ export function VehicleSheet({
   onSelectVehicle,
   onClose,
 }: VehicleSheetProps) {
+  const dialogRef = useRef<HTMLElement>(null);
+  useFocusTrap(dialogRef);
+
   return (
     <>
       <button
@@ -37,6 +42,9 @@ export function VehicleSheet({
         onClick={onClose}
       />
       <section
+        ref={dialogRef}
+        id="vehicle-sheet"
+        tabIndex={-1}
         className="vehicle-sheet"
         role="dialog"
         aria-modal="true"

@@ -1,7 +1,12 @@
 import type { Assembly, Confidence, Part, PartKind, Source } from "@motor-aberto/schema";
-import type { ReactNode } from "react";
-import { useEffect, useMemo, useState } from "react";
+import type {
+  KeyboardEvent as ReactKeyboardEvent,
+  MouseEvent as ReactMouseEvent,
+  ReactNode,
+} from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import { Icon, type IconName } from "./components/Icon";
+import { useFocusTrap } from "./components/useFocusTrap";
 import { type ActiveVehicleOption, VehicleSheet } from "./components/VehicleSheet";
 import {
   collectDescendantIds,
@@ -284,9 +289,25 @@ function PartDetail({
 
       <DetailSection title="Fontes">
         {partSources.length > 0 ? (
-          <ul>
+          <ul className="source-list">
             {partSources.map((source) => (
-              <li key={source.id}>{source.title}</li>
+              <li key={source.id}>
+                {source.url ? (
+                  <a
+                    className="source-link"
+                    href={source.url}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                  >
+                    <span>{source.title}</span>
+                    <Icon name="externalLink" size={13} />
+                    <span className="sr-only"> (abre em nova aba)</span>
+                  </a>
+                ) : (
+                  <span>{source.title}</span>
+                )}
+                {source.license ? <small>{source.license}</small> : null}
+              </li>
             ))}
           </ul>
         ) : (
@@ -474,6 +495,9 @@ function StartGuide({
 }
 
 function HelpSheet({ onClose }: { onClose: () => void }) {
+  const dialogRef = useRef<HTMLElement>(null);
+  useFocusTrap(dialogRef);
+
   return (
     <>
       <button
@@ -482,7 +506,15 @@ function HelpSheet({ onClose }: { onClose: () => void }) {
         aria-label="Fechar ajuda"
         onClick={onClose}
       />
-      <section className="help-sheet" role="dialog" aria-modal="true" aria-labelledby="help-title">
+      <section
+        ref={dialogRef}
+        id="help-sheet"
+        tabIndex={-1}
+        className="help-sheet"
+        role="dialog"
+        aria-modal="true"
+        aria-labelledby="help-title"
+      >
         <div className="help-sheet__head">
           <div>
             <span className="eyebrow">Ajuda rápida</span>
@@ -595,10 +627,8 @@ export default function App() {
     getVehicleCatalog(vehicleId) ??
     (vehicleCatalogs.get(DEFAULT_VEHICLE_ID) as VehicleCatalogModel);
   const viewerProfile = getVehicleViewerProfile(catalog.vehicle.id);
-
-  useEffect(() => {
-    document.title = `Motor Aberto — ${vehicleTitle(catalog.vehicle)}`;
-  }, [catalog.vehicle]);
+  const homeSearch = buildVehicleSearch("", catalog.vehicle.id, DEFAULT_VEHICLE_ID);
+  const homeHref = homeSearch ? `/${homeSearch}` : "/";
 
   useEffect(() => {
     const handlePopState = () => {
@@ -609,6 +639,51 @@ export default function App() {
     window.addEventListener("popstate", handlePopState);
     return () => window.removeEventListener("popstate", handlePopState);
   }, []);
+
+  const goHome = () => {
+    setViewMode("catalog");
+    setSelectedAssemblyId(null);
+    setSelectedPartId(null);
+    setQuery("");
+    setDetailSheetOpen(false);
+    setFiltersOpen(false);
+    setHelpOpen(false);
+    setVehicleSheetOpen(false);
+    setProcedurePlayerActive(false);
+    setExplode(0);
+    setShowLabels(false);
+    setTransparent(false);
+    setCameraPreset("threeQuarter");
+    setViewerScene("system");
+    setSelectedSystemId(null);
+
+    if (typeof window !== "undefined") {
+      const target = new URL(homeHref, window.location.origin);
+      if (
+        window.location.pathname !== target.pathname ||
+        window.location.search !== target.search ||
+        window.location.hash
+      ) {
+        window.history.pushState({}, "", homeHref);
+      }
+      window.scrollTo({ top: 0, behavior: "auto" });
+    }
+  };
+
+  const handleHomeClick = (event: ReactMouseEvent<HTMLAnchorElement>) => {
+    if (
+      event.defaultPrevented ||
+      event.button !== 0 ||
+      event.metaKey ||
+      event.ctrlKey ||
+      event.shiftKey ||
+      event.altKey
+    ) {
+      return;
+    }
+    event.preventDefault();
+    goHome();
+  };
 
   const switchVehicle = (nextVehicleId: string) => {
     setVehicleSheetOpen(false);
@@ -728,6 +803,29 @@ export default function App() {
     }
   };
 
+  const handleTabKeyDown = (event: ReactKeyboardEvent<HTMLButtonElement>, index: number) => {
+    if (!["ArrowRight", "ArrowLeft", "Home", "End"].includes(event.key)) {
+      return;
+    }
+    event.preventDefault();
+    let nextIndex = index;
+    if (event.key === "ArrowRight") {
+      nextIndex = (index + 1) % VIEW_TABS.length;
+    } else if (event.key === "ArrowLeft") {
+      nextIndex = (index - 1 + VIEW_TABS.length) % VIEW_TABS.length;
+    } else if (event.key === "Home") {
+      nextIndex = 0;
+    } else if (event.key === "End") {
+      nextIndex = VIEW_TABS.length - 1;
+    }
+    const nextTab = VIEW_TABS[nextIndex];
+    if (!nextTab) {
+      return;
+    }
+    changeViewMode(nextTab.id);
+    requestAnimationFrame(() => document.getElementById(`tab-${nextTab.id}`)?.focus());
+  };
+
   const handleAssemblySelect = (id: string) => {
     setSelectedAssemblyId((current) => (current === id ? null : id));
     setSelectedPartId(null);
@@ -809,6 +907,10 @@ export default function App() {
             : vehicle3DTitle(catalog.vehicle)
           : (selectedAssembly?.name ?? detailedTitle);
 
+  useEffect(() => {
+    document.title = `${title} — Motor Aberto`;
+  }, [title]);
+
   const subtitle =
     viewMode === "quiz"
       ? `Responda 10 perguntas geradas do catálogo para fixar o nome, a função e a montagem de cada peça do ${catalog.vehicle.model}.`
@@ -829,8 +931,17 @@ export default function App() {
 
   return (
     <>
+      <a className="skip-link" href="#conteudo-principal">
+        Pular para o conteúdo
+      </a>
       <header className="header">
-        <div className="brand">
+        <a
+          className="brand"
+          href={homeHref}
+          aria-label="Motor Aberto — voltar à página inicial"
+          title="Voltar à página inicial"
+          onClick={handleHomeClick}
+        >
           <img className="brand__mark" src="/brand/icon.svg" width={42} height={42} alt="" />
           <div>
             <div className="brand__title">
@@ -838,7 +949,7 @@ export default function App() {
             </div>
             <div className="brand__subtitle">{vehicleSubtitle(catalog.vehicle)}</div>
           </div>
-        </div>
+        </a>
         <div className="header__actions">
           <button
             type="button"
@@ -846,6 +957,7 @@ export default function App() {
             data-testid="vehicle-switcher"
             aria-haspopup="dialog"
             aria-expanded={vehicleSheetOpen}
+            aria-controls="vehicle-sheet"
             aria-label={`Trocar veículo (atual: ${vehicleTitle(catalog.vehicle)})`}
             onClick={() => {
               setVehicleSheetOpen(true);
@@ -874,6 +986,8 @@ export default function App() {
             type="button"
             className="help-button"
             aria-expanded={helpOpen}
+            aria-controls="help-sheet"
+            aria-haspopup="dialog"
             onClick={() => {
               setHelpOpen((current) => !current);
               setFiltersOpen(false);
@@ -886,6 +1000,8 @@ export default function App() {
       </header>
 
       <main
+        id="conteudo-principal"
+        tabIndex={-1}
         className={`shell shell--${viewMode} ${viewMode === "procedures" ? "shell--procedures" : ""} ${viewMode === "quiz" ? "shell--quiz" : ""}`}
       >
         {filtersOpen ? (
@@ -928,6 +1044,19 @@ export default function App() {
                 value={query}
                 onChange={(event) => setQuery(event.target.value)}
               />
+              {query ? (
+                <button
+                  type="button"
+                  className="search-clear"
+                  aria-label="Limpar busca"
+                  onClick={() => {
+                    setQuery("");
+                    document.getElementById("part-search")?.focus();
+                  }}
+                >
+                  <Icon name="close" size={15} />
+                </button>
+              ) : null}
             </div>
           </div>
 
@@ -963,7 +1092,7 @@ export default function App() {
 
         <section className="main">
           <div className="mode-tabs" role="tablist" aria-label="Áreas do Motor Aberto">
-            {VIEW_TABS.map((tab) => (
+            {VIEW_TABS.map((tab, index) => (
               <button
                 key={tab.id}
                 type="button"
@@ -971,7 +1100,9 @@ export default function App() {
                 id={`tab-${tab.id}`}
                 aria-selected={viewMode === tab.id}
                 aria-controls={`panel-${tab.id}`}
+                tabIndex={viewMode === tab.id ? 0 : -1}
                 onClick={() => changeViewMode(tab.id)}
+                onKeyDown={(event) => handleTabKeyDown(event, index)}
               >
                 <Icon name={tab.icon} className="mode-tabs__icon" />
                 {tab.label}
@@ -981,32 +1112,32 @@ export default function App() {
 
           {showPageHeading ? (
             <div className="page-heading">
-              <div className="breadcrumb">
+              <nav className="breadcrumb" aria-label="Trilha de navegação">
                 <span>{vehicleModelTrim(catalog.vehicle)}</span>
                 <span aria-hidden="true">/</span>
                 <span>{vehiclePowertrainLabel(catalog.vehicle)}</span>
                 {viewMode === "quiz" ? (
                   <>
                     <span aria-hidden="true">/</span>
-                    <strong>Quiz</strong>
+                    <strong aria-current="page">Quiz</strong>
                   </>
                 ) : viewMode === "procedures" ? (
                   <>
                     <span aria-hidden="true">/</span>
-                    <strong>Procedimentos</strong>
+                    <strong aria-current="page">Procedimentos</strong>
                   </>
                 ) : viewMode === "3d" ? (
                   <>
                     <span aria-hidden="true">/</span>
-                    <strong>3D</strong>
+                    <strong aria-current="page">3D</strong>
                   </>
                 ) : selectedAssembly ? (
                   <>
                     <span aria-hidden="true">/</span>
-                    <strong>{selectedAssembly.name}</strong>
+                    <strong aria-current="page">{selectedAssembly.name}</strong>
                   </>
                 ) : null}
-              </div>
+              </nav>
 
               <h1 className="page-title">{title}</h1>
               <p className="page-subtitle">{subtitle}</p>
@@ -1302,6 +1433,9 @@ export default function App() {
       <footer className="footer">
         <span>Motor Aberto · projeto educacional independente, sem vínculo com as montadoras.</span>
         <span>Conteúdo baseado em manuais · não substitui o manual do fabricante.</span>
+        <a className="footer__link" href={homeHref} onClick={handleHomeClick}>
+          Voltar ao início
+        </a>
       </footer>
 
       {vehicleSheetOpen ? (

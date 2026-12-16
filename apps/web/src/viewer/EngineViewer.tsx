@@ -419,7 +419,12 @@ export default function EngineViewer({
   ]);
 
   return (
-    <div className="viewer-canvas" data-testid="viewer-canvas">
+    <div
+      className="viewer-canvas"
+      data-testid="viewer-canvas"
+      role="img"
+      aria-label={`Modelo 3D interativo: ${viewerProfile.detailedSceneLabel}`}
+    >
       <ViewerErrorBoundary>
         <Canvas
           frameloop="demand"

@@ -28,11 +28,17 @@ O Motor Aberto é pensado para quem nunca usou um catálogo técnico e pode aces
 ## Acessibilidade
 
 - Foco visível global (`:focus-visible`) e fechamento de painéis/ajuda com `Esc`.
-- Diálogo de ajuda com `role="dialog"`, `aria-modal`, título associado e botões com rótulo textual.
+- **Logo clicável:** a marca no cabeçalho é um link para a página inicial do veículo atual; clicar nela volta ao catálogo, limpa busca/filtros e rola para o topo, sem perder o veículo selecionado.
+- **Pular para o conteúdo:** primeiro elemento focável da página; leva o foco direto para `<main id="conteudo-principal">`.
+- **Abas com teclado:** as áreas (Catálogo, Vista 3D, Procedimentos e Quiz) respondem a `←`, `→`, `Home` e `End`, com roving tabindex e `aria-selected`.
+- **Diálogos modais** (Ajuda e seletor de veículo): `role="dialog"`, `aria-modal`, `aria-labelledby`, `aria-controls` no gatilho, foco inicial no primeiro controle, foco preso durante `Tab`/`Shift+Tab`, fechamento com `Esc`/fundo e devolução do foco ao botão que abriu.
+- **Links externos nas fontes:** cada fonte com URL vira link com ícone, `target="_blank"`, `rel="noopener noreferrer"` e aviso “abre em nova aba” para leitores de tela; licença aparece como texto secundário.
+- **Busca com limpeza:** botão “Limpar busca” com rótulo acessível devolve o foco ao campo.
+- **Estrutura semântica:** `header`, `nav` de trilha, `main`, `aside`, `footer`, `section` com títulos; breadcrumb com `aria-current="page"`; rodapé com link “Voltar ao início”.
 - Contraste AA nos textos e controles; estados não dependem só de cor (ícones, rótulos e atributos `aria-pressed`/`aria-expanded`/`aria-selected`).
 - `prefers-reduced-motion` desativa animações/transições.
 - A seleção e os testes automatizados continuam usando atributos estáveis (`data-testid`, `aria-label`), sem depender de pixel.
 
 ## Testes
 
-- `pnpm test:e2e` cobre os fluxos existentes e novos cenários em `e2e/usability.spec.ts`: ajuda rápida, painéis de filtro/ficha no celular, ordem etapa → 3D e ausência de rolagem horizontal.
+- `pnpm test:e2e` cobre os fluxos existentes e novos cenários em `e2e/usability.spec.ts`, `e2e/accessibility.spec.ts` e `e2e/vehicles.spec.ts`: ajuda rápida, painéis de filtro/ficha no celular, ordem etapa → 3D, ausência de rolagem horizontal, link do logo, skip link, abas por teclado, fontes com links, limpar busca e foco em diálogos.

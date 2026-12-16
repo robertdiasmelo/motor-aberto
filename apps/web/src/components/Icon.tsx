@@ -14,6 +14,7 @@ export type IconName =
   | "chevronRight"
   | "chevronDown"
   | "car"
+  | "externalLink"
   | "check"
   | "tag"
   | "eye"
@@ -79,6 +80,12 @@ const ICONS: Record<IconName, ReactNode> = {
       <path d="M5 11.2 6.7 7a2 2 0 0 1 1.9-1.3h6.8A2 2 0 0 1 17.3 7L19 11.2" />
       <path d="M3.5 11.5h17v5.2a1 1 0 0 1-1 1h-1.2a1 1 0 0 1-1-1v-1.3H6.7v1.3a1 1 0 0 1-1 1H4.5a1 1 0 0 1-1-1z" />
       <path d="M7.6 14.4h.01M16.4 14.4h.01" />
+    </>
+  ),
+  externalLink: (
+    <>
+      <path d="M14 4h6v6M20 4l-9 9" />
+      <path d="M18 13v5a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h5" />
     </>
   ),
   check: <path d="m5 12 4.5 4.5L19 7" />,
