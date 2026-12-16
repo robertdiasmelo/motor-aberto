@@ -5656,3 +5656,8 @@ a.brand:hover .brand__title span {
     color: CanvasText;
   }
 }
+
+/* Rótulos discretos para sistemas fora do foco na vista explodida */
+.viewer-label.is-muted {
+  opacity: 0.45;
+}

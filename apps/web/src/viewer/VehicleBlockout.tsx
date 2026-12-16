@@ -168,13 +168,13 @@ export default function VehicleBlockout({
   } else if (exploded) {
     if (bodySelected) {
       bodyEmissive = HIGHLIGHT;
-      bodyEmissiveIntensity = 0.1;
+      bodyEmissiveIntensity = 0.06;
     } else if (hasSelection) {
       bodyOpacity = 0.32;
     }
     if (!bodySelected && hoveredSystemId === "body") {
       bodyEmissive = HIGHLIGHT;
-      bodyEmissiveIntensity = 0.04;
+      bodyEmissiveIntensity = 0.025;
     }
   } else if (!hasSelection && hoveredSystemId === "body") {
     bodyEmissive = HIGHLIGHT;
@@ -190,16 +190,16 @@ export default function VehicleBlockout({
     wheelsOpacity = 0;
   } else if (wheelsSelected) {
     wheelsEmissive = HIGHLIGHT;
-    wheelsEmissiveIntensity = 0.22;
+    wheelsEmissiveIntensity = 0.12;
   } else if (exploded) {
     wheelsOpacity = hasSelection ? 0.35 : 1;
     if (hoveredSystemId === "wheels") {
       wheelsEmissive = HIGHLIGHT;
-      wheelsEmissiveIntensity = 0.1;
+      wheelsEmissiveIntensity = 0.06;
     }
   } else if (!hasSelection && hoveredSystemId === "wheels") {
     wheelsEmissive = HIGHLIGHT;
-    wheelsEmissiveIntensity = 0.08;
+    wheelsEmissiveIntensity = 0.05;
   }
 
   useEffect(() => {
@@ -249,7 +249,7 @@ export default function VehicleBlockout({
         if (!internalSelected || systemId !== selectedSystemId) {
           return null;
         }
-        return { opacity: 1, emissive: HIGHLIGHT, emissiveIntensity: 0.24 };
+        return { opacity: 1, emissive: HIGHLIGHT, emissiveIntensity: 0.07 };
       }
       if (exploded) {
         const selected = selectedSystemId === systemId;
@@ -365,7 +365,7 @@ export default function VehicleBlockout({
           zIndexRange={[20, 0]}
         >
           <span
-            className={`viewer-label${bodySelected ? " is-selected" : ""}${hoveredSystemId === "body" ? " is-hovered" : ""}`}
+            className={`viewer-label${bodySelected ? " is-selected" : ""}${hoveredSystemId === "body" ? " is-hovered" : ""}${exploded && hasSelection && !bodySelected && hoveredSystemId !== "body" ? " is-muted" : ""}`}
           >
             {sceneProfile.systemsById.get("body")?.name ?? "Carroceria e chassi"}
           </span>
@@ -386,7 +386,7 @@ export default function VehicleBlockout({
           zIndexRange={[20, 0]}
         >
           <span
-            className={`viewer-label${wheelsSelected ? " is-selected" : ""}${hoveredSystemId === "wheels" ? " is-hovered" : ""}`}
+            className={`viewer-label${wheelsSelected ? " is-selected" : ""}${hoveredSystemId === "wheels" ? " is-hovered" : ""}${exploded && hasSelection && !wheelsSelected && hoveredSystemId !== "wheels" ? " is-muted" : ""}`}
           >
             {sceneProfile.systemsById.get("wheels")?.name ?? "Rodas e pneus"}
           </span>
@@ -488,7 +488,7 @@ export default function VehicleBlockout({
                 zIndexRange={[20, 0]}
               >
                 <span
-                  className={`viewer-label${selected ? " is-selected" : ""}${hovered ? " is-hovered" : ""}`}
+                  className={`viewer-label${selected ? " is-selected" : ""}${hovered ? " is-hovered" : ""}${exploded && hasSelection && !selected && !hovered ? " is-muted" : ""}`}
                 >
                   {system.name}
                 </span>

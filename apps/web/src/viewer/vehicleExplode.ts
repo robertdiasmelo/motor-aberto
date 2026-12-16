@@ -33,3 +33,24 @@ export function vehicleExplodeOffset(systemId: string, explode: number): Vec3 {
   const amount = Math.max(0, Math.min(1, explode));
   return [offset[0] * amount, offset[1] * amount, offset[2] * amount];
 }
+
+export type VehicleFocusView = {
+  target: Vec3;
+  distance: number;
+};
+
+/**
+ * Enquadramento de foco por sistema (coordenadas locais do carro, antes do
+ * groundOffset da cena). Usado só no modo foco (explodir = 0).
+ */
+export const VEHICLE_FOCUS_VIEWS: Record<string, VehicleFocusView> = {
+  engine: { target: [-1.0, 0.56, 0], distance: 1.8 },
+  cooling: { target: [-1.68, 0.58, 0], distance: 1.55 },
+  lubrication: { target: [-0.98, 0.36, 0.05], distance: 1.45 },
+  fuel: { target: [0.95, 0.32, 0], distance: 2.3 },
+  ignition: { target: [-1.2, 0.78, -0.35], distance: 1.7 },
+  exhaust: { target: [0.45, 0.25, -0.3], distance: 3.2 },
+  transmission: { target: [-0.35, 0.4, 0], distance: 1.9 },
+  suspension: { target: [0.1, 0.4, 0], distance: 3.4 },
+  brakes: { target: [-0.55, 0.35, 0], distance: 2.7 },
+};

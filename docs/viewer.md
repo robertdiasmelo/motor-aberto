@@ -133,10 +133,10 @@ O E2E usa `data-testid="viewer-shell"` e atributos `data-selected-part`, `data-e
 O `VehicleBlockout` organiza o carro completo em três estados de leitura:
 
 - **Sólido** (sem sistema selecionado e `Explodir carro` em 0): carroceria fechada do GLB licenciado + detalhes próprios (faixas, placas, limpadores e lavadores), rodas no lugar e underbody visível por baixo.
-- **Foco** (um sistema selecionado, sem explodir): o sistema escolhido aparece isolado em opacidade total, com a carroceria apenas como silhueta fantasma (opacidade ~0,055, sem `depthWrite` até 1) e rodas ocultas quando o foco é interno. Hover não altera mais a cena inteira; só destaca levemente o objeto sob o cursor.
+- **Foco** (um sistema selecionado, sem explodir): o sistema escolhido aparece isolado em opacidade total, com a carroceria apenas como silhueta fantasma (opacidade ~0,055, sem `depthWrite` até 1) e rodas ocultas quando o foco é interno. A câmera enquadra automaticamente o sistema selecionado (`VEHICLE_FOCUS_VIEWS`), preservando o ângulo escolhido, e volta ao enquadramento geral ao desmarcar. Hover não altera mais a cena inteira; só destaca levemente o objeto sob o cursor.
 - **Explodido** (`Explodir carro` > 0): todos os sistemas aparecem separados em camadas, com rótulos automáticos; o corpo sobe, o assoalho fica na camada intermediária, rodas saem para os quatro cantos e os demais sistemas se distribuem em X/Y/Z sem cruzar o piso. Selecionar um sistema no modo explodido mantém o contexto e reduz a opacidade dos demais para 36%.
 
-Os deslocamentos ficam em `apps/web/src/viewer/vehicleExplode.ts` (`VEHICLE_EXPLODE_OFFSETS`), com teste unitário. As quatro rodas são separadas em grupos próprios em `prepareGolModel` (`wheelCorners`), o que permite afastá-las individualmente na vista explodida.
+Os deslocamentos e enquadramentos ficam em `apps/web/src/viewer/vehicleExplode.ts` (`VEHICLE_EXPLODE_OFFSETS` e `VEHICLE_FOCUS_VIEWS`), com testes unitários. As quatro rodas são separadas em grupos próprios em `prepareGolModel` (`wheelCorners`), o que permite afastá-las individualmente na vista explodida.
 
 ### Sistemas detalhados no underbody
 

@@ -26,7 +26,7 @@ import {
   useRef,
   useState,
 } from "react";
-import { ACESFilmicToneMapping } from "three";
+import { ACESFilmicToneMapping, Vector3 } from "three";
 import { recordDiagnostic } from "../diagnostics.js";
 import {
   applyEnginePartMaterials,
@@ -37,6 +37,7 @@ import { explodePosition, type Vec3 } from "./explode.js";
 import { getPartGeometry } from "./meshGeometry.js";
 import type { PartView } from "./partViews.js";
 import VehicleBlockout from "./VehicleBlockout.js";
+import { VEHICLE_FOCUS_VIEWS, type VehicleFocusView } from "./vehicleExplode.js";
 import type { VehicleViewerProfile } from "./vehicleProfiles.js";
 import {
   nextQualityTier,
@@ -197,10 +198,12 @@ function CameraRig({
   preset,
   sceneMode,
   controlsRef,
+  focusView,
 }: {
   preset: CameraPreset;
   sceneMode: ViewerScene;
   controlsRef: RefObject<CameraControls | null>;
+  focusView: VehicleFocusView | null;
 }) {
   const controls = controlsRef;
   const currentScene = useRef<ViewerScene | null>(null);
@@ -209,10 +212,31 @@ function CameraRig({
   const config = SCENE_CAMERAS[sceneMode];
 
   useEffect(() => {
-    const [x, y, z] = config.positions[preset];
-    const [tx, ty, tz] = config.target;
+    const [baseX, baseY, baseZ] = config.positions[preset];
+    const [baseTargetX, baseTargetY, baseTargetZ] = config.target;
     const sceneChanged = currentScene.current !== sceneMode;
     const currentControls = controlsRef.current;
+
+    let x = baseX;
+    let y = baseY;
+    let z = baseZ;
+    let tx = baseTargetX;
+    let ty = baseTargetY;
+    let tz = baseTargetZ;
+
+    if (focusView && sceneMode === "vehicle") {
+      tx = focusView.target[0];
+      ty = focusView.target[1];
+      tz = focusView.target[2];
+      const direction = new Vector3(baseX - baseTargetX, baseY - baseTargetY, baseZ - baseTargetZ);
+      if (direction.lengthSq() < 1e-6) {
+        direction.set(-0.6, 0.4, 0.7);
+      }
+      direction.normalize().multiplyScalar(focusView.distance);
+      x = tx + direction.x;
+      y = ty + direction.y;
+      z = tz + direction.z;
+    }
 
     if (sceneChanged) {
       camera.position.set(x, y, z);
@@ -221,15 +245,16 @@ function CameraRig({
       currentScene.current = sceneMode;
     }
 
-    void currentControls?.setLookAt(x, y, z, tx, ty, tz, !sceneChanged && profile.smoothCamera);
-  }, [preset, sceneMode, camera, config, profile.smoothCamera, controlsRef]);
+    const immediate = sceneChanged || !profile.smoothCamera;
+    void currentControls?.setLookAt(x, y, z, tx, ty, tz, !immediate);
+  }, [preset, sceneMode, camera, config, profile.smoothCamera, controlsRef, focusView]);
 
   return (
     <CameraControls
       ref={controls}
       makeDefault
       smoothTime={profile.smoothCamera ? 0.25 : 0}
-      minDistance={config.minDistance}
+      minDistance={focusView ? Math.min(config.minDistance, 1.2) : config.minDistance}
       maxDistance={config.maxDistance}
     />
   );
@@ -660,6 +685,24 @@ export default function EngineViewer({
     setRetryKey((current) => current + 1);
   }, [viewerProfile]);
 
+  const focusView = useMemo<VehicleFocusView | null>(() => {
+    if (sceneMode !== "vehicle" || !selectedSystemId || explode > 0.02) {
+      return null;
+    }
+    const rawFocus = VEHICLE_FOCUS_VIEWS[selectedSystemId];
+    if (!rawFocus) {
+      return null;
+    }
+    return {
+      target: [
+        rawFocus.target[0],
+        rawFocus.target[1] + viewerProfile.vehicleScene.groundOffset,
+        rawFocus.target[2],
+      ],
+      distance: rawFocus.distance,
+    };
+  }, [sceneMode, selectedSystemId, explode, viewerProfile]);
+
   const handleForceQualityTier = useCallback((tier: ViewerQualityTier) => {
     setQualityTier((current) => (current === tier ? current : tier));
   }, []);
@@ -857,6 +900,7 @@ export default function EngineViewer({
               preset={cameraPreset}
               sceneMode={sceneMode}
               controlsRef={cameraControlsRef}
+              focusView={focusView}
             />
           </ViewerQualityProvider>
         </Canvas>

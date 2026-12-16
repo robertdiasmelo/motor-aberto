@@ -14,6 +14,31 @@ test.describe("modelo Lego", () => {
     await expect(connections).toContainText("Bloco do motor");
   });
 
+  test("foco de sistema isola e enquadra a câmera no conjunto", async ({ page }) => {
+    await page.goto("/");
+    await page.getByRole("tab", { name: "Vista 3D" }).click();
+    await page.getByRole("button", { name: "Carro completo" }).click();
+    const shell = page.getByTestId("viewer-shell");
+
+    await expect
+      .poll(() => page.evaluate(() => window.__motorAberto?.getState().cameraPosition))
+      .not.toBeNull();
+    const overview = await page.evaluate(
+      () => window.__motorAberto?.getState().cameraPosition ?? null,
+    );
+
+    const cooling = page.locator('[data-testid="vehicle-system-chip"][data-system-id="cooling"]');
+    await cooling.click();
+    await expect(shell).toHaveAttribute("data-selected-system", "cooling");
+    await expect
+      .poll(() => page.evaluate(() => window.__motorAberto?.getState().cameraPosition))
+      .not.toEqual(overview);
+    await expect(page.locator(".vehicle-system-info h2")).toHaveText("Arrefecimento");
+
+    await cooling.click();
+    await expect(shell).toHaveAttribute("data-selected-system", "");
+  });
+
   test("carro completo destaca sistemas e abre o motor detalhado", async ({ page }) => {
     await page.goto("/");
     await page.getByRole("tab", { name: "Vista 3D" }).click();
