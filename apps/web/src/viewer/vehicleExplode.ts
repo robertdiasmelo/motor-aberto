@@ -45,7 +45,7 @@ export type VehicleFocusView = {
  */
 export const VEHICLE_FOCUS_VIEWS: Record<string, VehicleFocusView> = {
   engine: { target: [-1.0, 0.56, 0], distance: 1.8 },
-  cooling: { target: [-1.68, 0.58, 0], distance: 1.55 },
+  cooling: { target: [-1.55, 0.61, -0.1], distance: 2.15 },
   lubrication: { target: [-0.98, 0.36, 0.05], distance: 1.45 },
   fuel: { target: [0.95, 0.32, 0], distance: 2.3 },
   ignition: { target: [-1.2, 0.78, -0.35], distance: 1.7 },

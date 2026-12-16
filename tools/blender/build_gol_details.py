@@ -51,8 +51,8 @@ M = {
     "plate_text": material("Caracteres da placa", "#15171a", 0.02, 0.5),
     "wiper_rubber": material("Palheta do limpador", "#111214", 0.02, 0.82),
     "wiper_arm": material("Braço do limpador", "#202327", 0.45, 0.42),
-    "seat_fabric": material("Tecido dos bancos", "#57544e", 0.0, 0.9),
-    "seat_insert": material("Tecido central dos bancos", "#736c61", 0.0, 0.92),
+    "seat_fabric": material("Tecido dos bancos", "#3d3c39", 0.0, 0.92),
+    "seat_insert": material("Tecido central dos bancos", "#55514a", 0.0, 0.94),
     "interior_plastic": material("Plástico interno", "#25272a", 0.06, 0.62),
     "dash_soft": material("Painel emborrachado", "#2e3033", 0.04, 0.78),
     "steering": material("Volante", "#191b1e", 0.14, 0.55),
@@ -365,11 +365,11 @@ for side in (1, -1):
 # Retrovisor interno, quebra-sol e bandeja traseira
 box("interior-retrovisor", (-0.34, 1.305, 0.0), (0.025, 0.065, 0.19), M["interior_plastic"], 0.015)
 box("interior-retrovisor-face", (-0.322, 1.305, 0.0), (0.008, 0.052, 0.165), M["gauge_ring"], 0.006)
-for z in (-0.42, 0.28):
+for z in (-0.3, 0.3):
     box(
         "interior-quebra-sol",
-        (-0.42, 1.36, z),
-        (0.2, 0.02, 0.3),
+        (-0.36, 1.315, z),
+        (0.17, 0.016, 0.3),
         M["dash_soft"],
         0.01,
         (0.0, 0.0, 0.12),

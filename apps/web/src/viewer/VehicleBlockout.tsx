@@ -249,7 +249,7 @@ export default function VehicleBlockout({
         if (!internalSelected || systemId !== selectedSystemId) {
           return null;
         }
-        return { opacity: 1, emissive: HIGHLIGHT, emissiveIntensity: 0.07 };
+        return { opacity: 1, emissive: HIGHLIGHT, emissiveIntensity: 0.02 };
       }
       if (exploded) {
         const selected = selectedSystemId === systemId;
