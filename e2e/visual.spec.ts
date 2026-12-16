@@ -1,0 +1,35 @@
+import { expect, test } from "@playwright/test";
+
+test.describe("regressão visual", () => {
+  test.use({ serviceWorkers: "block", viewport: { width: 1280, height: 900 } });
+
+  test("catálogo inicial", async ({ page }) => {
+    await page.goto("/");
+    await expect(page.getByTestId("part-card")).toHaveCount(25);
+    await page.getByRole("button", { name: "Pular tour" }).click();
+    await expect(page.getByTestId("onboarding-tour")).toBeHidden();
+    await page.evaluate(() => document.fonts.ready);
+
+    await expect(page).toHaveScreenshot("catalog.png", {
+      animations: "disabled",
+      maxDiffPixelRatio: 0.01,
+    });
+  });
+
+  test("cena 3D do motor em câmera fixa", async ({ page }) => {
+    await page.goto("/");
+    await page.getByRole("tab", { name: "Vista 3D" }).click();
+    const viewer = page.getByTestId("viewer-canvas");
+    await expect(viewer).toBeVisible();
+    await expect
+      .poll(() => page.evaluate(() => window.__motorAberto?.getState().cameraPosition))
+      .not.toBeNull();
+    await expect(page.getByTestId("viewer-loading-overlay")).toBeHidden({ timeout: 20_000 });
+    await page.waitForTimeout(800);
+
+    await expect(viewer).toHaveScreenshot("viewer-3d.png", {
+      animations: "disabled",
+      maxDiffPixelRatio: 0.03,
+    });
+  });
+});
