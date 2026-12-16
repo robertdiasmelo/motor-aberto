@@ -5145,3 +5145,120 @@ a.brand:hover .brand__title span {
     transition: none;
   }
 }
+
+/* ==========================================================================
+   Sobre, privacidade e créditos no app
+   ========================================================================== */
+
+.footer__links {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 2px 16px;
+}
+
+.footer__button {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: var(--accent-2);
+  font: inherit;
+  font-weight: 600;
+  text-decoration: underline;
+  text-decoration-color: rgba(240, 179, 90, 0.45);
+  text-underline-offset: 2px;
+  cursor: pointer;
+}
+
+.footer__button:hover {
+  color: var(--text);
+  text-decoration-color: currentColor;
+}
+
+.help-sheet.info-sheet {
+  width: min(620px, calc(100vw - 32px));
+}
+
+.info-sheet__body {
+  display: grid;
+  gap: 16px;
+  margin-top: 18px;
+}
+
+.info-sheet__lead {
+  margin: 0;
+  color: var(--text);
+  font-size: 14px;
+  line-height: 1.6;
+}
+
+.info-sheet__section {
+  display: grid;
+  gap: 6px;
+}
+
+.info-sheet__section h3 {
+  margin: 0;
+  color: var(--accent-2);
+  font-family: var(--font-mono);
+  font-size: 10.5px;
+  font-weight: 600;
+  letter-spacing: 0.09em;
+  text-transform: uppercase;
+}
+
+.info-sheet__section p,
+.info-sheet__section li {
+  color: #cfc8bc;
+  font-size: 13px;
+  line-height: 1.6;
+}
+
+.info-sheet__section p {
+  margin: 0;
+}
+
+.info-sheet__section ul {
+  display: grid;
+  gap: 4px;
+  margin: 0;
+  padding-left: 18px;
+}
+
+.info-sheet__section code {
+  color: var(--accent-2);
+  font-family: var(--font-mono);
+  font-size: 12px;
+}
+
+.info-sheet__updated {
+  margin: 0;
+  color: var(--muted);
+  font-family: var(--font-mono);
+  font-size: 10px;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.info-link {
+  color: var(--accent-2);
+  font-weight: 600;
+  text-decoration: underline;
+  text-decoration-color: rgba(240, 179, 90, 0.45);
+  text-underline-offset: 2px;
+  overflow-wrap: anywhere;
+}
+
+.info-link:hover {
+  color: var(--text);
+  text-decoration-color: currentColor;
+}
+
+@media (max-width: 860px) {
+  .help-sheet.info-sheet {
+    width: 100%;
+  }
+}

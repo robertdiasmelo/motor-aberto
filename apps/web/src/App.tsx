@@ -6,6 +6,7 @@ import type {
 } from "react";
 import { useEffect, useMemo, useRef, useState } from "react";
 import { Icon, type IconName } from "./components/Icon";
+import { InfoSheet, type InfoTopic } from "./components/InfoSheet";
 import { useFocusTrap } from "./components/useFocusTrap";
 import { type ActiveVehicleOption, VehicleSheet } from "./components/VehicleSheet";
 import {
@@ -608,6 +609,7 @@ function initialVehicleId(): string {
 export default function App() {
   const [vehicleId, setVehicleId] = useState(initialVehicleId);
   const [vehicleSheetOpen, setVehicleSheetOpen] = useState(false);
+  const [infoTopic, setInfoTopic] = useState<InfoTopic | null>(null);
   const [selectedAssemblyId, setSelectedAssemblyId] = useState<string | null>(null);
   const [selectedPartId, setSelectedPartId] = useState<string | null>(null);
   const [query, setQuery] = useState("");
@@ -730,6 +732,8 @@ export default function App() {
 
       if (vehicleSheetOpen) {
         setVehicleSheetOpen(false);
+      } else if (infoTopic) {
+        setInfoTopic(null);
       } else if (helpOpen) {
         setHelpOpen(false);
       } else if (filtersOpen) {
@@ -742,7 +746,7 @@ export default function App() {
 
     window.addEventListener("keydown", handleKeyDown);
     return () => window.removeEventListener("keydown", handleKeyDown);
-  }, [vehicleSheetOpen, helpOpen, filtersOpen, detailSheetOpen]);
+  }, [vehicleSheetOpen, infoTopic, helpOpen, filtersOpen, detailSheetOpen]);
 
   const activeAssemblyIds = useMemo(() => {
     if (!selectedAssemblyId) {
@@ -1433,9 +1437,20 @@ export default function App() {
       <footer className="footer">
         <span>Motor Aberto · projeto educacional independente, sem vínculo com as montadoras.</span>
         <span>Conteúdo baseado em manuais · não substitui o manual do fabricante.</span>
-        <a className="footer__link" href={homeHref} onClick={handleHomeClick}>
-          Voltar ao início
-        </a>
+        <nav className="footer__links" aria-label="Informações do projeto">
+          <button type="button" className="footer__button" onClick={() => setInfoTopic("about")}>
+            Sobre
+          </button>
+          <button type="button" className="footer__button" onClick={() => setInfoTopic("privacy")}>
+            Privacidade
+          </button>
+          <button type="button" className="footer__button" onClick={() => setInfoTopic("credits")}>
+            Créditos e licenças
+          </button>
+          <a className="footer__link" href={homeHref} onClick={handleHomeClick}>
+            Voltar ao início
+          </a>
+        </nav>
       </footer>
 
       {vehicleSheetOpen ? (
@@ -1448,6 +1463,7 @@ export default function App() {
         />
       ) : null}
       {helpOpen ? <HelpSheet onClose={() => setHelpOpen(false)} /> : null}
+      {infoTopic ? <InfoSheet topic={infoTopic} onClose={() => setInfoTopic(null)} /> : null}
     </>
   );
 }
