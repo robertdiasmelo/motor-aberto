@@ -405,7 +405,7 @@ export default function EngineViewer({
           performance={{ min: 0.5 }}
           onCreated={({ gl }) => {
             gl.toneMapping = ACESFilmicToneMapping;
-            gl.toneMappingExposure = 1.12;
+            gl.toneMappingExposure = 1.06;
           }}
           onPointerMissed={() => {
             if (sceneMode === "vehicle") {
@@ -418,15 +418,27 @@ export default function EngineViewer({
           <color attach="background" args={["#0b0c0e"]} />
           <fog attach="fog" args={["#0b0c0e", cameraConfig.fogNear, cameraConfig.fogFar]} />
 
-          <ambientLight intensity={0.26} />
-          <hemisphereLight args={["#eef2f7", "#151516", 0.55]} />
-          <directionalLight position={[4.5, 6, 3.5]} intensity={2.8} color="#fff8ef" />
-          <directionalLight position={[-4, 2.5, -4]} intensity={1.1} color="#f3c58c" />
-          <directionalLight position={[0, 4, -5]} intensity={0.85} color="#7ea8ff" />
+          <ambientLight intensity={0.22} />
+          <hemisphereLight args={["#eef2f7", "#151516", 0.5]} />
+          <directionalLight
+            position={[4.5, 6, 3.5]}
+            intensity={sceneMode === "system" ? 1.85 : 2.8}
+            color="#fff8ef"
+          />
+          <directionalLight
+            position={[-4, 2.5, -4]}
+            intensity={sceneMode === "system" ? 0.7 : 1.1}
+            color="#f3c58c"
+          />
+          <directionalLight
+            position={[0, 4, -5]}
+            intensity={sceneMode === "system" ? 0.5 : 0.85}
+            color="#7ea8ff"
+          />
           {sceneMode === "system" ? (
             <>
-              <directionalLight position={[-2.4, 2.6, 5.2]} intensity={2.6} color="#fff6ee" />
-              <directionalLight position={[1.5, -2.4, 3]} intensity={0.9} color="#c7d4ff" />
+              <directionalLight position={[-2.4, 2.6, 5.2]} intensity={1.55} color="#fff6ee" />
+              <directionalLight position={[1.5, -2.4, 3]} intensity={0.55} color="#c7d4ff" />
             </>
           ) : (
             <>

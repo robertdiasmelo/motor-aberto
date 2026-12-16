@@ -1,4 +1,4 @@
-import type { Group, Material, Mesh, Object3D } from "three";
+import type { Group, Material, Mesh, MeshStandardMaterial, Object3D } from "three";
 import { AP1600_MODEL_URL, PART_MODEL_BY_ID } from "./partModels.js";
 
 export { AP1600_MODEL_URL };
@@ -53,6 +53,9 @@ export function prepareEngineModel(source: Object3D): Map<string, EnginePartMode
         return;
       }
 
+      mesh.castShadow = true;
+      mesh.receiveShadow = true;
+
       const sourceMaterial = Array.isArray(mesh.material) ? mesh.material[0] : mesh.material;
       if (!sourceMaterial) {
         return;
@@ -62,10 +65,12 @@ export function prepareEngineModel(source: Object3D): Map<string, EnginePartMode
       if (!clone) {
         clone = sourceMaterial.clone();
         clone.name = `${sourceMaterial.name || "material"}-${partId}`;
-        const standard = clone as Material & { envMapIntensity?: number };
-        if (standard.envMapIntensity !== undefined) {
-          standard.envMapIntensity = 1.85;
-        }
+        const standard = clone as MeshStandardMaterial;
+        // Acabamento técnico: menos brilho, mais matéria e contraste de forma.
+        standard.metalness = Math.min(0.5, standard.metalness * 0.7);
+        standard.roughness = Math.min(0.84, Math.max(0.46, standard.roughness + 0.06));
+        standard.envMapIntensity = 0.78;
+        standard.flatShading = false;
         materialClones.set(sourceMaterial, clone);
         materials.push(clone);
       }

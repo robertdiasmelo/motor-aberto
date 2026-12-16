@@ -9,7 +9,7 @@
 
 ## `ap1600.glb` (2,4 MB, ~627 mil triângulos; manifesto em `apps/web/src/viewer/ap1600-manifest.json`)
 
-Gerados pelo script próprio [`tools/blender/build_ap1600.py`](../../../tools/blender/build_ap1600.py) (Blender 4.3 headless), com 25 nós nomeados pelo `partId`, materiais PBR e compressão Meshopt. Inclui bloco com nervuras/fundidos/plugues, cabeçote 8V com flanges, prisioneiros e velas completas, tampa de válvulas com inscrição “AP 1600” em relevo, corpo de borboleta CFI com TPS/regulador/atuador/mangueiras, coletores com flanges e prisioneiros, correia e polias com furações, filtro com frisos, bomba d’água com cubo/parafusos, virabrequim/pistões/bielas com detalhes usinados e volante com pista de atrito. O conteúdo é original do Motor Aberto (CC BY-SA 4.0). Para regenerar:
+Gerados pelo script próprio [`tools/blender/build_ap1600.py`](../../../tools/blender/build_ap1600.py) (Blender 4.3 headless), com 25 nós nomeados pelo `partId`, materiais PBR e compressão Meshopt. Inclui bloco com nervuras/fundidos/plugues, cabeçote 8V com flanges, prisioneiros e velas completas, tampa de válvulas com inscrição “AP 1600” em relevo, corpo de borboleta CFI com TPS/regulador/atuador/mangueiras, coletores com flanges e prisioneiros, correia e polias com furações, filtro com frisos, bomba d’água com cubo/parafusos, virabrequim/pistões/bielas com detalhes usinados e volante com pista de atrito. Acabamento em estilo técnico: materiais foscos/satinados (menor metalness/brilho), e paleta PBR própria com acabamento técnico aplicado em `engineModel.ts`. O conteúdo é original do Motor Aberto (CC BY-SA 4.0). Para regenerar:
 
 ```bash
 blender --background --factory-startup --python tools/blender/build_ap1600.py
