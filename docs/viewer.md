@@ -147,3 +147,9 @@ Além de assoalho, escape, tanque/linhas, transmissão, suspensão e freios, o `
 - **Ignição e elétrica** (`system.ignition`): bateria com bandeja, terminais, abraçadeiras, fixador e cabos, bobina, distribuidor com tampa/torres/vacuum advance, quatro velas com cabos vermelhos, caixa de fusíveis com parafusos e chicote, malha de terra.
 
 O `gol-details.glb` ganhou limpadores de para-brisa (palhetas, braços e pivôs) e lavadores no capô. Os GLBs são gerados por `tools/blender/build_underbody.py` e `tools/blender/build_gol_details.py` e comprimidos com `gltfpack -cc -kn -km -ke` (Meshopt).
+
+### Vidros, interior e acabamentos externos
+
+O `prepareGolModel` identifica a malha grande de material `Black` do GLB licenciado como o conjunto de vidros e a substitui por um `MeshPhysicalMaterial` de vidro fumê translúcido (opacidade base 0,32, `depthWrite: false`, clearcoat). `applyGolMaterialState` multiplica a opacidade da carroceria pela `baseOpacity` de cada material, então o vidro continua translúcido no modo sólido e desaparece junto com a carroceria fantasma no modo foco.
+
+O `gol-details.glb` (próprio, CC BY-SA) complementa o interior visível pelos vidros: carpete, painel com mostradores e difusores, console central, volante com cubo/raios/coluna, bancos dianteiros e traseiro com tecido e insertos, apoios de cabeça, alavanca de câmbio, freio de mão, forrações/descansos de porta, retrovisores e bandeja traseira — além de faixas laterais, placas, limpadores e lavadores.

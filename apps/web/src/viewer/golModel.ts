@@ -3,6 +3,7 @@ import {
   BufferAttribute,
   BufferGeometry,
   Color,
+  DoubleSide,
   Group,
   Matrix4,
   Mesh,
@@ -134,6 +135,26 @@ function createBodyPaint(): MeshPhysicalMaterial {
   });
 }
 
+const GLASS_OPACITY = 0.32;
+
+function createGlassMaterial(): MeshPhysicalMaterial {
+  const glass = new MeshPhysicalMaterial({
+    name: "Vidros — vidro fumê",
+    color: "#5d6c76",
+    metalness: 0,
+    roughness: 0.06,
+    clearcoat: 1,
+    clearcoatRoughness: 0.04,
+    envMapIntensity: 1.35,
+    transparent: true,
+    opacity: GLASS_OPACITY,
+    depthWrite: false,
+    side: DoubleSide,
+  });
+  glass.userData.baseOpacity = GLASS_OPACITY;
+  return glass;
+}
+
 function createRimMaterial(): MeshStandardMaterial {
   return new MeshStandardMaterial({
     name: "Rodas — preto metálico",
@@ -196,6 +217,7 @@ export function prepareGolModel(source: Object3D): GolModelParts {
 
   const paint = createBodyPaint();
   const rim = createRimMaterial();
+  const glass = createGlassMaterial();
   const wheelBox = new Box3();
   const wheelCenter = new Vector3();
   const wheelSize = new Vector3();
@@ -209,11 +231,21 @@ export function prepareGolModel(source: Object3D): GolModelParts {
     const wheel = isWheelMesh(mesh, wheelCenter, wheelSize);
     const material = Array.isArray(mesh.material) ? mesh.material[0] : mesh.material;
     const materialName = material?.name ?? "";
-    if (!wheel && materialName === "Black") {
+    // O GLB original usa "Black" para vidros e peças internas; a malha
+    // grande ao longo de todo o carro é o conjunto de vidros, que vira vidro
+    // fumê translúcido para revelar o interior.
+    const isGlass = !wheel && materialName === "Black" && wheelSize.x > 2.5;
+
+    if (!wheel && materialName === "Black" && !isGlass) {
       openBlackUnderside(mesh, mesh.matrix.clone());
     }
 
-    if (wheel && materialName === "Metallic") {
+    if (isGlass) {
+      mesh.material = glass;
+      mesh.castShadow = false;
+      mesh.receiveShadow = false;
+      mesh.renderOrder = 2;
+    } else if (wheel && materialName === "Metallic") {
       mesh.material = rim;
     } else if (wheel && materialName === "material_0" && material) {
       const badge = material.clone() as MeshStandardMaterial;
@@ -227,8 +259,10 @@ export function prepareGolModel(source: Object3D): GolModelParts {
     }
 
     mesh.userData.systemId = wheel ? "wheels" : "body";
-    mesh.castShadow = true;
-    mesh.receiveShadow = true;
+    if (!isGlass) {
+      mesh.castShadow = true;
+      mesh.receiveShadow = true;
+    }
     (wheel ? wheels : body).add(mesh);
     if (wheel) {
       wheelMeshes.push(mesh);
@@ -325,14 +359,16 @@ export function applyGolMaterialState(
 
     const materials = Array.isArray(object.material) ? object.material : [object.material];
     for (const material of materials) {
-      const nextTransparent = opacity < 1;
-      const nextDepthWrite = opacity > 0.5;
+      const baseOpacity = Number(material.userData.baseOpacity ?? 1);
+      const nextOpacity = opacity * baseOpacity;
+      const nextTransparent = nextOpacity < 1;
+      const nextDepthWrite = opacity > 0.5 && baseOpacity >= 1;
       if (material.transparent !== nextTransparent || material.depthWrite !== nextDepthWrite) {
         material.transparent = nextTransparent;
         material.depthWrite = nextDepthWrite;
         material.needsUpdate = true;
       }
-      material.opacity = opacity;
+      material.opacity = nextOpacity;
 
       if ("emissive" in material) {
         const standard = material as MeshStandardMaterial;

@@ -51,6 +51,14 @@ M = {
     "plate_text": material("Caracteres da placa", "#15171a", 0.02, 0.5),
     "wiper_rubber": material("Palheta do limpador", "#111214", 0.02, 0.82),
     "wiper_arm": material("Braço do limpador", "#202327", 0.45, 0.42),
+    "seat_fabric": material("Tecido dos bancos", "#57544e", 0.0, 0.9),
+    "seat_insert": material("Tecido central dos bancos", "#736c61", 0.0, 0.92),
+    "interior_plastic": material("Plástico interno", "#25272a", 0.06, 0.62),
+    "dash_soft": material("Painel emborrachado", "#2e3033", 0.04, 0.78),
+    "steering": material("Volante", "#191b1e", 0.14, 0.55),
+    "gauge_face": material("Mostradores", "#0c0e10", 0.1, 0.3),
+    "gauge_ring": material("Aros dos mostradores", "#9aa2aa", 0.8, 0.25),
+    "carpet": material("Carpete interno", "#242629", 0.0, 0.95),
 }
 
 
@@ -158,20 +166,33 @@ text3d(
     (0.0, math.pi / 2, 0.0),
 )
 
-# Limpadores de para-brisa (palhetas e braços) e lavador no capô.
-# O para-brisa vai de (-0,95, 0,95) a (-0,32, 1,38) no referencial normalizado;
-# o ângulo da inclinação em relação ao plano X-Y é ~0,599 rad.
-GLASS_ANGLE = 0.599
-GLASS_NORMAL = (-math.sin(GLASS_ANGLE), math.cos(GLASS_ANGLE), 0.0)
-
-
-def glass_point(x: float, z: float, offset: float = 0.0) -> tuple[float, float, float]:
-    y = 0.95 + (x + 0.95) * math.tan(GLASS_ANGLE)
-    return (
-        x + GLASS_NORMAL[0] * offset,
-        y + GLASS_NORMAL[1] * offset,
-        z,
+def cyl_detail(name, center, radius, depth, mat, axis="Y", vertices=32, bevel=0.004):
+    direction = {"X": Vector((1, 0, 0)), "Y": Vector((0, 1, 0)), "Z": Vector((0, 0, 1))}[axis]
+    rot = Vector((0, 0, 1)).rotation_difference(direction).to_euler()
+    bpy.ops.mesh.primitive_cylinder_add(
+        vertices=vertices,
+        radius=radius,
+        depth=depth,
+        location=Vector(center),
+        rotation=rot,
     )
+    obj = bpy.context.object
+    obj.name = name
+    return finish(obj, mat, bevel)
+
+
+def torus_detail(name, center, major, minor, mat, rotation=(0.0, 0.0, 0.0)):
+    bpy.ops.mesh.primitive_torus_add(
+        major_segments=40,
+        minor_segments=10,
+        location=Vector(center),
+        rotation=rotation,
+        major_radius=major,
+        minor_radius=minor,
+    )
+    obj = bpy.context.object
+    obj.name = name
+    return finish(obj, mat, 0)
 
 
 def rod_detail(name, a, b, radius, mat):
@@ -188,6 +209,190 @@ def rod_detail(name, a, b, radius, mat):
     obj.name = name
     obj.rotation_euler = Vector((0, 0, 1)).rotation_difference(direction.normalized()).to_euler()
     return finish(obj, mat, 0)
+
+
+# Interior visível pelos vidros: painel, volante, bancos, console e forrações.
+# Coordenadas normalizadas (frente -X, altura Y, largura Z); motorista em +Z.
+box("interior-carpete", (0.3, 0.335, 0.0), (2.15, 0.018, 1.18), M["carpet"], 0.004)
+# Painel e console central
+box("interior-painel", (-0.61, 0.84, 0.0), (0.25, 0.23, 1.24), M["dash_soft"], 0.035)
+box("interior-painel-superior", (-0.6, 0.958, 0.0), (0.22, 0.035, 1.22), M["dash_soft"], 0.016)
+box("interior-painel-inferior", (-0.52, 0.64, 0.0), (0.12, 0.24, 1.2), M["interior_plastic"], 0.02)
+box("interior-console-central", (-0.22, 0.52, 0.0), (0.7, 0.21, 0.24), M["interior_plastic"], 0.03)
+box("interior-console-tampa", (-0.2, 0.625, 0.0), (0.58, 0.018, 0.2), M["dash_soft"], 0.012)
+box("interior-cluster-capa", (-0.49, 0.975, 0.34), (0.17, 0.11, 0.34), M["dash_soft"], 0.035)
+box("interior-cluster-mostradores", (-0.4, 0.975, 0.34), (0.014, 0.082, 0.27), M["gauge_face"], 0.02)
+for dz in (-0.065, 0.07):
+    torus_detail(
+        "interior-cluster-aro",
+        (-0.392, 0.975, 0.34 + dz),
+        0.045,
+        0.0045,
+        M["gauge_ring"],
+        (0.0, math.pi / 2, 0.0),
+    )
+box("interior-difusor-ar-central", (-0.485, 0.88, 0.0), (0.018, 0.055, 0.16), M["gauge_face"], 0.006)
+box("interior-difusor-ar-lado", (-0.485, 0.88, -0.52), (0.018, 0.055, 0.15), M["gauge_face"], 0.006)
+# Volante (motorista em +Z) inclinado, com cubo e raios
+STEER_CENTER = (-0.34, 0.925, 0.35)
+STEER_TILT = -0.22
+torus_detail(
+    "interior-volante-aro",
+    STEER_CENTER,
+    0.175,
+    0.019,
+    M["steering"],
+    (0.0, math.pi / 2, STEER_TILT),
+)
+cyl_detail("interior-volante-cubo", STEER_CENTER, 0.048, 0.055, M["steering"], "X", 32, 0.008)
+for dz, dy in ((0.0, 0.13), (0.085, -0.095), (-0.085, -0.095)):
+    box(
+        "interior-volante-raio",
+        (STEER_CENTER[0] - 0.01, STEER_CENTER[1] + dy * 0.55, STEER_CENTER[2] + dz * 0.55),
+        (0.032, 0.028, 0.032 if abs(dz) < 0.01 else 0.15),
+        M["steering"],
+        0.008,
+        (0.0, 0.0, 0.0 if abs(dz) < 0.01 else (0.72 if dz > 0 else -0.72)),
+    )
+rod_detail(
+    "interior-coluna-direcao",
+    (-0.57, 0.82, 0.35),
+    (STEER_CENTER[0] - 0.03, STEER_CENTER[1] - 0.01, STEER_CENTER[2]),
+    0.024,
+    M["interior_plastic"],
+)
+rod_detail(
+    "interior-alavanca-seta",
+    (-0.5, 0.88, 0.37),
+    (-0.43, 0.94, 0.42),
+    0.008,
+    M["steering"],
+)
+# Bancos dianteiros esportivos simples (motorista +Z, passageiro -Z)
+for side in (1, -1):
+    z = side * 0.34
+    box(f"interior-banco-dianteiro-{side}-trilho", (0.02, 0.405, z), (0.5, 0.035, 0.34), M["interior_plastic"], 0.012)
+    box(f"interior-banco-dianteiro-{side}-assento", (0.04, 0.515, z), (0.5, 0.16, 0.43), M["seat_fabric"], 0.05)
+    box(f"interior-banco-dianteiro-{side}-assento-centro", (0.04, 0.598, z), (0.33, 0.014, 0.24), M["seat_insert"], 0.006)
+    for dz in (-0.2, 0.2):
+        box(
+            f"interior-banco-dianteiro-{side}-lateral-assento",
+            (0.04, 0.565, z + dz),
+            (0.46, 0.07, 0.045),
+            M["seat_fabric"],
+            0.018,
+        )
+    box(
+        f"interior-banco-dianteiro-{side}-encosto",
+        (0.24, 0.85, z),
+        (0.135, 0.58, 0.43),
+        M["seat_fabric"],
+        0.045,
+        (0.0, 0.165, 0.0),
+    )
+    box(
+        f"interior-banco-dianteiro-{side}-encosto-centro",
+        (0.17, 0.86, z),
+        (0.018, 0.35, 0.24),
+        M["seat_insert"],
+        0.006,
+        (0.0, 0.165, 0.0),
+    )
+    box(
+        f"interior-banco-dianteiro-{side}-headrest",
+        (0.325, 1.205, z),
+        (0.11, 0.21, 0.24),
+        M["seat_fabric"],
+        0.04,
+        (0.0, 0.165, 0.0),
+    )
+    for dz in (-0.19, 0.19):
+        box(
+            f"interior-banco-dianteiro-{side}-lateral-encosto",
+            (0.245, 0.85, z + dz),
+            (0.14, 0.48, 0.04),
+            M["seat_fabric"],
+            0.016,
+            (0.0, 0.165, 0.0),
+        )
+# Banco traseiro (assento e encosto)
+box("interior-banco-traseiro-assento", (0.86, 0.525, 0.0), (0.47, 0.16, 1.08), M["seat_fabric"], 0.045)
+box("interior-banco-traseiro-centro", (0.86, 0.608, 0.0), (0.34, 0.014, 0.78), M["seat_insert"], 0.006)
+box(
+    "interior-banco-traseiro-encosto",
+    (1.11, 0.86, 0.0),
+    (0.135, 0.55, 1.06),
+    M["seat_fabric"],
+    0.04,
+    (0.0, 0.16, 0.0),
+)
+for z in (-0.32, 0.32):
+    box(
+        f"interior-banco-traseiro-headrest-{z}",
+        (1.19, 1.19, z),
+        (0.1, 0.19, 0.24),
+        M["seat_fabric"],
+        0.035,
+        (0.0, 0.16, 0.0),
+    )
+# Console: alavanca de câmbio, freio de mão e botões
+rod_detail("interior-alavanca-cambio", (-0.06, 0.62, 0.02), (-0.14, 0.80, 0.02), 0.009, M["interior_plastic"])
+box("interior-manopla-cambio", (-0.14, 0.805, 0.02), (0.055, 0.05, 0.05), M["steering"], 0.02)
+rod_detail("interior-freio-mao", (0.28, 0.62, 0.08), (0.08, 0.66, 0.06), 0.011, M["interior_plastic"])
+# Forrações de porta, descansa-braço e maçanetas internas
+for side in (1, -1):
+    box(
+        f"interior-forracao-porta-{side}",
+        (0.18, 0.76, side * 0.655),
+        (1.1, 0.28, 0.035),
+        M["dash_soft"],
+        0.025,
+    )
+    box(
+        f"interior-descansa-braco-{side}",
+        (0.1, 0.685, side * 0.625),
+        (0.4, 0.055, 0.075),
+        M["interior_plastic"],
+        0.018,
+    )
+    box(
+        f"interior-maçaneta-{side}",
+        (-0.15, 0.84, side * 0.63),
+        (0.12, 0.025, 0.022),
+        M["gauge_ring"],
+        0.008,
+    )
+# Retrovisor interno, quebra-sol e bandeja traseira
+box("interior-retrovisor", (-0.34, 1.305, 0.0), (0.025, 0.065, 0.19), M["interior_plastic"], 0.015)
+box("interior-retrovisor-face", (-0.322, 1.305, 0.0), (0.008, 0.052, 0.165), M["gauge_ring"], 0.006)
+for z in (-0.42, 0.28):
+    box(
+        "interior-quebra-sol",
+        (-0.42, 1.36, z),
+        (0.2, 0.02, 0.3),
+        M["dash_soft"],
+        0.01,
+        (0.0, 0.0, 0.12),
+    )
+box("interior-bandeja-traseira", (1.38, 0.973, 0.0), (0.46, 0.026, 1.16), M["carpet"], 0.012)
+
+# Limpadores de para-brisa (palhetas e braços) e lavador no capô.
+# O para-brisa vai de (-0,95, 0,95) a (-0,32, 1,38) no referencial normalizado;
+# o ângulo da inclinação em relação ao plano X-Y é ~0,599 rad.
+GLASS_ANGLE = 0.599
+GLASS_NORMAL = (-math.sin(GLASS_ANGLE), math.cos(GLASS_ANGLE), 0.0)
+
+
+def glass_point(x: float, z: float, offset: float = 0.0) -> tuple[float, float, float]:
+    y = 0.95 + (x + 0.95) * math.tan(GLASS_ANGLE)
+    return (
+        x + GLASS_NORMAL[0] * offset,
+        y + GLASS_NORMAL[1] * offset,
+        z,
+    )
+
+
+
 
 
 LEFT_BLADE_CENTER = glass_point(-0.865, -0.32, 0.014)
