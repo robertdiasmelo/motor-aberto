@@ -63,6 +63,10 @@ for (const artifact of requiredArtifacts) {
 const assetFiles = existsSync(ASSETS_DIR) ? readdirSync(ASSETS_DIR) : [];
 const catalogJs = assetFiles.filter((file) => /^index-.*\.js$/.test(file));
 const viewerJs = assetFiles.filter((file) => /^EngineViewer-.*\.js$/.test(file));
+const contentJs = assetFiles.filter(
+  (file) =>
+    file.endsWith(".js") && !/^index-.*\.js$/.test(file) && !/^EngineViewer-.*\.js$/.test(file),
+);
 const cssFiles = assetFiles.filter((file) => file.endsWith(".css"));
 
 if (catalogJs.length === 0) {
@@ -82,15 +86,21 @@ const largestGlb = glbSizes.reduce((largest, entry) => Math.max(largest, entry.s
 
 const checks: BudgetCheck[] = [
   {
-    label: "JS inicial do catálogo (gzip)",
+    label: "JS inicial do shell (gzip)",
     actual: catalogJs.reduce((total, file) => total + gzipSize(join(ASSETS_DIR, file)), 0),
-    limit: 170 * KB,
+    limit: 145 * KB,
+    format: "kb",
+  },
+  {
+    label: "Chunks de conteúdo sob demanda (gzip)",
+    actual: contentJs.reduce((total, file) => total + gzipSize(join(ASSETS_DIR, file)), 0),
+    limit: 150 * KB,
     format: "kb",
   },
   {
     label: "Chunk lazy do viewer (gzip)",
     actual: viewerJs.reduce((total, file) => total + gzipSize(join(ASSETS_DIR, file)), 0),
-    limit: 470 * KB,
+    limit: 465 * KB,
     format: "kb",
   },
   {
@@ -120,6 +130,7 @@ const checks: BudgetCheck[] = [
 ];
 
 console.log("Orçamento de build e performance — Motor Aberto");
+console.log(`     Chunks de conteúdo: ${contentJs.length} (${contentJs.join(", ")})`);
 for (const check of checks) {
   const ok = check.actual <= check.limit;
   const prefix = ok ? "OK  " : "FAIL";

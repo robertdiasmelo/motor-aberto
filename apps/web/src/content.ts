@@ -35,28 +35,34 @@ type BundleDraft = {
   rawProcedures: { path: string; value: unknown }[];
 };
 
+type JsonModuleLoader = () => Promise<unknown>;
+
+type ContentPaths = {
+  sources: string[];
+  systems: string[];
+  parts: string[];
+  procedures: string[];
+};
+
+// Metadados leves de todos os veículos entram no bundle principal para o
+// seletor de coleção; fontes, sistemas, peças e procedimentos são carregados
+// sob demanda por veículo em chunks próprios.
 const vehicleModules = import.meta.glob("../../../content/vehicles/*/vehicle.json", {
   eager: true,
   import: "default",
 }) as Record<string, unknown>;
-const sourcesModules = import.meta.glob("../../../content/vehicles/*/sources.json", {
-  eager: true,
+const sourceModules = import.meta.glob("../../../content/vehicles/*/sources.json", {
   import: "default",
-}) as Record<string, unknown>;
+}) as Record<string, JsonModuleLoader>;
 const systemModules = import.meta.glob("../../../content/vehicles/*/systems/*.json", {
-  eager: true,
   import: "default",
-}) as Record<string, unknown>;
+}) as Record<string, JsonModuleLoader>;
 const partModules = import.meta.glob("../../../content/vehicles/*/parts/*.json", {
-  eager: true,
   import: "default",
-}) as Record<string, unknown>;
+}) as Record<string, JsonModuleLoader>;
 const procedureModules = import.meta.glob("../../../content/vehicles/*/procedures/*.json", {
-  eager: true,
   import: "default",
-}) as Record<string, unknown>;
-
-const draftByVehicleId = new Map<string, BundleDraft>();
+}) as Record<string, JsonModuleLoader>;
 
 function vehicleIdFromPath(path: string): string {
   const segments = path.split("/");
@@ -68,31 +74,37 @@ function vehicleIdFromPath(path: string): string {
   return id;
 }
 
-function draftFor(vehicleId: string): BundleDraft {
-  let draft = draftByVehicleId.get(vehicleId);
-  if (!draft) {
-    draft = { rawSources: [], rawSystems: [], rawParts: [], rawProcedures: [] };
-    draftByVehicleId.set(vehicleId, draft);
+const pathsByVehicleId = new Map<string, ContentPaths>();
+
+function pathsFor(vehicleId: string): ContentPaths {
+  let paths = pathsByVehicleId.get(vehicleId);
+  if (!paths) {
+    paths = { sources: [], systems: [], parts: [], procedures: [] };
+    pathsByVehicleId.set(vehicleId, paths);
   }
-  return draft;
+  return paths;
 }
 
+for (const path of Object.keys(sourceModules).sort((a, b) => a.localeCompare(b))) {
+  pathsFor(vehicleIdFromPath(path)).sources.push(path);
+}
+for (const path of Object.keys(systemModules).sort((a, b) => a.localeCompare(b))) {
+  pathsFor(vehicleIdFromPath(path)).systems.push(path);
+}
+for (const path of Object.keys(partModules).sort((a, b) => a.localeCompare(b))) {
+  pathsFor(vehicleIdFromPath(path)).parts.push(path);
+}
+for (const path of Object.keys(procedureModules).sort((a, b) => a.localeCompare(b))) {
+  pathsFor(vehicleIdFromPath(path)).procedures.push(path);
+}
+
+const vehicleRawById = new Map<string, unknown>();
 for (const [path, value] of Object.entries(vehicleModules)) {
-  draftFor(vehicleIdFromPath(path)).vehicle = value;
-}
-for (const [path, value] of Object.entries(sourcesModules)) {
-  draftFor(vehicleIdFromPath(path)).rawSources.push(value);
-}
-for (const [path, value] of Object.entries(systemModules).sort(([a], [b]) => a.localeCompare(b))) {
-  draftFor(vehicleIdFromPath(path)).rawSystems.push({ path, value });
-}
-for (const [path, value] of Object.entries(partModules).sort(([a], [b]) => a.localeCompare(b))) {
-  draftFor(vehicleIdFromPath(path)).rawParts.push({ path, value });
-}
-for (const [path, value] of Object.entries(procedureModules).sort(([a], [b]) =>
-  a.localeCompare(b),
-)) {
-  draftFor(vehicleIdFromPath(path)).rawProcedures.push({ path, value });
+  const id = vehicleIdFromPath(path);
+  if (vehicleRawById.has(id)) {
+    throw new Error(`Veículo "${id}" tem mais de um vehicle.json.`);
+  }
+  vehicleRawById.set(id, value);
 }
 
 function parseBundle(vehicleId: string, draft: BundleDraft): VehicleBundle {
@@ -124,24 +136,28 @@ function parseBundle(vehicleId: string, draft: BundleDraft): VehicleBundle {
   return { vehicle, sources, systems, parts, procedures };
 }
 
-const bundlesById = new Map<string, VehicleBundle>();
-for (const vehicleId of [...draftByVehicleId.keys()].sort((a, b) => a.localeCompare(b))) {
-  const draft = draftByVehicleId.get(vehicleId);
-  if (draft) {
-    bundlesById.set(vehicleId, parseBundle(vehicleId, draft));
-  }
-}
-
 const manifest = VehicleCatalogManifestSchema.parse(catalogJson);
 if (!manifest.featured.includes(manifest.defaultVehicleId)) {
   throw new Error("defaultVehicleId precisa estar em featured.");
 }
+
+const vehiclePreviewById = new Map<string, Vehicle>();
 for (const id of manifest.featured) {
-  if (!bundlesById.has(id)) {
+  const raw = vehicleRawById.get(id);
+  if (!raw) {
     throw new Error(`Veículo ativo "${id}" não tem conteúdo em content/vehicles/${id}.`);
   }
+  const vehicle = VehicleSchema.parse(raw);
+  if (vehicle.id !== id) {
+    throw new Error(`Veículo "${id}": id "${vehicle.id}" não corresponde à pasta de conteúdo.`);
+  }
+  const paths = pathsByVehicleId.get(id);
+  if (paths?.sources.length !== 1) {
+    throw new Error(`Veículo "${id}" precisa de exatamente um sources.json.`);
+  }
+  vehiclePreviewById.set(id, vehicle);
 }
-for (const id of bundlesById.keys()) {
+for (const id of vehicleRawById.keys()) {
   if (!manifest.featured.includes(id)) {
     throw new Error(
       `Veículo "${id}" tem conteúdo mas não está em featured no catálogo de veículos.`,
@@ -149,7 +165,7 @@ for (const id of bundlesById.keys()) {
   }
 }
 for (const planned of manifest.planned) {
-  if (bundlesById.has(planned.id)) {
+  if (vehicleRawById.has(planned.id)) {
     throw new Error(
       `Veículo planejado "${planned.id}" já tem conteúdo ativo; mova para featured e remova de planned.`,
     );
@@ -256,28 +272,96 @@ export type PartConnection = {
 };
 
 export const vehicleCatalogManifest: VehicleCatalogManifest = manifest;
-export const vehicleBundles: ReadonlyMap<string, VehicleBundle> = bundlesById;
-export const vehicleCatalogs: ReadonlyMap<string, VehicleCatalogModel> = new Map(
-  manifest.featured.map((vehicleId) => {
-    const bundle = bundlesById.get(vehicleId);
-    if (!bundle) {
-      throw new Error(`Veículo ativo "${vehicleId}" sem bundle.`);
-    }
-    return [vehicleId, buildVehicleCatalog(bundle)];
-  }),
-);
 
-/** Catálogo padrão (Gol G2) para consumidores que ainda são específicos dele. */
-export const catalog: VehicleCatalogModel = (() => {
-  const model = vehicleCatalogs.get(manifest.defaultVehicleId);
-  if (!model) {
-    throw new Error(`Veículo padrão "${manifest.defaultVehicleId}" sem catálogo.`);
+/** Metadados leves (vehicle.json) já disponíveis para o seletor de coleção. */
+export function getVehiclePreview(vehicleId: string): Vehicle | undefined {
+  return vehiclePreviewById.get(vehicleId);
+}
+
+const catalogCache = new Map<string, VehicleCatalogModel>();
+const pendingCatalogs = new Map<string, Promise<VehicleCatalogModel>>();
+
+/** Só devolve o catálogo se ele já tiver sido carregado (sem disparar rede). */
+export function getCachedVehicleCatalog(vehicleId: string): VehicleCatalogModel | undefined {
+  return catalogCache.get(vehicleId);
+}
+
+async function loadJsonModule(
+  loaders: Record<string, JsonModuleLoader>,
+  path: string,
+  vehicleId: string,
+): Promise<unknown> {
+  const loader = loaders[path];
+  if (!loader) {
+    throw new Error(`Conteúdo ausente para "${vehicleId}": ${path}`);
   }
-  return model;
-})();
+  try {
+    return await loader();
+  } catch (error) {
+    throw new Error(`Falha ao carregar "${path}" do veículo "${vehicleId}".`, { cause: error });
+  }
+}
 
-export function getVehicleCatalog(vehicleId: string): VehicleCatalogModel | undefined {
-  return vehicleCatalogs.get(vehicleId);
+async function loadVehicleBundle(vehicleId: string): Promise<VehicleBundle> {
+  if (!manifest.featured.includes(vehicleId)) {
+    throw new Error(`Veículo "${vehicleId}" não está ativo no catálogo.`);
+  }
+  const paths = pathsByVehicleId.get(vehicleId);
+  const defaultSourcePath = paths?.sources[0];
+  if (!paths || !defaultSourcePath) {
+    throw new Error(
+      `Veículo ativo "${vehicleId}" não tem conteúdo em content/vehicles/${vehicleId}.`,
+    );
+  }
+
+  const [rawSource, rawSystems, rawParts, rawProcedures] = await Promise.all([
+    loadJsonModule(sourceModules, defaultSourcePath, vehicleId),
+    Promise.all(paths.systems.map((path) => loadJsonModule(systemModules, path, vehicleId))),
+    Promise.all(paths.parts.map((path) => loadJsonModule(partModules, path, vehicleId))),
+    Promise.all(paths.procedures.map((path) => loadJsonModule(procedureModules, path, vehicleId))),
+  ]);
+
+  return parseBundle(vehicleId, {
+    vehicle: vehicleRawById.get(vehicleId),
+    rawSources: [rawSource],
+    rawSystems: paths.systems.map((path, index) => ({
+      path,
+      value: rawSystems[index],
+    })),
+    rawParts: paths.parts.map((path, index) => ({ path, value: rawParts[index] })),
+    rawProcedures: paths.procedures.map((path, index) => ({
+      path,
+      value: rawProcedures[index],
+    })),
+  });
+}
+
+/**
+ * Carrega e indexa o catálogo de um veículo sob demanda. Cada veículo ativo
+ * fica em seus próprios chunks (fontes/sistemas/peças/procedimentos); o
+ * resultado é cacheado em memória para trocas de veículo instantâneas.
+ */
+export function loadVehicleCatalog(vehicleId: string): Promise<VehicleCatalogModel> {
+  const cached = catalogCache.get(vehicleId);
+  if (cached) {
+    return Promise.resolve(cached);
+  }
+  const pending = pendingCatalogs.get(vehicleId);
+  if (pending) {
+    return pending;
+  }
+
+  const promise = loadVehicleBundle(vehicleId)
+    .then(buildVehicleCatalog)
+    .then((model) => {
+      catalogCache.set(vehicleId, model);
+      return model;
+    })
+    .finally(() => {
+      pendingCatalogs.delete(vehicleId);
+    });
+  pendingCatalogs.set(vehicleId, promise);
+  return promise;
 }
 
 export function getPartConnections(model: VehicleCatalogModel, partId: string): PartConnection[] {

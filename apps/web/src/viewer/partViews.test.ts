@@ -1,7 +1,10 @@
 import { describe, expect, it } from "vitest";
-import { catalog } from "../content";
+import { loadVehicleCatalog } from "../content";
+
 import { explodePosition } from "./explode";
 import { PART_VIEWS } from "./partViews";
+
+const catalog = await loadVehicleCatalog("gol-1995-cli-16");
 
 describe("partViews", () => {
   it("mapeia exatamente as 25 peças do catálogo", () => {

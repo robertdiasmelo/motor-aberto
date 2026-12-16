@@ -5,7 +5,9 @@ import {
   VehicleSchema,
 } from "@motor-aberto/schema";
 import { describe, expect, it } from "vitest";
-import { buildVehicleCatalog, catalog, getPartConnections } from "./content";
+import { buildVehicleCatalog, getPartConnections, loadVehicleCatalog } from "./content";
+
+const catalog = await loadVehicleCatalog("gol-1995-cli-16");
 
 describe("modelo Lego do motor", () => {
   it("expõe ocorrências com quantidade e relações por peça", () => {

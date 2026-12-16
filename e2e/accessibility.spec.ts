@@ -25,6 +25,7 @@ test.describe("acessibilidade", () => {
 
   test("link de pular leva o foco para o conteúdo principal", async ({ page }) => {
     await page.goto("/");
+    await expect(page.getByTestId("part-card")).toHaveCount(25);
 
     await page.keyboard.press("Tab");
     const skip = page.getByRole("link", { name: "Pular para o conteúdo" });

@@ -1,6 +1,9 @@
 import { describe, expect, it } from "vitest";
-import { catalog } from "../content";
+import { loadVehicleCatalog } from "../content";
+
 import { buildPartsList, partsListToCsv, partsListToText } from "./partsList";
+
+const catalog = await loadVehicleCatalog("gol-1995-cli-16");
 
 const procedure = catalog.procedures[0];
 

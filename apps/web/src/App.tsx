@@ -13,12 +13,13 @@ import { useFocusTrap } from "./components/useFocusTrap";
 import { type ActiveVehicleOption, VehicleSheet } from "./components/VehicleSheet";
 import {
   collectDescendantIds,
+  getCachedVehicleCatalog,
   getPartConnections,
-  getVehicleCatalog,
+  getVehiclePreview,
+  loadVehicleCatalog,
   type PartConnection,
   type VehicleCatalogModel,
   vehicleCatalogManifest,
-  vehicleCatalogs,
 } from "./content";
 import ProceduresView from "./procedures/ProceduresView";
 import QuizView from "./quiz/QuizView";
@@ -556,10 +557,8 @@ function HelpSheet({ onClose }: { onClose: () => void }) {
 const DEFAULT_VEHICLE_ID = vehicleCatalogManifest.defaultVehicleId;
 const ACTIVE_VEHICLE_IDS = vehicleCatalogManifest.featured;
 const ACTIVE_VEHICLE_OPTIONS: ActiveVehicleOption[] = ACTIVE_VEHICLE_IDS.flatMap((id) => {
-  const model = vehicleCatalogs.get(id);
-  return model
-    ? [{ id, vehicle: model.vehicle, hasViewer: getVehicleViewerProfile(id) !== undefined }]
-    : [];
+  const vehicle = getVehiclePreview(id);
+  return vehicle ? [{ id, vehicle, hasViewer: getVehicleViewerProfile(id) !== undefined }] : [];
 });
 
 function initialVehicleId(): string {
@@ -569,8 +568,13 @@ function initialVehicleId(): string {
   return resolveVehicleId(window.location.search, ACTIVE_VEHICLE_IDS, DEFAULT_VEHICLE_ID);
 }
 
-export default function App() {
-  const [vehicleId, setVehicleId] = useState(initialVehicleId);
+function VehicleWorkspace({
+  catalog,
+  onSelectVehicle,
+}: {
+  catalog: VehicleCatalogModel;
+  onSelectVehicle: (vehicleId: string) => void;
+}) {
   const [vehicleSheetOpen, setVehicleSheetOpen] = useState(false);
   const [infoTopic, setInfoTopic] = useState<InfoTopic | null>(null);
   const [selectedAssemblyId, setSelectedAssemblyId] = useState<string | null>(null);
@@ -588,22 +592,9 @@ export default function App() {
   const [viewerScene, setViewerScene] = useState<ViewerScene>("system");
   const [selectedSystemId, setSelectedSystemId] = useState<string | null>(null);
 
-  const catalog =
-    getVehicleCatalog(vehicleId) ??
-    (vehicleCatalogs.get(DEFAULT_VEHICLE_ID) as VehicleCatalogModel);
   const viewerProfile = getVehicleViewerProfile(catalog.vehicle.id);
   const homeSearch = buildVehicleSearch("", catalog.vehicle.id, DEFAULT_VEHICLE_ID);
   const homeHref = homeSearch ? `/${homeSearch}` : "/";
-
-  useEffect(() => {
-    const handlePopState = () => {
-      setVehicleId(
-        resolveVehicleId(window.location.search, ACTIVE_VEHICLE_IDS, DEFAULT_VEHICLE_ID),
-      );
-    };
-    window.addEventListener("popstate", handlePopState);
-    return () => window.removeEventListener("popstate", handlePopState);
-  }, []);
 
   const goHome = () => {
     setViewMode("catalog");
@@ -652,34 +643,10 @@ export default function App() {
 
   const switchVehicle = (nextVehicleId: string) => {
     setVehicleSheetOpen(false);
-    if (nextVehicleId === catalog.vehicle.id || !getVehicleCatalog(nextVehicleId)) {
+    if (nextVehicleId === catalog.vehicle.id || !ACTIVE_VEHICLE_IDS.includes(nextVehicleId)) {
       return;
     }
-
-    const nextSearch = buildVehicleSearch(
-      window.location.search,
-      nextVehicleId,
-      DEFAULT_VEHICLE_ID,
-    );
-    window.history.pushState(
-      {},
-      "",
-      `${window.location.pathname}${nextSearch}${window.location.hash}`,
-    );
-    setVehicleId(nextVehicleId);
-    setSelectedAssemblyId(null);
-    setSelectedPartId(null);
-    setQuery("");
-    setViewMode("catalog");
-    setExplode(0);
-    setShowLabels(false);
-    setTransparent(false);
-    setCameraPreset("threeQuarter");
-    setViewerScene("system");
-    setSelectedSystemId(null);
-    setProcedurePlayerActive(false);
-    setDetailSheetOpen(false);
-    setFiltersOpen(false);
+    onSelectVehicle(nextVehicleId);
   };
 
   const closeDetails = () => {
@@ -1438,5 +1405,116 @@ export default function App() {
       {helpOpen ? <HelpSheet onClose={() => setHelpOpen(false)} /> : null}
       {infoTopic ? <InfoSheet topic={infoTopic} onClose={() => setInfoTopic(null)} /> : null}
     </>
+  );
+}
+
+export default function App() {
+  const [vehicleId, setVehicleId] = useState(initialVehicleId);
+  const [catalog, setCatalog] = useState<VehicleCatalogModel | null>(
+    () => getCachedVehicleCatalog(initialVehicleId()) ?? null,
+  );
+  const [loadError, setLoadError] = useState<string | null>(null);
+
+  useEffect(() => {
+    const handlePopState = () => {
+      setVehicleId(
+        resolveVehicleId(window.location.search, ACTIVE_VEHICLE_IDS, DEFAULT_VEHICLE_ID),
+      );
+    };
+    window.addEventListener("popstate", handlePopState);
+    return () => window.removeEventListener("popstate", handlePopState);
+  }, []);
+
+  useEffect(() => {
+    const cached = getCachedVehicleCatalog(vehicleId);
+    if (cached) {
+      setCatalog(cached);
+      setLoadError(null);
+      return;
+    }
+
+    let cancelled = false;
+    setCatalog(null);
+    setLoadError(null);
+    void loadVehicleCatalog(vehicleId)
+      .then((model) => {
+        if (!cancelled) {
+          setCatalog(model);
+        }
+      })
+      .catch(() => {
+        if (!cancelled) {
+          setCatalog(null);
+          setLoadError("Não foi possível carregar o conteúdo deste veículo.");
+        }
+      });
+
+    return () => {
+      cancelled = true;
+    };
+  }, [vehicleId]);
+
+  const handleSelectVehicle = (nextVehicleId: string) => {
+    if (!ACTIVE_VEHICLE_IDS.includes(nextVehicleId)) {
+      return;
+    }
+    const nextSearch = buildVehicleSearch(
+      window.location.search,
+      nextVehicleId,
+      DEFAULT_VEHICLE_ID,
+    );
+    window.history.pushState(
+      {},
+      "",
+      `${window.location.pathname}${nextSearch}${window.location.hash}`,
+    );
+    setVehicleId(nextVehicleId);
+  };
+
+  if (!catalog) {
+    return (
+      <>
+        <a className="skip-link" href="#conteudo-principal">
+          Pular para o conteúdo
+        </a>
+        <main
+          id="conteudo-principal"
+          tabIndex={-1}
+          className="app-loading"
+          aria-busy={loadError === null}
+        >
+          <img src="/brand/icon.svg" width={42} height={42} alt="" />
+          <div
+            className="app-loading__message"
+            role={loadError ? "alert" : "status"}
+            aria-live={loadError ? "assertive" : "polite"}
+          >
+            <strong>{loadError ?? "Carregando o laboratório…"}</strong>
+            <span>
+              {loadError
+                ? "Verifique sua conexão e recarregue a página."
+                : "Preparando o catálogo, os procedimentos e o viewer 3D."}
+            </span>
+          </div>
+          {loadError ? (
+            <button
+              type="button"
+              className="primary-button"
+              onClick={() => window.location.reload()}
+            >
+              Recarregar página
+            </button>
+          ) : null}
+        </main>
+      </>
+    );
+  }
+
+  return (
+    <VehicleWorkspace
+      key={catalog.vehicle.id}
+      catalog={catalog}
+      onSelectVehicle={handleSelectVehicle}
+    />
   );
 }

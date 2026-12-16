@@ -1,10 +1,10 @@
-import { catalog } from "../content.js";
+import golVehicle from "../../../../content/vehicles/gol-1995-cli-16/vehicle.json";
 import type { Vec3 } from "./explode.js";
 import type { MeshSpec, Vec2 } from "./partViews.js";
 
 const HALF_PI = Math.PI / 2;
-const vehicleDimensions = catalog.vehicle.dimensions;
-const vehicleWheels = catalog.vehicle.wheels;
+const vehicleDimensions = golVehicle.dimensions;
+const vehicleWheels = golVehicle.wheels;
 
 /** Medidas públicas do Gol CLi 1.6 1995 (vehicle.json + fichas técnicas). */
 export const VEHICLE_DIMENSIONS = {

@@ -1,5 +1,6 @@
 import { describe, expect, it } from "vitest";
-import { catalog } from "../content";
+import { loadVehicleCatalog } from "../content";
+
 import {
   buildChallengeDeck,
   calculateChallengePercentage,
@@ -7,6 +8,8 @@ import {
   isNextChallengeStep,
   updateChallengeBest,
 } from "./challenge";
+
+const catalog = await loadVehicleCatalog("gol-1995-cli-16");
 
 const procedure = catalog.procedures[0];
 

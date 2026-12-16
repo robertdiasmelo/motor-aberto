@@ -1,5 +1,10 @@
 import { describe, expect, it } from "vitest";
-import { catalog, getVehicleCatalog, vehicleCatalogManifest } from "./content";
+import {
+  getCachedVehicleCatalog,
+  getVehiclePreview,
+  loadVehicleCatalog,
+  vehicleCatalogManifest,
+} from "./content";
 import {
   buildVehicleSearch,
   plannedVehicleMeta,
@@ -9,11 +14,15 @@ import {
   vehicleSubtitle,
 } from "./vehicleCollection";
 
+const catalog = await loadVehicleCatalog("gol-1995-cli-16");
+
 describe("coleção de veículos no app", () => {
-  it("carrega o Gol como padrão e mantém os próximos laboratórios no manifesto", () => {
+  it("carrega o Gol como padrão e mantém os próximos laboratórios no manifesto", async () => {
     expect(catalog.vehicle.id).toBe("gol-1995-cli-16");
-    expect(getVehicleCatalog("gol-1995-cli-16")?.parts).toHaveLength(25);
-    expect(getVehicleCatalog("nao-existe")).toBeUndefined();
+    expect(getVehiclePreview("gol-1995-cli-16")?.model).toBe("Gol");
+    expect(getCachedVehicleCatalog("gol-1995-cli-16")?.parts).toHaveLength(25);
+    expect(await loadVehicleCatalog("gol-1995-cli-16")).toBe(catalog);
+    await expect(loadVehicleCatalog("nao-existe")).rejects.toThrow(/não está ativo/);
     expect(vehicleCatalogManifest.defaultVehicleId).toBe("gol-1995-cli-16");
     expect(vehicleCatalogManifest.planned.map((item) => item.id)).toEqual([
       "planned-carbureted",
