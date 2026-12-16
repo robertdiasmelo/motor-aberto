@@ -1,0 +1,120 @@
+import AxeBuilder from "@axe-core/playwright";
+import { expect, type Page, test } from "@playwright/test";
+
+async function seriousViolations(page: Page) {
+  const results = await new AxeBuilder({ page })
+    .withTags(["wcag2a", "wcag2aa", "wcag21a", "wcag21aa", "best-practice"])
+    .analyze();
+  return results.violations
+    .filter((violation) => violation.impact === "serious" || violation.impact === "critical")
+    .map((violation) => ({
+      id: violation.id,
+      impact: violation.impact,
+      help: violation.help,
+      nodes: violation.nodes.map((node) => ({
+        target: node.target,
+        html: node.html,
+        summary: node.failureSummary,
+      })),
+    }));
+}
+
+test.describe("axe — acessibilidade automatizada", () => {
+  test.use({ serviceWorkers: "block" });
+
+  test("catálogo, 3D, procedimentos, quiz e diálogos sem violações graves", async ({ page }) => {
+    await page.goto("/");
+    await expect(page.getByTestId("part-card")).toHaveCount(25);
+
+    const states: Array<[string, () => Promise<void>]> = [
+      ["catálogo", async () => {}],
+      [
+        "ajuda",
+        async () => {
+          await page.getByRole("button", { name: "Ajuda" }).click();
+        },
+      ],
+      [
+        "fechar ajuda",
+        async () => {
+          await page.keyboard.press("Escape");
+        },
+      ],
+      [
+        "seletor de veículo",
+        async () => {
+          await page.getByTestId("vehicle-switcher").click();
+        },
+      ],
+      [
+        "fechar seletor",
+        async () => {
+          await page.keyboard.press("Escape");
+        },
+      ],
+      [
+        "vista 3D",
+        async () => {
+          await page.getByRole("tab", { name: "Vista 3D" }).click();
+          await expect(page.getByTestId("viewer-canvas")).toBeVisible();
+        },
+      ],
+      [
+        "procedimentos",
+        async () => {
+          await page.getByRole("tab", { name: "Procedimentos" }).click();
+        },
+      ],
+      [
+        "procedimento aberto",
+        async () => {
+          await page.getByRole("button", { name: "Iniciar procedimento" }).first().click();
+          await expect(page.getByTestId("procedure-player")).toBeVisible();
+        },
+      ],
+      [
+        "quiz",
+        async () => {
+          await page.getByRole("tab", { name: "Quiz" }).click();
+        },
+      ],
+      [
+        "créditos",
+        async () => {
+          await page.getByRole("button", { name: "Créditos e licenças", exact: true }).click();
+        },
+      ],
+    ];
+
+    const failures: Record<string, unknown> = {};
+    for (const [name, action] of states) {
+      await action();
+      const violations = await seriousViolations(page);
+      if (violations.length > 0) {
+        failures[name] = violations;
+      }
+    }
+
+    expect(failures).toEqual({});
+  });
+
+  test("catálogo e navegação mobile sem violações graves", async ({ page }) => {
+    await page.setViewportSize({ width: 390, height: 844 });
+    await page.goto("/");
+    await expect(page.getByTestId("part-card")).toHaveCount(25);
+
+    const failures: Record<string, unknown> = {};
+    let violations = await seriousViolations(page);
+    if (violations.length > 0) {
+      failures.catalogo = violations;
+    }
+
+    await page.getByRole("button", { name: "Buscar e filtrar" }).click();
+    violations = await seriousViolations(page);
+    if (violations.length > 0) {
+      failures.filtros = violations;
+    }
+
+    expect(failures).toEqual({});
+  });
+});

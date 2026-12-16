@@ -4,7 +4,9 @@ test.describe("acessibilidade", () => {
   test("logo é link para a página inicial e limpa o estado do catálogo", async ({ page }) => {
     await page.goto("/");
 
-    const brand = page.getByRole("link", { name: "Motor Aberto — voltar à página inicial" });
+    const brand = page.getByRole("link", {
+      name: /Motor Aberto.*voltar à página inicial/,
+    });
     await expect(brand).toHaveAttribute("href", "/");
 
     await page.getByLabel("Buscar peça").fill("carter");
@@ -77,6 +79,7 @@ test.describe("acessibilidade", () => {
     const dialog = page.getByRole("dialog", { name: "Como usar o Motor Aberto" });
     await expect(dialog).toBeVisible();
     await expect(dialog.getByRole("button", { name: "Fechar ajuda" })).toBeFocused();
+    await expect(page.locator(".header")).toHaveAttribute("inert", "");
 
     for (let index = 0; index < 10; index += 1) {
       await page.keyboard.press("Tab");
@@ -90,6 +93,7 @@ test.describe("acessibilidade", () => {
     await dialog.getByRole("button", { name: "Entendi" }).click();
     await expect(dialog).toBeHidden();
     await expect(help).toBeFocused();
+    await expect(page.locator(".header")).not.toHaveAttribute("inert", "");
   });
 
   test("seletor de veículo prende o foco e fecha com Esc devolvendo ao botão", async ({ page }) => {

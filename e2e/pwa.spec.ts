@@ -49,7 +49,7 @@ test.describe("PWA e recursos locais", () => {
     await page.reload();
 
     await expect(
-      page.getByRole("link", { name: "Motor Aberto — voltar à página inicial" }),
+      page.getByRole("link", { name: /Motor Aberto .* voltar à página inicial/ }),
     ).toBeVisible();
     await expect(page.getByTestId("part-card")).toHaveCount(25);
     await expect(

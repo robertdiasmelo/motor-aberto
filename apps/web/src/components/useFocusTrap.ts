@@ -30,6 +30,26 @@ export function useFocusTrap(ref: RefObject<HTMLElement | null>): void {
     const initial = focusableIn(container)[0] ?? container;
     initial.focus();
 
+    // Torna o restante da página inerte enquanto o diálogo modal está aberto:
+    // leitores de tela e teclado ficam restritos ao diálogo (o backdrop fica de
+    // fora para continuar fechando ao clique).
+    const parent = container.parentElement;
+    const backdrop = container.previousElementSibling;
+    const inerted: HTMLElement[] = [];
+    if (parent) {
+      for (const child of Array.from(parent.children)) {
+        if (!(child instanceof HTMLElement) || child === container || child === backdrop) {
+          continue;
+        }
+        if (child.hasAttribute("inert")) {
+          continue;
+        }
+        child.setAttribute("inert", "");
+        child.setAttribute("aria-hidden", "true");
+        inerted.push(child);
+      }
+    }
+
     const handleKeyDown = (event: KeyboardEvent) => {
       if (event.key !== "Tab") {
         return;
@@ -63,6 +83,10 @@ export function useFocusTrap(ref: RefObject<HTMLElement | null>): void {
     container.addEventListener("keydown", handleKeyDown);
     return () => {
       container.removeEventListener("keydown", handleKeyDown);
+      for (const element of inerted) {
+        element.removeAttribute("inert");
+        element.removeAttribute("aria-hidden");
+      }
       previous?.focus();
     };
   }, [ref]);

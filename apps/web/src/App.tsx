@@ -29,7 +29,6 @@ import {
   vehicleModelTrim,
   vehiclePowertrainLabel,
   vehicleSubtitle,
-  vehicleTitle,
 } from "./vehicleCollection";
 import type { CameraPreset, ViewerScene } from "./viewer/EngineViewer";
 import LazyEngineViewer from "./viewer/LazyEngineViewer";
@@ -942,7 +941,6 @@ export default function App() {
         <a
           className="brand"
           href={homeHref}
-          aria-label="Motor Aberto — voltar à página inicial"
           title="Voltar à página inicial"
           onClick={handleHomeClick}
         >
@@ -953,6 +951,7 @@ export default function App() {
             </div>
             <div className="brand__subtitle">{vehicleSubtitle(catalog.vehicle)}</div>
           </div>
+          <span className="sr-only">— voltar à página inicial</span>
         </a>
         <div className="header__actions">
           <button
@@ -962,7 +961,6 @@ export default function App() {
             aria-haspopup="dialog"
             aria-expanded={vehicleSheetOpen}
             aria-controls="vehicle-sheet"
-            aria-label={`Trocar veículo (atual: ${vehicleTitle(catalog.vehicle)})`}
             onClick={() => {
               setVehicleSheetOpen(true);
               setHelpOpen(false);
@@ -977,6 +975,7 @@ export default function App() {
               </strong>
             </span>
             <Icon name="chevronDown" />
+            <span className="sr-only">— trocar veículo</span>
           </button>
           <div className="header__stats">
             <span>
