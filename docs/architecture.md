@@ -62,7 +62,7 @@ Unity/Unreal entram apenas se um dia precisarmos de física real de montagem ou 
 4. Revisar com o mecânico parceiro.
 5. Marcar como `reviewed` ou `verified`.
 6. Rodar `pnpm content:lint` e os testes.
-7. Abrir PR; o CI valida e o preview mostra o resultado.
+7. Abrir PR; o CI valida e o preview mostra o resultado. O checklist de conferência física e promoção para `verified` está em [verification-checklist.md](verification-checklist.md).
 
 ## Viewer 3D
 
@@ -73,7 +73,7 @@ Unity/Unreal entram apenas se um dia precisarmos de física real de montagem ou 
 - Contrato de peças: nós nomeados pelo `partId` no GLB + manifesto do perfil (`partModelsById`, `partViewsById`); acessórios visuais ficam agrupados nesses nós.
 - Acabamento: materiais PBR reprocessados por peça (`engineFinish.ts`), micro-relevo procedural sem UVs (`surfaceDetail.ts`), N8AO, ACES e sombras PCF no caminho GPU; modo `lowPower` para renderizador software ou telas < 600 px (sem sombras direcionais, N8AO baixo, câmera instantânea, `multisampling=0`).
 - Resiliência: overlay de carregamento com progresso (`useProgress`), error boundary com “Tentar novamente” (limpa o cache do GLTF e remonta o canvas) e boundary próprio para falha do chunk lazy.
-- Acessibilidade e performance: cena focável com câmera por teclado (setas giram, +/− aproximam com `CameraControls`), `AdaptiveDpr` no caminho GPU e foco visível na cena.
+- Acessibilidade e performance: cena focável com câmera por teclado (setas giram, +/− aproximam com `CameraControls`), `AdaptiveDpr` no caminho GPU, foco visível na cena e perfis de qualidade (`viewerQuality.ts`: `high`/`medium`/`low`).
 - Vista explodida: vetor `explode` por peça + animação.
 - Labels: overlay HTML.
 - Foco de procedimento: peças fora do passo ficam esmaecidas; peças do passo recebem contorno vermelho.
@@ -124,7 +124,7 @@ Unity/Unreal entram apenas se um dia precisarmos de física real de montagem ou 
 - **Regressão visual:** snapshots do catálogo inicial e da cena 3D do motor em câmera fixa (`e2e/visual.spec.ts`), com tolerância pequena para evitar ruído de rasterização.
 - **Acessibilidade automatizada:** `@axe-core/playwright` com tags WCAG 2.0/2.1 A/AA + best-practice; falha se houver violação séria ou crítica em catálogo, 3D, procedimentos, quiz, diálogos e mobile. Contrastes e nomes acessíveis corrigidos; fundo `inert` em modais.
 - **Budgets:** `pnpm check:budgets` valida artefatos obrigatórios do build (`sw.js`, `_headers`, `robots.txt`, `sitemap.xml`, manifest) e tamanhos (gzip/KB/MB) de catálogo, viewer, CSS e GLBs.
-- **Cross-browser:** smoke em Firefox no CI (`e2e/smoke.spec.ts` em projeto próprio, sem depender de WebGL); smoke em WebKit fica para quando o ambiente tiver as bibliotecas nativas necessárias.
+- **Cross-browser:** smoke em Firefox e WebKit no CI (`e2e/smoke.spec.ts` em projetos próprios, sem depender de WebGL), validados contra o build de produção.
 - **Performance de runtime (próximo):** FPS/long tasks em dispositivo real, Lighthouse e monitoramento privacy-first.
 
 ## Privacidade e segurança
@@ -150,4 +150,4 @@ Valores medidos no build de referência e verificados por `pnpm check:budgets`:
 | Maior GLB individual   | 3,2 MB         | ~2,84 MB (`ap1600`)  |
 | GLBs versionados       | 8              | 4                    |
 
-Carregamento por veículo já está dividido em chunks; metas aspiracionais para os próximos ciclos: LOD/KTX2 quando houver texturas, 60 fps em Android intermediário e fallback 2.5D abaixo disso.
+Carregamento por veículo já está dividido em chunks e o viewer reduz qualidade sozinho (`high → medium → low`) após janelas sustentadas abaixo de 24 fps durante interação; metas aspiracionais para os próximos ciclos: LOD/KTX2 quando houver texturas, 60 fps em Android intermediário e fallback 2.5D abaixo disso.

@@ -30,7 +30,13 @@ Terceiro ciclo de melhorias:
 - **Smoke cross-browser em Firefox** — projeto Playwright separado sem depender de WebGL, rodando no CI junto com Chromium (`2bbd654`); WebKit fica pendente de bibliotecas nativas no ambiente local.
 - **Observabilidade privacy-first** — registro local dos últimos erros (ring buffer sanitizado) + relato por e-mail montado com diagnóstico revisável, sem envio automático (`a9a07b2`).
 
-**Ainda em aberto (próximos ciclos):** verificação física/revisão humana do conteúdo (`verified`), mídia própria nas peças, LOD/KTX2 e medição de FPS em dispositivo real, smoke em WebKit, i18n e deploy real (por último, conforme definido).
+Quarto ciclo de melhorias:
+
+- **Qualidade adaptativa por FPS** — perfis `high`/`medium`/`low` (`viewerQuality.ts`), sonda de FPS em `useFrame` que degrada após janelas sustentadas abaixo de 24 fps e expõe o tier em `window.__motorAberto`/`data-quality-tier`; fallback `lowPower` continua imediato (`b46ef0e`).
+- **Smoke WebKit** — projeto Playwright adicionado e validado localmente (com bibliotecas nativas extraídas sem sudo para o cache do navegador) e `--with-deps chromium firefox webkit` no CI (`e5338bb`).
+- **Checklist de verificação humana** — documento com 25 peças, 3 procedimentos, dados técnicos e critérios de evidência para promover `reviewed` → `verified` sem expor identificadores privados (`a1f12ac`).
+
+**Ainda em aberto (próximos ciclos):** verificação física/revisão humana do conteúdo (`verified`, usando o checklist), mídia própria nas peças, LOD/KTX2 e medição de FPS em dispositivo real, i18n e deploy real (por último, conforme definido).
 
 ---
 

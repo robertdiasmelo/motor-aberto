@@ -31,7 +31,7 @@ Aprender mecânica é caro e arriscado: ferramentas, espaço, medo de quebrar a 
 - **Quiz de identificação** com 10 perguntas geradas do catálogo, feedback imediato e melhor resultado salvo no navegador.
 - **Modelo Lego embrionário**: peças-tipo, ocorrências com quantidade e relações mecânicas (fixação, vedação, encaixe e conexão); a ficha mostra “Encaixes e conexões”.
 - **Vista 3D explodida** com geometria detalhada e GLBs próprios: motor AP-1600 com 25 peças mapeadas, formas mecânicas (bloco com nervuras e número de fundição, cárter estampado, cabeçote com dutos/flanges/distribuidor, tampa com respiro/tampa de óleo amarela e “AP 1600”, correias e polias, alternador, motor de partida, panela do filtro de ar sobre o TBI monoponto, cabos de vela vermelhos, mangueiras com abraçadeiras, virabrequim, pistões, molas), materiais PBR diferenciados por peça com micro-acabamento procedural sem UVs, luz principal com sombras, oclusão ambiental de tela (N8AO), tone mapping ACES e iluminação de estúdio; controle “Separar peças”, rótulos, seleção, transparência para ver internos e 4 câmeras. O mesmo viewer alterna para o **carro completo** (GLB do Gol G2 + acabamentos próprios de faixas laterais/placas + underbody próprio com suspensão, freios, escape, tanque e transmissão), com 11 sistemas selecionáveis e destaque dentro do todo; câmera “Embaixo” dedicada ao underbody.
-- **Viewer resiliente e acessível**: chunk lazy separado, overlay de carregamento com progresso, erro com “Tentar novamente” (limpa cache GLTF e remonta), boundary próprio do chunk e boundary global da aplicação; modo `lowPower` para renderizador software ou telas pequenas, `AdaptiveDpr` no caminho GPU e câmera operável por teclado (setas giram, +/− aproximam).
+- **Viewer resiliente e acessível**: chunk lazy separado, overlay de carregamento com progresso, erro com “Tentar novamente” (limpa cache GLTF e remonta), boundary próprio do chunk e boundary global da aplicação; modo `lowPower` para renderizador software ou telas pequenas, `AdaptiveDpr` no caminho GPU, degradação automática de qualidade (`high → medium → low`) quando o FPS fica sustentadamente baixo durante a interação e câmera operável por teclado (setas giram, +/− aproximam).
 - **PWA offline**: service worker gerado no build, precache do shell (HTML/JS/CSS/fontes/ícones), cache em runtime dos GLBs visitados, página de fallback offline, indicador “Sem conexão” e aviso “Nova versão disponível” com atualização controlada.
 - **Fontes auto-hospedadas**: Saira, Saira Condensed e JetBrains Mono em woff2 com licenças OFL em `apps/web/public/fonts/` — zero requisições a terceiros em uso normal.
 - **Onboarding guiado**: tour em 3 etapas com ilustrações SVG, prática (abrir peça de exemplo, vista 3D, procedimentos), opção de pular e conclusão salva; pode ser revisto depois.
@@ -42,7 +42,7 @@ Aprender mecânica é caro e arriscado: ferramentas, espaço, medo de quebrar a 
 - **Schema Zod** para veículo, sistema, montagem, peça e procedimento, com trem de força multi-tipo (combustão/carburado, híbrido e elétrico) e tipos de peça para bateria, motor elétrico, inversor e controlador; URLs de fontes/mídias restritas a `http(s)`.
 - **Base multi-veículo preparada e sob demanda**: manifesto `content/vehicles/catalog.json` (Gol ativo + laboratórios planejados: carburado, Civic G10, híbrido e elétrico), carregamento lazy dos bundles de conteúdo por veículo em chunks próprios (metadados leves ficam no shell), rota `?veiculo=<id>` com fallback seguro, seletor de coleção no cabeçalho, progresso/quiz isolados por veículo (com migração do Gol) e perfis 3D por veículo. Novos veículos ativos sem modelo 3D mostram “Modelo 3D em preparação” sem quebrar catálogo, procedimentos ou quiz. Detalhes em [docs/vehicles.md](docs/vehicles.md).
 - **Content lint** que valida referências, IDs, ciclo da árvore, fontes, privacidade, manifesto da coleção e todos os veículos ativos.
-- **Testes e gates**: Vitest com cobertura v8 mínima, Playwright contra o build de produção (incluindo PWA offline real, resiliência de rede, onboarding, backup local, axe, mobile e regressão visual do catálogo/cena 3D) + smoke em Firefox, `pnpm check:budgets` para artefatos/tamanhos de bundles e GLBs, CI com Actions fixadas por SHA, `pnpm audit`, `dependency-review`, Dependabot agrupado e cache do Playwright.
+- **Testes e gates**: Vitest com cobertura v8 mínima, Playwright contra o build de produção (incluindo PWA offline real, resiliência de rede, onboarding, backup local, axe, mobile e regressão visual do catálogo/cena 3D) + smoke em Firefox e WebKit, `pnpm check:budgets` para artefatos/tamanhos de bundles e GLBs, CI com Actions fixadas por SHA, `pnpm audit`, `dependency-review`, Dependabot agrupado e cache do Playwright.
 - **Entrega**: workflow de deploy no **Cloudflare Pages** (produção em `main` e preview por PR), `_headers` com CSP restritiva, HSTS, `nosniff`, `Permissions-Policy` e cache imutável para assets/fontes, além de `robots.txt`, `sitemap.xml`, Open Graph/Twitter e imagem social própria. Ver [docs/deploy.md](docs/deploy.md).
 - **Identidade visual própria**: símbolo “Pistão em blocos”, logotipo vetorial, favicon/app icons, manifest, fontes Saira / Saira Condensed / JetBrains Mono e design system documentado em `brand/`.
 - **Navegador de catálogo** em React + Vite.
@@ -65,7 +65,7 @@ pnpm typecheck       # TypeScript estrito
 pnpm lint            # Biome (lint + format)
 pnpm dev             # catálogo + viewer 3D em http://localhost:5173
 
-pnpm exec playwright install chromium firefox   # uma vez, para E2E
+pnpm exec playwright install chromium firefox webkit   # uma vez, para E2E
 pnpm test:e2e        # build de produção + Playwright (PWA, axe, resiliência, fluxos)
 
 pnpm build           # gera apps/web/dist (inclui sw.js e _headers)
@@ -120,6 +120,7 @@ motor-aberto/
 ## Referências
 
 - [docs/audit.md](docs/audit.md) — auditoria geral do projeto e acompanhamento das melhorias.
+- [docs/verification-checklist.md](docs/verification-checklist.md) — checklist para a conferência física/humana do Gol e promoção de `reviewed` para `verified`.
 - [docs/architecture.md](docs/architecture.md) — arquitetura, PWA, testes, privacidade, segurança e orçamento de performance.
 - [docs/deploy.md](docs/deploy.md) — Cloudflare Pages, segredos, headers/CSP, cache, rollback e checklist de release.
 - [docs/references.md](docs/references.md) — catálogos, manuais e links úteis, com cobertura, preço, status e cuidados legais.
@@ -168,4 +169,4 @@ O app não tem cadastro, login, backend, cookies de rastreamento ou analytics de
 
 ## Próximo passo
 
-O foco continua no **Gol G2**: elevar o esquema dele até 100% (modelos, sistemas auxiliares, procedimentos, revisão e conferência física) antes de começar os laboratórios planejados. Em paralelo, o próximo ciclo de engenharia ataca o que ficou aberto na auditoria: LOD/KTX2 e medição de FPS em dispositivo real, smoke em WebKit, i18n e a conferência física do conteúdo. Veja [docs/audit.md](docs/audit.md), [docs/vehicles.md](docs/vehicles.md), [docs/viewer.md](docs/viewer.md), [docs/procedures.md](docs/procedures.md), [docs/quiz.md](docs/quiz.md) e [docs/roadmap.md](docs/roadmap.md).
+O foco continua no **Gol G2**: elevar o esquema dele até 100% (modelos, sistemas auxiliares, procedimentos, revisão e conferência física) antes de começar os laboratórios planejados. Em paralelo, o próximo ciclo de engenharia ataca o que ficou aberto na auditoria: LOD/KTX2 e medição de FPS em dispositivo real, i18n e a conferência física do conteúdo (checklist em [docs/verification-checklist.md](docs/verification-checklist.md)). Veja [docs/audit.md](docs/audit.md), [docs/vehicles.md](docs/vehicles.md), [docs/viewer.md](docs/viewer.md), [docs/procedures.md](docs/procedures.md), [docs/quiz.md](docs/quiz.md) e [docs/roadmap.md](docs/roadmap.md).
