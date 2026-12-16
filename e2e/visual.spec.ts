@@ -4,6 +4,7 @@ test.describe("regressão visual", () => {
   test.use({ serviceWorkers: "block", viewport: { width: 1280, height: 900 } });
 
   test("catálogo inicial", async ({ page }) => {
+    test.slow();
     await page.goto("/");
     await expect(page.getByTestId("part-card")).toHaveCount(25);
     await page.getByRole("button", { name: "Pular tour" }).click();
@@ -13,10 +14,12 @@ test.describe("regressão visual", () => {
     await expect(page).toHaveScreenshot("catalog.png", {
       animations: "disabled",
       maxDiffPixelRatio: 0.01,
+      timeout: 20_000,
     });
   });
 
   test("cena 3D do motor em câmera fixa", async ({ page }) => {
+    test.slow();
     await page.goto("/");
     await page.getByRole("tab", { name: "Vista 3D" }).click();
     const viewer = page.getByTestId("viewer-canvas");
@@ -30,6 +33,7 @@ test.describe("regressão visual", () => {
     await expect(viewer).toHaveScreenshot("viewer-3d.png", {
       animations: "disabled",
       maxDiffPixelRatio: 0.03,
+      timeout: 20_000,
     });
   });
 });

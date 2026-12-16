@@ -59,6 +59,7 @@ test.describe("sobre, privacidade e créditos", () => {
     });
     await expect(sheet.getByRole("alert")).toContainText("não parece ser um backup");
 
+    const reloadAfterImport = page.waitForEvent("load");
     await sheet.locator('input[type="file"]').setInputFiles({
       name: "backup.json",
       mimeType: "application/json",
@@ -72,7 +73,7 @@ test.describe("sobre, privacidade e créditos", () => {
       ),
     });
     await expect(sheet.getByRole("status")).toContainText("Progresso importado");
-    await page.waitForTimeout(1100);
+    await reloadAfterImport;
     await expect
       .poll(() => page.evaluate(() => localStorage.getItem("motor-aberto:quiz-best")))
       .toBe("10");
@@ -84,8 +85,9 @@ test.describe("sobre, privacidade e créditos", () => {
     await expect(
       sheet.getByRole("group", { name: "Confirmar exclusão do progresso" }),
     ).toBeVisible();
+    const reloadAfterClear = page.waitForEvent("load");
     await sheet.getByRole("button", { name: "Apagar tudo" }).click();
-    await page.waitForTimeout(1100);
+    await reloadAfterClear;
     await expect
       .poll(() => page.evaluate(() => localStorage.getItem("motor-aberto:quiz-best")))
       .toBeNull();
