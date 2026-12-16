@@ -7,6 +7,21 @@
 
 ---
 
+## 0. Acompanhamento pós-auditoria (16/12/2026)
+
+Melhorias iniciadas e concluídas logo após a auditoria:
+
+- **Fontes locais + PWA offline real** — woff2 OFL auto-hospedados, service worker versionado com precache do shell, cache runtime de GLBs, aviso de atualização, indicador offline e testes offline reais (`afb32e4`, `5155cdd`).
+- **URLs seguras** — `SourceSchema.url`/`MediaSchema.url` restritas a `http(s)` com testes de regressão (`b0dc044`).
+- **Resiliência do viewer e da aplicação** — overlay de carregamento com progresso, erro com “Tentar novamente” (limpa cache GLTF e remonta), boundary do chunk lazy e boundary global (`7b3ee06`).
+- **Entrega, segurança e SEO** — workflow Cloudflare Pages, `_headers` com CSP/HSTS/cache, `robots.txt`, `sitemap.xml`, metadados Open Graph/Twitter, imagem social e documentação de deploy (`df1b103`); créditos, privacidade, contato e atribuição CC BY dentro do app (`b6edf8d`).
+- **Qualidade e acessibilidade** — axe-core no E2E com 0 violações sérias/críticas, correção de contraste e nomes acessíveis, fundo `inert` em modais, cobertura mínima, budget de build/performance, Actions fixadas por SHA, cache do Playwright, artefatos e Dependabot (`2c41822`, `c34f143`).
+- **Onboarding e dados do usuário** — tour guiado em 3 etapas com ilustrações e prática salva localmente (`057575a`); exportar/importar/apagar progresso local com validação e preservação de outras chaves (`360089b`).
+
+**Ainda em aberto (próximos ciclos):** verificação física/revisão humana do conteúdo (`verified`), mídia própria nas peças, code-splitting por veículo no bundle do catálogo, LOD/KTX2/`AdaptiveDpr` e medição de FPS, navegação de câmera 3D por teclado, regressão visual e smoke cross-browser, observabilidade privacy-first e i18n.
+
+---
+
 ## 1. Sumário executivo
 
 O Motor Aberto está em um estágio **muito bom para um vertical slice educativo**: a fundação de conteúdo é sólida (Zod + content lint + privacidade), a experiência mobile-first funciona de verdade, o viewer 3D entrega valor didático real e o motor AP-1600 já tem um nível de modelagem/renderização acima do que se espera de um MVP.

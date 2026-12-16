@@ -6,7 +6,9 @@ Motor Aberto é um laboratório aberto de mecânica automotiva. A ideia é permi
 
 O primeiro veículo é o **Volkswagen Gol CLi 1.6 1995 (G2/AB9, “Gol Bola”)**, motor **AP-1600 código UNC**, injeção eletrônica monoponto (CFI/TBI), 81 cv. É o carro do pai do autor, usado como objeto de estudo — sem desmontar o carro de uso diário.
 
-**Status:** o primeiro vertical slice (motor AP-1600 + carro completo do Gol) está funcional. A base multi-veículo já está preparada — manifesto `content/vehicles/catalog.json`, schema de powertrain (combustão/carburado, híbrido, elétrico), rota `?veiculo=<id>`, seletor de coleção, storage isolado por veículo e perfis 3D. O **Gol G2 continua como foco principal** até o esquema dele ficar 100%; só depois entram os laboratórios planejados (carburado, Civic G10, híbrido e elétrico). Ver [docs/vehicles.md](docs/vehicles.md).
+**Status:** o primeiro vertical slice (motor AP-1600 + carro completo do Gol) está funcional e o app agora é um **PWA offline de verdade** (service worker versionado, fontes auto-hospedadas, aviso de atualização e cache dos modelos visitados). A base multi-veículo está preparada — manifesto `content/vehicles/catalog.json`, schema de powertrain (combustão/carburado, híbrido, elétrico), rota `?veiculo=<id>`, seletor de coleção, storage isolado por veículo e perfis 3D. O **Gol G2 continua como foco principal** até o esquema dele ficar 100%; só depois entram os laboratórios planejados (carburado, Civic G10, híbrido e elétrico). Ver [docs/vehicles.md](docs/vehicles.md).
+
+A auditoria geral do projeto (pontos fortes, lacunas e acompanhamento das correções) está em [docs/audit.md](docs/audit.md).
 
 ## Por que
 
@@ -29,17 +31,21 @@ Aprender mecânica é caro e arriscado: ferramentas, espaço, medo de quebrar a 
 - **Quiz de identificação** com 10 perguntas geradas do catálogo, feedback imediato e melhor resultado salvo no navegador.
 - **Modelo Lego embrionário**: peças-tipo, ocorrências com quantidade e relações mecânicas (fixação, vedação, encaixe e conexão); a ficha mostra “Encaixes e conexões”.
 - **Vista 3D explodida** com geometria detalhada e GLBs próprios: motor AP-1600 com 25 peças mapeadas, formas mecânicas (bloco com nervuras e número de fundição, cárter estampado, cabeçote com dutos/flanges/distribuidor, tampa com respiro/tampa de óleo amarela e “AP 1600”, correias e polias, alternador, motor de partida, panela do filtro de ar sobre o TBI monoponto, cabos de vela vermelhos, mangueiras com abraçadeiras, virabrequim, pistões, molas), materiais PBR diferenciados por peça com micro-acabamento procedural sem UVs, luz principal com sombras, oclusão ambiental de tela (N8AO), tone mapping ACES e iluminação de estúdio; controle “Separar peças”, rótulos, seleção, transparência para ver internos e 4 câmeras. O mesmo viewer alterna para o **carro completo** (GLB do Gol G2 + acabamentos próprios de faixas laterais/placas + underbody próprio com suspensão, freios, escape, tanque e transmissão), com 11 sistemas selecionáveis e destaque dentro do todo; câmera “Embaixo” dedicada ao underbody.
-- **Schema Zod** para veículo, sistema, montagem, peça e procedimento, com trem de força multi-tipo (combustão/carburado, híbrido e elétrico) e tipos de peça para bateria, motor elétrico, inversor e controlador.
+- **Viewer resiliente**: chunk lazy separado, overlay de carregamento com progresso, erro com “Tentar novamente” (limpa cache GLTF e remonta), boundary próprio do chunk e boundary global da aplicação; modo `lowPower` para renderizador software ou telas pequenas.
+- **PWA offline**: service worker gerado no build, precache do shell (HTML/JS/CSS/fontes/ícones), cache em runtime dos GLBs visitados, página de fallback offline, indicador “Sem conexão” e aviso “Nova versão disponível” com atualização controlada.
+- **Fontes auto-hospedadas**: Saira, Saira Condensed e JetBrains Mono em woff2 com licenças OFL em `apps/web/public/fonts/` — zero requisições a terceiros em uso normal.
+- **Onboarding guiado**: tour em 3 etapas com ilustrações SVG, prática (abrir peça de exemplo, vista 3D, procedimentos), opção de pular e conclusão salva; pode ser revisto depois.
+- **Transparência no app**: diálogos acessíveis de **Sobre**, **Privacidade** e **Créditos e licenças** (com atribuição CC BY 4.0 do modelo do Gol e contato), além de **exportar, importar e apagar** o progresso local sem tocar em outras chaves do navegador.
+- **Acessibilidade**: skip link, logo como link para início, abas com setas, foco preso/devolvido em diálogos, fundo `inert` em modais, alvos de toque ≥ 44 px, contraste corrigido, links externos identificados e `prefers-reduced-motion`; `@axe-core/playwright` no E2E com zero violações sérias/críticas.
+- **Schema Zod** para veículo, sistema, montagem, peça e procedimento, com trem de força multi-tipo (combustão/carburado, híbrido e elétrico) e tipos de peça para bateria, motor elétrico, inversor e controlador; URLs de fontes/mídias restritas a `http(s)`.
 - **Base multi-veículo preparada**: manifesto `content/vehicles/catalog.json` (Gol ativo + laboratórios planejados: carburado, Civic G10, híbrido e elétrico), carregamento por bundle de pasta, rota `?veiculo=<id>` com fallback seguro, seletor de coleção no cabeçalho, progresso/quiz isolados por veículo (com migração do Gol) e perfis 3D por veículo. Novos veículos ativos sem modelo 3D mostram “Modelo 3D em preparação” sem quebrar catálogo, procedimentos ou quiz. Detalhes em [docs/vehicles.md](docs/vehicles.md).
 - **Content lint** que valida referências, IDs, ciclo da árvore, fontes, privacidade, manifesto da coleção e todos os veículos ativos.
-- **Testes unitários** de schema, conteúdo e mapeamento 3D.
-- **Usabilidade mobile-first para iniciantes**: barra de navegação inferior estilo app, filtros em painel deslizante, ficha da peça em folha inferior, instruções antes do 3D, ajuda rápida (“Como usar”), linguagem sem jargão, alvos de toque ≥ 44 px, contraste e foco visível.
-- **Testes E2E** com Playwright para catálogo, viewer, explosão, rótulos, internos, câmera, mobile-first (painéis, ordem da etapa, ajuda) e persistência.
+- **Testes e gates**: Vitest com cobertura v8 mínima, Playwright contra o build de produção (incluindo PWA offline real, resiliência de rede, onboarding, backup local, axe e mobile), `pnpm check:budgets` para artefatos/tamanhos de bundles e GLBs, CI com Actions fixadas por SHA, `pnpm audit`, `dependency-review`, Dependabot agrupado e cache do Playwright.
+- **Entrega**: workflow de deploy no **Cloudflare Pages** (produção em `main` e preview por PR), `_headers` com CSP restritiva, HSTS, `nosniff`, `Permissions-Policy` e cache imutável para assets/fontes, além de `robots.txt`, `sitemap.xml`, Open Graph/Twitter e imagem social própria. Ver [docs/deploy.md](docs/deploy.md).
 - **Identidade visual própria**: símbolo “Pistão em blocos”, logotipo vetorial, favicon/app icons, manifest, fontes Saira / Saira Condensed / JetBrains Mono e design system documentado em `brand/`.
 - **Navegador de catálogo** em React + Vite.
 - **Roteamento de modelos** e monitor de usage do Go (`docs/model-routing.md`).
-- **CI** no GitHub Actions.
-- **Documentação** de visão, arquitetura, viewer, modelo de conteúdo, roadmap, referências, dados técnicos e perguntas em aberto.
+- **Documentação** de visão, arquitetura, viewer, modelo de conteúdo, roadmap, referências, dados técnicos, deploy, auditoria e perguntas em aberto.
 
 ## Como rodar
 
@@ -49,17 +55,23 @@ Requisitos: Node 22+ e pnpm 11+.
 corepack enable
 pnpm install
 
-pnpm content:lint   # valida o conteúdo
-pnpm content:tree   # imprime a árvore do motor
-pnpm test           # testes de schema, conteúdo e mapeamento 3D
-pnpm typecheck      # TypeScript estrito
-pnpm dev            # catálogo + viewer 3D em http://localhost:5173
+pnpm content:lint    # valida o conteúdo
+pnpm content:tree    # imprime a árvore do motor
+pnpm test            # testes de schema, conteúdo, lógica e mapeamento 3D
+pnpm test:coverage   # testes + gate de cobertura
+pnpm typecheck       # TypeScript estrito
+pnpm lint            # Biome (lint + format)
+pnpm dev             # catálogo + viewer 3D em http://localhost:5173
 
 pnpm exec playwright install chromium   # uma vez, para E2E
-pnpm test:e2e       # fluxos reais no navegador
+pnpm test:e2e        # build de produção + Playwright (PWA, axe, resiliência, fluxos)
 
-pnpm go:usage       # percentual do plano Go (usa o OAuth do OpenCode)
-pnpm model:status   # modelo atual da sessão
+pnpm build           # gera apps/web/dist (inclui sw.js e _headers)
+pnpm check:budgets   # valida artefatos e orçamento de bundle/GLBs
+pnpm preview         # serve o build localmente (service worker ativo)
+
+pnpm go:usage        # percentual do plano Go (usa o OAuth do OpenCode)
+pnpm model:status    # modelo atual da sessão
 pnpm model:switch hard   # Step 5 para tarefas 3D
 ```
 
@@ -68,10 +80,16 @@ pnpm model:switch hard   # Step 5 para tarefas 3D
 ```text
 motor-aberto/
 ├─ apps/web/                         # catálogo + viewer 3D (React + Vite + R3F)
+│  ├─ public/fonts/                  # woff2 + licenças OFL (fontes locais)
 │  ├─ public/models/vehicles/        # GLBs por veículo (<vehicleId>/)
+│  ├─ public/_headers                # CSP, HSTS, cache e headers de segurança
+│  ├─ public/robots.txt, sitemap.xml # SEO básico
 │  ├─ src/viewer/                    # EngineViewer, perfis de veículo, partViews, explode
+│  ├─ src/components/                # InfoSheet, OnboardingTutorial, VehicleSheet...
 │  ├─ src/procedures/                # player guiado, lista de peças e testes
-│  └─ src/quiz/                      # geração de perguntas, quiz e testes
+│  ├─ src/quiz/                      # geração de perguntas, quiz e testes
+│  ├─ src/pwa.ts, progressData.ts    # service worker/offline e backup local
+│  └─ vite.config.ts                 # build + plugin do service worker
 ├─ content/
 │  └─ vehicles/
 │     ├─ catalog.json                # coleção: padrão, ativos e planejados
@@ -83,17 +101,25 @@ motor-aberto/
 │        └─ procedures/engine.json   # 3 procedimentos revisados contra manuais
 ├─ packages/schema/                  # contratos Zod
 ├─ packages/content/                 # loader + validador
-├─ e2e/                              # Playwright
+├─ e2e/                              # Playwright (fluxos, axe, PWA, resiliência, onboarding)
 ├─ tools/content-lint/               # CLI de validação
 ├─ tools/content-tree/               # CLI de visualização da árvore
+├─ tools/check-budgets.ts            # gate de artefatos e tamanhos do build
+├─ tools/blender/                    # geração procedural dos GLBs
 ├─ tools/go-usage.ts                 # usage do plano Go
 ├─ tools/model-switch.sh             # troca de modelo da sessão
-├─ docs/                             # visão, arquitetura, viewer, roadmap, ADRs
-└─ .github/workflows/ci.yml
+├─ docs/                             # visão, arquitetura, viewer, roadmap, deploy, auditoria
+└─ .github/
+   ├─ workflows/ci.yml               # lint, tipos, cobertura, build, budgets, E2E
+   ├─ workflows/deploy-pages.yml     # deploy Cloudflare Pages (main + previews)
+   └─ dependabot.yml                 # atualizações agrupadas
 ```
 
 ## Referências
 
+- [docs/audit.md](docs/audit.md) — auditoria geral do projeto e acompanhamento das melhorias.
+- [docs/architecture.md](docs/architecture.md) — arquitetura, PWA, testes, privacidade, segurança e orçamento de performance.
+- [docs/deploy.md](docs/deploy.md) — Cloudflare Pages, segredos, headers/CSP, cache, rollback e checklist de release.
 - [docs/references.md](docs/references.md) — catálogos, manuais e links úteis, com cobertura, preço, status e cuidados legais.
 - [docs/technical-data.md](docs/technical-data.md) — dados técnicos consolidados: identificação, capacidades, fluidos, torques, sincronismo e o que ainda depende de conferência física.
 - [docs/viewer.md](docs/viewer.md) — arquitetura do viewer 3D, motor/carro, perfis por veículo, eixos, peças mapeadas, debug e como trocar geometria.
@@ -109,9 +135,9 @@ motor-aberto/
 
 1. **Conteúdo primeiro.** O software é 30%; a curadoria técnica é 70%.
 2. **Fonte e revisor.** Nenhuma peça é publicada como verificada sem fonte e revisão humana.
-3. **Privacidade.** Placa, VIN, RENAVAM e número do motor não são versionados. O arquivo `vehicle.private.json` é ignorado pelo Git.
+3. **Privacidade.** Placa, VIN, RENAVAM e número do motor não são versionados. O arquivo `vehicle.private.json` é ignorado pelo Git. O progresso fica só no aparelho e pode ser exportado/importado/apagado pelo app.
 4. **Aberto.** Código MIT; conteúdo original CC BY-SA 4.0.
-5. **Testes de verdade.** Schema, conteúdo, mapeamento 3D e E2E no navegador.
+5. **Testes de verdade.** Schema, conteúdo, mapeamento 3D, cobertura, axe, PWA/offline, resiliência e E2E no navegador.
 6. **Web/PWA primeiro.** Acessível em qualquer celular, offline e sem instalação. Unity só se um dia precisarmos de física real de montagem.
 
 ## Privacidade
@@ -127,14 +153,17 @@ Os identificadores do veículo foram usados apenas para confirmar a variante. O 
 }
 ```
 
+O app não tem cadastro, login, backend, cookies de rastreamento ou analytics de terceiros. Procedimentos concluídos, desafio, quiz e preferências ficam apenas no `localStorage` deste navegador. O diálogo **Privacidade** no rodapé explica isso e permite exportar um backup JSON, importar um backup validado ou apagar somente os dados do Motor Aberto. O contato público é `crobertdmelo+motoraberto@gmail.com`. O service worker guarda o shell e os GLBs já visitados para uso offline — também pode ser limpo nas configurações do navegador.
+
 ## Licenças
 
 - Código: [MIT](LICENSE).
-- Conteúdo original (textos, dados, diagramas próprios): [CC BY-SA 4.0](CONTENT-LICENSE.md).
+- Conteúdo original (textos, dados, diagramas próprios, modelos GLB próprios e identidade visual): [CC BY-SA 4.0](CONTENT-LICENSE.md).
 - Fontes Saira, Saira Condensed e JetBrains Mono: [SIL Open Font License 1.1](apps/web/public/fonts/OFL-Saira.txt), auto-hospedadas em `apps/web/public/fonts/`.
+- Modelo externo do carro (`gol-g2.glb`): “2000 Volkswagen Gol”, de Car Simulator 2-Preview, licenciado em CC BY 4.0 — atribuição completa no app em **Créditos e licenças** e em `apps/web/public/models/README.md`.
 - Manuais, imagens, marcas e números de peças de terceiros pertencem aos seus donos e são citados apenas como referência educacional.
 - Volkswagen, Gol e AP são marcas de seus respectivos proprietários. Este projeto é independente e não tem vínculo com a Volkswagen.
 
 ## Próximo passo
 
-O foco continua no **Gol G2**: elevar o esquema dele até 100% (modelos, sistemas auxiliares, procedimentos, revisão) antes de começar os laboratórios planejados. A base para receber carburado, Civic G10, híbrido e elétrico já está pronta — veja [docs/vehicles.md](docs/vehicles.md), [docs/viewer.md](docs/viewer.md), [docs/procedures.md](docs/procedures.md), [docs/quiz.md](docs/quiz.md) e [docs/roadmap.md](docs/roadmap.md).
+O foco continua no **Gol G2**: elevar o esquema dele até 100% (modelos, sistemas auxiliares, procedimentos, revisão e conferência física) antes de começar os laboratórios planejados. Em paralelo, o próximo ciclo de engenharia ataca o que ficou aberto na auditoria: code-splitting por veículo no catálogo, LOD/KTX2/`AdaptiveDpr` e medição de FPS, navegação de câmera 3D por teclado, regressão visual/cross-browser e observabilidade privacy-first. Veja [docs/audit.md](docs/audit.md), [docs/vehicles.md](docs/vehicles.md), [docs/viewer.md](docs/viewer.md), [docs/procedures.md](docs/procedures.md), [docs/quiz.md](docs/quiz.md) e [docs/roadmap.md](docs/roadmap.md).

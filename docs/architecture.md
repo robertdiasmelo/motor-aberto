@@ -14,14 +14,16 @@ content/ (JSON versionado, um bundle por veículo)
    │     ├─ tools/content-tree
    │     └─ testes (Vitest)
    │
-   └─ apps/web (React + Vite)
+   └─ apps/web (React + Vite, PWA)
          ├─ catálogo multi-veículo (?veiculo=<id>, seletor de coleção)
+         ├─ onboarding guiado e ficha de peça
          ├─ viewer 3D por perfil de veículo (motor + carro, lazy)
          ├─ procedimentos guiados + lista de peças
-         └─ quiz de identificação
+         ├─ quiz de identificação
+         └─ sobre, privacidade, créditos e gestão do progresso local
 ```
 
-O conteúdo é a fonte da verdade. O app descobre os veículos ativos pelo manifesto e pelas pastas de conteúdo, valida com Zod e renderiza. Se o conteúdo estiver inválido, o build falha. Veículos novos entram como bundle + manifesto + (quando houver 3D) perfil de cena — sem espalhar `if (veiculo === "gol")` pelo app.
+O conteúdo é a fonte da verdade. O app descobre os veículos ativos pelo manifesto e pelas pastas de conteúdo, valida com Zod no carregamento e no build. O CI bloqueia merge se `content:lint` ou os testes de schema/conteúdo falharem. Veículos novos entram como bundle + manifesto + (quando houver 3D) perfil de cena — sem espalhar `if (veiculo === "gol")` pelo app.
 
 Detalhes da coleção, schema de powertrain, rota, armazenamento por veículo e checklist de novo veículo: [vehicles.md](vehicles.md).
 
@@ -34,10 +36,10 @@ Detalhes da coleção, schema de powertrain, rota, armazenamento por veículo e 
 | Frontend    | React + Vite                        | Ecossistema, velocidade, PWA                                                           |
 | 3D          | Three.js + React Three Fiber + Drei | Melhor ecossistema web 3D                                                              |
 | Estilo      | CSS próprio (por enquanto)          | Controle visual e zero dependência                                                     |
-| Testes      | Vitest                              | Rápido, integrado ao Vite                                                              |
-| E2E         | Playwright                          | Fluxo real no navegador                                                                |
-| Conteúdo 3D | Blender + FreeCAD + Meshroom/COLMAP | Pipeline aberto                                                                        |
-| CI/CD       | GitHub Actions                      | Grátis para repositório público                                                        |
+| Testes      | Vitest + cobertura v8               | Rápido, integrado ao Vite, com gate no CI                                              |
+| E2E         | Playwright + axe-core               | Fluxos reais, acessibilidade automatizada, PWA/offline e resiliência                   |
+| Conteúdo 3D | Blender + gltfpack (Meshopt)        | Pipeline reproduzível por script                                                       |
+| CI/CD       | GitHub Actions + Dependabot         | Qualidade, cobertura, budgets, axe e deploy                                            |
 | Deploy      | Cloudflare Pages                    | CDN global, preview por PR e headers próprios (`_headers`); ver [deploy.md](deploy.md) |
 
 ## Por que web/PWA primeiro
@@ -45,7 +47,7 @@ Detalhes da coleção, schema de powertrain, rota, armazenamento por veículo e 
 - Funciona em qualquer celular sem instalação.
 - Link compartilhável e atualização instantânea.
 - Custo de distribuição próximo de zero.
-- Offline com service worker.
+- Offline com service worker (shell, catálogo, fontes e GLBs já visitados).
 - O mesmo código serve desktop e mobile.
 
 Unity/Unreal entram apenas se um dia precisarmos de física real de montagem ou de um “modo jogo” separado. Para o núcleo educacional, web 3D é mais acessível e mais barato.
@@ -62,17 +64,18 @@ Unity/Unreal entram apenas se um dia precisarmos de física real de montagem ou 
 
 ## Viewer 3D
 
-- Estado atual: GLB próprio do motor AP-1600 (25 peças), GLB licenciado do Gol G2 e underbody próprio; perfis por veículo em `apps/web/src/viewer/vehicleProfiles.ts`.
+- Estado atual: GLB próprio do motor AP-1600 (25 peças, ~772 mil triângulos), GLB licenciado do Gol G2, acabamentos próprios (`gol-details.glb`) e underbody próprio; perfis por veículo em `apps/web/src/viewer/vehicleProfiles.ts`.
 - Veículos ativos sem perfil 3D mostram estado “Modelo 3D em preparação” sem quebrar catálogo/procedimentos/quiz.
-- Carregamento lazy em chunk separado (`LazyEngineViewer`).
+- Carregamento lazy em chunk separado (`LazyEngineViewer`), comprimido com Meshopt.
 - Assets por veículo em `apps/web/public/models/vehicles/<vehicleId>/`.
-- Formato futuro: glTF/GLB com Draco/Meshopt e texturas KTX2.
-- Cada nó do GLB terá metadados `partId`/`occurrenceId`/`systemId`/`assemblyId` apontando para o JSON.
+- Contrato de peças: nós nomeados pelo `partId` no GLB + manifesto do perfil (`partModelsById`, `partViewsById`); acessórios visuais ficam agrupados nesses nós.
+- Acabamento: materiais PBR reprocessados por peça (`engineFinish.ts`), micro-relevo procedural sem UVs (`surfaceDetail.ts`), N8AO, ACES e sombras PCF no caminho GPU; modo `lowPower` para renderizador software ou telas < 600 px (sem sombras direcionais, N8AO baixo, câmera instantânea, `multisampling=0`).
+- Resiliência: overlay de carregamento com progresso (`useProgress`), error boundary com “Tentar novamente” (limpa o cache do GLTF e remonta o canvas) e boundary próprio para falha do chunk lazy.
 - Vista explodida: vetor `explode` por peça + animação.
 - Labels: overlay HTML.
 - Foco de procedimento: peças fora do passo ficam esmaecidas; peças do passo recebem contorno vermelho.
 - Corte: planos de clipping e materiais fantasma (próximo).
-- Performance: LOD, instancing, lazy loading por sistema, fallback 2.5D em aparelhos fracos.
+- Performance: metas atuais e próximos passos (LOD, KTX2 para texturas, instancing, lazy loading por sistema, fallback 2.5D e navegação de câmera por teclado).
 
 ## Procedimentos guiados
 
@@ -80,36 +83,65 @@ Unity/Unreal entram apenas se um dia precisarmos de física real de montagem ou 
 - O player controla etapa atual, progresso, navegação e conclusão.
 - O viewer recebe `focusPartIds` da etapa e destaca as peças correspondentes.
 - Peças internas ativam a transparência automaticamente.
-- O progresso é salvo em `localStorage`; não há backend nem dado pessoal.
+- O progresso é salvo em `localStorage` com namespace por veículo (`motor-aberto:<vehicleId>:...`); não há backend nem dado pessoal.
 - Os procedimentos atuais foram revisados contra manuais; a conferência física no veículo ainda está pendente.
 
 ## Quiz e lista de peças
 
 - O quiz é gerado do catálogo (`apps/web/src/quiz/quiz.ts`), com seed para testes determinísticos.
 - Tipos: função → peça, peça → montagem, apelido → peça e “qual não pertence”.
-- O melhor resultado fica em `localStorage` (`motor-aberto:quiz-best`).
+- O melhor resultado fica em `localStorage` com namespace por veículo (migração das chaves antigas do Gol).
 - A lista de peças do procedimento usa os OEMs do catálogo, copia texto e gera CSV.
 - A busca do catálogo é normalizada (sem acento/caixa) por `apps/web/src/search.ts`.
 
-## Testes
+## Onboarding, ajuda e transparência
 
-- **Schema:** contratos válidos e inválidos, incluindo combustão, carburado, híbrido e elétrico.
-- **Conteúdo:** IDs únicos, referências, árvore sem ciclo, fontes, privacidade, descoberta de veículos e manifesto da coleção.
-- **Componentes:** renderização do catálogo, coleção multi-veículo e indexação de bundles sintéticos.
-- **E2E:** abrir veículo → sistema → peça → procedimento; explosão, rótulos, internos, câmera, conclusão, persistência, mobile e seletor de veículos.
-- **Visual (próximo):** screenshot de câmera fixa + pixelmatch.
-- **Performance (próximo):** budget de GLB/textura e Lighthouse.
+- Primeira visita ao catálogo mostra um tour guiado em 3 etapas com ilustrações SVG, prática (abrir peça de exemplo, vista 3D, procedimentos), navegação e opção de pular; a conclusão fica salva no armazenamento local e o tour pode ser revisto.
+- O rodapé abre diálogos acessíveis (foco preso, fundo `inert`, fecha com Esc, devolve o foco) de **Sobre**, **Privacidade** e **Créditos e licenças**, com atribuição CC BY do modelo externo do Gol e contato público.
+- O diálogo de privacidade permite exportar o progresso em JSON, importar um backup validado, apagar somente os dados do Motor Aberto (preservando outras chaves do navegador) ou limpar pelo navegador.
+- Não há recursos de terceiros em runtime: fontes Saira, Saira Condensed e JetBrains Mono são auto-hospedadas em `public/fonts/` com licenças OFL.
 
-## Privacidade
+## PWA e offline
+
+- Service worker gerado no build pelo plugin em `apps/web/vite.config.ts` (`dist/sw.js`), versionado pelo hash dos assets.
+- Precache: HTML, JS, CSS, fontes, ícones, manifest, SVG de marca e imagem social; **não** entram GLBs (`/models/`), que são cacheados em runtime na primeira visita a cada cena.
+- Navegação: network-first com fallback para o `index.html` em cache e página offline mínima de emergência.
+- Registro só em produção (`import.meta.env.PROD`) em `apps/web/src/pwa.ts`; aviso de “Nova versão disponível” com atualização controlada pelo usuário e indicador de modo offline.
+- Assets em `public/models/`, `public/fonts/` e `_headers` (CSP, HSTS, cache) são copiados para o build; `sw.js` nunca é cacheado no HTTP.
+
+## Testes e qualidade
+
+- **Lint/format:** Biome (`pnpm lint`).
+- **Tipos:** TypeScript estrito (`pnpm typecheck`).
+- **Conteúdo:** `pnpm content:lint` (referências, IDs, ciclo, fontes, privacidade, manifesto e veículos ativos).
+- **Unitários (Vitest):** schema, conteúdo, mapeamento 3D, storage, quiz, procedimentos, progresso/backup e utilidades de veículo; cobertura v8 mínima de 60% statements/lines/functions e 45% branches sobre `packages/*/src` e `apps/web/src/**/*.ts` (`pnpm test:coverage`).
+- **E2E (Playwright, build de produção em `vite preview`):** catálogo, viewer 3D, exploração, procedimentos, desafio, quiz, mobile, coleção de veículos, acessibilidade por teclado, PWA/offline real, fontes locais, resiliência de carregamento/falha com retry, onboarding, privacidade/créditos e backup local.
+- **Acessibilidade automatizada:** `@axe-core/playwright` com tags WCAG 2.0/2.1 A/AA + best-practice; falha se houver violação séria ou crítica em catálogo, 3D, procedimentos, quiz, diálogos e mobile. Contrastes e nomes acessíveis corrigidos; fundo `inert` em modais.
+- **Budgets:** `pnpm check:budgets` valida artefatos obrigatórios do build (`sw.js`, `_headers`, `robots.txt`, `sitemap.xml`, manifest) e tamanhos (gzip/KB/MB) de catálogo, viewer, CSS e GLBs.
+- **Visual e cross-browser (próximo):** screenshot de câmera fixa + pixelmatch e smoke em Firefox/WebKit.
+- **Performance de runtime (próximo):** FPS/long tasks em dispositivo real, Lighthouse e monitoramento privacy-first.
+
+## Privacidade e segurança
 
 - Nenhum identificador do veículo no conteúdo público.
-- `vehicle.private.json` é ignorado pelo Git.
-- O lint falha se encontrar chaves como `vin`, `plate`, `renavam` ou `engineNumber` no bundle público.
+- `vehicle.private.json` é ignorado pelo Git; o lint falha se encontrar `vin`, `plate`, `renavam` ou `engineNumber` no bundle público.
+- Sem backend/login/analytics/cookies de terceiros; o progresso fica somente no `localStorage` e pode ser exportado, importado ou apagado pelo próprio app.
+- URLs de fontes e mídias restritas a `http:`/`https:` no schema (bloqueia `javascript:`, `data:`, `file:` etc.).
+- Links externos abrem com `rel="noopener noreferrer"` e aviso de nova aba.
+- Deploy com CSP restritiva (`script-src 'self' 'wasm-unsafe-eval'` para o decoder Meshopt), HSTS, `frame-ancestors 'none'`, `nosniff`, `Permissions-Policy` restritiva e cache imutável para assets/fontes com hash.
+- Actions do GitHub fixadas por commit SHA; Dependabot agrupado; `pnpm audit --prod --audit-level high` e `dependency-review` no CI.
 
-## Orçamento de performance (meta)
+## Orçamento de performance (gate atual)
 
-- Primeira carga do catálogo: ~110 KB gzip.
-- Chunk 3D lazy: ~265 KB gzip.
-- Modelo 3D por sistema: < 8 MB (com Draco).
-- Texturas: < 2 MB por sistema (KTX2).
-- 60 fps em Android intermediário; fallback 2.5D abaixo disso.
+Valores medidos no build de referência e verificados por `pnpm check:budgets`:
+
+| Item                   | Limite do gate | Estado de referência |
+| ---------------------- | -------------- | -------------------- |
+| JS inicial do catálogo | 170 KB gzip    | ~147 KB gzip         |
+| Chunk lazy do viewer   | 470 KB gzip    | ~427 KB gzip         |
+| CSS total              | 16 KB gzip     | ~13 KB gzip          |
+| Total de GLBs          | 7 MB           | ~6,2 MB              |
+| Maior GLB individual   | 3,2 MB         | ~2,84 MB (`ap1600`)  |
+| GLBs versionados       | 8              | 4                    |
+
+Metas aspiracionais para os próximos ciclos: code-splitting por veículo no catálogo, LOD/`AdaptiveDpr`, KTX2 quando houver texturas, 60 fps em Android intermediário e fallback 2.5D abaixo disso.
