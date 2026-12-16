@@ -3,6 +3,7 @@ import { type ThreeEvent, useThree } from "@react-three/fiber";
 import { useEffect, useMemo, useState } from "react";
 import { Group } from "three";
 import { applyEnginePartMaterials, prepareEngineModel } from "./engineModel.js";
+import { prepareGolDetails } from "./golModel.js";
 import { getPartGeometry } from "./meshGeometry.js";
 import type { PartView } from "./partViews.js";
 import {
@@ -107,7 +108,16 @@ export default function VehicleBlockout({
   }
   const systemViews = useMemo(() => buildSystemViews(sceneProfile.systems), [sceneProfile]);
   const { scene } = useGLTF(sceneProfile.vehicleModelUrl);
-  const model = useMemo(() => adapter.prepareVehicleModel(scene), [adapter, scene]);
+  const { scene: detailScene } = useGLTF(
+    sceneProfile.detailsModelUrl ?? sceneProfile.vehicleModelUrl,
+  );
+  const model = useMemo(() => {
+    const prepared = adapter.prepareVehicleModel(scene);
+    if (sceneProfile.detailsModelUrl && detailScene !== scene) {
+      prepareGolDetails(detailScene, prepared);
+    }
+    return prepared;
+  }, [adapter, detailScene, scene, sceneProfile.detailsModelUrl]);
   const { scene: underbodyScene } = useGLTF(sceneProfile.underbodyModelUrl);
   const underbody = useMemo(() => prepareUnderbodyModel(underbodyScene), [underbodyScene]);
   const invalidate = useThree((state) => state.invalidate);

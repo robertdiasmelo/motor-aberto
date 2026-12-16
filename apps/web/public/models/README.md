@@ -12,9 +12,19 @@ pasta de conteúdo em `content/vehicles/<vehicleId>/`.
 - **Alterações no Motor Aberto:** conversão para GLB com texturas recuperadas, dimensões normalizadas para 3,807 m, pintura externa trocada para vermelho com clearcoat, rodas/calotas em preto, separação entre carroceria e rodas para raio-X/seleção, compressão Meshopt via `gltfpack`.
 - **Observação:** o asset representa um Gol G2 de duas portas usado como referência visual; medidas técnicas e informações mecânicas continuam vindo do catálogo/manuais do projeto, não do modelo de terceiros.
 
-## `vehicles/gol-1995-cli-16/ap1600.glb` (2,8 MB, ~752 mil triângulos; manifesto em `apps/web/src/viewer/ap1600-manifest.json`)
+## `vehicles/gol-1995-cli-16/gol-details.glb` (28 KB)
 
-Gerados pelo script próprio [`tools/blender/build_ap1600.py`](../../../tools/blender/build_ap1600.py) (Blender 4.3 headless), com 25 nós nomeados pelo `partId`, materiais PBR e compressão Meshopt. Inclui bloco com nervuras/fundidos/plugues/número de fundição, cabeçote 8V com flanges, prisioneiros, velas completas e distribuidor Hall com cabos vermelhos, tampa de válvulas com inscrição “AP 1600” em relevo e tampa de óleo amarela, corpo de borboleta CFI com TPS/regulador/atuador/mangueiras e panela do filtro de ar com nervuras radiais/borboleta/duto, coletores com flanges e prisioneiros (escape com sonda lambda), correia dentada, tensor, polia/amortecedor do virabrequim, alternador com suporte/ventoinha/polia e correia de acessórios, bomba d’água com polia/nervuras, cárter estampado com nervuras cruzadas, virabrequim/pistões/bielas com detalhes usinados e volante com pista de atrito. Acabamento em estilo técnico: materiais foscos/satinados (menor metalness/brilho), com contraste por peça em `engineFinish.ts` e micro-relevo procedural sem UVs em `surfaceDetail.ts` (ruído 3D no shader). O conteúdo é original do Motor Aberto (CC BY-SA 4.0). Para regenerar:
+Gerado por [`tools/blender/build_gol_details.py`](../../../tools/blender/build_gol_details.py) (próprio, CC BY-SA 4.0), com compressão Meshopt. Complementa o GLB licenciado do carro com faixas protetoras laterais pretas em três segmentos por lado, placas dianteira e traseira com a identificação fictícia “GOL 1995” (moldura, faixa e caracteres em relevo) e um pequeno acabamento de isca. O arquivo já vem nas coordenadas normalizadas do veículo (frente −X, solo Y=0) e é acoplado ao grupo da carroceria para acompanhar opacidade/raio-X/seleção. Para regenerar:
+
+```bash
+blender --background --factory-startup --python tools/blender/build_gol_details.py
+npx gltfpack -i apps/web/public/models/vehicles/gol-1995-cli-16/gol-details.glb -o /tmp/gol-details-packed.glb -cc -kn -km -ke
+mv /tmp/gol-details-packed.glb apps/web/public/models/vehicles/gol-1995-cli-16/gol-details.glb
+```
+
+## `vehicles/gol-1995-cli-16/ap1600.glb` (2,9 MB, ~772 mil triângulos; manifesto em `apps/web/src/viewer/ap1600-manifest.json`)
+
+Gerados pelo script próprio [`tools/blender/build_ap1600.py`](../../../tools/blender/build_ap1600.py) (Blender 4.3 headless), com 25 nós nomeados pelo `partId`, materiais PBR e compressão Meshopt. Inclui bloco com nervuras/fundidos/plugues/número de fundição, cabeçote 8V com flanges, prisioneiros, velas completas e distribuidor Hall com cabos vermelhos, tampa de válvulas com inscrição “AP 1600” em relevo e tampa de óleo amarela, corpo de borboleta CFI com TPS/regulador/atuador/mangueiras e panela do filtro de ar com nervuras radiais/borboleta/duto, coletores com flanges e prisioneiros (escape com sonda lambda), correia dentada, tensor, polia/amortecedor do virabrequim, alternador com suporte/ventoinha/polia e correia de acessórios, bomba d’água com polia/nervuras, motor de partida (carcaça, solenoide, pinhão, suporte e cabos), cárter estampado com nervuras cruzadas, virabrequim/pistões/bielas com detalhes usinados e volante com pista de atrito. Acabamento em estilo técnico: materiais foscos/satinados (menor metalness/brilho), com contraste por peça em `engineFinish.ts` e micro-relevo procedural sem UVs em `surfaceDetail.ts` (ruído 3D no shader). O conteúdo é original do Motor Aberto (CC BY-SA 4.0). Para regenerar:
 
 ```bash
 blender --background --factory-startup --python tools/blender/build_ap1600.py

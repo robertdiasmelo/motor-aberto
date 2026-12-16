@@ -605,6 +605,75 @@ def build_block():
     )
     torus_dir("alternador-cabo-terminal", (-0.226, 0.066, 0.17), 0.008, 0.002, M["copper"], "X", 16, 5)
 
+    # Motor de partida (starter) no lado do escape, fixado ao bloco
+    ST_X, ST_Y, ST_Z = 0.145, 0.045, -0.205
+    cyl("partida-carcaca", (ST_X, ST_Y, ST_Z), 0.038, 0.130, M["steel_dark"], "X", 56, 0.004)
+    cyl("partida-tampa-traseira", (ST_X - 0.071, ST_Y, ST_Z), 0.041, 0.012, M["steel"], "X", 48, 0.002)
+    for dx in (-0.034, 0.0, 0.034):
+        torus_dir("partida-cinta", (ST_X + dx, ST_Y, ST_Z), 0.039, 0.0022, M["steel"], "X", 40, 6)
+    cyl("partida-nariz", (ST_X + 0.090, ST_Y, ST_Z), 0.026, 0.055, M["alu_dark"], "X", 48, 0.003)
+    cyl("partida-flange", (ST_X + 0.070, ST_Y, ST_Z), 0.047, 0.010, M["iron"], "X", 56, 0.002)
+    for i in range(3):
+        a = i * 2 * math.pi / 3 + 0.4
+        bolt(
+            "partida-flange-parafuso",
+            (ST_X + 0.079, ST_Y + 0.036 * math.cos(a), ST_Z + 0.036 * math.sin(a)),
+            0.0045,
+            0.014,
+            M["zinc"],
+            "X",
+            thread=False,
+        )
+    cyl("partida-eixo", (ST_X + 0.128, ST_Y, ST_Z), 0.014, 0.060, M["steel"], "X", 32, 0.001)
+    cyl("partida-pinhao", (ST_X + 0.158, ST_Y, ST_Z), 0.019, 0.020, M["steel_dark"], "X", 32, 0.001)
+    for i in range(16):
+        a = i * 2 * math.pi / 16
+        box(
+            "partida-pinhao-dente",
+            (ST_X + 0.158, ST_Y + 0.019 * math.cos(a), ST_Z + 0.019 * math.sin(a)),
+            (0.018, 0.004, 0.004),
+            M["steel"],
+            0,
+            (a, 0, 0),
+        )
+    # Solenoide, terminais e alavanca de acionamento
+    cyl("partida-solenoide", (ST_X - 0.022, ST_Y + 0.052, ST_Z + 0.008), 0.019, 0.086, M["steel_dark"], "X", 40, 0.003)
+    cyl("partida-solenoide-tampa", (ST_X + 0.027, ST_Y + 0.052, ST_Z + 0.008), 0.022, 0.012, M["plastic_gloss"], "X", 36, 0.002)
+    cyl("partida-solenoide-tampa-traseira", (ST_X - 0.068, ST_Y + 0.052, ST_Z + 0.008), 0.021, 0.010, M["plastic_gloss"], "X", 36, 0.002)
+    cyl("partida-terminal-bateria", (ST_X - 0.055, ST_Y + 0.068, ST_Z + 0.020), 0.006, 0.018, M["copper"], "Z", 18, 0.001)
+    bolt("partida-terminal-porca", (ST_X - 0.055, ST_Y + 0.068, ST_Z + 0.030), 0.005, 0.010, M["zinc"], "Z")
+    cyl("partida-terminal-ignicao", (ST_X - 0.038, ST_Y + 0.070, ST_Z - 0.004), 0.0045, 0.014, M["copper"], "Z", 16, 0.001)
+    box("partida-alavanca", (ST_X + 0.055, ST_Y + 0.030, ST_Z + 0.006), (0.060, 0.010, 0.018), M["steel_dark"], 0.002, (0, 0, 0.25))
+    cyl("partida-alavanca-pino", (ST_X + 0.022, ST_Y + 0.024, ST_Z + 0.014), 0.006, 0.026, M["steel"], "Z", 18, 0.001)
+    # Suporte no bloco, parafusos e cabos
+    box("partida-suporte-placa", (ST_X, 0.055, -0.160), (0.095, 0.070, 0.012), M["iron"], 0.004)
+    box("partida-suporte-braco", (ST_X - 0.020, 0.043, -0.178), (0.070, 0.040, 0.032), M["iron"], 0.004)
+    for x in (ST_X - 0.032, ST_X + 0.032):
+        for y in (0.035, 0.075):
+            bolt("partida-suporte-parafuso", (x, y, -0.168), 0.006, 0.020, M["zinc"], "Z")
+    torus_dir("partida-corpo-abracadeira", (ST_X + 0.050, ST_Y, ST_Z), 0.0395, 0.0025, M["steel"], "X", 44, 6)
+    hose(
+        "partida-cabo-bateria",
+        [
+            (ST_X - 0.055, ST_Y + 0.068, ST_Z + 0.034),
+            (ST_X - 0.085, ST_Y + 0.100, ST_Z + 0.045),
+            (ST_X - 0.135, ST_Y + 0.135, ST_Z + 0.050),
+            (ST_X - 0.205, ST_Y + 0.160, ST_Z + 0.040),
+        ],
+        0.005,
+        M["red"],
+        clamp_start=True,
+        clamp_end=False,
+    )
+    torus_dir("partida-cabo-terminal", (ST_X - 0.055, ST_Y + 0.068, ST_Z + 0.036), 0.007, 0.002, M["copper"], "Z", 16, 5)
+    tube(
+        "partida-cabo-massa",
+        [(ST_X + 0.015, ST_Y - 0.030, ST_Z + 0.028), (ST_X - 0.020, ST_Y - 0.050, ST_Z + 0.045), (ST_X - 0.070, ST_Y - 0.030, -0.166)],
+        0.004,
+        M["black"],
+    )
+    box("partida-cabo-massa-clipe", (ST_X - 0.064, ST_Y - 0.030, -0.164), (0.018, 0.020, 0.010), M["steel_dark"], 0.002)
+
     register("part.engine.block", (0, 0, 0), (0, 0, 0), (0, 0.66, 0))
 
 

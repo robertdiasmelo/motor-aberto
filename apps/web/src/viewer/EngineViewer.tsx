@@ -185,7 +185,7 @@ function ViewerEffects() {
   const { lowPower } = useViewerQuality();
 
   return (
-    <EffectComposer multisampling={0} enableNormalPass={false}>
+    <EffectComposer multisampling={lowPower ? 0 : 4} enableNormalPass={false}>
       <N8AO
         halfRes={lowPower}
         quality={lowPower ? "low" : "high"}

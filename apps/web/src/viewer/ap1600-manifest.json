@@ -4,7 +4,7 @@
     "position": [0.0, 0.0, -0.0],
     "explode": [0, 0, 0],
     "labelOffset": [0.0, 0.66, 0.0],
-    "triangles": 120872
+    "triangles": 141584
   },
   {
     "partId": "part.engine.crankcase",

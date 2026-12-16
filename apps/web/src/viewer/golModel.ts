@@ -4,6 +4,7 @@ import {
   BufferGeometry,
   Color,
   Group,
+  Matrix4,
   Mesh,
   MeshPhysicalMaterial,
   MeshStandardMaterial,
@@ -21,7 +22,7 @@ export type GolModelParts = {
   wheels: Group;
 };
 
-const PAINT_COLOR = "#a52822";
+const PAINT_COLOR = "#9f211d";
 
 function openBlackUnderside(mesh: Mesh, worldMatrix: import("three").Matrix4): void {
   const geo = mesh.geometry;
@@ -117,11 +118,11 @@ function createBodyPaint(): MeshPhysicalMaterial {
   return new MeshPhysicalMaterial({
     name: "Gol vermelho — pintura",
     color: PAINT_COLOR,
-    metalness: 0.34,
-    roughness: 0.24,
+    metalness: 0.38,
+    roughness: 0.21,
     clearcoat: 1,
-    clearcoatRoughness: 0.07,
-    envMapIntensity: 1.15,
+    clearcoatRoughness: 0.045,
+    envMapIntensity: 1.22,
   });
 }
 
@@ -231,6 +232,53 @@ export type GolMaterialState = {
   emissive?: string;
   emissiveIntensity?: number;
 };
+
+/**
+ * Acopla o GLB próprio de acabamentos externos (faixas laterais e placas) ao
+ * corpo do carro. O detalhe já vem em coordenadas normalizadas do veículo
+ * (frente −X, solo Y=0), então recebe a inversa da transformação do root do
+ * GLB licenciado e passa a acompanhar opacidade/raio-X/seleção da carroceria.
+ */
+export function prepareGolDetails(source: Object3D, car: GolModelParts): Group {
+  const existing = car.body.getObjectByName("gol-g2-details");
+  if (existing instanceof Group) {
+    return existing;
+  }
+  const details = new Group();
+  details.name = "gol-g2-details";
+  const inverse = new Matrix4().copy(car.root.matrix).invert();
+  inverse.decompose(details.position, details.quaternion, details.scale);
+
+  const clone = source.clone(true);
+  clone.updateMatrixWorld(true);
+  const materialClones = new Map<MeshStandardMaterial, MeshStandardMaterial>();
+
+  clone.traverse((object) => {
+    if (!(object instanceof Mesh)) {
+      return;
+    }
+
+    object.castShadow = true;
+    object.receiveShadow = true;
+    object.userData.systemId = "body";
+
+    const sourceMaterial = Array.isArray(object.material) ? object.material[0] : object.material;
+    if (!sourceMaterial) {
+      return;
+    }
+
+    let cloneMaterial = materialClones.get(sourceMaterial as MeshStandardMaterial);
+    if (!cloneMaterial) {
+      cloneMaterial = sourceMaterial.clone() as MeshStandardMaterial;
+      materialClones.set(sourceMaterial as MeshStandardMaterial, cloneMaterial);
+    }
+    object.material = cloneMaterial;
+  });
+
+  details.add(clone);
+  car.body.add(details);
+  return details;
+}
 
 export function applyGolMaterialState(
   group: Object3D,

@@ -1,5 +1,6 @@
 import type { Vec3 } from "./explode.js";
 import {
+  GOL_DETAILS_MODEL_URL,
   GOL_ENGINE_MODEL_URL,
   GOL_UNDERBODY_MODEL_URL,
   GOL_VEHICLE_MODEL_URL,
@@ -40,6 +41,7 @@ export type VehicleViewerProfile = {
   partViewsById: ReadonlyMap<string, PartView>;
   vehicleScene: {
     vehicleModelUrl: string;
+    detailsModelUrl?: string;
     underbodyModelUrl: string;
     groundOffset: number;
     /** Posição e escala do conjunto motor no referencial do carro. */
@@ -60,6 +62,7 @@ export const GOL_VIEWER_PROFILE: VehicleViewerProfile = {
   partViewsById: PART_VIEW_BY_ID,
   vehicleScene: {
     vehicleModelUrl: GOL_VEHICLE_MODEL_URL,
+    detailsModelUrl: GOL_DETAILS_MODEL_URL,
     underbodyModelUrl: GOL_UNDERBODY_MODEL_URL,
     groundOffset: BODY_GROUND_OFFSET,
     enginePlacement: { position: [-0.98, 0.55, 0], scale: 0.46 },
