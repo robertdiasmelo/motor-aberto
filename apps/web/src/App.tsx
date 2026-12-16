@@ -5,6 +5,7 @@ import type {
   ReactNode,
 } from "react";
 import { useEffect, useMemo, useRef, useState } from "react";
+import { FeedbackPreferences } from "./components/FeedbackPreferences";
 import { Icon, type IconName } from "./components/Icon";
 import { InfoSheet, type InfoTopic } from "./components/InfoSheet";
 import { OnboardingTutorial } from "./components/OnboardingTutorial";
@@ -541,6 +542,8 @@ function HelpSheet({ onClose }: { onClose: () => void }) {
           Conteúdo educativo baseado em manuais do veículo. Não substitui o manual do fabricante nem
           a avaliação de um profissional.
         </p>
+
+        <FeedbackPreferences />
 
         <button type="button" className="primary-button" onClick={onClose}>
           Entendi

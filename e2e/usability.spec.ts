@@ -14,6 +14,28 @@ test.describe("ajuda", () => {
     await page.getByRole("button", { name: "Entendi" }).click();
     await expect(dialog).toBeHidden();
   });
+
+  test("preferências de sons e vibração ficam salvas no aparelho", async ({ page }) => {
+    await page.goto("/");
+    await page.getByRole("button", { name: "Ajuda" }).click();
+
+    const dialog = page.getByRole("dialog", { name: "Como usar o Motor Aberto" });
+    const sound = dialog.getByRole("checkbox", { name: /Sons de acerto/ });
+    const vibration = dialog.getByRole("checkbox", { name: /Vibração nos acertos/ });
+    await expect(sound).toBeChecked();
+    await expect(vibration).toBeChecked();
+
+    await sound.uncheck();
+    await vibration.uncheck();
+    await expect
+      .poll(() => page.evaluate(() => localStorage.getItem("motor-aberto:feedback-v1")))
+      .toBe('{"sound":false,"vibration":false}');
+
+    await page.reload();
+    await page.getByRole("button", { name: "Ajuda" }).click();
+    await expect(dialog.getByRole("checkbox", { name: /Sons de acerto/ })).not.toBeChecked();
+    await expect(dialog.getByRole("checkbox", { name: /Vibração nos acertos/ })).not.toBeChecked();
+  });
 });
 
 test.describe("mobile-first", () => {

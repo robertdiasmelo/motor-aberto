@@ -1,6 +1,7 @@
 import type { Assembly, Part } from "@motor-aberto/schema";
 import { useEffect, useState } from "react";
 import { Icon } from "../components/Icon";
+import { playFeedback } from "../feedback";
 import { readVehicleStorage, writeVehicleStorage } from "../storage";
 import { buildQuiz, type QuizQuestion } from "./quiz";
 
@@ -56,8 +57,10 @@ export default function QuizView({
     }
 
     setSelected(optionIndex);
+    const correct = optionIndex === current.answerIndex;
+    playFeedback(correct ? "correct" : "wrong");
 
-    if (optionIndex === current.answerIndex) {
+    if (correct) {
       setScore((value) => value + 1);
     }
   };
@@ -70,6 +73,7 @@ export default function QuizView({
     if (index + 1 >= questions.length) {
       setBest((value) => Math.max(value, score));
       setFinished(true);
+      playFeedback("complete");
       return;
     }
 

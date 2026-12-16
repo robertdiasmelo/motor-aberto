@@ -5511,3 +5511,55 @@ a.brand:hover .brand__title span {
   outline: 2px solid var(--accent-2);
   outline-offset: 2px;
 }
+
+/* Preferências de retorno sonoro e vibração (Ajuda) */
+.feedback-prefs {
+  display: grid;
+  gap: 8px;
+  margin: 0 0 14px;
+  padding: 12px;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  background: #101010;
+}
+
+.feedback-prefs legend {
+  padding: 0 4px;
+  color: var(--accent-2);
+  font-family: var(--font-mono);
+  font-size: 10px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.feedback-prefs__option {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  min-height: 44px;
+  cursor: pointer;
+}
+
+.feedback-prefs__option input {
+  width: 20px;
+  height: 20px;
+  flex: 0 0 20px;
+  margin: 2px 0 0;
+  accent-color: var(--accent);
+}
+
+.feedback-prefs__option span {
+  display: grid;
+  gap: 2px;
+}
+
+.feedback-prefs__option strong {
+  color: var(--text);
+  font-size: 13px;
+}
+
+.feedback-prefs__option small {
+  color: var(--muted);
+  font-size: 11.5px;
+  line-height: 1.4;
+}

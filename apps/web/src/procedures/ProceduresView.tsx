@@ -1,6 +1,7 @@
 import type { Assembly, Part, Procedure, ProcedureStep, System } from "@motor-aberto/schema";
 import { useEffect, useMemo, useState } from "react";
 import { Icon } from "../components/Icon";
+import { playFeedback } from "../feedback";
 import { readVehicleStorage, writeVehicleStorage } from "../storage";
 import type { CameraPreset } from "../viewer/EngineViewer";
 import LazyEngineViewer from "../viewer/LazyEngineViewer";
@@ -245,6 +246,7 @@ export default function ProceduresView({
       setChallengeMistakes((current) => current + 1);
       setChallengeStepHasMistake(true);
       setChallengeWrongStepId(pickedStepId);
+      playFeedback("wrong");
       return;
     }
 
@@ -259,6 +261,7 @@ export default function ProceduresView({
     if (nextCompleted.length >= procedure.steps.length) {
       setChallengeFinished(true);
       setExplode(0);
+      playFeedback("complete");
       setChallengeBest((current) => ({
         ...current,
         [procedure.id]: updateChallengeBest(current[procedure.id], {
@@ -269,6 +272,8 @@ export default function ProceduresView({
       setCompletedIds((current) =>
         current.includes(procedure.id) ? current : [...current, procedure.id],
       );
+    } else {
+      playFeedback("correct");
     }
   };
 
@@ -284,6 +289,7 @@ export default function ProceduresView({
         current.includes(procedure.id) ? current : [...current, procedure.id],
       );
       setExplode(0);
+      playFeedback("complete");
       return;
     }
 
