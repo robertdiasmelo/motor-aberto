@@ -191,6 +191,9 @@ function clearViewerModelCache(viewerProfile: VehicleViewerProfile): void {
   if (viewerProfile.vehicleScene.detailsModelUrl) {
     urls.add(viewerProfile.vehicleScene.detailsModelUrl);
   }
+  if (viewerProfile.vehicleScene.wheelsModelUrl) {
+    urls.add(viewerProfile.vehicleScene.wheelsModelUrl);
+  }
   for (const url of urls) {
     useGLTF.clear(url);
   }

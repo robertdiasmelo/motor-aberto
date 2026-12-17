@@ -4,6 +4,7 @@ import {
   GOL_ENGINE_MODEL_URL,
   GOL_UNDERBODY_MODEL_URL,
   GOL_VEHICLE_MODEL_URL,
+  GOL_WHEELS_MODEL_URL,
 } from "./modelAssets.js";
 import { PART_MODEL_BY_ID, type PartModel } from "./partModels.js";
 import { PART_VIEW_BY_ID, PART_VIEWS, type PartView } from "./partViews.js";
@@ -42,6 +43,7 @@ export type VehicleViewerProfile = {
   vehicleScene: {
     vehicleModelUrl: string;
     detailsModelUrl?: string;
+    wheelsModelUrl?: string;
     underbodyModelUrl: string;
     groundOffset: number;
     /** Posição e escala do conjunto motor no referencial do carro. */
@@ -63,6 +65,7 @@ export const GOL_VIEWER_PROFILE: VehicleViewerProfile = {
   vehicleScene: {
     vehicleModelUrl: GOL_VEHICLE_MODEL_URL,
     detailsModelUrl: GOL_DETAILS_MODEL_URL,
+    wheelsModelUrl: GOL_WHEELS_MODEL_URL,
     underbodyModelUrl: GOL_UNDERBODY_MODEL_URL,
     groundOffset: BODY_GROUND_OFFSET,
     enginePlacement: { position: [-0.98, 0.55, 0], scale: 0.46 },

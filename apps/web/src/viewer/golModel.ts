@@ -166,6 +166,58 @@ function createRimMaterial(): MeshStandardMaterial {
 }
 
 /**
+ * Separa uma geometria de roda que contenha os dois lados do carro (os pneus
+ * e aros do GLB licenciado vêm em pares por eixo) em duas geometrias, uma por
+ * lado do plano Z=0. As atribuições de vértice são compartilhadas; só o índice
+ * muda, então o custo é baixo e cada roda pode seguir seu próprio canto na
+ * vista explodida.
+ */
+export function splitWheelGeometryBySide(mesh: Mesh): [BufferGeometry, BufferGeometry] | null {
+  mesh.updateMatrixWorld(true);
+  const geometry = mesh.geometry;
+  const position = geometry.attributes.position;
+  if (!position || position.count === 0) {
+    return null;
+  }
+  const matrix = mesh.matrixWorld;
+  const point = new Vector3();
+  const worldZ = (index: number): number =>
+    point.fromBufferAttribute(position, index).applyMatrix4(matrix).z;
+
+  const sourceIndex = geometry.index;
+  const triangleCount = sourceIndex ? sourceIndex.count / 3 : position.count / 3;
+  const negative: number[] = [];
+  const positive: number[] = [];
+
+  for (let triangle = 0; triangle < triangleCount; triangle += 1) {
+    const offset = triangle * 3;
+    const i0 = sourceIndex ? sourceIndex.getX(offset) : offset;
+    const i1 = sourceIndex ? sourceIndex.getX(offset + 1) : offset + 1;
+    const i2 = sourceIndex ? sourceIndex.getX(offset + 2) : offset + 2;
+    const centroidZ = (worldZ(i0) + worldZ(i1) + worldZ(i2)) / 3;
+    const target = centroidZ < 0 ? negative : positive;
+    target.push(i0, i1, i2);
+  }
+
+  if (negative.length === 0 || positive.length === 0) {
+    return null;
+  }
+
+  const build = (indices: number[]): BufferGeometry => {
+    const piece = new BufferGeometry();
+    for (const [name, attribute] of Object.entries(geometry.attributes)) {
+      piece.setAttribute(name, attribute);
+    }
+    piece.setIndex(indices);
+    piece.computeBoundingBox();
+    piece.computeBoundingSphere();
+    return piece;
+  };
+
+  return [build(negative), build(positive)];
+}
+
+/**
  * Prepara o GLB licenciado do Gol G2 para o referencial do Motor Aberto:
  * frente em -X, solo em Y=0, comprimento real de 3,807 m. A malha é separada
  * em carroceria e rodas para manter a seleção de sistemas e o raio-X.
@@ -221,7 +273,7 @@ export function prepareGolModel(source: Object3D): GolModelParts {
   const wheelBox = new Box3();
   const wheelCenter = new Vector3();
   const wheelSize = new Vector3();
-  const wheelMeshes: Mesh[] = [];
+  let wheelMeshes: Mesh[] = [];
 
   for (const mesh of meshes) {
     wheelBox.setFromObject(mesh);
@@ -270,6 +322,33 @@ export function prepareGolModel(source: Object3D): GolModelParts {
   }
 
   root.remove(content);
+  root.updateMatrixWorld(true);
+
+  // Os pneus e aros do GLB base vêm em pares (lado esquerdo + direito) por
+  // eixo. Separa cada malha em duas para que as quatro rodas possam ir para
+  // cantos próprios na vista explodida.
+  const splitWheels: Mesh[] = [];
+  for (const mesh of wheelMeshes) {
+    const pieces = splitWheelGeometryBySide(mesh);
+    if (!pieces) {
+      splitWheels.push(mesh);
+      continue;
+    }
+    mesh.parent?.remove(mesh);
+    for (const geometry of pieces) {
+      const piece = new Mesh(geometry, mesh.material);
+      piece.name = mesh.name;
+      piece.position.copy(mesh.position);
+      piece.quaternion.copy(mesh.quaternion);
+      piece.scale.copy(mesh.scale);
+      piece.castShadow = mesh.castShadow;
+      piece.receiveShadow = mesh.receiveShadow;
+      piece.userData = { ...mesh.userData };
+      wheels.add(piece);
+      splitWheels.push(piece);
+    }
+  }
+  wheelMeshes = splitWheels;
   root.updateMatrixWorld(true);
 
   // Separa as quatro rodas em grupos próprios para a vista explodida do carro.
@@ -346,6 +425,68 @@ export function prepareGolDetails(source: Object3D, car: GolModelParts): Group {
   details.add(clone);
   car.body.add(details);
   return details;
+}
+
+/**
+ * Acopla o GLB próprio de detalhes das rodas (banda de rodagem, flancos, aro,
+ * cubo, porcas e válvulas) aos quatro grupos de roda já separados, para que
+ * acompanhem a seleção de "Rodas e pneus", o raio-X e a vista explodida.
+ */
+export function prepareGolWheels(source: Object3D, car: GolModelParts): Group {
+  const markerName = "gol-g2-wheel-details";
+  const existing = car.wheels.getObjectByName(markerName);
+  if (existing instanceof Group) {
+    return existing;
+  }
+  const marker = new Group();
+  marker.name = markerName;
+  car.wheels.add(marker);
+
+  const inverseRoot = new Matrix4().copy(car.root.matrix).invert();
+  const wrappers = new Map<WheelCornerName, Group>();
+  for (const corner of car.wheelCorners) {
+    const wrapper = new Group();
+    wrapper.name = `gol-wheel-details-${corner.name}`;
+    inverseRoot.decompose(wrapper.position, wrapper.quaternion, wrapper.scale);
+    corner.group.add(wrapper);
+    wrappers.set(corner.name, wrapper);
+  }
+
+  source.updateMatrixWorld(true);
+  const materialClones = new Map<MeshStandardMaterial, MeshStandardMaterial>();
+  const center = new Vector3();
+  const box = new Box3();
+
+  source.traverse((object) => {
+    if (!(object instanceof Mesh)) {
+      return;
+    }
+    box.setFromObject(object);
+    box.getCenter(center);
+    const cornerName: WheelCornerName = `${center.x < 0 ? "front" : "rear"}-${center.z < 0 ? "left" : "right"}`;
+    const wrapper = wrappers.get(cornerName);
+    if (!wrapper) {
+      return;
+    }
+    const sourceMaterial = Array.isArray(object.material) ? object.material[0] : object.material;
+    if (!sourceMaterial) {
+      return;
+    }
+    let materialClone = materialClones.get(sourceMaterial as MeshStandardMaterial);
+    if (!materialClone) {
+      materialClone = sourceMaterial.clone() as MeshStandardMaterial;
+      materialClones.set(sourceMaterial as MeshStandardMaterial, materialClone);
+    }
+    const mesh = new Mesh(object.geometry, materialClone);
+    mesh.name = object.name;
+    object.matrixWorld.decompose(mesh.position, mesh.quaternion, mesh.scale);
+    mesh.castShadow = true;
+    mesh.receiveShadow = true;
+    mesh.userData.systemId = "wheels";
+    wrapper.add(mesh);
+  });
+
+  return marker;
 }
 
 export function applyGolMaterialState(

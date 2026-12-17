@@ -156,8 +156,9 @@ function CreditsContent() {
           <li>Código-fonte: licença MIT.</li>
           <li>Textos, dados, identidade visual e modelos próprios: CC BY-SA 4.0.</li>
           <li>
-            Modelos <code>ap1600.glb</code>, <code>underbody.glb</code> e{" "}
-            <code>gol-details.glb</code>: originais do Motor Aberto, CC BY-SA 4.0.
+            Modelos <code>ap1600.glb</code>, <code>underbody.glb</code>,{" "}
+            <code>gol-details.glb</code> e <code>gol-wheels.glb</code>: originais do Motor Aberto,
+            CC BY-SA 4.0.
           </li>
         </ul>
       </section>

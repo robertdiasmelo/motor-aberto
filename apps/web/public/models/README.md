@@ -12,6 +12,16 @@ pasta de conteúdo em `content/vehicles/<vehicleId>/`.
 - **Alterações no Motor Aberto:** conversão para GLB com texturas recuperadas, dimensões normalizadas para 3,807 m, pintura externa trocada para vermelho com clearcoat, rodas/calotas em preto, separação entre carroceria e rodas para raio-X/seleção, compressão Meshopt via `gltfpack`.
 - **Observação:** o asset representa um Gol G2 de duas portas usado como referência visual; medidas técnicas e informações mecânicas continuam vindo do catálogo/manuais do projeto, não do modelo de terceiros.
 
+## `vehicles/gol-1995-cli-16/gol-wheels.glb` (~364 KB)
+
+Gerado por [`tools/blender/build_gol_wheels.py`](../../../tools/blender/build_gol_wheels.py) (próprio, CC BY-SA 4.0), com compressão Meshopt. Complementa as quatro rodas do GLB licenciado com banda de rodagem em blocos e ombros, frisos de flanco, aro do talão, cubo central, porcas hexagonais 4×100 com sede e hastes de válvula. O `prepareGolModel` divide os pares de pneus/aros por lado (o GLB base traz os dois lados em uma malha por eixo) e o `prepareGolWheels` acopla os detalhes a cada canto. Para regenerar:
+
+```bash
+blender --background --factory-startup --python tools/blender/build_gol_wheels.py
+npx gltfpack -i apps/web/public/models/vehicles/gol-1995-cli-16/gol-wheels.glb -o /tmp/gol-wheels-packed.glb -cc -kn -km -ke
+mv /tmp/gol-wheels-packed.glb apps/web/public/models/vehicles/gol-1995-cli-16/gol-wheels.glb
+```
+
 ## `vehicles/gol-1995-cli-16/gol-details.glb` (~148 KB)
 
 Gerado por [`tools/blender/build_gol_details.py`](../../../tools/blender/build_gol_details.py) (próprio, CC BY-SA 4.0), com compressão Meshopt. Complementa o GLB licenciado do carro com faixas protetoras laterais pretas em três segmentos por lado, placas dianteira e traseira com a identificação fictícia “GOL 1995” (moldura, faixa e caracteres em relevo), limpadores de para-brisa (palhetas, braços e pivôs), lavadores no capô, emblemas cromados dianteiro/traseiro, maçanetas externas, para-barros nas quatro rodas e interior completo (carpete, painel com mostradores, console, volante, bancos dianteiros/traseiro com tecido e insertos, apoios de cabeça, cintos dianteiros, rádio, alto-falantes, câmbio, freio de mão, forrações/descansos de porta, retrovisores e bandeja traseira). O arquivo já vem nas coordenadas normalizadas do veículo (frente −X, solo Y=0) e é acoplado ao grupo da carroceria para acompanhar opacidade/raio-X/seleção. Para regenerar:
