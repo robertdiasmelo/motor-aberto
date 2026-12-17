@@ -25,6 +25,30 @@ export const VEHICLE_EXPLODE_OFFSETS: Record<string, Vec3> = {
   brakes: [0, 0.03, 0],
 };
 
+/**
+ * Sub-explosão de subconjuntos internos (freios e suspensão), em relação ao
+ * sistema já deslocado. Mantém a leitura em camadas do carro completo.
+ */
+export const VEHICLE_SUB_EXPLODE_OFFSETS: Record<string, Vec3> = {
+  "suspension.front": [-0.22, 0.08, 0],
+  "suspension.antiroll": [-0.05, -0.09, 0],
+  "suspension.steering": [0.1, 0.12, -0.08],
+  "suspension.rear": [0.22, 0.06, 0],
+  "brakes.hydraulic": [0.05, 0.16, 0.14],
+  "brakes.front": [-0.18, 0.02, 0],
+  "brakes.rear": [0.18, 0.02, 0],
+  "brakes.lines": [0, -0.1, 0],
+};
+
+export function vehicleSubExplodeOffset(subPartId: string, explode: number): Vec3 {
+  const offset = VEHICLE_SUB_EXPLODE_OFFSETS[subPartId];
+  const amount = Math.max(0, Math.min(1, explode));
+  if (!offset || amount === 0) {
+    return [0, 0, 0];
+  }
+  return [offset[0] * amount, offset[1] * amount, offset[2] * amount];
+}
+
 export function vehicleExplodeOffset(systemId: string, explode: number): Vec3 {
   const offset = VEHICLE_EXPLODE_OFFSETS[systemId];
   if (!offset) {
@@ -51,6 +75,6 @@ export const VEHICLE_FOCUS_VIEWS: Record<string, VehicleFocusView> = {
   ignition: { target: [-1.2, 0.78, -0.35], distance: 1.7 },
   exhaust: { target: [0.45, 0.25, -0.3], distance: 3.2 },
   transmission: { target: [-0.35, 0.4, 0], distance: 1.9 },
-  suspension: { target: [0.1, 0.4, 0], distance: 3.4 },
-  brakes: { target: [-0.55, 0.35, 0], distance: 2.7 },
+  suspension: { target: [-0.1, 0.42, 0], distance: 4.1 },
+  brakes: { target: [0, 0.42, 0], distance: 4.6 },
 };

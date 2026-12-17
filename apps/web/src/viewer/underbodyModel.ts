@@ -1,4 +1,5 @@
 import type { Mesh, MeshStandardMaterial, Object3D } from "three";
+import type { Vec3 } from "./explode.js";
 import { GOL_UNDERBODY_MODEL_URL } from "./modelAssets.js";
 import { applySurfaceDetail, scaleSurfaceProfile, surfaceProfileFor } from "./surfaceDetail.js";
 
@@ -18,15 +19,74 @@ export const UNDERBODY_SYSTEM_IDS = [
 
 export type UnderbodySystemId = (typeof UNDERBODY_SYSTEM_IDS)[number];
 
+export type UnderbodySubPartInfo = {
+  label: string;
+  labelPosition: Vec3;
+};
+
+/** Subconjuntos com sub-explosão e rótulos próprios no viewer. */
+export const UNDERBODY_SUBPART_INFO: Record<string, UnderbodySubPartInfo> = {
+  "suspension.front": {
+    label: "Suspensão dianteira",
+    labelPosition: [-1.14, 0.86, 0.18],
+  },
+  "suspension.antiroll": {
+    label: "Barra estabilizadora",
+    labelPosition: [-1.34, 0.42, 0.35],
+  },
+  "suspension.steering": {
+    label: "Direção",
+    labelPosition: [-0.72, 0.28, 0.42],
+  },
+  "suspension.rear": {
+    label: "Eixo traseiro",
+    labelPosition: [1.18, 0.8, 0.34],
+  },
+  "brakes.hydraulic": {
+    label: "Cilindro mestre e servo",
+    labelPosition: [-0.5, 0.98, 0.36],
+  },
+  "brakes.front": {
+    label: "Freios dianteiros",
+    labelPosition: [-1.1, 0.66, -0.62],
+  },
+  "brakes.rear": {
+    label: "Tambores traseiros",
+    labelPosition: [1.3, 0.62, 0.62],
+  },
+  "brakes.lines": {
+    label: "Linhas e válvula",
+    labelPosition: [0.34, 0.36, -0.4],
+  },
+};
+
+export type UnderbodySubPart = UnderbodySubPartInfo & {
+  id: string;
+  object: Object3D;
+  basePosition: Vec3;
+};
+
 export type UnderbodyPart = {
   systemId: UnderbodySystemId;
   object: Object3D;
   materials: MeshStandardMaterial[];
+  subParts: UnderbodySubPart[];
 };
 
 function sanitized(name: string): string {
   return name.replace(/\s/g, "_").replace(/[[\].:/]/g, "");
 }
+
+function normalizedNodeName(name: string): string {
+  return name.toLowerCase().replace(/[^a-z0-9]/g, "");
+}
+
+const SUBPART_BY_NODE = new Map(
+  Object.entries(UNDERBODY_SUBPART_INFO).map(([id, info]) => [
+    normalizedNodeName(id),
+    { id, ...info },
+  ]),
+);
 
 export function prepareUnderbodyModel(source: Object3D): Map<UnderbodySystemId, UnderbodyPart> {
   source.updateMatrixWorld(true);
@@ -49,8 +109,21 @@ export function prepareUnderbodyModel(source: Object3D): Map<UnderbodySystemId, 
     const object = node.clone(true);
     const materialClones = new Map<object, MeshStandardMaterial>();
     const materials: MeshStandardMaterial[] = [];
+    const subParts: UnderbodySubPart[] = [];
 
     object.traverse((child) => {
+      if (child !== object) {
+        const info = SUBPART_BY_NODE.get(normalizedNodeName(child.name));
+        if (info) {
+          subParts.push({
+            id: info.id,
+            label: info.label,
+            labelPosition: info.labelPosition,
+            object: child,
+            basePosition: child.position.toArray() as Vec3,
+          });
+        }
+      }
       const mesh = child as Mesh;
       if (!mesh.isMesh) {
         return;
@@ -75,7 +148,7 @@ export function prepareUnderbodyModel(source: Object3D): Map<UnderbodySystemId, 
       mesh.material = clone;
     });
 
-    prepared.set(systemId, { systemId, object, materials });
+    prepared.set(systemId, { systemId, object, materials, subParts });
   }
 
   return prepared;

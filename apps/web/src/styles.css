@@ -5690,3 +5690,22 @@ a.brand:hover .brand__title span {
   background: #0c0c0c;
   transform: translateX(-50%);
 }
+
+/* Sub-rótulos de subconjuntos (freios e suspensão) */
+.viewer-label--sub {
+  padding: 2px 5px;
+  border-color: rgba(240, 179, 90, 0.55);
+  background: rgba(15, 15, 15, 0.82);
+  color: var(--accent-2);
+  font-family: var(--font-mono);
+  font-size: 9px;
+  font-weight: 500;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.viewer-label--sub.is-selected {
+  border-color: var(--accent);
+  background: rgba(217, 58, 47, 0.92);
+  color: #fff;
+}

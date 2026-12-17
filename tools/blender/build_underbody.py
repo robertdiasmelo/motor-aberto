@@ -909,23 +909,93 @@ build_all()
 for obj in GROUPS.get("body", []):
     obj.location.y += 0.145
 
-# join each system, bake coordinates to Blender Z-up (glTF export goes back to Y-up)
+# subconjuntos que recebem sub-explosão/rótulos próprios no viewer
+SUBGROUP_PREFIXES = {
+    "suspension": [
+        ("suspension.front", ("subchassi-", "bandeja-", "manga-", "mcpherson-")),
+        ("suspension.antiroll", ("barra-",)),
+        ("suspension.steering", ("direcao-",)),
+        ("suspension.rear", ("traseira-",)),
+    ],
+    "brakes": [
+        (
+            "brakes.hydraulic",
+            (
+                "freio-booster",
+                "freio-cilindro-mestre",
+                "freio-cilindro-tampa",
+                "freio-reservatorio",
+            ),
+        ),
+        (
+            "brakes.front",
+            (
+                "freio-disco",
+                "freio-pinca",
+                "freio-mangueira-dianteira",
+                "freio-escudo-dianteiro",
+                "freio-sangria",
+            ),
+        ),
+        (
+            "brakes.rear",
+            (
+                "freio-tambor",
+                "freio-espelho",
+                "freio-cilindro-roda",
+                "freio-alavanca",
+                "freio-mangueira-traseira",
+            ),
+        ),
+        ("brakes.lines", ("freio-linha", "freio-cabo-mao", "freio-valvula")),
+    ],
+}
+
+# join each system (or subconjunto), bake coordinates to Blender Z-up (glTF export goes back to Y-up)
 TO_BLENDER = Matrix.Rotation(math.pi / 2, 4, "X")
 exported = []
-for sys_id, objects in GROUPS.items():
-    if not objects:
-        continue
+
+
+def join_bucket(objects, name):
     bpy.ops.object.select_all(action="DESELECT")
     for obj in objects:
         obj.select_set(True)
     bpy.context.view_layer.objects.active = objects[0]
     bpy.ops.object.join()
     obj = bpy.context.object
-    obj.name = f"system.{sys_id}"
+    obj.name = name
     bpy.ops.object.transform_apply(location=True, rotation=True, scale=True)
     obj.data.transform(TO_BLENDER)
     obj.location = (0, 0, 0)
-    exported.append(obj)
+    return obj
+
+
+for sys_id, objects in GROUPS.items():
+    if not objects:
+        continue
+    subparts = SUBGROUP_PREFIXES.get(sys_id)
+    if not subparts:
+        exported.append(join_bucket(objects, f"system.{sys_id}"))
+        continue
+    parent = bpy.data.objects.new(f"system.{sys_id}", None)
+    bpy.context.collection.objects.link(parent)
+    exported.append(parent)
+    buckets = {sub_id: [] for sub_id, _ in subparts}
+    for obj in objects:
+        match = next(
+            (sub_id for sub_id, prefixes in subparts if obj.name.startswith(prefixes)),
+            None,
+        )
+        if match is None:
+            raise RuntimeError(f"Objeto sem subconjunto em {sys_id}: {obj.name}")
+        buckets[match].append(obj)
+    for sub_id, _ in subparts:
+        sub_objects = buckets[sub_id]
+        if not sub_objects:
+            continue
+        mesh = join_bucket(sub_objects, sub_id)
+        mesh.parent = parent
+        exported.append(mesh)
 
 bpy.ops.object.select_all(action="DESELECT")
 for obj in exported:

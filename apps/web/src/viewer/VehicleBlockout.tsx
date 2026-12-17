@@ -11,7 +11,7 @@ import {
   prepareUnderbodyModel,
   type UnderbodySystemId,
 } from "./underbodyModel.js";
-import { vehicleExplodeOffset } from "./vehicleExplode.js";
+import { vehicleExplodeOffset, vehicleSubExplodeOffset } from "./vehicleExplode.js";
 import type { VehicleViewerProfile } from "./vehicleProfiles.js";
 import { getVehicleSceneAdapter } from "./vehicleSceneAdapters.js";
 import type { VehicleSystem } from "./vehicleSystems.js";
@@ -317,9 +317,24 @@ export default function VehicleBlockout({
     invalidate,
   ]);
 
-  const bodyLabelVisible = showLabels || bodySelected || hoveredSystemId === "body" || exploded;
+  useEffect(() => {
+    for (const part of underbody.values()) {
+      for (const subPart of part.subParts) {
+        const offset = vehicleSubExplodeOffset(subPart.id, explode);
+        subPart.object.position.set(
+          subPart.basePosition[0] + offset[0],
+          subPart.basePosition[1] + offset[1],
+          subPart.basePosition[2] + offset[2],
+        );
+      }
+    }
+    invalidate();
+  }, [underbody, explode, invalidate]);
+
+  const bodyLabelVisible =
+    showLabels || bodySelected || hoveredSystemId === "body" || (exploded && !hasSelection);
   const wheelsLabelVisible =
-    showLabels || wheelsSelected || hoveredSystemId === "wheels" || exploded;
+    showLabels || wheelsSelected || hoveredSystemId === "wheels" || (exploded && !hasSelection);
   const bodyLabelOffset = vehicleExplodeOffset("body", explode);
   const wheelsLabelOffset = vehicleExplodeOffset("wheelsLabel", explode);
 
@@ -425,7 +440,11 @@ export default function VehicleBlockout({
         const { buckets } = underbodyPart ? { buckets: null } : getPartGeometry(view);
         const selected = selectedSystemId === system.id;
         const hovered = hoveredSystemId === system.id;
-        const labelVisible = showLabels || selected || hovered || exploded;
+        const hasSubLabels = Boolean(underbodyPart?.subParts.length);
+        const labelVisible =
+          (showLabels || selected || hovered || (exploded && !hasSelection)) &&
+          !(hasSubLabels && (selected || hovered));
+        const subLabelsVisible = hasSubLabels && (selected || hovered || (exploded && showLabels));
         const showEdges = selected || hovered;
         const offset = vehicleExplodeOffset(system.id, explode);
 
@@ -458,6 +477,30 @@ export default function VehicleBlockout({
             ) : underbodyPart ? (
               <primitive object={underbodyPart.object} />
             ) : null}
+            {underbodyPart && subLabelsVisible
+              ? underbodyPart.subParts.map((subPart) => {
+                  const subOffset = vehicleSubExplodeOffset(subPart.id, explode);
+                  return (
+                    <Html
+                      key={subPart.id}
+                      position={[
+                        subPart.labelPosition[0] + subOffset[0],
+                        subPart.labelPosition[1] + subOffset[1],
+                        subPart.labelPosition[2] + subOffset[2],
+                      ]}
+                      center
+                      style={{ pointerEvents: "none" }}
+                      zIndexRange={[18, 0]}
+                    >
+                      <span
+                        className={`viewer-label viewer-label--sub${selected || hovered ? " is-selected" : ""}${exploded && hasSelection && !selected && !hovered ? " is-muted" : ""}`}
+                      >
+                        {subPart.label}
+                      </span>
+                    </Html>
+                  );
+                })
+              : null}
             {system.id !== "engine" &&
               !underbodyPart &&
               buckets?.map((bucket) => (

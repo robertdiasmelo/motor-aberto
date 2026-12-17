@@ -1,5 +1,11 @@
 import { describe, expect, it } from "vitest";
-import { VEHICLE_EXPLODE_OFFSETS, vehicleExplodeOffset } from "./vehicleExplode";
+import { UNDERBODY_SUBPART_INFO } from "./underbodyModel";
+import {
+  VEHICLE_EXPLODE_OFFSETS,
+  VEHICLE_SUB_EXPLODE_OFFSETS,
+  vehicleExplodeOffset,
+  vehicleSubExplodeOffset,
+} from "./vehicleExplode";
 
 describe("vista explodida do carro", () => {
   it("fica no lugar com explode 0 e escala suavemente até 1", () => {
@@ -37,5 +43,22 @@ describe("vista explodida do carro", () => {
     expect(VEHICLE_EXPLODE_OFFSETS["rear-left"]?.[0]).toBeGreaterThan(0);
     expect(VEHICLE_EXPLODE_OFFSETS.engine?.[0]).toBeLessThan(0);
     expect(VEHICLE_EXPLODE_OFFSETS.exhaust?.[2]).not.toBe(VEHICLE_EXPLODE_OFFSETS.fuel?.[2]);
+  });
+
+  it("sub-explode os subconjuntos de freios e suspensão com rótulos correspondentes", () => {
+    const subPartIds = Object.keys(UNDERBODY_SUBPART_INFO);
+    expect(subPartIds).toEqual(expect.arrayContaining(Object.keys(VEHICLE_SUB_EXPLODE_OFFSETS)));
+    for (const subPartId of subPartIds) {
+      expect(VEHICLE_SUB_EXPLODE_OFFSETS[subPartId]).toBeDefined();
+      expect(vehicleSubExplodeOffset(subPartId, 0)).toEqual([0, 0, 0]);
+      const full = vehicleSubExplodeOffset(subPartId, 1);
+      expect(full.some((value) => Math.abs(value) > 0.01)).toBe(true);
+      expect(vehicleSubExplodeOffset(subPartId, 2)).toEqual(full);
+    }
+    expect(VEHICLE_SUB_EXPLODE_OFFSETS["suspension.front"]?.[0]).toBeLessThan(0);
+    expect(VEHICLE_SUB_EXPLODE_OFFSETS["suspension.rear"]?.[0]).toBeGreaterThan(0);
+    expect(VEHICLE_SUB_EXPLODE_OFFSETS["brakes.front"]?.[0]).toBeLessThan(0);
+    expect(VEHICLE_SUB_EXPLODE_OFFSETS["brakes.rear"]?.[0]).toBeGreaterThan(0);
+    expect(vehicleSubExplodeOffset("desconhecido", 1)).toEqual([0, 0, 0]);
   });
 });

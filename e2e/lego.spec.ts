@@ -74,6 +74,36 @@ test.describe("modelo Lego", () => {
   });
 });
 
+test.describe("sub-explosão de subconjuntos", () => {
+  test("separa freios e suspensão e troca os sub-rótulos pelo sistema selecionado", async ({
+    page,
+  }) => {
+    await page.goto("/");
+    await page.getByRole("tab", { name: "Vista 3D" }).click();
+    await page.getByRole("button", { name: "Carro completo" }).click();
+    await page.getByLabel("Explodir carro").press("End");
+
+    const subLabels = page.locator(".viewer-label--sub");
+    await expect(subLabels).toHaveCount(0);
+
+    await page.locator('[data-testid="vehicle-system-chip"][data-system-id="suspension"]').click();
+    await expect(subLabels).toHaveCount(4);
+    await expect(
+      page.locator(".viewer-label--sub", { hasText: "Suspensão dianteira" }),
+    ).toBeVisible();
+    await expect(page.locator(".viewer-label--sub", { hasText: "Eixo traseiro" })).toBeVisible();
+
+    await page.locator('[data-testid="vehicle-system-chip"][data-system-id="brakes"]').click();
+    await expect(subLabels).toHaveCount(4);
+    await expect(
+      page.locator(".viewer-label--sub", { hasText: "Freios dianteiros" }),
+    ).toBeVisible();
+    await expect(
+      page.locator(".viewer-label--sub", { hasText: "Tambores traseiros" }),
+    ).toBeVisible();
+  });
+});
+
 test.describe("modelo Lego mobile", () => {
   test.use({ viewport: { width: 390, height: 844 } });
 
