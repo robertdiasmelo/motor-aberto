@@ -362,17 +362,18 @@ function ViewerAdaptiveDpr() {
   return <AdaptiveDpr pixelated={false} />;
 }
 
-function ViewerEffects() {
+function ViewerEffects({ sceneMode }: { sceneMode: ViewerScene }) {
   const { profile } = useViewerQuality();
+  const system = sceneMode === "system";
 
   return (
     <EffectComposer multisampling={profile.multisampling} enableNormalPass={false}>
       <N8AO
         halfRes={profile.ambientOcclusionHalfRes}
         quality={profile.ambientOcclusionQuality}
-        aoRadius={0.18}
-        distanceFalloff={1.05}
-        intensity={2.0}
+        aoRadius={system ? 0.28 : 0.18}
+        distanceFalloff={system ? 0.85 : 1.05}
+        intensity={system ? 3.6 : 2.0}
         denoiseSamples={profile.ambientOcclusionDenoiseSamples}
         denoiseRadius={10}
         color="#07080a"
@@ -380,6 +381,14 @@ function ViewerEffects() {
       <ToneMapping mode={ToneMappingMode.ACES_FILMIC} />
     </EffectComposer>
   );
+}
+
+function SceneExposure({ sceneMode }: { sceneMode: ViewerScene }) {
+  const gl = useThree((state) => state.gl);
+  useEffect(() => {
+    gl.toneMappingExposure = sceneMode === "system" ? 0.95 : 1.06;
+  }, [gl, sceneMode]);
+  return null;
 }
 
 function ViewerLighting({
@@ -392,84 +401,153 @@ function ViewerLighting({
   fogFar: number;
 }) {
   const { profile } = useViewerQuality();
+  const system = sceneMode === "system";
+  const background = system ? "#090a0b" : "#0b0c0e";
 
   return (
     <>
-      <color attach="background" args={["#0b0c0e"]} />
-      <fog attach="fog" args={["#0b0c0e", fogNear, fogFar]} />
+      <color attach="background" args={[background]} />
+      <fog attach="fog" args={[background, fogNear, fogFar]} />
 
-      <ambientLight intensity={sceneMode === "system" ? 0.15 : 0.22} />
-      <hemisphereLight args={["#eef2f7", "#151516", sceneMode === "system" ? 0.3 : 0.5]} />
-      <directionalLight
-        position={sceneMode === "system" ? [-3.6, 5.2, 3.8] : [4.5, 6, 3.5]}
-        intensity={sceneMode === "system" ? 2.35 : 2.8}
-        color={sceneMode === "system" ? "#fff6ea" : "#fff8ef"}
-        castShadow={sceneMode === "system" && profile.directionalShadows}
-        shadow-mapSize={[profile.shadowMapSize, profile.shadowMapSize]}
-        shadow-camera-left={-2.1}
-        shadow-camera-right={2.1}
-        shadow-camera-top={2.4}
-        shadow-camera-bottom={-1.9}
-        shadow-camera-near={0.6}
-        shadow-camera-far={18}
-        shadow-bias={-0.0005}
-        shadow-normalBias={0.018}
-      />
-      <directionalLight
-        position={[-4, 2.5, -4]}
-        intensity={sceneMode === "system" ? 0.55 : 1.1}
-        color="#f3c58c"
-      />
-      <directionalLight
-        position={[0, 4, -5]}
-        intensity={sceneMode === "system" ? 1.15 : 0.85}
-        color="#86b0ff"
-      />
-      {sceneMode === "system" ? (
+      {system ? (
         <>
-          <directionalLight position={[3.8, 2.8, 2.2]} intensity={0.58} color="#e9d2b4" />
-          <directionalLight position={[0.4, 0.9, 5.0]} intensity={0.52} color="#e3ebf5" />
-          <directionalLight position={[-2.0, -2.4, 3.2]} intensity={0.22} color="#c7d4ff" />
+          <ambientLight intensity={0.055} />
+          <hemisphereLight args={["#dfe6ee", "#14110e", 0.16]} />
+          <directionalLight
+            position={[-3.6, 4.9, 1.8]}
+            intensity={4.4}
+            color="#fff8f0"
+            castShadow={profile.directionalShadows}
+            shadow-mapSize={[profile.shadowMapSize, profile.shadowMapSize]}
+            shadow-camera-left={-2.1}
+            shadow-camera-right={2.1}
+            shadow-camera-top={2.4}
+            shadow-camera-bottom={-1.9}
+            shadow-camera-near={0.6}
+            shadow-camera-far={18}
+            shadow-bias={-0.0002}
+            shadow-normalBias={0.022}
+          />
+          <directionalLight position={[3.8, 2.2, 3.0]} intensity={0.85} color="#c7d6ea" />
+          <directionalLight position={[1.2, 2.8, -4.6]} intensity={1.9} color="#c0cde0" />
+          <directionalLight position={[-4.2, 1.6, -2.8]} intensity={0.9} color="#ffd0a0" />
+          <directionalLight position={[0.2, -2.2, 2.8]} intensity={0.25} color="#bfc9d8" />
+          <pointLight position={[0.3, -1.9, 0.4]} intensity={0.1} color="#d93a2f" />
+          <Environment resolution={profile.environmentResolution} frames={1}>
+            <Lightformer
+              form="rect"
+              intensity={9.5}
+              color="#fff4e6"
+              position={[-3.4, 4.5, 2.2]}
+              scale={[3.0, 2.0, 1]}
+              target={[0, 0, 0]}
+            />
+            <Lightformer
+              form="rect"
+              intensity={2.4}
+              color="#d2ddee"
+              position={[3.6, 2.8, 2.6]}
+              scale={[1.6, 3.2, 1]}
+              target={[0, 0, 0]}
+            />
+            <Lightformer
+              form="rect"
+              intensity={3.0}
+              color="#cfe0ff"
+              position={[-2.8, 2.4, -4.0]}
+              scale={[1.4, 3.0, 1]}
+              target={[0, 0, 0]}
+            />
+            <Lightformer
+              form="rect"
+              intensity={1.4}
+              color="#ffd6aa"
+              position={[2.8, 1.2, 3.6]}
+              scale={[1.6, 2.2, 1]}
+              target={[0, 0, 0]}
+            />
+            <Lightformer
+              form="rect"
+              intensity={1.0}
+              color="#f5f7fb"
+              position={[0, 5.5, 0.5]}
+              scale={[2.2, 0.9, 1]}
+              target={[0, 0, 0]}
+            />
+            <Lightformer
+              form="ring"
+              intensity={0.45}
+              color="#b8c4d6"
+              position={[0, -2.5, 2.4]}
+              scale={2.2}
+              target={[0, 0, 0]}
+            />
+          </Environment>
         </>
       ) : (
         <>
+          <ambientLight intensity={0.22} />
+          <hemisphereLight args={["#eef2f7", "#151516", 0.5]} />
+          <directionalLight
+            position={[4.5, 6, 3.5]}
+            intensity={2.8}
+            color="#fff8ef"
+            castShadow={false}
+            shadow-mapSize={[profile.shadowMapSize, profile.shadowMapSize]}
+            shadow-camera-left={-2.1}
+            shadow-camera-right={2.1}
+            shadow-camera-top={2.4}
+            shadow-camera-bottom={-1.9}
+            shadow-camera-near={0.6}
+            shadow-camera-far={18}
+            shadow-bias={-0.0005}
+            shadow-normalBias={0.018}
+          />
+          <directionalLight position={[-4, 2.5, -4]} intensity={1.1} color="#f3c58c" />
+          <directionalLight position={[0, 4, -5]} intensity={0.85} color="#86b0ff" />
           <directionalLight position={[1.2, -3.2, 2.2]} intensity={2.7} color="#eef3fa" />
           <directionalLight position={[-1.8, -2.4, -2.4]} intensity={1.35} color="#dce5ef" />
+          <pointLight position={[0, -2, 0]} intensity={0.18} color="#d93a2f" />
+
+          <Environment resolution={profile.environmentResolution} frames={1}>
+            <Lightformer
+              form="rect"
+              intensity={2.7}
+              color="#fffaf2"
+              position={[4, 5, 4]}
+              scale={[6, 4, 1]}
+            />
+            <Lightformer
+              form="rect"
+              intensity={2.3}
+              color="#f7f8ff"
+              position={[0, 7, 0]}
+              scale={[8, 3, 1]}
+            />
+            <Lightformer
+              form="rect"
+              intensity={1.5}
+              color="#ffe0ba"
+              position={[-5, 2.5, -3]}
+              scale={[4, 3, 1]}
+            />
+            <Lightformer
+              form="rect"
+              intensity={1.0}
+              color="#c9d9ff"
+              position={[0, 3, -6]}
+              scale={[7, 2, 1]}
+            />
+            <Lightformer
+              form="ring"
+              intensity={1.1}
+              color="#c9d9ff"
+              position={[0, -2, 3]}
+              scale={3}
+            />
+          </Environment>
         </>
       )}
-      <pointLight position={[0, -2, 0]} intensity={0.18} color="#d93a2f" />
-
-      <Environment resolution={profile.environmentResolution} frames={1}>
-        <Lightformer
-          form="rect"
-          intensity={2.7}
-          color="#fffaf2"
-          position={[4, 5, 4]}
-          scale={[6, 4, 1]}
-        />
-        <Lightformer
-          form="rect"
-          intensity={2.3}
-          color="#f7f8ff"
-          position={[0, 7, 0]}
-          scale={[8, 3, 1]}
-        />
-        <Lightformer
-          form="rect"
-          intensity={1.5}
-          color="#ffe0ba"
-          position={[-5, 2.5, -3]}
-          scale={[4, 3, 1]}
-        />
-        <Lightformer
-          form="rect"
-          intensity={1.0}
-          color="#c9d9ff"
-          position={[0, 3, -6]}
-          scale={[7, 2, 1]}
-        />
-        <Lightformer form="ring" intensity={1.1} color="#c9d9ff" position={[0, -2, 3]} scale={3} />
-      </Environment>
     </>
   );
 }
@@ -540,7 +618,7 @@ function PartGroup({
   const opacity = dimmed && !selected && !hovered ? 0.08 : baseOpacity;
   const isFocused = focused && !selected && !hovered && !dimmed;
   const emissive = selected ? "#d93a2f" : hovered ? "#f0b35a" : isFocused ? "#5a1f18" : "#000000";
-  const emissiveIntensity = selected ? 0.4 : hovered ? 0.15 : isFocused ? 0.18 : 0;
+  const emissiveIntensity = selected ? 0.16 : hovered ? 0.1 : isFocused ? 0.12 : 0;
   const edgeColor = selected ? "#f0b35a" : hovered ? "#d93a2f" : isFocused ? "#d93a2f" : "#101010";
   const labelVisible = !dimmed && (showLabels || selected || hovered);
   const highlight = selected || hovered || isFocused;
@@ -868,6 +946,22 @@ export default function EngineViewer({
               )}
             </Suspense>
 
+            {sceneMode === "system" ? (
+              <mesh
+                rotation={[-Math.PI / 2, 0, 0]}
+                position={[0, cameraConfig.floorY - 0.01, 0]}
+                receiveShadow
+              >
+                <circleGeometry args={[30, 96]} />
+                <meshStandardMaterial
+                  color="#0b0c0e"
+                  metalness={0.05}
+                  roughness={0.9}
+                  envMapIntensity={0.2}
+                />
+              </mesh>
+            ) : null}
+
             {!(sceneMode === "vehicle" && cameraPreset === "under") ? (
               <ContactShadows
                 key={sceneMode}
@@ -898,7 +992,8 @@ export default function EngineViewer({
               />
             ) : null}
 
-            <ViewerEffects />
+            <SceneExposure sceneMode={sceneMode} />
+            <ViewerEffects sceneMode={sceneMode} />
             <ViewerAdaptiveDpr />
 
             <CameraRig

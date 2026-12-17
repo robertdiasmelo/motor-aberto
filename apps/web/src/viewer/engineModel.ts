@@ -92,10 +92,11 @@ export function prepareEngineModel(
           }
         }
 
-        applySurfaceDetail(
-          standard,
-          scaleSurfaceProfile(surfaceProfileFor(sourceMaterial.name), 1.75),
-        );
+        const profileMaterial =
+          partId === "part.engine.exhaust-manifold"
+            ? "Ferro fundido — escape"
+            : sourceMaterial.name;
+        applySurfaceDetail(standard, scaleSurfaceProfile(surfaceProfileFor(profileMaterial), 1.35));
         materialClones.set(sourceMaterial, clone);
         materials.push(clone);
       }

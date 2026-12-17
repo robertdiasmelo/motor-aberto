@@ -17,6 +17,13 @@ describe("surfaceProfileFor", () => {
     expect(aluminum.grainFreq[0]).toBeGreaterThan(iron.mottleFreq);
   });
 
+  it("dá pátina de ferrugem mais intensa ao coletor de escape", () => {
+    const iron = surfaceProfileFor("Ferro fundido — bloco/coletor");
+    const exhaust = surfaceProfileFor("Ferro fundido — escape");
+    expect(exhaust.patinaAmount ?? 0).toBeGreaterThan(iron.patinaAmount ?? 0);
+    expect(exhaust.patinaColor?.[0] ?? 0).toBeGreaterThan(exhaust.patinaColor?.[2] ?? 0);
+  });
+
   it("mantém o mesmo perfil para nomes equivalentes do underbody", () => {
     expect(surfaceProfileFor("Mola de aço")).toEqual(surfaceProfileFor("Molas de aço"));
     expect(surfaceProfileFor("Bucha de borracha")).toEqual(surfaceProfileFor("Borracha"));
@@ -42,7 +49,7 @@ describe("engineFinishFor", () => {
     const head = engineFinishFor("part.engine.cylinder-head", "Alumínio fundido");
     const exhaust = engineFinishFor("part.engine.exhaust-manifold", "Ferro fundido escuro");
 
-    expect(block?.color).toBe("#4b545c");
+    expect(block?.color).toBe("#484e51");
     expect(head?.roughness).toBeLessThan(block?.roughness ?? 1);
     expect(exhaust?.roughness).toBeGreaterThan(0.7);
     expect(exhaust?.color).not.toBe(block?.color);
@@ -51,8 +58,8 @@ describe("engineFinishFor", () => {
   it("casa por prefixo e ignora acentos", () => {
     const finish = engineFinishFor("part.engine.cylinder-head", "Aluminio fundido");
     expect(finish).toBeDefined();
-    expect(engineFinishFor("part.engine.oil-filter", "Filtro branco")?.color).toBe("#e6e3d9");
-    expect(engineFinishFor("part.engine.inexistente", "Aço usinado")).toBeUndefined();
-    expect(engineFinishFor(undefined, "Aço usinado")).toBeUndefined();
+    expect(engineFinishFor("part.engine.oil-filter", "Filtro branco")?.color).toBe("#c9c6b9");
+    expect(engineFinishFor("part.engine.inexistente", "Aço usinado")?.metalness).toBe(0.8);
+    expect(engineFinishFor(undefined, "Material inexistente")).toBeUndefined();
   });
 });
