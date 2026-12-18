@@ -6484,36 +6484,90 @@ a.brand:hover .brand__title span {
 }
 
 /* Catálogo amigável: ilustração, explicação em destaque e ficha técnica recolhível */
-.part-gallery {
+.part-preview-slot {
   margin: 12px 0 0;
 }
-.part-gallery__grid {
-  display: grid;
-  gap: 8px;
-}
-.part-gallery__grid--multi {
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-}
-.part-gallery__frame {
+.part-preview {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 8 / 5;
   overflow: hidden;
   border: 1px solid var(--border-strong);
   border-radius: 6px;
-  background: #0b1015;
+  background: radial-gradient(circle at 50% 42%, #1c2935, #0b1015 70%);
   box-shadow: 0 10px 22px rgba(0, 0, 0, 0.28);
 }
-.part-gallery__frame img {
+.part-preview canvas {
   display: block;
   width: 100%;
-  height: auto;
-  aspect-ratio: 8 / 5;
-  object-fit: cover;
+  height: 100%;
+  cursor: grab;
+  touch-action: none;
 }
-.part-gallery figcaption {
-  margin-top: 6px;
+.part-preview:active canvas {
+  cursor: grabbing;
+}
+.part-preview:focus-visible {
+  outline: 2px solid var(--accent-2);
+  outline-offset: 2px;
+}
+.part-preview__hud {
+  position: absolute;
+  right: 8px;
+  bottom: 8px;
+  left: 8px;
+  display: flex;
+  align-items: end;
+  justify-content: space-between;
+  gap: 8px;
+  pointer-events: none;
+}
+.part-preview__hint {
+  padding: 3px 6px;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: 3px;
+  background: rgba(8, 10, 13, 0.72);
+  color: #c8c1b5;
+  font-family: var(--font-mono);
+  font-size: 8px;
+  letter-spacing: 0.03em;
+}
+.part-preview__reset {
+  min-height: 32px;
+  padding: 4px 8px;
+  border: 1px solid var(--border-strong);
+  border-radius: 4px;
+  background: rgba(12, 14, 17, 0.84);
+  color: var(--text);
+  font-family: var(--font-mono);
+  font-size: 9px;
+  cursor: pointer;
+  pointer-events: auto;
+}
+.part-preview__reset:hover {
+  border-color: var(--accent-2);
+}
+.part-preview--loading,
+.part-preview--fallback {
+  display: grid;
+  place-items: center;
+  gap: 6px;
+  padding: 14px;
+  color: var(--muted);
+  font-size: 12px;
+  text-align: center;
+}
+.part-preview--fallback img {
+  width: 100%;
+  height: auto;
+  border-radius: 3px;
+}
+.part-preview-caption {
+  margin: 6px 0 0;
   color: var(--muted);
   font-family: var(--font-mono);
   font-size: 9px;
-  letter-spacing: 0.1em;
+  letter-spacing: 0.08em;
   text-transform: uppercase;
 }
 .part-friendly {
@@ -6645,9 +6699,6 @@ a.brand:hover .brand__title span {
   margin-top: 10px;
 }
 @media (max-width: 520px) {
-  .part-gallery__grid--multi {
-    grid-template-columns: 1fr;
-  }
   .part-friendly {
     padding: 12px;
   }

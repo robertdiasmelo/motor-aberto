@@ -43,7 +43,7 @@
 
 ## Fase 1.75 — Catálogo amigável e trilha guiada (concluída)
 
-- [x] Ilustrações vetoriais próprias para as 103 peças do Gol (`tools/generate_part_illustrations.py`).
+- [x] Prévia 3D interativa na ficha da peça: mesmo modelo do motor AP-1600 para as 25 peças com malha própria e modelos 3D procedurais próprios para as demais 78; giro/zoom por mouse, toque e teclado; ilustrações SVG próprias como fallback.
 - [x] Explicação em português simples + analogia em todas as peças; dados técnicos dos manuais recolhidos em “Detalhes técnicos e do manual”.
 - [x] Trilha guiada em 10 etapas com dificuldade progressiva, atividades integradas ao catálogo/3D/procedimentos/diagnósticos/quiz e progresso local.
 - [x] Testes de schema, conteúdo, unidade e E2E (trilha, ficha amigável, axe e snapshots visuais).

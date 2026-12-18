@@ -139,7 +139,7 @@ const STEPS = [
   {
     title: "Explore o catálogo",
     description:
-      "Cada cartão é uma peça do motor. Toque para ver a ilustração, uma explicação em português simples e, se quiser, os dados técnicos do manual.",
+      "Cada cartão é uma peça do motor. Toque para girar o modelo 3D da peça, ler uma explicação em português simples e, se quiser, abrir os dados técnicos do manual.",
     practice: "Abra uma peça de exemplo e veja a ficha técnica ao lado.",
     actionLabel: "Abrir uma peça de exemplo",
     illustration: <CatalogIllustration />,

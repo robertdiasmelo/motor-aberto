@@ -1200,3 +1200,5 @@ export default function EngineViewer({
     </section>
   );
 }
+
+export { default as PartPreview3D } from "./PartPreview3D.js";

@@ -144,8 +144,8 @@ Valores medidos no build de referência e verificados por `pnpm check:budgets`:
 | Item                   | Limite do gate | Estado de referência |
 | ---------------------- | -------------- | -------------------- |
 | JS inicial do catálogo | 145 KB gzip    | ~144 KB gzip         |
-| Chunk lazy do viewer   | 465 KB gzip    | ~444 KB gzip         |
-| CSS total              | 17 KB gzip     | ~16,6 KB gzip        |
+| Chunk lazy do viewer   | 465 KB gzip    | ~457 KB gzip         |
+| CSS total              | 17 KB gzip     | ~16,8 KB gzip        |
 | Total de GLBs          | 4 MB           | ~3,31 MB             |
 | Maior GLB individual   | 2 MB           | ~1,64 MB (`ap1600`)  |
 | GLBs versionados       | 8              | 5                    |

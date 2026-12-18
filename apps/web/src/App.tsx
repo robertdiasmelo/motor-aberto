@@ -17,6 +17,7 @@ import { FeedbackPreferences } from "./components/FeedbackPreferences";
 import { Icon, type IconName } from "./components/Icon";
 import { InfoSheet, type InfoTopic } from "./components/InfoSheet";
 import { OnboardingTutorial } from "./components/OnboardingTutorial";
+import PartPreview from "./components/PartPreview";
 import ProgressPanel from "./components/ProgressPanel";
 import { useFocusTrap } from "./components/useFocusTrap";
 import { type ActiveVehicleOption, VehicleSheet } from "./components/VehicleSheet";
@@ -223,9 +224,6 @@ function PartDetail({
   const partSources = part.sources
     .map((sourceId) => catalog.sourceById.get(sourceId))
     .filter((source): source is Source => source !== undefined);
-  const partImages = part.media.filter(
-    (media) => media.type === "image" || media.type === "diagram",
-  );
   const friendlyDescription = part.beginner?.description ?? part.function;
   const analogy = part.beginner?.analogy;
 
@@ -253,20 +251,7 @@ function PartDetail({
         </div>
       ) : null}
 
-      {partImages.length > 0 ? (
-        <figure className="part-gallery" data-testid="part-media">
-          <div
-            className={`part-gallery__grid${partImages.length > 1 ? " part-gallery__grid--multi" : ""}`}
-          >
-            {partImages.map((media) => (
-              <div className="part-gallery__frame" key={media.id}>
-                <img src={media.url} alt={media.alt} loading="eager" decoding="async" />
-              </div>
-            ))}
-          </div>
-          <figcaption>Ilustração esquemática · sem escala</figcaption>
-        </figure>
-      ) : null}
+      {viewerProfile ? <PartPreview part={part} viewerProfile={viewerProfile} /> : null}
 
       <section
         className="part-friendly"

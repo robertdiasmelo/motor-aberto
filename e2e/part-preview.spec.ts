@@ -1,0 +1,61 @@
+import { expect, test } from "@playwright/test";
+
+test.describe("prévia 3D interativa da peça", () => {
+  test("mostra a peça real do motor e permite girar com mouse e teclado", async ({ page }) => {
+    await page.setViewportSize({ width: 1280, height: 900 });
+    await page.goto("/");
+    await page.locator('[data-testid="part-card"][data-part-id="part.engine.crankshaft"]').click();
+
+    const preview = page.getByTestId("part-preview-3d");
+    await expect(preview).toBeVisible({ timeout: 20_000 });
+    await expect(preview).toHaveAttribute("data-preview-kind", "engine-part");
+    await expect(preview.locator("canvas")).toBeVisible();
+    await expect(page.getByTestId("part-preview-fallback")).toHaveCount(0);
+    await expect(preview).toHaveAttribute("aria-label", /Modelo 3D interativo de Virabrequim/);
+
+    await page.waitForTimeout(400);
+    const initial = await preview.screenshot();
+
+    const box = await preview.boundingBox();
+    expect(box).not.toBeNull();
+    if (!box) {
+      return;
+    }
+    await page.mouse.move(box.x + box.width * 0.6, box.y + box.height * 0.45);
+    await page.mouse.down();
+    await page.mouse.move(box.x + box.width * 0.28, box.y + box.height * 0.62, { steps: 10 });
+    await page.mouse.up();
+    await page.waitForTimeout(250);
+    const dragged = await preview.screenshot();
+    expect(dragged.equals(initial)).toBe(false);
+
+    await preview.focus();
+    await page.keyboard.press("ArrowRight");
+    await page.keyboard.press("ArrowUp");
+    await page.keyboard.press("+");
+    await page.waitForTimeout(250);
+    const keyboardRotated = await preview.screenshot();
+    expect(keyboardRotated.equals(dragged)).toBe(false);
+
+    await preview.getByRole("button", { name: "Centralizar" }).click();
+    await page.waitForTimeout(250);
+    const reset = await preview.screenshot();
+    expect(reset.equals(keyboardRotated)).toBe(false);
+  });
+
+  test("gera modelo 3D próprio para peça de outro sistema", async ({ page }) => {
+    await page.setViewportSize({ width: 1280, height: 900 });
+    await page.goto("/");
+    await page.locator('[data-testid="part-card"][data-part-id="part.electrical.battery"]').click();
+
+    const preview = page.getByTestId("part-preview-3d");
+    await expect(preview).toBeVisible({ timeout: 20_000 });
+    await expect(preview).toHaveAttribute("data-preview-kind", "part-model");
+    await expect(preview.locator("canvas")).toBeVisible();
+    await expect(preview).toHaveAttribute("aria-label", /Modelo 3D interativo de Bateria/);
+
+    await page.locator('[data-testid="part-card"][data-part-id="part.cooling.radiator"]').click();
+    await expect(preview).toHaveAttribute("aria-label", /Modelo 3D interativo de Radiador/);
+    await expect(preview).toHaveAttribute("data-preview-kind", "part-model");
+  });
+});

@@ -24,6 +24,7 @@ test.describe("trilha guiada", () => {
       page.locator("aside.detail--part").getByRole("heading", { name: "Radiador" }),
     ).toBeVisible();
     await expect(page.getByTestId("part-media")).toBeVisible();
+    await expect(page.getByTestId("part-preview-3d")).toBeVisible({ timeout: 20_000 });
     await expect(page.getByTestId("part-friendly")).toContainText("troca calor");
 
     await page.getByRole("tab", { name: "Trilha" }).click();

@@ -70,7 +70,7 @@ test.describe("acessibilidade", () => {
     await expect(sourceLink).toContainText("abre em nova aba");
   });
 
-  test("ficha da peça mostra ilustração e explicação simples antes dos detalhes técnicos", async ({
+  test("ficha da peça mostra modelo 3D interativo e explicação simples antes dos detalhes técnicos", async ({
     page,
   }) => {
     await page.goto("/");
@@ -79,20 +79,15 @@ test.describe("acessibilidade", () => {
     const detail = page.getByRole("complementary", { name: "Detalhes de Virabrequim" });
     await expect(detail).toBeVisible();
 
-    const gallery = detail.getByTestId("part-media");
-    await expect(gallery).toBeVisible();
-    const image = gallery.getByRole("img", {
-      name: "Ilustração esquemática de Virabrequim",
-    });
-    await expect(image).toBeVisible();
-    await expect
-      .poll(() =>
-        image.evaluate((element) => {
-          const img = element as HTMLImageElement;
-          return img.complete && img.naturalWidth > 0;
-        }),
-      )
-      .toBe(true);
+    const media = detail.getByTestId("part-media");
+    await expect(media).toBeVisible();
+    const preview = media.getByTestId("part-preview-3d");
+    await expect(preview).toBeVisible({ timeout: 20_000 });
+    await expect(preview).toHaveAttribute("data-preview-kind", "engine-part");
+    await expect(preview.locator("canvas")).toBeVisible();
+    await expect(media.getByTestId("part-preview-fallback")).toHaveCount(0);
+    await expect(media.getByRole("img", { name: /Ilustração esquemática/ })).toHaveCount(0);
+    await expect(preview.getByRole("button", { name: "Centralizar" })).toBeVisible();
 
     const friendly = detail.getByTestId("part-friendly");
     await expect(friendly).toBeVisible();

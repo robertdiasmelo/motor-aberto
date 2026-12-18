@@ -122,6 +122,22 @@ test.describe("axe — acessibilidade automatizada", () => {
           await page.getByRole("button", { name: "Privacidade", exact: true }).click();
         },
       ],
+      [
+        "fechar privacidade",
+        async () => {
+          await page.keyboard.press("Escape");
+        },
+      ],
+      [
+        "peça com prévia 3D",
+        async () => {
+          await page.getByRole("tab", { name: "Catálogo" }).click();
+          await page
+            .locator('[data-testid="part-card"][data-part-id="part.engine.crankshaft"]')
+            .click();
+          await expect(page.getByTestId("part-preview-3d")).toBeVisible({ timeout: 20_000 });
+        },
+      ],
     ];
 
     const failures: Record<string, unknown> = {};
