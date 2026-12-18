@@ -7,6 +7,7 @@ type ProgressPanelProps = {
   partIds: string[];
   procedureIds: string[];
   diagnosticIds: string[];
+  diagnosticCheckIds: Record<string, string[]>;
   onOpenMaintenance?: () => void;
 };
 
@@ -50,11 +51,12 @@ export default function ProgressPanel({
   partIds,
   procedureIds,
   diagnosticIds,
+  diagnosticCheckIds,
   onOpenMaintenance,
 }: ProgressPanelProps) {
   const targets = useMemo(
-    () => ({ partIds, procedureIds, diagnosticIds }),
-    [partIds, procedureIds, diagnosticIds],
+    () => ({ partIds, procedureIds, diagnosticIds, diagnosticCheckIds }),
+    [partIds, procedureIds, diagnosticIds, diagnosticCheckIds],
   );
   const [summary, setSummary] = useState<ProgressSummary>(() =>
     readProgressSummary(vehicleId, targets),
@@ -92,6 +94,11 @@ export default function ProgressPanel({
         label="Diagnósticos"
         value={summary.diagnosticsViewed}
         total={summary.diagnosticsTotal}
+      />
+      <ProgressRow
+        label="Verificações"
+        value={summary.diagnosticChecksDone}
+        total={summary.diagnosticChecksTotal}
       />
       <ProgressRow
         label="Melhor quiz"

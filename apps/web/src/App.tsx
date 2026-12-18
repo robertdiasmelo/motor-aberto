@@ -891,6 +891,12 @@ function VehicleWorkspace({
       partIds: catalog.parts.map((part) => part.id),
       procedureIds: catalog.procedures.map((procedure) => procedure.id),
       diagnosticIds: catalog.diagnostics.map((diagnostic) => diagnostic.id),
+      diagnosticCheckIds: Object.fromEntries(
+        catalog.diagnostics.map((diagnostic) => [
+          diagnostic.id,
+          diagnostic.checks.map((check) => check.id),
+        ]),
+      ),
     }),
     [catalog],
   );
@@ -1271,6 +1277,7 @@ function VehicleWorkspace({
             partIds={progressTargets.partIds}
             procedureIds={progressTargets.procedureIds}
             diagnosticIds={progressTargets.diagnosticIds}
+            diagnosticCheckIds={progressTargets.diagnosticCheckIds}
             onOpenMaintenance={() => {
               setMaintenanceRequest({ token: Date.now() });
               setFiltersOpen(false);

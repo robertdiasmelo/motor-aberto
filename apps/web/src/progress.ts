@@ -1,3 +1,4 @@
+import { parseDiagnosticChecks } from "./diagnostics/diagnosticChecks";
 import { readMaintenanceLog } from "./maintenance/maintenanceLog";
 import { readVehicleStorage, writeVehicleStorage } from "./storage";
 
@@ -12,6 +13,7 @@ export type ProgressTargets = {
   partIds: readonly string[];
   procedureIds: readonly string[];
   diagnosticIds: readonly string[];
+  diagnosticCheckIds?: Readonly<Record<string, readonly string[]>>;
 };
 
 export type ProgressAchievement = {
@@ -33,6 +35,8 @@ export type ProgressSummary = {
   quizBest: number;
   quizTotal: number;
   maintenanceEntries: number;
+  diagnosticChecksDone: number;
+  diagnosticChecksTotal: number;
   achievements: ProgressAchievement[];
 };
 
@@ -67,6 +71,8 @@ export function computeProgress(
   quizBest: number,
   targets: ProgressTargets,
   maintenanceCount = 0,
+  diagnosticChecksDone = 0,
+  diagnosticChecksTotal = 0,
 ): ProgressSummary {
   const targetsPart = new Set(targets.partIds);
   const targetsProcedure = new Set(targets.procedureIds);
@@ -179,6 +185,22 @@ export function computeProgress(
       current: maintenanceCount,
       target: 3,
     },
+    {
+      id: "checks-first",
+      title: "Checklist iniciado",
+      description: "Marque pelo menos 1 verificação de diagnóstico como concluída.",
+      unlocked: diagnosticChecksDone >= 1,
+      current: diagnosticChecksDone,
+      target: 1,
+    },
+    {
+      id: "checks-all",
+      title: "Checklist completo",
+      description: "Conclua todas as verificações de todas as árvores de diagnóstico.",
+      unlocked: diagnosticChecksTotal > 0 && diagnosticChecksDone >= diagnosticChecksTotal,
+      current: diagnosticChecksDone,
+      target: diagnosticChecksTotal,
+    },
   ];
 
   return {
@@ -191,11 +213,21 @@ export function computeProgress(
     quizBest: best,
     quizTotal: QUIZ_TOTAL,
     maintenanceEntries: Math.max(0, maintenanceCount),
+    diagnosticChecksDone: Math.max(0, diagnosticChecksDone),
+    diagnosticChecksTotal: Math.max(0, diagnosticChecksTotal),
     achievements,
   };
 }
 
 export function readProgressSummary(vehicleId: string, targets: ProgressTargets): ProgressSummary {
+  const checksState = parseDiagnosticChecks(readVehicleStorage(vehicleId, "diagnostic-checks"));
+  let checksDone = 0;
+  let checksTotal = 0;
+  for (const [diagnosticId, checkIds] of Object.entries(targets.diagnosticCheckIds ?? {})) {
+    const marked = new Set(checksState[diagnosticId] ?? []);
+    checksTotal += checkIds.length;
+    checksDone += checkIds.filter((id) => marked.has(id)).length;
+  }
   return computeProgress(
     readStringArray(vehicleId, VIEWED_PARTS_KEY),
     readStringArray(vehicleId, COMPLETED_PROCEDURES_KEY),
@@ -203,6 +235,8 @@ export function readProgressSummary(vehicleId: string, targets: ProgressTargets)
     readQuizBest(vehicleId),
     targets,
     readMaintenanceLog(vehicleId).length,
+    checksDone,
+    checksTotal,
   );
 }
 

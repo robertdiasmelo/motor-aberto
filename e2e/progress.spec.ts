@@ -29,5 +29,17 @@ test.describe("trilha de progresso", () => {
     await expect(
       panel.locator('[data-testid="achievement"][data-achievement-id="diag-first"]'),
     ).toHaveClass(/is-unlocked/);
+
+    const checksBar = panel.getByRole("progressbar", { name: "Verificações" });
+    await expect(checksBar).toHaveAttribute("aria-valuenow", "0");
+    await page
+      .getByTestId("diagnostic-detail")
+      .locator('.diagnostic-check input[type="checkbox"]')
+      .first()
+      .check();
+    await expect(checksBar).toHaveAttribute("aria-valuenow", "1");
+    await expect(
+      panel.locator('[data-testid="achievement"][data-achievement-id="checks-first"]'),
+    ).toHaveClass(/is-unlocked/);
   });
 });
