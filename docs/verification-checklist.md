@@ -15,7 +15,7 @@
 
 **Revisor:** (nome/registro) **Data:** dd/mm/aaaa **Evidências:** (links/arquivos)
 
-## 2. Peças (36 do catálogo)
+## 2. Peças (41 do catálogo)
 
 Para cada peça marcar: **OEM** confere com catálogo/peça física; **Local** confere na unidade; **Função** descrita corretamente; **Evidência** registrada (foto sem identificadores, medição ou diagrama autoral).
 
@@ -57,6 +57,11 @@ Para cada peça marcar: **OEM** confere com catálogo/peça física; **Local** c
 | 34  | Velas de ignição (`part.ignition.spark-plug`) — OEM ref.: 026 905 999 18 (x4), torque 25 Nm                                | [ ] | [ ]   | [ ]    | [ ]       |                |
 | 35  | Cabos de vela (`part.ignition.spark-plug-wires`) — OEM ref.: 027 905 431 4 / 433 4 / 435 4 / 437 4                         | [ ] | [ ]   | [ ]    | [ ]       |                |
 | 36  | Sonda lambda (`part.ignition.lambda-sensor`) — OEM ref.: 026 906 265 4                                                     | [ ] | [ ]   | [ ]    | [ ]       |                |
+| 37  | Bomba de combustível (`part.fuel-exhaust.fuel-pump`) — OEM ref.: 377 919 051 AD                                            | [ ] | [ ]   | [ ]    | [ ]       |                |
+| 38  | Filtro de combustível (`part.fuel-exhaust.fuel-filter`) — OEM ref.: 325 133 511 1                                          | [ ] | [ ]   | [ ]    | [ ]       |                |
+| 39  | Tanque de combustível (`part.fuel-exhaust.tank`) — capacidade 51 L (fichas) / 47 L (manual argentino)                      | [ ] | [ ]   | [ ]    | [ ]       |                |
+| 40  | Canister (`part.fuel-exhaust.canister`) — OEM ref.: 377 201 801                                                            | [ ] | [ ]   | [ ]    | [ ]       |                |
+| 41  | Catalisador (`part.fuel-exhaust.catalyst`) — OEM ref.: 547 131 701; conferir presença na unidade                           | [ ] | [ ]   | [ ]    | [ ]       |                |
 
 ## 3. Procedimentos (3)
 

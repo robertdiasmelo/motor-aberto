@@ -1,0 +1,102 @@
+{
+  "id": "fuel-exhaust",
+  "vehicleId": "gol-1995-cli-16",
+  "name": "Alimentação e escape",
+  "slug": "alimentacao-e-escape",
+  "description": "Circuito de combustível (tanque, bomba, filtro e canister) e controle de emissões no escape (catalisador) do Gol AP-1600 CFI.",
+  "order": 4,
+  "assemblies": [
+    {
+      "id": "asm.fuel-exhaust.system",
+      "name": "Sistema de alimentação e escape",
+      "slug": "sistema-de-alimentacao-e-escape",
+      "description": "Armazenamento, pressurização e filtragem do combustível, vapores e pós-tratamento dos gases.",
+      "order": 1
+    },
+    {
+      "id": "asm.fuel-exhaust.fuel",
+      "parentId": "asm.fuel-exhaust.system",
+      "name": "Tanque, bomba, filtro e canister",
+      "slug": "tanque-bomba-filtro-e-canister",
+      "description": "Componentes do circuito de combustível e controle de vapores.",
+      "order": 1
+    },
+    {
+      "id": "asm.fuel-exhaust.exhaust",
+      "parentId": "asm.fuel-exhaust.system",
+      "name": "Escape e catalisador",
+      "slug": "escape-e-catalisador",
+      "description": "Pós-tratamento dos gases antes do silencioso traseiro.",
+      "order": 2
+    }
+  ],
+  "occurrences": [
+    {
+      "id": "occ.fuel-exhaust.fuel-pump",
+      "assemblyId": "asm.fuel-exhaust.fuel",
+      "partId": "part.fuel-exhaust.fuel-pump",
+      "quantity": 1
+    },
+    {
+      "id": "occ.fuel-exhaust.fuel-filter",
+      "assemblyId": "asm.fuel-exhaust.fuel",
+      "partId": "part.fuel-exhaust.fuel-filter",
+      "quantity": 1
+    },
+    {
+      "id": "occ.fuel-exhaust.tank",
+      "assemblyId": "asm.fuel-exhaust.fuel",
+      "partId": "part.fuel-exhaust.tank",
+      "quantity": 1
+    },
+    {
+      "id": "occ.fuel-exhaust.canister",
+      "assemblyId": "asm.fuel-exhaust.fuel",
+      "partId": "part.fuel-exhaust.canister",
+      "quantity": 1
+    },
+    {
+      "id": "occ.fuel-exhaust.catalyst",
+      "assemblyId": "asm.fuel-exhaust.exhaust",
+      "partId": "part.fuel-exhaust.catalyst",
+      "quantity": 1
+    }
+  ],
+  "relations": [
+    {
+      "id": "rel.fuel-exhaust.pump.connects-fluid",
+      "type": "connectsFluid",
+      "from": "occ.fuel-exhaust.fuel-pump",
+      "to": ["occ.fuel-exhaust.tank", "occ.fuel-exhaust.fuel-filter", "occ.engine.throttle-body"],
+      "description": "A bomba retira combustível do tanque, envia pelo filtro até o corpo de borboleta CFI."
+    },
+    {
+      "id": "rel.fuel-exhaust.filter.connects-fluid",
+      "type": "connectsFluid",
+      "from": "occ.fuel-exhaust.fuel-filter",
+      "to": ["occ.fuel-exhaust.fuel-pump", "occ.engine.throttle-body"],
+      "description": "O filtro de combustível fica entre a bomba e a linha de alimentação do CFI."
+    },
+    {
+      "id": "rel.fuel-exhaust.tank.connects-fluid",
+      "type": "connectsFluid",
+      "from": "occ.fuel-exhaust.tank",
+      "to": ["occ.fuel-exhaust.fuel-pump", "occ.fuel-exhaust.canister"],
+      "description": "O tanque abastece a bomba e envia vapores ao canister de carvão ativado."
+    },
+    {
+      "id": "rel.fuel-exhaust.canister.connects-fluid",
+      "type": "connectsFluid",
+      "from": "occ.fuel-exhaust.canister",
+      "to": ["occ.fuel-exhaust.tank", "occ.engine.intake-manifold"],
+      "description": "O canister recupera vapores do tanque e os encaminha à admissão para queima."
+    },
+    {
+      "id": "rel.fuel-exhaust.catalyst.mates",
+      "type": "matesWith",
+      "from": "occ.fuel-exhaust.catalyst",
+      "to": ["occ.engine.exhaust-manifold"],
+      "description": "O catalisador integra a linha de escape após o coletor, antes do silencioso traseiro."
+    }
+  ]
+}

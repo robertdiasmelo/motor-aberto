@@ -1,0 +1,162 @@
+[
+  {
+    "id": "part.fuel-exhaust.fuel-pump",
+    "systemId": "fuel-exhaust",
+    "assemblyId": "asm.fuel-exhaust.fuel",
+    "name": "Bomba de combustível",
+    "slug": "bomba-de-combustivel",
+    "aliases": ["bomba elétrica de combustível", "bomba de gasolina", "fuel pump"],
+    "function": "Pressuriza e envia combustível do tanque para a linha de alimentação do corpo de borboleta CFI.",
+    "location": "Junto ao tanque de combustível / linha de alimentação (conferir a montagem na unidade).",
+    "material": "Corpo metálico/plástico com motor elétrico",
+    "oemNumbers": ["377 919 051 AD"],
+    "serviceNotes": [
+      "Catálogo 2008 (alimentação/escape) lista a bomba de combustível 377 919 051 AD para a aplicação 505.",
+      "Antes de trocar, confira fusível/relé e a alimentação no conector da bomba.",
+      "Trabalhe com o motor frio e longe de faíscas ou chamas."
+    ],
+    "tools": ["chave de fenda", "alicate de abraçadeira", "multímetro", "bacia para combustível"],
+    "warnings": [
+      "Combustível é inflamável: não fume nem use ferramentas que gerem faísca.",
+      "Despressurize a linha antes de desconectar mangueiras."
+    ],
+    "difficulty": 3,
+    "sources": [
+      "catalogo-pecas-gol-saveiro-2008",
+      "manual-reparacion-gol-g2",
+      "manual-haynes-golf-jetta-mk2"
+    ],
+    "review": {
+      "status": "reviewed",
+      "notes": "Conferido contra catálogo 2008 e manuais em 18/12/2026; conferência física pendente."
+    },
+    "confidence": "medium",
+    "tags": ["alimentação", "combustível", "bomba"],
+    "kind": "pump"
+  },
+  {
+    "id": "part.fuel-exhaust.fuel-filter",
+    "systemId": "fuel-exhaust",
+    "assemblyId": "asm.fuel-exhaust.fuel",
+    "name": "Filtro de combustível",
+    "slug": "filtro-de-combustivel",
+    "aliases": ["filtro de gasolina", "fuel filter"],
+    "function": "Retém impurezas e água do combustível antes de chegar ao corpo de borboleta e ao injetor monoponto.",
+    "location": "Linha de combustível, entre a bomba e o compartimento do motor (conferir orientação do fluxo).",
+    "material": "Carcaça metálica com elemento filtrante",
+    "oemNumbers": ["325 133 511 1"],
+    "serviceNotes": [
+      "Catálogo 2008 lista o filtro de combustível 325 133 511 1.",
+      "Respeite a seta de sentido do fluxo gravada na carcaça.",
+      "Troque o filtro com o sistema despressurizado e verifique vazamentos após a partida."
+    ],
+    "tools": ["chave de fenda", "alicate de abraçadeira", "bacia"],
+    "warnings": ["Combustível inflamável: mantenha fonte de ignição afastada."],
+    "difficulty": 1,
+    "sources": ["catalogo-pecas-gol-saveiro-2008", "manual-reparacion-gol-g2"],
+    "review": {
+      "status": "reviewed",
+      "notes": "Conferido contra catálogo 2008 em 18/12/2026; conferência física pendente."
+    },
+    "confidence": "medium",
+    "tags": ["alimentação", "combustível", "filtro"],
+    "kind": "filter"
+  },
+  {
+    "id": "part.fuel-exhaust.tank",
+    "systemId": "fuel-exhaust",
+    "assemblyId": "asm.fuel-exhaust.fuel",
+    "name": "Tanque de combustível",
+    "slug": "tanque-de-combustivel",
+    "aliases": ["tanque de gasolina", "fuel tank"],
+    "function": "Armazena o combustível e serve de base para a captação da bomba e para o respiro de vapores ao canister.",
+    "location": "Sob o assoalho traseiro, atrás do eixo traseiro.",
+    "serviceNotes": [
+      "Capacidade: 51 L nas fichas brasileiras do Gol G2 1995; o manual argentino Gol 95 cita 47 L — conferir a versão da unidade.",
+      "Possui respiro ligado ao reservatório de carvão ativado (canister) para controlar vapores.",
+      "Não reutilize combustível contaminado com água ou sujeira."
+    ],
+    "tools": ["chave de fenda", "alicate", "macaco e cavalete"],
+    "warnings": [
+      "Trabalhos no tanque exigem área ventilada e sem fontes de ignição.",
+      "Sustente o veículo em cavaletes apropriados antes de acessar o tanque."
+    ],
+    "difficulty": 4,
+    "sources": [
+      "ficha-carrosnaweb",
+      "ficha-fichacompleta",
+      "manual-reparacion-gol-g2",
+      "catalogo-pecas-gol-saveiro-2008"
+    ],
+    "review": {
+      "status": "reviewed",
+      "notes": "Conferido contra fichas e manuais em 18/12/2026; capacidade divergente entre fontes registrada."
+    },
+    "confidence": "medium",
+    "tags": ["alimentação", "tanque", "combustível"],
+    "kind": "other"
+  },
+  {
+    "id": "part.fuel-exhaust.canister",
+    "systemId": "fuel-exhaust",
+    "assemblyId": "asm.fuel-exhaust.fuel",
+    "name": "Reservatório de carvão ativado (canister)",
+    "slug": "reservatorio-de-carvao-ativado",
+    "aliases": ["canister", "reservatório de vapores", "EVAP canister"],
+    "function": "Absorve vapores de combustível do tanque e os libera para a admissão quando o motor aspira ar.",
+    "location": "Compartimento do motor, na linha de vapores vinda do tanque (conferir posição na unidade).",
+    "material": "Carcaça plástica com carvão ativado",
+    "oemNumbers": ["377 201 801"],
+    "serviceNotes": [
+      "Catálogo 2008 lista o reservatório de carvão ativado 377 201 801 (alimentação/escape).",
+      "Mangueiras ressecadas ou válvulas travadas podem causar cheiro de combustível ou marcha lenta irregular.",
+      "Não sopre ar comprimido pelo canister; isso danifica o leito de carvão."
+    ],
+    "tools": ["chave de fenda", "alicate de abraçadeira"],
+    "warnings": ["Combustível residual é inflamável; mantenha longe de faíscas."],
+    "difficulty": 2,
+    "sources": ["catalogo-pecas-gol-saveiro-2008", "manual-reparacion-gol-g2"],
+    "review": {
+      "status": "reviewed",
+      "notes": "Conferido contra catálogo 2008 em 18/12/2026; posição exata a confirmar."
+    },
+    "confidence": "low",
+    "tags": ["alimentação", "emissões", "vapores"],
+    "kind": "other"
+  },
+  {
+    "id": "part.fuel-exhaust.catalyst",
+    "systemId": "fuel-exhaust",
+    "assemblyId": "asm.fuel-exhaust.exhaust",
+    "name": "Catalisador",
+    "slug": "catalisador",
+    "aliases": ["conversor catalítico", "catalisador de escape", "catalytic converter"],
+    "function": "Reduz hidrocarbonetos, monóxido de carbono e óxidos de nitrogênio nos gases de escape por reação catalítica.",
+    "location": "Linha de escape, após o coletor/downpipe, antes do silencioso traseiro.",
+    "material": "Carcaça metálica com substrato cerâmico e catalisador",
+    "oemNumbers": ["547 131 701"],
+    "serviceNotes": [
+      "Catálogo 2008 lista o catalisador 547 131 701 e a sonda lambda 026 906 265 4 no coletor de escape.",
+      "A sonda lambda trabalha antes do catalisador; verifique o código de falhas e a mistura antes de condenar o catalisador.",
+      "Evite pancadas e uso de combustível adulterado; contaminação danifica o substrato cerâmico."
+    ],
+    "tools": ["chave 13 mm", "macaco e cavalete", "multímetro"],
+    "warnings": [
+      "Escape quente pode causar queimaduras.",
+      "Catalisador entupido pode superaquecer e causar incêndio na vegetação sob o carro."
+    ],
+    "difficulty": 3,
+    "sources": [
+      "catalogo-pecas-gol-saveiro-2008",
+      "manual-reparacion-gol-g2",
+      "manual-haynes-golf-jetta-mk2"
+    ],
+    "review": {
+      "status": "reviewed",
+      "notes": "Conferido contra catálogo 2008 e manuais em 18/12/2026; coexistência de catalisador na unidade a confirmar."
+    },
+    "confidence": "medium",
+    "tags": ["escape", "emissões", "catalisador"],
+    "kind": "other"
+  }
+]
