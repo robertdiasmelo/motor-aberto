@@ -6471,3 +6471,14 @@ a.brand:hover .brand__title span {
   color: var(--text);
   cursor: pointer;
 }
+
+.maintenance-sheet__hint {
+  margin: 0 0 12px;
+  padding: 10px;
+  border: 1px solid rgba(240, 179, 90, 0.45);
+  border-radius: 4px;
+  background: rgba(240, 179, 90, 0.08);
+  color: var(--text);
+  font-size: 12px;
+  line-height: 1.5;
+}

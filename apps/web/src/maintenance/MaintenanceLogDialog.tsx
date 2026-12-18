@@ -46,6 +46,13 @@ export default function MaintenanceLogDialog({
     () => new Map(procedures.map((procedure) => [procedure.id, procedure.title])),
     [procedures],
   );
+  const lastOilChange = useMemo(
+    () =>
+      entries
+        .filter((entry) => entry.procedureId === "proc.engine.oil-change" && entry.km !== undefined)
+        .sort((a, b) => b.date.localeCompare(a.date))[0],
+    [entries],
+  );
 
   const persist = (next: MaintenanceEntry[]) => {
     setEntries(next);
@@ -188,6 +195,15 @@ export default function MaintenanceLogDialog({
             Registrar no diário
           </button>
         </form>
+
+        {lastOilChange?.km !== undefined ? (
+          <p className="maintenance-sheet__hint" data-testid="oil-change-hint">
+            Última troca de óleo: {lastOilChange.km.toLocaleString("pt-BR")} km em{" "}
+            {formatMaintenanceDate(lastOilChange.date)}. Próxima referência do manual:{" "}
+            {(lastOilChange.km + 10_000).toLocaleString("pt-BR")} km (10.000 km; uso severo pode
+            exigir 5.000 km).
+          </p>
+        ) : null}
 
         <section className="maintenance-list" aria-label="Registros de manutenção">
           <div className="maintenance-list__head">

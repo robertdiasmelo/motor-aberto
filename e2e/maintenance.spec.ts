@@ -28,6 +28,8 @@ test.describe("diário de manutenção", () => {
     await expect(entry).toContainText("125.500 km");
     await expect(entry).toContainText("Trocar o óleo e o filtro de óleo");
     await expect(entry).toContainText("Óleo 15W-40 e filtro trocados.");
+    await expect(sheet.getByTestId("oil-change-hint")).toContainText("125.500 km");
+    await expect(sheet.getByTestId("oil-change-hint")).toContainText("135.500 km");
 
     const downloadPromise = page.waitForEvent("download");
     await sheet.getByRole("button", { name: "Baixar CSV" }).click();
