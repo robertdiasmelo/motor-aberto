@@ -112,13 +112,13 @@ const checks: BudgetCheck[] = [
   {
     label: "Total de GLBs",
     actual: totalGlb,
-    limit: 7 * MB,
+    limit: 4 * MB,
     format: "mb",
   },
   {
     label: "Maior GLB individual",
     actual: largestGlb,
-    limit: 3.2 * MB,
+    limit: 2 * MB,
     format: "mb",
   },
   {
