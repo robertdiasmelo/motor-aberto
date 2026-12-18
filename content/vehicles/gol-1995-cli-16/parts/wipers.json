@@ -27,7 +27,21 @@
     },
     "confidence": "medium",
     "tags": ["visibilidade", "para-brisa", "manutenção"],
-    "kind": "other"
+    "kind": "other",
+    "beginner": {
+      "description": "São as palhetas que raspam a água do para-brisa para você enxergar melhor na chuva.",
+      "analogy": "Como um rodo limpando o vidro do banheiro."
+    },
+    "media": [
+      {
+        "id": "media.wipers.wiper-blades",
+        "type": "diagram",
+        "url": "/part-illustrations/part.wipers.wiper-blades.svg",
+        "alt": "Ilustração esquemática de Palhetas do limpador",
+        "credit": "Ilustração própria Motor Aberto",
+        "license": "CC BY-SA 4.0"
+      }
+    ]
   },
   {
     "id": "part.wipers.wiper-motor",
@@ -56,7 +70,21 @@
     },
     "confidence": "medium",
     "tags": ["visibilidade", "para-brisa", "elétrica"],
-    "kind": "actuator"
+    "kind": "actuator",
+    "beginner": {
+      "description": "É o motor elétrico que movimenta os braços do limpador no ritmo escolhido.",
+      "analogy": "Como o motor de um brinquedo que faz a alavanca ir e voltar."
+    },
+    "media": [
+      {
+        "id": "media.wipers.wiper-motor",
+        "type": "diagram",
+        "url": "/part-illustrations/part.wipers.wiper-motor.svg",
+        "alt": "Ilustração esquemática de Motor do limpador",
+        "credit": "Ilustração própria Motor Aberto",
+        "license": "CC BY-SA 4.0"
+      }
+    ]
   },
   {
     "id": "part.wipers.washer-pump",
@@ -85,7 +113,21 @@
     },
     "confidence": "medium",
     "tags": ["visibilidade", "lavador", "elétrica"],
-    "kind": "pump"
+    "kind": "pump",
+    "beginner": {
+      "description": "É a bomba que leva o líquido do reservatório até os bicos do lavador do para-brisa.",
+      "analogy": "Como a bomba de água que leva o líquido do reservatório até as torneiras."
+    },
+    "media": [
+      {
+        "id": "media.wipers.washer-pump",
+        "type": "diagram",
+        "url": "/part-illustrations/part.wipers.washer-pump.svg",
+        "alt": "Ilustração esquemática de Bomba do lavador de para-brisa",
+        "credit": "Ilustração própria Motor Aberto",
+        "license": "CC BY-SA 4.0"
+      }
+    ]
   },
   {
     "id": "part.wipers.washer-reservoir",
@@ -114,6 +156,20 @@
     },
     "confidence": "medium",
     "tags": ["visibilidade", "lavador", "fluido"],
-    "kind": "other"
+    "kind": "other",
+    "beginner": {
+      "description": "É o reservatório que guarda o líquido do lavador para limpar o para-brisa.",
+      "analogy": "Como um galão de água com tampa para abastecer os bicos."
+    },
+    "media": [
+      {
+        "id": "media.wipers.washer-reservoir",
+        "type": "diagram",
+        "url": "/part-illustrations/part.wipers.washer-reservoir.svg",
+        "alt": "Ilustração esquemática de Reservatório do lavador",
+        "credit": "Ilustração própria Motor Aberto",
+        "license": "CC BY-SA 4.0"
+      }
+    ]
   }
 ]

@@ -26,5 +26,12 @@ test.describe("deep links", () => {
       page.locator("aside.detail--part").getByRole("heading", { name: "Reservatório de expansão" }),
     ).toBeVisible();
     await expect(page).toHaveURL(/peca=part\.cooling\.coolant-reservoir/);
+
+    await page.goto("/?aba=trilha");
+    await expect(page.getByRole("tab", { name: "Trilha" })).toHaveAttribute(
+      "aria-selected",
+      "true",
+    );
+    await expect(page.getByTestId("guided-path")).toBeVisible();
   });
 });

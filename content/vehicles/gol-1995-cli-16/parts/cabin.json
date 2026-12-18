@@ -25,7 +25,21 @@
     },
     "confidence": "low",
     "tags": ["cabine", "bancos", "interior"],
-    "kind": "other"
+    "kind": "other",
+    "beginner": {
+      "description": "São os bancos do motorista e do passageiro, com apoio de cabeça e trilhos para ajustar a posição.",
+      "analogy": "Como poltronas de cinema que deslizam no trilho para ficar confortáveis."
+    },
+    "media": [
+      {
+        "id": "media.cabin.front-seats",
+        "type": "diagram",
+        "url": "/part-illustrations/part.cabin.front-seats.svg",
+        "alt": "Ilustração esquemática de Bancos dianteiros",
+        "credit": "Ilustração própria Motor Aberto",
+        "license": "CC BY-SA 4.0"
+      }
+    ]
   },
   {
     "id": "part.cabin.rear-seat",
@@ -50,7 +64,21 @@
     },
     "confidence": "low",
     "tags": ["cabine", "bancos", "traseira"],
-    "kind": "other"
+    "kind": "other",
+    "beginner": {
+      "description": "É o banco de trás, onde viajam os passageiros; em algumas versões o encosto rebate para ampliar o porta-malas.",
+      "analogy": "Como um sofá que também pode se transformar em apoio de carga."
+    },
+    "media": [
+      {
+        "id": "media.cabin.rear-seat",
+        "type": "diagram",
+        "url": "/part-illustrations/part.cabin.rear-seat.svg",
+        "alt": "Ilustração esquemática de Banco traseiro",
+        "credit": "Ilustração própria Motor Aberto",
+        "license": "CC BY-SA 4.0"
+      }
+    ]
   },
   {
     "id": "part.cabin.seat-belts",
@@ -80,7 +108,21 @@
     },
     "confidence": "medium",
     "tags": ["segurança", "cabine", "cintos"],
-    "kind": "other"
+    "kind": "other",
+    "beginner": {
+      "description": "São os cintos que seguram passageiros e motorista no lugar em freadas e colisões.",
+      "analogy": "Como o cinto de segurança de um brinquedo radical: mantém você preso ao assento."
+    },
+    "media": [
+      {
+        "id": "media.cabin.seat-belts",
+        "type": "diagram",
+        "url": "/part-illustrations/part.cabin.seat-belts.svg",
+        "alt": "Ilustração esquemática de Cintos de segurança",
+        "credit": "Ilustração própria Motor Aberto",
+        "license": "CC BY-SA 4.0"
+      }
+    ]
   },
   {
     "id": "part.cabin.steering-wheel",
@@ -112,7 +154,21 @@
     },
     "confidence": "low",
     "tags": ["cabine", "volante", "direção"],
-    "kind": "other"
+    "kind": "other",
+    "beginner": {
+      "description": "É o volante que você gira para comandar a direção; em algumas versões ele também reúne buzina e comandos.",
+      "analogy": "Como o guidão de uma bicicleta: o movimento das mãos vira mudança de direção."
+    },
+    "media": [
+      {
+        "id": "media.cabin.steering-wheel",
+        "type": "diagram",
+        "url": "/part-illustrations/part.cabin.steering-wheel.svg",
+        "alt": "Ilustração esquemática de Volante",
+        "credit": "Ilustração própria Motor Aberto",
+        "license": "CC BY-SA 4.0"
+      }
+    ]
   },
   {
     "id": "part.cabin.interior-trim",
@@ -138,6 +194,20 @@
     },
     "confidence": "low",
     "tags": ["cabine", "acabamento", "interior"],
-    "kind": "other"
+    "kind": "other",
+    "beginner": {
+      "description": "São carpete, painel, forrações e acabamentos que cobrem o interior, reduzem barulho e deixam a cabine mais confortável.",
+      "analogy": "Como os móveis e tapetes de uma sala: vestem e deixam o ambiente agradável."
+    },
+    "media": [
+      {
+        "id": "media.cabin.interior-trim",
+        "type": "diagram",
+        "url": "/part-illustrations/part.cabin.interior-trim.svg",
+        "alt": "Ilustração esquemática de Forrações, carpete e painel de acabamento",
+        "credit": "Ilustração própria Motor Aberto",
+        "license": "CC BY-SA 4.0"
+      }
+    ]
   }
 ]

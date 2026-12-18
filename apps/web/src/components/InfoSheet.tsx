@@ -92,9 +92,10 @@ function PrivacyContent() {
       <section className="info-sheet__section" aria-labelledby="info-privacy-local">
         <h3 id="info-privacy-local">O que fica guardado no seu navegador</h3>
         <p>
-          Procedimentos concluídos, modo desafio, melhor pontuação do quiz e escolhas de interface
-          são salvos apenas em <code>localStorage</code>, neste aparelho e neste navegador. Essas
-          informações não são enviadas para nenhum servidor do projeto.
+          Procedimentos concluídos, progresso da trilha guiada, modo desafio, melhor pontuação do
+          quiz e escolhas de interface são salvos apenas em <code>localStorage</code>, neste
+          aparelho e neste navegador. Essas informações não são enviadas para nenhum servidor do
+          projeto.
         </p>
       </section>
       <section className="info-sheet__section" aria-labelledby="info-privacy-diagnostics">

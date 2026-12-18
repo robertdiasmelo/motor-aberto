@@ -32,7 +32,21 @@
     },
     "confidence": "medium",
     "tags": ["ignição", "elétrica", "alternador", "bateria"],
-    "kind": "electrical"
+    "kind": "electrical",
+    "beginner": {
+      "description": "É o gerador que produz energia elétrica enquanto o motor gira, recarregando a bateria e alimentando os sistemas do carro.",
+      "analogy": "Como uma bicicleta com dínamo: o giro vira eletricidade para acender as luzes."
+    },
+    "media": [
+      {
+        "id": "media.ignition.alternator",
+        "type": "diagram",
+        "url": "/part-illustrations/part.ignition.alternator.svg",
+        "alt": "Ilustração esquemática de Alternador",
+        "credit": "Ilustração própria Motor Aberto",
+        "license": "CC BY-SA 4.0"
+      }
+    ]
   },
   {
     "id": "part.electrical.battery",
@@ -62,7 +76,21 @@
     },
     "confidence": "medium",
     "tags": ["elétrica", "bateria", "partida"],
-    "kind": "battery"
+    "kind": "battery",
+    "beginner": {
+      "description": "É a bateria que armazena energia para dar a partida e alimentar os equipamentos com o motor desligado.",
+      "analogy": "Como uma cisterna de água: guarda energia para usar quando a fonte principal está desligada."
+    },
+    "media": [
+      {
+        "id": "media.electrical.battery",
+        "type": "diagram",
+        "url": "/part-illustrations/part.electrical.battery.svg",
+        "alt": "Ilustração esquemática de Bateria",
+        "credit": "Ilustração própria Motor Aberto",
+        "license": "CC BY-SA 4.0"
+      }
+    ]
   },
   {
     "id": "part.electrical.starter-motor",
@@ -92,7 +120,21 @@
     },
     "confidence": "medium",
     "tags": ["elétrica", "partida", "motor de partida"],
-    "kind": "electric_motor"
+    "kind": "electric_motor",
+    "beginner": {
+      "description": "É o motor elétrico forte que gira o motor a combustão para ele começar a funcionar.",
+      "analogy": "Como o empurrão inicial que faz uma bicicleta em movimento pegar velocidade."
+    },
+    "media": [
+      {
+        "id": "media.electrical.starter-motor",
+        "type": "diagram",
+        "url": "/part-illustrations/part.electrical.starter-motor.svg",
+        "alt": "Ilustração esquemática de Motor de partida",
+        "credit": "Ilustração própria Motor Aberto",
+        "license": "CC BY-SA 4.0"
+      }
+    ]
   },
   {
     "id": "part.electrical.fuse-box",
@@ -122,7 +164,21 @@
     },
     "confidence": "medium",
     "tags": ["elétrica", "fusíveis", "proteção"],
-    "kind": "electrical"
+    "kind": "electrical",
+    "beginner": {
+      "description": "É a caixa que reúne fusíveis e relés para proteger os circuitos elétricos do carro.",
+      "analogy": "Como os disjuntores da casa: cortam a energia quando algo passa do limite."
+    },
+    "media": [
+      {
+        "id": "media.electrical.fuse-box",
+        "type": "diagram",
+        "url": "/part-illustrations/part.electrical.fuse-box.svg",
+        "alt": "Ilustração esquemática de Caixa de fusíveis e relés",
+        "credit": "Ilustração própria Motor Aberto",
+        "license": "CC BY-SA 4.0"
+      }
+    ]
   },
   {
     "id": "part.electrical.ground-cables",
@@ -148,6 +204,20 @@
     },
     "confidence": "low",
     "tags": ["elétrica", "cabos", "terra"],
-    "kind": "electrical"
+    "kind": "electrical",
+    "beginner": {
+      "description": "São os cabos grossos que ligam bateria, motor, alternador e carroceria, formando o caminho de retorno da eletricidade, o terra.",
+      "analogy": "Como os canos de retorno de uma instalação: sem eles, a água não completa o circuito."
+    },
+    "media": [
+      {
+        "id": "media.electrical.ground-cables",
+        "type": "diagram",
+        "url": "/part-illustrations/part.electrical.ground-cables.svg",
+        "alt": "Ilustração esquemática de Cabos de alimentação e terra",
+        "credit": "Ilustração própria Motor Aberto",
+        "license": "CC BY-SA 4.0"
+      }
+    ]
   }
 ]

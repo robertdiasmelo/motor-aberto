@@ -26,7 +26,21 @@
     },
     "confidence": "medium",
     "tags": ["carroceria", "estrutura", "dimensões"],
-    "kind": "structural"
+    "kind": "structural",
+    "beginner": {
+      "description": "É o esqueleto e a casca do carro: acomoda as pessoas, protege em colisões e segura todos os sistemas no lugar.",
+      "analogy": "Como o casco de um navio: dá forma, resistência e abrigo para tudo dentro dele."
+    },
+    "media": [
+      {
+        "id": "media.body.shell",
+        "type": "diagram",
+        "url": "/part-illustrations/part.body.shell.svg",
+        "alt": "Ilustração esquemática de Carroceria hatch 2 portas",
+        "credit": "Ilustração própria Motor Aberto",
+        "license": "CC BY-SA 4.0"
+      }
+    ]
   },
   {
     "id": "part.body.bumpers",
@@ -54,7 +68,21 @@
     },
     "confidence": "low",
     "tags": ["carroceria", "acabamento"],
-    "kind": "other"
+    "kind": "other",
+    "beginner": {
+      "description": "São os para-choques dianteiro e traseiro que absorvem pequenos impactos e arrematam as pontas do carro.",
+      "analogy": "Como uma almofada na ponta de um móvel: evita danos em esbarrões leves."
+    },
+    "media": [
+      {
+        "id": "media.body.bumpers",
+        "type": "diagram",
+        "url": "/part-illustrations/part.body.bumpers.svg",
+        "alt": "Ilustração esquemática de Para-choques dianteiro e traseiro",
+        "credit": "Ilustração própria Motor Aberto",
+        "license": "CC BY-SA 4.0"
+      }
+    ]
   },
   {
     "id": "part.body.floor-pan",
@@ -80,7 +108,21 @@
     },
     "confidence": "medium",
     "tags": ["carroceria", "assoalho", "estrutura"],
-    "kind": "structural"
+    "kind": "structural",
+    "beginner": {
+      "description": "É o assoalho estampado que forma o piso do carro e ajuda a sustentar o conjunto.",
+      "analogy": "Como o piso de uma casa: é a base onde tudo se apoia."
+    },
+    "media": [
+      {
+        "id": "media.body.floor-pan",
+        "type": "diagram",
+        "url": "/part-illustrations/part.body.floor-pan.svg",
+        "alt": "Ilustração esquemática de Assoalho estampado e túnel central",
+        "credit": "Ilustração própria Motor Aberto",
+        "license": "CC BY-SA 4.0"
+      }
+    ]
   },
   {
     "id": "part.body.doors-hatch",
@@ -106,6 +148,20 @@
     },
     "confidence": "medium",
     "tags": ["carroceria", "portas", "tampa"],
-    "kind": "structural"
+    "kind": "structural",
+    "beginner": {
+      "description": "São as portas e a tampa traseira que fecham a cabine e o porta-malas.",
+      "analogy": "Como portas e janelas de uma casa: abrem para entrar e fecham para proteger."
+    },
+    "media": [
+      {
+        "id": "media.body.doors-hatch",
+        "type": "diagram",
+        "url": "/part-illustrations/part.body.doors-hatch.svg",
+        "alt": "Ilustração esquemática de Portas e tampa traseira (hatch)",
+        "credit": "Ilustração própria Motor Aberto",
+        "license": "CC BY-SA 4.0"
+      }
+    ]
   }
 ]

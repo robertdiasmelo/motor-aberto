@@ -27,7 +27,21 @@
     },
     "confidence": "medium",
     "tags": ["iluminação", "faróis", "dianteira"],
-    "kind": "electrical"
+    "kind": "electrical",
+    "beginner": {
+      "description": "São os faróis que iluminam a estrada à frente quando está escuro ou chovendo.",
+      "analogy": "Como duas lanternas potentes na frente do carro."
+    },
+    "media": [
+      {
+        "id": "media.lighting.headlights",
+        "type": "diagram",
+        "url": "/part-illustrations/part.lighting.headlights.svg",
+        "alt": "Ilustração esquemática de Faróis dianteiros",
+        "credit": "Ilustração própria Motor Aberto",
+        "license": "CC BY-SA 4.0"
+      }
+    ]
   },
   {
     "id": "part.lighting.taillights",
@@ -57,7 +71,21 @@
     },
     "confidence": "medium",
     "tags": ["iluminação", "lanternas", "traseira"],
-    "kind": "electrical"
+    "kind": "electrical",
+    "beginner": {
+      "description": "São as lanternas traseiras que mostram aos outros motoristas que o carro está ali, freando ou dando ré.",
+      "analogy": "Como sinais de trânsito na traseira do carro para conversar com quem vem atrás."
+    },
+    "media": [
+      {
+        "id": "media.lighting.taillights",
+        "type": "diagram",
+        "url": "/part-illustrations/part.lighting.taillights.svg",
+        "alt": "Ilustração esquemática de Lanternas traseiras",
+        "credit": "Ilustração própria Motor Aberto",
+        "license": "CC BY-SA 4.0"
+      }
+    ]
   },
   {
     "id": "part.lighting.license-plate-light",
@@ -82,7 +110,21 @@
     },
     "confidence": "low",
     "tags": ["iluminação", "placa"],
-    "kind": "electrical"
+    "kind": "electrical",
+    "beginner": {
+      "description": "É uma luz pequena que ilumina a placa traseira à noite para ela ficar legível.",
+      "analogy": "Como um abajur pequeno apontado só para a placa."
+    },
+    "media": [
+      {
+        "id": "media.lighting.license-plate-light",
+        "type": "diagram",
+        "url": "/part-illustrations/part.lighting.license-plate-light.svg",
+        "alt": "Ilustração esquemática de Luz da placa traseira",
+        "credit": "Ilustração própria Motor Aberto",
+        "license": "CC BY-SA 4.0"
+      }
+    ]
   },
   {
     "id": "part.lighting.brake-light-switch",
@@ -107,6 +149,20 @@
     },
     "confidence": "medium",
     "tags": ["iluminação", "freio", "sensor"],
-    "kind": "sensor"
+    "kind": "sensor",
+    "beginner": {
+      "description": "É um interruptor perto do pedal que acende as luzes de freio quando você pisa no freio.",
+      "analogy": "Como um sensor de porta que acende a luz do teto quando você abre a porta."
+    },
+    "media": [
+      {
+        "id": "media.lighting.brake-light-switch",
+        "type": "diagram",
+        "url": "/part-illustrations/part.lighting.brake-light-switch.svg",
+        "alt": "Ilustração esquemática de Interruptor da luz de freio",
+        "credit": "Ilustração própria Motor Aberto",
+        "license": "CC BY-SA 4.0"
+      }
+    ]
   }
 ]

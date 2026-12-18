@@ -42,6 +42,12 @@ test.describe("acessibilidade", () => {
     await catalogTab.focus();
     await page.keyboard.press("ArrowRight");
 
+    const pathTab = page.getByRole("tab", { name: "Trilha" });
+    await expect(pathTab).toHaveAttribute("aria-selected", "true");
+    await expect(pathTab).toBeFocused();
+    await expect(page.getByTestId("guided-path")).toBeVisible();
+
+    await page.keyboard.press("ArrowRight");
     const viewerTab = page.getByRole("tab", { name: "Vista 3D" });
     await expect(viewerTab).toHaveAttribute("aria-selected", "true");
     await expect(viewerTab).toBeFocused();
@@ -53,11 +59,57 @@ test.describe("acessibilidade", () => {
     await page.locator('[data-testid="part-card"][data-part-id="part.engine.crankcase"]').click();
 
     const detail = page.getByRole("complementary", { name: "Detalhes de Cárter" });
+    const technical = detail.getByTestId("part-technical-details");
+    await expect(technical).not.toHaveAttribute("open", "");
+    await technical.locator("summary").click();
+    await expect(technical).toHaveAttribute("open", "");
     const sourceLink = detail.getByRole("link", { name: /Catálogo de Peças Volkswagen Gol G2/ });
     await expect(sourceLink).toBeVisible();
     await expect(sourceLink).toHaveAttribute("target", "_blank");
     await expect(sourceLink).toHaveAttribute("href", /^https:\/\//);
     await expect(sourceLink).toContainText("abre em nova aba");
+  });
+
+  test("ficha da peça mostra ilustração e explicação simples antes dos detalhes técnicos", async ({
+    page,
+  }) => {
+    await page.goto("/");
+    await page.locator('[data-testid="part-card"][data-part-id="part.engine.crankshaft"]').click();
+
+    const detail = page.getByRole("complementary", { name: "Detalhes de Virabrequim" });
+    await expect(detail).toBeVisible();
+
+    const gallery = detail.getByTestId("part-media");
+    await expect(gallery).toBeVisible();
+    const image = gallery.getByRole("img", {
+      name: "Ilustração esquemática de Virabrequim",
+    });
+    await expect(image).toBeVisible();
+    await expect
+      .poll(() =>
+        image.evaluate((element) => {
+          const img = element as HTMLImageElement;
+          return img.complete && img.naturalWidth > 0;
+        }),
+      )
+      .toBe(true);
+
+    const friendly = detail.getByTestId("part-friendly");
+    await expect(friendly).toBeVisible();
+    await expect(friendly).toContainText(
+      "transforma o movimento de sobe e desce dos pistões em giro",
+    );
+    await expect(friendly).toContainText("pedivela de uma bicicleta");
+    await expect(friendly).toContainText("Onde fica:");
+
+    const technical = detail.getByTestId("part-technical-details");
+    await expect(technical).not.toHaveAttribute("open", "");
+    await expect(technical.getByText("Notas de serviço e dados de manual")).toBeHidden();
+    await technical.locator("summary").click();
+    await expect(technical).toHaveAttribute("open", "");
+    await expect(technical.getByText("Notas de serviço e dados de manual")).toBeVisible();
+    await expect(technical.getByText("Códigos de referência (OEM)")).toBeVisible();
+    await expect(technical.getByRole("heading", { name: "Fontes" })).toBeVisible();
   });
 
   test("busca tem botão acessível de limpar e devolve o foco ao campo", async ({ page }) => {

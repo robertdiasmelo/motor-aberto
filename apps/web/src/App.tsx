@@ -12,7 +12,7 @@ import type {
   MouseEvent as ReactMouseEvent,
   ReactNode,
 } from "react";
-import { useEffect, useMemo, useRef, useState } from "react";
+import { lazy, Suspense, useEffect, useMemo, useRef, useState } from "react";
 import { FeedbackPreferences } from "./components/FeedbackPreferences";
 import { Icon, type IconName } from "./components/Icon";
 import { InfoSheet, type InfoTopic } from "./components/InfoSheet";
@@ -51,7 +51,7 @@ import LazyEngineViewer from "./viewer/LazyEngineViewer";
 import { ViewerControls } from "./viewer/ViewerControls";
 import { getVehicleViewerProfile, type VehicleViewerProfile } from "./viewer/vehicleProfiles";
 
-type ViewMode = "catalog" | "3d" | "procedures" | "diagnostics" | "quiz";
+type ViewMode = "catalog" | "path" | "3d" | "procedures" | "diagnostics" | "quiz";
 type ReviewStatus = Part["review"]["status"];
 
 const REVIEW_LABELS: Record<ReviewStatus, string> = {
@@ -112,8 +112,11 @@ const RELATION_TARGET_LABELS: Record<PartConnection["type"], string> = {
   connectsMechanical: "Recebe movimento de",
 };
 
+const GuidedPathView = lazy(() => import("./guided/GuidedPathView"));
+
 const VIEW_TABS: Array<{ id: ViewMode; label: string; icon: IconName }> = [
   { id: "catalog", label: "Catálogo", icon: "book" },
+  { id: "path", label: "Trilha", icon: "route" },
   { id: "3d", label: "Vista 3D", icon: "cube" },
   { id: "procedures", label: "Procedimentos", icon: "listChecks" },
   { id: "diagnostics", label: "Diagnóstico", icon: "diagnostics" },
@@ -220,6 +223,11 @@ function PartDetail({
   const partSources = part.sources
     .map((sourceId) => catalog.sourceById.get(sourceId))
     .filter((source): source is Source => source !== undefined);
+  const partImages = part.media.filter(
+    (media) => media.type === "image" || media.type === "diagram",
+  );
+  const friendlyDescription = part.beginner?.description ?? part.function;
+  const analogy = part.beginner?.analogy;
 
   return (
     <aside
@@ -238,20 +246,45 @@ function PartDetail({
         </button>
       </div>
       <h2>{part.name}</h2>
-      <p className="detail__location">{part.location}</p>
 
-      <div className="badges">
-        <ReviewBadge status={part.review.status} />
-        <ConfidenceBadge confidence={part.confidence} />
-        {part.difficulty ? <span className="badge">nível {part.difficulty}/5</span> : null}
-        {part.kind !== "other" ? (
-          <span className="badge badge--kind">{KIND_LABELS[part.kind]}</span>
-        ) : null}
-        {occurrence && occurrence.quantity > 1 ? (
+      {occurrence && occurrence.quantity > 1 ? (
+        <div className="badges">
           <span className="badge badge--info">{occurrence.quantity} unidades</span>
+        </div>
+      ) : null}
+
+      {partImages.length > 0 ? (
+        <figure className="part-gallery" data-testid="part-media">
+          <div
+            className={`part-gallery__grid${partImages.length > 1 ? " part-gallery__grid--multi" : ""}`}
+          >
+            {partImages.map((media) => (
+              <div className="part-gallery__frame" key={media.id}>
+                <img src={media.url} alt={media.alt} loading="eager" decoding="async" />
+              </div>
+            ))}
+          </div>
+          <figcaption>Ilustração esquemática · sem escala</figcaption>
+        </figure>
+      ) : null}
+
+      <section
+        className="part-friendly"
+        aria-label="Explicação simples da peça"
+        data-testid="part-friendly"
+      >
+        <span className="part-friendly__eyebrow">Entenda de um jeito simples</span>
+        <p className="part-friendly__description">{friendlyDescription}</p>
+        {analogy ? (
+          <div className="part-friendly__analogy">
+            <span className="part-friendly__analogy-label">Pense assim</span>
+            <p>{analogy}</p>
+          </div>
         ) : null}
-        {has3D ? <span className="badge badge--info">3D ilustrativo</span> : null}
-      </div>
+        <p className="detail__location">
+          <strong>Onde fica:</strong> {part.location}
+        </p>
+      </section>
 
       {mode === "catalog" ? (
         <button type="button" className="detail__cta" disabled={!has3D} onClick={onOpen3D}>
@@ -260,12 +293,8 @@ function PartDetail({
         </button>
       ) : null}
 
-      <DetailSection title="Para que serve">
-        <p>{part.function}</p>
-      </DetailSection>
-
       {connections.length > 0 ? (
-        <DetailSection title="Encaixes e conexões">
+        <DetailSection title="O que se conecta a esta peça">
           <ul className="detail__connections" data-testid="part-connections">
             {connections.map((connection) => (
               <li key={connection.id}>
@@ -285,70 +314,6 @@ function PartDetail({
           </ul>
         </DetailSection>
       ) : null}
-
-      {part.material ? (
-        <DetailSection title="Material">
-          <p>{part.material}</p>
-        </DetailSection>
-      ) : null}
-
-      {part.serviceNotes.length > 0 ? (
-        <DetailSection title="Notas de serviço">
-          <ul>
-            {part.serviceNotes.map((note) => (
-              <li key={note}>{note}</li>
-            ))}
-          </ul>
-        </DetailSection>
-      ) : null}
-
-      {part.tools.length > 0 ? (
-        <DetailSection title="Ferramentas">
-          <ul>
-            {part.tools.map((tool) => (
-              <li key={tool}>{tool}</li>
-            ))}
-          </ul>
-        </DetailSection>
-      ) : null}
-
-      {part.warnings.length > 0 ? (
-        <DetailSection title="Cuidados">
-          <ul>
-            {part.warnings.map((warning) => (
-              <li key={warning}>{warning}</li>
-            ))}
-          </ul>
-        </DetailSection>
-      ) : null}
-
-      <DetailSection title="Fontes">
-        {partSources.length > 0 ? (
-          <ul className="source-list">
-            {partSources.map((source) => (
-              <li key={source.id}>
-                {source.url ? (
-                  <a
-                    className="source-link"
-                    href={source.url}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                  >
-                    <span>{source.title}</span>
-                    <Icon name="externalLink" size={13} />
-                    <span className="sr-only"> (abre em nova aba)</span>
-                  </a>
-                ) : (
-                  <span>{source.title}</span>
-                )}
-                {source.license ? <small>{source.license}</small> : null}
-              </li>
-            ))}
-          </ul>
-        ) : (
-          <p>Fonte ainda não cadastrada.</p>
-        )}
-      </DetailSection>
 
       {relatedProcedures.length > 0 && onOpenProcedure ? (
         <DetailSection title="Procedimentos relacionados">
@@ -386,30 +351,137 @@ function PartDetail({
         </DetailSection>
       ) : null}
 
-      <DetailSection title="Revisão">
-        <p>{part.review.notes ?? "Aguardando revisão técnica."}</p>
-      </DetailSection>
-
-      <DetailSection title="No 3D">
-        <p>
-          {!viewerProfile
-            ? "O modelo 3D deste veículo ainda está em preparação."
-            : !has3D
-              ? "Esta peça ainda não tem modelo em 3D."
-              : view?.internal
-                ? "Peça interna: ative “Ver internos” no 3D para enxergá-la."
-                : hasDetailed3D
-                  ? "Modelo ilustrativo disponível na vista 3D do veículo."
-                  : "O sistema desta peça está disponível no carro completo em 3D."}
-        </p>
-      </DetailSection>
-
-      {mode !== "catalog" ? (
-        <p className="detail__viewer-note">
-          O modelo 3D é ilustrativo: ajuda a localizar as peças, mas não serve para medidas.
-        </p>
+      {part.warnings.length > 0 ? (
+        <section className="part-caution" aria-label="Cuidados importantes">
+          <strong>Cuidado antes de mexer</strong>
+          <ul>
+            {part.warnings.map((warning) => (
+              <li key={warning}>{warning}</li>
+            ))}
+          </ul>
+        </section>
       ) : null}
-      <p className="detail__id">{part.id}</p>
+
+      <details className="part-technical" data-testid="part-technical-details">
+        <summary>
+          <span className="part-technical__title">
+            <Icon name="wrench" size={14} />
+            Detalhes técnicos e do manual
+          </span>
+          <small>
+            Abra só se quiser aprofundar: notas de serviço, ferramentas, códigos e fontes.
+          </small>
+        </summary>
+        <div className="part-technical__body">
+          <DetailSection title="Para que serve (resumo técnico)">
+            <p>{part.function}</p>
+          </DetailSection>
+
+          {part.material ? (
+            <DetailSection title="Material">
+              <p>{part.material}</p>
+            </DetailSection>
+          ) : null}
+
+          {part.aliases.length > 0 ? (
+            <DetailSection title="Também conhecida como">
+              <p>{part.aliases.join(" · ")}</p>
+            </DetailSection>
+          ) : null}
+
+          {part.oemNumbers.length > 0 ? (
+            <DetailSection title="Códigos de referência (OEM)">
+              <ul>
+                {part.oemNumbers.map((number) => (
+                  <li key={number}>{number}</li>
+                ))}
+              </ul>
+            </DetailSection>
+          ) : null}
+
+          {part.serviceNotes.length > 0 ? (
+            <DetailSection title="Notas de serviço e dados de manual">
+              <ul>
+                {part.serviceNotes.map((note) => (
+                  <li key={note}>{note}</li>
+                ))}
+              </ul>
+            </DetailSection>
+          ) : null}
+
+          {part.tools.length > 0 ? (
+            <DetailSection title="Ferramentas">
+              <ul>
+                {part.tools.map((tool) => (
+                  <li key={tool}>{tool}</li>
+                ))}
+              </ul>
+            </DetailSection>
+          ) : null}
+
+          <DetailSection title="Revisão e confiança">
+            <div className="badges">
+              <ReviewBadge status={part.review.status} />
+              <ConfidenceBadge confidence={part.confidence} />
+              {part.difficulty ? <span className="badge">nível {part.difficulty}/5</span> : null}
+              {part.kind !== "other" ? (
+                <span className="badge badge--kind">{KIND_LABELS[part.kind]}</span>
+              ) : null}
+              {has3D ? <span className="badge badge--info">3D ilustrativo</span> : null}
+            </div>
+            <p>{part.review.notes ?? "Aguardando revisão técnica."}</p>
+          </DetailSection>
+
+          <DetailSection title="Fontes">
+            {partSources.length > 0 ? (
+              <ul className="source-list">
+                {partSources.map((source) => (
+                  <li key={source.id}>
+                    {source.url ? (
+                      <a
+                        className="source-link"
+                        href={source.url}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                      >
+                        <span>{source.title}</span>
+                        <Icon name="externalLink" size={13} />
+                        <span className="sr-only"> (abre em nova aba)</span>
+                      </a>
+                    ) : (
+                      <span>{source.title}</span>
+                    )}
+                    {source.license ? <small>{source.license}</small> : null}
+                  </li>
+                ))}
+              </ul>
+            ) : (
+              <p>Fonte ainda não cadastrada.</p>
+            )}
+          </DetailSection>
+
+          <DetailSection title="No 3D">
+            <p>
+              {!viewerProfile
+                ? "O modelo 3D deste veículo ainda está em preparação."
+                : !has3D
+                  ? "Esta peça ainda não tem modelo em 3D."
+                  : view?.internal
+                    ? "Peça interna: ative “Ver internos” no 3D para enxergá-la."
+                    : hasDetailed3D
+                      ? "Modelo ilustrativo disponível na vista 3D do veículo."
+                      : "O sistema desta peça está disponível no carro completo em 3D."}
+            </p>
+          </DetailSection>
+
+          {mode !== "catalog" ? (
+            <p className="detail__viewer-note">
+              O modelo 3D é ilustrativo: ajuda a localizar as peças, mas não serve para medidas.
+            </p>
+          ) : null}
+          <p className="detail__id">{part.id}</p>
+        </div>
+      </details>
     </aside>
   );
 }
@@ -642,6 +714,19 @@ function HelpSheet({ onClose }: { onClose: () => void }) {
           </li>
           <li>
             <span className="help-list__icon">
+              <Icon name="route" />
+            </span>
+            <div>
+              <strong>Trilha guiada</strong>
+              <p>
+                Para quem está começando: siga 10 etapas em ordem, do mapa geral do carro até a
+                primeira vistoria e o primeiro diagnóstico, com atividades no 3D, no catálogo, nos
+                procedimentos e no quiz.
+              </p>
+            </div>
+          </li>
+          <li>
+            <span className="help-list__icon">
               <Icon name="cube" />
             </span>
             <div>
@@ -711,6 +796,9 @@ function initialVehicleId(): string {
 const VIEW_MODE_PARAM: Record<string, ViewMode> = {
   catalogo: "catalog",
   catalog: "catalog",
+  trilha: "path",
+  guia: "path",
+  path: "path",
   "3d": "3d",
   procedimentos: "procedures",
   procedures: "procedures",
@@ -721,6 +809,7 @@ const VIEW_MODE_PARAM: Record<string, ViewMode> = {
 
 const VIEW_MODE_TO_PARAM: Record<ViewMode, string> = {
   catalog: "catalogo",
+  path: "trilha",
   "3d": "3d",
   procedures: "procedimentos",
   diagnostics: "diagnostico",
@@ -1196,37 +1285,41 @@ function VehicleWorkspace({
         : `do motor ${catalog.vehicle.engine?.family ?? "a combustão"}`;
   const detailedTitle = vehicleDetailedTitle(catalog.vehicle);
   const title =
-    viewMode === "quiz"
-      ? "Quiz de identificação"
-      : viewMode === "procedures"
-        ? "Procedimentos guiados"
-        : viewMode === "diagnostics"
-          ? "Diagnóstico rápido"
-          : viewMode === "3d"
-            ? viewerScene === "vehicle"
-              ? "Carro completo em 3D"
-              : vehicle3DTitle(catalog.vehicle)
-            : (selectedAssembly?.name ?? detailedTitle);
+    viewMode === "path"
+      ? "Trilha guiada — do zero aos primeiros passos"
+      : viewMode === "quiz"
+        ? "Quiz de identificação"
+        : viewMode === "procedures"
+          ? "Procedimentos guiados"
+          : viewMode === "diagnostics"
+            ? "Diagnóstico rápido"
+            : viewMode === "3d"
+              ? viewerScene === "vehicle"
+                ? "Carro completo em 3D"
+                : vehicle3DTitle(catalog.vehicle)
+              : (selectedAssembly?.name ?? detailedTitle);
 
   useEffect(() => {
     document.title = `${title} — Motor Aberto`;
   }, [title]);
 
   const subtitle =
-    viewMode === "quiz"
-      ? `Responda 10 perguntas geradas do catálogo para fixar o nome, a função e a montagem de cada peça do ${catalog.vehicle.model}.`
-      : viewMode === "procedures"
-        ? "Siga o passo a passo com ferramentas, cuidados e a peça destacada no 3D. O progresso fica salvo neste aparelho."
-        : viewMode === "diagnostics"
-          ? "Escolha um sintoma e siga as verificações na ordem: teste, valor esperado, o que fazer se falhar e conclusão."
-          : viewMode === "3d"
-            ? viewerScene === "vehicle"
-              ? `Veja o ${catalog.vehicle.model} completo em 3D, toque em um sistema para isolá-lo ou use “Explodir carro” para separar todos os sistemas em camadas.`
-              : viewerProfile
-                ? "Arraste para girar e use a roda ou dois dedos para aproximar. Toque em uma peça para saber o que ela faz e use “Separar peças” para ver o conjunto em partes."
-                : "O modelo 3D deste veículo ainda está em preparação. Enquanto isso, use o catálogo, os procedimentos e o quiz."
-            : (selectedAssembly?.description ??
-              `Toque em uma peça para ver para que serve, onde fica e como ela aparece no 3D ${detailedSubject}.`);
+    viewMode === "path"
+      ? "Dez etapas com dificuldade progressiva: entenda o carro inteiro, o motor, os sistemas e pratique o primeiro diagnóstico e a primeira vistoria com segurança."
+      : viewMode === "quiz"
+        ? `Responda 10 perguntas geradas do catálogo para fixar o nome, a função e a montagem de cada peça do ${catalog.vehicle.model}.`
+        : viewMode === "procedures"
+          ? "Siga o passo a passo com ferramentas, cuidados e a peça destacada no 3D. O progresso fica salvo neste aparelho."
+          : viewMode === "diagnostics"
+            ? "Escolha um sintoma e siga as verificações na ordem: teste, valor esperado, o que fazer se falhar e conclusão."
+            : viewMode === "3d"
+              ? viewerScene === "vehicle"
+                ? `Veja o ${catalog.vehicle.model} completo em 3D, toque em um sistema para isolá-lo ou use “Explodir carro” para separar todos os sistemas em camadas.`
+                : viewerProfile
+                  ? "Arraste para girar e use a roda ou dois dedos para aproximar. Toque em uma peça para saber o que ela faz e use “Separar peças” para ver o conjunto em partes."
+                  : "O modelo 3D deste veículo ainda está em preparação. Enquanto isso, use o catálogo, os procedimentos e o quiz."
+              : (selectedAssembly?.description ??
+                `Toque em uma peça para ver para que serve, onde fica e como ela aparece no 3D ${detailedSubject}.`);
 
   const showPageHeading = !(viewMode === "procedures" && procedurePlayerActive);
   const backdropVisible =
@@ -1305,7 +1398,7 @@ function VehicleWorkspace({
       <main
         id="conteudo-principal"
         tabIndex={-1}
-        className={`shell shell--${viewMode} ${viewMode === "procedures" ? "shell--procedures" : ""} ${viewMode === "quiz" ? "shell--quiz" : ""}`}
+        className={`shell shell--${viewMode} ${viewMode === "procedures" ? "shell--procedures" : ""} ${viewMode === "quiz" ? "shell--quiz" : ""} ${viewMode === "path" ? "shell--path" : ""}`}
       >
         {filtersOpen ? (
           <button
@@ -1431,7 +1524,12 @@ function VehicleWorkspace({
                 <span>{vehicleModelTrim(catalog.vehicle)}</span>
                 <span aria-hidden="true">/</span>
                 <span>{vehiclePowertrainLabel(catalog.vehicle)}</span>
-                {viewMode === "quiz" ? (
+                {viewMode === "path" ? (
+                  <>
+                    <span aria-hidden="true">/</span>
+                    <strong aria-current="page">Trilha guiada</strong>
+                  </>
+                ) : viewMode === "quiz" ? (
                   <>
                     <span aria-hidden="true">/</span>
                     <strong aria-current="page">Quiz</strong>
@@ -1464,7 +1562,40 @@ function VehicleWorkspace({
             </div>
           ) : null}
 
-          {viewMode === "quiz" ? (
+          {viewMode === "path" ? (
+            <div role="tabpanel" id="panel-path" aria-labelledby="tab-path">
+              {catalog.guidedPath ? (
+                <Suspense
+                  fallback={
+                    <p className="guided-empty" role="status">
+                      Carregando trilha guiada…
+                    </p>
+                  }
+                >
+                  <GuidedPathView
+                    key={catalog.vehicle.id}
+                    vehicleId={catalog.vehicle.id}
+                    guidedPath={catalog.guidedPath}
+                    onOpenPart={openCatalogPart}
+                    onOpenSystem={(systemId) => {
+                      setSelectedPartId(null);
+                      setDetailSheetOpen(false);
+                      setFiltersOpen(false);
+                      setExplode(0);
+                      setViewerScene("vehicle");
+                      setSelectedSystemId(systemId ?? null);
+                      changeViewMode("3d");
+                    }}
+                    onOpenProcedure={openRelatedProcedure}
+                    onOpenDiagnostic={openRelatedDiagnostic}
+                    onOpenQuiz={() => changeViewMode("quiz")}
+                  />
+                </Suspense>
+              ) : (
+                <p className="guided-empty">Trilha guiada em preparação para este veículo.</p>
+              )}
+            </div>
+          ) : viewMode === "quiz" ? (
             <div role="tabpanel" id="panel-quiz" aria-labelledby="tab-quiz">
               <QuizView
                 key={catalog.vehicle.id}
@@ -1686,6 +1817,7 @@ function VehicleWorkspace({
                   hasViewer={viewerProfile !== undefined}
                   onOpen3D={() => changeViewMode("3d")}
                   onOpenProcedures={() => changeViewMode("procedures")}
+                  onOpenPath={() => changeViewMode("path")}
                   onOpenSamplePart={() => {
                     const sample =
                       catalog.partById.get("part.engine.crankcase") ?? catalog.parts[0];
@@ -1833,13 +1965,15 @@ function VehicleWorkspace({
               <p>
                 {viewMode === "procedures"
                   ? "Inicie um procedimento para ver ferramentas, cuidados e a peça destacada."
-                  : viewMode === "3d"
-                    ? viewerScene === "vehicle"
-                      ? "Selecione um sistema no carro ou na lista para vê-lo em destaque."
-                      : viewerProfile
-                        ? "Selecione uma peça no conjunto ou na lista para ver os detalhes."
-                        : "Use o catálogo, os procedimentos e o quiz enquanto o 3D não chega."
-                    : "Toque em uma peça para ver a ficha técnica."}
+                  : viewMode === "path"
+                    ? "Siga a trilha na área principal. Quando quiser ver uma peça em detalhes, abra uma pelo catálogo ou por um botão da etapa."
+                    : viewMode === "3d"
+                      ? viewerScene === "vehicle"
+                        ? "Selecione um sistema no carro ou na lista para vê-lo em destaque."
+                        : viewerProfile
+                          ? "Selecione uma peça no conjunto ou na lista para ver os detalhes."
+                          : "Use o catálogo, os procedimentos e o quiz enquanto o 3D não chega."
+                      : "Toque em uma peça para ver a ficha técnica."}
               </p>
               <p className="placeholder__hint">
                 {viewMode === "procedures"

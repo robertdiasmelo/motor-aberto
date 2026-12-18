@@ -27,7 +27,21 @@
     },
     "confidence": "low",
     "tags": ["arrefecimento", "cabine", "aquecimento"],
-    "kind": "other"
+    "kind": "other",
+    "beginner": {
+      "description": "É um pequeno radiador dentro do painel que usa o calor da água do motor para esquentar o ar da cabine.",
+      "analogy": "Como um aquecedor de ambiente que aproveita a água quente que já circula pelo motor."
+    },
+    "media": [
+      {
+        "id": "media.hvac.heater-core",
+        "type": "diagram",
+        "url": "/part-illustrations/part.hvac.heater-core.svg",
+        "alt": "Ilustração esquemática de Núcleo do aquecedor",
+        "credit": "Ilustração própria Motor Aberto",
+        "license": "CC BY-SA 4.0"
+      }
+    ]
   },
   {
     "id": "part.hvac.blower-motor",
@@ -57,7 +71,21 @@
     },
     "confidence": "low",
     "tags": ["cabine", "ventilação", "ar-condicionado"],
-    "kind": "actuator"
+    "kind": "actuator",
+    "beginner": {
+      "description": "É a ventoinha que sopra o ar pelas saídas de ventilação, pelo aquecedor e para desembaçar o vidro.",
+      "analogy": "Como um ventilador de mesa que espalha o ar pela cabine."
+    },
+    "media": [
+      {
+        "id": "media.hvac.blower-motor",
+        "type": "diagram",
+        "url": "/part-illustrations/part.hvac.blower-motor.svg",
+        "alt": "Ilustração esquemática de Ventoinha (soprador) do ar da cabine",
+        "credit": "Ilustração própria Motor Aberto",
+        "license": "CC BY-SA 4.0"
+      }
+    ]
   },
   {
     "id": "part.hvac.controls",
@@ -82,6 +110,20 @@
     },
     "confidence": "low",
     "tags": ["cabine", "ventilação", "controles"],
-    "kind": "other"
+    "kind": "other",
+    "beginner": {
+      "description": "São os botões e alavancas que escolhem a velocidade do ar, a temperatura e para onde o ar vai.",
+      "analogy": "Como o painel de um ar-condicionado: controla o conforto da cabine."
+    },
+    "media": [
+      {
+        "id": "media.hvac.controls",
+        "type": "diagram",
+        "url": "/part-illustrations/part.hvac.controls.svg",
+        "alt": "Ilustração esquemática de Comandos de ventilação e aquecimento",
+        "credit": "Ilustração própria Motor Aberto",
+        "license": "CC BY-SA 4.0"
+      }
+    ]
   }
 ]

@@ -27,7 +27,21 @@
     },
     "confidence": "medium",
     "tags": ["painel", "instrumentos", "cabine"],
-    "kind": "electrical"
+    "kind": "electrical",
+    "beginner": {
+      "description": "É o painel de mostradores que informa velocidade, rotação, temperatura, combustível e acende luzes de aviso.",
+      "analogy": "Como o painel de um videogame: mostra os números e avisos para você saber como o carro está."
+    },
+    "media": [
+      {
+        "id": "media.instrumentation.cluster",
+        "type": "diagram",
+        "url": "/part-illustrations/part.instrumentation.cluster.svg",
+        "alt": "Ilustração esquemática de Painel de instrumentos (mostradores)",
+        "credit": "Ilustração própria Motor Aberto",
+        "license": "CC BY-SA 4.0"
+      }
+    ]
   },
   {
     "id": "part.instrumentation.speedometer-cable",
@@ -57,7 +71,21 @@
     },
     "confidence": "low",
     "tags": ["painel", "velocímetro", "câmbio"],
-    "kind": "other"
+    "kind": "other",
+    "beginner": {
+      "description": "É um cabo mecânico que leva a rotação do câmbio até o velocímetro no painel.",
+      "analogy": "Como um fio que transmite o giro de uma engrenagem para o ponteiro lá na frente."
+    },
+    "media": [
+      {
+        "id": "media.instrumentation.speedometer-cable",
+        "type": "diagram",
+        "url": "/part-illustrations/part.instrumentation.speedometer-cable.svg",
+        "alt": "Ilustração esquemática de Cabo do velocímetro",
+        "credit": "Ilustração própria Motor Aberto",
+        "license": "CC BY-SA 4.0"
+      }
+    ]
   },
   {
     "id": "part.instrumentation.ignition-switch",
@@ -86,6 +114,20 @@
     },
     "confidence": "medium",
     "tags": ["elétrica", "ignição", "cabine"],
-    "kind": "electrical"
+    "kind": "electrical",
+    "beginner": {
+      "description": "É a chave que liga a energia do carro e aciona o motor de partida para o motor pegar.",
+      "analogy": "Como a chave de casa que libera a entrada de energia para todos os cômodos."
+    },
+    "media": [
+      {
+        "id": "media.instrumentation.ignition-switch",
+        "type": "diagram",
+        "url": "/part-illustrations/part.instrumentation.ignition-switch.svg",
+        "alt": "Ilustração esquemática de Chave de ignição e miolo",
+        "credit": "Ilustração própria Motor Aberto",
+        "license": "CC BY-SA 4.0"
+      }
+    ]
   }
 ]

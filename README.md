@@ -23,6 +23,8 @@ Aprender mecânica é caro e arriscado: ferramentas, espaço, medo de quebrar a 
 ## O que já está no repositório
 
 - **103 peças em 17 sistemas**: 25 peças com malha própria do motor AP-1600 (12 montagens), lubrificação (7), arrefecimento (6), ignição e injeção CFI (8), alimentação e escape (6), transmissão e embreagem (6), rodas e pneus (3), suspensão e direção (8), freios (8), carroceria e chassi (4), elétrica/partida/carga (5), iluminação e sinalização (4), painel e instrumentação (3), ventilação e aquecimento (3), limpadores e lavador (4), cabine/segurança/acabamento (5) e travas/vidros/retrovisores/áudio (5), com fontes, ocorrências e relações mecânicas, OEMs confirmados e dados revisados contra manuais (em revisão).
+- **Catálogo amigável para iniciantes**: cada uma das 103 peças tem **ilustração vetorial própria** em `apps/web/public/part-illustrations/` (geradas por `tools/generate_part_illustrations.py`, leves e offline), **explicação detalhada em português simples** e uma **analogia do dia a dia** na ficha lateral (`beginner.description` / `beginner.analogy`). Os dados que vêm dos manuais — notas de serviço, códigos OEM, ferramentas, revisão, fontes e identificação técnica — ficam recolhidos no bloco **“Detalhes técnicos e do manual”**, que o usuário abre só se quiser aprofundar.
+- **Trilha guiada para começar do zero**: aba **Trilha** com 10 etapas em dificuldade progressiva (Nível 1 · primeiros passos, Nível 2 · entendendo o carro, Nível 3 · praticando com segurança), cada uma com leitura em linguagem simples, analogias, objetivos, pergunta de verificação e botões que abrem a ficha ilustrada, o 3D, procedimentos, diagnósticos ou o quiz. O progresso fica salvo por veículo no `localStorage` (incluído no backup) e a tela também está disponível em `?aba=trilha`.
 - **Dados técnicos consolidados** ([docs/technical-data.md](docs/technical-data.md)): torques, sequências, folgas, capacidades e fluidos com fonte e nível de confiança — cabeçote 40 Nm + 60 Nm + 180°, cárter 20 Nm, bujão 30 Nm, tampa de válvulas 10 Nm, óleo 3,5 L com filtro, arrefecimento ~6,0 L, correia dentada e sincronismo.
 - **19 diagnósticos rápidos** — todos os sistemas têm ao menos uma árvore: superaquecimento, marcha lenta/consumo, pressão/vazamento de óleo, motor não pega, bateria não carrega, iluminação, painel, ventilação/aquecimento, limpadores/lavador, cintos/bancos, conforto, fumaça/consumo de óleo, cheiro de combustível, câmbio, vibração de rodas, suspensão/direção, freios e água/ferrugem na carroceria com verificações ordenadas, esperado, ação se falhar e conclusão, na aba **Diagnóstico**; cada verificação pode ser marcada como concluída com progresso por árvore salvo no aparelho.
 - **19 procedimentos** revisados contra manuais — todos os 17 sistemas têm ao menos um guia/inspeção: junta da tampa de válvulas, junta do cárter, troca da correia dentada, troca do óleo e filtro (bujão 30 Nm, anel novo, 3,0/3,5 L), verificação/complemento do fluido de arrefecimento e troca das velas de ignição (25 Nm), com torque exibido nas etapas aplicáveis.
@@ -41,12 +43,12 @@ Aprender mecânica é caro e arriscado: ferramentas, espaço, medo de quebrar a 
 - **Transparência no app**: diálogos acessíveis de **Sobre**, **Privacidade** e **Créditos e licenças** (com atribuição CC BY 4.0 do modelo do Gol e contato), além de **exportar, importar e apagar** o progresso local sem tocar em outras chaves do navegador.
 - **Diagnóstico privacy-first**: erros globais e de renderização viram um registro local curto (últimos 10, sem stack trace nem envio automático) e alimentam o link “Relatar um problema técnico” no e-mail com resumo revisável; nada sai do aparelho sem o usuário enviar.
 - **Diário de manutenção local-first**: aberto pelo painel “Sua trilha” ou pelo botão “Registrar no diário” ao concluir um procedimento (já com o procedimento selecionado), permite registrar data, quilometragem, procedimento e observação, listar/remover entradas, mostrar a última troca de óleo com a próxima referência de 10.000 km (5.000 km em uso severo), exportar CSV (`motor-aberto-diario-manutencao.csv`), conta no progresso/conquistas e persiste no `localStorage` do aparelho (incluído no backup).
-- **Deep links leves**: `?aba=catalogo|3d|procedimentos|diagnostico|quiz`, `?peca=<partId>` e `?sistema=<id>` no carro 3D abrem direto o estado correspondente, preservando `?veiculo=`; a URL é sincronizada com `replaceState`.
+- **Deep links leves**: `?aba=catalogo|trilha|3d|procedimentos|diagnostico|quiz`, `?peca=<partId>` e `?sistema=<id>` no carro 3D abrem direto o estado correspondente, preservando `?veiculo=`; a URL é sincronizada com `replaceState`.
 - **Busca ampliada**: o campo de busca do catálogo continua filtrando peças e também mostra atalhos para procedimentos e diagnósticos que contenham o termo pesquisado (título, passos, ferramentas, sintomas ou verificações), abrindo direto o player/árvore.
 - **Integração catálogo ↔ 3D ↔ procedimentos ↔ diagnósticos**: peças sem malha própria abrem o sistema no carro completo; no carro 3D o sistema selecionado lista suas peças, procedimentos e diagnósticos; a ficha da peça abre procedimentos/diagnósticos relacionados e o diagnóstico abre a ficha das peças citadas.
 - **Trilha de progresso e conquistas local-first**: painel na barra lateral com peças exploradas, procedimentos concluídos, diagnósticos consultados e melhor pontuação do quiz, além de 14 conquistas (incluindo checklist iniciado e checklist completo) salvas apenas no `localStorage` do aparelho e incluídas automaticamente no backup.
 - **Acessibilidade**: skip link, logo como link para início, abas com setas, foco preso/devolvido em diálogos, fundo `inert` em modais, alvos de toque ≥ 44 px, contraste corrigido, links externos identificados e `prefers-reduced-motion`; `@axe-core/playwright` no E2E com zero violações sérias/críticas.
-- **Schema Zod** para veículo, sistema, montagem, peça e procedimento, com trem de força multi-tipo (combustão/carburado, híbrido e elétrico) e tipos de peça para bateria, motor elétrico, inversor e controlador; URLs de fontes/mídias restritas a `http(s)`.
+- **Schema Zod** para veículo, sistema, montagem, peça e procedimento, com trem de força multi-tipo (combustão/carburado, híbrido e elétrico) e tipos de peça para bateria, motor elétrico, inversor e controlador; URLs de fontes restritas a `http(s)`; mídias aceitam `http(s)` ou caminhos locais seguros validados (`/part-illustrations/...svg`).
 - **Base multi-veículo preparada e sob demanda**: manifesto `content/vehicles/catalog.json` (Gol ativo + laboratórios planejados: carburado, Civic G10, híbrido e elétrico), carregamento lazy dos bundles de conteúdo por veículo em chunks próprios (metadados leves ficam no shell), rota `?veiculo=<id>` com fallback seguro, seletor de coleção no cabeçalho, progresso/quiz isolados por veículo (com migração do Gol) e perfis 3D por veículo. Novos veículos ativos sem modelo 3D mostram “Modelo 3D em preparação” sem quebrar catálogo, procedimentos ou quiz. Detalhes em [docs/vehicles.md](docs/vehicles.md).
 - **Content lint** que valida referências, IDs, ciclo da árvore, fontes, privacidade, manifesto da coleção e todos os veículos ativos.
 - **Testes e gates**: Vitest com cobertura v8 mínima, Playwright contra o build de produção (incluindo PWA offline real, resiliência de rede, onboarding, backup local, axe, mobile e regressão visual do catálogo/cena 3D/carro completo) + smoke em Firefox e WebKit, `pnpm check:budgets` para artefatos/tamanhos de bundles e GLBs, CI com Actions fixadas por SHA, `pnpm audit`, `dependency-review`, Dependabot agrupado e cache do Playwright.
@@ -91,11 +93,13 @@ motor-aberto/
 ├─ apps/web/                         # catálogo + viewer 3D (React + Vite + R3F)
 │  ├─ public/fonts/                  # woff2 + licenças OFL (fontes locais)
 │  ├─ public/models/vehicles/        # GLBs por veículo (<vehicleId>/)
+│  ├─ public/part-illustrations/      # 103 ilustrações SVG próprias das peças
 │  ├─ public/_headers                # CSP, HSTS, cache e headers de segurança
 │  ├─ public/robots.txt, sitemap.xml # SEO básico
 │  ├─ src/viewer/                    # EngineViewer, perfis de veículo, partViews, explode
 │  ├─ src/components/                # InfoSheet, OnboardingTutorial, VehicleSheet...
 │  ├─ src/procedures/                # player guiado, lista de peças e testes
+│  ├─ src/guided/                    # trilha guiada em 10 etapas + progresso local
 │  ├─ src/quiz/                      # geração de perguntas, quiz e testes
 │  ├─ src/pwa.ts, progressData.ts    # service worker/offline e backup local
 │  └─ vite.config.ts                 # build + plugin do service worker
@@ -106,8 +110,9 @@ motor-aberto/
 │        ├─ vehicle.json             # ficha pública (sem placa/VIN/RENAVAM)
 │        ├─ sources.json             # fontes citadas
 │        ├─ systems/<sistema>.json  # 17 sistemas (motor, elétrica, iluminação, cabine, etc.)
-│        ├─ parts/<sistema>.json    # 103 peças com fontes, OEMs e notas
-│        └─ procedures/<sistema>.json # 19 procedimentos revisados contra manuais
+│        ├─ parts/<sistema>.json    # 103 peças com ilustração, texto amigável, fontes e OEMs
+│        ├─ procedures/<sistema>.json # 19 procedimentos revisados contra manuais
+│        └─ guided-path.json         # trilha guiada do zero (10 etapas)
 ├─ packages/schema/                  # contratos Zod
 ├─ packages/content/                 # loader + validador
 ├─ e2e/                              # Playwright (fluxos, axe, PWA, resiliência, onboarding)
@@ -115,6 +120,7 @@ motor-aberto/
 ├─ tools/content-tree/               # CLI de visualização da árvore
 ├─ tools/check-budgets.ts            # gate de artefatos e tamanhos do build
 ├─ tools/blender/                    # geração procedural dos GLBs
+├─ tools/generate_part_illustrations.py # gera as ilustrações SVG do catálogo
 ├─ tools/go-usage.ts                 # usage do plano Go
 ├─ tools/model-switch.sh             # troca de modelo da sessão
 ├─ docs/                             # visão, arquitetura, viewer, roadmap, deploy, auditoria

@@ -41,6 +41,13 @@
 
 **Critério de aceite:** o usuário navega do carro para um sistema, entende o que ele reúne e identifica as peças do motor sem sair do contexto do veículo.
 
+## Fase 1.75 — Catálogo amigável e trilha guiada (concluída)
+
+- [x] Ilustrações vetoriais próprias para as 103 peças do Gol (`tools/generate_part_illustrations.py`).
+- [x] Explicação em português simples + analogia em todas as peças; dados técnicos dos manuais recolhidos em “Detalhes técnicos e do manual”.
+- [x] Trilha guiada em 10 etapas com dificuldade progressiva, atividades integradas ao catálogo/3D/procedimentos/diagnósticos/quiz e progresso local.
+- [x] Testes de schema, conteúdo, unidade e E2E (trilha, ficha amigável, axe e snapshots visuais).
+
 ## Fase 2 — Internos do motor
 
 - Virabrequim, pistões, bielas, anéis, bronzinas, comando, válvulas, tuchos.

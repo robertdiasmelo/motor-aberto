@@ -72,6 +72,16 @@ describe("conteúdo do Gol 1995", () => {
     expect(bundle.systems[15]?.id).toBe("cabin");
     expect(bundle.systems[16]?.id).toBe("comfort");
     expect(bundle.parts.every((part) => part.kind !== undefined)).toBe(true);
+    expect(bundle.parts.every((part) => part.beginner?.description)).toBe(true);
+    expect(bundle.parts.every((part) => part.beginner?.analogy)).toBe(true);
+    expect(
+      bundle.parts.every((part) =>
+        part.media.some(
+          (item) => item.type === "diagram" && item.url.startsWith("/part-illustrations/"),
+        ),
+      ),
+    ).toBe(true);
+    expect(bundle.guidedPath?.steps).toHaveLength(10);
   });
 
   it("inclui procedimentos de arrefecimento e ignição com torques documentados", async () => {
@@ -127,6 +137,18 @@ describe("conteúdo do Gol 1995", () => {
 
     const report = validateBundle(broken);
     expect(report.errors.join("\n")).toContain('origem inexistente "occ.missing"');
+  });
+
+  it("rejeita trilha guiada apontando para peça ou procedimento inexistente", async () => {
+    const bundle = await loadBundle("gol-1995-cli-16");
+    const broken = structuredClone(bundle);
+    const firstStep = broken.guidedPath?.steps[0];
+    if (!firstStep) {
+      throw new Error("Trilha de teste não encontrada.");
+    }
+    firstStep.actions.push({ label: "Peça fantasma", kind: "part", targetId: "part.nao.existe" });
+    const report = validateBundle(broken);
+    expect(report.errors.join("\n")).toContain('peça inexistente "part.nao.existe"');
   });
 
   it("não tem erros de validação", async () => {

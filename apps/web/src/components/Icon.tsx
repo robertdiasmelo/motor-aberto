@@ -26,7 +26,8 @@ export type IconName =
   | "clock"
   | "download"
   | "upload"
-  | "trash";
+  | "trash"
+  | "route";
 
 const ICONS: Record<IconName, ReactNode> = {
   book: (
@@ -149,6 +150,13 @@ const ICONS: Record<IconName, ReactNode> = {
     <>
       <path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13" />
       <path d="M10 11v5M14 11v5" />
+    </>
+  ),
+  route: (
+    <>
+      <circle cx="6" cy="19" r="2.2" />
+      <circle cx="18" cy="5" r="2.2" />
+      <path d="M8 19h5a4 4 0 0 0 0-8H9a4 4 0 0 1 0-8h6.5" />
     </>
   ),
 };

@@ -22,7 +22,21 @@
     },
     "confidence": "low",
     "tags": ["cabine", "portas", "fechaduras"],
-    "kind": "other"
+    "kind": "other",
+    "beginner": {
+      "description": "São as fechaduras e travas que mantêm portas e tampa traseira fechadas e seguras.",
+      "analogy": "Como o trinco e a chave de uma porta: impede que ela abra sozinha."
+    },
+    "media": [
+      {
+        "id": "media.comfort.door-locks",
+        "type": "diagram",
+        "url": "/part-illustrations/part.comfort.door-locks.svg",
+        "alt": "Ilustração esquemática de Fechaduras e travas das portas",
+        "credit": "Ilustração própria Motor Aberto",
+        "license": "CC BY-SA 4.0"
+      }
+    ]
   },
   {
     "id": "part.comfort.window-regulators",
@@ -47,7 +61,21 @@
     },
     "confidence": "low",
     "tags": ["cabine", "portas", "vidros"],
-    "kind": "other"
+    "kind": "other",
+    "beginner": {
+      "description": "São os mecanismos, manuais ou elétricos, que fazem o vidro da porta subir e descer.",
+      "analogy": "Como uma cortina que corre num trilho para abrir ou fechar."
+    },
+    "media": [
+      {
+        "id": "media.comfort.window-regulators",
+        "type": "diagram",
+        "url": "/part-illustrations/part.comfort.window-regulators.svg",
+        "alt": "Ilustração esquemática de Máquinas de vidro e vidros das portas",
+        "credit": "Ilustração própria Motor Aberto",
+        "license": "CC BY-SA 4.0"
+      }
+    ]
   },
   {
     "id": "part.comfort.exterior-mirrors",
@@ -77,7 +105,21 @@
     },
     "confidence": "low",
     "tags": ["carroceria", "cabine", "retrovisores"],
-    "kind": "other"
+    "kind": "other",
+    "beginner": {
+      "description": "São os retrovisores que deixam você enxergar os lados e atrás do carro.",
+      "analogy": "Como olhar para trás usando dois espelhos extras presos às portas."
+    },
+    "media": [
+      {
+        "id": "media.comfort.exterior-mirrors",
+        "type": "diagram",
+        "url": "/part-illustrations/part.comfort.exterior-mirrors.svg",
+        "alt": "Ilustração esquemática de Retrovisores externos",
+        "credit": "Ilustração própria Motor Aberto",
+        "license": "CC BY-SA 4.0"
+      }
+    ]
   },
   {
     "id": "part.comfort.radio",
@@ -103,7 +145,21 @@
     },
     "confidence": "low",
     "tags": ["cabine", "áudio", "elétrica"],
-    "kind": "electrical"
+    "kind": "electrical",
+    "beginner": {
+      "description": "É o aparelho de som que recebe rádio e envia o áudio para os alto-falantes.",
+      "analogy": "Como um pequeno receptor de rádio com amplificador embutido."
+    },
+    "media": [
+      {
+        "id": "media.comfort.radio",
+        "type": "diagram",
+        "url": "/part-illustrations/part.comfort.radio.svg",
+        "alt": "Ilustração esquemática de Rádio automotivo",
+        "credit": "Ilustração própria Motor Aberto",
+        "license": "CC BY-SA 4.0"
+      }
+    ]
   },
   {
     "id": "part.comfort.speakers",
@@ -128,6 +184,20 @@
     },
     "confidence": "low",
     "tags": ["cabine", "áudio"],
-    "kind": "other"
+    "kind": "other",
+    "beginner": {
+      "description": "São os alto-falantes que transformam o sinal elétrico do rádio em som dentro da cabine.",
+      "analogy": "Como a membrana de um tambor que vibra e produz som."
+    },
+    "media": [
+      {
+        "id": "media.comfort.speakers",
+        "type": "diagram",
+        "url": "/part-illustrations/part.comfort.speakers.svg",
+        "alt": "Ilustração esquemática de Alto-falantes",
+        "credit": "Ilustração própria Motor Aberto",
+        "license": "CC BY-SA 4.0"
+      }
+    ]
   }
 ]

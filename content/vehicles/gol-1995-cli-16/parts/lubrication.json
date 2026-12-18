@@ -31,7 +31,21 @@
     },
     "confidence": "medium",
     "tags": ["lubrificação", "sensor", "pressão"],
-    "kind": "sensor"
+    "kind": "sensor",
+    "beginner": {
+      "description": "É um sensor que acende a luz de óleo no painel quando a pressão do óleo cai demais.",
+      "analogy": "Como um alarme de casa: avisa quando algo está fora do normal."
+    },
+    "media": [
+      {
+        "id": "media.lubrication.oil-pressure-switch",
+        "type": "diagram",
+        "url": "/part-illustrations/part.lubrication.oil-pressure-switch.svg",
+        "alt": "Ilustração esquemática de Interruptor de pressão de óleo",
+        "credit": "Ilustração própria Motor Aberto",
+        "license": "CC BY-SA 4.0"
+      }
+    ]
   },
   {
     "id": "part.engine.crankcase",
@@ -66,7 +80,21 @@
     "confidence": "medium",
     "tags": ["lubrificação", "bloco"],
     "oemNumbers": ["048 103 601 1"],
-    "kind": "structural"
+    "kind": "structural",
+    "beginner": {
+      "description": "É o cárter, uma bacia na parte de baixo do motor que guarda o óleo para lubrificar todas as peças.",
+      "analogy": "Como a bandeja que recolhe o óleo do motor, para o óleo ser bombeado de volta."
+    },
+    "media": [
+      {
+        "id": "media.engine.crankcase",
+        "type": "diagram",
+        "url": "/part-illustrations/part.engine.crankcase.svg",
+        "alt": "Ilustração esquemática de Cárter",
+        "credit": "Ilustração própria Motor Aberto",
+        "license": "CC BY-SA 4.0"
+      }
+    ]
   },
   {
     "id": "part.engine.crankcase-plug",
@@ -101,7 +129,21 @@
     "confidence": "high",
     "tags": ["lubrificação", "cárter"],
     "oemNumbers": ["N 908 560 01"],
-    "kind": "fastener"
+    "kind": "fastener",
+    "beginner": {
+      "description": "É o bujão que fecha o furo de drenagem do cárter. Ele é aberto para o óleo velho escorrer.",
+      "analogy": "Como a tampinha do ralo de uma pia: fecha o furo até chegar a hora de esvaziar."
+    },
+    "media": [
+      {
+        "id": "media.engine.crankcase-plug",
+        "type": "diagram",
+        "url": "/part-illustrations/part.engine.crankcase-plug.svg",
+        "alt": "Ilustração esquemática de Bujão do cárter",
+        "credit": "Ilustração própria Motor Aberto",
+        "license": "CC BY-SA 4.0"
+      }
+    ]
   },
   {
     "id": "part.engine.crankcase-gasket",
@@ -134,7 +176,21 @@
     "confidence": "medium",
     "tags": ["lubrificação", "vedação"],
     "oemNumbers": ["026 103 609 2", "041 103 609"],
-    "kind": "gasket"
+    "kind": "gasket",
+    "beginner": {
+      "description": "É a junta que veda a união do cárter com o bloco, para o óleo não vazar pelo encontro das peças.",
+      "analogy": "Como um anel de borracha entre duas tampas: impede vazamento."
+    },
+    "media": [
+      {
+        "id": "media.engine.crankcase-gasket",
+        "type": "diagram",
+        "url": "/part-illustrations/part.engine.crankcase-gasket.svg",
+        "alt": "Ilustração esquemática de Junta do cárter",
+        "credit": "Ilustração própria Motor Aberto",
+        "license": "CC BY-SA 4.0"
+      }
+    ]
   },
   {
     "id": "part.engine.oil-pump",
@@ -169,7 +225,21 @@
     "confidence": "medium",
     "tags": ["lubrificação"],
     "oemNumbers": ["026 115 105 A"],
-    "kind": "pump"
+    "kind": "pump",
+    "beginner": {
+      "description": "É a bomba de óleo que empurra o lubrificante para todas as partes móveis do motor.",
+      "analogy": "Como uma bomba de água que faz o óleo circular por canais até cada canto."
+    },
+    "media": [
+      {
+        "id": "media.engine.oil-pump",
+        "type": "diagram",
+        "url": "/part-illustrations/part.engine.oil-pump.svg",
+        "alt": "Ilustração esquemática de Bomba de óleo",
+        "credit": "Ilustração própria Motor Aberto",
+        "license": "CC BY-SA 4.0"
+      }
+    ]
   },
   {
     "id": "part.engine.oil-filter",
@@ -206,7 +276,21 @@
     "confidence": "medium",
     "tags": ["lubrificação", "manutenção"],
     "oemNumbers": ["026 115 561 3"],
-    "kind": "filter"
+    "kind": "filter",
+    "beginner": {
+      "description": "É o filtro que segura impurezas do óleo antes de ele voltar a circular pelo motor.",
+      "analogy": "Como um coador que impede que sujeira caia no óleo limpo."
+    },
+    "media": [
+      {
+        "id": "media.engine.oil-filter",
+        "type": "diagram",
+        "url": "/part-illustrations/part.engine.oil-filter.svg",
+        "alt": "Ilustração esquemática de Filtro de óleo",
+        "credit": "Ilustração própria Motor Aberto",
+        "license": "CC BY-SA 4.0"
+      }
+    ]
   },
   {
     "id": "part.engine.dipstick",
@@ -238,6 +322,20 @@
     "confidence": "medium",
     "tags": ["lubrificação", "inspeção"],
     "oemNumbers": ["026 115 611 4"],
-    "kind": "other"
+    "kind": "other",
+    "beginner": {
+      "description": "É a vareta que permite verificar se o nível de óleo está bom com o motor parado e frio.",
+      "analogy": "Como uma régua dentro do cárter para medir o quanto de óleo ainda existe."
+    },
+    "media": [
+      {
+        "id": "media.engine.dipstick",
+        "type": "diagram",
+        "url": "/part-illustrations/part.engine.dipstick.svg",
+        "alt": "Ilustração esquemática de Vareta de óleo",
+        "credit": "Ilustração própria Motor Aberto",
+        "license": "CC BY-SA 4.0"
+      }
+    ]
   }
 ]

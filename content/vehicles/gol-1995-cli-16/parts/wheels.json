@@ -26,7 +26,21 @@
     },
     "confidence": "high",
     "tags": ["pneus", "rodas", "segurança"],
-    "kind": "other"
+    "kind": "other",
+    "beginner": {
+      "description": "É o pneu que fica em contato com o chão, garante aderência e absorve pequenas irregularidades.",
+      "analogy": "Como o solado de um tênis: é o que toca o chão e dá firmeza."
+    },
+    "media": [
+      {
+        "id": "media.wheels.tire",
+        "type": "diagram",
+        "url": "/part-illustrations/part.wheels.tire.svg",
+        "alt": "Ilustração esquemática de Pneu 175/70 R13",
+        "credit": "Ilustração própria Motor Aberto",
+        "license": "CC BY-SA 4.0"
+      }
+    ]
   },
   {
     "id": "part.wheels.rim",
@@ -52,7 +66,21 @@
     },
     "confidence": "medium",
     "tags": ["rodas", "aro"],
-    "kind": "rotating"
+    "kind": "rotating",
+    "beginner": {
+      "description": "É a roda de aço que sustenta o pneu e transmite o giro para ele.",
+      "analogy": "Como o aro de uma bicicleta: é a estrutura que segura o pneu."
+    },
+    "media": [
+      {
+        "id": "media.wheels.rim",
+        "type": "diagram",
+        "url": "/part-illustrations/part.wheels.rim.svg",
+        "alt": "Ilustração esquemática de Roda de aço 13'' (4×100)",
+        "credit": "Ilustração própria Motor Aberto",
+        "license": "CC BY-SA 4.0"
+      }
+    ]
   },
   {
     "id": "part.wheels.wheel-nut",
@@ -81,6 +109,20 @@
     },
     "confidence": "medium",
     "tags": ["rodas", "fixação"],
-    "kind": "fastener"
+    "kind": "fastener",
+    "beginner": {
+      "description": "São as porcas que prendem a roda ao cubo; no Gol são 4 por roda com furação 4×100.",
+      "analogy": "Como parafusos que apertam a tampa de um pote para ela não soltar."
+    },
+    "media": [
+      {
+        "id": "media.wheels.wheel-nut",
+        "type": "diagram",
+        "url": "/part-illustrations/part.wheels.wheel-nut.svg",
+        "alt": "Ilustração esquemática de Porcas de roda",
+        "credit": "Ilustração própria Motor Aberto",
+        "license": "CC BY-SA 4.0"
+      }
+    ]
   }
 ]

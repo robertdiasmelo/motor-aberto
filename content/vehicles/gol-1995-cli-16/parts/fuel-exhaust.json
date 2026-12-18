@@ -32,7 +32,21 @@
     },
     "confidence": "medium",
     "tags": ["alimentação", "combustível", "bomba"],
-    "kind": "pump"
+    "kind": "pump",
+    "beginner": {
+      "description": "É a bomba que empurra o combustível do tanque para o filtro e depois para o sistema de injeção.",
+      "analogy": "Como uma bomba de água que leva o líquido do reservatório até a torneira."
+    },
+    "media": [
+      {
+        "id": "media.fuel-exhaust.fuel-pump",
+        "type": "diagram",
+        "url": "/part-illustrations/part.fuel-exhaust.fuel-pump.svg",
+        "alt": "Ilustração esquemática de Bomba de combustível",
+        "credit": "Ilustração própria Motor Aberto",
+        "license": "CC BY-SA 4.0"
+      }
+    ]
   },
   {
     "id": "part.fuel-exhaust.fuel-filter",
@@ -60,7 +74,21 @@
     },
     "confidence": "medium",
     "tags": ["alimentação", "combustível", "filtro"],
-    "kind": "filter"
+    "kind": "filter",
+    "beginner": {
+      "description": "É um filtro que segura impurezas e água antes de o combustível chegar ao motor.",
+      "analogy": "Como o filtro de café: impede que partículas ruins passem para o resto."
+    },
+    "media": [
+      {
+        "id": "media.fuel-exhaust.fuel-filter",
+        "type": "diagram",
+        "url": "/part-illustrations/part.fuel-exhaust.fuel-filter.svg",
+        "alt": "Ilustração esquemática de Filtro de combustível",
+        "credit": "Ilustração própria Motor Aberto",
+        "license": "CC BY-SA 4.0"
+      }
+    ]
   },
   {
     "id": "part.fuel-exhaust.tank",
@@ -94,7 +122,21 @@
     },
     "confidence": "medium",
     "tags": ["alimentação", "tanque", "combustível"],
-    "kind": "other"
+    "kind": "other",
+    "beginner": {
+      "description": "É o reservatório que guarda o combustível do carro e abriga a captação da bomba.",
+      "analogy": "Como uma garrafa térmica grande: armazena o líquido para o motor consumir aos poucos."
+    },
+    "media": [
+      {
+        "id": "media.fuel-exhaust.tank",
+        "type": "diagram",
+        "url": "/part-illustrations/part.fuel-exhaust.tank.svg",
+        "alt": "Ilustração esquemática de Tanque de combustível",
+        "credit": "Ilustração própria Motor Aberto",
+        "license": "CC BY-SA 4.0"
+      }
+    ]
   },
   {
     "id": "part.fuel-exhaust.canister",
@@ -122,7 +164,21 @@
     },
     "confidence": "low",
     "tags": ["alimentação", "emissões", "vapores"],
-    "kind": "other"
+    "kind": "other",
+    "beginner": {
+      "description": "É um filtro de carvão que captura vapores de combustível do tanque para eles não irem para o ar; depois esses vapores são queimados na admissão.",
+      "analogy": "Como um purificador que prende cheiros ruins e depois os reaproveita."
+    },
+    "media": [
+      {
+        "id": "media.fuel-exhaust.canister",
+        "type": "diagram",
+        "url": "/part-illustrations/part.fuel-exhaust.canister.svg",
+        "alt": "Ilustração esquemática de Reservatório de carvão ativado (canister)",
+        "credit": "Ilustração própria Motor Aberto",
+        "license": "CC BY-SA 4.0"
+      }
+    ]
   },
   {
     "id": "part.fuel-exhaust.catalyst",
@@ -157,7 +213,21 @@
     },
     "confidence": "medium",
     "tags": ["escape", "emissões", "catalisador"],
-    "kind": "other"
+    "kind": "other",
+    "beginner": {
+      "description": "É a peça no escape que ajuda a transformar gases poluentes em gases menos prejudiciais.",
+      "analogy": "Como um filtro especial de chaminé que limpa a fumaça antes de sair."
+    },
+    "media": [
+      {
+        "id": "media.fuel-exhaust.catalyst",
+        "type": "diagram",
+        "url": "/part-illustrations/part.fuel-exhaust.catalyst.svg",
+        "alt": "Ilustração esquemática de Catalisador",
+        "credit": "Ilustração própria Motor Aberto",
+        "license": "CC BY-SA 4.0"
+      }
+    ]
   },
   {
     "id": "part.fuel-exhaust.fuel-lines",
@@ -186,6 +256,20 @@
     },
     "confidence": "medium",
     "tags": ["alimentação", "combustível", "linhas"],
-    "kind": "pipe"
+    "kind": "pipe",
+    "beginner": {
+      "description": "São os tubos e mangueiras que transportam o combustível do tanque ao motor, incluindo o retorno e o respiro.",
+      "analogy": "Como encanamentos que levam gás do botijão até o fogão."
+    },
+    "media": [
+      {
+        "id": "media.fuel-exhaust.fuel-lines",
+        "type": "diagram",
+        "url": "/part-illustrations/part.fuel-exhaust.fuel-lines.svg",
+        "alt": "Ilustração esquemática de Linhas de combustível",
+        "credit": "Ilustração própria Motor Aberto",
+        "license": "CC BY-SA 4.0"
+      }
+    ]
   }
 ]

@@ -360,6 +360,60 @@ export function validateBundle(bundle: VehicleBundle): ValidationReport {
     }
   }
 
+  if (bundle.guidedPath) {
+    if (bundle.guidedPath.vehicleId !== bundle.vehicle.id) {
+      errors.push("trilha guiada: vehicleId não corresponde ao veículo.");
+    }
+    const procedureIds = new Set(bundle.procedures.map((procedure) => procedure.id));
+    const diagnosticIds = new Set(bundle.diagnostics.map((diagnostic) => diagnostic.id));
+    const vehicleSystemIds = new Set([
+      ...systemIds,
+      "body",
+      "engine",
+      "cooling",
+      "lubrication",
+      "fuel",
+      "ignition",
+      "exhaust",
+      "transmission",
+      "wheels",
+      "suspension",
+      "brakes",
+    ]);
+    checkUnique(bundle.guidedPath.steps, "Etapa da trilha", errors);
+    let expectedStep = 1;
+    for (const step of bundle.guidedPath.steps) {
+      if (step.order !== expectedStep) {
+        warnings.push(
+          `trilha guiada: etapa "${step.id}" fora de ordem (esperado ${expectedStep}, encontrado ${step.order}).`,
+        );
+      }
+      expectedStep += 1;
+      for (const action of step.actions) {
+        if (action.kind === "part" && action.targetId && !partIds.has(action.targetId)) {
+          errors.push(`trilha guiada/${step.id}: peça inexistente "${action.targetId}".`);
+        }
+        if (
+          action.kind === "system3d" &&
+          action.targetId &&
+          !vehicleSystemIds.has(action.targetId)
+        ) {
+          errors.push(`trilha guiada/${step.id}: sistema 3D inexistente "${action.targetId}".`);
+        }
+        if (action.kind === "procedure" && action.targetId && !procedureIds.has(action.targetId)) {
+          errors.push(`trilha guiada/${step.id}: procedimento inexistente "${action.targetId}".`);
+        }
+        if (
+          action.kind === "diagnostic" &&
+          action.targetId &&
+          !diagnosticIds.has(action.targetId)
+        ) {
+          errors.push(`trilha guiada/${step.id}: diagnóstico inexistente "${action.targetId}".`);
+        }
+      }
+    }
+  }
+
   scanForPrivateKeys(bundle, "bundle", errors);
 
   return { errors, warnings };
@@ -373,6 +427,7 @@ export function summarize(bundle: VehicleBundle): {
   relations: number;
   procedures: number;
   diagnostics: number;
+  guidedSteps: number;
   drafts: number;
 } {
   const drafts =
@@ -389,6 +444,7 @@ export function summarize(bundle: VehicleBundle): {
     relations: bundle.systems.reduce((sum, system) => sum + system.relations.length, 0),
     procedures: bundle.procedures.length,
     diagnostics: bundle.diagnostics.length,
+    guidedSteps: bundle.guidedPath?.steps.length ?? 0,
     drafts,
   };
 }

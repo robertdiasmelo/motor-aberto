@@ -118,3 +118,10 @@ O bundle público não pode conter `vin`, `plate`, `renavam`, `engineNumber` ou 
 3. Referencie os IDs das peças.
 4. Não invente torque: se não tiver a fonte, deixe ausente e registre a pendência.
 5. Marque `draft` e envie para revisão.
+
+## Catálogo amigável e trilha guiada
+
+- **Peça (`parts/*.json`)**: além dos campos técnicos originais, cada peça do Gol tem `beginner.description` (explicação detalhada em português simples), `beginner.analogy` (comparação do dia a dia) e `media[]` com uma ilustração vetorial local (`type: "diagram"`, `url: "/part-illustrations/<partId>.svg"`). A ficha mostra primeiro imagem, explicação e analogia; notas de manuais, OEMs, ferramentas, fontes e revisão ficam no bloco recolhível "Detalhes técnicos e do manual".
+- **Trilha guiada (`guided-path.json`)**: `vehicleId`, `title`, `introduction` e `steps[]` ordenadas (`id`, `order`, `level` 1–3, `levelLabel`, `title`, `slug`, `summary`, `readMinutes`, `explanation[]`, `analogy?`, `goals[]`, `checkpoint`, `actions[]`). Cada ação tem `label`, `kind` (`part`, `system3d`, `procedure`, `diagnostic` ou `quiz`) e `targetId` quando aplicável. O validador confere IDs, ordem progressiva e referências; o progresso (`guided-path-progress`) fica no `localStorage` por veículo e entra no backup.
+- **Ilustrações**: geradas por `tools/generate_part_illustrations.py` para as 103 peças; o build copia a pasta para `dist/` e o service worker faz precache dos SVGs.
+- **Mídia segura**: `MediaSchema.url` usa `MediaUrlSchema` (http/https ou caminho local validado, sem `..`, `//` ou esquemas perigosos).

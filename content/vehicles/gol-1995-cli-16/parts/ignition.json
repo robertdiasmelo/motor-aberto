@@ -32,7 +32,21 @@
     },
     "confidence": "medium",
     "tags": ["ignição", "injeção", "eletrônica", "EEC-IV"],
-    "kind": "controller"
+    "kind": "controller",
+    "beginner": {
+      "description": "É o cérebro eletrônico do motor: lê sensores e decide quanto combustível injetar e quando gerar faísca.",
+      "analogy": "Como o cérebro de um corpo: recebe informações e manda os comandos."
+    },
+    "media": [
+      {
+        "id": "media.ignition.control-unit",
+        "type": "diagram",
+        "url": "/part-illustrations/part.ignition.control-unit.svg",
+        "alt": "Ilustração esquemática de Central EEC-IV (injeção e ignição)",
+        "credit": "Ilustração própria Motor Aberto",
+        "license": "CC BY-SA 4.0"
+      }
+    ]
   },
   {
     "id": "part.ignition.distributor",
@@ -65,7 +79,21 @@
     },
     "confidence": "medium",
     "tags": ["ignição", "distribuidor", "sincronismo"],
-    "kind": "electrical"
+    "kind": "electrical",
+    "beginner": {
+      "description": "É a peça que distribui a alta tensão para cada vela na ordem certa e informa ao módulo a rotação do motor.",
+      "analogy": "Como uma central telefônica antiga: direciona cada chamada para o ramal certo."
+    },
+    "media": [
+      {
+        "id": "media.ignition.distributor",
+        "type": "diagram",
+        "url": "/part-illustrations/part.ignition.distributor.svg",
+        "alt": "Ilustração esquemática de Distribuidor eletrônico",
+        "credit": "Ilustração própria Motor Aberto",
+        "license": "CC BY-SA 4.0"
+      }
+    ]
   },
   {
     "id": "part.ignition.coil",
@@ -92,7 +120,21 @@
     },
     "confidence": "medium",
     "tags": ["ignição", "bobina", "elétrica"],
-    "kind": "electrical"
+    "kind": "electrical",
+    "beginner": {
+      "description": "É a bobina que aumenta a voltagem da bateria para produzir a faísca nas velas.",
+      "analogy": "Como um transformador que pega uma energia mais fraca e a deixa forte o bastante para dar o choque."
+    },
+    "media": [
+      {
+        "id": "media.ignition.coil",
+        "type": "diagram",
+        "url": "/part-illustrations/part.ignition.coil.svg",
+        "alt": "Ilustração esquemática de Bobina de ignição",
+        "credit": "Ilustração própria Motor Aberto",
+        "license": "CC BY-SA 4.0"
+      }
+    ]
   },
   {
     "id": "part.ignition.spark-plug",
@@ -128,7 +170,21 @@
     },
     "confidence": "high",
     "tags": ["ignição", "vela", "manutenção"],
-    "kind": "electrical"
+    "kind": "electrical",
+    "beginner": {
+      "description": "É a vela que faz a centelha para inflamar a mistura de ar e combustível dentro do cilindro.",
+      "analogy": "Como o isqueiro que acende a mistura no momento exato."
+    },
+    "media": [
+      {
+        "id": "media.ignition.spark-plug",
+        "type": "diagram",
+        "url": "/part-illustrations/part.ignition.spark-plug.svg",
+        "alt": "Ilustração esquemática de Velas de ignição",
+        "credit": "Ilustração própria Motor Aberto",
+        "license": "CC BY-SA 4.0"
+      }
+    ]
   },
   {
     "id": "part.ignition.spark-plug-wires",
@@ -155,7 +211,21 @@
     },
     "confidence": "medium",
     "tags": ["ignição", "cabos", "elétrica"],
-    "kind": "electrical"
+    "kind": "electrical",
+    "beginner": {
+      "description": "São os cabos que levam a alta tensão do distribuidor até cada vela, na ordem correta.",
+      "analogy": "Como fios elétricos que levam energia a lâmpadas diferentes."
+    },
+    "media": [
+      {
+        "id": "media.ignition.spark-plug-wires",
+        "type": "diagram",
+        "url": "/part-illustrations/part.ignition.spark-plug-wires.svg",
+        "alt": "Ilustração esquemática de Cabos de vela",
+        "credit": "Ilustração própria Motor Aberto",
+        "license": "CC BY-SA 4.0"
+      }
+    ]
   },
   {
     "id": "part.ignition.lambda-sensor",
@@ -190,7 +260,21 @@
     },
     "confidence": "medium",
     "tags": ["injeção", "escape", "sensor", "emissões"],
-    "kind": "sensor"
+    "kind": "sensor",
+    "beginner": {
+      "description": "É um sensor que analisa os gases do escape e avisa se a mistura está rica ou pobre demais, ajudando a economizar e poluir menos.",
+      "analogy": "Como um provador de café que avisa se está forte ou fraco demais para ajustar a receita."
+    },
+    "media": [
+      {
+        "id": "media.ignition.lambda-sensor",
+        "type": "diagram",
+        "url": "/part-illustrations/part.ignition.lambda-sensor.svg",
+        "alt": "Ilustração esquemática de Sonda lambda",
+        "credit": "Ilustração própria Motor Aberto",
+        "license": "CC BY-SA 4.0"
+      }
+    ]
   },
   {
     "id": "part.ignition.map-sensor",
@@ -220,7 +304,21 @@
     },
     "confidence": "medium",
     "tags": ["injeção", "sensor", "admissão"],
-    "kind": "sensor"
+    "kind": "sensor",
+    "beginner": {
+      "description": "Mede a pressão do ar na admissão e avisa a central para ela calcular o quanto de combustível o motor precisa.",
+      "analogy": "Como um barômetro que sente a pressão do ar para prever o tempo."
+    },
+    "media": [
+      {
+        "id": "media.ignition.map-sensor",
+        "type": "diagram",
+        "url": "/part-illustrations/part.ignition.map-sensor.svg",
+        "alt": "Ilustração esquemática de Sensor de pressão da admissão (MAP)",
+        "credit": "Ilustração própria Motor Aberto",
+        "license": "CC BY-SA 4.0"
+      }
+    ]
   },
   {
     "id": "part.ignition.eec-relay",
@@ -246,6 +344,20 @@
     },
     "confidence": "medium",
     "tags": ["injeção", "elétrica", "relé"],
-    "kind": "electrical"
+    "kind": "electrical",
+    "beginner": {
+      "description": "É um relé que liga e desliga a energia da central e dos atuadores da injeção quando você gira a chave.",
+      "analogy": "Como um interruptor que libera a passagem de energia para o cérebro do motor."
+    },
+    "media": [
+      {
+        "id": "media.ignition.eec-relay",
+        "type": "diagram",
+        "url": "/part-illustrations/part.ignition.eec-relay.svg",
+        "alt": "Ilustração esquemática de Relé EEC-IV CFI",
+        "credit": "Ilustração própria Motor Aberto",
+        "license": "CC BY-SA 4.0"
+      }
+    ]
   }
 ]

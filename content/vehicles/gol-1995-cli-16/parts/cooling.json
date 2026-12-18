@@ -32,7 +32,21 @@
     },
     "confidence": "medium",
     "tags": ["arrefecimento", "radiador"],
-    "kind": "other"
+    "kind": "other",
+    "beginner": {
+      "description": "É uma grande colmeia que troca calor: a água quente do motor perde calor para o ar que passa por ela.",
+      "analogy": "Como um radiador de casa: a água quente circula por dentro enquanto o ar leva o calor embora."
+    },
+    "media": [
+      {
+        "id": "media.cooling.radiator",
+        "type": "diagram",
+        "url": "/part-illustrations/part.cooling.radiator.svg",
+        "alt": "Ilustração esquemática de Radiador",
+        "credit": "Ilustração própria Motor Aberto",
+        "license": "CC BY-SA 4.0"
+      }
+    ]
   },
   {
     "id": "part.cooling.radiator-fan",
@@ -65,7 +79,21 @@
     },
     "confidence": "low",
     "tags": ["arrefecimento", "ventoinha", "elétrica"],
-    "kind": "actuator"
+    "kind": "actuator",
+    "beginner": {
+      "description": "É a ventoinha que empurra ar pelo radiador, principalmente quando o carro está parado ou devagar.",
+      "analogy": "Como um ventilador de mesa apontado para o radiador."
+    },
+    "media": [
+      {
+        "id": "media.cooling.radiator-fan",
+        "type": "diagram",
+        "url": "/part-illustrations/part.cooling.radiator-fan.svg",
+        "alt": "Ilustração esquemática de Eletroventilador do radiador",
+        "credit": "Ilustração própria Motor Aberto",
+        "license": "CC BY-SA 4.0"
+      }
+    ]
   },
   {
     "id": "part.cooling.thermostat",
@@ -100,7 +128,21 @@
     },
     "confidence": "high",
     "tags": ["arrefecimento", "termostato", "controle de temperatura"],
-    "kind": "valve"
+    "kind": "valve",
+    "beginner": {
+      "description": "É uma válvula que só abre quando o motor esquenta o suficiente. Assim o motor aquece rápido e depois mantém a temperatura certa.",
+      "analogy": "Como um termostato de chuveiro: controla a passagem para o ambiente não esfriar nem superaquecer."
+    },
+    "media": [
+      {
+        "id": "media.cooling.thermostat",
+        "type": "diagram",
+        "url": "/part-illustrations/part.cooling.thermostat.svg",
+        "alt": "Ilustração esquemática de Termostato",
+        "credit": "Ilustração própria Motor Aberto",
+        "license": "CC BY-SA 4.0"
+      }
+    ]
   },
   {
     "id": "part.cooling.radiator-hoses",
@@ -126,7 +168,21 @@
     },
     "confidence": "medium",
     "tags": ["arrefecimento", "mangueira"],
-    "kind": "hose"
+    "kind": "hose",
+    "beginner": {
+      "description": "São mangueiras que levam e trazem a água entre o motor, o radiador e o reservatório. Elas precisam estar firmes e sem vazamentos.",
+      "analogy": "Como mangueiras de jardim que levam água de um ponto a outro sem vazar."
+    },
+    "media": [
+      {
+        "id": "media.cooling.radiator-hoses",
+        "type": "diagram",
+        "url": "/part-illustrations/part.cooling.radiator-hoses.svg",
+        "alt": "Ilustração esquemática de Mangueiras do radiador",
+        "credit": "Ilustração própria Motor Aberto",
+        "license": "CC BY-SA 4.0"
+      }
+    ]
   },
   {
     "id": "part.cooling.coolant-reservoir",
@@ -156,7 +212,21 @@
     },
     "confidence": "medium",
     "tags": ["arrefecimento", "reservatório", "fluido"],
-    "kind": "other"
+    "kind": "other",
+    "beginner": {
+      "description": "É o reservatório que guarda um pouco de água e aditivo para compensar a expansão do líquido quando o motor esquenta.",
+      "analogy": "Como um copo extra ao lado da panela: guarda líquido para o sistema não faltar."
+    },
+    "media": [
+      {
+        "id": "media.cooling.coolant-reservoir",
+        "type": "diagram",
+        "url": "/part-illustrations/part.cooling.coolant-reservoir.svg",
+        "alt": "Ilustração esquemática de Reservatório de expansão",
+        "credit": "Ilustração própria Motor Aberto",
+        "license": "CC BY-SA 4.0"
+      }
+    ]
   },
   {
     "id": "part.engine.water-pump",
@@ -194,6 +264,20 @@
     "confidence": "medium",
     "tags": ["arrefecimento", "auxiliares"],
     "oemNumbers": ["026 121 035", "026 121 005 Q"],
-    "kind": "pump"
+    "kind": "pump",
+    "beginner": {
+      "description": "É a bomba que faz a água circular pelo motor e pelo radiador. Sem ela, o calor não sai do lugar.",
+      "analogy": "Como o coração do sistema de arrefecimento: bombeia o líquido para manter tudo circulando."
+    },
+    "media": [
+      {
+        "id": "media.engine.water-pump",
+        "type": "diagram",
+        "url": "/part-illustrations/part.engine.water-pump.svg",
+        "alt": "Ilustração esquemática de Bomba d'água",
+        "credit": "Ilustração própria Motor Aberto",
+        "license": "CC BY-SA 4.0"
+      }
+    ]
   }
 ]

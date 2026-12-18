@@ -1,0 +1,354 @@
+{
+  "vehicleId": "gol-1995-cli-16",
+  "title": "Trilha guiada do Gol",
+  "introduction": "Um caminho para quem está começando do zero: leia, veja no 3D, teste no quiz e pratique com segurança. Cada etapa prepara a próxima, do mapa geral do carro até a primeira vistoria e o primeiro diagnóstico.",
+  "steps": [
+    {
+      "id": "path.vehicle.overview",
+      "order": 1,
+      "level": 1,
+      "levelLabel": "Nível 1 · Primeiros passos",
+      "title": "Comece pelo carro inteiro",
+      "slug": "comece-pelo-carro-inteiro",
+      "summary": "Antes de olhar peças soltas, entenda que o carro é um conjunto de sistemas que trabalham juntos.",
+      "readMinutes": 3,
+      "explanation": [
+        "Um carro não é uma peça só: é um time. O motor gera movimento, a transmissão leva esse movimento até as rodas, os freios o controlam e a suspensão mantém tudo estável no chão.",
+        "Nesta trilha você vai do mais simples ao mais desafiador. Não precisa decorar nomes nem saber ferramentas agora — primeiro observe, depois entenda e só então pratique."
+      ],
+      "analogy": "Pense no carro como uma cozinha: o motor é o fogão, a transmissão é quem leva o prato até a mesa, os freios são o botão de parar e a suspensão são os pés firmes do móvel.",
+      "goals": [
+        "Reconhecer que o carro funciona em sistemas interligados",
+        "Saber onde clicar para explorar cada parte"
+      ],
+      "checkpoint": "Você consegue citar três sistemas do carro e dizer, com suas palavras, o que cada um faz?",
+      "actions": [
+        {
+          "label": "Ver o carro completo em 3D",
+          "kind": "system3d"
+        },
+        {
+          "label": "Abrir a ficha do radiador",
+          "kind": "part",
+          "targetId": "part.cooling.radiator"
+        }
+      ]
+    },
+    {
+      "id": "path.engine.basics",
+      "order": 2,
+      "level": 1,
+      "levelLabel": "Nível 1 · Primeiros passos",
+      "title": "O motor em palavras simples",
+      "slug": "o-motor-em-palavras-simples",
+      "summary": "O motor transforma a energia do combustível em giro para mover o carro.",
+      "readMinutes": 4,
+      "explanation": [
+        "Dentro do motor, pequenas explosões empurram os pistões. Os pistões giram o virabrequim, e esse giro segue até as rodas.",
+        "O bloco é a base onde tudo se apoia; o cabeçote fica em cima e controla a entrada e a saída de ar e gases; o cárter guarda o óleo embaixo."
+      ],
+      "analogy": "Pense no motor como uma bomba de bicicleta ao contrário: em vez de você fazer força para empurrar o ar, a explosão empurra o pistão e faz o eixo girar.",
+      "goals": ["Entender a função geral do motor", "Localizar bloco, cabeçote e cárter"],
+      "checkpoint": "Você sabe explicar a diferença entre bloco, cabeçote e cárter sem usar termos difíceis?",
+      "actions": [
+        {
+          "label": "Abrir a ficha do bloco",
+          "kind": "part",
+          "targetId": "part.engine.block"
+        },
+        {
+          "label": "Abrir a ficha do cabeçote",
+          "kind": "part",
+          "targetId": "part.engine.cylinder-head"
+        },
+        {
+          "label": "Ver o motor em 3D",
+          "kind": "system3d",
+          "targetId": "engine"
+        }
+      ]
+    },
+    {
+      "id": "path.engine.movement",
+      "order": 3,
+      "level": 1,
+      "levelLabel": "Nível 1 · Primeiros passos",
+      "title": "Como nasce o movimento",
+      "slug": "como-nasce-o-movimento",
+      "summary": "Combustível e ar queimam no cilindro, empurram o pistão e giram o virabrequim.",
+      "readMinutes": 5,
+      "explanation": [
+        "Primeiro o cilindro enche de mistura de ar e combustível. A vela acende essa mistura e a pressão empurra o pistão para baixo.",
+        "A biela liga o pistão ao virabrequim, que transforma o sobe e desce em rotação. A correia dentada mantém o comando de válvulas no mesmo ritmo."
+      ],
+      "analogy": "É como pedalar: sua perna sobe e desce (pistão), a biela e o pedivela transformam esse movimento em giro da roda dentada (virabrequim).",
+      "goals": [
+        "Entender o caminho da explosão até o giro",
+        "Reconhecer pistão, biela, virabrequim e correia dentada"
+      ],
+      "checkpoint": "Consegue contar a sequência: mistura, faísca, pistão, biela e virabrequim?",
+      "actions": [
+        {
+          "label": "Abrir a ficha do virabrequim",
+          "kind": "part",
+          "targetId": "part.engine.crankshaft"
+        },
+        {
+          "label": "Abrir a ficha do pistão",
+          "kind": "part",
+          "targetId": "part.engine.piston"
+        },
+        {
+          "label": "Abrir a ficha da correia dentada",
+          "kind": "part",
+          "targetId": "part.engine.timing-belt"
+        }
+      ]
+    },
+    {
+      "id": "path.engine.systems",
+      "order": 4,
+      "level": 2,
+      "levelLabel": "Nível 2 · Entendendo o carro",
+      "title": "O que mantém o motor vivo",
+      "slug": "o-que-mantem-o-motor-vivo",
+      "summary": "O motor precisa de óleo, temperatura controlada e energia elétrica para continuar funcionando.",
+      "readMinutes": 5,
+      "explanation": [
+        "O óleo reduz o atrito entre as peças e ajuda a levar calor embora. O cárter guarda o óleo e a bomba faz ele circular por todo o motor.",
+        "O arrefecimento usa água e radiador para o motor não superaquecer. A bateria dá a partida, o alternador recarrega e a ignição acende a mistura no momento certo."
+      ],
+      "analogy": "Como um atleta em atividade: precisa de hidratação (óleo), ventilação (arrefecimento) e energia (bateria e alternador) para não parar.",
+      "goals": [
+        "Entender por que óleo e arrefecimento são indispensáveis",
+        "Diferenciar bateria, alternador e ignição"
+      ],
+      "checkpoint": "Você sabe dizer o que pode acontecer se faltar óleo ou se o motor esquentar demais?",
+      "actions": [
+        {
+          "label": "Abrir a ficha do filtro de óleo",
+          "kind": "part",
+          "targetId": "part.engine.oil-filter"
+        },
+        {
+          "label": "Abrir a ficha do radiador",
+          "kind": "part",
+          "targetId": "part.cooling.radiator"
+        },
+        {
+          "label": "Ver o arrefecimento em 3D",
+          "kind": "system3d",
+          "targetId": "cooling"
+        }
+      ]
+    },
+    {
+      "id": "path.power.wheels",
+      "order": 5,
+      "level": 2,
+      "levelLabel": "Nível 2 · Entendendo o carro",
+      "title": "Do motor até as rodas",
+      "slug": "do-motor-ate-as-rodas",
+      "summary": "Embreagem, câmbio, semi-eixos, suspensão, pneus e freios controlam como a força chega ao chão.",
+      "readMinutes": 5,
+      "explanation": [
+        "A embreagem liga e desliga a força do motor para a caixa de câmbio. O câmbio escolhe a marcha: mais força para sair do lugar ou mais velocidade na estrada.",
+        "Diferencial e semi-eixos levam o giro às rodas dianteiras. A suspensão mantém os pneus em contato com o solo e os freios controlam a velocidade."
+      ],
+      "analogy": "Como uma bicicleta com marchas: pernas são o motor, corrente e engrenagens são o câmbio, rodas são os pneus e o freio é o que segura o giro.",
+      "goals": [
+        "Entender o papel da embreagem e do câmbio",
+        "Relacionar suspensão, pneus e freios com segurança"
+      ],
+      "checkpoint": "Você entende por que o carro precisa de marchas diferentes para subir uma ladeira e andar na estrada?",
+      "actions": [
+        {
+          "label": "Ver a transmissão em 3D",
+          "kind": "system3d",
+          "targetId": "transmission"
+        },
+        {
+          "label": "Abrir a ficha da caixa de câmbio",
+          "kind": "part",
+          "targetId": "part.transmission.gearbox"
+        },
+        {
+          "label": "Abrir a ficha do pneu",
+          "kind": "part",
+          "targetId": "part.wheels.tire"
+        }
+      ]
+    },
+    {
+      "id": "path.breathing",
+      "order": 6,
+      "level": 2,
+      "levelLabel": "Nível 2 · Entendendo o carro",
+      "title": "O motor respira: ar, combustível e escape",
+      "slug": "o-motor-respira",
+      "summary": "Ar e combustível entram, queimam e os gases saem pelo escape passando pelo catalisador.",
+      "readMinutes": 4,
+      "explanation": [
+        "O corpo de borboleta controla o ar que entra. No Gol CFI monoponto, o combustível é borrifado ali mesmo, e a mistura segue pelo coletor de admissão.",
+        "Depois da queima, os gases saem pelo coletor de escape, passam pelo catalisador — que reduz a poluição — e seguem para o silencioso."
+      ],
+      "analogy": "Como respirar: você inspira ar (admissão), usa o oxigênio e expira (escape). O catalisador é um filtro antes de soltar o ar de volta.",
+      "goals": ["Entender o caminho do ar e do combustível", "Saber para que serve o catalisador"],
+      "checkpoint": "Você consegue explicar, em uma frase, o que o catalisador faz?",
+      "actions": [
+        {
+          "label": "Ver a alimentação em 3D",
+          "kind": "system3d",
+          "targetId": "fuel"
+        },
+        {
+          "label": "Ver o escape em 3D",
+          "kind": "system3d",
+          "targetId": "exhaust"
+        },
+        {
+          "label": "Abrir a ficha do catalisador",
+          "kind": "part",
+          "targetId": "part.fuel-exhaust.catalyst"
+        }
+      ]
+    },
+    {
+      "id": "path.comfort.safety",
+      "order": 7,
+      "level": 2,
+      "levelLabel": "Nível 2 · Entendendo o carro",
+      "title": "Cabine, segurança e conforto",
+      "slug": "cabine-seguranca-e-conforto",
+      "summary": "Elétrica, iluminação, painel, cabine e conforto são sistemas que você usa o tempo todo.",
+      "readMinutes": 4,
+      "explanation": [
+        "Bateria e alternador alimentam luzes, painel, limpadores e ventilação. A iluminação mostra sua presença aos outros motoristas.",
+        "A cabine não é só conforto: cintos, bancos, volante e retrovisores fazem parte da segurança. Conforto inclui vidros, travas, rádio e ventilação."
+      ],
+      "analogy": "Os sistemas elétricos são a circulação de energia do carro; a cabine é a sala de controle onde você comanda e fica protegido.",
+      "goals": [
+        "Localizar os sistemas elétricos, iluminação e painel",
+        "Entender por que cintos e cabine são segurança passiva"
+      ],
+      "checkpoint": "Você sabe dizer dois sistemas que dependem da energia elétrica com o carro ligado?",
+      "actions": [
+        {
+          "label": "Ver a elétrica em 3D",
+          "kind": "system3d",
+          "targetId": "electrical"
+        },
+        {
+          "label": "Ver a iluminação em 3D",
+          "kind": "system3d",
+          "targetId": "lighting"
+        },
+        {
+          "label": "Abrir a ficha dos cintos",
+          "kind": "part",
+          "targetId": "part.cabin.seat-belts"
+        }
+      ]
+    },
+    {
+      "id": "path.diagnosis.no-start",
+      "order": 8,
+      "level": 3,
+      "levelLabel": "Nível 3 · Praticando com segurança",
+      "title": "O carro não liga: pense como detetive",
+      "slug": "o-carro-nao-liga",
+      "summary": "Antes de trocar peças, siga uma ordem de testes simples para descobrir a causa.",
+      "readMinutes": 5,
+      "explanation": [
+        "Um carro que não liga pode estar sem energia na bateria, com conexão solta, com o motor de partida parado ou sem combustível e faísca. Comece pelo mais simples e barato de conferir: bateria e cabos.",
+        "Use a árvore de diagnóstico do app. Cada verificação diz o que testar, o que esperar e o que fazer se falhar — assim você evita trocar peças no escuro."
+      ],
+      "analogy": "Como investigar por que a lanterna não acende: primeiro confira pilhas e contato, depois a lâmpada e só então o interruptor. Na ordem certa você gasta menos e acerta mais.",
+      "goals": [
+        "Seguir uma ordem lógica de testes antes de trocar peças",
+        "Relacionar bateria, motor de partida e carregamento"
+      ],
+      "checkpoint": "Você sabe quais três verificações simples fazer antes de condenar o motor de partida?",
+      "actions": [
+        {
+          "label": "Abrir o diagnóstico “Motor não pega”",
+          "kind": "diagnostic",
+          "targetId": "diag.ignition.no-start"
+        },
+        {
+          "label": "Abrir a ficha da bateria",
+          "kind": "part",
+          "targetId": "part.electrical.battery"
+        },
+        {
+          "label": "Abrir o diagnóstico “Bateria não carrega”",
+          "kind": "diagnostic",
+          "targetId": "diag.ignition.no-charge"
+        }
+      ]
+    },
+    {
+      "id": "path.maintenance.first",
+      "order": 9,
+      "level": 3,
+      "levelLabel": "Nível 3 · Praticando com segurança",
+      "title": "Primeira vistoria com calma",
+      "slug": "primeira-vistoria-com-calma",
+      "summary": "Confira óleo e arrefecimento com motor frio e entenda quando é hora de chamar um profissional.",
+      "readMinutes": 5,
+      "explanation": [
+        "Antes de sair, confira o óleo com a vareta e o nível do reservatório de arrefecimento com o motor frio. Complete apenas com o fluido correto e sem apertar nada demais.",
+        "Torques, capacidades e tipos de fluido ficam nas fichas e nos procedimentos com fontes. Na dúvida, não force nem improvise: peça ajuda a um mecânico."
+      ],
+      "analogy": "Como conferir a água e o óleo de uma panela antes de cozinhar: olhe com calma, coloque a medida certa e nunca abra a panela enquanto está quente.",
+      "goals": [
+        "Saber conferir óleo e arrefecimento com segurança",
+        "Saber onde encontrar dados de manual antes de mexer"
+      ],
+      "checkpoint": "Você sabe por que não se abre o reservatório de arrefecimento com o motor quente?",
+      "actions": [
+        {
+          "label": "Ver o procedimento do fluido de arrefecimento",
+          "kind": "procedure",
+          "targetId": "proc.cooling.coolant-check"
+        },
+        {
+          "label": "Ver o procedimento de troca de óleo",
+          "kind": "procedure",
+          "targetId": "proc.engine.oil-change"
+        }
+      ]
+    },
+    {
+      "id": "path.quiz.next",
+      "order": 10,
+      "level": 3,
+      "levelLabel": "Nível 3 · Praticando com segurança",
+      "title": "Teste o que aprendeu e siga explorando",
+      "slug": "teste-o-que-aprendeu",
+      "summary": "Fixe o mapa mental do carro com o quiz e escolha um próximo passo para praticar.",
+      "readMinutes": 4,
+      "explanation": [
+        "Faça o quiz de identificação para perceber o que já ficou claro. Depois abra os procedimentos guiados e escolha um tema que tenha curiosidade, sempre começando pelo mais simples.",
+        "Você não precisa saber tudo hoje. Volte à trilha quando quiser revisar: o seu progresso fica salvo neste aparelho."
+      ],
+      "analogy": "Aprender mecânica é como aprender a cozinhar: primeiro você reconhece os ingredientes, depois segue receitas simples e só então inventa pratos.",
+      "goals": [
+        "Testar o reconhecimento das peças no quiz",
+        "Saber quais seções usar para continuar estudando"
+      ],
+      "checkpoint": "Você completou a trilha e já sabe qual procedimento quer estudar primeiro?",
+      "actions": [
+        {
+          "label": "Ir para o quiz de identificação",
+          "kind": "quiz"
+        },
+        {
+          "label": "Ver o procedimento da junta da tampa de válvulas",
+          "kind": "procedure",
+          "targetId": "proc.engine.valve-cover-gasket"
+        }
+      ]
+    }
+  ]
+}

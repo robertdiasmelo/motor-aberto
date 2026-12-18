@@ -132,7 +132,7 @@ Unity/Unreal entram apenas se um dia precisarmos de física real de montagem ou 
 - Nenhum identificador do veículo no conteúdo público.
 - `vehicle.private.json` é ignorado pelo Git; o lint falha se encontrar `vin`, `plate`, `renavam` ou `engineNumber` no bundle público.
 - Sem backend/login/analytics/cookies de terceiros; o progresso fica somente no `localStorage` e pode ser exportado, importado ou apagado pelo próprio app.
-- URLs de fontes e mídias restritas a `http:`/`https:` no schema (bloqueia `javascript:`, `data:`, `file:` etc.).
+- URLs de fontes restritas a `http:`/`https:` e mídias restritas a `http:`/`https:` ou caminhos locais seguros `/part-illustrations/...svg` (bloqueia `javascript:`, `data:`, `file:`, `//` e `..`).
 - Links externos abrem com `rel="noopener noreferrer"` e aviso de nova aba.
 - Deploy com CSP restritiva (`script-src 'self' 'wasm-unsafe-eval'` para o decoder Meshopt), HSTS, `frame-ancestors 'none'`, `nosniff`, `Permissions-Policy` restritiva e cache imutável para assets/fontes com hash.
 - Actions do GitHub fixadas por commit SHA; Dependabot agrupado; `pnpm audit --prod --audit-level high` e `dependency-review` no CI.
@@ -143,9 +143,9 @@ Valores medidos no build de referência e verificados por `pnpm check:budgets`:
 
 | Item                   | Limite do gate | Estado de referência |
 | ---------------------- | -------------- | -------------------- |
-| JS inicial do catálogo | 145 KB gzip    | ~142 KB gzip         |
+| JS inicial do catálogo | 145 KB gzip    | ~144 KB gzip         |
 | Chunk lazy do viewer   | 465 KB gzip    | ~444 KB gzip         |
-| CSS total              | 16 KB gzip     | ~15 KB gzip          |
+| CSS total              | 17 KB gzip     | ~16,6 KB gzip        |
 | Total de GLBs          | 4 MB           | ~3,31 MB             |
 | Maior GLB individual   | 2 MB           | ~1,64 MB (`ap1600`)  |
 | GLBs versionados       | 8              | 5                    |

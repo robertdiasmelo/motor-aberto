@@ -32,7 +32,21 @@
     },
     "confidence": "medium",
     "tags": ["transmissão", "embreagem", "câmbio"],
-    "kind": "rotating"
+    "kind": "rotating",
+    "beginner": {
+      "description": "É o disco de embreagem que transmite o giro do motor para o câmbio e se afasta quando você pisa no pedal.",
+      "analogy": "Como segurar uma corda que puxa um carrinho: quando solta, o carrinho para de receber força."
+    },
+    "media": [
+      {
+        "id": "media.transmission.clutch-disc",
+        "type": "diagram",
+        "url": "/part-illustrations/part.transmission.clutch-disc.svg",
+        "alt": "Ilustração esquemática de Disco de embreagem",
+        "credit": "Ilustração própria Motor Aberto",
+        "license": "CC BY-SA 4.0"
+      }
+    ]
   },
   {
     "id": "part.transmission.clutch-pressure-plate",
@@ -62,7 +76,21 @@
     },
     "confidence": "medium",
     "tags": ["transmissão", "embreagem", "câmbio"],
-    "kind": "spring"
+    "kind": "spring",
+    "beginner": {
+      "description": "É o platô que aperta o disco de embreagem contra o volante do motor para transmitir a força.",
+      "analogy": "Como uma mola forte que segura o disco encostado até você pisar no pedal."
+    },
+    "media": [
+      {
+        "id": "media.transmission.clutch-pressure-plate",
+        "type": "diagram",
+        "url": "/part-illustrations/part.transmission.clutch-pressure-plate.svg",
+        "alt": "Ilustração esquemática de Platô de embreagem",
+        "credit": "Ilustração própria Motor Aberto",
+        "license": "CC BY-SA 4.0"
+      }
+    ]
   },
   {
     "id": "part.transmission.gearbox",
@@ -92,7 +120,21 @@
     },
     "confidence": "medium",
     "tags": ["transmissão", "câmbio", "lubrificante"],
-    "kind": "structural"
+    "kind": "structural",
+    "beginner": {
+      "description": "É a caixa de câmbio com 5 marchas e ré. Ela escolhe a relação entre o giro do motor e o giro das rodas.",
+      "analogy": "Como as marchas de uma bicicleta: as mesmas pernas, em ritmos diferentes."
+    },
+    "media": [
+      {
+        "id": "media.transmission.gearbox",
+        "type": "diagram",
+        "url": "/part-illustrations/part.transmission.gearbox.svg",
+        "alt": "Ilustração esquemática de Caixa de câmbio manual de 5 marchas",
+        "credit": "Ilustração própria Motor Aberto",
+        "license": "CC BY-SA 4.0"
+      }
+    ]
   },
   {
     "id": "part.transmission.differential",
@@ -118,7 +160,21 @@
     },
     "confidence": "medium",
     "tags": ["transmissão", "diferencial", "tração dianteira"],
-    "kind": "rotating"
+    "kind": "rotating",
+    "beginner": {
+      "description": "Permite que as rodas dianteiras girem em velocidades diferentes nas curvas, sem arrastar pneu.",
+      "analogy": "Como duas rodinhas de carrinho de supermercado: ao fazer curva, a de dentro gira mais devagar."
+    },
+    "media": [
+      {
+        "id": "media.transmission.differential",
+        "type": "diagram",
+        "url": "/part-illustrations/part.transmission.differential.svg",
+        "alt": "Ilustração esquemática de Diferencial",
+        "credit": "Ilustração própria Motor Aberto",
+        "license": "CC BY-SA 4.0"
+      }
+    ]
   },
   {
     "id": "part.transmission.half-shafts",
@@ -146,7 +202,21 @@
     },
     "confidence": "medium",
     "tags": ["transmissão", "semi-eixo", "homocinética"],
-    "kind": "rotating"
+    "kind": "rotating",
+    "beginner": {
+      "description": "São os semi-eixos com juntas homocinéticas que levam o giro do câmbio até as rodas dianteiras, mesmo quando a suspensão sobe e desce.",
+      "analogy": "Como um pulso com juntas flexíveis que transmite o movimento para a mão."
+    },
+    "media": [
+      {
+        "id": "media.transmission.half-shafts",
+        "type": "diagram",
+        "url": "/part-illustrations/part.transmission.half-shafts.svg",
+        "alt": "Ilustração esquemática de Semi-eixos com juntas homocinéticas",
+        "credit": "Ilustração própria Motor Aberto",
+        "license": "CC BY-SA 4.0"
+      }
+    ]
   },
   {
     "id": "part.transmission.shift-linkage",
@@ -172,6 +242,20 @@
     },
     "confidence": "low",
     "tags": ["transmissão", "câmbio", "comando"],
-    "kind": "other"
+    "kind": "other",
+    "beginner": {
+      "description": "São a alavanca e os cabos ou varões que ligam o comando de marchas no interior à caixa de câmbio.",
+      "analogy": "Como os cabos de freio de uma bicicleta: o movimento no guidão chega até o câmbio."
+    },
+    "media": [
+      {
+        "id": "media.transmission.shift-linkage",
+        "type": "diagram",
+        "url": "/part-illustrations/part.transmission.shift-linkage.svg",
+        "alt": "Ilustração esquemática de Alavanca e cabos de seleção de marchas",
+        "credit": "Ilustração própria Motor Aberto",
+        "license": "CC BY-SA 4.0"
+      }
+    ]
   }
 ]

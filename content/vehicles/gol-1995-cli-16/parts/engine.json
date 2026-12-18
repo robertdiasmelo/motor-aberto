@@ -31,7 +31,21 @@
     "confidence": "medium",
     "tags": ["bloco", "estrutura"],
     "oemNumbers": ["027 103 011 12"],
-    "kind": "structural"
+    "kind": "structural",
+    "beginner": {
+      "description": "É o corpo principal do motor, onde ficam os cilindros e os apoios do virabrequim. Tudo o mais é montado nele ou ao redor dele.",
+      "analogy": "Como o alicerce de uma casa: sustenta e alinha todas as outras partes do motor."
+    },
+    "media": [
+      {
+        "id": "media.engine.block",
+        "type": "diagram",
+        "url": "/part-illustrations/part.engine.block.svg",
+        "alt": "Ilustração esquemática de Bloco do motor",
+        "credit": "Ilustração própria Motor Aberto",
+        "license": "CC BY-SA 4.0"
+      }
+    ]
   },
   {
     "id": "part.engine.cylinder-head",
@@ -66,7 +80,21 @@
     "confidence": "medium",
     "tags": ["cabeçote", "estrutura"],
     "oemNumbers": ["026 103 351 10"],
-    "kind": "structural"
+    "kind": "structural",
+    "beginner": {
+      "description": "É a tampa forte que fica no topo do bloco e guarda as câmaras onde o combustível queima, além das válvulas e dos dutos de ar e escape.",
+      "analogy": "Como o cabeçote de uma cozinha industrial: concentra as entradas e saídas de ar e combustível."
+    },
+    "media": [
+      {
+        "id": "media.engine.cylinder-head",
+        "type": "diagram",
+        "url": "/part-illustrations/part.engine.cylinder-head.svg",
+        "alt": "Ilustração esquemática de Cabeçote",
+        "credit": "Ilustração própria Motor Aberto",
+        "license": "CC BY-SA 4.0"
+      }
+    ]
   },
   {
     "id": "part.engine.head-gasket",
@@ -99,7 +127,21 @@
     "confidence": "high",
     "tags": ["cabeçote", "vedação"],
     "oemNumbers": ["050 103 383 A", "026 103 383 3"],
-    "kind": "gasket"
+    "kind": "gasket",
+    "beginner": {
+      "description": "Fica espremida entre o bloco e o cabeçote, funcionando como um lacre de alta pressão. Ela impede que a explosão escape e que água e óleo se misturem.",
+      "analogy": "Como o anel de borracha de uma panela de pressão: sem ele, a pressão vaza e o conjunto perde eficiência."
+    },
+    "media": [
+      {
+        "id": "media.engine.head-gasket",
+        "type": "diagram",
+        "url": "/part-illustrations/part.engine.head-gasket.svg",
+        "alt": "Ilustração esquemática de Junta do cabeçote",
+        "credit": "Ilustração própria Motor Aberto",
+        "license": "CC BY-SA 4.0"
+      }
+    ]
   },
   {
     "id": "part.engine.head-bolts",
@@ -133,7 +175,21 @@
     "confidence": "high",
     "tags": ["cabeçote", "fixação"],
     "oemNumbers": ["049 103 385 A", "049 103 385 3"],
-    "kind": "fastener"
+    "kind": "fastener",
+    "beginner": {
+      "description": "São os parafusos que prendem o cabeçote ao bloco e apertam a junta com muita força. Precisam ser apertados em sequência e com torque correto para o cabeçote não empenar.",
+      "analogy": "Como os parafusos de uma tampa de panela de pressão: todos precisam de aperto uniforme para vedar direito."
+    },
+    "media": [
+      {
+        "id": "media.engine.head-bolts",
+        "type": "diagram",
+        "url": "/part-illustrations/part.engine.head-bolts.svg",
+        "alt": "Ilustração esquemática de Parafusos do cabeçote",
+        "credit": "Ilustração própria Motor Aberto",
+        "license": "CC BY-SA 4.0"
+      }
+    ]
   },
   {
     "id": "part.engine.valve-cover",
@@ -169,7 +225,21 @@
     "confidence": "medium",
     "tags": ["cabeçote", "vedação"],
     "oemNumbers": ["026 103 469 26"],
-    "kind": "structural"
+    "kind": "structural",
+    "beginner": {
+      "description": "É a tampa que fecha o topo do cabeçote e protege o comando de válvulas, os balancins e o óleo que circula ali. Também ajuda a conter respingos de óleo.",
+      "analogy": "Como a tampa de um estojo: protege as peças delicadas que ficam dentro do cabeçote."
+    },
+    "media": [
+      {
+        "id": "media.engine.valve-cover",
+        "type": "diagram",
+        "url": "/part-illustrations/part.engine.valve-cover.svg",
+        "alt": "Ilustração esquemática de Tampa de válvulas",
+        "credit": "Ilustração própria Motor Aberto",
+        "license": "CC BY-SA 4.0"
+      }
+    ]
   },
   {
     "id": "part.engine.valve-cover-gasket",
@@ -204,7 +274,21 @@
     "confidence": "medium",
     "tags": ["cabeçote", "vedação"],
     "oemNumbers": ["026 103 483 1", "026 103 483 2"],
-    "kind": "gasket"
+    "kind": "gasket",
+    "beginner": {
+      "description": "É uma vedação que fica entre a tampa de válvulas e o cabeçote. Evita que o óleo escape e suje o motor ou pingue no chão.",
+      "analogy": "Como o anel de vedação da tampa de um pote de óleo: simples, mas essencial para não vazar."
+    },
+    "media": [
+      {
+        "id": "media.engine.valve-cover-gasket",
+        "type": "diagram",
+        "url": "/part-illustrations/part.engine.valve-cover-gasket.svg",
+        "alt": "Ilustração esquemática de Junta da tampa de válvulas",
+        "credit": "Ilustração própria Motor Aberto",
+        "license": "CC BY-SA 4.0"
+      }
+    ]
   },
   {
     "id": "part.engine.camshaft",
@@ -241,7 +325,21 @@
     "confidence": "medium",
     "tags": ["cabeçote", "distribuição"],
     "oemNumbers": ["026 109 101 12"],
-    "kind": "rotating"
+    "kind": "rotating",
+    "beginner": {
+      "description": "É um eixo com ressaltos chamados cames que abrem e fecham as válvulas na hora certa. Ele gira em sintonia com o virabrequim para o motor funcionar no ritmo correto.",
+      "analogy": "Como as chaves de um carrilhão: cada came empurra uma válvula no momento exato."
+    },
+    "media": [
+      {
+        "id": "media.engine.camshaft",
+        "type": "diagram",
+        "url": "/part-illustrations/part.engine.camshaft.svg",
+        "alt": "Ilustração esquemática de Comando de válvulas",
+        "credit": "Ilustração própria Motor Aberto",
+        "license": "CC BY-SA 4.0"
+      }
+    ]
   },
   {
     "id": "part.engine.valves",
@@ -278,7 +376,21 @@
     "confidence": "medium",
     "tags": ["cabeçote", "distribuição"],
     "oemNumbers": ["035 109 601 G", "026 109 611 A"],
-    "kind": "valve"
+    "kind": "valve",
+    "beginner": {
+      "description": "São portinhas que deixam entrar a mistura de ar e combustível e sair os gases queimados em cada cilindro. Abrem e fecham milhares de vezes por minuto.",
+      "analogy": "Como portas de vai e vem que abrem para deixar entrar e sair o que o motor precisa."
+    },
+    "media": [
+      {
+        "id": "media.engine.valves",
+        "type": "diagram",
+        "url": "/part-illustrations/part.engine.valves.svg",
+        "alt": "Ilustração esquemática de Válvulas",
+        "credit": "Ilustração própria Motor Aberto",
+        "license": "CC BY-SA 4.0"
+      }
+    ]
   },
   {
     "id": "part.engine.timing-belt",
@@ -314,7 +426,21 @@
     "confidence": "medium",
     "tags": ["distribuição", "manutenção"],
     "oemNumbers": ["026 109 119 C", "056 109 119 A"],
-    "kind": "belt"
+    "kind": "belt",
+    "beginner": {
+      "description": "É a correia dentada que liga o virabrequim ao comando de válvulas. Ela mantém os dois sincronizados para que as válvulas abram no momento certo.",
+      "analogy": "Como o maestro de uma orquestra: mantém o ritmo entre o que sobe e desce e o que abre e fecha."
+    },
+    "media": [
+      {
+        "id": "media.engine.timing-belt",
+        "type": "diagram",
+        "url": "/part-illustrations/part.engine.timing-belt.svg",
+        "alt": "Ilustração esquemática de Correia dentada",
+        "credit": "Ilustração própria Motor Aberto",
+        "license": "CC BY-SA 4.0"
+      }
+    ]
   },
   {
     "id": "part.engine.timing-tensioner",
@@ -349,7 +475,21 @@
     "confidence": "high",
     "tags": ["distribuição", "manutenção"],
     "oemNumbers": ["026 109 243 E"],
-    "kind": "pulley"
+    "kind": "pulley",
+    "beginner": {
+      "description": "É o tensor que mantém a correia dentada esticada na medida certa. Se a correia ficar frouxa, ela pode pular dentes e desalinhar o motor.",
+      "analogy": "Como um esticador de cinta: segura a tensão para nada escapar do lugar."
+    },
+    "media": [
+      {
+        "id": "media.engine.timing-tensioner",
+        "type": "diagram",
+        "url": "/part-illustrations/part.engine.timing-tensioner.svg",
+        "alt": "Ilustração esquemática de Tensor da correia dentada",
+        "credit": "Ilustração própria Motor Aberto",
+        "license": "CC BY-SA 4.0"
+      }
+    ]
   },
   {
     "id": "part.engine.crankshaft",
@@ -385,7 +525,21 @@
     "confidence": "medium",
     "tags": ["internos", "bloco"],
     "oemNumbers": ["026 105 101 3"],
-    "kind": "rotating"
+    "kind": "rotating",
+    "beginner": {
+      "description": "É o eixo que transforma o movimento de sobe e desce dos pistões em giro. Esse giro é o que acaba chegando às rodas.",
+      "analogy": "Como o pedivela de uma bicicleta: o movimento dos pés vira rotação."
+    },
+    "media": [
+      {
+        "id": "media.engine.crankshaft",
+        "type": "diagram",
+        "url": "/part-illustrations/part.engine.crankshaft.svg",
+        "alt": "Ilustração esquemática de Virabrequim",
+        "credit": "Ilustração própria Motor Aberto",
+        "license": "CC BY-SA 4.0"
+      }
+    ]
   },
   {
     "id": "part.engine.piston",
@@ -420,7 +574,21 @@
     "confidence": "medium",
     "tags": ["internos", "bloco"],
     "oemNumbers": ["026 107 103 12"],
-    "kind": "rotating"
+    "kind": "rotating",
+    "beginner": {
+      "description": "É o êmbolo que se move dentro do cilindro e recebe o empurrão da explosão. Ele transmite essa força para a biela.",
+      "analogy": "Como o pistão de uma bomba de bicicleta: desliza dentro do tubo empurrando o ar."
+    },
+    "media": [
+      {
+        "id": "media.engine.piston",
+        "type": "diagram",
+        "url": "/part-illustrations/part.engine.piston.svg",
+        "alt": "Ilustração esquemática de Pistão",
+        "credit": "Ilustração própria Motor Aberto",
+        "license": "CC BY-SA 4.0"
+      }
+    ]
   },
   {
     "id": "part.engine.connecting-rod",
@@ -454,7 +622,21 @@
     "confidence": "medium",
     "tags": ["internos", "bloco"],
     "oemNumbers": ["026 105 401 B"],
-    "kind": "rotating"
+    "kind": "rotating",
+    "beginner": {
+      "description": "É a haste que liga o pistão ao virabrequim. Ela transforma o empurrão da explosão em giro do virabrequim.",
+      "analogy": "Como a perna que liga o quadril ao pedal: leva a força para fazer a roda girar."
+    },
+    "media": [
+      {
+        "id": "media.engine.connecting-rod",
+        "type": "diagram",
+        "url": "/part-illustrations/part.engine.connecting-rod.svg",
+        "alt": "Ilustração esquemática de Biela",
+        "credit": "Ilustração própria Motor Aberto",
+        "license": "CC BY-SA 4.0"
+      }
+    ]
   },
   {
     "id": "part.engine.intake-manifold",
@@ -487,7 +669,21 @@
     "confidence": "medium",
     "tags": ["admissão"],
     "oemNumbers": ["026 129 711 16"],
-    "kind": "pipe"
+    "kind": "pipe",
+    "beginner": {
+      "description": "É o caminho por onde o ar e o combustível são distribuídos para os cilindros do motor.",
+      "analogy": "Como uma rede de canos que leva água para vários quartos de uma casa."
+    },
+    "media": [
+      {
+        "id": "media.engine.intake-manifold",
+        "type": "diagram",
+        "url": "/part-illustrations/part.engine.intake-manifold.svg",
+        "alt": "Ilustração esquemática de Coletor de admissão",
+        "credit": "Ilustração própria Motor Aberto",
+        "license": "CC BY-SA 4.0"
+      }
+    ]
   },
   {
     "id": "part.engine.throttle-body",
@@ -519,7 +715,21 @@
     "confidence": "medium",
     "tags": ["alimentação", "admissão"],
     "oemNumbers": ["026 133 063 43", "026 198 065 2", "026 133 065 5"],
-    "kind": "actuator"
+    "kind": "actuator",
+    "beginner": {
+      "description": "É a peça que controla quanto ar entra no motor. No Gol CFI monoponto, ele também abriga o injetor que borrifa o combustível.",
+      "analogy": "Como uma janela que você abre mais ou menos para deixar entrar ar."
+    },
+    "media": [
+      {
+        "id": "media.engine.throttle-body",
+        "type": "diagram",
+        "url": "/part-illustrations/part.engine.throttle-body.svg",
+        "alt": "Ilustração esquemática de Corpo de borboleta (monoponto)",
+        "credit": "Ilustração própria Motor Aberto",
+        "license": "CC BY-SA 4.0"
+      }
+    ]
   },
   {
     "id": "part.engine.exhaust-manifold",
@@ -552,7 +762,21 @@
     "confidence": "medium",
     "tags": ["escape"],
     "oemNumbers": ["026 129 587 13", "026 129 587 16"],
-    "kind": "pipe"
+    "kind": "pipe",
+    "beginner": {
+      "description": "Recolhe os gases quentes que saem de cada cilindro e os junta em um só caminho para o escape.",
+      "analogy": "Como os canos de esgoto de uma casa: reúnem a saída de vários pontos em um tubo principal."
+    },
+    "media": [
+      {
+        "id": "media.engine.exhaust-manifold",
+        "type": "diagram",
+        "url": "/part-illustrations/part.engine.exhaust-manifold.svg",
+        "alt": "Ilustração esquemática de Coletor de escape",
+        "credit": "Ilustração própria Motor Aberto",
+        "license": "CC BY-SA 4.0"
+      }
+    ]
   },
   {
     "id": "part.engine.engine-mount",
@@ -585,7 +809,21 @@
     "confidence": "medium",
     "tags": ["fixação", "vibração"],
     "oemNumbers": ["377 199 381 E", "377 199 382 E"],
-    "kind": "mount"
+    "kind": "mount",
+    "beginner": {
+      "description": "É o calço que fixa o motor à carroceria e absorve parte das vibrações. Sem ele, o motor balançaria demais.",
+      "analogy": "Como os pés de borracha de uma máquina de lavar: seguram firme e amortecem a trepidação."
+    },
+    "media": [
+      {
+        "id": "media.engine.engine-mount",
+        "type": "diagram",
+        "url": "/part-illustrations/part.engine.engine-mount.svg",
+        "alt": "Ilustração esquemática de Coxim do motor",
+        "credit": "Ilustração própria Motor Aberto",
+        "license": "CC BY-SA 4.0"
+      }
+    ]
   },
   {
     "id": "part.engine.flywheel",
@@ -619,6 +857,20 @@
     "confidence": "medium",
     "tags": ["transmissão", "embreagem"],
     "oemNumbers": ["026 105 269 E"],
-    "kind": "rotating"
+    "kind": "rotating",
+    "beginner": {
+      "description": "É um disco pesado preso ao virabrequim que ajuda a manter o motor girando com suavidade e serve de apoio para a embreagem.",
+      "analogy": "Como o peso de um pião: ajuda a manter o giro estável."
+    },
+    "media": [
+      {
+        "id": "media.engine.flywheel",
+        "type": "diagram",
+        "url": "/part-illustrations/part.engine.flywheel.svg",
+        "alt": "Ilustração esquemática de Volante do motor",
+        "credit": "Ilustração própria Motor Aberto",
+        "license": "CC BY-SA 4.0"
+      }
+    ]
   }
 ]

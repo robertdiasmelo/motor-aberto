@@ -36,6 +36,13 @@ export const PartKindSchema = z.enum([
   "other",
 ]);
 
+export const PartBeginnerSchema = z
+  .object({
+    description: z.string().min(1),
+    analogy: z.string().min(1).optional(),
+  })
+  .strict();
+
 export const PartSchema = z
   .object({
     id: IdSchema,
@@ -46,6 +53,7 @@ export const PartSchema = z
     slug: SlugSchema,
     aliases: z.array(z.string().min(1)).default([]),
     function: z.string().min(1),
+    beginner: PartBeginnerSchema.optional(),
     location: z.string().min(1),
     material: z.string().min(1).optional(),
     oemNumbers: z.array(z.string().min(1)).default([]),
@@ -64,4 +72,5 @@ export const PartSchema = z
 export const PartListSchema = z.array(PartSchema).min(1);
 
 export type Part = z.infer<typeof PartSchema>;
+export type PartBeginner = z.infer<typeof PartBeginnerSchema>;
 export type PartKind = z.infer<typeof PartKindSchema>;

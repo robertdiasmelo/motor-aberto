@@ -106,7 +106,7 @@ const checks: BudgetCheck[] = [
   {
     label: "CSS total (gzip)",
     actual: cssFiles.reduce((total, file) => total + gzipSize(join(ASSETS_DIR, file)), 0),
-    limit: 16 * KB,
+    limit: 17 * KB,
     format: "kb",
   },
   {

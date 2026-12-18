@@ -1,6 +1,7 @@
 import { describe, expect, it } from "vitest";
 
 import {
+  GuidedPathSchema,
   MediaSchema,
   OccurrenceSchema,
   PartSchema,
@@ -61,10 +62,24 @@ describe("PartSchema", () => {
     const result = PartSchema.safeParse({ ...validPart, campoExtra: true });
     expect(result.success).toBe(false);
   });
+
+  it("aceita descrição amigável e analogia opcional", () => {
+    const result = PartSchema.safeParse({
+      ...validPart,
+      beginner: {
+        description: "Uma explicação simples para quem está começando.",
+        analogy: "Como uma alavanca que facilita o esforço.",
+      },
+    });
+    expect(result.success).toBe(true);
+    expect(PartSchema.safeParse({ ...validPart, beginner: { description: "" } }).success).toBe(
+      false,
+    );
+  });
 });
 
 describe("URLs de fontes e mídias", () => {
-  it("aceita links http e https", () => {
+  it("aceita links http(s) e ilustrações locais seguras", () => {
     for (const url of ["http://example.com/catalogo", "https://example.com/manual.pdf"]) {
       const result = SourceSchema.safeParse({
         id: "source.test",
@@ -75,22 +90,29 @@ describe("URLs de fontes e mídias", () => {
       expect(result.success).toBe(true);
     }
 
-    expect(
-      MediaSchema.safeParse({
-        id: "media.test",
-        type: "diagram",
-        url: "https://example.com/diagrama.png",
-        alt: "Diagrama de teste",
-      }).success,
-    ).toBe(true);
+    for (const url of [
+      "https://example.com/diagrama.png",
+      "/part-illustrations/part.engine.crankshaft.svg",
+    ]) {
+      expect(
+        MediaSchema.safeParse({
+          id: "media.test",
+          type: "diagram",
+          url,
+          alt: "Diagrama de teste",
+        }).success,
+      ).toBe(true);
+    }
   });
 
-  it("rejeita esquemas perigosos e URLs relativas", () => {
+  it("rejeita esquemas perigosos e caminhos relativos inseguros", () => {
     const blocked = [
       "javascript:alert(1)",
       "data:text/html,<script>alert(1)</script>",
       "file:///etc/passwd",
-      "/caminho/relativo.png",
+      "caminho/relativo.png",
+      "//evil.example/imagem.svg",
+      "/part-illustrations/../segredo.svg",
       "ftp://example.com/arquivo",
       "",
     ];
@@ -320,6 +342,56 @@ describe("VehicleCatalogManifestSchema", () => {
         defaultVehicleId: "gol-1995-cli-16",
         featured: ["gol-1995-cli-16"],
         planned: [{ ...planned, id: "gol-1995-cli-16" }],
+      }).success,
+    ).toBe(false);
+  });
+});
+
+describe("GuidedPathSchema", () => {
+  const step = {
+    id: "path.step.one",
+    order: 1,
+    level: 1,
+    levelLabel: "Nível 1",
+    title: "Primeira etapa",
+    slug: "primeira-etapa",
+    summary: "Resumo amigável.",
+    readMinutes: 3,
+    explanation: ["Explicação em português simples."],
+    goals: ["Entender o básico"],
+    checkpoint: "Pergunta de verificação?",
+    actions: [
+      { label: "Ver peça", kind: "part", targetId: "part.engine.block" },
+      { label: "Ir ao quiz", kind: "quiz" },
+      { label: "Ver carro", kind: "system3d" },
+    ],
+  };
+
+  it("aceita passos progressivos com atividades", () => {
+    const result = GuidedPathSchema.safeParse({
+      vehicleId: "gol-1995-cli-16",
+      title: "Trilha",
+      introduction: "Comece do zero.",
+      steps: [step],
+    });
+    expect(result.success).toBe(true);
+  });
+
+  it("exige destino em peça/procedimento/diagnóstico e rejeita destino em quiz", () => {
+    expect(
+      GuidedPathSchema.safeParse({
+        vehicleId: "gol-1995-cli-16",
+        title: "Trilha",
+        introduction: "Comece do zero.",
+        steps: [{ ...step, actions: [{ label: "Peça sem destino", kind: "part" }] }],
+      }).success,
+    ).toBe(false);
+    expect(
+      GuidedPathSchema.safeParse({
+        vehicleId: "gol-1995-cli-16",
+        title: "Trilha",
+        introduction: "Comece do zero.",
+        steps: [{ ...step, actions: [{ label: "Quiz com destino", kind: "quiz", targetId: "x" }] }],
       }).success,
     ).toBe(false);
   });

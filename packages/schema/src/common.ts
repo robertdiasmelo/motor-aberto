@@ -86,11 +86,30 @@ export const MeasurementSchema = z
   })
   .strict();
 
+/** URLs de mídia: http(s) ou caminho local seguro para ilustrações do app. */
+export const MediaUrlSchema = z
+  .string()
+  .min(1)
+  .refine((value) => {
+    if (value.startsWith("//") || value.includes("..")) {
+      return false;
+    }
+    if (/^\/[a-z0-9][a-z0-9/_.-]*\.(svg|png|webp|jpg)$/i.test(value)) {
+      return !value.includes("//");
+    }
+    try {
+      const url = new URL(value);
+      return url.protocol === "http:" || url.protocol === "https:";
+    } catch {
+      return false;
+    }
+  }, "URL de mídia deve usar http(s) ou um caminho local seguro (/...)");
+
 export const MediaSchema = z
   .object({
     id: IdSchema,
     type: z.enum(["image", "diagram", "video", "model3d"]),
-    url: HttpUrlSchema,
+    url: MediaUrlSchema,
     alt: z.string().min(1),
     credit: z.string().min(1).optional(),
     license: z.string().min(1).optional(),

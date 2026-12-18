@@ -3,6 +3,7 @@ import { join } from "node:path";
 import { fileURLToPath } from "node:url";
 import type {
   Diagnostic,
+  GuidedPath,
   Part,
   Procedure,
   Source,
@@ -12,6 +13,7 @@ import type {
 } from "@motor-aberto/schema";
 import {
   DiagnosticListSchema,
+  GuidedPathSchema,
   PartListSchema,
   ProcedureListSchema,
   SourceListSchema,
@@ -31,6 +33,7 @@ export type VehicleBundle = {
   parts: Part[];
   procedures: Procedure[];
   diagnostics: Diagnostic[];
+  guidedPath: GuidedPath | null;
 };
 
 export class ContentLoadError extends Error {
@@ -174,8 +177,12 @@ export async function loadBundle(vehicleId: string): Promise<VehicleBundle> {
     join(vehicleDir, "diagnostics.json"),
     DiagnosticListSchema,
   );
+  const guidedPathFile = join(vehicleDir, "guided-path.json");
+  const guidedPath = (await pathExists(guidedPathFile))
+    ? await readJson(guidedPathFile, GuidedPathSchema)
+    : null;
 
-  return { vehicle, sources, systems, parts, procedures, diagnostics };
+  return { vehicle, sources, systems, parts, procedures, diagnostics, guidedPath };
 }
 
 export async function loadAllBundles(): Promise<VehicleBundle[]> {

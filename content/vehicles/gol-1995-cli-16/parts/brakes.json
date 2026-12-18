@@ -31,7 +31,21 @@
     },
     "confidence": "medium",
     "tags": ["freios", "disco", "dianteira"],
-    "kind": "rotating"
+    "kind": "rotating",
+    "beginner": {
+      "description": "É um disco de metal que gira junto com a roda. Quando as pastilhas encostam nele, o carro perde velocidade.",
+      "analogy": "Como segurar uma roda de bicicleta pelas laterais para frear."
+    },
+    "media": [
+      {
+        "id": "media.brakes.front-disc",
+        "type": "diagram",
+        "url": "/part-illustrations/part.brakes.front-disc.svg",
+        "alt": "Ilustração esquemática de Disco de freio dianteiro",
+        "credit": "Ilustração própria Motor Aberto",
+        "license": "CC BY-SA 4.0"
+      }
+    ]
   },
   {
     "id": "part.brakes.front-pad",
@@ -58,7 +72,21 @@
     },
     "confidence": "medium",
     "tags": ["freios", "pastilha", "dianteira"],
-    "kind": "other"
+    "kind": "other",
+    "beginner": {
+      "description": "São as pastilhas que encostam no disco para criar atrito e frear o carro.",
+      "analogy": "Como as solas de um sapato que encostam no chão para parar."
+    },
+    "media": [
+      {
+        "id": "media.brakes.front-pad",
+        "type": "diagram",
+        "url": "/part-illustrations/part.brakes.front-pad.svg",
+        "alt": "Ilustração esquemática de Pastilha de freio dianteira",
+        "credit": "Ilustração própria Motor Aberto",
+        "license": "CC BY-SA 4.0"
+      }
+    ]
   },
   {
     "id": "part.brakes.rear-drum",
@@ -92,7 +120,21 @@
     },
     "confidence": "medium",
     "tags": ["freios", "tambor", "traseira"],
-    "kind": "rotating"
+    "kind": "rotating",
+    "beginner": {
+      "description": "É um tambor que gira junto com a roda traseira; por dentro, as lonas encostam nele para frear.",
+      "analogy": "Como um tambor de máquina de lavar: por fora ele gira, por dentro algo segura o movimento."
+    },
+    "media": [
+      {
+        "id": "media.brakes.rear-drum",
+        "type": "diagram",
+        "url": "/part-illustrations/part.brakes.rear-drum.svg",
+        "alt": "Ilustração esquemática de Tambor de freio traseiro",
+        "credit": "Ilustração própria Motor Aberto",
+        "license": "CC BY-SA 4.0"
+      }
+    ]
   },
   {
     "id": "part.brakes.rear-shoe",
@@ -119,7 +161,21 @@
     },
     "confidence": "medium",
     "tags": ["freios", "lona", "traseira"],
-    "kind": "other"
+    "kind": "other",
+    "beginner": {
+      "description": "São as lonas internas que encostam na parede do tambor traseiro para frear.",
+      "analogy": "Como sapatas de freio de bicicleta que pressionam o aro por dentro."
+    },
+    "media": [
+      {
+        "id": "media.brakes.rear-shoe",
+        "type": "diagram",
+        "url": "/part-illustrations/part.brakes.rear-shoe.svg",
+        "alt": "Ilustração esquemática de Lona de freio traseira",
+        "credit": "Ilustração própria Motor Aberto",
+        "license": "CC BY-SA 4.0"
+      }
+    ]
   },
   {
     "id": "part.brakes.master-cylinder",
@@ -145,7 +201,21 @@
     },
     "confidence": "medium",
     "tags": ["freios", "hidráulico", "cilindro mestre"],
-    "kind": "pump"
+    "kind": "pump",
+    "beginner": {
+      "description": "É o cilindro que transforma o movimento do pedal em pressão de fluido para acionar os freios nas quatro rodas.",
+      "analogy": "Como uma seringa: quando você empurra o êmbolo, o líquido é pressionado."
+    },
+    "media": [
+      {
+        "id": "media.brakes.master-cylinder",
+        "type": "diagram",
+        "url": "/part-illustrations/part.brakes.master-cylinder.svg",
+        "alt": "Ilustração esquemática de Cilindro mestre de freios",
+        "credit": "Ilustração própria Motor Aberto",
+        "license": "CC BY-SA 4.0"
+      }
+    ]
   },
   {
     "id": "part.brakes.brake-booster",
@@ -171,7 +241,21 @@
     },
     "confidence": "medium",
     "tags": ["freios", "servo", "vácuo"],
-    "kind": "actuator"
+    "kind": "actuator",
+    "beginner": {
+      "description": "É o servo que usa o vácuo do motor para multiplicar a força do seu pé no pedal.",
+      "analogy": "Como uma alavanca que ajuda você a levantar um peso com menos esforço."
+    },
+    "media": [
+      {
+        "id": "media.brakes.brake-booster",
+        "type": "diagram",
+        "url": "/part-illustrations/part.brakes.brake-booster.svg",
+        "alt": "Ilustração esquemática de Servo de freio",
+        "credit": "Ilustração própria Motor Aberto",
+        "license": "CC BY-SA 4.0"
+      }
+    ]
   },
   {
     "id": "part.brakes.brake-lines",
@@ -201,7 +285,21 @@
     },
     "confidence": "medium",
     "tags": ["freios", "hidráulico", "linhas"],
-    "kind": "pipe"
+    "kind": "pipe",
+    "beginner": {
+      "description": "São tubos e mangueiras que levam a pressão do fluido de freio do cilindro mestre até as rodas.",
+      "analogy": "Como encanamentos que levam a pressão da bomba até as torneiras."
+    },
+    "media": [
+      {
+        "id": "media.brakes.brake-lines",
+        "type": "diagram",
+        "url": "/part-illustrations/part.brakes.brake-lines.svg",
+        "alt": "Ilustração esquemática de Linhas e mangueiras de freio",
+        "credit": "Ilustração própria Motor Aberto",
+        "license": "CC BY-SA 4.0"
+      }
+    ]
   },
   {
     "id": "part.brakes.rear-wheel-cylinder",
@@ -227,6 +325,20 @@
     },
     "confidence": "medium",
     "tags": ["freios", "traseira", "hidráulico"],
-    "kind": "pump"
+    "kind": "pump",
+    "beginner": {
+      "description": "É um pequeno cilindro que empurra as lonas para fora quando você pisa no freio.",
+      "analogy": "Como dois dedos que abrem uma borracha por dentro do tambor."
+    },
+    "media": [
+      {
+        "id": "media.brakes.rear-wheel-cylinder",
+        "type": "diagram",
+        "url": "/part-illustrations/part.brakes.rear-wheel-cylinder.svg",
+        "alt": "Ilustração esquemática de Cilindro de roda traseiro",
+        "credit": "Ilustração própria Motor Aberto",
+        "license": "CC BY-SA 4.0"
+      }
+    ]
   }
 ]

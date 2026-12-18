@@ -10,6 +10,7 @@ type OnboardingTutorialProps = {
   onOpen3D: () => void;
   onOpenProcedures: () => void;
   onOpenSamplePart: () => void;
+  onOpenPath?: () => void;
 };
 
 function CatalogIllustration() {
@@ -138,7 +139,7 @@ const STEPS = [
   {
     title: "Explore o catálogo",
     description:
-      "Cada cartão é uma peça do motor. Toque para ler a função, onde ela fica, os números OEM e as fontes usadas.",
+      "Cada cartão é uma peça do motor. Toque para ver a ilustração, uma explicação em português simples e, se quiser, os dados técnicos do manual.",
     practice: "Abra uma peça de exemplo e veja a ficha técnica ao lado.",
     actionLabel: "Abrir uma peça de exemplo",
     illustration: <CatalogIllustration />,
@@ -174,6 +175,7 @@ export function OnboardingTutorial({
   onOpen3D,
   onOpenProcedures,
   onOpenSamplePart,
+  onOpenPath,
 }: OnboardingTutorialProps) {
   const [completed, setCompleted] = useState(() => readCompleted(vehicleId));
   const [tourOpen, setTourOpen] = useState(() => !readCompleted(vehicleId));
@@ -208,6 +210,12 @@ export function OnboardingTutorial({
           </li>
         </ol>
         <div className="start-guide__actions">
+          {onOpenPath ? (
+            <button type="button" className="primary-button" onClick={onOpenPath}>
+              <Icon name="route" />
+              Abrir trilha guiada
+            </button>
+          ) : null}
           <button type="button" className="secondary-button" onClick={onOpen3D}>
             <Icon name="cube" />
             Explorar em 3D

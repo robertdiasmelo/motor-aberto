@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 500" role="img" aria-labelledby="t d">
+<title id="t">Junta da tampa de válvulas — ilustração esquemática</title>
+<desc id="d">Ilustração educativa e simplificada de Junta da tampa de válvulas, do sistema Motor AP-1600, para o Motor Aberto.</desc>
+<defs>
+  <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+    <stop offset="0" stop-color="#121a22"/>
+    <stop offset="1" stop-color="#0b1015"/>
+  </linearGradient>
+  <radialGradient id="glow" cx="50%" cy="50%" r="50%">
+    <stop offset="0" stop-color="#35536b" stop-opacity="0.55"/>
+    <stop offset="1" stop-color="#35536b" stop-opacity="0"/>
+  </radialGradient>
+  <pattern id="grid" width="32" height="32" patternUnits="userSpaceOnUse">
+    <path d="M32 0H0V32" fill="none" stroke="#24303a" stroke-width="1"/>
+  </pattern>
+  <filter id="shadow" x="-20%" y="-20%" width="140%" height="140%">
+    <feDropShadow dx="0" dy="10" stdDeviation="10" flood-color="#000" flood-opacity="0.45"/>
+  </filter>
+  <linearGradient id="fade" x1="0" y1="0" x2="0" y2="1">
+    <stop offset="0" stop-color="#0b1015" stop-opacity="0"/>
+    <stop offset="1" stop-color="#0b1015" stop-opacity="0.85"/>
+  </linearGradient>
+</defs>
+<rect width="800" height="500" fill="url(#bg)"/>
+<rect width="800" height="500" fill="url(#grid)" opacity="0.45"/>
+<circle cx="400" cy="288" r="238" fill="url(#glow)"/>
+<text x="44" y="42" fill="#f0b35a" font-family="Arial, Helvetica, sans-serif" font-size="13" font-weight="700" letter-spacing="2.2">MOTOR AP-1600</text>
+<text x="44" y="86" fill="#f7f1e7" font-size="30" font-family="Arial, Helvetica, sans-serif" font-weight="800" text-anchor="start" >Junta da tampa de válvulas</text>
+<line x1="44" y1="102" x2="132" y2="102" stroke="#d93a2f" stroke-width="5" stroke-linecap="round"/>
+<g transform="translate(400 288)" filter="url(#shadow)"><path d="M-205 20 Q-200 -65 -100 -80 L110 -80 Q205 -65 205 20 L185 70 L-185 70 Z" fill="#5b463f" stroke="#0b1015" stroke-width="6" stroke-linecap="round" stroke-linejoin="round" /><path d="M-172 15 Q-165 -45 -90 -55 L100 -55 Q172 -45 172 15 L158 47 L-158 47 Z" fill="#0b1015" stroke="#3b2b27" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" /><circle cx="-170" cy="58" r="8" fill="#f0b35a" stroke="#0b1015" stroke-width="2" /><circle cx="-85" cy="58" r="8" fill="#f0b35a" stroke="#0b1015" stroke-width="2" /><circle cx="0" cy="58" r="8" fill="#f0b35a" stroke="#0b1015" stroke-width="2" /><circle cx="85" cy="58" r="8" fill="#f0b35a" stroke="#0b1015" stroke-width="2" /><circle cx="170" cy="58" r="8" fill="#f0b35a" stroke="#0b1015" stroke-width="2" /></g>
+<rect y="452" width="800" height="48" fill="url(#fade)"/>
+<text x="44" y="480" fill="#8fa1b1" font-family="Arial, Helvetica, sans-serif" font-size="12" font-weight="600">Motor Aberto · ilustração esquemática, sem escala</text>
+<circle cx="756" cy="474" r="7" fill="#d93a2f"/>
+</svg>

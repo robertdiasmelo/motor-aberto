@@ -31,7 +31,21 @@
     },
     "confidence": "medium",
     "tags": ["suspensão", "amortecedor", "dianteira"],
-    "kind": "actuator"
+    "kind": "actuator",
+    "beginner": {
+      "description": "É o conjunto amortecedor e mola dianteiro que absorve buracos e mantém o pneu em contato com o chão.",
+      "analogy": "Como a suspensão de uma bicicleta: amortece os solavancos sem deixar a roda pular."
+    },
+    "media": [
+      {
+        "id": "media.suspension.front-strut",
+        "type": "diagram",
+        "url": "/part-illustrations/part.suspension.front-strut.svg",
+        "alt": "Ilustração esquemática de Amortecedor dianteiro (McPherson)",
+        "credit": "Ilustração própria Motor Aberto",
+        "license": "CC BY-SA 4.0"
+      }
+    ]
   },
   {
     "id": "part.suspension.front-spring",
@@ -58,7 +72,21 @@
     },
     "confidence": "medium",
     "tags": ["suspensão", "mola", "dianteira"],
-    "kind": "spring"
+    "kind": "spring",
+    "beginner": {
+      "description": "É a mola que segura o peso da frente do carro e permite que a suspensão trabalhe.",
+      "analogy": "Como uma mola de cama elástica que empurra de volta depois de ser comprimida."
+    },
+    "media": [
+      {
+        "id": "media.suspension.front-spring",
+        "type": "diagram",
+        "url": "/part-illustrations/part.suspension.front-spring.svg",
+        "alt": "Ilustração esquemática de Mola helicoidal dianteira",
+        "credit": "Ilustração própria Motor Aberto",
+        "license": "CC BY-SA 4.0"
+      }
+    ]
   },
   {
     "id": "part.suspension.rear-beam",
@@ -85,7 +113,21 @@
     },
     "confidence": "medium",
     "tags": ["suspensão", "traseira", "estrutura"],
-    "kind": "structural"
+    "kind": "structural",
+    "beginner": {
+      "description": "É o eixo traseiro em formato de viga torcional: une as rodas de trás e trabalha como barra estabilizadora.",
+      "analogy": "Como uma barra que conecta os dois lados e torce um pouco para o carro ficar estável em curvas."
+    },
+    "media": [
+      {
+        "id": "media.suspension.rear-beam",
+        "type": "diagram",
+        "url": "/part-illustrations/part.suspension.rear-beam.svg",
+        "alt": "Ilustração esquemática de Eixo de torção traseiro",
+        "credit": "Ilustração própria Motor Aberto",
+        "license": "CC BY-SA 4.0"
+      }
+    ]
   },
   {
     "id": "part.suspension.rear-shock",
@@ -112,7 +154,21 @@
     },
     "confidence": "medium",
     "tags": ["suspensão", "amortecedor", "traseira"],
-    "kind": "actuator"
+    "kind": "actuator",
+    "beginner": {
+      "description": "É o amortecedor traseiro que controla a oscilação da suspensão de trás.",
+      "analogy": "Como um freio suave que impede a mola de ficar quicando para sempre."
+    },
+    "media": [
+      {
+        "id": "media.suspension.rear-shock",
+        "type": "diagram",
+        "url": "/part-illustrations/part.suspension.rear-shock.svg",
+        "alt": "Ilustração esquemática de Amortecedor traseiro",
+        "credit": "Ilustração própria Motor Aberto",
+        "license": "CC BY-SA 4.0"
+      }
+    ]
   },
   {
     "id": "part.suspension.steering-rack",
@@ -140,7 +196,21 @@
     },
     "confidence": "medium",
     "tags": ["direção", "suspensão", "dianteira"],
-    "kind": "other"
+    "kind": "other",
+    "beginner": {
+      "description": "É a caixa de direção que transforma o giro do volante em movimento lateral das barras que viram as rodas.",
+      "analogy": "Como uma cremalheira de bicicleta que move as duas barras laterais."
+    },
+    "media": [
+      {
+        "id": "media.suspension.steering-rack",
+        "type": "diagram",
+        "url": "/part-illustrations/part.suspension.steering-rack.svg",
+        "alt": "Ilustração esquemática de Caixa de direção",
+        "credit": "Ilustração própria Motor Aberto",
+        "license": "CC BY-SA 4.0"
+      }
+    ]
   },
   {
     "id": "part.suspension.tie-rod-ends",
@@ -166,7 +236,21 @@
     },
     "confidence": "medium",
     "tags": ["direção", "suspensão", "alinhamento"],
-    "kind": "other"
+    "kind": "other",
+    "beginner": {
+      "description": "São as juntas nas pontas da direção que ligam a caixa de direção ao conjunto das rodas.",
+      "analogy": "Como os manetes de uma bicicleta: transferem o movimento para as rodas esterçarem."
+    },
+    "media": [
+      {
+        "id": "media.suspension.tie-rod-ends",
+        "type": "diagram",
+        "url": "/part-illustrations/part.suspension.tie-rod-ends.svg",
+        "alt": "Ilustração esquemática de Terminais de direção",
+        "credit": "Ilustração própria Motor Aberto",
+        "license": "CC BY-SA 4.0"
+      }
+    ]
   },
   {
     "id": "part.suspension.steering-column",
@@ -191,7 +275,21 @@
     },
     "confidence": "low",
     "tags": ["direção", "cabine", "coluna"],
-    "kind": "structural"
+    "kind": "structural",
+    "beginner": {
+      "description": "É a coluna que liga o volante à caixa de direção e abriga a chave de seta e a chave de ignição.",
+      "analogy": "Como o eixo que leva o giro do guidão até o mecanismo que vira a roda."
+    },
+    "media": [
+      {
+        "id": "media.suspension.steering-column",
+        "type": "diagram",
+        "url": "/part-illustrations/part.suspension.steering-column.svg",
+        "alt": "Ilustração esquemática de Coluna de direção",
+        "credit": "Ilustração própria Motor Aberto",
+        "license": "CC BY-SA 4.0"
+      }
+    ]
   },
   {
     "id": "part.suspension.front-control-arm",
@@ -217,6 +315,20 @@
     },
     "confidence": "medium",
     "tags": ["suspensão", "dianteira", "bandeja"],
-    "kind": "structural"
+    "kind": "structural",
+    "beginner": {
+      "description": "É o braço em forma de A que articula a manga de eixo com o subchassi, guiando a roda para cima e para baixo.",
+      "analogy": "Como um braço articulado que segura a roda enquanto ela sobe e desce."
+    },
+    "media": [
+      {
+        "id": "media.suspension.front-control-arm",
+        "type": "diagram",
+        "url": "/part-illustrations/part.suspension.front-control-arm.svg",
+        "alt": "Ilustração esquemática de Bandeja de suspensão dianteira",
+        "credit": "Ilustração própria Motor Aberto",
+        "license": "CC BY-SA 4.0"
+      }
+    ]
   }
 ]
