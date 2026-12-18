@@ -284,5 +284,156 @@
       "status": "reviewed",
       "notes": "Árvore conferida contra dados técnicos consolidados em 18/12/2026; conferência física pendente."
     }
+  },
+  {
+    "id": "diag.ignition.no-start",
+    "vehicleId": "gol-1995-cli-16",
+    "systemId": "ignition",
+    "title": "Motor não pega",
+    "slug": "motor-nao-pega",
+    "symptom": "Ao dar partida o motor gira mas não entra em funcionamento, ou nem gira.",
+    "summary": "Separe bateria/partida, ignição e alimentação antes de condenar a central EEC-IV.",
+    "urgency": "high",
+    "order": 5,
+    "checks": [
+      {
+        "id": "diag.ignition.no-start.check-1",
+        "order": 1,
+        "title": "Bateria e conexões",
+        "test": "Confira carga da bateria, estado dos terminais e cabo de terra; observe se a partida gira com força.",
+        "expected": "Terminais limpos e firmes, partida forte e luzes acesas com intensidade normal.",
+        "ifFailed": "Limpe os terminais, recarregue ou substitua a bateria antes de insistir na partida.",
+        "partIds": [],
+        "tools": ["multímetro", "chave 10 mm"],
+        "warning": "Bateria libera gás inflamável; não faça faíscas perto dela."
+      },
+      {
+        "id": "diag.ignition.no-start.check-2",
+        "order": 2,
+        "title": "Fusíveis e relé EEC-IV",
+        "test": "Verifique fusíveis do circuito de ignição/injeção e o relé EEC-IV CFI 325 911 261 4.",
+        "expected": "Fusíveis íntegros, relé acionando e conectores firmes.",
+        "ifFailed": "Substitua fusível rompido ou relé com defeito e procure curto no circuito.",
+        "partIds": ["part.ignition.control-unit"],
+        "tools": ["multímetro", "chave de fenda"]
+      },
+      {
+        "id": "diag.ignition.no-start.check-3",
+        "order": 3,
+        "title": "Faísca na ignição",
+        "test": "Com o motor frio, teste faísca em uma vela de teste ligada ao cabo, sem segurar os cabos.",
+        "expected": "Faísca forte e regular; cabos na ordem 1-3-4-2.",
+        "ifFailed": "Inspecione distribuidor 026 905 215 32, bobina 547 905 105 B, cabos e velas.",
+        "partIds": [
+          "part.ignition.distributor",
+          "part.ignition.coil",
+          "part.ignition.spark-plug",
+          "part.ignition.spark-plug-wires"
+        ],
+        "tools": ["chave de vela", "multímetro"],
+        "warning": "Alta tensão nos cabos e na bobina; não segure com o motor girando."
+      },
+      {
+        "id": "diag.ignition.no-start.check-4",
+        "order": 4,
+        "title": "Alimentação e bomba de combustível",
+        "test": "Ligue a chave e escute a bomba de combustível; confira combustível no tanque, filtro 325 133 511 1 e alimentação da bomba 377 919 051 AD.",
+        "expected": "Bomba aciona por alguns segundos ao ligar a chave e há combustível chegando ao corpo de borboleta.",
+        "ifFailed": "Verifique fusível/relé e a alimentação da bomba; meça a pressão de combustível em oficina (valor não consolidado nas fontes).",
+        "partIds": [
+          "part.fuel-exhaust.fuel-pump",
+          "part.fuel-exhaust.fuel-filter",
+          "part.fuel-exhaust.tank"
+        ],
+        "tools": ["multímetro"],
+        "warning": "Combustível é inflamável: não faça faíscas nem teste com vazamento."
+      },
+      {
+        "id": "diag.ignition.no-start.check-5",
+        "order": 5,
+        "title": "Sincronismo da correia dentada",
+        "test": "Se há faísca e combustível, confira as marcas OT do volante, a polia do comando e o rotor no cilindro 1 (1-3-4-2).",
+        "expected": "Marcas alinhadas e rotor no cilindro 1 no PMS do fim da compressão.",
+        "ifFailed": "Refaça o sincronismo conforme o procedimento da correia dentada antes de tentar novamente.",
+        "partIds": ["part.engine.timing-belt", "part.ignition.distributor"],
+        "tools": ["chave 10 mm"]
+      }
+    ],
+    "conclusion": "Se bateria, fusíveis, faísca, combustível e sincronismo estiverem corretos e o motor não pegar, encaminhe para diagnóstico da central EEC-IV e compressão em oficina.",
+    "sources": [
+      "catalogo-pecas-gol-saveiro-2008",
+      "manual-ap1800-vw-ford",
+      "manual-reparacion-gol-g2",
+      "manual-haynes-golf-jetta-mk2"
+    ],
+    "review": {
+      "status": "reviewed",
+      "notes": "Árvore conferida contra dados técnicos consolidados em 18/12/2026; conferência física pendente."
+    }
+  },
+  {
+    "id": "diag.ignition.no-charge",
+    "vehicleId": "gol-1995-cli-16",
+    "systemId": "ignition",
+    "title": "Bateria não carrega (luz de bateria acesa)",
+    "slug": "bateria-nao-carrega",
+    "symptom": "Luz de bateria acesa com o motor ligado ou bateria descarregando com o carro em uso.",
+    "summary": "Verifique terminais, correia de acessórios e alternador antes de trocar a bateria.",
+    "urgency": "medium",
+    "order": 6,
+    "checks": [
+      {
+        "id": "diag.ignition.no-charge.check-1",
+        "order": 1,
+        "title": "Terminais e conexões da bateria",
+        "test": "Confira terminais, oxidação e aperto dos cabos positivo e terra.",
+        "expected": "Terminais limpos, firmes e sem oxidação.",
+        "ifFailed": "Limpe os terminais e reaperte; troque cabos corroídos.",
+        "partIds": [],
+        "tools": ["chave 10 mm", "escova de aço"]
+      },
+      {
+        "id": "diag.ignition.no-charge.check-2",
+        "order": 2,
+        "title": "Correia de acessórios Poly-V",
+        "test": "Inspecione a correia que aciona o alternador e a bomba d'água (Poly-V), verificando rachaduras e tensão.",
+        "expected": "Correia íntegra, sem brilho de patinação e com tensão correta.",
+        "ifFailed": "Troque a correia ou o tensor; verifique os rolamentos das polias.",
+        "partIds": ["part.ignition.alternator", "part.engine.water-pump"],
+        "tools": ["chave 13 mm"],
+        "warning": "Desligue o motor antes de tocar na correia e mantenha dedos longe das polias."
+      },
+      {
+        "id": "diag.ignition.no-charge.check-3",
+        "order": 3,
+        "title": "Alternador e tensão de carga",
+        "test": "Meça a tensão nos terminais da bateria com o motor em marcha lenta e compare com a especificação do manual da unidade.",
+        "expected": "Alternador 026 903 015 45 ou 048 903 017 gerando carga estável (valor de tensão não consolidado nas fontes).",
+        "ifFailed": "Verifique escovas/retificador ou substitua o alternador.",
+        "partIds": ["part.ignition.alternator"],
+        "tools": ["multímetro"],
+        "warning": "Não desconecte o polo da bateria com o motor ligado."
+      },
+      {
+        "id": "diag.ignition.no-charge.check-4",
+        "order": 4,
+        "title": "Consumo parasita",
+        "test": "Se a bateria descarrega com o carro desligado, meça corrente de fuga com tudo desligado.",
+        "expected": "Sem consumo anormal após o carro dormir (portas fechadas e módulos em repouso).",
+        "ifFailed": "Isole o circuito com consumo em oficina especializada.",
+        "partIds": [],
+        "tools": ["multímetro com escala de corrente"]
+      }
+    ],
+    "conclusion": "Se terminais, correia e alternador estiverem corretos e a luz permanecer acesa, verifique a fiação de carga e a bateria com teste de capacidade em oficina.",
+    "sources": [
+      "catalogo-pecas-gol-saveiro-2008",
+      "manual-reparacion-gol-g2",
+      "manual-haynes-golf-jetta-mk2"
+    ],
+    "review": {
+      "status": "reviewed",
+      "notes": "Árvore conferida contra dados técnicos consolidados em 18/12/2026; conferência física pendente."
+    }
   }
 ]

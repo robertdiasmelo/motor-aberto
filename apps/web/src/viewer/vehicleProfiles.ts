@@ -70,6 +70,7 @@ const GOL_PART_SYSTEM_FOCUS_BY_ID: ReadonlyMap<string, string> = new Map([
   ["part.ignition.spark-plug", "ignition"],
   ["part.ignition.spark-plug-wires", "ignition"],
   ["part.ignition.lambda-sensor", "exhaust"],
+  ["part.ignition.alternator", "ignition"],
   ["part.fuel-exhaust.fuel-pump", "fuel"],
   ["part.fuel-exhaust.fuel-filter", "fuel"],
   ["part.fuel-exhaust.tank", "fuel"],

@@ -191,5 +191,40 @@
     "confidence": "medium",
     "tags": ["injeção", "escape", "sensor", "emissões"],
     "kind": "sensor"
+  },
+  {
+    "id": "part.ignition.alternator",
+    "systemId": "ignition",
+    "assemblyId": "asm.ignition.electronic",
+    "name": "Alternador",
+    "slug": "alternador",
+    "aliases": ["gerador", "alternator"],
+    "function": "Gera energia elétrica com o motor funcionando para recarregar a bateria e alimentar os sistemas do carro.",
+    "location": "Lateral do bloco do motor, acionado pela correia de acessórios Poly-V.",
+    "material": "Carcaça de alumínio com enrolamentos de cobre e retificador",
+    "oemNumbers": ["026 903 015 45", "048 903 017"],
+    "serviceNotes": [
+      "Catálogo 2008 lista 026 903 015 45 (14V 34–90A Bosch) e 048 903 017 (14V 50–90A para ar-condicionado/direção hidráulica).",
+      "É acionado pela correia de acessórios Poly-V, não pela correia dentada.",
+      "Meça a tensão de carga com multímetro conforme o manual da unidade — valor de referência não consolidado nas fontes."
+    ],
+    "tools": ["multímetro", "chave de fenda", "alicate"],
+    "warnings": [
+      "Desconecte a bateria antes de remover o alternador.",
+      "Não teste desconectando o polo da bateria com o motor ligado: pode danificar a eletrônica."
+    ],
+    "difficulty": 2,
+    "sources": [
+      "catalogo-pecas-gol-saveiro-2008",
+      "manual-reparacion-gol-g2",
+      "manual-haynes-golf-jetta-mk2"
+    ],
+    "review": {
+      "status": "reviewed",
+      "notes": "Conferido contra catálogo 2008 em 18/12/2026; conferência física pendente."
+    },
+    "confidence": "medium",
+    "tags": ["ignição", "elétrica", "alternador", "bateria"],
+    "kind": "electrical"
   }
 ]

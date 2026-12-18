@@ -15,7 +15,7 @@
 
 **Revisor:** (nome/registro) **Data:** dd/mm/aaaa **Evidências:** (links/arquivos)
 
-## 2. Peças (58 do catálogo)
+## 2. Peças (59 do catálogo)
 
 Para cada peça marcar: **OEM** confere com catálogo/peça física; **Local** confere na unidade; **Função** descrita corretamente; **Evidência** registrada (foto sem identificadores, medição ou diagrama autoral).
 
@@ -79,6 +79,7 @@ Para cada peça marcar: **OEM** confere com catálogo/peça física; **Local** c
 | 56  | Carroceria hatch 2 portas (`part.body.shell`) — dimensões 3.807 × 1.647 × 1.411 mm                                         | [ ] | [ ]   | [ ]    | [ ]       |                |
 | 57  | Para-choques dianteiro/traseiro (`part.body.bumpers`) — fixadores a conferir                                               | [ ] | [ ]   | [ ]    | [ ]       |                |
 | 58  | Interruptor de pressão de óleo (`part.lubrication.oil-pressure-switch`) — pressão mínima 2,0 bar                           | [ ] | [ ]   | [ ]    | [ ]       |                |
+| 59  | Alternador (`part.ignition.alternator`) — OEM ref.: 026 903 015 45 / 048 903 017                                           | [ ] | [ ]   | [ ]    | [ ]       |                |
 
 ## 3. Procedimentos (5)
 
