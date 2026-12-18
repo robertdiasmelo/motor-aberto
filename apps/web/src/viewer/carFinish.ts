@@ -92,6 +92,12 @@ export const UNDERBODY_FINISH: Record<string, CarFinish> = {
     roughness: 0.58,
     envMapIntensity: 0.48,
   },
+  "Plástico cinza": {
+    color: "#56616b",
+    metalness: 0.06,
+    roughness: 0.5,
+    envMapIntensity: 0.82,
+  },
   "Plástico semibrilho": {
     color: "#1a1d20",
     metalness: 0.04,
@@ -99,16 +105,16 @@ export const UNDERBODY_FINISH: Record<string, CarFinish> = {
     envMapIntensity: 0.66,
   },
   "Tubulação de freio/combustível": {
-    color: "#98703f",
-    metalness: 0.76,
-    roughness: 0.34,
-    envMapIntensity: 0.92,
+    color: "#c08a4e",
+    metalness: 0.8,
+    roughness: 0.3,
+    envMapIntensity: 1.04,
   },
   "Tubulação de aço": {
-    color: "#6d7478",
-    metalness: 0.8,
-    roughness: 0.32,
-    envMapIntensity: 0.92,
+    color: "#969da2",
+    metalness: 0.86,
+    roughness: 0.28,
+    envMapIntensity: 1.04,
   },
   "Alumínio usinado": {
     color: "#b3b7b8",

@@ -66,7 +66,7 @@ Unity/Unreal entram apenas se um dia precisarmos de física real de montagem ou 
 
 ## Viewer 3D
 
-- Estado atual: GLB próprio do motor AP-1600 (25 peças, ~424 mil triângulos), GLB licenciado do Gol G2, acabamentos próprios (`gol-details.glb`) e underbody próprio com 6 nós `part.*` do piloto 3D (Lubrificação + Arrefecimento); perfis por veículo em `apps/web/src/viewer/vehicleProfiles.ts`.
+- Estado atual: GLB próprio do motor AP-1600 (25 peças, ~424 mil triângulos), GLB licenciado do Gol G2, acabamentos próprios (`gol-details.glb`) e underbody próprio com 20 nós `part.*` das duas ondas 3D (Lubrificação + Arrefecimento e Ignição + Alimentação/Escape); perfis por veículo em `apps/web/src/viewer/vehicleProfiles.ts`.
 - Veículos ativos sem perfil 3D mostram estado “Modelo 3D em preparação” sem quebrar catálogo/procedimentos/quiz.
 - Carregamento lazy em chunk separado (`LazyEngineViewer`), comprimido com Meshopt.
 - Assets por veículo em `apps/web/public/models/vehicles/<vehicleId>/`.

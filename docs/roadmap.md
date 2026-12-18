@@ -43,13 +43,13 @@
 
 ## Fase 1.75 — Catálogo amigável e trilha guiada (concluída)
 
-- [x] Prévia 3D interativa na ficha da peça: mesmo modelo do motor AP-1600 para as 25 peças com malha própria, nós `part.*` do `underbody.glb` para as 6 peças do piloto de Lubrificação/Arrefecimento e modelos 3D procedurais próprios para as demais 72; giro/zoom por mouse, toque e teclado; ilustrações SVG próprias como fallback.
+- [x] Prévia 3D interativa na ficha da peça: mesmo modelo do motor AP-1600 para as 25 peças com malha própria, nós `part.*` do `underbody.glb` para as 20 peças de Lubrificação, Arrefecimento, Ignição e Alimentação/Escape e modelos 3D procedurais próprios para as demais 58; giro/zoom por mouse, toque e teclado; ilustrações SVG próprias como fallback.
 
 ## Fase 1.8 — Padronização 3D por peça (em andamento)
 
 - [x] Pipeline de nós `part.*` no `underbody.glb` reaproveitando a geometria já modelada no carro completo.
-- [x] Piloto Lubrificação + Arrefecimento: 6 peças migradas (31/103 com malha detalhada; 72 procedurais restantes).
-- [ ] Ignição + Alimentação/Escape.
+- [x] Piloto Lubrificação + Arrefecimento: 6 peças migradas.
+- [x] Ignição + Alimentação/Escape: 14 peças migradas (45/103 com malha detalhada; 58 procedurais restantes).
 - [ ] Transmissão + Suspensão + Freios + Rodas.
 - [ ] Elétrica + Iluminação + Painel + HVAC + Limpadores.
 - [ ] Cabine + Conforto + Carroceria.

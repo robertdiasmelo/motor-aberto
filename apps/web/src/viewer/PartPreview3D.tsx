@@ -23,7 +23,7 @@ type OrbitControlsImpl = ComponentRef<typeof OrbitControls>;
 const CAMERA_HOME = new Vector3(1.55, 1.55, 3.95);
 const MIN_DISTANCE = 2.1;
 const MAX_DISTANCE = 8;
-const PREVIEW_FILL = 2.6;
+const PREVIEW_FILL = 2.2;
 
 type PreviewFit = {
   center: Vector3;

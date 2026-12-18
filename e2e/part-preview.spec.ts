@@ -93,4 +93,31 @@ test.describe("prévia 3D interativa da peça", () => {
     await expect(preview).toHaveAttribute("data-preview-kind", "underbody-part");
     await expect(preview.locator("canvas")).toBeVisible();
   });
+
+  test("reutiliza a malha do underbody nas peças de ignição e alimentação/escape", async ({
+    page,
+  }) => {
+    await page.setViewportSize({ width: 1280, height: 900 });
+    await page.goto("/");
+
+    const preview = page.getByTestId("part-preview-3d");
+    await page.locator('[data-testid="part-card"][data-part-id="part.ignition.coil"]').click();
+    await expect(preview).toBeVisible({ timeout: 20_000 });
+    await expect(preview).toHaveAttribute("data-preview-kind", "underbody-part");
+    await expect(preview).toHaveAttribute(
+      "aria-label",
+      /Modelo 3D interativo de Bobina de ignição/,
+    );
+    await expect(preview.locator("canvas")).toBeVisible();
+
+    await page
+      .locator('[data-testid="part-card"][data-part-id="part.fuel-exhaust.fuel-pump"]')
+      .click();
+    await expect(preview).toHaveAttribute("data-preview-kind", "underbody-part");
+    await expect(preview).toHaveAttribute(
+      "aria-label",
+      /Modelo 3D interativo de Bomba de combustível/,
+    );
+    await expect(preview.locator("canvas")).toBeVisible();
+  });
 });

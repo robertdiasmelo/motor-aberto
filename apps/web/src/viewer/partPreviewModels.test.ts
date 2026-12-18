@@ -26,8 +26,8 @@ describe("modelos 3D de prévia do catálogo", () => {
       .filter((part) => !detailedIds.has(part.id) && !underbodyIds.has(part.id))
       .map((part) => part.id);
 
-    expect(expected).toHaveLength(72);
-    expect(underbodyIds.size).toBe(6);
+    expect(expected).toHaveLength(58);
+    expect(underbodyIds.size).toBe(20);
     expect([...modelIds].sort()).toEqual([...expected].sort());
     for (const id of detailedIds) {
       expect(modelIds.has(id)).toBe(false);
@@ -43,7 +43,7 @@ describe("modelos 3D de prévia do catálogo", () => {
     expect(detailedIds.size + underbodyIds.size + modelIds.size).toBe(catalog.parts.length);
   });
 
-  it("exporta no underbody.glb um nó part.* para cada peça do piloto 3D", () => {
+  it("exporta no underbody.glb um nó part.* para cada peça migrada", () => {
     const nodes = glbNodeNames(
       new URL("../../public/models/vehicles/gol-1995-cli-16/underbody.glb", import.meta.url),
     );

@@ -91,6 +91,7 @@ M = {
     "line": material("Tubulação de freio/combustível", "#b28a5e", 0.82, 0.3),
     "line_steel": material("Tubulação de aço", "#8c949c", 0.86, 0.3),
     "plastic": material("Plástico preto", "#191b1e", 0.05, 0.52),
+    "plastic_gray": material("Plástico cinza", "#505a63", 0.05, 0.48),
     "label_white": material("Reservatório translúcido", "#cec9b7", 0.1, 0.35),
     "copper": material("Cobre/latão", "#b27a43", 0.84, 0.3),
     "radiator": material("Núcleo do radiador", "#6f7881", 0.72, 0.44),
@@ -391,6 +392,12 @@ def build_exhaust():
         torus("catalisador-cinta", (x, 0.18, -0.375), r, 0.006, M["exhaust"], "X", 36, 8)
         for z in (-0.33, -0.42):
             bolt("catalisador-suporte", (x, 0.18, z), 0.005, 0.03, M["steel"], "Z")
+    for idx, x in enumerate((-0.78, -0.70, -0.62, -0.54, -0.50)):
+        torus(f"catalisador-ressalto-{idx}", (x, 0.18, -0.375), 0.0525, 0.0025, M["exhaust"], "X", 36, 6)
+    cyl("catalisador-bocal-entrada", (-0.91, 0.179, -0.375), 0.024, 0.05, M["exhaust"], "X", 24, 0.002)
+    cyl("catalisador-bocal-saida", (-0.37, 0.179, -0.375), 0.024, 0.05, M["exhaust"], "X", 24, 0.002)
+    box("catalisador-escudo-termico", (-0.64, 0.233, -0.375), (0.24, 0.004, 0.07), M["exhaust"], 0.002)
+    cyl("catalisador-boss-sonda", (-0.72, 0.231, -0.375), 0.014, 0.018, M["steel_dark"], "Y", 16, 0.002)
     tube("escape-tubo-medio", [(-0.36, 0.178, -0.375), (0.15, 0.17, -0.375), (0.55, 0.17, -0.39), (0.78, 0.18, -0.52)], 0.025, M["exhaust"])
     # small middle resonator
     cyl("escape-ressonador", (0.12, 0.17, -0.375), 0.047, 0.28, M["exhaust_mid"], "X", 36, 0.004)
@@ -419,19 +426,35 @@ def build_exhaust():
         cyl("escape-flange-tubo", (x, 0.175, -0.375), 0.035, 0.012, M["exhaust"], "X", 28, 0.002)
         for dy in (-0.04, 0.04):
             bolt("escape-flange-tubo-parafuso", (x, 0.175 + dy, -0.375), 0.005, 0.022, M["zinc"], "Z")
+    # sonda lambda rosqueada no downpipe, com cerâmica, conector e chicote
+    cyl("ignicao-sonda-lambda-boss", (-1.37, 0.292, -0.27), 0.024, 0.014, M["steel_dark"], "Y", 24, 0.004)
+    cyl("ignicao-sonda-lambda-corpo", (-1.37, 0.342, -0.27), 0.015, 0.085, M["steel"], "Y", 24, 0.002)
+    for idx, y in enumerate((0.31, 0.32, 0.33)):
+        torus(f"ignicao-sonda-lambda-filete-{idx}", (-1.37, y, -0.27), 0.0165, 0.0022, M["steel_dark"], "Y", 24, 6)
+    cyl("ignicao-sonda-lambda-sextavado", (-1.37, 0.345, -0.27), 0.024, 0.022, M["zinc"], "Y", 6, 0.002)
+    cyl("ignicao-sonda-lambda-ceramica", (-1.37, 0.405, -0.27), 0.016, 0.045, M["ceramic"], "Y", 24, 0.003)
+    torus("ignicao-sonda-lambda-anel-a", (-1.37, 0.39, -0.27), 0.0165, 0.0025, M["steel"], "Y", 24, 6)
+    torus("ignicao-sonda-lambda-anel-b", (-1.37, 0.42, -0.27), 0.0165, 0.0025, M["steel"], "Y", 24, 6)
+    box("ignicao-sonda-lambda-conector", (-1.37, 0.452, -0.27), (0.042, 0.022, 0.032), M["plastic_satin"], 0.005)
+    box("ignicao-sonda-lambda-conector-trava", (-1.37, 0.464, -0.251), (0.024, 0.010, 0.010), M["plastic_satin"], 0.002)
+    tube(
+        "ignicao-sonda-lambda-chicote",
+        [(-1.37, 0.463, -0.285), (-1.405, 0.49, -0.31), (-1.46, 0.51, -0.33), (-1.52, 0.50, -0.34)],
+        0.005,
+        M["cable_black"],
+    )
 
 
 # ---------------------------------------------------------------- FUEL TANK & LINES
 def build_fuel():
     set_group("fuel")
-    # tank body with rounded corners (black anti-noise coating)
+    # ------------------------------------------------------------ tanque de combustível
     box("tanque-combustivel", (0.98, 0.245, 0.0), (0.54, 0.20, 0.94), M["tank"], 0.065)
-    # stamped bottom ribs (visible from below)
+    box("tanque-etiqueta", (0.708, 0.26, 0.24), (0.003, 0.055, 0.11), M["label_white"], 0.001)
     for z in (-0.31, -0.15, 0.15, 0.31):
         box("tanque-ressalto-long", (0.98, 0.143, z), (0.42, 0.008, 0.026), M["tank_rib"], 0.006)
     for x in (0.84, 0.98, 1.12):
         box("tanque-ressalto-transv", (x, 0.143, 0.0), (0.028, 0.008, 0.72), M["tank_rib"], 0.006)
-    # central oval stamping like the reference underbody photo
     for r in (0.13, 0.19):
         obj = torus("tanque-oval", (0.98, 0.141, 0.0), r, 0.008, M["tank_rib"], "Y", 48, 8)
         obj.scale = (1.0, 0.3, 1.45)
@@ -440,31 +463,111 @@ def build_fuel():
         obj.select_set(True)
         bpy.ops.object.transform_apply(location=False, rotation=False, scale=True)
     cyl("tanque-boss", (0.98, 0.142, 0.0), 0.065, 0.014, M["tank_rib"], "Y", 36, 0.004)
-    # tank straps
     for x in (0.82, 1.14):
         box("tanque-cinta", (x, 0.248, 0.0), (0.035, 0.222, 0.965), M["steel"], 0.006)
         box("tanque-cinta-fundo", (x, 0.136, 0.0), (0.038, 0.012, 0.94), M["steel"], 0.004)
         for side in (-1, 1):
             box("tanque-cinta-orelha", (x, 0.335, side * 0.465), (0.05, 0.035, 0.055), M["steel_dark"], 0.006)
             bolt("tanque-cinta-parafuso", (x, 0.36, side * 0.465), 0.006, 0.018, M["zinc"], "Y")
-    # filler neck and hose to right rear body
-    tube("tanque-pescoco", [(1.22, 0.30, -0.42), (1.32, 0.40, -0.58), (1.24, 0.56, -0.74), (1.08, 0.70, -0.79)], 0.024, M["rubber"])
+    tube(
+        "tanque-pescoco",
+        [(1.22, 0.30, -0.42), (1.32, 0.40, -0.58), (1.24, 0.56, -0.74), (1.08, 0.70, -0.79)],
+        0.024,
+        M["rubber"],
+    )
     torus("tanque-pescoco-abracadeira", (1.265, 0.47, -0.67), 0.031, 0.006, M["steel"], "X", 24, 8)
     cyl("tanque-bocal", (1.05, 0.72, -0.795), 0.045, 0.055, M["steel"], "X", 32, 0.004)
     cyl("tanque-tampa", (1.02, 0.72, -0.795), 0.052, 0.02, M["plastic"], "X", 32, 0.003)
-    # fuel lines along floor tunnel
-    tube("combustivel-linha-alimentacao", [(0.72, 0.24, -0.18), (0.35, 0.16, -0.22), (-0.4, 0.16, -0.23), (-0.95, 0.19, -0.22), (-1.15, 0.30, -0.18)], 0.0075, M["line"])
-    tube("combustivel-linha-retorno", [(0.72, 0.22, -0.13), (0.25, 0.155, -0.17), (-0.5, 0.155, -0.18), (-0.95, 0.185, -0.17), (-1.14, 0.29, -0.14)], 0.006, M["line_steel"])
-    tube("combustivel-linha-evap", [(0.75, 0.27, -0.42), (0.4, 0.17, -0.31), (-0.3, 0.165, -0.3), (-0.95, 0.20, -0.25)], 0.0045, M["plastic"])
+
+    # ------------------------------------------------------------ bomba de combustível (módulo no tanque)
+    cyl("combustivel-bomba-corpo", (0.98, 0.265, 0.02), 0.052, 0.16, M["alu"], "Y", 36, 0.012)
+    for idx, y in enumerate((0.205, 0.245, 0.285, 0.325)):
+        torus(f"combustivel-bomba-ressalto-{idx}", (0.98, y, 0.02), 0.052, 0.0045, M["steel_dark"], "Y", 32, 8)
+    cyl("combustivel-bomba-filtro", (0.98, 0.19, 0.02), 0.044, 0.026, M["label_white"], "Y", 28, 0.008)
+    cyl("combustivel-bomba-base", (0.98, 0.345, 0.02), 0.056, 0.018, M["plastic_satin"], "Y", 32, 0.004)
+    torus("combustivel-bomba-trava", (0.98, 0.357, 0.02), 0.061, 0.005, M["steel"], "Y", 36, 8)
+    cyl("combustivel-bomba-flange", (0.98, 0.356, 0.02), 0.065, 0.012, M["plastic"], "Y", 32, 0.004)
+    bolt_circle("combustivel-bomba-flange-parafuso", (0.98, 0.364, 0.02), 0.052, 6, 0.004, 0.01, "Y", M["zinc"])
+    cyl("combustivel-bomba-saida", (0.98, 0.374, 0.055), 0.009, 0.026, M["steel"], "Y", 16, 0.002)
+    cyl("combustivel-bomba-retorno", (0.98, 0.374, -0.02), 0.008, 0.026, M["steel"], "Y", 16, 0.002)
+    box("combustivel-bomba-conector", (0.98, 0.371, 0.095), (0.028, 0.018, 0.022), M["plastic_satin"], 0.004)
+    tube(
+        "combustivel-bomba-chicote",
+        [(0.98, 0.374, 0.095), (1.02, 0.39, 0.10), (1.05, 0.41, 0.08)],
+        0.004,
+        M["cable_black"],
+    )
+
+    # ------------------------------------------------------------ linhas de combustível
+    tube(
+        "combustivel-linha-alimentacao",
+        [(0.72, 0.24, -0.18), (0.35, 0.16, -0.22), (-0.4, 0.16, -0.23), (-0.95, 0.19, -0.22), (-1.15, 0.30, -0.18)],
+        0.0095,
+        M["line"],
+    )
+    tube(
+        "combustivel-linha-retorno",
+        [(0.72, 0.22, -0.13), (0.25, 0.155, -0.17), (-0.5, 0.155, -0.18), (-0.95, 0.185, -0.17), (-1.14, 0.29, -0.14)],
+        0.008,
+        M["line_steel"],
+    )
+    tube(
+        "combustivel-linha-evap",
+        [(0.75, 0.27, -0.42), (0.4, 0.17, -0.31), (-0.3, 0.165, -0.3), (-0.95, 0.20, -0.25)],
+        0.006,
+        M["plastic_gray"],
+    )
     for x, z in ((0.45, -0.21), (0.0, -0.21), (-0.55, -0.21), (-1.0, -0.2)):
-        box("combustivel-clipe", (x, 0.155, z), (0.025, 0.018, 0.075), M["plastic"], 0.004)
-    # inline fuel filter
+        box("combustivel-clipe", (x, 0.155, z), (0.032, 0.022, 0.095), M["zinc"], 0.005)
+    cyl("combustivel-linha-conector-motor", (-1.16, 0.305, -0.18), 0.016, 0.036, M["zinc"], "X", 16, 0.003)
+    cyl("combustivel-linha-conector-retorno", (-1.155, 0.295, -0.14), 0.014, 0.036, M["zinc"], "X", 16, 0.003)
+    cyl("combustivel-linha-conector-tanque", (0.735, 0.185, -0.20), 0.015, 0.034, M["zinc"], "X", 16, 0.003)
+
+    # ------------------------------------------------------------ filtro de combustível
     cyl("combustivel-filtro", (0.56, 0.19, -0.27), 0.029, 0.105, M["alu_light"], "X", 32, 0.004)
+    for idx, x in enumerate((0.506, 0.614)):
+        cyl(f"combustivel-filtro-tampa-{idx}", (x, 0.19, -0.27), 0.031, 0.014, M["steel"], "X", 28, 0.003)
+        cyl(
+            f"combustivel-filtro-bocal-{idx}",
+            (x + (-0.014 if idx == 0 else 0.014), 0.19, -0.27),
+            0.014,
+            0.022,
+            M["steel_dark"],
+            "X",
+            20,
+            0.002,
+        )
+    tube("combustivel-filtro-mangueira-a", [(0.49, 0.19, -0.27), (0.455, 0.19, -0.27), (0.42, 0.19, -0.265)], 0.008, M["rubber"])
+    tube("combustivel-filtro-mangueira-b", [(0.64, 0.19, -0.27), (0.675, 0.188, -0.275), (0.71, 0.19, -0.285)], 0.008, M["rubber"])
+    for idx, x in enumerate((0.466, 0.654)):
+        torus(f"combustivel-filtro-abracadeira-{idx}", (x, 0.19, -0.27), 0.016, 0.003, M["zinc"], "X", 20, 6)
     torus("combustivel-filtro-cinta", (0.56, 0.19, -0.27), 0.031, 0.004, M["steel"], "X", 24, 6)
     box("combustivel-filtro-suporte", (0.56, 0.225, -0.27), (0.055, 0.045, 0.012), M["steel_dark"], 0.004)
-    # tank sender / top module cap
-    cyl("tanque-boia-flange", (0.98, 0.355, 0.02), 0.065, 0.012, M["plastic"], "Y", 32, 0.004)
-    bolt_circle("tanque-boia-parafusos", (0.98, 0.365, 0.02), 0.05, 6, 0.004, 0.01, "Y")
+
+    # ------------------------------------------------------------ canister de carvão ativado
+    cyl("combustivel-canister-corpo", (-0.86, 0.64, 0.44), 0.06, 0.15, M["plastic_satin"], "Y", 32, 0.012)
+    for idx, y in enumerate((0.585, 0.615, 0.645, 0.675, 0.705)):
+        torus(f"combustivel-canister-nervura-{idx}", (-0.86, y, 0.44), 0.06, 0.004, M["plastic"], "Y", 30, 8)
+    cyl("combustivel-canister-topo", (-0.86, 0.72, 0.44), 0.052, 0.02, M["plastic"], "Y", 32, 0.006)
+    cyl("combustivel-canister-fundo", (-0.86, 0.56, 0.44), 0.052, 0.02, M["plastic"], "Y", 32, 0.006)
+    cyl("combustivel-canister-bocal-purga", (-0.825, 0.735, 0.445), 0.011, 0.03, M["steel"], "Y", 16, 0.002)
+    cyl("combustivel-canister-bocal-tanque", (-0.90, 0.735, 0.43), 0.011, 0.03, M["steel"], "Y", 16, 0.002)
+    tube(
+        "combustivel-canister-mangueira-purga",
+        [(-0.825, 0.748, 0.445), (-0.78, 0.77, 0.42), (-0.73, 0.79, 0.38)],
+        0.006,
+        M["rubber"],
+    )
+    tube(
+        "combustivel-canister-mangueira-tanque",
+        [(-0.90, 0.748, 0.43), (-0.95, 0.74, 0.42), (-1.0, 0.68, 0.41), (-1.04, 0.63, 0.40)],
+        0.006,
+        M["rubber"],
+    )
+    box("combustivel-canister-etiqueta", (-0.86, 0.68, 0.501), (0.06, 0.04, 0.002), M["label_white"], 0.001)
+    box("combustivel-canister-suporte", (-0.86, 0.64, 0.50), (0.10, 0.035, 0.012), M["steel_dark"], 0.004)
+    for dx in (-0.035, 0.035):
+        bolt("combustivel-canister-parafuso", (-0.86 + dx, 0.64, 0.50), 0.005, 0.02, M["zinc"], "Z")
 
 
 # ---------------------------------------------------------------- TRANSMISSION
@@ -1071,7 +1174,7 @@ def build_lubrication():
 # ---------------------------------------------------------------- IGNITION / ELECTRICAL
 def build_ignition():
     set_group("ignition")
-    # battery: case, lid, terminals, clamps, hold-down and cables
+    # ------------------------------------------------------------ bateria (fica em system.ignition.rest)
     box("ignicao-bateria-bandeja", (-1.42, 0.60, -0.54), (0.27, 0.028, 0.20), M["steel_dark"], 0.008)
     box("ignicao-bateria-caixa", (-1.42, 0.705, -0.54), (0.235, 0.18, 0.17), M["battery"], 0.018)
     box("ignicao-bateria-tampa", (-1.42, 0.801, -0.54), (0.225, 0.018, 0.16), M["plastic_satin"], 0.007)
@@ -1089,10 +1192,17 @@ def build_ignition():
     box("ignicao-bateria-fixador", (-1.42, 0.82, -0.65), (0.21, 0.015, 0.025), M["steel"], 0.003)
     for z in (-0.645, -0.51):
         bolt("ignicao-bateria-fixador-parafuso", (-1.42, 0.83, z), 0.005, 0.02, M["zinc"], "Y")
-    # ignition coil
+
+    # ------------------------------------------------------------ bobina de ignição
     cyl("ignicao-bobina", (-0.82, 0.88, -0.42), 0.044, 0.14, M["plastic_satin"], "Y", 32, 0.008)
+    torus("ignicao-bobina-cinta", (-0.82, 0.855, -0.42), 0.045, 0.004, M["steel"], "Y", 32, 6)
     cyl("ignicao-bobina-topo", (-0.82, 0.955, -0.42), 0.032, 0.035, M["ceramic"], "Y", 24, 0.005)
+    torus("ignicao-bobina-topo-aba", (-0.82, 0.94, -0.42), 0.033, 0.004, M["steel"], "Y", 24, 6)
     cyl("ignicao-bobina-conector", (-0.82, 0.975, -0.42), 0.013, 0.022, M["copper"], "Y", 20, 0.003)
+    box("ignicao-bobina-conector-baixa", (-0.872, 0.885, -0.42), (0.022, 0.03, 0.028), M["plastic_satin"], 0.004)
+    for idx, y in enumerate((0.892, 0.878)):
+        cyl(f"ignicao-bobina-conector-pino-{idx}", (-0.886, y, -0.42), 0.004, 0.015, M["copper"], "X", 12, 0.001)
+    box("ignicao-bobina-etiqueta", (-0.82, 0.87, -0.376), (0.046, 0.03, 0.003), M["label_white"], 0.001)
     box("ignicao-bobina-suporte", (-0.82, 0.805, -0.42), (0.065, 0.085, 0.028), M["steel_dark"], 0.005)
     bolt("ignicao-bobina-parafuso", (-0.82, 0.80, -0.405), 0.0055, 0.022, M["zinc"], "Y")
     tube(
@@ -1101,13 +1211,22 @@ def build_ignition():
         0.005,
         M["cable_red"],
     )
-    # distributor with cap, vacuum advance and spark plug wires
+    cyl("ignicao-cabo-bobina-bota-bobina", (-0.825, 0.978, -0.418), 0.009, 0.024, M["rubber"], "Y", 16, 0.002)
+    cyl("ignicao-cabo-bobina-bota-distribuidor", (-1.016, 0.982, -0.182), 0.008, 0.024, M["rubber"], "Y", 16, 0.002)
+
+    # ------------------------------------------------------------ distribuidor eletrônico
     cyl("ignicao-distribuidor-corpo", (-1.02, 0.885, -0.18), 0.056, 0.085, M["alu"], "Y", 36, 0.007)
     cyl("ignicao-distribuidor-tampa", (-1.02, 0.95, -0.18), 0.062, 0.042, M["plastic_satin"], "Y", 36, 0.006)
     torus("ignicao-distribuidor-aba", (-1.02, 0.93, -0.18), 0.061, 0.004, M["steel"], "Y", 32, 6)
+    torus("ignicao-distribuidor-tampa-aba", (-1.02, 0.958, -0.18), 0.052, 0.003, M["steel"], "Y", 32, 6)
     cyl("ignicao-distribuidor-vacuo", (-0.945, 0.88, -0.12), 0.028, 0.075, M["alu"], "X", 24, 0.004)
     box("ignicao-distribuidor-pressilha", (-1.02, 0.835, -0.18), (0.055, 0.012, 0.075), M["steel_dark"], 0.003)
     bolt("ignicao-distribuidor-parafuso", (-0.965, 0.845, -0.18), 0.0045, 0.018, M["zinc"], "Y")
+    for idx, z in enumerate((-0.236, -0.124)):
+        box(f"ignicao-distribuidor-presilha-{idx}", (-1.075, 0.945, z), (0.022, 0.026, 0.012), M["steel"], 0.003)
+    box("ignicao-distribuidor-conector", (-1.088, 0.868, -0.18), (0.022, 0.03, 0.03), M["plastic_satin"], 0.004)
+    for idx, z in enumerate((-0.188, -0.172)):
+        cyl(f"ignicao-distribuidor-conector-pino-{idx}", (-1.102, 0.868, z), 0.003, 0.014, M["copper"], "X", 10, 0.0008)
     plug_positions = [
         (-1.17, 0.985, 0.05),
         (-1.05, 0.99, 0.10),
@@ -1118,20 +1237,141 @@ def build_ignition():
         angle = index * math.pi / 2 + 0.4
         tower = (-1.02 + math.cos(angle) * 0.043, 0.965, -0.18 + math.sin(angle) * 0.043)
         cyl(f"ignicao-distribuidor-torre-{index}", tower, 0.009, 0.03, M["ceramic"], "Y", 16, 0.002)
+        # cabo de vela com botas de borracha nas duas pontas
         tube(
             f"ignicao-cabo-vela-{index}",
             [
                 tower,
                 (tower[0] - 0.04, 1.03, tower[2] + 0.07),
-                (plug[0], plug[1] + 0.12, plug[2] + 0.09),
-                plug,
+                (plug[0], plug[1] + 0.15, plug[2] + 0.08),
+                (plug[0], plug[1] + 0.08, plug[2] + 0.02),
+                (plug[0], plug[1] + 0.058, plug[2]),
             ],
             0.0048,
             M["cable_red"],
         )
-        cyl(f"ignicao-vela-{index}", plug, 0.012, 0.05, M["ceramic"], "Y", 16, 0.002)
-        cyl(f"ignicao-vela-terminal-{index}", (plug[0], plug[1] + 0.035, plug[2]), 0.008, 0.022, M["steel"], "Y", 16, 0.002)
-    # small fuse/relay box near firewall with lid screws and harness
+        cyl(f"ignicao-cabo-vela-bota-torre-{index}", tower, 0.0075, 0.024, M["rubber"], "Y", 16, 0.002)
+        cyl(
+            f"ignicao-cabo-vela-bota-vela-{index}",
+            (plug[0], plug[1] + 0.058, plug[2]),
+            0.008,
+            0.026,
+            M["rubber"],
+            "Y",
+            16,
+            0.003,
+        )
+        # vela detalhada: terminal, cerâmica com anéis, sextavado, rosca e eletrodos
+        cyl(f"ignicao-vela-{index}-terminal", (plug[0], plug[1] + 0.052, plug[2]), 0.0055, 0.016, M["zinc"], "Y", 16, 0.001)
+        cyl(f"ignicao-vela-{index}-ceramica", (plug[0], plug[1] + 0.018, plug[2]), 0.009, 0.054, M["ceramic"], "Y", 24, 0.002)
+        for rib, y in enumerate((0.035, 0.027, 0.019)):
+            torus(f"ignicao-vela-{index}-isolante-{rib}", (plug[0], plug[1] + y, plug[2]), 0.0098, 0.0018, M["ceramic"], "Y", 20, 6)
+        cyl(f"ignicao-vela-{index}-sextavado", (plug[0], plug[1] - 0.016, plug[2]), 0.014, 0.014, M["steel"], "Y", 6, 0.002)
+        cyl(f"ignicao-vela-{index}-rosca", (plug[0], plug[1] - 0.036, plug[2]), 0.010, 0.028, M["steel_dark"], "Y", 20, 0.002)
+        for t in range(3):
+            torus(
+                f"ignicao-vela-{index}-rosca-filete-{t}",
+                (plug[0], plug[1] - 0.026 - t * 0.009, plug[2]),
+                0.0105,
+                0.0014,
+                M["steel"],
+                "Y",
+                20,
+                6,
+            )
+        cyl(f"ignicao-vela-{index}-eletrodo", (plug[0], plug[1] - 0.056, plug[2]), 0.0028, 0.014, M["steel"], "Y", 12, 0.0005)
+        box(
+            f"ignicao-vela-{index}-eletrodo-massa",
+            (plug[0] + 0.006, plug[1] - 0.06, plug[2]),
+            (0.01, 0.004, 0.004),
+            M["steel"],
+            0.001,
+        )
+
+    # ------------------------------------------------------------ central EEC-IV
+    box("ignicao-central-carcaca", (-0.56, 0.56, -0.32), (0.18, 0.085, 0.06), M["alu"], 0.008)
+    box("ignicao-central-tampa", (-0.56, 0.605, -0.32), (0.172, 0.018, 0.052), M["alu_light"], 0.005)
+    for idx, x in enumerate((-0.62, -0.59, -0.56, -0.53, -0.50)):
+        box(f"ignicao-central-nervura-{idx}", (x, 0.617, -0.32), (0.012, 0.012, 0.052), M["alu"], 0.003)
+    box("ignicao-central-conector-a", (-0.61, 0.555, -0.28), (0.07, 0.036, 0.03), M["plastic_satin"], 0.006)
+    box("ignicao-central-conector-b", (-0.51, 0.555, -0.28), (0.055, 0.03, 0.026), M["plastic"], 0.005)
+    for idx in range(5):
+        box(
+            f"ignicao-central-pino-a-{idx}",
+            (-0.64 + idx * 0.014, 0.555, -0.264),
+            (0.006, 0.012, 0.004),
+            M["copper"],
+            0.001,
+        )
+    for idx in range(3):
+        box(
+            f"ignicao-central-pino-b-{idx}",
+            (-0.53 + idx * 0.014, 0.553, -0.266),
+            (0.006, 0.012, 0.004),
+            M["copper"],
+            0.001,
+        )
+    tube(
+        "ignicao-central-chicote-a",
+        [(-0.61, 0.54, -0.272), (-0.62, 0.50, -0.29), (-0.66, 0.47, -0.34), (-0.72, 0.45, -0.38)],
+        0.008,
+        M["cable_black"],
+    )
+    tube(
+        "ignicao-central-chicote-b",
+        [(-0.51, 0.54, -0.272), (-0.50, 0.50, -0.29), (-0.47, 0.46, -0.33), (-0.42, 0.43, -0.36)],
+        0.007,
+        M["cable_black"],
+    )
+    for idx, x in enumerate((-0.65, -0.47)):
+        box(f"ignicao-central-aba-{idx}", (x, 0.555, -0.348), (0.032, 0.04, 0.012), M["steel_dark"], 0.003)
+        bolt(f"ignicao-central-parafuso-{idx}", (x, 0.56, -0.352), 0.0045, 0.018, M["zinc"], "Z")
+
+    # ------------------------------------------------------------ sensor MAP
+    box("ignicao-map-corpo", (-0.84, 0.67, 0.08), (0.06, 0.045, 0.032), M["plastic_gray"], 0.008)
+    box("ignicao-map-tampa", (-0.84, 0.693, 0.08), (0.055, 0.008, 0.028), M["plastic_satin"], 0.003)
+    box("ignicao-map-etiqueta", (-0.84, 0.698, 0.08), (0.034, 0.002, 0.015), M["label_white"], 0.0005)
+    box("ignicao-map-aba", (-0.88, 0.675, 0.08), (0.024, 0.02, 0.02), M["steel"], 0.003)
+    bolt("ignicao-map-parafuso", (-0.885, 0.675, 0.08), 0.004, 0.016, M["zinc"], "Y")
+    cyl("ignicao-map-bocal-vacuo", (-0.835, 0.655, 0.104), 0.007, 0.022, M["plastic_satin"], "Z", 16, 0.002)
+    tube(
+        "ignicao-map-mangueira",
+        [(-0.835, 0.655, 0.115), (-0.84, 0.64, 0.14), (-0.85, 0.62, 0.17)],
+        0.005,
+        M["rubber"],
+    )
+    box("ignicao-map-conector", (-0.815, 0.675, 0.062), (0.02, 0.022, 0.026), M["plastic_satin"], 0.004)
+    for idx, z in enumerate((0.055, 0.062, 0.069)):
+        cyl(f"ignicao-map-pino-{idx}", (-0.80, 0.675, z), 0.0025, 0.012, M["copper"], "X", 8, 0.0005)
+    tube(
+        "ignicao-map-chicote",
+        [(-0.80, 0.675, 0.062), (-0.78, 0.685, 0.068), (-0.76, 0.69, 0.085), (-0.74, 0.685, 0.11)],
+        0.0045,
+        M["cable_black"],
+    )
+
+    # ------------------------------------------------------------ relé EEC-IV
+    box("ignicao-rele-corpo", (-0.59, 0.735, -0.45), (0.042, 0.044, 0.036), M["plastic_gray"], 0.008)
+    box("ignicao-rele-tampa", (-0.59, 0.761, -0.45), (0.038, 0.008, 0.032), M["plastic_satin"], 0.003)
+    box("ignicao-rele-base", (-0.59, 0.708, -0.45), (0.048, 0.01, 0.042), M["plastic_satin"], 0.004)
+    for idx, dx in enumerate((-0.014, 0.0, 0.014)):
+        box(f"ignicao-rele-terminal-{idx}", (-0.59 + dx, 0.69, -0.45), (0.006, 0.026, 0.004), M["zinc"], 0.001)
+    box("ignicao-rele-aba", (-0.628, 0.742, -0.45), (0.026, 0.018, 0.022), M["steel_dark"], 0.003)
+    bolt("ignicao-rele-parafuso", (-0.633, 0.742, -0.45), 0.004, 0.016, M["zinc"], "Y")
+    tube(
+        "ignicao-rele-chicote-a",
+        [(-0.57, 0.707, -0.455), (-0.555, 0.685, -0.465), (-0.54, 0.665, -0.48)],
+        0.005,
+        M["cable_black"],
+    )
+    tube(
+        "ignicao-rele-chicote-b",
+        [(-0.57, 0.707, -0.44), (-0.55, 0.68, -0.44), (-0.53, 0.66, -0.435)],
+        0.0045,
+        M["cable_red"],
+    )
+
+    # ------------------------------------------------------------ caixa de fusíveis e terra (ficam em rest)
     box("ignicao-caixa-fusiveis", (-0.72, 0.79, -0.52), (0.13, 0.085, 0.11), M["plastic_satin"], 0.014)
     box("ignicao-caixa-fusiveis-tampa", (-0.72, 0.838, -0.52), (0.125, 0.012, 0.105), M["plastic"], 0.008)
     for x in (-0.762, -0.678):
@@ -1143,7 +1383,6 @@ def build_ignition():
         0.011,
         M["cable_black"],
     )
-    # ground strap engine-to-body
     box("ignicao-malha-terra", (-0.92, 0.72, -0.3), (0.014, 0.018, 0.19), M["steel_dark"], 0.002)
     for z in (-0.39, -0.21):
         bolt("ignicao-malha-terra-parafuso", (-0.92, 0.72, z), 0.0045, 0.018, M["zinc"], "Z")
@@ -1228,6 +1467,33 @@ PART_PREFIXES: dict[str, list[tuple[str, tuple[str, ...]]]] = {
             "part.lubrication.oil-pressure-switch",
             ("lubrificacao-sensor-",),
         ),
+    ],
+    "ignition": [
+        ("part.ignition.control-unit", ("ignicao-central-",)),
+        ("part.ignition.distributor", ("ignicao-distribuidor-",)),
+        ("part.ignition.coil", ("ignicao-bobina",)),
+        (
+            "part.ignition.spark-plug-wires",
+            ("ignicao-cabo-vela-", "ignicao-cabo-bobina"),
+        ),
+        ("part.ignition.spark-plug", ("ignicao-vela-",)),
+        ("part.ignition.lambda-sensor", ("ignicao-sonda-lambda-",)),
+        ("part.ignition.map-sensor", ("ignicao-map-",)),
+        ("part.ignition.eec-relay", ("ignicao-rele-",)),
+    ],
+    "fuel": [
+        ("part.fuel-exhaust.fuel-pump", ("combustivel-bomba-",)),
+        ("part.fuel-exhaust.tank", ("tanque-",)),
+        ("part.fuel-exhaust.fuel-filter", ("combustivel-filtro",)),
+        ("part.fuel-exhaust.canister", ("combustivel-canister-",)),
+        (
+            "part.fuel-exhaust.fuel-lines",
+            ("combustivel-linha-", "combustivel-clipe"),
+        ),
+    ],
+    "exhaust": [
+        ("part.fuel-exhaust.catalyst", ("catalisador-",)),
+        ("part.ignition.lambda-sensor", ("ignicao-sonda-lambda-",)),
     ],
 }
 
