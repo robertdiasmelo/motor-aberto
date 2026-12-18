@@ -15,42 +15,48 @@
 
 **Revisor:** (nome/registro) **Data:** dd/mm/aaaa **Evidências:** (links/arquivos)
 
-## 2. Peças (30 do catálogo)
+## 2. Peças (36 do catálogo)
 
 Para cada peça marcar: **OEM** confere com catálogo/peça física; **Local** confere na unidade; **Função** descrita corretamente; **Evidência** registrada (foto sem identificadores, medição ou diagrama autoral).
 
-| #   | Peça (`partId`)                                                                                                       | OEM | Local | Função | Evidência | Revisor / data |
-| --- | --------------------------------------------------------------------------------------------------------------------- | --- | ----- | ------ | --------- | -------------- |
-| 1   | Bloco do motor (`part.engine.block`) — OEM ref.: 027 103 011 12                                                       | [ ] | [ ]   | [ ]    | [ ]       |                |
-| 2   | Cárter (`part.engine.crankcase`) — OEM ref.: 048 103 601 1                                                            | [ ] | [ ]   | [ ]    | [ ]       |                |
-| 3   | Bujão do cárter (`part.engine.crankcase-plug`) — OEM ref.: N 908 560 01                                               | [ ] | [ ]   | [ ]    | [ ]       |                |
-| 4   | Junta do cárter (`part.engine.crankcase-gasket`) — OEM ref.: 026 103 609 2, 041 103 609                               | [ ] | [ ]   | [ ]    | [ ]       |                |
-| 5   | Cabeçote (`part.engine.cylinder-head`) — OEM ref.: 026 103 351 10                                                     | [ ] | [ ]   | [ ]    | [ ]       |                |
-| 6   | Junta do cabeçote (`part.engine.head-gasket`) — OEM ref.: 050 103 383 A, 026 103 383 3                                | [ ] | [ ]   | [ ]    | [ ]       |                |
-| 7   | Parafusos do cabeçote (`part.engine.head-bolts`) — OEM ref.: 049 103 385 A, 049 103 385 3                             | [ ] | [ ]   | [ ]    | [ ]       |                |
-| 8   | Tampa de válvulas (`part.engine.valve-cover`) — OEM ref.: 026 103 469 26                                              | [ ] | [ ]   | [ ]    | [ ]       |                |
-| 9   | Junta da tampa de válvulas (`part.engine.valve-cover-gasket`) — OEM ref.: 026 103 483 1, 026 103 483 2                | [ ] | [ ]   | [ ]    | [ ]       |                |
-| 10  | Comando de válvulas (`part.engine.camshaft`) — OEM ref.: 026 109 101 12                                               | [ ] | [ ]   | [ ]    | [ ]       |                |
-| 11  | Válvulas (`part.engine.valves`) — OEM ref.: 035 109 601 G, 026 109 611 A                                              | [ ] | [ ]   | [ ]    | [ ]       |                |
-| 12  | Correia dentada (`part.engine.timing-belt`) — OEM ref.: 026 109 119 C, 056 109 119 A                                  | [ ] | [ ]   | [ ]    | [ ]       |                |
-| 13  | Tensor da correia dentada (`part.engine.timing-tensioner`) — OEM ref.: 026 109 243 E                                  | [ ] | [ ]   | [ ]    | [ ]       |                |
-| 14  | Virabrequim (`part.engine.crankshaft`) — OEM ref.: 026 105 101 3                                                      | [ ] | [ ]   | [ ]    | [ ]       |                |
-| 15  | Pistão (`part.engine.piston`) — OEM ref.: 026 107 103 12                                                              | [ ] | [ ]   | [ ]    | [ ]       |                |
-| 16  | Biela (`part.engine.connecting-rod`) — OEM ref.: 026 105 401 B                                                        | [ ] | [ ]   | [ ]    | [ ]       |                |
-| 17  | Bomba de óleo (`part.engine.oil-pump`) — OEM ref.: 026 115 105 A                                                      | [ ] | [ ]   | [ ]    | [ ]       |                |
-| 18  | Filtro de óleo (`part.engine.oil-filter`) — OEM ref.: 026 115 561 3                                                   | [ ] | [ ]   | [ ]    | [ ]       |                |
-| 19  | Vareta de óleo (`part.engine.dipstick`) — OEM ref.: 026 115 611 4                                                     | [ ] | [ ]   | [ ]    | [ ]       |                |
-| 20  | Bomba d'água (`part.engine.water-pump`) — OEM ref.: 026 121 035, 026 121 005 Q                                        | [ ] | [ ]   | [ ]    | [ ]       |                |
-| 21  | Coletor de admissão (`part.engine.intake-manifold`) — OEM ref.: 026 129 711 16                                        | [ ] | [ ]   | [ ]    | [ ]       |                |
-| 22  | Corpo de borboleta (monoponto) (`part.engine.throttle-body`) — OEM ref.: 026 133 063 43, 026 198 065 2, 026 133 065 5 | [ ] | [ ]   | [ ]    | [ ]       |                |
-| 23  | Coletor de escape (`part.engine.exhaust-manifold`) — OEM ref.: 026 129 587 13, 026 129 587 16                         | [ ] | [ ]   | [ ]    | [ ]       |                |
-| 24  | Coxim do motor (`part.engine.engine-mount`) — OEM ref.: 377 199 381 E, 377 199 382 E                                  | [ ] | [ ]   | [ ]    | [ ]       |                |
-| 25  | Volante do motor (`part.engine.flywheel`) — OEM ref.: 026 105 269 E                                                   | [ ] | [ ]   | [ ]    | [ ]       |                |
-| 26  | Radiador (`part.cooling.radiator`) — sem OEM no catálogo; conferir no veículo                                         | [ ] | [ ]   | [ ]    | [ ]       |                |
-| 27  | Eletroventilador (`part.cooling.radiator-fan`) — conferir interruptor térmico                                         | [ ] | [ ]   | [ ]    | [ ]       |                |
-| 28  | Termostato (`part.cooling.thermostat`) — OEM ref.: 056 121 113 D, anel 026 121 119                                    | [ ] | [ ]   | [ ]    | [ ]       |                |
-| 29  | Mangueiras do radiador (`part.cooling.radiator-hoses`) — sem OEM; conferir estado                                     | [ ] | [ ]   | [ ]    | [ ]       |                |
-| 30  | Reservatório de expansão (`part.cooling.coolant-reservoir`) — sem OEM; conferir nível                                 | [ ] | [ ]   | [ ]    | [ ]       |                |
+| #   | Peça (`partId`)                                                                                                            | OEM | Local | Função | Evidência | Revisor / data |
+| --- | -------------------------------------------------------------------------------------------------------------------------- | --- | ----- | ------ | --------- | -------------- |
+| 1   | Bloco do motor (`part.engine.block`) — OEM ref.: 027 103 011 12                                                            | [ ] | [ ]   | [ ]    | [ ]       |                |
+| 2   | Cárter (`part.engine.crankcase`) — OEM ref.: 048 103 601 1                                                                 | [ ] | [ ]   | [ ]    | [ ]       |                |
+| 3   | Bujão do cárter (`part.engine.crankcase-plug`) — OEM ref.: N 908 560 01                                                    | [ ] | [ ]   | [ ]    | [ ]       |                |
+| 4   | Junta do cárter (`part.engine.crankcase-gasket`) — OEM ref.: 026 103 609 2, 041 103 609                                    | [ ] | [ ]   | [ ]    | [ ]       |                |
+| 5   | Cabeçote (`part.engine.cylinder-head`) — OEM ref.: 026 103 351 10                                                          | [ ] | [ ]   | [ ]    | [ ]       |                |
+| 6   | Junta do cabeçote (`part.engine.head-gasket`) — OEM ref.: 050 103 383 A, 026 103 383 3                                     | [ ] | [ ]   | [ ]    | [ ]       |                |
+| 7   | Parafusos do cabeçote (`part.engine.head-bolts`) — OEM ref.: 049 103 385 A, 049 103 385 3                                  | [ ] | [ ]   | [ ]    | [ ]       |                |
+| 8   | Tampa de válvulas (`part.engine.valve-cover`) — OEM ref.: 026 103 469 26                                                   | [ ] | [ ]   | [ ]    | [ ]       |                |
+| 9   | Junta da tampa de válvulas (`part.engine.valve-cover-gasket`) — OEM ref.: 026 103 483 1, 026 103 483 2                     | [ ] | [ ]   | [ ]    | [ ]       |                |
+| 10  | Comando de válvulas (`part.engine.camshaft`) — OEM ref.: 026 109 101 12                                                    | [ ] | [ ]   | [ ]    | [ ]       |                |
+| 11  | Válvulas (`part.engine.valves`) — OEM ref.: 035 109 601 G, 026 109 611 A                                                   | [ ] | [ ]   | [ ]    | [ ]       |                |
+| 12  | Correia dentada (`part.engine.timing-belt`) — OEM ref.: 026 109 119 C, 056 109 119 A                                       | [ ] | [ ]   | [ ]    | [ ]       |                |
+| 13  | Tensor da correia dentada (`part.engine.timing-tensioner`) — OEM ref.: 026 109 243 E                                       | [ ] | [ ]   | [ ]    | [ ]       |                |
+| 14  | Virabrequim (`part.engine.crankshaft`) — OEM ref.: 026 105 101 3                                                           | [ ] | [ ]   | [ ]    | [ ]       |                |
+| 15  | Pistão (`part.engine.piston`) — OEM ref.: 026 107 103 12                                                                   | [ ] | [ ]   | [ ]    | [ ]       |                |
+| 16  | Biela (`part.engine.connecting-rod`) — OEM ref.: 026 105 401 B                                                             | [ ] | [ ]   | [ ]    | [ ]       |                |
+| 17  | Bomba de óleo (`part.engine.oil-pump`) — OEM ref.: 026 115 105 A                                                           | [ ] | [ ]   | [ ]    | [ ]       |                |
+| 18  | Filtro de óleo (`part.engine.oil-filter`) — OEM ref.: 026 115 561 3                                                        | [ ] | [ ]   | [ ]    | [ ]       |                |
+| 19  | Vareta de óleo (`part.engine.dipstick`) — OEM ref.: 026 115 611 4                                                          | [ ] | [ ]   | [ ]    | [ ]       |                |
+| 20  | Bomba d'água (`part.engine.water-pump`) — OEM ref.: 026 121 035, 026 121 005 Q                                             | [ ] | [ ]   | [ ]    | [ ]       |                |
+| 21  | Coletor de admissão (`part.engine.intake-manifold`) — OEM ref.: 026 129 711 16                                             | [ ] | [ ]   | [ ]    | [ ]       |                |
+| 22  | Corpo de borboleta (monoponto) (`part.engine.throttle-body`) — OEM ref.: 026 133 063 43, 026 198 065 2, 026 133 065 5      | [ ] | [ ]   | [ ]    | [ ]       |                |
+| 23  | Coletor de escape (`part.engine.exhaust-manifold`) — OEM ref.: 026 129 587 13, 026 129 587 16                              | [ ] | [ ]   | [ ]    | [ ]       |                |
+| 24  | Coxim do motor (`part.engine.engine-mount`) — OEM ref.: 377 199 381 E, 377 199 382 E                                       | [ ] | [ ]   | [ ]    | [ ]       |                |
+| 25  | Volante do motor (`part.engine.flywheel`) — OEM ref.: 026 105 269 E                                                        | [ ] | [ ]   | [ ]    | [ ]       |                |
+| 26  | Radiador (`part.cooling.radiator`) — sem OEM no catálogo; conferir no veículo                                              | [ ] | [ ]   | [ ]    | [ ]       |                |
+| 27  | Eletroventilador (`part.cooling.radiator-fan`) — conferir interruptor térmico                                              | [ ] | [ ]   | [ ]    | [ ]       |                |
+| 28  | Termostato (`part.cooling.thermostat`) — OEM ref.: 056 121 113 D, anel 026 121 119                                         | [ ] | [ ]   | [ ]    | [ ]       |                |
+| 29  | Mangueiras do radiador (`part.cooling.radiator-hoses`) — sem OEM; conferir estado                                          | [ ] | [ ]   | [ ]    | [ ]       |                |
+| 30  | Reservatório de expansão (`part.cooling.coolant-reservoir`) — sem OEM; conferir nível                                      | [ ] | [ ]   | [ ]    | [ ]       |                |
+| 31  | Central EEC-IV (`part.ignition.control-unit`) — OEM ref.: 377 906 021 BE, relé 325 911 261 4                               | [ ] | [ ]   | [ ]    | [ ]       |                |
+| 32  | Distribuidor eletrônico (`part.ignition.distributor`) — OEM ref.: 026 905 215 32, tampa 026 905 207 2, rotor 026 905 225 1 | [ ] | [ ]   | [ ]    | [ ]       |                |
+| 33  | Bobina de ignição (`part.ignition.coil`) — OEM ref.: 547 905 105 B                                                         | [ ] | [ ]   | [ ]    | [ ]       |                |
+| 34  | Velas de ignição (`part.ignition.spark-plug`) — OEM ref.: 026 905 999 18 (x4), torque 25 Nm                                | [ ] | [ ]   | [ ]    | [ ]       |                |
+| 35  | Cabos de vela (`part.ignition.spark-plug-wires`) — OEM ref.: 027 905 431 4 / 433 4 / 435 4 / 437 4                         | [ ] | [ ]   | [ ]    | [ ]       |                |
+| 36  | Sonda lambda (`part.ignition.lambda-sensor`) — OEM ref.: 026 906 265 4                                                     | [ ] | [ ]   | [ ]    | [ ]       |                |
 
 ## 3. Procedimentos (3)
 

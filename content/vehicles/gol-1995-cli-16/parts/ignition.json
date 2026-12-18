@@ -1,0 +1,195 @@
+[
+  {
+    "id": "part.ignition.control-unit",
+    "systemId": "ignition",
+    "assemblyId": "asm.ignition.electronic",
+    "name": "Central EEC-IV (injeção e ignição)",
+    "slug": "central-eec-iv",
+    "aliases": ["central eletrônica", "módulo EEC-IV", "ECU", "central CFI"],
+    "function": "Recebe sensores de rotação, pressão e oxigênio e comanda a injeção monoponto e a faísca do motor AP-1600.",
+    "location": "No habitáculo, na região do painel/lado do passageiro (conferir a fixação na unidade).",
+    "material": "Caixa metálica/plástica com eletrônica embarcada",
+    "oemNumbers": ["377 906 021 BE", "325 911 261 4"],
+    "serviceNotes": [
+      "O catálogo 2008 descreve 377 906 021 BE como UNIDADE D/ COMANDO EEC-IV (cancelada) e 325 911 261 4 como relé EEC-IV CFI.",
+      "Falhas de marcha lenta e consumo pedem conferir sincronismo, entradas falsas de ar, corpo de borboleta e sensor de pressão antes de condenar a central.",
+      "A central é um item eletrônico: evite descarga eletrostática ao manusear conectores."
+    ],
+    "tools": ["multímetro", "chave de fenda"],
+    "warnings": [
+      "Desconecte a bateria antes de mexer nos conectores da central.",
+      "Não aplique tensão direta nos pinos; isso danifica a eletrônica."
+    ],
+    "difficulty": 3,
+    "sources": [
+      "catalogo-pecas-gol-saveiro-2008",
+      "manual-reparacion-gol-g2",
+      "manual-haynes-golf-jetta-mk2"
+    ],
+    "review": {
+      "status": "reviewed",
+      "notes": "Conferido contra catálogo 2008 e manuais em 18/12/2026; posição exata no veículo a confirmar."
+    },
+    "confidence": "medium",
+    "tags": ["ignição", "injeção", "eletrônica", "EEC-IV"],
+    "kind": "controller"
+  },
+  {
+    "id": "part.ignition.distributor",
+    "systemId": "ignition",
+    "assemblyId": "asm.ignition.electronic",
+    "name": "Distribuidor eletrônico",
+    "slug": "distribuidor-eletronico",
+    "aliases": ["distribuidor Bosch", "distribuidor de ignição", "distributor"],
+    "function": "Distribui a alta tensão para as velas na ordem 1-3-4-2 e informa a rotação do motor à central.",
+    "location": "Traseira do cabeçote, acionado pelo comando.",
+    "material": "Corpo metálico/plástico com rotor, tampa e módulo eletrônico",
+    "oemNumbers": ["026 905 215 32", "026 905 207 2", "026 905 225 1"],
+    "serviceNotes": [
+      "Distribuidor Bosch 026 905 215 32 (catálogo 2008).",
+      "Tampa do distribuidor 026 905 207 2 / 027 905 207 A e rotor 026 905 225 1.",
+      "Módulo de ignição TFI/Dignition 377 907 401 (cancelado no catálogo 2008).",
+      "Ordem de ignição: 1-3-4-2 (manual de reparação Gol G2 p. 15; Haynes 2C•1)."
+    ],
+    "tools": ["chave de fenda", "chave 10 mm", "multímetro"],
+    "warnings": ["Não gire o motor pelo distribuidor; use apenas a polia do virabrequim."],
+    "difficulty": 3,
+    "sources": [
+      "catalogo-pecas-gol-saveiro-2008",
+      "manual-reparacion-gol-g2",
+      "manual-haynes-golf-jetta-mk2"
+    ],
+    "review": {
+      "status": "reviewed",
+      "notes": "Conferido contra catálogo e manuais em 18/12/2026; conferência física pendente."
+    },
+    "confidence": "medium",
+    "tags": ["ignição", "distribuidor", "sincronismo"],
+    "kind": "electrical"
+  },
+  {
+    "id": "part.ignition.coil",
+    "systemId": "ignition",
+    "assemblyId": "asm.ignition.electronic",
+    "name": "Bobina de ignição",
+    "slug": "bobina-de-ignicao",
+    "aliases": ["bobina", "ignition coil"],
+    "function": "Eleva a tensão da bateria para gerar a faísca nas velas.",
+    "location": "Junto ao distribuidor/região traseira do cabeçote (conferir na unidade).",
+    "material": "Enrolamentos de cobre em carcaça isolante",
+    "oemNumbers": ["547 905 105 B"],
+    "serviceNotes": [
+      "Catálogo 2008 lista a bobina 547 905 105 B.",
+      "Antes de trocar, confira alimentação e terra no conector e o estado dos cabos de vela."
+    ],
+    "tools": ["multímetro", "chave de fenda"],
+    "warnings": ["Alta tensão no secundário: não segure os cabos com o motor funcionando."],
+    "difficulty": 2,
+    "sources": ["catalogo-pecas-gol-saveiro-2008", "manual-reparacion-gol-g2"],
+    "review": {
+      "status": "reviewed",
+      "notes": "Conferido contra catálogo em 18/12/2026; conferência física pendente."
+    },
+    "confidence": "medium",
+    "tags": ["ignição", "bobina", "elétrica"],
+    "kind": "electrical"
+  },
+  {
+    "id": "part.ignition.spark-plug",
+    "systemId": "ignition",
+    "assemblyId": "asm.ignition.secondary",
+    "name": "Velas de ignição",
+    "slug": "velas-de-ignicao",
+    "aliases": ["vela", "velas NGK", "spark plug"],
+    "function": "Produzem a centelha que inflama a mistura ar-combustível no cilindro.",
+    "location": "Rosqueadas no cabeçote, uma por cilindro, sob a tampa de válvulas.",
+    "material": "Cerâmica isolante, eletrodos metálicos e rosca M14×1,25",
+    "oemNumbers": ["026 905 999 18"],
+    "serviceNotes": [
+      "Torque de instalação: 25 Nm, rosca M14×1,25 (manual AP 1800 p. 100 e tabela de torques AP).",
+      "Catálogo 2008 lista as velas NGK 026 905 999 18 (x4).",
+      "Ordem de ignição para identificação dos cilindros: 1-3-4-2. Não reutilize velas com eletrodo desgastado ou cerâmica trincada."
+    ],
+    "tools": ["chave de vela 16 mm ou equivalente", "torquímetro", "extensão"],
+    "warnings": [
+      "Motor quente pode queimar; espere esfriar.",
+      "Não aperte além de 25 Nm: a rosca no cabeçote de alumínio pode espanar."
+    ],
+    "difficulty": 1,
+    "sources": [
+      "catalogo-pecas-gol-saveiro-2008",
+      "manual-ap1800-vw-ford",
+      "manual-reparacion-gol-g2",
+      "manual-haynes-golf-jetta-mk2"
+    ],
+    "review": {
+      "status": "reviewed",
+      "notes": "Conferido contra manual e catálogo em 18/12/2026; conferência física pendente."
+    },
+    "confidence": "high",
+    "tags": ["ignição", "vela", "manutenção"],
+    "kind": "electrical"
+  },
+  {
+    "id": "part.ignition.spark-plug-wires",
+    "systemId": "ignition",
+    "assemblyId": "asm.ignition.secondary",
+    "name": "Cabos de vela",
+    "slug": "cabos-de-vela",
+    "aliases": ["jogo de cabos de vela", "cabos de ignição", "spark plug wires"],
+    "function": "Conduzem a alta tensão do distribuidor até cada vela na ordem correta.",
+    "location": "Entre a tampa do distribuidor e as quatro velas no cabeçote.",
+    "material": "Condutor de carbono/ferrite com isolamento de silicone",
+    "oemNumbers": ["027 905 431 4", "027 905 433 4", "027 905 435 4", "027 905 437 4"],
+    "serviceNotes": [
+      "Catálogo 2008 lista os cabos 027 905 431 4 / 433 4 / 435 4 / 437 4.",
+      "Inspecione terminais oxidados, isolamento ressecado e roteamento longe de peças quentes; mantenha a ordem 1-3-4-2."
+    ],
+    "tools": ["chave de fenda", "multímetro"],
+    "warnings": ["Alta tensão: desligue o motor antes de manusear os cabos."],
+    "difficulty": 1,
+    "sources": ["catalogo-pecas-gol-saveiro-2008", "manual-reparacion-gol-g2"],
+    "review": {
+      "status": "reviewed",
+      "notes": "Conferido contra catálogo em 18/12/2026; conferência física pendente."
+    },
+    "confidence": "medium",
+    "tags": ["ignição", "cabos", "elétrica"],
+    "kind": "electrical"
+  },
+  {
+    "id": "part.ignition.lambda-sensor",
+    "systemId": "ignition",
+    "assemblyId": "asm.ignition.electronic",
+    "name": "Sonda lambda",
+    "slug": "sonda-lambda",
+    "aliases": ["sensor de oxigênio", "sonda de oxigênio", "O2 sensor"],
+    "function": "Mede o oxigênio nos gases de escape para a central EEC-IV corrigir a mistura ar-combustível.",
+    "location": "Rosqueada no coletor de escape, antes do catalisador.",
+    "material": "Corpo metálico com elemento cerâmico e chicote",
+    "oemNumbers": ["026 906 265 4"],
+    "serviceNotes": [
+      "Catálogo 2008 lista a sonda lambda 026 906 265 4.",
+      "A sonda trabalha quente; espere o sistema de escape esfriar antes de removê-la.",
+      "Use ferramenta específica de soquete para sonda, evitando torcer o chicote."
+    ],
+    "tools": ["soquete para sonda lambda", "chave 22 mm", "multímetro"],
+    "warnings": [
+      "Coletor de escape quente pode causar queimaduras graves.",
+      "Não use produto de limpeza agressivo no elemento cerâmico."
+    ],
+    "difficulty": 2,
+    "sources": [
+      "catalogo-pecas-gol-saveiro-2008",
+      "manual-reparacion-gol-g2",
+      "manual-haynes-golf-jetta-mk2"
+    ],
+    "review": {
+      "status": "reviewed",
+      "notes": "Conferido contra catálogo e documento do veículo em 18/12/2026; conferência física pendente."
+    },
+    "confidence": "medium",
+    "tags": ["injeção", "escape", "sensor", "emissões"],
+    "kind": "sensor"
+  }
+]

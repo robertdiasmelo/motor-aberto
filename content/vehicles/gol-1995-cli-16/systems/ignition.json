@@ -1,0 +1,129 @@
+{
+  "id": "ignition",
+  "vehicleId": "gol-1995-cli-16",
+  "name": "Ignição e injeção CFI",
+  "slug": "ignicao-e-injecao-cfi",
+  "description": "Ignição eletrônica e injeção monoponto CFI/TBI do AP-1600: central EEC-IV, distribuidor, bobina, velas, cabos e sonda lambda.",
+  "order": 3,
+  "assemblies": [
+    {
+      "id": "asm.ignition.system",
+      "name": "Sistema de ignição e injeção",
+      "slug": "sistema-de-ignicao-e-injecao",
+      "description": "Conjunto elétrico que comanda faísca e mistura no motor AP-1600.",
+      "order": 1
+    },
+    {
+      "id": "asm.ignition.electronic",
+      "parentId": "asm.ignition.system",
+      "name": "Central, distribuidor e bobina",
+      "slug": "central-distribuidor-e-bobina",
+      "description": "Gerencia a faísca e a injeção monoponto, com sensor de oxigênio no escape.",
+      "order": 1
+    },
+    {
+      "id": "asm.ignition.secondary",
+      "parentId": "asm.ignition.system",
+      "name": "Velas e cabos de vela",
+      "slug": "velas-e-cabos-de-vela",
+      "description": "Leva a alta tensão do distribuidor às velas na ordem de ignição.",
+      "order": 2
+    }
+  ],
+  "occurrences": [
+    {
+      "id": "occ.ignition.control-unit",
+      "assemblyId": "asm.ignition.electronic",
+      "partId": "part.ignition.control-unit",
+      "quantity": 1
+    },
+    {
+      "id": "occ.ignition.distributor",
+      "assemblyId": "asm.ignition.electronic",
+      "partId": "part.ignition.distributor",
+      "quantity": 1
+    },
+    {
+      "id": "occ.ignition.coil",
+      "assemblyId": "asm.ignition.electronic",
+      "partId": "part.ignition.coil",
+      "quantity": 1
+    },
+    {
+      "id": "occ.ignition.lambda-sensor",
+      "assemblyId": "asm.ignition.electronic",
+      "partId": "part.ignition.lambda-sensor",
+      "quantity": 1
+    },
+    {
+      "id": "occ.ignition.spark-plug",
+      "assemblyId": "asm.ignition.secondary",
+      "partId": "part.ignition.spark-plug",
+      "quantity": 4
+    },
+    {
+      "id": "occ.ignition.spark-plug-wires",
+      "assemblyId": "asm.ignition.secondary",
+      "partId": "part.ignition.spark-plug-wires",
+      "quantity": 1
+    }
+  ],
+  "relations": [
+    {
+      "id": "rel.ignition.control-unit.throttle",
+      "type": "connectsElectrical",
+      "from": "occ.ignition.control-unit",
+      "to": ["occ.engine.throttle-body"],
+      "description": "A central EEC-IV comanda o corpo de borboleta monoponto CFI."
+    },
+    {
+      "id": "rel.ignition.control-unit.distributor",
+      "type": "connectsElectrical",
+      "from": "occ.ignition.control-unit",
+      "to": ["occ.ignition.distributor"],
+      "description": "A central recebe o sinal de rotação e comanda o módulo de ignição no distribuidor."
+    },
+    {
+      "id": "rel.ignition.control-unit.coil",
+      "type": "connectsElectrical",
+      "from": "occ.ignition.control-unit",
+      "to": ["occ.ignition.coil"],
+      "description": "A central controla a carga da bobina de ignição."
+    },
+    {
+      "id": "rel.ignition.control-unit.lambda",
+      "type": "connectsElectrical",
+      "from": "occ.ignition.control-unit",
+      "to": ["occ.ignition.lambda-sensor"],
+      "description": "A central usa o sinal da sonda lambda para corrigir a mistura."
+    },
+    {
+      "id": "rel.ignition.coil.distributor",
+      "type": "connectsElectrical",
+      "from": "occ.ignition.coil",
+      "to": ["occ.ignition.distributor"],
+      "description": "A alta tensão da bobina segue para a tampa e o rotor do distribuidor."
+    },
+    {
+      "id": "rel.ignition.wires.distributor",
+      "type": "connectsElectrical",
+      "from": "occ.ignition.spark-plug-wires",
+      "to": ["occ.ignition.distributor", "occ.ignition.spark-plug"],
+      "description": "Os cabos levam a centelha do distribuidor às quatro velas na ordem 1-3-4-2."
+    },
+    {
+      "id": "rel.ignition.spark-plug.head",
+      "type": "fastens",
+      "from": "occ.ignition.spark-plug",
+      "to": ["occ.engine.cylinder-head"],
+      "description": "As velas rosqueiam no cabeçote (M14×1,25) com torque de 25 Nm."
+    },
+    {
+      "id": "rel.ignition.lambda.exhaust",
+      "type": "matesWith",
+      "from": "occ.ignition.lambda-sensor",
+      "to": ["occ.engine.exhaust-manifold"],
+      "description": "A sonda lambda fica roscada no coletor de escape para medir o oxigênio dos gases."
+    }
+  ]
+}

@@ -96,7 +96,7 @@ test.describe("sobre, privacidade e créditos", () => {
 
   test("registra erro local e monta relato por e-mail sem envio automático", async ({ page }) => {
     await page.goto("/");
-    await expect(page.getByTestId("part-card")).toHaveCount(30);
+    await expect(page.getByTestId("part-card")).toHaveCount(36);
 
     await page.evaluate(() => {
       window.dispatchEvent(
