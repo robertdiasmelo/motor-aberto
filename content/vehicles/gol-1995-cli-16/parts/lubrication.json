@@ -1,0 +1,36 @@
+[
+  {
+    "id": "part.lubrication.oil-pressure-switch",
+    "systemId": "lubrication",
+    "assemblyId": "asm.lubrication.system",
+    "name": "Interruptor de pressão de óleo",
+    "slug": "interruptor-de-pressao-de-oleo",
+    "aliases": ["cebolinha de óleo", "sensor de pressão de óleo", "oil pressure switch"],
+    "function": "Aciona a luz de pressão de óleo no painel quando a pressão do sistema cai abaixo do mínimo seguro.",
+    "location": "Rosqueado no bloco do motor, ligado ao chicote do painel.",
+    "material": "Latão e plástico",
+    "serviceNotes": [
+      "Pressão mínima de óleo: 2,0 bar a 2000 rpm e 80 °C (Haynes 2C•4; especificações AP).",
+      "Óleo recomendado nas fontes: 15W-40 semissintético/mineral ou 20W-50 mineral API SL ou superior; 3,0 L sem filtro / 3,5 L com filtro.",
+      "Bomba de óleo, filtro, vareta e cárter estão no catálogo do motor (part.engine.*)."
+    ],
+    "tools": ["multímetro", "chave de fenda", "chave de soquete"],
+    "warnings": [
+      "Não ignore a luz de óleo acesa: desligue o motor e verifique o nível antes de continuar."
+    ],
+    "difficulty": 2,
+    "sources": [
+      "manual-ap1800-vw-ford",
+      "manual-haynes-golf-jetta-mk2",
+      "manual-reparacion-gol-g2",
+      "manualdooleo-gol"
+    ],
+    "review": {
+      "status": "reviewed",
+      "notes": "Conferido contra fontes em 18/12/2026; conferência física pendente."
+    },
+    "confidence": "medium",
+    "tags": ["lubrificação", "sensor", "pressão"],
+    "kind": "sensor"
+  }
+]

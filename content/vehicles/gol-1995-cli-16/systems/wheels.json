@@ -1,0 +1,61 @@
+{
+  "id": "wheels",
+  "vehicleId": "gol-1995-cli-16",
+  "name": "Rodas e pneus",
+  "slug": "rodas-e-pneus",
+  "description": "Rodas 13\" 4×100, pneus 175/70 R13 e fixação por quatro porcas por roda.",
+  "order": 6,
+  "assemblies": [
+    {
+      "id": "asm.wheels.system",
+      "name": "Rodas e pneus",
+      "slug": "rodas-e-pneus",
+      "description": "Conjunto de rodas, pneus e fixação.",
+      "order": 1
+    },
+    {
+      "id": "asm.wheels.set",
+      "parentId": "asm.wheels.system",
+      "name": "Conjunto roda/pneu",
+      "slug": "conjunto-roda-pneu",
+      "description": "Pneu, roda e porcas por canto.",
+      "order": 1
+    }
+  ],
+  "occurrences": [
+    {
+      "id": "occ.wheels.tire",
+      "assemblyId": "asm.wheels.set",
+      "partId": "part.wheels.tire",
+      "quantity": 4
+    },
+    {
+      "id": "occ.wheels.rim",
+      "assemblyId": "asm.wheels.set",
+      "partId": "part.wheels.rim",
+      "quantity": 4
+    },
+    {
+      "id": "occ.wheels.wheel-nut",
+      "assemblyId": "asm.wheels.set",
+      "partId": "part.wheels.wheel-nut",
+      "quantity": 16
+    }
+  ],
+  "relations": [
+    {
+      "id": "rel.wheels.tire.mates",
+      "type": "matesWith",
+      "from": "occ.wheels.tire",
+      "to": ["occ.wheels.rim"],
+      "description": "O pneu assenta no aro da roda e é vedado pelo talão."
+    },
+    {
+      "id": "rel.wheels.nuts.fastens",
+      "type": "fastens",
+      "from": "occ.wheels.wheel-nut",
+      "to": ["occ.wheels.rim"],
+      "description": "Quatro porcas fixam cada roda ao cubo (furação 4×100)."
+    }
+  ]
+}

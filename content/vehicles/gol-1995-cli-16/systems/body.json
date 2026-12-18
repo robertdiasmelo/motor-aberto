@@ -1,0 +1,56 @@
+{
+  "id": "body",
+  "vehicleId": "gol-1995-cli-16",
+  "name": "Carroceria e chassi",
+  "slug": "carroceria-e-chassi",
+  "description": "Carroceria hatch 2 portas e acabamentos externos do Gol G2.",
+  "order": 9,
+  "assemblies": [
+    {
+      "id": "asm.body.system",
+      "name": "Carroceria e chassi",
+      "slug": "carroceria-e-chassi",
+      "description": "Estrutura e acabamentos externos.",
+      "order": 1
+    },
+    {
+      "id": "asm.body.shell",
+      "parentId": "asm.body.system",
+      "name": "Carroceria",
+      "slug": "carroceria",
+      "description": "Monobloco hatch 2 portas.",
+      "order": 1
+    },
+    {
+      "id": "asm.body.trim",
+      "parentId": "asm.body.system",
+      "name": "Para-choques e acabamento",
+      "slug": "para-choques-e-acabamento",
+      "description": "Para-choques dianteiro e traseiro.",
+      "order": 2
+    }
+  ],
+  "occurrences": [
+    {
+      "id": "occ.body.shell",
+      "assemblyId": "asm.body.shell",
+      "partId": "part.body.shell",
+      "quantity": 1
+    },
+    {
+      "id": "occ.body.bumpers",
+      "assemblyId": "asm.body.trim",
+      "partId": "part.body.bumpers",
+      "quantity": 2
+    }
+  ],
+  "relations": [
+    {
+      "id": "rel.body.bumpers.shell",
+      "type": "matesWith",
+      "from": "occ.body.bumpers",
+      "to": ["occ.body.shell"],
+      "description": "Os para-choques são fixados às extremidades da carroceria."
+    }
+  ]
+}

@@ -1,0 +1,117 @@
+[
+  {
+    "id": "part.suspension.front-strut",
+    "systemId": "suspension",
+    "assemblyId": "asm.suspension.front",
+    "name": "Amortecedor dianteiro (McPherson)",
+    "slug": "amortecedor-dianteiro-mcpherson",
+    "aliases": ["amortecedor dianteiro", "torre McPherson", "strut"],
+    "function": "Controla a oscilação da mola e mantém o pneu dianteiro em contato com o solo.",
+    "location": "Torres dianteiras, acima das rodas dianteiras.",
+    "material": "Aço e gás pressurizado",
+    "serviceNotes": [
+      "Suspensão dianteira independente tipo McPherson (ficha pública do Gol CLi 1.6 1995).",
+      "Após troca de amortecedor ou mola, conferir alinhamento e cambagem.",
+      "Torques e medida do amortecedor não consolidados nas fontes: conferir no manual da unidade."
+    ],
+    "tools": ["macaco e cavalete", "chave de mola", "torquímetro"],
+    "warnings": [
+      "Mola comprimida armazena energia: use compressor de mola adequado e afaste-se da trajetória."
+    ],
+    "difficulty": 4,
+    "sources": [
+      "ficha-carrosnaweb",
+      "ficha-fichacompleta",
+      "manual-reparacion-gol-g2",
+      "catalogo-pecas-gol-saveiro-2008"
+    ],
+    "review": {
+      "status": "reviewed",
+      "notes": "Conferido contra fontes em 18/12/2026; conferência física pendente."
+    },
+    "confidence": "medium",
+    "tags": ["suspensão", "amortecedor", "dianteira"],
+    "kind": "actuator"
+  },
+  {
+    "id": "part.suspension.front-spring",
+    "systemId": "suspension",
+    "assemblyId": "asm.suspension.front",
+    "name": "Mola helicoidal dianteira",
+    "slug": "mola-helicoidal-dianteira",
+    "aliases": ["mola dianteira", "mola McPherson"],
+    "function": "Sustenta o peso da dianteira e trabalha junto com o amortecedor McPherson.",
+    "location": "Ao redor do amortecedor dianteiro, entre o prato da mola e a torre.",
+    "material": "Aço mola",
+    "serviceNotes": [
+      "Suspensão dianteira McPherson com mola helicoidal (ficha do Gol CLi 1.6 1995).",
+      "Troque molas em pares no mesmo eixo e confira a altura do carro após a montagem.",
+      "Medida livre e taxa não consolidadas nas fontes: conferir no manual da unidade."
+    ],
+    "tools": ["macaco e cavalete", "compressor de mola", "torquímetro"],
+    "warnings": ["Nunca solte a mola sem compressor adequado: risco de acidente grave."],
+    "difficulty": 4,
+    "sources": ["ficha-carrosnaweb", "manual-reparacion-gol-g2", "catalogo-pecas-gol-saveiro-2008"],
+    "review": {
+      "status": "reviewed",
+      "notes": "Conferido contra fontes em 18/12/2026; conferência física pendente."
+    },
+    "confidence": "medium",
+    "tags": ["suspensão", "mola", "dianteira"],
+    "kind": "spring"
+  },
+  {
+    "id": "part.suspension.rear-beam",
+    "systemId": "suspension",
+    "assemblyId": "asm.suspension.rear",
+    "name": "Eixo de torção traseiro",
+    "slug": "eixo-de-torcao-traseiro",
+    "aliases": ["eixo traseiro", "eixo de torção", "torsion beam"],
+    "function": "Estrutura da suspensão traseira que une as rodas e trabalha como barra estabilizadora.",
+    "location": "Sob a traseira do carro, entre as rodas traseiras.",
+    "material": "Aço",
+    "serviceNotes": [
+      "Suspensão traseira por eixo de torção (ficha pública do Gol CLi 1.6 1995).",
+      "Buchas, amortecedores e pontos de solda devem ser inspecionados periodicamente.",
+      "Peça estrutural: empenamento ou solda exigem oficina especializada."
+    ],
+    "tools": ["macaco e cavalete", "chave de impacto"],
+    "warnings": ["Sustente o veículo em cavaletes antes de trabalhar sob o eixo."],
+    "difficulty": 4,
+    "sources": ["ficha-carrosnaweb", "ficha-fichacompleta", "manual-reparacion-gol-g2"],
+    "review": {
+      "status": "reviewed",
+      "notes": "Conferido contra fontes em 18/12/2026; conferência física pendente."
+    },
+    "confidence": "medium",
+    "tags": ["suspensão", "traseira", "estrutura"],
+    "kind": "structural"
+  },
+  {
+    "id": "part.suspension.rear-shock",
+    "systemId": "suspension",
+    "assemblyId": "asm.suspension.rear",
+    "name": "Amortecedor traseiro",
+    "slug": "amortecedor-traseiro",
+    "aliases": ["amortecedor traseiro", "rear shock"],
+    "function": "Controla a oscilação da suspensão traseira junto com o eixo de torção e as molas.",
+    "location": "Traseira, entre a carroceria e o eixo de torção.",
+    "material": "Aço e gás pressurizado",
+    "serviceNotes": [
+      "A suspensão traseira do Gol G2 usa eixo de torção com amortecedores e molas.",
+      "Troque amortecedores em pares no mesmo eixo e verifique vazamentos e buchas.",
+      "Torques de fixação não consolidados nas fontes: conferir no manual da unidade."
+    ],
+    "tools": ["macaco e cavalete", "torquímetro"],
+    "warnings": ["Não reutilize parafusos danificados; sustente a traseira com cavaletes."],
+    "difficulty": 2,
+    "sources": ["ficha-carrosnaweb", "manual-reparacion-gol-g2", "catalogo-pecas-gol-saveiro-2008"],
+    "review": {
+      "status": "reviewed",
+      "notes": "Conferido contra fontes em 18/12/2026; conferência física pendente."
+    },
+    "confidence": "medium",
+    "tags": ["suspensão", "amortecedor", "traseira"],
+    "kind": "actuator"
+  }
+]

@@ -1,0 +1,124 @@
+[
+  {
+    "id": "part.brakes.front-disc",
+    "systemId": "brakes",
+    "assemblyId": "asm.brakes.front",
+    "name": "Disco de freio dianteiro",
+    "slug": "disco-de-freio-dianteiro",
+    "aliases": ["disco dianteiro", "freio a disco", "brake disc"],
+    "function": "Superfície giratória onde as pastilhas atritam para reduzir a velocidade do carro.",
+    "location": "Nas rodas dianteiras, dentro da pinça de freio.",
+    "material": "Ferro fundido",
+    "serviceNotes": [
+      "Freios dianteiros a disco sólido (ficha pública do Gol CLi 1.6 1995).",
+      "Fluido de freio DOT 4, capacidade 0,34 L (manual de reparação Gol G2 p. 13–14).",
+      "Espessura mínima e torque não consolidados nas fontes: conferir no manual da unidade."
+    ],
+    "tools": ["macaco e cavalete", "chave de roda", "paquímetro"],
+    "warnings": [
+      "Após qualquer serviço de freio, bombeie o pedal e confira o nível do fluido antes de sair."
+    ],
+    "difficulty": 3,
+    "sources": [
+      "ficha-carrosnaweb",
+      "ficha-fichacompleta",
+      "manual-reparacion-gol-g2",
+      "manual-haynes-golf-jetta-mk2"
+    ],
+    "review": {
+      "status": "reviewed",
+      "notes": "Conferido contra fontes em 18/12/2026; conferência física pendente."
+    },
+    "confidence": "medium",
+    "tags": ["freios", "disco", "dianteira"],
+    "kind": "rotating"
+  },
+  {
+    "id": "part.brakes.front-pad",
+    "systemId": "brakes",
+    "assemblyId": "asm.brakes.front",
+    "name": "Pastilha de freio dianteira",
+    "slug": "pastilha-de-freio-dianteira",
+    "aliases": ["pastilhas dianteiras", "jogo de pastilhas", "brake pad"],
+    "function": "Elemento de atrito que pressiona o disco dianteiro para frear o veículo.",
+    "location": "Na pinça de freio sobre o disco dianteiro.",
+    "material": "Compósito de fricção",
+    "serviceNotes": [
+      "Freios dianteiros a disco sólido no Gol CLi 1.6 1995.",
+      "Troque as pastilhas em pares no mesmo eixo e verifique riscos ou empenamento do disco.",
+      "Folga e espessura mínima não consolidadas nas fontes: conferir no manual da unidade."
+    ],
+    "tools": ["chave de roda", "alicate de pistão", "torquímetro", "limpa-freio"],
+    "warnings": ["Evite inalar poeira de pastilha; use máscara e limpe com pano úmido."],
+    "difficulty": 2,
+    "sources": ["ficha-carrosnaweb", "manual-reparacion-gol-g2", "manual-haynes-golf-jetta-mk2"],
+    "review": {
+      "status": "reviewed",
+      "notes": "Conferido contra fontes em 18/12/2026; conferência física pendente."
+    },
+    "confidence": "medium",
+    "tags": ["freios", "pastilha", "dianteira"],
+    "kind": "other"
+  },
+  {
+    "id": "part.brakes.rear-drum",
+    "systemId": "brakes",
+    "assemblyId": "asm.brakes.rear",
+    "name": "Tambor de freio traseiro",
+    "slug": "tambor-de-freio-traseiro",
+    "aliases": ["tambor traseiro", "freio a tambor", "brake drum"],
+    "function": "Carcaça giratória onde as lonas atritam por dentro para frear as rodas traseiras.",
+    "location": "Nas rodas traseiras, por dentro da roda.",
+    "material": "Ferro fundido",
+    "serviceNotes": [
+      "Freios traseiros a tambor no Gol CLi 1.6 1995.",
+      "Fluido de freio DOT 4, capacidade 0,34 L (manual de reparação Gol G2 p. 13–14).",
+      "Diâmetro máximo e torque não consolidados nas fontes: conferir no manual da unidade."
+    ],
+    "tools": ["macaco e cavalete", "chave de roda", "martelo de nylon", "paquímetro"],
+    "warnings": [
+      "Não bata no tambor com marreta; use martelo de nylon e retire o excesso de pó com pano úmido."
+    ],
+    "difficulty": 3,
+    "sources": [
+      "ficha-carrosnaweb",
+      "ficha-fichacompleta",
+      "manual-reparacion-gol-g2",
+      "manual-haynes-golf-jetta-mk2"
+    ],
+    "review": {
+      "status": "reviewed",
+      "notes": "Conferido contra fontes em 18/12/2026; conferência física pendente."
+    },
+    "confidence": "medium",
+    "tags": ["freios", "tambor", "traseira"],
+    "kind": "rotating"
+  },
+  {
+    "id": "part.brakes.rear-shoe",
+    "systemId": "brakes",
+    "assemblyId": "asm.brakes.rear",
+    "name": "Lona de freio traseira",
+    "slug": "lona-de-freio-traseira",
+    "aliases": ["lonas traseiras", "sapata de freio", "brake shoe"],
+    "function": "Elemento de atrito interno que pressiona a parede do tambor traseiro para frear.",
+    "location": "Dentro do tambor de freio traseiro.",
+    "material": "Compósito de fricção",
+    "serviceNotes": [
+      "Freios traseiros a tambor no Gol CLi 1.6 1995.",
+      "Troque as lonas em pares no mesmo eixo e confira o funcionamento do sistema de ajuste automático.",
+      "Espessura mínima não consolidada nas fontes: conferir no manual da unidade."
+    ],
+    "tools": ["macaco e cavalete", "chave de roda", "alicate de bico", "limpa-freio"],
+    "warnings": ["Evite inalar poeira de lona; use máscara e pano úmido."],
+    "difficulty": 3,
+    "sources": ["ficha-carrosnaweb", "manual-reparacion-gol-g2", "manual-haynes-golf-jetta-mk2"],
+    "review": {
+      "status": "reviewed",
+      "notes": "Conferido contra fontes em 18/12/2026; conferência física pendente."
+    },
+    "confidence": "medium",
+    "tags": ["freios", "lona", "traseira"],
+    "kind": "other"
+  }
+]

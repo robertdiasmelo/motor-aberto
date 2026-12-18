@@ -1,0 +1,59 @@
+[
+  {
+    "id": "part.body.shell",
+    "systemId": "body",
+    "assemblyId": "asm.body.shell",
+    "name": "Carroceria hatch 2 portas",
+    "slug": "carroceria-hatch-2-portas",
+    "aliases": ["carroceria", "monobloco", "lataria"],
+    "function": "Estrutura que abriga passageiros, protege os ocupantes e sustenta motor, suspensão e acabamentos.",
+    "location": "Todo o veículo, apoiada sobre o assoalho e a plataforma.",
+    "material": "Aço",
+    "serviceNotes": [
+      "Carroceria hatch de 2 portas; dimensões públicas 3.807 × 1.647 × 1.411 mm e entre-eixos 2.468 mm (vehicle.json e fichas).",
+      "Proporções de referência do Gol G2: cintura dos vidros em ~0,93 m e base do teto em ~1,30 m.",
+      "Peça estrutural: reparos de chassi e solda exigem profissional habilitado."
+    ],
+    "tools": ["macaco e cavalete", "trena"],
+    "warnings": [
+      "Não apoie o macaco em pontos frágeis da lataria; use os pontos de elevação do manual."
+    ],
+    "difficulty": 5,
+    "sources": ["ficha-carrosnaweb", "ficha-fichacompleta", "manual-reparacion-gol-g2"],
+    "review": {
+      "status": "reviewed",
+      "notes": "Conferido contra fontes em 18/12/2026; conferência física pendente."
+    },
+    "confidence": "medium",
+    "tags": ["carroceria", "estrutura", "dimensões"],
+    "kind": "structural"
+  },
+  {
+    "id": "part.body.bumpers",
+    "systemId": "body",
+    "assemblyId": "asm.body.trim",
+    "name": "Para-choques dianteiro e traseiro",
+    "slug": "para-choques",
+    "aliases": ["para-choque dianteiro", "para-choque traseiro", "bumpers"],
+    "function": "Absorvem impactos leves e arrematam o acabamento frontal e traseiro.",
+    "location": "Extremidades dianteira e traseira do carro.",
+    "material": "Plástico",
+    "serviceNotes": [
+      "Nos Gol G2 2 portas os para-choques acompanham a cor da carroceria, com lábio inferior escuro.",
+      "Fixadores, grampos e torques não consolidados nas fontes: conferir no manual da unidade."
+    ],
+    "tools": ["chave de fenda", "soquete"],
+    "warnings": [
+      "Não reutilize grampos quebrados; confira as guias de encaixe antes de puxar o para-choque."
+    ],
+    "difficulty": 2,
+    "sources": ["manual-reparacion-gol-g2", "catalogo-pecas-gol-saveiro-2008"],
+    "review": {
+      "status": "reviewed",
+      "notes": "Conferido contra fontes em 18/12/2026; conferência física pendente."
+    },
+    "confidence": "low",
+    "tags": ["carroceria", "acabamento"],
+    "kind": "other"
+  }
+]

@@ -1,0 +1,82 @@
+{
+  "id": "suspension",
+  "vehicleId": "gol-1995-cli-16",
+  "name": "Suspensão e direção",
+  "slug": "suspensao-e-direcao",
+  "description": "Suspensão dianteira independente McPherson e eixo de torção traseiro.",
+  "order": 7,
+  "assemblies": [
+    {
+      "id": "asm.suspension.system",
+      "name": "Sistema de suspensão",
+      "slug": "sistema-de-suspensao",
+      "description": "Suspensão dianteira e traseira.",
+      "order": 1
+    },
+    {
+      "id": "asm.suspension.front",
+      "parentId": "asm.suspension.system",
+      "name": "Suspensão dianteira McPherson",
+      "slug": "suspensao-dianteira-mcpherson",
+      "description": "Amortecedor e mola helicoidal dianteiros.",
+      "order": 1
+    },
+    {
+      "id": "asm.suspension.rear",
+      "parentId": "asm.suspension.system",
+      "name": "Suspensão traseira (eixo de torção)",
+      "slug": "suspensao-traseira-eixo-de-torcao",
+      "description": "Eixo de torção e amortecedores traseiros.",
+      "order": 2
+    }
+  ],
+  "occurrences": [
+    {
+      "id": "occ.suspension.front-strut",
+      "assemblyId": "asm.suspension.front",
+      "partId": "part.suspension.front-strut",
+      "quantity": 1
+    },
+    {
+      "id": "occ.suspension.front-spring",
+      "assemblyId": "asm.suspension.front",
+      "partId": "part.suspension.front-spring",
+      "quantity": 1
+    },
+    {
+      "id": "occ.suspension.rear-beam",
+      "assemblyId": "asm.suspension.rear",
+      "partId": "part.suspension.rear-beam",
+      "quantity": 1
+    },
+    {
+      "id": "occ.suspension.rear-shock",
+      "assemblyId": "asm.suspension.rear",
+      "partId": "part.suspension.rear-shock",
+      "quantity": 1
+    }
+  ],
+  "relations": [
+    {
+      "id": "rel.suspension.spring.strut",
+      "type": "matesWith",
+      "from": "occ.suspension.front-spring",
+      "to": ["occ.suspension.front-strut"],
+      "description": "A mola helicoidal fica montada ao redor do amortecedor McPherson."
+    },
+    {
+      "id": "rel.suspension.strut.wheel",
+      "type": "matesWith",
+      "from": "occ.suspension.front-strut",
+      "to": ["occ.wheels.rim"],
+      "description": "O conjunto McPherson se liga à manga de eixo e à roda dianteira."
+    },
+    {
+      "id": "rel.suspension.shock.beam",
+      "type": "matesWith",
+      "from": "occ.suspension.rear-shock",
+      "to": ["occ.suspension.rear-beam"],
+      "description": "O amortecedor traseiro controla o movimento do eixo de torção."
+    }
+  ]
+}

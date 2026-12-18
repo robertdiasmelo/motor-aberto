@@ -1,0 +1,86 @@
+[
+  {
+    "id": "part.wheels.tire",
+    "systemId": "wheels",
+    "assemblyId": "asm.wheels.set",
+    "name": "Pneu 175/70 R13",
+    "slug": "pneu-175-70-r13",
+    "aliases": ["pneu", "pneus", "175/70 R13", "tire"],
+    "function": "Garante aderência, absorve pequenas irregularidades e suporta o peso do carro em contato com o solo.",
+    "location": "Nas quatro rodas e no estepe.",
+    "material": "Borracha",
+    "serviceNotes": [
+      "Medida 175/70 R13: largura 175 mm, aro 330,2 mm (13\") e diâmetro externo calculado de 575,2 mm (fichas e vehicle.json).",
+      "O estepe usa a mesma medida 175/70 R13 nas referências do veículo.",
+      "Calibre a pressão conforme a etiqueta do veículo/manual — valor não consolidado nas fontes."
+    ],
+    "tools": ["calibrador de pneus", "macaco", "chave de roda"],
+    "warnings": [
+      "Não use pneu com dano lateral ou desgaste irregular: risco de perda de controle."
+    ],
+    "difficulty": 1,
+    "sources": ["ficha-fichacompleta", "ficha-carrosnaweb", "manual-reparacion-gol-g2"],
+    "review": {
+      "status": "reviewed",
+      "notes": "Conferido contra fontes em 18/12/2026; conferência física pendente."
+    },
+    "confidence": "high",
+    "tags": ["pneus", "rodas", "segurança"],
+    "kind": "other"
+  },
+  {
+    "id": "part.wheels.rim",
+    "systemId": "wheels",
+    "assemblyId": "asm.wheels.set",
+    "name": "Roda de aço 13'' (4×100)",
+    "slug": "roda-de-aco-13",
+    "aliases": ["aro 13", "roda 13 polegadas", "calota", "rim"],
+    "function": "Suporta o pneu e transmite o torque da suspensão para a banda de rodagem.",
+    "location": "Nos quatro cantos do carro, fixada aos cubos de roda.",
+    "material": "Aço",
+    "serviceNotes": [
+      "Aro de 13 polegadas (330,2 mm), furação 4×100, cubo central 57,1 mm, rosca M12×1,5 e offset de referência ET38 (guia técnico de rodas Gol G2).",
+      "O modelo do carro usa rodas 13\" com calotas metálicas; conferir a furação na peça física."
+    ],
+    "tools": ["chave de roda", "macaco"],
+    "warnings": ["Sustente o veículo em local plano e com calço antes de tirar a roda."],
+    "difficulty": 1,
+    "sources": ["guia-tecnico-rodas-gol-g2", "ficha-fichacompleta", "manual-reparacion-gol-g2"],
+    "review": {
+      "status": "reviewed",
+      "notes": "Conferido contra fontes em 18/12/2026; conferência física pendente."
+    },
+    "confidence": "medium",
+    "tags": ["rodas", "aro"],
+    "kind": "rotating"
+  },
+  {
+    "id": "part.wheels.wheel-nut",
+    "systemId": "wheels",
+    "assemblyId": "asm.wheels.set",
+    "name": "Porcas de roda",
+    "slug": "porcas-de-roda",
+    "aliases": ["porca de roda", "porcas", "lug nut"],
+    "function": "Fixam a roda ao cubo de roda com a furação 4×100.",
+    "location": "No centro da roda, quatro porcas por roda.",
+    "material": "Aço",
+    "serviceNotes": [
+      "Furação 4×100, quatro porcas por roda, rosca M12×1,5 (guia técnico de rodas Gol G2).",
+      "Torque de aperto não consolidado nas fontes: conferir no manual da unidade antes de aplicar.",
+      "Reaperte após os primeiros quilômetros depois de trocar ou remover uma roda."
+    ],
+    "tools": ["chave de roda", "torquímetro"],
+    "warnings": [
+      "Não aperte porcas com a roda no ar; apoie o carro no solo antes do aperto final."
+    ],
+    "difficulty": 1,
+    "sources": ["guia-tecnico-rodas-gol-g2", "manual-reparacion-gol-g2"],
+    "review": {
+      "status": "reviewed",
+      "notes": "Conferido contra fontes em 18/12/2026; conferência física pendente."
+    },
+    "confidence": "medium",
+    "tags": ["rodas", "fixação"],
+    "kind": "fastener"
+  }
+]

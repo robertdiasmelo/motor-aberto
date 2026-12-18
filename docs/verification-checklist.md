@@ -15,7 +15,7 @@
 
 **Revisor:** (nome/registro) **Data:** dd/mm/aaaa **Evidências:** (links/arquivos)
 
-## 2. Peças (44 do catálogo)
+## 2. Peças (58 do catálogo)
 
 Para cada peça marcar: **OEM** confere com catálogo/peça física; **Local** confere na unidade; **Função** descrita corretamente; **Evidência** registrada (foto sem identificadores, medição ou diagrama autoral).
 
@@ -65,6 +65,20 @@ Para cada peça marcar: **OEM** confere com catálogo/peça física; **Local** c
 | 42  | Disco de embreagem (`part.transmission.clutch-disc`) — OEM ref.: 029 141 031 13 (LUK) / 029 141 031 9 (SACHS)              | [ ] | [ ]   | [ ]    | [ ]       |                |
 | 43  | Platô de embreagem (`part.transmission.clutch-pressure-plate`) — OEM ref.: 029 141 117 3 / 029 141 117 7                   | [ ] | [ ]   | [ ]    | [ ]       |                |
 | 44  | Caixa de câmbio 5 marchas (`part.transmission.gearbox`) — óleo 2,0 L SAE 80/80W-90 API GL-5                                | [ ] | [ ]   | [ ]    | [ ]       |                |
+| 45  | Pneu 175/70 R13 (`part.wheels.tire`) — medida 175 mm, aro 330,2 mm, diâmetro 575,2 mm                                      | [ ] | [ ]   | [ ]    | [ ]       |                |
+| 46  | Roda de aço 13" (`part.wheels.rim`) — furação 4×100, cubo 57,1 mm, rosca M12×1,5, ET38                                     | [ ] | [ ]   | [ ]    | [ ]       |                |
+| 47  | Porcas de roda (`part.wheels.wheel-nut`) — 4 por roda, 16 no total                                                         | [ ] | [ ]   | [ ]    | [ ]       |                |
+| 48  | Amortecedor dianteiro McPherson (`part.suspension.front-strut`) — conferir torque/medida no manual                         | [ ] | [ ]   | [ ]    | [ ]       |                |
+| 49  | Mola helicoidal dianteira (`part.suspension.front-spring`) — medida/taxa a conferir                                        | [ ] | [ ]   | [ ]    | [ ]       |                |
+| 50  | Eixo de torção traseiro (`part.suspension.rear-beam`) — estrutura e buchas                                                 | [ ] | [ ]   | [ ]    | [ ]       |                |
+| 51  | Amortecedor traseiro (`part.suspension.rear-shock`) — conferir vazamento/fixação                                           | [ ] | [ ]   | [ ]    | [ ]       |                |
+| 52  | Disco de freio dianteiro (`part.brakes.front-disc`) — disco sólido; espessura mínima a conferir                            | [ ] | [ ]   | [ ]    | [ ]       |                |
+| 53  | Pastilha de freio dianteira (`part.brakes.front-pad`) — espessura mínima a conferir                                        | [ ] | [ ]   | [ ]    | [ ]       |                |
+| 54  | Tambor de freio traseiro (`part.brakes.rear-drum`) — diâmetro máximo a conferir                                            | [ ] | [ ]   | [ ]    | [ ]       |                |
+| 55  | Lona de freio traseira (`part.brakes.rear-shoe`) — espessura mínima a conferir                                             | [ ] | [ ]   | [ ]    | [ ]       |                |
+| 56  | Carroceria hatch 2 portas (`part.body.shell`) — dimensões 3.807 × 1.647 × 1.411 mm                                         | [ ] | [ ]   | [ ]    | [ ]       |                |
+| 57  | Para-choques dianteiro/traseiro (`part.body.bumpers`) — fixadores a conferir                                               | [ ] | [ ]   | [ ]    | [ ]       |                |
+| 58  | Interruptor de pressão de óleo (`part.lubrication.oil-pressure-switch`) — pressão mínima 2,0 bar                           | [ ] | [ ]   | [ ]    | [ ]       |                |
 
 ## 3. Procedimentos (3)
 

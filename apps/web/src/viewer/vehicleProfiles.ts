@@ -78,6 +78,20 @@ const GOL_PART_SYSTEM_FOCUS_BY_ID: ReadonlyMap<string, string> = new Map([
   ["part.transmission.clutch-disc", "transmission"],
   ["part.transmission.clutch-pressure-plate", "transmission"],
   ["part.transmission.gearbox", "transmission"],
+  ["part.wheels.tire", "wheels"],
+  ["part.wheels.rim", "wheels"],
+  ["part.wheels.wheel-nut", "wheels"],
+  ["part.suspension.front-strut", "suspension"],
+  ["part.suspension.front-spring", "suspension"],
+  ["part.suspension.rear-beam", "suspension"],
+  ["part.suspension.rear-shock", "suspension"],
+  ["part.brakes.front-disc", "brakes"],
+  ["part.brakes.front-pad", "brakes"],
+  ["part.brakes.rear-drum", "brakes"],
+  ["part.brakes.rear-shoe", "brakes"],
+  ["part.body.shell", "body"],
+  ["part.body.bumpers", "body"],
+  ["part.lubrication.oil-pressure-switch", "lubrication"],
 ]);
 
 export const GOL_VIEWER_PROFILE: VehicleViewerProfile = {

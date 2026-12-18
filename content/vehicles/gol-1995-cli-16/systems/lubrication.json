@@ -1,0 +1,34 @@
+{
+  "id": "lubrication",
+  "vehicleId": "gol-1995-cli-16",
+  "name": "Lubrificação",
+  "slug": "lubrificacao",
+  "description": "Circuito de óleo: interruptor de pressão no bloco; bomba, filtro, cárter e vareta no catálogo do motor.",
+  "order": 10,
+  "assemblies": [
+    {
+      "id": "asm.lubrication.system",
+      "name": "Sistema de lubrificação",
+      "slug": "sistema-de-lubrificacao",
+      "description": "Pressão, óleo e componentes do circuito.",
+      "order": 1
+    }
+  ],
+  "occurrences": [
+    {
+      "id": "occ.lubrication.oil-pressure-switch",
+      "assemblyId": "asm.lubrication.system",
+      "partId": "part.lubrication.oil-pressure-switch",
+      "quantity": 1
+    }
+  ],
+  "relations": [
+    {
+      "id": "rel.lubrication.switch.block",
+      "type": "fastens",
+      "from": "occ.lubrication.oil-pressure-switch",
+      "to": ["occ.engine.block"],
+      "description": "O interruptor de pressão é rosqueado em uma galeria de óleo do bloco."
+    }
+  ]
+}

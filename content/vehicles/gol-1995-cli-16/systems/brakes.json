@@ -1,0 +1,89 @@
+{
+  "id": "brakes",
+  "vehicleId": "gol-1995-cli-16",
+  "name": "Freios",
+  "slug": "freios",
+  "description": "Freios dianteiros a disco sólido e traseiros a tambor, com fluido DOT 4.",
+  "order": 8,
+  "assemblies": [
+    {
+      "id": "asm.brakes.system",
+      "name": "Sistema de freios",
+      "slug": "sistema-de-freios",
+      "description": "Freios dianteiros e traseiros.",
+      "order": 1
+    },
+    {
+      "id": "asm.brakes.front",
+      "parentId": "asm.brakes.system",
+      "name": "Freios dianteiros a disco",
+      "slug": "freios-dianteiros-a-disco",
+      "description": "Disco sólido e pastilhas dianteiras.",
+      "order": 1
+    },
+    {
+      "id": "asm.brakes.rear",
+      "parentId": "asm.brakes.system",
+      "name": "Freios traseiros a tambor",
+      "slug": "freios-traseiros-a-tambor",
+      "description": "Tambor e lonas traseiras.",
+      "order": 2
+    }
+  ],
+  "occurrences": [
+    {
+      "id": "occ.brakes.front-disc",
+      "assemblyId": "asm.brakes.front",
+      "partId": "part.brakes.front-disc",
+      "quantity": 1
+    },
+    {
+      "id": "occ.brakes.front-pad",
+      "assemblyId": "asm.brakes.front",
+      "partId": "part.brakes.front-pad",
+      "quantity": 4
+    },
+    {
+      "id": "occ.brakes.rear-drum",
+      "assemblyId": "asm.brakes.rear",
+      "partId": "part.brakes.rear-drum",
+      "quantity": 1
+    },
+    {
+      "id": "occ.brakes.rear-shoe",
+      "assemblyId": "asm.brakes.rear",
+      "partId": "part.brakes.rear-shoe",
+      "quantity": 4
+    }
+  ],
+  "relations": [
+    {
+      "id": "rel.brakes.pad.disc",
+      "type": "matesWith",
+      "from": "occ.brakes.front-pad",
+      "to": ["occ.brakes.front-disc"],
+      "description": "As pastilhas atritam nas faces do disco dianteiro."
+    },
+    {
+      "id": "rel.brakes.front-disc.wheel",
+      "type": "matesWith",
+      "from": "occ.brakes.front-disc",
+      "to": ["occ.wheels.rim"],
+      "description": "O disco dianteiro gira junto ao cubo da roda dianteira."
+    },
+    {
+      "id": "rel.brakes.shoe.drum",
+      "type": "matesWith",
+      "from": "occ.brakes.rear-shoe",
+      "to": ["occ.brakes.rear-drum"],
+      "description": "As lonas pressionam a parede interna do tambor traseiro."
+    },
+    {
+      "id": "rel.brakes.rear-drum.wheel",
+      "type": "matesWith",
+      "from": "occ.brakes.rear-drum",
+      "to": ["occ.wheels.rim"],
+      "description": "O tambor traseiro gira junto ao cubo da roda traseira."
+    }
+  ]
+}

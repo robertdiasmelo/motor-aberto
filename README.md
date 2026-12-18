@@ -22,7 +22,7 @@ Aprender mecânica é caro e arriscado: ferramentas, espaço, medo de quebrar a 
 
 ## O que já está no repositório
 
-- **44 peças** no catálogo do Gol: **25 do motor AP-1600** (12 montagens), **5 de Arrefecimento**, **6 de Ignição e injeção CFI** e **5 de Alimentação e escape** (bomba, filtro, tanque, canister e catalisador) e **3 de Transmissão e embreagem** (disco 190 mm, platô e câmbio de 5 marchas), com fontes, ocorrências e relações mecânicas, em **5 sistemas**, com **números OEM extraídos e cruzados nos dois catálogos VW** e dados técnicos revisados contra manuais (em revisão).
+- **58 peças** no catálogo do Gol em **10 sistemas**: **25 do motor AP-1600** (12 montagens), **5 de Arrefecimento**, **6 de Ignição e injeção CFI**, **5 de Alimentação e escape** (bomba, filtro, tanque, canister e catalisador), **3 de Transmissão e embreagem** (disco 190 mm, platô e câmbio de 5 marchas), **3 de Rodas e pneus**, **4 de Suspensão e direção**, **4 de Freios**, **2 de Carroceria e chassi** e **1 de Lubrificação** (interruptor de pressão de óleo), com fontes, ocorrências e relações mecânicas, além de **números OEM extraídos e cruzados nos dois catálogos VW** e dados técnicos revisados contra manuais (em revisão).
 - **Dados técnicos consolidados** ([docs/technical-data.md](docs/technical-data.md)): torques, sequências, folgas, capacidades e fluidos com fonte e nível de confiança — cabeçote 40 Nm + 60 Nm + 180°, cárter 20 Nm, bujão 30 Nm, tampa de válvulas 10 Nm, óleo 3,5 L com filtro, arrefecimento ~6,0 L, correia dentada e sincronismo.
 - **3 procedimentos** revisados contra manuais: junta da tampa de válvulas, junta do cárter e troca da correia dentada, com torque exibido em cada etapa.
 - **Player de procedimentos** com instrução da etapa antes do 3D no celular, barra fixa de avanço/volta, ferramentas, segurança, progresso, destaque das peças e conclusão salva no navegador.
@@ -98,8 +98,8 @@ motor-aberto/
 │     └─ gol-1995-cli-16/
 │        ├─ vehicle.json             # ficha pública (sem placa/VIN/RENAVAM)
 │        ├─ sources.json             # fontes citadas
-│        ├─ systems/engine, cooling, ignition, fuel-exhaust, transmission.json # por sistema
-│        ├─ parts/engine, cooling, ignition, fuel-exhaust, transmission.json   # 44 peças
+│        ├─ systems/<sistema>.json  # 10 sistemas (motor, arrefecimento, ignição, escape, etc.)
+│        ├─ parts/<sistema>.json    # 58 peças com fontes, OEMs e notas
 │        └─ procedures/engine.json   # 3 procedimentos revisados contra manuais
 ├─ packages/schema/                  # contratos Zod
 ├─ packages/content/                 # loader + validador

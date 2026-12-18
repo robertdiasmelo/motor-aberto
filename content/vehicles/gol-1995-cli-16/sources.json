@@ -182,5 +182,13 @@
     "type": "interview",
     "title": "Revisão técnica — mecânico parceiro",
     "notes": "Validação prática de peças, procedimentos, ferramentas e torques. Reservada para dúvidas de segurança, peças internas ou divergências que não se resolvam por manual/inspeção."
+  },
+  {
+    "id": "guia-tecnico-rodas-gol-g2",
+    "type": "web",
+    "title": "Guia técnico de rodas VW Gol G2 Bola 1994-2002",
+    "url": "https://rodasdeligaleve.com.br/blog/post/guia-tecnico-cb-57-1-furacao-4x100-offset-rodas-pneus-vw-gol-g2-bola-1994-2002",
+    "accessedAt": "2026-12-18",
+    "license": "Consulta educacional; dados factuais citados (furação, cubo, rosca e offset)."
   }
 ]
