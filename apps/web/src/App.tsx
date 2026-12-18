@@ -1,4 +1,12 @@
-import type { Assembly, Confidence, Part, PartKind, Source } from "@motor-aberto/schema";
+import type {
+  Assembly,
+  Confidence,
+  Diagnostic,
+  Part,
+  PartKind,
+  Procedure,
+  Source,
+} from "@motor-aberto/schema";
 import type {
   KeyboardEvent as ReactKeyboardEvent,
   MouseEvent as ReactMouseEvent,
@@ -440,12 +448,24 @@ function VehicleSystemsPanel({
   detailedSceneLabel,
   selectedSystemId,
   onSelectSystem,
+  relatedParts,
+  relatedProcedures,
+  relatedDiagnostics,
+  onOpenPart,
+  onOpenProcedure,
+  onOpenDiagnostic,
   onOpenEngine,
 }: {
   systems: VehicleViewerProfile["vehicleScene"]["systems"];
   detailedSceneLabel: string;
   selectedSystemId: string | null;
   onSelectSystem: (systemId: string | null) => void;
+  relatedParts: Part[];
+  relatedProcedures: Procedure[];
+  relatedDiagnostics: Diagnostic[];
+  onOpenPart: (partId: string) => void;
+  onOpenProcedure: (procedureId: string) => void;
+  onOpenDiagnostic: (diagnosticId: string) => void;
   onOpenEngine: () => void;
 }) {
   const selectedSystem = selectedSystemId
@@ -503,10 +523,67 @@ function VehicleSystemsPanel({
             ) : (
               <p className="vehicle-system-info__hint">
                 Conjunto 3D montado na posição real do carro. Use “Explodir carro” para vê-lo
-                separado dos demais sistemas; o catálogo peça a peça e os procedimentos deste
-                sistema entram nas próximas etapas.
+                separado dos demais sistemas; abaixo ficam as peças, procedimentos e diagnósticos
+                deste sistema.
               </p>
             )}
+
+            {relatedParts.length > 0 ? (
+              <div className="vehicle-system-related" data-testid="vehicle-system-parts">
+                <h3>Peças no catálogo</h3>
+                <div className="vehicle-system-related__chips">
+                  {relatedParts.map((part) => (
+                    <button
+                      key={part.id}
+                      type="button"
+                      className="viewer-chip vehicle-related-chip"
+                      data-part-id={part.id}
+                      onClick={() => onOpenPart(part.id)}
+                    >
+                      {part.name}
+                    </button>
+                  ))}
+                </div>
+              </div>
+            ) : null}
+
+            {relatedProcedures.length > 0 ? (
+              <div className="vehicle-system-related" data-testid="vehicle-system-procedures">
+                <h3>Procedimentos</h3>
+                <div className="detail__link-list">
+                  {relatedProcedures.map((procedure) => (
+                    <button
+                      key={procedure.id}
+                      type="button"
+                      className="detail__link"
+                      onClick={() => onOpenProcedure(procedure.id)}
+                    >
+                      <Icon name="listChecks" size={14} />
+                      {procedure.title}
+                    </button>
+                  ))}
+                </div>
+              </div>
+            ) : null}
+
+            {relatedDiagnostics.length > 0 ? (
+              <div className="vehicle-system-related" data-testid="vehicle-system-diagnostics">
+                <h3>Diagnósticos</h3>
+                <div className="detail__link-list">
+                  {relatedDiagnostics.map((diagnostic) => (
+                    <button
+                      key={diagnostic.id}
+                      type="button"
+                      className="detail__link"
+                      onClick={() => onOpenDiagnostic(diagnostic.id)}
+                    >
+                      <Icon name="diagnostics" size={14} />
+                      {diagnostic.title}
+                    </button>
+                  ))}
+                </div>
+              </div>
+            ) : null}
           </>
         ) : (
           <p>
@@ -818,6 +895,44 @@ function VehicleWorkspace({
     [catalog],
   );
 
+  const relatedBySystem = useMemo(() => {
+    const partSystemId = (part: Part): string | undefined =>
+      viewerProfile?.partSystemFocusById.get(part.id) ??
+      (part.systemId === "engine" ? "engine" : undefined);
+    const partsBySystem = new Map<string, Part[]>();
+    const systemByPartId = new Map<string, string>();
+    for (const part of catalog.parts) {
+      const systemId = partSystemId(part);
+      if (!systemId) {
+        continue;
+      }
+      systemByPartId.set(part.id, systemId);
+      const entries = partsBySystem.get(systemId) ?? [];
+      entries.push(part);
+      partsBySystem.set(systemId, entries);
+    }
+    const proceduresBySystem = new Map<string, Procedure[]>();
+    for (const procedure of catalog.procedures) {
+      const systems = new Set(
+        procedure.partIds
+          .map((partId) => systemByPartId.get(partId))
+          .filter((systemId): systemId is string => systemId !== undefined),
+      );
+      for (const systemId of systems) {
+        const entries = proceduresBySystem.get(systemId) ?? [];
+        entries.push(procedure);
+        proceduresBySystem.set(systemId, entries);
+      }
+    }
+    const diagnosticsBySystem = new Map<string, Diagnostic[]>();
+    for (const diagnostic of catalog.diagnostics) {
+      const entries = diagnosticsBySystem.get(diagnostic.systemId) ?? [];
+      entries.push(diagnostic);
+      diagnosticsBySystem.set(diagnostic.systemId, entries);
+    }
+    return { partsBySystem, proceduresBySystem, diagnosticsBySystem };
+  }, [catalog, viewerProfile]);
+
   const changeViewMode = (mode: ViewMode) => {
     setViewMode(mode);
     setFiltersOpen(false);
@@ -902,6 +1017,15 @@ function VehicleWorkspace({
     setDetailSheetOpen(false);
     setFiltersOpen(false);
     changeViewMode("diagnostics");
+  };
+
+  const openCatalogPart = (partId: string) => {
+    setSelectedAssemblyId(null);
+    setQuery("");
+    setSelectedPartId(partId);
+    setDetailSheetOpen(true);
+    setFiltersOpen(false);
+    changeViewMode("catalog");
   };
 
   const handleViewerPartSelect = (part: Part) => {
@@ -1361,6 +1485,24 @@ function VehicleWorkspace({
                       detailedSceneLabel={viewerProfile.detailedSceneLabel}
                       selectedSystemId={selectedSystemId}
                       onSelectSystem={handleSelectSystem}
+                      relatedParts={
+                        selectedSystemId
+                          ? (relatedBySystem.partsBySystem.get(selectedSystemId) ?? [])
+                          : []
+                      }
+                      relatedProcedures={
+                        selectedSystemId
+                          ? (relatedBySystem.proceduresBySystem.get(selectedSystemId) ?? [])
+                          : []
+                      }
+                      relatedDiagnostics={
+                        selectedSystemId
+                          ? (relatedBySystem.diagnosticsBySystem.get(selectedSystemId) ?? [])
+                          : []
+                      }
+                      onOpenPart={openCatalogPart}
+                      onOpenProcedure={openRelatedProcedure}
+                      onOpenDiagnostic={openRelatedDiagnostic}
                       onOpenEngine={() => {
                         setViewerScene("system");
                         setExplode(0);

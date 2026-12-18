@@ -6256,3 +6256,34 @@ a.brand:hover .brand__title span {
   font-size: 10px;
   font-weight: 700;
 }
+
+/* Sistemas 3D ligados ao catálogo */
+
+.vehicle-system-related {
+  display: grid;
+  gap: 6px;
+  margin-top: 10px;
+}
+
+.vehicle-system-related h3 {
+  margin: 0;
+  color: var(--muted);
+  font-family: var(--font-mono);
+  font-size: 9px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+.vehicle-system-related__chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  max-height: 132px;
+  overflow: auto;
+}
+
+.vehicle-related-chip {
+  min-height: 34px;
+  padding: 6px 9px;
+  font-size: 11px;
+}
