@@ -141,8 +141,19 @@ function parseBundle(vehicleId: string, draft: BundleDraft): VehicleBundle {
     throw new Error(`Veículo "${vehicleId}" precisa de pelo menos um sistema.`);
   }
 
-  const parts = draft.rawParts.flatMap(({ value }) => PartListSchema.parse(value));
   const systemRank = new Map(systems.map((system, index) => [system.id, index]));
+  const assemblyRank = new Map(
+    systems.flatMap((system) => system.assemblies).map((assembly, index) => [assembly.id, index]),
+  );
+  const parts = draft.rawParts
+    .flatMap(({ value }) => PartListSchema.parse(value))
+    .sort(
+      (a, b) =>
+        (systemRank.get(a.systemId) ?? systems.length) -
+          (systemRank.get(b.systemId) ?? systems.length) ||
+        (assemblyRank.get(a.assemblyId) ?? Number.MAX_SAFE_INTEGER) -
+          (assemblyRank.get(b.assemblyId) ?? Number.MAX_SAFE_INTEGER),
+    );
   const procedures = draft.rawProcedures
     .flatMap(({ value }) => ProcedureListSchema.parse(value))
     .sort(
