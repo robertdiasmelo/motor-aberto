@@ -110,6 +110,30 @@ function openBlackUnderside(mesh: Mesh, worldMatrix: import("three").Matrix4): v
   geo.computeBoundingSphere();
 }
 
+/**
+ * O GLB licenciado do Gol traz um escapamento/ silencioso próprio na traseira
+ * (malha `metal` de ~96 triângulos e a ponta escura em `Black`). O Motor Aberto
+ * já adiciona o escapamento completo e selecionável no `underbody.glb`, então
+ * essa malha original é descartada para não aparecer uma segunda saída.
+ */
+export function isLegacyExhaustMesh(
+  materialName: string,
+  center: { x: number; y: number; z: number },
+  size: { x: number; y: number; z: number },
+): boolean {
+  const rearUnderbody =
+    center.x > 1.1 && center.y > 0.05 && center.y < 0.55 && Math.abs(center.z) > 0.15;
+  if (materialName === "metal") {
+    return (
+      rearUnderbody && size.x > 0.2 && size.x < 1 && size.y < 0.3 && size.z > 0.1 && size.z < 0.6
+    );
+  }
+  if (materialName === "Black") {
+    return center.x > 1.5 && center.y < 0.5 && Math.abs(center.z) > 0.2 && size.x < 0.2;
+  }
+  return false;
+}
+
 function isWheelMesh(mesh: Mesh, center: Vector3, size: Vector3): boolean {
   const materialName = Array.isArray(mesh.material) ? mesh.material[0]?.name : mesh.material.name;
 
@@ -351,6 +375,10 @@ export function prepareGolModel(source: Object3D): GolModelParts {
     const wheel = isWheelMesh(mesh, wheelCenter, wheelSize);
     const material = Array.isArray(mesh.material) ? mesh.material[0] : mesh.material;
     const materialName = material?.name ?? "";
+    if (isLegacyExhaustMesh(materialName, wheelCenter, wheelSize)) {
+      mesh.removeFromParent();
+      continue;
+    }
     // O GLB original usa "Black" para vidros e peças internas; a malha
     // grande ao longo de todo o carro é o conjunto de vidros, que vira vidro
     // fumê translúcido para revelar o interior.

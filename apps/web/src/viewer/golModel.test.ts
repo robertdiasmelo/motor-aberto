@@ -1,6 +1,6 @@
 import { BufferAttribute, BufferGeometry, Mesh } from "three";
 import { describe, expect, it } from "vitest";
-import { splitWheelGeometryBySide } from "./golModel";
+import { isLegacyExhaustMesh, splitWheelGeometryBySide } from "./golModel";
 
 function pairedWheelMesh(): Mesh {
   const geometry = new BufferGeometry();
@@ -19,6 +19,26 @@ function pairedWheelMesh(): Mesh {
   geometry.setIndex([0, 1, 2, 3, 4, 5]);
   return new Mesh(geometry);
 }
+
+describe("isLegacyExhaustMesh", () => {
+  it("descarta o escapamento original do GLB licenciado", () => {
+    expect(
+      isLegacyExhaustMesh("metal", { x: 1.58, y: 0.22, z: 0.41 }, { x: 0.44, y: 0.11, z: 0.21 }),
+    ).toBe(true);
+    expect(
+      isLegacyExhaustMesh("Black", { x: 1.78, y: 0.21, z: 0.4 }, { x: 0.02, y: 0.05, z: 0.05 }),
+    ).toBe(true);
+  });
+
+  it("preserva cromados e trims fora da região do escapamento", () => {
+    expect(
+      isLegacyExhaustMesh("metal", { x: 1.76, y: 0.79, z: 0 }, { x: 0.16, y: 0.25, z: 1.49 }),
+    ).toBe(false);
+    expect(
+      isLegacyExhaustMesh("Black", { x: -0.01, y: 0.95, z: 0 }, { x: 1.27, y: 0.5, z: 1.12 }),
+    ).toBe(false);
+  });
+});
 
 describe("splitWheelGeometryBySide", () => {
   it("separa um par de rodas em duas geometrias por lado de Z", () => {
