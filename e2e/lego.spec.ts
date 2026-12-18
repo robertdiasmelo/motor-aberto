@@ -81,6 +81,9 @@ test.describe("sub-explosão de subconjuntos", () => {
     await page.goto("/");
     await page.getByRole("tab", { name: "Vista 3D" }).click();
     await page.getByRole("button", { name: "Carro completo" }).click();
+    await expect
+      .poll(() => page.evaluate(() => window.__motorAberto?.getState().cameraPosition))
+      .not.toBeNull();
     await page.getByLabel("Explodir carro").press("End");
 
     const subLabels = page.locator(".viewer-label--sub");
@@ -101,6 +104,64 @@ test.describe("sub-explosão de subconjuntos", () => {
     await expect(
       page.locator(".viewer-label--sub", { hasText: "Tambores traseiros" }),
     ).toBeVisible();
+  });
+});
+
+test.describe("rótulos da vista explodida", () => {
+  test("cabem no canvas e não se sobrepõem", async ({ page }) => {
+    await page.goto("/");
+    await page.getByRole("tab", { name: "Vista 3D" }).click();
+    await page.getByRole("button", { name: "Carro completo" }).click();
+    await expect
+      .poll(() => page.evaluate(() => window.__motorAberto?.getState().cameraPosition))
+      .not.toBeNull();
+    await page.getByLabel("Explodir carro").press("End");
+    await expect(page.locator(".viewer-label")).toHaveCount(11);
+    await page.waitForTimeout(900);
+
+    const layout = await page.evaluate(() => {
+      const canvas = document
+        .querySelector('[data-testid="viewer-canvas"]')
+        ?.getBoundingClientRect();
+      const labels = [...document.querySelectorAll(".viewer-label")].map((el) => {
+        const rect = el.getBoundingClientRect();
+        return {
+          text: el.textContent ?? "",
+          left: rect.left,
+          right: rect.right,
+          top: rect.top,
+          bottom: rect.bottom,
+        };
+      });
+      return { canvas, labels };
+    });
+
+    expect(layout.canvas).toBeTruthy();
+    const canvas = layout.canvas;
+    if (!canvas) {
+      return;
+    }
+    for (const label of layout.labels) {
+      expect(label.left, `${label.text} à esquerda`).toBeGreaterThanOrEqual(canvas.left - 1);
+      expect(label.right, `${label.text} à direita`).toBeLessThanOrEqual(canvas.right + 1);
+      expect(label.top, `${label.text} acima`).toBeGreaterThanOrEqual(canvas.top - 1);
+      expect(label.bottom, `${label.text} abaixo`).toBeLessThanOrEqual(canvas.bottom + 1);
+    }
+    for (let i = 0; i < layout.labels.length; i += 1) {
+      const a = layout.labels[i];
+      if (!a) {
+        continue;
+      }
+      for (let j = i + 1; j < layout.labels.length; j += 1) {
+        const b = layout.labels[j];
+        if (!b) {
+          continue;
+        }
+        const overlapX = Math.min(a.right, b.right) - Math.max(a.left, b.left);
+        const overlapY = Math.min(a.bottom, b.bottom) - Math.max(a.top, b.top);
+        expect(overlapX > 1 && overlapY > 1, `${a.text} x ${b.text}`).toBe(false);
+      }
+    }
   });
 });
 

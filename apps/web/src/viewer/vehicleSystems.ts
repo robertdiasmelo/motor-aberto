@@ -253,7 +253,7 @@ export const VEHICLE_SYSTEMS: VehicleSystem[] = [
       "Radiador com aletas e tanques, ventoinha, mangueiras com abraçadeiras, termostato e reservatório.",
     color: "#4c9fe6",
     status: "detailed",
-    labelPosition: [-1.68, 0.92, 0.05],
+    labelPosition: [-1.56, 0.92, 0.05],
     meshes: [
       roundedBox([0.09, 0.46, 0.95], [-1.7, 0.58, 0], 0.02),
       cylinder(0.18, 0.18, 0.08, [-1.6, 0.58, 0], [0, 0, HALF_PI]),
@@ -364,7 +364,7 @@ export const VEHICLE_SYSTEMS: VehicleSystem[] = [
     description: "Coletor, tubulação, catalisador e silencioso.",
     color: "#a98670",
     status: "detailed",
-    labelPosition: [0.55, 0.42, -0.42],
+    labelPosition: [1.12, 0.34, -0.06],
     meshes: [
       ...[-1.22, -1.06, -0.9, -0.74].map(
         (x): MeshSpec =>
@@ -401,7 +401,7 @@ export const VEHICLE_SYSTEMS: VehicleSystem[] = [
     description: "Embreagem, caixa de marchas, diferenciais e homocinéticas.",
     color: "#b08bd8",
     status: "detailed",
-    labelPosition: [-0.35, 0.78, 0.1],
+    labelPosition: [-0.35, 1.02, 0.1],
     meshes: [
       roundedBox([0.42, 0.36, 0.38], [-0.42, 0.5, 0], 0.04),
       cylinder(0.24, 0.24, 0.18, [-0.66, 0.54, 0], [0, 0, HALF_PI]),
@@ -448,7 +448,7 @@ export const VEHICLE_SYSTEMS: VehicleSystem[] = [
     description: "Discos dianteiros, tambores traseiros, hidráulico e freio de mão.",
     color: "#e36a8c",
     status: "detailed",
-    labelPosition: [-1.05, 0.62, 0.62],
+    labelPosition: [-1.18, 0.62, 0.62],
     meshes: [
       cylinder(0.21, 0.21, 0.04, [FRONT_AXLE_X, WHEEL_Y, 0.66], [HALF_PI, 0, 0]),
       cylinder(0.21, 0.21, 0.04, [FRONT_AXLE_X, WHEEL_Y, -0.66], [HALF_PI, 0, 0]),

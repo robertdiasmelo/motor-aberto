@@ -1098,21 +1098,16 @@ export default function EngineViewer({
             {sceneMode === "system" ? (
               <mesh
                 rotation={[-Math.PI / 2, 0, 0]}
-                position={[0, cameraConfig.floorY - 0.012, 0]}
+                position={[0, cameraConfig.floorY + 0.001, 0]}
                 receiveShadow
               >
-                <circleGeometry args={[30, 96]} />
-                <meshStandardMaterial
-                  color="#0b0c0e"
-                  metalness={0.05}
-                  roughness={0.9}
-                  envMapIntensity={0.2}
-                />
+                <planeGeometry args={[12, 12]} />
+                <shadowMaterial transparent opacity={0.55} color="#000000" />
               </mesh>
             ) : null}
 
-            {sceneMode === "vehicle" && cameraPreset !== "under" ? (
-              <StudioFloor y={cameraConfig.floorY - 0.006} sceneMode={sceneMode} />
+            {!(sceneMode === "vehicle" && cameraPreset === "under") ? (
+              <StudioFloor y={cameraConfig.floorY - 0.008} sceneMode={sceneMode} />
             ) : null}
 
             {!(sceneMode === "vehicle" && cameraPreset === "under") ? (

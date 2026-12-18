@@ -310,9 +310,23 @@ export function prepareGolModel(source: Object3D): GolModelParts {
       clone.roughness = Math.max(0.8, clone.roughness);
       clone.envMapIntensity = 0.52;
     } else if (name === "material_3") {
-      clone.name = "Lanternas — lente";
-      clone.roughness = 0.12;
-      clone.envMapIntensity = 1.42;
+      const lens = new MeshPhysicalMaterial({
+        name: "Lanternas — lente",
+        map: source.map,
+        color: source.color,
+        metalness: 0,
+        roughness: 0.1,
+        clearcoat: 1,
+        clearcoatRoughness: 0.04,
+        envMapIntensity: 1.5,
+        ior: 1.5,
+        transparent: source.transparent,
+        opacity: source.opacity,
+        side: source.side,
+        alphaTest: source.alphaTest,
+      });
+      lens.customProgramCacheKey = () => "motor-aberto-gol-lens-v1";
+      clone = lens;
     } else if (name === "material_0") {
       clone.name = "Emblemas — metal";
       clone.envMapIntensity = 1.3;
@@ -571,20 +585,20 @@ export function prepareGolWheels(source: Object3D, car: GolModelParts): Group {
       materialClone = sourceMaterial.clone() as MeshStandardMaterial;
       const name = sourceMaterial.name ?? "";
       if (name === "Aro usinado") {
-        materialClone.color.set("#3d444c");
+        materialClone.color.set("#4b535d");
         materialClone.metalness = 0.88;
-        materialClone.roughness = 0.24;
-        materialClone.envMapIntensity = 1.12;
+        materialClone.roughness = 0.22;
+        materialClone.envMapIntensity = 1.18;
       } else if (name === "Porca de roda") {
-        materialClone.color.set("#b6bcc1");
+        materialClone.color.set("#c0c5c9");
         materialClone.metalness = 0.9;
-        materialClone.roughness = 0.24;
-        materialClone.envMapIntensity = 1.14;
+        materialClone.roughness = 0.22;
+        materialClone.envMapIntensity = 1.22;
       } else if (name === "Cubo central") {
         materialClone.color.set("#2a3036");
         materialClone.metalness = 0.84;
         materialClone.roughness = 0.28;
-        materialClone.envMapIntensity = 1.02;
+        materialClone.envMapIntensity = 1.06;
       } else if (name === "Banda de rodagem" || name === "Flanco do pneu") {
         materialClone.envMapIntensity = 0.4;
         applySurfaceDetail(materialClone, scaleSurfaceProfile(surfaceProfileFor(name), 0.5));
