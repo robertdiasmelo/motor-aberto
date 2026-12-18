@@ -1,6 +1,7 @@
+import { MeshStandardMaterial } from "three";
 import { describe, expect, it } from "vitest";
 import { engineFinishFor } from "./engineFinish";
-import { scaleSurfaceProfile, surfaceProfileFor } from "./surfaceDetail";
+import { applySurfaceDetail, scaleSurfaceProfile, surfaceProfileFor } from "./surfaceDetail";
 
 describe("surfaceProfileFor", () => {
   it("diferencia fundição, usinagem, borracha e fibra", () => {
@@ -29,6 +30,8 @@ describe("surfaceProfileFor", () => {
   it("mantém o mesmo perfil para nomes equivalentes do underbody", () => {
     expect(surfaceProfileFor("Mola de aço")).toEqual(surfaceProfileFor("Molas de aço"));
     expect(surfaceProfileFor("Bucha de borracha")).toEqual(surfaceProfileFor("Borracha"));
+    expect(surfaceProfileFor("Tecido dos bancos")).toEqual(surfaceProfileFor("Carpete interno"));
+    expect(surfaceProfileFor("Flanco do pneu")).toEqual(surfaceProfileFor("Borracha"));
     expect(surfaceProfileFor("material desconhecido")).toEqual(
       surfaceProfileFor("outro material desconhecido"),
     );
@@ -42,6 +45,26 @@ describe("surfaceProfileFor", () => {
     expect(soft.roughnessJitter).toBeCloseTo(base.roughnessJitter * 0.5);
     expect(soft.colorJitter).toBeCloseTo(base.colorJitter * 0.5);
     expect(soft.grainFreq).toBe(base.grainFreq);
+  });
+
+  it("compila o shader de superfície com película de óleo e heat tint", () => {
+    const material = new MeshStandardMaterial({ name: "Ferro fundido — escape" });
+    applySurfaceDetail(
+      material,
+      scaleSurfaceProfile(surfaceProfileFor("Ferro fundido — escape"), 1.2),
+    );
+    expect(material.customProgramCacheKey()).toBe("motor-aberto-surface-detail-v4");
+    const shader = {
+      uniforms: {} as Record<string, unknown>,
+      vertexShader: "#include <common>\n#include <begin_vertex>",
+      fragmentShader:
+        "#include <common>\n#include <color_fragment>\n#include <roughnessmap_fragment>\n#include <normal_fragment_begin>",
+    };
+    material.onBeforeCompile(shader as never, {} as never);
+    expect((shader.uniforms.uSurfaceOilAmount as { value: number }).value).toBeGreaterThan(0);
+    expect((shader.uniforms.uSurfaceHeatTint as { value: number }).value).toBeGreaterThan(0);
+    expect(shader.vertexShader).toContain("vSurfacePosition");
+    expect(shader.fragmentShader).toContain("maOilMask");
   });
 });
 

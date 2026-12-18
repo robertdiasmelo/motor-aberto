@@ -26,7 +26,7 @@ import {
   useRef,
   useState,
 } from "react";
-import { ACESFilmicToneMapping, Color, Vector3 } from "three";
+import { ACESFilmicToneMapping, Color, Vector2, Vector3 } from "three";
 import { recordDiagnostic } from "../diagnostics.js";
 import {
   applyEnginePartMaterials,
@@ -601,6 +601,62 @@ type MaterialProps = {
   showEdges: boolean;
 };
 
+const BACKDROP_VERTEX = /* glsl */ `
+varying vec2 vBackdropUv;
+void main() {
+  vBackdropUv = uv;
+  gl_Position = vec4(position.xy, 1.0, 1.0);
+}
+`;
+
+const BACKDROP_FRAGMENT = /* glsl */ `
+varying vec2 vBackdropUv;
+uniform vec2 uBackdropResolution;
+uniform vec3 uBackdropGlow;
+void main() {
+  vec2 aspect = vec2(uBackdropResolution.x / max(uBackdropResolution.y, 1.0), 1.0);
+  vec2 p = (vBackdropUv - vec2(0.5, 0.56)) * aspect;
+  float glow = exp(-dot(p, p) * 3.2);
+  float top = smoothstep(0.0, 1.0, vBackdropUv.y);
+  vec3 base = mix(vec3(0.008, 0.010, 0.013), uBackdropGlow, glow * 0.9 + top * 0.08);
+  float vignette = smoothstep(1.05, 0.3, length((vBackdropUv - 0.5) * aspect));
+  base *= mix(0.5, 1.0, vignette);
+  gl_FragColor = vec4(base, 1.0);
+  #include <colorspace_fragment>
+}
+`;
+
+/**
+ * Fundo de estúdio em shader de tela cheia (2 triângulos): gradiente vertical
+ * com halo central e vinheta, desenhado atrás de tudo. Traz profundidade de
+ * fotografia de produto sem custo de textura nem pós-processamento extra.
+ */
+function StudioBackdrop({ sceneMode }: { sceneMode: ViewerScene }) {
+  const size = useThree((state) => state.size);
+  const uniforms = useMemo(
+    () => ({
+      uBackdropResolution: { value: new Vector2(1, 1) },
+      uBackdropGlow: { value: new Color(sceneMode === "system" ? "#1a222c" : "#1c2632") },
+    }),
+    [sceneMode],
+  );
+  useEffect(() => {
+    uniforms.uBackdropResolution.value.set(size.width, size.height);
+  }, [size, uniforms]);
+  return (
+    <mesh frustumCulled={false} renderOrder={-100} raycast={() => null}>
+      <planeGeometry args={[2, 2]} />
+      <shaderMaterial
+        vertexShader={BACKDROP_VERTEX}
+        fragmentShader={BACKDROP_FRAGMENT}
+        uniforms={uniforms}
+        depthTest={false}
+        depthWrite={false}
+      />
+    </mesh>
+  );
+}
+
 const FLOOR_VERTEX = /* glsl */ `
 varying vec2 vFloorUv;
 void main() {
@@ -1014,6 +1070,7 @@ export default function EngineViewer({
               fogNear={cameraConfig.fogNear}
               fogFar={cameraConfig.fogFar}
             />
+            <StudioBackdrop sceneMode={sceneMode} />
 
             <Suspense fallback={<SceneLoadingFallback onLoadingChange={setScenePending} />}>
               {sceneMode === "vehicle" ? (

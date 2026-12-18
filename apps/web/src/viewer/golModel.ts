@@ -14,6 +14,7 @@ import {
 } from "three";
 import { applyCarPaintDetail, golDetailFinishFor } from "./carFinish.js";
 import { GOL_VEHICLE_MODEL_URL } from "./modelAssets.js";
+import { applySurfaceDetail, scaleSurfaceProfile, surfaceProfileFor } from "./surfaceDetail.js";
 import { BODY_GROUND_OFFSET, VEHICLE_DIMENSIONS } from "./vehicleSystems.js";
 
 export const GOL_MODEL_URL = GOL_VEHICLE_MODEL_URL;
@@ -502,6 +503,14 @@ export function prepareGolDetails(source: Object3D, car: GolModelParts): Group {
           cloneMaterial.envMapIntensity = finish.envMapIntensity;
         }
       }
+      const detailName = sourceMaterial.name ?? "";
+      if (
+        /tecido|carpete|emborrachado|plástico interno|volante|para-barro|palheta|faixa protetora|cinto|grade/i.test(
+          detailName,
+        )
+      ) {
+        applySurfaceDetail(cloneMaterial, scaleSurfaceProfile(surfaceProfileFor(detailName), 0.55));
+      }
       materialClones.set(sourceMaterial as MeshStandardMaterial, cloneMaterial);
     }
     object.material = cloneMaterial;
@@ -578,6 +587,7 @@ export function prepareGolWheels(source: Object3D, car: GolModelParts): Group {
         materialClone.envMapIntensity = 1.02;
       } else if (name === "Banda de rodagem" || name === "Flanco do pneu") {
         materialClone.envMapIntensity = 0.4;
+        applySurfaceDetail(materialClone, scaleSurfaceProfile(surfaceProfileFor(name), 0.5));
       } else {
         materialClone.envMapIntensity = 0.86;
       }

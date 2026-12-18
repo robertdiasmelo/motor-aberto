@@ -300,6 +300,21 @@ float maCarDustMask() {
 float maCarMottleValue() {
   return maCarFbm(vCarWorldPos * 2.6 + vec3(4.7, 1.1, 8.3));
 }
+
+float maCarWheelGrime() {
+  vec2 p = vCarWorldPos.xz;
+  float d = min(
+    min(distance(p, vec2(-1.14, 0.69)), distance(p, vec2(-1.14, -0.69))),
+    min(distance(p, vec2(1.33, 0.69)), distance(p, vec2(1.33, -0.69)))
+  );
+  float arch = 1.0 - smoothstep(0.3, 0.52, d);
+  float low = smoothstep(0.72, 0.16, maCarHeight());
+  return clamp(
+    arch * low * (0.55 + 0.45 * maCarFbm(vCarWorldPos * 9.0 + vec3(2.1, 3.3, 7.7))),
+    0.0,
+    1.0
+  );
+}
 `;
 
 /**
@@ -329,6 +344,7 @@ export function applyCarPaintDetail(material: MeshPhysicalMaterial, groundY = -0
   float maCarFlake = maCarFlakeValue();
   float maCarMottle = maCarMottleValue();
   float maCarDust = maCarDustMask();
+  float maCarGrime = maCarWheelGrime();
   diffuseColor.rgb *= 1.0
     + (maCarFlake - 0.5) * uCarPaintFlake
     + (maCarMottle - 0.5) * 0.055;
@@ -336,6 +352,11 @@ export function applyCarPaintDetail(material: MeshPhysicalMaterial, groundY = -0
     diffuseColor.rgb,
     vec3(0.18, 0.155, 0.125),
     maCarDust * 0.5
+  );
+  diffuseColor.rgb = mix(
+    diffuseColor.rgb,
+    vec3(0.075, 0.064, 0.052),
+    maCarGrime * 0.46
   );
 }`,
       )
@@ -346,7 +367,8 @@ roughnessFactor = clamp(
   roughnessFactor
     + (maCarFlakeValue() - 0.5) * 0.1
     + (maCarMottleValue() - 0.5) * 0.05
-    + maCarDustMask() * 0.32,
+    + maCarDustMask() * 0.32
+    + maCarWheelGrime() * 0.4,
   0.08,
   0.95
 );`,
@@ -359,13 +381,14 @@ material.clearcoatRoughness = clamp(
   material.clearcoatRoughness
     + (maCarFlakeValue() - 0.5) * 0.025
     + (maCarMottleValue() - 0.5) * 0.02
-    + maCarDustMask() * 0.22,
+    + maCarDustMask() * 0.22
+    + maCarWheelGrime() * 0.28,
   0.02,
   0.9
 );
 #endif`,
       );
   };
-  material.customProgramCacheKey = () => "motor-aberto-car-paint-v1";
+  material.customProgramCacheKey = () => "motor-aberto-car-paint-v2";
   material.needsUpdate = true;
 }

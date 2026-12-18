@@ -307,6 +307,12 @@ export function surfaceProfileFor(materialName: string): SurfaceProfile {
   if (has("zincado", "parafuso")) return ZINC;
   if (has("junta")) return FIBER;
   if (has("correia")) return BELT;
+  if (has("tecido", "carpete", "estofado", "cinto")) return FIBER;
+  if (
+    has("pneu", "banda de rodagem", "flanco", "para-barro", "palheta", "emborrachado", "volante")
+  ) {
+    return RUBBER;
+  }
   if (has("borracha")) return RUBBER;
   if (has("cerâmica", "ceramica")) return CERAMIC;
   if (has("filtro")) return PAPER;
