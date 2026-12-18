@@ -1,6 +1,13 @@
 import type { Diagnostic, Part, Source, System } from "@motor-aberto/schema";
 import { Fragment, useEffect, useState } from "react";
 import { markDiagnosticViewed } from "../progress";
+import {
+  clearDiagnosticChecks,
+  completedCheckCount,
+  readDiagnosticChecks,
+  toggleDiagnosticCheck,
+  writeDiagnosticChecks,
+} from "./diagnosticChecks";
 
 type DiagnosticsViewProps = {
   vehicleId: string;
@@ -32,10 +39,18 @@ export default function DiagnosticsView({
       ? initialDiagnosticId
       : (diagnostics[0]?.id ?? null),
   );
+  const [checkedChecks, setCheckedChecks] = useState(() => readDiagnosticChecks(vehicleId));
   const partById = new Map(parts.map((part) => [part.id, part]));
   const systemById = new Map(systems.map((system) => [system.id, system]));
   const sourceById = new Map(sources.map((source) => [source.id, source]));
   const selected = diagnostics.find((diagnostic) => diagnostic.id === selectedId);
+  const validCheckIds = selected ? new Set(selected.checks.map((check) => check.id)) : undefined;
+  const doneCount = selected ? completedCheckCount(checkedChecks, selected.id, validCheckIds) : 0;
+
+  const persistChecks = (next: typeof checkedChecks) => {
+    setCheckedChecks(next);
+    writeDiagnosticChecks(vehicleId, next);
+  };
 
   useEffect(() => {
     if (selected) {
@@ -85,65 +100,100 @@ export default function DiagnosticsView({
             </span>
             <h2>{selected.title}</h2>
             <p>{selected.summary}</p>
+            <div className="diagnostic-progress" data-testid="diagnostic-progress">
+              <span>
+                {doneCount}/{selected.checks.length} verificações concluídas
+              </span>
+              {doneCount > 0 ? (
+                <button
+                  type="button"
+                  className="diagnostic-progress__reset"
+                  onClick={() => persistChecks(clearDiagnosticChecks(checkedChecks, selected.id))}
+                >
+                  Limpar verificações
+                </button>
+              ) : null}
+            </div>
           </header>
 
           <ol className="diagnostic-checks">
-            {selected.checks.map((check) => (
-              <li key={check.id} className="diagnostic-check" data-testid="diagnostic-check">
-                <span className="diagnostic-check__order" aria-hidden="true">
-                  {String(check.order).padStart(2, "0")}
-                </span>
-                <div className="diagnostic-check__body">
-                  <h3>{check.title}</h3>
-                  <p>
-                    <strong>Teste:</strong> {check.test}
-                  </p>
-                  <p>
-                    <strong>Esperado:</strong> {check.expected}
-                  </p>
-                  <p className="diagnostic-check__failed">
-                    <strong>Se falhar:</strong> {check.ifFailed}
-                  </p>
-                  {check.warning ? (
-                    <p className="diagnostic-check__warning">{check.warning}</p>
-                  ) : null}
-                  {(check.partIds.length > 0 || check.tools.length > 0) && (
-                    <div className="diagnostic-check__meta">
-                      {check.partIds.length > 0 ? (
-                        <span>
-                          <strong>Peças:</strong>{" "}
-                          {check.partIds.map((partId, index) => {
-                            const part = partById.get(partId);
-                            const name = part?.name ?? partId;
-                            return (
-                              <Fragment key={partId}>
-                                {index > 0 ? " · " : null}
-                                {onSelectPart && part ? (
-                                  <button
-                                    type="button"
-                                    className="diagnostic-part-link"
-                                    onClick={() => onSelectPart(partId)}
-                                  >
-                                    {name}
-                                  </button>
-                                ) : (
-                                  name
-                                )}
-                              </Fragment>
-                            );
-                          })}
-                        </span>
-                      ) : null}
-                      {check.tools.length > 0 ? (
-                        <span>
-                          <strong>Ferramentas:</strong> {check.tools.join(" · ")}
-                        </span>
-                      ) : null}
+            {selected.checks.map((check) => {
+              const checkDone = (checkedChecks[selected.id] ?? []).includes(check.id);
+              return (
+                <li
+                  key={check.id}
+                  className={`diagnostic-check${checkDone ? " is-done" : ""}`}
+                  data-testid="diagnostic-check"
+                >
+                  <span className="diagnostic-check__order" aria-hidden="true">
+                    {String(check.order).padStart(2, "0")}
+                  </span>
+                  <div className="diagnostic-check__body">
+                    <div className="diagnostic-check__title-row">
+                      <h3>{check.title}</h3>
+                      <label className="diagnostic-check__toggle">
+                        <input
+                          type="checkbox"
+                          checked={checkDone}
+                          onChange={() =>
+                            persistChecks(
+                              toggleDiagnosticCheck(checkedChecks, selected.id, check.id),
+                            )
+                          }
+                        />
+                        Concluída
+                      </label>
                     </div>
-                  )}
-                </div>
-              </li>
-            ))}
+                    <p>
+                      <strong>Teste:</strong> {check.test}
+                    </p>
+                    <p>
+                      <strong>Esperado:</strong> {check.expected}
+                    </p>
+                    <p className="diagnostic-check__failed">
+                      <strong>Se falhar:</strong> {check.ifFailed}
+                    </p>
+                    {check.warning ? (
+                      <p className="diagnostic-check__warning">{check.warning}</p>
+                    ) : null}
+                    {(check.partIds.length > 0 || check.tools.length > 0) && (
+                      <div className="diagnostic-check__meta">
+                        {check.partIds.length > 0 ? (
+                          <span>
+                            <strong>Peças:</strong>{" "}
+                            {check.partIds.map((partId, index) => {
+                              const part = partById.get(partId);
+                              const name = part?.name ?? partId;
+                              return (
+                                <Fragment key={partId}>
+                                  {index > 0 ? " · " : null}
+                                  {onSelectPart && part ? (
+                                    <button
+                                      type="button"
+                                      className="diagnostic-part-link"
+                                      onClick={() => onSelectPart(partId)}
+                                    >
+                                      {name}
+                                    </button>
+                                  ) : (
+                                    name
+                                  )}
+                                </Fragment>
+                              );
+                            })}
+                          </span>
+                        ) : null}
+                        {check.tools.length > 0 ? (
+                          <span>
+                            <strong>Ferramentas:</strong> {check.tools.join(" · ")}
+                          </span>
+                        ) : null}
+                      </div>
+                    )}
+                  </div>
+                </li>
+              );
+            })}
           </ol>
 
           <section className="diagnostic-conclusion" aria-label="Conclusão do diagnóstico">

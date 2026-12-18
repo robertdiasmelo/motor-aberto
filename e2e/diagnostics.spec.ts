@@ -16,6 +16,12 @@ test.describe("diagnóstico rápido", () => {
     await expect(detail.getByTestId("diagnostic-check")).toHaveCount(5);
     await expect(detail).toContainText("40% aditivo VW N-052.774-A060");
     await expect(detail).toContainText("Conclusão");
+    const progress = page.getByTestId("diagnostic-progress");
+    await expect(progress).toContainText("0/5 verificações concluídas");
+    await detail.locator('.diagnostic-check input[type="checkbox"]').first().check();
+    await expect(progress).toContainText("1/5 verificações concluídas");
+    await progress.getByRole("button", { name: "Limpar verificações" }).click();
+    await expect(progress).toContainText("0/5 verificações concluídas");
 
     await page
       .locator(

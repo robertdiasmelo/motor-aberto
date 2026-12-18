@@ -6287,3 +6287,59 @@ a.brand:hover .brand__title span {
   padding: 6px 9px;
   font-size: 11px;
 }
+
+/* Verificações do diagnóstico */
+
+.diagnostic-progress {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+  color: var(--muted);
+  font-size: 12px;
+}
+
+.diagnostic-progress__reset {
+  min-height: 32px;
+  padding: 4px 8px;
+  border: 1px solid var(--border-strong);
+  border-radius: 3px;
+  background: transparent;
+  color: var(--text);
+  font: inherit;
+  font-size: 11px;
+  cursor: pointer;
+}
+
+.diagnostic-check__title-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.diagnostic-check__toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 32px;
+  color: var(--muted);
+  font-size: 11px;
+  cursor: pointer;
+}
+
+.diagnostic-check__toggle input {
+  width: 18px;
+  height: 18px;
+  accent-color: var(--accent);
+}
+
+.diagnostic-check.is-done {
+  border-color: rgba(240, 179, 90, 0.55);
+  background: rgba(240, 179, 90, 0.06);
+}
+
+.diagnostic-check.is-done .diagnostic-check__order {
+  color: var(--accent-2);
+}
