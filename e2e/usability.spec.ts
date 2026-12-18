@@ -66,6 +66,54 @@ test.describe("mobile-first", () => {
     await expect(detail).toBeHidden();
   });
 
+  test("navegação inferior usa rótulos curtos sem colisão no celular", async ({ page }) => {
+    await page.goto("/");
+    const tabs = page.locator(".mode-tabs button");
+    await expect(tabs).toHaveCount(6);
+    const layout = await tabs.evaluateAll((buttons) =>
+      buttons.map((button) => {
+        const rect = button.getBoundingClientRect();
+        const short = button.querySelector(".mode-tabs__label--short");
+        const full = button.querySelector(".mode-tabs__label--full");
+        const shortRect = short?.getBoundingClientRect();
+        return {
+          label: button.getAttribute("aria-label"),
+          text: short?.textContent ?? "",
+          inside: Boolean(
+            shortRect && shortRect.left >= rect.left - 0.5 && shortRect.right <= rect.right + 0.5,
+          ),
+          fullDisplay: full ? getComputedStyle(full).display : "",
+        };
+      }),
+    );
+    expect(layout.map((entry) => entry.label)).toEqual([
+      "Catálogo",
+      "Trilha",
+      "Vista 3D",
+      "Guias — Procedimentos",
+      "Diag — Diagnóstico",
+      "Quiz",
+    ]);
+    expect(layout.map((entry) => entry.text)).toEqual([
+      "Catálogo",
+      "Trilha",
+      "Vista 3D",
+      "Guias",
+      "Diag",
+      "Quiz",
+    ]);
+    for (const entry of layout) {
+      expect(entry.inside, entry.label ?? "").toBe(true);
+      expect(entry.fullDisplay).toBe("none");
+    }
+    await expect(page.locator(".brand__subtitle")).toBeHidden();
+    const widths = await page.evaluate(() => ({
+      scroll: document.documentElement.scrollWidth,
+      client: document.documentElement.clientWidth,
+    }));
+    expect(widths.scroll).toBeLessThanOrEqual(widths.client);
+  });
+
   test("etapa do procedimento aparece antes do 3D no celular", async ({ page }) => {
     await page.goto("/");
     await page.getByRole("tab", { name: "Procedimentos" }).click();

@@ -7208,3 +7208,26 @@ a.brand:hover .brand__title span {
     width: 100%;
   }
 }
+
+/* Navegação inferior compacta no celular: rótulos curtos sem colisão */
+.mode-tabs__label--short {
+  display: none;
+}
+@media (max-width: 860px) {
+  .mode-tabs__label--full {
+    display: none;
+  }
+  .mode-tabs__label--short {
+    display: inline;
+  }
+  .mode-tabs button {
+    gap: 2px;
+    font-size: 11px;
+    letter-spacing: 0.01em;
+  }
+}
+@media (max-width: 520px) {
+  .brand__subtitle {
+    display: none;
+  }
+}

@@ -115,13 +115,18 @@ const RELATION_TARGET_LABELS: Record<PartConnection["type"], string> = {
 
 const GuidedPathView = lazy(() => import("./guided/GuidedPathView"));
 
-const VIEW_TABS: Array<{ id: ViewMode; label: string; icon: IconName }> = [
-  { id: "catalog", label: "Catálogo", icon: "book" },
-  { id: "path", label: "Trilha", icon: "route" },
-  { id: "3d", label: "Vista 3D", icon: "cube" },
-  { id: "procedures", label: "Procedimentos", icon: "listChecks" },
-  { id: "diagnostics", label: "Diagnóstico", icon: "diagnostics" },
-  { id: "quiz", label: "Quiz", icon: "quiz" },
+const VIEW_TABS: Array<{
+  id: ViewMode;
+  label: string;
+  shortLabel: string;
+  icon: IconName;
+}> = [
+  { id: "catalog", label: "Catálogo", shortLabel: "Catálogo", icon: "book" },
+  { id: "path", label: "Trilha", shortLabel: "Trilha", icon: "route" },
+  { id: "3d", label: "Vista 3D", shortLabel: "Vista 3D", icon: "cube" },
+  { id: "procedures", label: "Procedimentos", shortLabel: "Guias", icon: "listChecks" },
+  { id: "diagnostics", label: "Diagnóstico", shortLabel: "Diag", icon: "diagnostics" },
+  { id: "quiz", label: "Quiz", shortLabel: "Quiz", icon: "quiz" },
 ];
 
 type AssemblyNodeProps = {
@@ -1491,6 +1496,9 @@ function VehicleWorkspace({
                 type="button"
                 role="tab"
                 id={`tab-${tab.id}`}
+                aria-label={
+                  tab.shortLabel === tab.label ? tab.label : `${tab.shortLabel} — ${tab.label}`
+                }
                 aria-selected={viewMode === tab.id}
                 aria-controls={`panel-${tab.id}`}
                 tabIndex={viewMode === tab.id ? 0 : -1}
@@ -1498,7 +1506,10 @@ function VehicleWorkspace({
                 onKeyDown={(event) => handleTabKeyDown(event, index)}
               >
                 <Icon name={tab.icon} className="mode-tabs__icon" />
-                {tab.label}
+                <span className="mode-tabs__label mode-tabs__label--full">{tab.label}</span>
+                <span className="mode-tabs__label mode-tabs__label--short" aria-hidden="true">
+                  {tab.shortLabel}
+                </span>
               </button>
             ))}
           </div>
