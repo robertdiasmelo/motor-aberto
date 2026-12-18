@@ -17,12 +17,14 @@ import {
 type MaintenanceLogDialogProps = {
   vehicleId: string;
   procedures: Procedure[];
+  initialProcedureId?: string | null;
   onClose: () => void;
 };
 
 export default function MaintenanceLogDialog({
   vehicleId,
   procedures,
+  initialProcedureId = null,
   onClose,
 }: MaintenanceLogDialogProps) {
   const dialogRef = useRef<HTMLElement>(null);
@@ -31,7 +33,11 @@ export default function MaintenanceLogDialog({
   const [entries, setEntries] = useState<MaintenanceEntry[]>(() => readMaintenanceLog(vehicleId));
   const [date, setDate] = useState(() => todayIsoDate());
   const [km, setKm] = useState("");
-  const [procedureId, setProcedureId] = useState("");
+  const [procedureId, setProcedureId] = useState(() =>
+    initialProcedureId && procedures.some((procedure) => procedure.id === initialProcedureId)
+      ? initialProcedureId
+      : "",
+  );
   const [note, setNote] = useState("");
   const [error, setError] = useState<string | null>(null);
 

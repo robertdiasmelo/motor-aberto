@@ -6243,3 +6243,16 @@ a.brand:hover .brand__title span {
     grid-template-columns: 1fr;
   }
 }
+
+.progress-panel__count {
+  display: inline-grid;
+  place-items: center;
+  min-width: 18px;
+  height: 18px;
+  padding: 0 4px;
+  border-radius: 9px;
+  background: var(--accent-2);
+  color: #16120b;
+  font-size: 10px;
+  font-weight: 700;
+}

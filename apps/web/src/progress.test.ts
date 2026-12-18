@@ -46,6 +46,9 @@ describe("computeProgress", () => {
     expect(unlocked(summary)).toContain("proc-all");
     expect(unlocked(summary)).toContain("diag-all");
     expect(unlocked(summary)).not.toContain("quiz-10");
+    const withMaintenance = computeProgress([], [], [], 0, targets, 3);
+    expect(withMaintenance.maintenanceEntries).toBe(3);
+    expect(unlocked(withMaintenance)).toEqual(["maintenance-first", "maintenance-3"]);
   });
 
   it("não libera conquistas de total quando o catálogo está vazio", () => {

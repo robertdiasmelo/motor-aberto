@@ -116,9 +116,17 @@ export default function ProgressPanel({
       </ul>
 
       {onOpenMaintenance ? (
-        <button type="button" className="progress-panel__action" onClick={onOpenMaintenance}>
+        <button
+          type="button"
+          className="progress-panel__action"
+          aria-label="Diário de manutenção"
+          onClick={onOpenMaintenance}
+        >
           <Icon name="wrench" size={14} />
           Diário de manutenção
+          {summary.maintenanceEntries > 0 ? (
+            <span className="progress-panel__count">{summary.maintenanceEntries}</span>
+          ) : null}
         </button>
       ) : null}
     </section>

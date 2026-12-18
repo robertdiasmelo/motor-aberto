@@ -1,3 +1,4 @@
+import { readMaintenanceLog } from "./maintenance/maintenanceLog";
 import { readVehicleStorage, writeVehicleStorage } from "./storage";
 
 export const PROGRESS_EVENT = "motor-aberto:progress";
@@ -31,6 +32,7 @@ export type ProgressSummary = {
   diagnosticsTotal: number;
   quizBest: number;
   quizTotal: number;
+  maintenanceEntries: number;
   achievements: ProgressAchievement[];
 };
 
@@ -64,6 +66,7 @@ export function computeProgress(
   viewedDiagnosticIds: readonly string[],
   quizBest: number,
   targets: ProgressTargets,
+  maintenanceCount = 0,
 ): ProgressSummary {
   const targetsPart = new Set(targets.partIds);
   const targetsProcedure = new Set(targets.procedureIds);
@@ -160,6 +163,22 @@ export function computeProgress(
       current: best,
       target: 10,
     },
+    {
+      id: "maintenance-first",
+      title: "Diário iniciado",
+      description: "Registre pelo menos 1 manutenção no diário.",
+      unlocked: maintenanceCount >= 1,
+      current: maintenanceCount,
+      target: 1,
+    },
+    {
+      id: "maintenance-3",
+      title: "Histórico em dia",
+      description: "Registre 3 manutenções no diário.",
+      unlocked: maintenanceCount >= 3,
+      current: maintenanceCount,
+      target: 3,
+    },
   ];
 
   return {
@@ -171,6 +190,7 @@ export function computeProgress(
     diagnosticsTotal,
     quizBest: best,
     quizTotal: QUIZ_TOTAL,
+    maintenanceEntries: Math.max(0, maintenanceCount),
     achievements,
   };
 }
@@ -182,6 +202,7 @@ export function readProgressSummary(vehicleId: string, targets: ProgressTargets)
     readStringArray(vehicleId, VIEWED_DIAGNOSTICS_KEY),
     readQuizBest(vehicleId),
     targets,
+    readMaintenanceLog(vehicleId).length,
   );
 }
 

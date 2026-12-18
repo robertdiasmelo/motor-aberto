@@ -660,7 +660,10 @@ function VehicleWorkspace({
   const [diagnosticRequest, setDiagnosticRequest] = useState<{ id: string; token: number } | null>(
     null,
   );
-  const [maintenanceOpen, setMaintenanceOpen] = useState(false);
+  const [maintenanceRequest, setMaintenanceRequest] = useState<{
+    procedureId?: string;
+    token: number;
+  } | null>(null);
 
   const viewerProfile = getVehicleViewerProfile(catalog.vehicle.id);
   const homeSearch = buildVehicleSearch("", catalog.vehicle.id, DEFAULT_VEHICLE_ID);
@@ -732,8 +735,8 @@ function VehicleWorkspace({
 
       if (vehicleSheetOpen) {
         setVehicleSheetOpen(false);
-      } else if (maintenanceOpen) {
-        setMaintenanceOpen(false);
+      } else if (maintenanceRequest) {
+        setMaintenanceRequest(null);
       } else if (infoTopic) {
         setInfoTopic(null);
       } else if (helpOpen) {
@@ -748,7 +751,7 @@ function VehicleWorkspace({
 
     window.addEventListener("keydown", handleKeyDown);
     return () => window.removeEventListener("keydown", handleKeyDown);
-  }, [vehicleSheetOpen, maintenanceOpen, infoTopic, helpOpen, filtersOpen, detailSheetOpen]);
+  }, [vehicleSheetOpen, maintenanceRequest, infoTopic, helpOpen, filtersOpen, detailSheetOpen]);
 
   const activeAssemblyIds = useMemo(() => {
     if (!selectedAssemblyId) {
@@ -1145,7 +1148,7 @@ function VehicleWorkspace({
             procedureIds={progressTargets.procedureIds}
             diagnosticIds={progressTargets.diagnosticIds}
             onOpenMaintenance={() => {
-              setMaintenanceOpen(true);
+              setMaintenanceRequest({ token: Date.now() });
               setFiltersOpen(false);
             }}
           />
@@ -1237,6 +1240,9 @@ function VehicleWorkspace({
                 onSelectPart={setSelectedPartId}
                 onPlayerChange={setProcedurePlayerActive}
                 initialProcedureId={procedureRequest?.id ?? null}
+                onOpenMaintenance={(procedureId) =>
+                  setMaintenanceRequest({ procedureId, token: Date.now() })
+                }
               />
             </div>
           ) : viewMode === "diagnostics" ? (
@@ -1561,11 +1567,13 @@ function VehicleWorkspace({
       ) : null}
       {helpOpen ? <HelpSheet onClose={() => setHelpOpen(false)} /> : null}
       {infoTopic ? <InfoSheet topic={infoTopic} onClose={() => setInfoTopic(null)} /> : null}
-      {maintenanceOpen ? (
+      {maintenanceRequest ? (
         <MaintenanceLogDialog
+          key={maintenanceRequest.token}
           vehicleId={catalog.vehicle.id}
           procedures={catalog.procedures}
-          onClose={() => setMaintenanceOpen(false)}
+          initialProcedureId={maintenanceRequest.procedureId ?? null}
+          onClose={() => setMaintenanceRequest(null)}
         />
       ) : null}
     </>

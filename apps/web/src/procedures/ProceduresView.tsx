@@ -40,6 +40,7 @@ type ProceduresViewProps = {
   onSelectPart: (partId: string | null) => void;
   onPlayerChange?: (active: boolean) => void;
   initialProcedureId?: string | null;
+  onOpenMaintenance?: (procedureId: string) => void;
 };
 
 function readCompletedIds(vehicleId: string): string[] {
@@ -103,6 +104,7 @@ export default function ProceduresView({
   onSelectPart,
   onPlayerChange,
   initialProcedureId = null,
+  onOpenMaintenance,
 }: ProceduresViewProps) {
   const [procedureId, setProcedureId] = useState<string | null>(() =>
     initialProcedureId && procedures.some((item) => item.id === initialProcedureId)
@@ -607,6 +609,16 @@ export default function ProceduresView({
               >
                 Rever no modo guiado
               </button>
+              {onOpenMaintenance ? (
+                <button
+                  type="button"
+                  className="procedure-complete__button"
+                  onClick={() => onOpenMaintenance(procedure.id)}
+                >
+                  <Icon name="wrench" size={14} />
+                  Registrar no diário
+                </button>
+              ) : null}
               <button type="button" className="procedure-complete__button" onClick={backToList}>
                 Voltar aos procedimentos
               </button>
@@ -712,6 +724,16 @@ export default function ProceduresView({
             <button type="button" className="procedure-complete__button" onClick={restartProcedure}>
               Refazer
             </button>
+            {onOpenMaintenance ? (
+              <button
+                type="button"
+                className="procedure-complete__button"
+                onClick={() => onOpenMaintenance(procedure.id)}
+              >
+                <Icon name="wrench" size={14} />
+                Registrar no diário
+              </button>
+            ) : null}
             <button type="button" className="procedure-complete__button" onClick={backToList}>
               Voltar aos procedimentos
             </button>
