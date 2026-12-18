@@ -1,4 +1,4 @@
-import type { Assembly, Part } from "@motor-aberto/schema";
+import type { Assembly, Part, System } from "@motor-aberto/schema";
 import { useEffect, useRef, useState } from "react";
 import { Icon } from "../components/Icon";
 import { playFeedback } from "../feedback";
@@ -25,10 +25,12 @@ export default function QuizView({
   vehicleId,
   parts,
   assemblies,
+  systems,
 }: {
   vehicleId: string;
   parts: Part[];
   assemblies: Assembly[];
+  systems: System[];
 }) {
   const [questions, setQuestions] = useState<QuizQuestion[]>([]);
   const [index, setIndex] = useState(0);
@@ -51,7 +53,7 @@ export default function QuizView({
   }, [finished]);
 
   const start = () => {
-    setQuestions(buildQuiz(parts, assemblies, QUESTION_COUNT, Date.now()));
+    setQuestions(buildQuiz(parts, assemblies, QUESTION_COUNT, Date.now(), systems));
     setIndex(0);
     setScore(0);
     setSelected(null);

@@ -1,5 +1,7 @@
 # Quiz de identificação
 
+> Além de função, montagem, apelidos e “qual não pertence”, o quiz inclui perguntas de **sistema do veículo** (Motor, Arrefecimento, Freios etc.) geradas dos 10 sistemas do catálogo.
+
 O quiz transforma o catálogo em **fixação ativa**. Ele gera perguntas a partir do próprio conteúdo, sem banco de perguntas separado.
 
 ## Tipos de pergunta
@@ -8,6 +10,7 @@ O quiz transforma o catálogo em **fixação ativa**. Ele gera perguntas a parti
 2. **Peça → montagem:** “A qual montagem pertence a peça …?”
 3. **Apelido → peça:** “Qual peça também é chamada de …?”
 4. **Qual não pertence:** três peças de uma montagem + uma intrusa.
+5. **Peça → sistema:** “A qual sistema do veículo pertence a peça …?” (usa os 10 sistemas do catálogo).
 
 Cada pergunta tem 4 opções, uma correta e uma explicação. As opções são embaralhadas com uma seed; os testes usam seed fixa para serem determinísticos.
 
@@ -24,7 +27,7 @@ Cada pergunta tem 4 opções, uma correta e uma explicação. As opções são e
 
 - `apps/web/src/quiz/quiz.ts` — geração determinística das perguntas.
 - `apps/web/src/quiz/QuizView.tsx` — interface e estado da rodada.
-- `apps/web/src/quiz/quiz.test.ts` — 4 testes de geração.
+- `apps/web/src/quiz/quiz.test.ts` — testes de geração (inclui perguntas de sistema).
 - `e2e/learning.spec.ts` — fluxo completo de 10 perguntas.
 
 ## Por que gerar do catálogo

@@ -37,4 +37,11 @@ describe("buildQuiz", () => {
     const kinds = new Set(buildQuiz(parts, assemblies, 10, 5).map((question) => question.kind));
     expect(kinds.size).toBeGreaterThan(1);
   });
+
+  it("inclui perguntas de sistema quando os sistemas são informados", () => {
+    const questions = buildQuiz(parts, assemblies, 10, 7, catalog.systems);
+    const systemQuestions = questions.filter((question) => question.kind === "system");
+    expect(systemQuestions.length).toBeGreaterThan(0);
+    expect(systemQuestions[0]?.options).toHaveLength(4);
+  });
 });

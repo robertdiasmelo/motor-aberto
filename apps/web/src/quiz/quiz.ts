@@ -1,7 +1,7 @@
-import type { Assembly, Part } from "@motor-aberto/schema";
+import type { Assembly, Part, System } from "@motor-aberto/schema";
 import { mulberry32, shuffle } from "../random";
 
-export type QuizKind = "function" | "assembly" | "alias" | "odd-one-out";
+export type QuizKind = "function" | "assembly" | "alias" | "odd-one-out" | "system";
 
 export type QuizQuestion = {
   id: string;
@@ -46,11 +46,14 @@ export function buildQuiz(
   assemblies: readonly Assembly[],
   count = 10,
   seed = 1,
+  systems: readonly System[] = [],
 ): QuizQuestion[] {
   const random = mulberry32(seed);
   const assemblyById = new Map(assemblies.map((assembly) => [assembly.id, assembly]));
+  const systemById = new Map(systems.map((system) => [system.id, system]));
   const partNames = uniqueStrings(parts.map((part) => part.name));
   const assemblyNames = uniqueStrings(assemblies.map((assembly) => assembly.name));
+  const systemNames = uniqueStrings(systems.map((system) => system.name));
   const partsByAssembly = new Map<string, Part[]>();
 
   for (const part of parts) {
@@ -63,7 +66,7 @@ export function buildQuiz(
   const usedPartIds = new Set<string>();
   const usedPrompts = new Set<string>();
   const orderedParts = shuffle(parts, random);
-  const kinds: QuizKind[] = ["function", "assembly", "alias", "odd-one-out"];
+  const kinds: QuizKind[] = ["function", "assembly", "alias", "odd-one-out", "system"];
 
   for (const part of orderedParts) {
     if (questions.length >= count) {
@@ -115,6 +118,22 @@ export function buildQuiz(
           explanation: `${part.name} também é conhecida como “${part.aliases[0]}”.`,
           partId: part.id,
         };
+      }
+    } else if (kind === "system") {
+      const system = systemById.get(part.systemId);
+      if (system && systemNames.length >= 2) {
+        const options = pickOptions(system.name, systemNames, random);
+        if (options) {
+          question = {
+            id: `system:${part.id}`,
+            kind,
+            prompt: `A qual sistema do veículo pertence a peça “${part.name}”?`,
+            options: options.options,
+            answerIndex: options.answerIndex,
+            explanation: `${part.name} faz parte do sistema ${system.name}.`,
+            partId: part.id,
+          };
+        }
       }
     } else if (kind === "odd-one-out" && assembly) {
       const members = partsByAssembly.get(assembly.id) ?? [];

@@ -1391,6 +1391,7 @@ function VehicleWorkspace({
                 vehicleId={catalog.vehicle.id}
                 parts={catalog.parts}
                 assemblies={catalog.assemblies}
+                systems={catalog.systems}
               />
             </div>
           ) : viewMode === "procedures" ? (
