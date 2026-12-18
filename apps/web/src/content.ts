@@ -131,7 +131,14 @@ function parseBundle(vehicleId: string, draft: BundleDraft): VehicleBundle {
   }
 
   const parts = draft.rawParts.flatMap(({ value }) => PartListSchema.parse(value));
-  const procedures = draft.rawProcedures.flatMap(({ value }) => ProcedureListSchema.parse(value));
+  const systemRank = new Map(systems.map((system, index) => [system.id, index]));
+  const procedures = draft.rawProcedures
+    .flatMap(({ value }) => ProcedureListSchema.parse(value))
+    .sort(
+      (a, b) =>
+        (systemRank.get(a.systemId) ?? systems.length) -
+        (systemRank.get(b.systemId) ?? systems.length),
+    );
 
   return { vehicle, sources, systems, parts, procedures };
 }

@@ -1,0 +1,109 @@
+[
+  {
+    "id": "proc.ignition.spark-plugs",
+    "vehicleId": "gol-1995-cli-16",
+    "systemId": "ignition",
+    "title": "Trocar as velas de ignição",
+    "slug": "trocar-velas-de-ignicao",
+    "difficulty": 1,
+    "estimatedMinutes": 30,
+    "tools": [
+      "chave de vela 16 mm ou equivalente",
+      "torquímetro",
+      "extensão e catraca",
+      "pano limpo",
+      "soprador ou pincel"
+    ],
+    "partIds": ["part.ignition.spark-plug", "part.ignition.spark-plug-wires"],
+    "safety": [
+      "Trabalhe com o motor frio: velas e cabeçote quentes causam queimaduras.",
+      "Não aperte além de 25 Nm: a rosca M14×1,25 no cabeçote de alumínio pode espanar.",
+      "Identifique os cabos antes de removê-los para manter a ordem de ignição 1-3-4-2."
+    ],
+    "steps": [
+      {
+        "id": "proc.ignition.spark-plugs.step-1",
+        "order": 1,
+        "title": "Prepare o carro",
+        "instruction": "Estacione em local plano, desligue o motor e espere esfriar. Limpe ao redor da região das velas para evitar que sujeira caia nos cilindros.",
+        "partIds": [],
+        "tools": ["pano limpo", "soprador ou pincel"]
+      },
+      {
+        "id": "proc.ignition.spark-plugs.step-2",
+        "order": 2,
+        "title": "Confira a ordem de ignição",
+        "instruction": "Anote o posicionamento dos cabos na tampa do distribuidor antes de mexer: a ordem de ignição do AP-1600 é 1-3-4-2.",
+        "partIds": ["part.ignition.spark-plug-wires"],
+        "tools": []
+      },
+      {
+        "id": "proc.ignition.spark-plugs.step-3",
+        "order": 3,
+        "title": "Remova os cabos de vela",
+        "instruction": "Puxe cada cabo pelo terminal de borracha, nunca pelo fio, e mantenha os cabos identificados por cilindro.",
+        "partIds": ["part.ignition.spark-plug-wires"],
+        "tools": ["pano limpo"],
+        "warning": "Não puxe pelo cabo: o condutor interno pode romper."
+      },
+      {
+        "id": "proc.ignition.spark-plugs.step-4",
+        "order": 4,
+        "title": "Remova as velas antigas",
+        "instruction": "Solte as velas com a chave de vela, girando no sentido anti-horário, e retire uma por vez para não trocar a posição de cilindros.",
+        "partIds": ["part.ignition.spark-plug"],
+        "tools": ["chave de vela 16 mm ou equivalente", "extensão e catraca"]
+      },
+      {
+        "id": "proc.ignition.spark-plugs.step-5",
+        "order": 5,
+        "title": "Inspecione as velas e a rosca",
+        "instruction": "Confira cerâmica, eletrodos e rosca das velas antigas. Se houver óleo na rosca ou na cerâmica, investigue vazamento antes de instalar as novas.",
+        "partIds": ["part.ignition.spark-plug"],
+        "tools": ["pano limpo"],
+        "verification": "Velas novas com cerâmica íntegra e rosca limpa; a folga dos eletrodos não está consolidada nas fontes — conferir no manual da unidade antes de regular."
+      },
+      {
+        "id": "proc.ignition.spark-plugs.step-6",
+        "order": 6,
+        "title": "Instale e aperte as velas novas",
+        "instruction": "Rosqueie cada vela nova com a mão até assentar e aperte com torquímetro a 25 Nm (rosca M14×1,25).",
+        "partIds": ["part.ignition.spark-plug"],
+        "tools": ["chave de vela 16 mm ou equivalente", "torquímetro", "extensão e catraca"],
+        "torque": {
+          "value": 25,
+          "unit": "Nm",
+          "notes": "Manual técnico AP 1800 p. 100 e tabela de torques AP; rosca M14×1,25."
+        },
+        "warning": "Não aperte além de 25 Nm: a rosca no cabeçote de alumínio pode espanar."
+      },
+      {
+        "id": "proc.ignition.spark-plugs.step-7",
+        "order": 7,
+        "title": "Reconecte os cabos na ordem 1-3-4-2",
+        "instruction": "Encaixe os cabos nas velas e na tampa do distribuidor respeitando a ordem 1-3-4-2 e o roteamento original, longe de peças quentes.",
+        "partIds": ["part.ignition.spark-plug-wires"],
+        "tools": []
+      },
+      {
+        "id": "proc.ignition.spark-plugs.step-8",
+        "order": 8,
+        "title": "Confira o resultado",
+        "instruction": "Ligue o motor e observe a marcha lenta e a resposta ao acelerador.",
+        "partIds": ["part.ignition.spark-plug", "part.ignition.spark-plug-wires"],
+        "tools": [],
+        "verification": "Motor liga, marcha lenta estável, sem falhas de ignição e sem luz de injeção acesa."
+      }
+    ],
+    "sources": [
+      "catalogo-pecas-gol-saveiro-2008",
+      "manual-ap1800-vw-ford",
+      "manual-reparacion-gol-g2",
+      "manual-haynes-golf-jetta-mk2"
+    ],
+    "review": {
+      "status": "reviewed",
+      "notes": "Passos, ordem 1-3-4-2 e torque de 25 Nm conferidos contra manual AP 1800 (p. 100), manual Gol G2 (p. 15) e Haynes em 18/12/2026; conferência física pendente."
+    }
+  }
+]

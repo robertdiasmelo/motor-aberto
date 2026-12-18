@@ -17,7 +17,7 @@ describe("conteúdo do Gol 1995", () => {
     expect(bundle.systems).toHaveLength(10);
     expect(bundle.systems[0]?.assemblies).toHaveLength(12);
     expect(bundle.parts).toHaveLength(58);
-    expect(bundle.procedures).toHaveLength(3);
+    expect(bundle.procedures).toHaveLength(5);
     expect(bundle.systems[0]?.occurrences).toHaveLength(25);
     expect(bundle.systems[0]?.relations).toHaveLength(21);
     expect(bundle.systems[1]?.id).toBe("cooling");
@@ -41,6 +41,22 @@ describe("conteúdo do Gol 1995", () => {
     expect(bundle.systems[8]?.id).toBe("body");
     expect(bundle.systems[9]?.id).toBe("lubrication");
     expect(bundle.parts.every((part) => part.kind !== undefined)).toBe(true);
+  });
+
+  it("inclui procedimentos de arrefecimento e ignição com torques documentados", async () => {
+    const bundle = await loadBundle("gol-1995-cli-16");
+    const coolant = bundle.procedures.find(
+      (procedure) => procedure.id === "proc.cooling.coolant-check",
+    );
+    const plugs = bundle.procedures.find(
+      (procedure) => procedure.id === "proc.ignition.spark-plugs",
+    );
+    expect(coolant?.steps).toHaveLength(6);
+    expect(plugs?.steps).toHaveLength(8);
+    expect(plugs?.steps.find((step) => step.order === 6)?.torque).toMatchObject({
+      value: 25,
+      unit: "Nm",
+    });
   });
 
   it("tem ocorrências com quantidade e relações mecânicas válidas", async () => {

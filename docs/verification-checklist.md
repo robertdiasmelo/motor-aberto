@@ -80,7 +80,7 @@ Para cada peça marcar: **OEM** confere com catálogo/peça física; **Local** c
 | 57  | Para-choques dianteiro/traseiro (`part.body.bumpers`) — fixadores a conferir                                               | [ ] | [ ]   | [ ]    | [ ]       |                |
 | 58  | Interruptor de pressão de óleo (`part.lubrication.oil-pressure-switch`) — pressão mínima 2,0 bar                           | [ ] | [ ]   | [ ]    | [ ]       |                |
 
-## 3. Procedimentos (3)
+## 3. Procedimentos (5)
 
 ### Trocar a junta da tampa de válvulas (`proc.engine.valve-cover-gasket`)
 
@@ -111,6 +111,22 @@ Para cada peça marcar: **OEM** confere com catálogo/peça física; **Local** c
 - [ ] Torques conferidos: passo 6: 45 Nm; passo 7: 45 Nm; passo 8: 10 Nm; passo 9: 20 Nm
 - [ ] Evidência/foto do passo-chave registrada sem placa/VIN/nº do motor.
 - [ ] Revisor: (nome/registro) — Data: dd/mm/aaaa
+
+### Verificar e completar o fluido de arrefecimento (`proc.cooling.coolant-check`)
+
+- Passos: 6 · Ferramentas citadas: 3 · Avisos: 3
+- [ ] Sequência reproduzível no carro real (motor frio antes de abrir; nível entre mínimo e máximo).
+- [ ] Mistura 40% aditivo N-052.774-A060 (ou G11) + 60% água conferida.
+- [ ] Inspeção de mangueiras/radiador/termostato coerente com o manual.
+- [ ] Evidência registrada sem placa/VIN/nº do motor. Revisor: (nome/registro) — Data: dd/mm/aaaa
+
+### Trocar as velas de ignição (`proc.ignition.spark-plugs`)
+
+- Passos: 8 · Ferramentas citadas: 5 · Avisos: 3
+- [ ] Ordem 1-3-4-2 e identificação dos cabos conferidas.
+- [ ] Torque de 25 Nm (rosca M14×1,25) conferido no manual da unidade.
+- [ ] Folga dos eletrodos confirmada no manual (pendente nas fontes consolidadas).
+- [ ] Evidência registrada sem placa/VIN/nº do motor. Revisor: (nome/registro) — Data: dd/mm/aaaa
 
 ## 4. Promoção para `verified`
 

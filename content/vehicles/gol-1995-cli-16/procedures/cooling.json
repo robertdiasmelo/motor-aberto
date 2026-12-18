@@ -1,0 +1,87 @@
+[
+  {
+    "id": "proc.cooling.coolant-check",
+    "vehicleId": "gol-1995-cli-16",
+    "systemId": "cooling",
+    "title": "Verificar e completar o fluido de arrefecimento",
+    "slug": "verificar-fluido-de-arrefecimento",
+    "difficulty": 1,
+    "estimatedMinutes": 15,
+    "tools": ["pano limpo", "funil", "recipiente com mistura 40/60"],
+    "partIds": [
+      "part.cooling.coolant-reservoir",
+      "part.cooling.radiator",
+      "part.cooling.radiator-hoses",
+      "part.cooling.thermostat"
+    ],
+    "safety": [
+      "Nunca abra a tampa do sistema de arrefecimento com o motor quente: o vapor pressurizado pode causar queimaduras graves.",
+      "Use apenas mistura de 40% aditivo VW N-052.774-A060 (ou equivalente G11) e 60% água; não use água pura.",
+      "Descarte o líquido usado em local autorizado."
+    ],
+    "steps": [
+      {
+        "id": "proc.cooling.coolant-check.step-1",
+        "order": 1,
+        "title": "Prepare o carro",
+        "instruction": "Estacione em local plano, desligue o motor e espere o sistema esfriar completamente antes de tocar na tampa.",
+        "partIds": [],
+        "tools": [],
+        "warning": "Motor quente mantém o sistema pressurizado; abrir a tampa antes de esfriar causa queimaduras."
+      },
+      {
+        "id": "proc.cooling.coolant-check.step-2",
+        "order": 2,
+        "title": "Confira o nível no reservatório",
+        "instruction": "Com o motor frio, observe o nível no reservatório de expansão: ele deve ficar entre as marcas de mínimo e máximo.",
+        "partIds": ["part.cooling.coolant-reservoir"],
+        "tools": ["pano limpo"]
+      },
+      {
+        "id": "proc.cooling.coolant-check.step-3",
+        "order": 3,
+        "title": "Complete com a mistura correta",
+        "instruction": "Se o nível estiver baixo, complete com a mistura de 40% aditivo VW N-052.774-A060 (ou equivalente G11) e 60% água, usando funil limpo até a marca de máximo.",
+        "partIds": ["part.cooling.coolant-reservoir"],
+        "tools": ["funil", "recipiente com mistura 40/60"],
+        "warning": "Não use água pura nem aditivo de outra especificação."
+      },
+      {
+        "id": "proc.cooling.coolant-check.step-4",
+        "order": 4,
+        "title": "Inspecione o circuito",
+        "instruction": "Verifique mangueiras, abraçadeiras e o radiador em busca de rachaduras, ressecamento, umidade ou crostas de vazamento.",
+        "partIds": ["part.cooling.radiator-hoses", "part.cooling.radiator"],
+        "tools": ["pano limpo"],
+        "verification": "Sem trincas, abraçadeiras frouxas ou marcas de vazamento no radiador e nas mangueiras."
+      },
+      {
+        "id": "proc.cooling.coolant-check.step-5",
+        "order": 5,
+        "title": "Verifique a causa se o nível cair novamente",
+        "instruction": "Se o nível baixar de forma recorrente, investigue vazamentos e o termostato antes de apenas completar o reservatório.",
+        "partIds": ["part.cooling.thermostat", "part.cooling.radiator-hoses"],
+        "tools": [],
+        "warning": "Superaquecimento pode danificar o cabeçote; pare o motor se o indicador de temperatura subir."
+      },
+      {
+        "id": "proc.cooling.coolant-check.step-6",
+        "order": 6,
+        "title": "Confira o resultado",
+        "instruction": "Feche a tampa, ligue o motor e deixe aquecer até o eletroventilador acionar. Desligue, espere esfriar e reconfira o nível.",
+        "partIds": ["part.cooling.coolant-reservoir"],
+        "tools": ["pano limpo"],
+        "verification": "Nível entre mínimo e máximo com o motor frio e sem vazamentos visíveis após o aquecimento."
+      }
+    ],
+    "sources": [
+      "manual-ap1800-vw-ford",
+      "manual-reparacion-gol-g2",
+      "manual-haynes-golf-jetta-mk2"
+    ],
+    "review": {
+      "status": "reviewed",
+      "notes": "Passos conferidos contra manual técnico AP 1800 (p. 103), manual de reparação Gol G2 (p. 13) e Haynes em 18/12/2026; conferência física pendente."
+    }
+  }
+]
