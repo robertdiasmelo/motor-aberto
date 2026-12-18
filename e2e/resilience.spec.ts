@@ -43,4 +43,25 @@ test.describe("resiliência do 3D", () => {
     await expect(page.locator("canvas")).toBeVisible();
     await expect(page.getByTestId("viewer-loading-overlay")).toBeHidden({ timeout: 15_000 });
   });
+
+  test("abre esquema 2D interativo quando o 3D falha", async ({ page }) => {
+    await page.route("**/models/**/ap1600.glb", (route) => route.abort("failed"));
+    await page.goto("/");
+    await page.getByRole("tab", { name: "Vista 3D" }).click();
+
+    const error = page.getByTestId("viewer-error");
+    await expect(error).toBeVisible({ timeout: 15_000 });
+    await error.getByRole("button", { name: "Abrir esquema 2D" }).click();
+
+    const fallback = page.getByTestId("viewer-2d");
+    await expect(fallback).toBeVisible();
+    await expect(fallback.getByTestId("viewer-2d-part")).toHaveCount(19);
+    await fallback.getByRole("button", { name: "Cárter", exact: true }).click();
+    await expect(
+      page.locator("aside.detail--part").getByRole("heading", { name: "Cárter", exact: true }),
+    ).toBeVisible();
+
+    await page.getByRole("button", { name: "Carro completo" }).click();
+    await expect(fallback.getByTestId("viewer-2d-system")).toHaveCount(11);
+  });
 });

@@ -37,6 +37,7 @@ import { explodePosition, type Vec3 } from "./explode.js";
 import { getPartGeometry } from "./meshGeometry.js";
 import type { PartView } from "./partViews.js";
 import VehicleBlockout from "./VehicleBlockout.js";
+import Viewer2DFallback from "./Viewer2DFallback.js";
 import { VEHICLE_FOCUS_VIEWS, type VehicleFocusView } from "./vehicleExplode.js";
 import type { VehicleViewerProfile } from "./vehicleProfiles.js";
 import {
@@ -135,14 +136,18 @@ const SCENE_CAMERAS: Record<ViewerScene, SceneCameraConfig> = {
   },
 };
 
-type ViewerErrorBoundaryProps = { children: ReactNode; onRetry: () => void };
-type ViewerErrorBoundaryState = { hasError: boolean };
+type ViewerErrorBoundaryProps = {
+  children: ReactNode;
+  onRetry: () => void;
+  fallback2d?: ReactNode;
+};
+type ViewerErrorBoundaryState = { hasError: boolean; show2d: boolean };
 
 class ViewerErrorBoundary extends Component<ViewerErrorBoundaryProps, ViewerErrorBoundaryState> {
-  override state: ViewerErrorBoundaryState = { hasError: false };
+  override state: ViewerErrorBoundaryState = { hasError: false, show2d: false };
 
   static getDerivedStateFromError(): ViewerErrorBoundaryState {
-    return { hasError: true };
+    return { hasError: true, show2d: false };
   }
 
   override componentDidCatch(error: Error): void {
@@ -151,16 +156,30 @@ class ViewerErrorBoundary extends Component<ViewerErrorBoundaryProps, ViewerErro
 
   override render(): ReactNode {
     if (this.state.hasError) {
+      if (this.state.show2d && this.props.fallback2d) {
+        return this.props.fallback2d;
+      }
       return (
         <div className="viewer-error" role="alert" data-testid="viewer-error">
           <strong>Não foi possível carregar o 3D.</strong>
           <p>
             Verifique sua conexão ou se o navegador tem WebGL. Você pode continuar usando o
-            catálogo, os procedimentos e o quiz.
+            catálogo, os procedimentos e o quiz — ou abrir um esquema 2D simplificado.
           </p>
-          <button type="button" className="viewer-error__retry" onClick={this.props.onRetry}>
-            Tentar novamente
-          </button>
+          <div className="viewer-error__actions">
+            <button type="button" className="viewer-error__retry" onClick={this.props.onRetry}>
+              Tentar novamente
+            </button>
+            {this.props.fallback2d ? (
+              <button
+                type="button"
+                className="viewer-error__retry"
+                onClick={() => this.setState({ show2d: true })}
+              >
+                Abrir esquema 2D
+              </button>
+            ) : null}
+          </div>
         </div>
       );
     }
@@ -1038,7 +1057,26 @@ export default function EngineViewer({
           <span>{loadingActive && progress > 0 ? `${progressPercent}%` : "preparando a cena"}</span>
         </div>
       ) : null}
-      <ViewerErrorBoundary key={retryKey} onRetry={handleRetry}>
+      <ViewerErrorBoundary
+        key={retryKey}
+        onRetry={handleRetry}
+        fallback2d={
+          <Viewer2DFallback
+            sceneMode={sceneMode}
+            parts={parts}
+            viewerProfile={viewerProfile}
+            selectedPartId={selectedPartId}
+            onSelectPart={onSelectPart}
+            selectedSystemId={selectedSystemId}
+            onSelectSystem={onSelectSystem}
+            explode={explode}
+            showLabels={showLabels}
+            focusPartIds={focusPartIds}
+            cameraPreset={cameraPreset}
+            onRetry={handleRetry}
+          />
+        }
+      >
         <Canvas
           shadows="percentage"
           frameloop="demand"

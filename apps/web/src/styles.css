@@ -6401,3 +6401,63 @@ a.brand:hover .brand__title span {
   opacity: 0.45;
   cursor: not-allowed;
 }
+
+/* Fallback 2.5D (esquema SVG quando o 3D falha) */
+
+.viewer-error__actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 8px;
+}
+
+.viewer-2d {
+  display: grid;
+  gap: 12px;
+  padding: 12px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  background: #0b0c0e;
+}
+
+.viewer-2d__head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.viewer-2d__head p {
+  margin: 4px 0 0;
+  max-width: 62ch;
+  color: var(--muted);
+  font-size: 12px;
+  line-height: 1.45;
+}
+
+.viewer-2d__svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  max-height: 460px;
+  border: 1px solid var(--border);
+  border-radius: 4px;
+}
+
+.viewer-2d__parts {
+  display: flex;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  flex-wrap: wrap;
+  gap: 6px;
+  max-height: 150px;
+  overflow: auto;
+}
+
+.viewer-2d__parts .viewer-chip.is-selected {
+  border-color: var(--accent);
+  background: rgba(217, 58, 47, 0.16);
+  color: #fff;
+}
