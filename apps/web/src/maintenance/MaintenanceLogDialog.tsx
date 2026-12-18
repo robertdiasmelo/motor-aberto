@@ -7,6 +7,7 @@ import {
   formatMaintenanceDate,
   MAINTENANCE_NOTE_MAX,
   type MaintenanceEntry,
+  maintenanceLogToCsv,
   readMaintenanceLog,
   removeMaintenanceEntry,
   todayIsoDate,
@@ -49,6 +50,17 @@ export default function MaintenanceLogDialog({
   const persist = (next: MaintenanceEntry[]) => {
     setEntries(next);
     writeMaintenanceLog(vehicleId, next);
+  };
+
+  const downloadCsv = () => {
+    const csv = maintenanceLogToCsv(entries, procedureTitleById);
+    const blob = new Blob([`\uFEFF${csv}`], { type: "text/csv;charset=utf-8" });
+    const url = URL.createObjectURL(blob);
+    const link = document.createElement("a");
+    link.href = url;
+    link.download = "motor-aberto-diario-manutencao.csv";
+    link.click();
+    URL.revokeObjectURL(url);
   };
 
   const handleSubmit = (event: FormEvent<HTMLFormElement>) => {
@@ -178,9 +190,20 @@ export default function MaintenanceLogDialog({
         </form>
 
         <section className="maintenance-list" aria-label="Registros de manutenção">
-          <h3>
-            Registros <span>{entries.length}</span>
-          </h3>
+          <div className="maintenance-list__head">
+            <h3>
+              Registros <span>{entries.length}</span>
+            </h3>
+            <button
+              type="button"
+              className="maintenance-list__export"
+              disabled={entries.length === 0}
+              onClick={downloadCsv}
+            >
+              <Icon name="download" size={14} />
+              Baixar CSV
+            </button>
+          </div>
           {entries.length === 0 ? (
             <p className="maintenance-list__empty">Nenhum registro ainda.</p>
           ) : (

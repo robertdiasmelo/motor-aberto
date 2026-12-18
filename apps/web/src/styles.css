@@ -6369,3 +6369,35 @@ a.brand:hover .brand__title span {
   letter-spacing: 0.1em;
   text-transform: uppercase;
 }
+
+.maintenance-list__head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-bottom: 8px;
+}
+
+.maintenance-list__head h3 {
+  margin: 0;
+}
+
+.maintenance-list__export {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 36px;
+  padding: 6px 9px;
+  border: 1px solid var(--border-strong);
+  border-radius: 3px;
+  background: transparent;
+  color: var(--text);
+  font: inherit;
+  font-size: 11px;
+  cursor: pointer;
+}
+
+.maintenance-list__export:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}

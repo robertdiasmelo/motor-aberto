@@ -1,3 +1,4 @@
+import { readFileSync } from "node:fs";
 import { expect, test } from "@playwright/test";
 
 test.describe("diário de manutenção", () => {
@@ -27,6 +28,16 @@ test.describe("diário de manutenção", () => {
     await expect(entry).toContainText("125.500 km");
     await expect(entry).toContainText("Trocar o óleo e o filtro de óleo");
     await expect(entry).toContainText("Óleo 15W-40 e filtro trocados.");
+
+    const downloadPromise = page.waitForEvent("download");
+    await sheet.getByRole("button", { name: "Baixar CSV" }).click();
+    const download = await downloadPromise;
+    expect(download.suggestedFilename()).toBe("motor-aberto-diario-manutencao.csv");
+    const filePath = await download.path();
+    const csv = readFileSync(filePath ?? "", "utf8");
+    expect(csv).toContain('"Procedimento"');
+    expect(csv).toContain("125500");
+    expect(csv).toContain("Trocar o óleo e o filtro de óleo");
 
     await page.keyboard.press("Escape");
     await expect(sheet).toBeHidden();

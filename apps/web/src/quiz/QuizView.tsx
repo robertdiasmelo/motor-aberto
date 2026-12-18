@@ -97,7 +97,7 @@ export default function QuizView({
           <span className="quiz-eyebrow">Teste rápido</span>
           <h2>Teste de 10 perguntas</h2>
           <p>
-            Cada pergunta usa as peças deste motor: função, montagem, apelidos e “qual não
+            Cada pergunta usa as peças deste veículo: função, montagem, apelidos e “qual não
             pertence”. Você vê na hora se acertou e entende o porquê.
           </p>
           <div className="quiz-stats">

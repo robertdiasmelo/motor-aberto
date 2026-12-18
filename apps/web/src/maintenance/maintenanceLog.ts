@@ -120,3 +120,26 @@ export function formatMaintenanceDate(iso: string): string {
   const [year, month, day] = iso.split("-");
   return year && month && day ? `${day}/${month}/${year}` : iso;
 }
+
+function csvCell(value: string): string {
+  return `"${value.replace(/"/g, '""')}"`;
+}
+
+export function maintenanceLogToCsv(
+  entries: readonly MaintenanceEntry[],
+  procedureTitles: ReadonlyMap<string, string> = new Map(),
+): string {
+  const titleFor = (id: string): string => procedureTitles.get(id) ?? id;
+  const lines = ['"Data";"Km";"Procedimento";"Observação"'];
+  for (const entry of [...entries].sort((a, b) => b.date.localeCompare(a.date))) {
+    lines.push(
+      [
+        csvCell(formatMaintenanceDate(entry.date)),
+        csvCell(entry.km !== undefined ? String(entry.km) : ""),
+        csvCell(entry.procedureId ? titleFor(entry.procedureId) : ""),
+        csvCell(entry.note ?? ""),
+      ].join(";"),
+    );
+  }
+  return `${lines.join("\r\n")}\r\n`;
+}

@@ -3,6 +3,7 @@ import {
   addMaintenanceEntry,
   formatMaintenanceDate,
   isValidMaintenanceDate,
+  maintenanceLogToCsv,
   parseMaintenanceLog,
   removeMaintenanceEntry,
   todayIsoDate,
@@ -55,5 +56,22 @@ describe("diário de manutenção", () => {
     expect(formatMaintenanceDate("x")).toBe("x");
     expect(parseMaintenanceLog("não-json")).toEqual([]);
     expect(todayIsoDate(new Date("2026-12-18T10:00:00Z"))).toMatch(/^2026-12-18$/);
+  });
+
+  it("gera CSV com cabeçalho, escape e título do procedimento", () => {
+    const csv = maintenanceLogToCsv(
+      [
+        {
+          id: "a",
+          date: "2026-12-18",
+          km: 125500,
+          procedureId: "proc.x",
+          note: 'Troca de "óleo" e filtro',
+        },
+      ],
+      new Map([["proc.x", "Trocar óleo"]]),
+    );
+    expect(csv.split("\r\n")[0]).toBe('"Data";"Km";"Procedimento";"Observação"');
+    expect(csv).toContain('"18/12/2026";"125500";"Trocar óleo";"Troca de ""óleo"" e filtro"');
   });
 });
