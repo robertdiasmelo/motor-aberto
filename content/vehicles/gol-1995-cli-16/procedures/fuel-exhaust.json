@@ -1,0 +1,70 @@
+[
+  {
+    "id": "proc.fuel-exhaust.inspection",
+    "vehicleId": "gol-1995-cli-16",
+    "systemId": "fuel-exhaust",
+    "title": "Inspecionar alimentação e escape",
+    "slug": "inspecionar-alimentacao-e-escape",
+    "difficulty": 1,
+    "estimatedMinutes": 20,
+    "tools": ["macaco e cavalete", "lanterna", "pano limpo"],
+    "partIds": [
+      "part.fuel-exhaust.fuel-lines",
+      "part.fuel-exhaust.fuel-filter",
+      "part.fuel-exhaust.tank",
+      "part.fuel-exhaust.canister",
+      "part.fuel-exhaust.catalyst"
+    ],
+    "safety": [
+      "Combustível é inflamável: não fume nem gere faíscas.",
+      "Escape quente queima: espere esfriar antes de tocar.",
+      "Use cavaletes, nunca só o macaco."
+    ],
+    "steps": [
+      {
+        "id": "proc.fuel-exhaust.inspection.step-1",
+        "order": 1,
+        "title": "Inspecione linhas e filtro de combustível",
+        "instruction": "Com o carro apoiado em cavaletes, verifique linhas, abraçadeiras e filtro de combustível quanto a vazamento, ressecamento ou amassados.",
+        "partIds": ["part.fuel-exhaust.fuel-lines", "part.fuel-exhaust.fuel-filter"],
+        "tools": ["lanterna", "pano limpo"],
+        "verification": "Sem umidade de combustível ou mangueiras trincadas."
+      },
+      {
+        "id": "proc.fuel-exhaust.inspection.step-2",
+        "order": 2,
+        "title": "Confira tanque e canister",
+        "instruction": "Verifique o tanque (amassados/corrosão), cintas e mangueiras do canister de carvão ativado.",
+        "partIds": ["part.fuel-exhaust.tank", "part.fuel-exhaust.canister"],
+        "tools": ["lanterna"],
+        "warning": "Não fure ou aqueça o tanque."
+      },
+      {
+        "id": "proc.fuel-exhaust.inspection.step-3",
+        "order": 3,
+        "title": "Inspecione o catalisador e fixações",
+        "instruction": "Com o escape frio, confira fixações, isolamentos e a carcaça do catalisador sem amassados graves.",
+        "partIds": ["part.fuel-exhaust.catalyst"],
+        "tools": ["chave de soquete"],
+        "verification": "Catalisador fixo e linha de escape sem vazamentos/folgas."
+      },
+      {
+        "id": "proc.fuel-exhaust.inspection.step-4",
+        "order": 4,
+        "title": "Registre o resultado",
+        "instruction": "Cheiro persistente de combustível ou vazamento exige reparo imediato antes de rodar.",
+        "partIds": ["part.fuel-exhaust.fuel-lines", "part.fuel-exhaust.canister"],
+        "tools": []
+      }
+    ],
+    "sources": [
+      "catalogo-pecas-gol-saveiro-2008",
+      "manual-reparacion-gol-g2",
+      "manual-haynes-golf-jetta-mk2"
+    ],
+    "review": {
+      "status": "reviewed",
+      "notes": "Inspeção baseada em manuais em 18/12/2026; conferência física pendente."
+    }
+  }
+]

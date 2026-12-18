@@ -1,0 +1,72 @@
+[
+  {
+    "id": "proc.brakes.inspection",
+    "vehicleId": "gol-1995-cli-16",
+    "systemId": "brakes",
+    "title": "Inspecionar freios e fluido DOT 4",
+    "slug": "inspecionar-freios-e-fluido-dot-4",
+    "difficulty": 2,
+    "estimatedMinutes": 25,
+    "tools": ["macaco e cavalete", "chave de roda", "lanterna", "paquímetro"],
+    "partIds": [
+      "part.brakes.front-disc",
+      "part.brakes.front-pad",
+      "part.brakes.rear-drum",
+      "part.brakes.rear-shoe",
+      "part.brakes.master-cylinder",
+      "part.brakes.brake-lines"
+    ],
+    "safety": [
+      "Freios são item de segurança: na dúvida, procure oficina.",
+      "Use cavaletes em piso firme e puxe o freio de mão.",
+      "Evite inalar poeira de pastilhas/lonas; use máscara e pano úmido."
+    ],
+    "steps": [
+      {
+        "id": "proc.brakes.inspection.step-1",
+        "order": 1,
+        "title": "Confira fluido e vazamentos",
+        "instruction": "Verifique o nível do reservatório de fluido DOT 4 (capacidade 0,34 L) com o motor frio e procure vazamentos em cilindro mestre, linhas e rodas.",
+        "partIds": ["part.brakes.master-cylinder", "part.brakes.brake-lines"],
+        "tools": ["lanterna", "pano limpo"],
+        "warning": "Fluido de freio danifica a pintura; limpe com água se derramar."
+      },
+      {
+        "id": "proc.brakes.inspection.step-2",
+        "order": 2,
+        "title": "Inspecione freios dianteiros",
+        "instruction": "Remova a roda dianteira e verifique pastilhas (espessura mínima a conferir no manual) e disco sem riscos profundos/empenamento.",
+        "partIds": ["part.brakes.front-disc", "part.brakes.front-pad"],
+        "tools": ["chave de roda", "paquímetro"],
+        "verification": "Pastilhas com folga acima do mínimo e disco sem danos graves."
+      },
+      {
+        "id": "proc.brakes.inspection.step-3",
+        "order": 3,
+        "title": "Inspecione freios traseiros",
+        "instruction": "Remova o tambor traseiro e verifique lonas (sem óleo/desgaste excessivo) e cilindro de roda sem vazamento.",
+        "partIds": [
+          "part.brakes.rear-drum",
+          "part.brakes.rear-shoe",
+          "part.brakes.rear-wheel-cylinder"
+        ],
+        "tools": ["martelo de nylon", "pano limpo"],
+        "warning": "Não bata no tambor com marreta; use martelo de nylon."
+      },
+      {
+        "id": "proc.brakes.inspection.step-4",
+        "order": 4,
+        "title": "Teste o pedal e registre",
+        "instruction": "Bombeie o pedal antes de sair; pedal baixo/esponjoso indica ar ou vazamento no circuito — não rode assim.",
+        "partIds": ["part.brakes.master-cylinder"],
+        "tools": [],
+        "verification": "Pedal firme, sem puxar para um lado e sem ruído anormal ao frear."
+      }
+    ],
+    "sources": ["ficha-carrosnaweb", "manual-reparacion-gol-g2", "manual-haynes-golf-jetta-mk2"],
+    "review": {
+      "status": "reviewed",
+      "notes": "Passos e capacidade DOT 4 (0,34 L) conferidos contra manuais em 18/12/2026; espessuras mínimas a confirmar no manual da unidade."
+    }
+  }
+]

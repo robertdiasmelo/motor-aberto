@@ -1,0 +1,65 @@
+[
+  {
+    "id": "proc.wheels.inspection",
+    "vehicleId": "gol-1995-cli-16",
+    "systemId": "wheels",
+    "title": "Inspecionar pneus, rodas e porcas",
+    "slug": "inspecionar-pneus-rodas-e-porcas",
+    "difficulty": 1,
+    "estimatedMinutes": 15,
+    "tools": ["calibrador de pneus", "chave de roda", "macaco", "paquímetro"],
+    "partIds": ["part.wheels.tire", "part.wheels.rim", "part.wheels.wheel-nut"],
+    "safety": [
+      "Use cavaletes e calce as rodas antes de levantar o carro.",
+      "Calibre a pressão com os pneus frios conforme a etiqueta do veículo."
+    ],
+    "steps": [
+      {
+        "id": "proc.wheels.inspection.step-1",
+        "order": 1,
+        "title": "Confira medida e estado dos pneus",
+        "instruction": "Verifique a medida 175/70 R13, desgaste irregular, cortes ou bolhas nas laterais e o estepe.",
+        "partIds": ["part.wheels.tire"],
+        "tools": ["paquímetro"],
+        "verification": "Pneus com medida correta, sulco uniforme e sem danos; estepe conferido."
+      },
+      {
+        "id": "proc.wheels.inspection.step-2",
+        "order": 2,
+        "title": "Calibre a pressão",
+        "instruction": "Calibre os quatro pneus (e o estepe) com pressão conforme etiqueta/manual da unidade — valor não consolidado nas fontes.",
+        "partIds": ["part.wheels.tire"],
+        "tools": ["calibrador de pneus"],
+        "warning": "Não confie só no visual: use calibrador."
+      },
+      {
+        "id": "proc.wheels.inspection.step-3",
+        "order": 3,
+        "title": "Inspecione rodas e porcas",
+        "instruction": "Verifique roda 13\" 4×100 sem trincas/amassados e as 4 porcas por roda apertadas e sem rosca danificada.",
+        "partIds": ["part.wheels.rim", "part.wheels.wheel-nut"],
+        "tools": ["chave de roda"],
+        "warning": "Torque da porca não consolidado nas fontes: conferir no manual da unidade."
+      },
+      {
+        "id": "proc.wheels.inspection.step-4",
+        "order": 4,
+        "title": "Teste folga do cubo",
+        "instruction": "Com o carro apoiado, balance a roda suspensa buscando folga anormal no rolamento/cubo.",
+        "partIds": ["part.wheels.rim"],
+        "tools": [],
+        "verification": "Sem folga perceptível ou ruído ao girar a roda."
+      }
+    ],
+    "sources": [
+      "ficha-carrosnaweb",
+      "ficha-fichacompleta",
+      "guia-tecnico-rodas-gol-g2",
+      "manual-reparacion-gol-g2"
+    ],
+    "review": {
+      "status": "reviewed",
+      "notes": "Passos conferidos contra fichas/guia técnico em 18/12/2026; pressão/torque a confirmar na unidade."
+    }
+  }
+]

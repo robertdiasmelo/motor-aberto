@@ -123,7 +123,7 @@
 | 102 | Alto-falantes (`part.comfort.speakers`) — Travas, vidros, retrovisores e áudio — OEM ref.: sem OEM consolidado; conferir                                  | [ ] | [ ]   | [ ]    | [ ]       |                |
 | 103 | Máquinas de vidro e vidros das portas (`part.comfort.window-regulators`) — Travas, vidros, retrovisores e áudio — OEM ref.: sem OEM consolidado; conferir | [ ] | [ ]   | [ ]    | [ ]       |                |
 
-## 3. Procedimentos (13)
+## 3. Procedimentos (19)
 
 ### Trocar a junta da tampa de válvulas (`proc.engine.valve-cover-gasket`)
 
@@ -222,6 +222,48 @@
 - [ ] Evidência registrada sem placa/VIN/nº do motor. Revisor: (nome/registro) — Data: dd/mm/aaaa
 
 ### Verificar travas, vidros, retrovisores e áudio (`proc.comfort.inspection`)
+
+- Passos: 4
+- [ ] Sequência reproduzível e segura na unidade física.
+- [ ] Ferramentas, avisos e critérios de verificação conferidos.
+- [ ] Evidência registrada sem placa/VIN/nº do motor. Revisor: (nome/registro) — Data: dd/mm/aaaa
+
+### Inspecionar alimentação e escape (`proc.fuel-exhaust.inspection`)
+
+- Passos: 4
+- [ ] Sequência reproduzível e segura na unidade física.
+- [ ] Ferramentas, avisos e critérios de verificação conferidos.
+- [ ] Evidência registrada sem placa/VIN/nº do motor. Revisor: (nome/registro) — Data: dd/mm/aaaa
+
+### Verificar nível e vazamentos do câmbio (`proc.transmission.oil-check`)
+
+- Passos: 4
+- [ ] Sequência reproduzível e segura na unidade física.
+- [ ] Ferramentas, avisos e critérios de verificação conferidos.
+- [ ] Evidência registrada sem placa/VIN/nº do motor. Revisor: (nome/registro) — Data: dd/mm/aaaa
+
+### Inspecionar pneus, rodas e porcas (`proc.wheels.inspection`)
+
+- Passos: 4
+- [ ] Sequência reproduzível e segura na unidade física.
+- [ ] Ferramentas, avisos e critérios de verificação conferidos.
+- [ ] Evidência registrada sem placa/VIN/nº do motor. Revisor: (nome/registro) — Data: dd/mm/aaaa
+
+### Inspecionar suspensão, coxins e direção (`proc.suspension.inspection`)
+
+- Passos: 4
+- [ ] Sequência reproduzível e segura na unidade física.
+- [ ] Ferramentas, avisos e critérios de verificação conferidos.
+- [ ] Evidência registrada sem placa/VIN/nº do motor. Revisor: (nome/registro) — Data: dd/mm/aaaa
+
+### Inspecionar freios e fluido DOT 4 (`proc.brakes.inspection`)
+
+- Passos: 4
+- [ ] Sequência reproduzível e segura na unidade física.
+- [ ] Ferramentas, avisos e critérios de verificação conferidos.
+- [ ] Evidência registrada sem placa/VIN/nº do motor. Revisor: (nome/registro) — Data: dd/mm/aaaa
+
+### Inspecionar carroceria, assoalho e corrosão (`proc.body.inspection`)
 
 - Passos: 4
 - [ ] Sequência reproduzível e segura na unidade física.

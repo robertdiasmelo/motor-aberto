@@ -1,0 +1,77 @@
+[
+  {
+    "id": "proc.suspension.inspection",
+    "vehicleId": "gol-1995-cli-16",
+    "systemId": "suspension",
+    "title": "Inspecionar suspensão, coxins e direção",
+    "slug": "inspecionar-suspensao-coxins-e-direcao",
+    "difficulty": 1,
+    "estimatedMinutes": 20,
+    "tools": ["macaco e cavalete", "lanterna", "alavanca"],
+    "partIds": [
+      "part.suspension.front-strut",
+      "part.suspension.front-spring",
+      "part.suspension.rear-beam",
+      "part.suspension.rear-shock",
+      "part.suspension.steering-rack",
+      "part.suspension.tie-rod-ends",
+      "part.suspension.front-control-arm"
+    ],
+    "safety": [
+      "Use cavaletes em piso firme.",
+      "Molas comprimidas armazenam energia: não desmonte sem compressor adequado."
+    ],
+    "steps": [
+      {
+        "id": "proc.suspension.inspection.step-1",
+        "order": 1,
+        "title": "Inspecione amortecedores e molas",
+        "instruction": "Com o carro apoiado, verifique vazamento nos amortecedores, molas íntegras e batentes/coxim.",
+        "partIds": [
+          "part.suspension.front-strut",
+          "part.suspension.front-spring",
+          "part.suspension.rear-shock"
+        ],
+        "tools": ["lanterna"],
+        "verification": "Sem vazamento de óleo, mola quebrada ou batente destruído."
+      },
+      {
+        "id": "proc.suspension.inspection.step-2",
+        "order": 2,
+        "title": "Verifique eixo traseiro e buchas",
+        "instruction": "Inspecione o eixo de torção, buchas e pontos de fixação sem trincas ou folgas.",
+        "partIds": ["part.suspension.rear-beam"],
+        "tools": ["lanterna", "alavanca"],
+        "verification": "Eixo firme, sem trincas e buchas sem folga excessiva."
+      },
+      {
+        "id": "proc.suspension.inspection.step-3",
+        "order": 3,
+        "title": "Cheque bandejas e pivôs",
+        "instruction": "Teste folga nas bandejas/pivôs e buchas do subchassi.",
+        "partIds": ["part.suspension.front-control-arm"],
+        "tools": ["alavanca"],
+        "warning": "Não force peças com o carro apenas no macaco."
+      },
+      {
+        "id": "proc.suspension.inspection.step-4",
+        "order": 4,
+        "title": "Verifique direção e terminais",
+        "instruction": "Balance o volante e teste folga nos terminais/axiais e caixa de direção; confira vazamento se hidráulica (opcional).",
+        "partIds": ["part.suspension.steering-rack", "part.suspension.tie-rod-ends"],
+        "tools": [],
+        "verification": "Sem folga anormal no volante ou batidas ao esterçar."
+      }
+    ],
+    "sources": [
+      "ficha-carrosnaweb",
+      "volda-catalogo",
+      "manual-reparacion-gol-g2",
+      "manual-haynes-golf-jetta-mk2"
+    ],
+    "review": {
+      "status": "reviewed",
+      "notes": "Passos conferidos contra fichas/manuais em 18/12/2026; conferência física pendente."
+    }
+  }
+]

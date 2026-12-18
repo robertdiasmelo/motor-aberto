@@ -1,0 +1,63 @@
+[
+  {
+    "id": "proc.transmission.oil-check",
+    "vehicleId": "gol-1995-cli-16",
+    "systemId": "transmission",
+    "title": "Verificar nível e vazamentos do câmbio",
+    "slug": "verificar-nivel-e-vazamentos-do-cambio",
+    "difficulty": 1,
+    "estimatedMinutes": 15,
+    "tools": ["chave de bujão", "bacia", "pano limpo", "macaco e cavalete"],
+    "partIds": [
+      "part.transmission.gearbox",
+      "part.transmission.half-shafts",
+      "part.transmission.shift-linkage"
+    ],
+    "safety": [
+      "Use cavaletes em piso firme.",
+      "Óleo de câmbio usado deve ser descartado em local autorizado."
+    ],
+    "steps": [
+      {
+        "id": "proc.transmission.oil-check.step-1",
+        "order": 1,
+        "title": "Apoie e nivele o carro",
+        "instruction": "Estacione em piso nivelado, desligue o motor e apoie em cavaletes.",
+        "partIds": [],
+        "tools": ["macaco e cavalete"],
+        "warning": "Nunca trabalhe embaixo do carro só com o macaco."
+      },
+      {
+        "id": "proc.transmission.oil-check.step-2",
+        "order": 2,
+        "title": "Confira o nível do óleo do câmbio",
+        "instruction": "Retire o bujão de nível da caixa de marchas e confira se o óleo está na borda do furo. Capacidade de referência: 2,0 L SAE 80 ou 80W-90 API GL-5.",
+        "partIds": ["part.transmission.gearbox"],
+        "tools": ["chave de bujão", "bacia", "pano limpo"],
+        "verification": "Nível na borda do bujão de nível e sem sinal de contaminação."
+      },
+      {
+        "id": "proc.transmission.oil-check.step-3",
+        "order": 3,
+        "title": "Procure vazamentos e coifas",
+        "instruction": "Inspecione a carcaça do câmbio, retentores dos semi-eixos e coifas das homocinéticas.",
+        "partIds": ["part.transmission.gearbox", "part.transmission.half-shafts"],
+        "tools": ["lanterna"],
+        "verification": "Sem vazamento de óleo ou graxa nas coifas/retentores."
+      },
+      {
+        "id": "proc.transmission.oil-check.step-4",
+        "order": 4,
+        "title": "Teste a seleção de marchas",
+        "instruction": "Com o motor ligado em local seguro, engate as 5 marchas e a ré verificando folga ou dificuldade anormal no comando.",
+        "partIds": ["part.transmission.shift-linkage", "part.transmission.gearbox"],
+        "tools": []
+      }
+    ],
+    "sources": ["ficha-carrosnaweb", "manual-reparacion-gol-g2", "manual-haynes-golf-jetta-mk2"],
+    "review": {
+      "status": "reviewed",
+      "notes": "Passos e capacidade conferidos contra manuais em 18/12/2026; conferência física pendente."
+    }
+  }
+]

@@ -820,5 +820,454 @@
       "status": "reviewed",
       "notes": "Árvore conferida contra dados técnicos consolidados em 18/12/2026; conferência física pendente."
     }
+  },
+  {
+    "id": "diag.engine.oil-smoke",
+    "vehicleId": "gol-1995-cli-16",
+    "systemId": "engine",
+    "title": "Fumaça no escape ou consumo de óleo",
+    "slug": "fumaca-no-escape-ou-consumo-de-oleo",
+    "symptom": "Fumaça azulada/branca no escape, consumo de óleo ou motor sujo de óleo.",
+    "summary": "Verifique nível, vazamentos, respiro e compressão antes de condenar anéis/retentores.",
+    "urgency": "medium",
+    "order": 13,
+    "checks": [
+      {
+        "id": "diag.engine.oil-smoke.check-1",
+        "order": 1,
+        "title": "Nível e vazamentos de óleo",
+        "test": "Confira a vareta e inspecione tampa de válvulas, cárter, bujão e retentores.",
+        "expected": "Nível entre mínimo/máximo e sem vazamentos externos.",
+        "ifFailed": "Complete com óleo 15W-40/20W-50 API SL+ e corrija a origem do vazamento.",
+        "partIds": [
+          "part.engine.dipstick",
+          "part.engine.valve-cover-gasket",
+          "part.engine.crankcase-gasket",
+          "part.engine.crankcase-plug"
+        ],
+        "tools": ["pano limpo"],
+        "warning": "Não complete com óleo de especificação errada."
+      },
+      {
+        "id": "diag.engine.oil-smoke.check-2",
+        "order": 2,
+        "title": "Respiro e tampa de válvulas",
+        "test": "Verifique mangueira de respiro obstruída e vedação da tampa de válvulas.",
+        "expected": "Respiro desobstruído e tampa sem vazamento.",
+        "ifFailed": "Desobstrua respiro/substitua junta da tampa apertando em cruz a 10 Nm.",
+        "partIds": ["part.engine.valve-cover", "part.engine.valve-cover-gasket"],
+        "tools": ["chave 10 mm"]
+      },
+      {
+        "id": "diag.engine.oil-smoke.check-3",
+        "order": 3,
+        "title": "Teste de compressão",
+        "test": "Com motor em temperatura de trabalho, meça compressão dos 4 cilindros em oficina.",
+        "expected": "Referência AP 1.6 8V gasolina: 10–12 bar (novo 9–12 bar, mínimo 7,5 bar, diferença máx. 3 bar entre cilindros).",
+        "ifFailed": "Compressão baixa indica anéis/válvulas; diferença alta indica problema localizado no cilindro.",
+        "partIds": [],
+        "tools": ["compressímetro"],
+        "warning": "Não retire velas com motor quente."
+      },
+      {
+        "id": "diag.engine.oil-smoke.check-4",
+        "order": 4,
+        "title": "Fumaça típica e encaminhamento",
+        "test": "Observe quando a fumaça aparece: ao acelerar, ao reduzir ou sempre.",
+        "expected": "Sem fumaça persistente e consumo dentro do esperado entre trocas.",
+        "ifFailed": "Se a compressão/consumo forem ruins, encaminhe para diagnóstico de anéis, retentores ou guias de válvula em oficina.",
+        "partIds": [],
+        "tools": []
+      }
+    ],
+    "conclusion": "Consumo alto com compressão normal pode envolver retentores/guias até 10 Nm; retífica e montagem interna exigem oficina especializada.",
+    "sources": ["manual-reparacion-gol-g2", "manual-haynes-golf-jetta-mk2", "manualdooleo-gol"],
+    "review": {
+      "status": "reviewed",
+      "notes": "Árvore conferida contra dados técnicos consolidados em 18/12/2026; conferência física pendente."
+    }
+  },
+  {
+    "id": "diag.fuel-exhaust.smell",
+    "vehicleId": "gol-1995-cli-16",
+    "systemId": "fuel-exhaust",
+    "title": "Cheiro de combustível ou vazamento",
+    "slug": "cheiro-de-combustivel-ou-vazamento",
+    "symptom": "Cheiro forte de gasolina na garagem/cabine ou mancha úmida sob o carro.",
+    "summary": "Trate como risco de incêndio: localize linhas, filtro, canister ou tanque.",
+    "urgency": "high",
+    "order": 14,
+    "checks": [
+      {
+        "id": "diag.fuel-exhaust.smell.check-1",
+        "order": 1,
+        "title": "Linhas e filtro",
+        "test": "Com o carro frio e ventilado, inspecione linhas, abraçadeiras e filtro de combustível.",
+        "expected": "Sem umidade, trincas ou abraçadeiras soltas.",
+        "ifFailed": "Substitua mangueiras/filtro e reaperte abraçadeiras; não rode com vazamento.",
+        "partIds": ["part.fuel-exhaust.fuel-lines", "part.fuel-exhaust.fuel-filter"],
+        "tools": ["lanterna", "alicate"],
+        "warning": "Não fume nem gere faíscas."
+      },
+      {
+        "id": "diag.fuel-exhaust.smell.check-2",
+        "order": 2,
+        "title": "Canister e vapores",
+        "test": "Verifique mangueiras do canister de carvão ativado e respiro do tanque.",
+        "expected": "Mangueiras íntegras e bem conectadas.",
+        "ifFailed": "Troque mangueiras ressecadas/conecte corretamente; não sopre ar comprimido no canister.",
+        "partIds": ["part.fuel-exhaust.canister", "part.fuel-exhaust.tank"],
+        "tools": ["chave de fenda"]
+      },
+      {
+        "id": "diag.fuel-exhaust.smell.check-3",
+        "order": 3,
+        "title": "Tanque e cintas",
+        "test": "Inspecione o tanque e cintas quanto a amassados, ferrugem ou umidade.",
+        "expected": "Tanque íntegro e cintas fixas.",
+        "ifFailed": "Vazamento no tanque exige oficina e área ventilada.",
+        "partIds": ["part.fuel-exhaust.tank"],
+        "tools": ["lanterna"]
+      },
+      {
+        "id": "diag.fuel-exhaust.smell.check-4",
+        "order": 4,
+        "title": "Bomba e linhas de pressão",
+        "test": "Se o cheiro aparece com o motor ligado, verifique bomba/linhas com o sistema despressurizado em oficina.",
+        "expected": "Sem vazamento na linha pressurizada.",
+        "ifFailed": "Não improvise reparo em linha de pressão; encaminhe ao mecânico.",
+        "partIds": ["part.fuel-exhaust.fuel-pump", "part.fuel-exhaust.fuel-lines"],
+        "tools": []
+      }
+    ],
+    "conclusion": "Qualquer vazamento de combustível deve ser corrigido antes de ligar/rodar o carro.",
+    "sources": [
+      "catalogo-pecas-gol-saveiro-2008",
+      "manual-reparacion-gol-g2",
+      "manual-haynes-golf-jetta-mk2"
+    ],
+    "review": {
+      "status": "reviewed",
+      "notes": "Árvore conferida contra dados técnicos consolidados em 18/12/2026; conferência física pendente."
+    }
+  },
+  {
+    "id": "diag.transmission.gears",
+    "vehicleId": "gol-1995-cli-16",
+    "systemId": "transmission",
+    "title": "Dificuldade de engatar marchas ou ruído no câmbio",
+    "slug": "dificuldade-de-engatar-marchas-ou-ruido",
+    "symptom": "Marchas difíceis/arranhando, alavanca folgada ou ruído na caixa.",
+    "summary": "Separe embreagem, comando de marchas, nível de óleo e homocinéticas.",
+    "urgency": "medium",
+    "order": 15,
+    "checks": [
+      {
+        "id": "diag.transmission.gears.check-1",
+        "order": 1,
+        "title": "Embreagem e pedal",
+        "test": "Verifique se a embreagem desacopla bem (pedal/folga) e se há ruído ao pisar.",
+        "expected": "Pedal com curso normal e sem ruído anormal ao acionar.",
+        "ifFailed": "Verifique disco/platô e atuador; embreagem arrastando dificulta engatar marchas.",
+        "partIds": ["part.transmission.clutch-disc", "part.transmission.clutch-pressure-plate"],
+        "tools": ["lanterna"]
+      },
+      {
+        "id": "diag.transmission.gears.check-2",
+        "order": 2,
+        "title": "Nível e vazamentos do câmbio",
+        "test": "Confira nível de óleo do câmbio (2,0 L SAE 80/80W-90 API GL-5) e vazamentos nos retentores.",
+        "expected": "Nível correto e sem vazamento.",
+        "ifFailed": "Complete/troque óleo conforme manual e corrija vazamento antes de rodar.",
+        "partIds": ["part.transmission.gearbox"],
+        "tools": ["chave de bujão", "bacia"]
+      },
+      {
+        "id": "diag.transmission.gears.check-3",
+        "order": 3,
+        "title": "Comando de marchas",
+        "test": "Verifique folga da alavanca, buchas e regulagem dos cabos.",
+        "expected": "Alavanca seleciona todas as marchas sem folga excessiva.",
+        "ifFailed": "Repare/regule cabos e buchas; troque peças gastas.",
+        "partIds": ["part.transmission.shift-linkage"],
+        "tools": ["chave de fenda", "alicate"]
+      },
+      {
+        "id": "diag.transmission.gears.check-4",
+        "order": 4,
+        "title": "Homocinéticas e diferencial",
+        "test": "Verifique coifas, graxa, folga das juntas e ruído do diferencial em curva.",
+        "expected": "Coifas íntegras sem vazamento de graxa e sem ruído em curva.",
+        "ifFailed": "Troque coifa/junta homocinética antes de agravar; ruído interno de diferencial exige oficina.",
+        "partIds": ["part.transmission.half-shafts", "part.transmission.differential"],
+        "tools": ["lanterna"]
+      }
+    ],
+    "conclusion": "Ruído interno forte ou marcha que salta exige desmontagem da caixa por oficina especializada.",
+    "sources": ["ficha-carrosnaweb", "manual-reparacion-gol-g2", "volda-catalogo"],
+    "review": {
+      "status": "reviewed",
+      "notes": "Árvore conferida contra dados técnicos consolidados em 18/12/2026; conferência física pendente."
+    }
+  },
+  {
+    "id": "diag.wheels.vibration",
+    "vehicleId": "gol-1995-cli-16",
+    "systemId": "wheels",
+    "title": "Vibração ou desgaste irregular de pneus",
+    "slug": "vibracao-ou-desgaste-irregular",
+    "symptom": "Volante/assento vibra em certa velocidade ou pneu gasta em uma faixa só.",
+    "summary": "Verifique pressão/medida, balanceamento, alinhamento, porcas e folga de cubo.",
+    "urgency": "medium",
+    "order": 16,
+    "checks": [
+      {
+        "id": "diag.wheels.vibration.check-1",
+        "order": 1,
+        "title": "Medida e pressão dos pneus",
+        "test": "Confira se os quatro pneus e o estepe são 175/70 R13 e calibre com pneu frio conforme etiqueta.",
+        "expected": "Medidas iguais, pressão correta e sem danos laterais.",
+        "ifFailed": "Ajuste pressão ou substitua pneu danificado; nunca use medida diferente no mesmo eixo.",
+        "partIds": ["part.wheels.tire"],
+        "tools": ["calibrador de pneus"]
+      },
+      {
+        "id": "diag.wheels.vibration.check-2",
+        "order": 2,
+        "title": "Porcas e rodas",
+        "test": "Verifique as 4 porcas por roda (4×100), trincas/amassados na roda e centralização no cubo.",
+        "expected": "Porcas apertadas e roda íntegra/centralizada.",
+        "ifFailed": "Reaperte com torque do manual e substitua roda trincada.",
+        "partIds": ["part.wheels.rim", "part.wheels.wheel-nut"],
+        "tools": ["chave de roda"],
+        "warning": "Torque não consolidado nas fontes: conferir no manual."
+      },
+      {
+        "id": "diag.wheels.vibration.check-3",
+        "order": 3,
+        "title": "Balanceamento e alinhamento",
+        "test": "Se a vibração aparece em faixa de velocidade, avalie balanceamento; se puxa/desgasta irregular, alinhamento e geometria.",
+        "expected": "Rodas balanceadas e alinhamento dentro das especificações.",
+        "ifFailed": "Faça balanceamento/alinhamento em oficina e verifique suspensão/direção.",
+        "partIds": [],
+        "tools": []
+      },
+      {
+        "id": "diag.wheels.vibration.check-4",
+        "order": 4,
+        "title": "Folga de cubo/rolamento",
+        "test": "Com a roda suspensa, balance buscando folga ou ruído.",
+        "expected": "Sem folga ou ruído anormal ao girar.",
+        "ifFailed": "Troque rolamento/cubo conforme diagnóstico em oficina.",
+        "partIds": ["part.wheels.rim"],
+        "tools": ["macaco e cavalete"]
+      }
+    ],
+    "conclusion": "Vibração persistente após balanceamento/alinhamento pede revisão de suspensão, direção e cubos.",
+    "sources": [
+      "ficha-carrosnaweb",
+      "ficha-fichacompleta",
+      "guia-tecnico-rodas-gol-g2",
+      "manual-reparacion-gol-g2"
+    ],
+    "review": {
+      "status": "reviewed",
+      "notes": "Árvore conferida contra dados técnicos consolidados em 18/12/2026; conferência física pendente."
+    }
+  },
+  {
+    "id": "diag.suspension.noise",
+    "vehicleId": "gol-1995-cli-16",
+    "systemId": "suspension",
+    "title": "Batidas, folga ou direção pesada",
+    "slug": "batidas-folga-ou-direcao-pesada",
+    "symptom": "Barulho seco em buracos, volante folgado ou direção pesada.",
+    "summary": "Verifique amortecedores, buchas, bandejas, terminais e caixa de direção.",
+    "urgency": "medium",
+    "order": 17,
+    "checks": [
+      {
+        "id": "diag.suspension.noise.check-1",
+        "order": 1,
+        "title": "Amortecedores e molas",
+        "test": "Inspecione vazamento nos amortecedores, molas quebradas e coxins.",
+        "expected": "Amortecedores secos, molas íntegras e coxins firmes.",
+        "ifFailed": "Troque em pares no mesmo eixo e faça alinhamento.",
+        "partIds": [
+          "part.suspension.front-strut",
+          "part.suspension.front-spring",
+          "part.suspension.rear-shock"
+        ],
+        "tools": ["lanterna"]
+      },
+      {
+        "id": "diag.suspension.noise.check-2",
+        "order": 2,
+        "title": "Buchas e bandejas",
+        "test": "Com o carro em cavaletes, teste folga nas buchas, pivôs e bandejas.",
+        "expected": "Sem folga excessiva ou borracha estourada.",
+        "ifFailed": "Substitua buchas/pivôs e faça alinhamento.",
+        "partIds": ["part.suspension.front-control-arm", "part.suspension.rear-beam"],
+        "tools": ["alavanca"]
+      },
+      {
+        "id": "diag.suspension.noise.check-3",
+        "order": 3,
+        "title": "Terminais e caixa de direção",
+        "test": "Balance o volante e verifique folga nos terminais, axiais e caixa; confira vazamento se hidráulica (opcional).",
+        "expected": "Resposta firme sem folga ou vazamento.",
+        "ifFailed": "Troque terminais/axiais e faça alinhamento; caixa com folga/vazamento exige oficina.",
+        "partIds": [
+          "part.suspension.steering-rack",
+          "part.suspension.tie-rod-ends",
+          "part.suspension.steering-column"
+        ],
+        "tools": ["alavanca"]
+      },
+      {
+        "id": "diag.suspension.noise.check-4",
+        "order": 4,
+        "title": "Pneus e rodas",
+        "test": "Verifique desgaste irregular dos pneus e parafusos de roda.",
+        "expected": "Desgaste uniforme e rodas bem fixadas.",
+        "ifFailed": "Corrija pressão/alinhamento e reaperte porcas conforme manual.",
+        "partIds": ["part.wheels.tire", "part.wheels.wheel-nut"],
+        "tools": []
+      }
+    ],
+    "conclusion": "Batidas ou folga que persistam após troca de buchas/amortecedores exigem revisão estrutural em oficina.",
+    "sources": [
+      "ficha-carrosnaweb",
+      "volda-catalogo",
+      "manual-reparacion-gol-g2",
+      "manual-haynes-golf-jetta-mk2"
+    ],
+    "review": {
+      "status": "reviewed",
+      "notes": "Árvore conferida contra dados técnicos consolidados em 18/12/2026; conferência física pendente."
+    }
+  },
+  {
+    "id": "diag.brakes.performance",
+    "vehicleId": "gol-1995-cli-16",
+    "systemId": "brakes",
+    "title": "Pedal baixo, ruído ou vibração ao frear",
+    "slug": "pedal-baixo-ruido-ou-vibracao",
+    "symptom": "Pedal esponjoso/baixo, puxa para um lado, ruído metálico ou volante vibra ao frear.",
+    "summary": "Verifique fluido, vazamentos, pastilhas/discos, lonas/tambores e pinças/cilindros.",
+    "urgency": "high",
+    "order": 18,
+    "checks": [
+      {
+        "id": "diag.brakes.performance.check-1",
+        "order": 1,
+        "title": "Fluido e vazamentos",
+        "test": "Confira nível do fluido DOT 4 (0,34 L) e vazamentos em cilindro mestre, linhas e rodas.",
+        "expected": "Nível correto e sem vazamentos.",
+        "ifFailed": "Complete com DOT 4 novo e corrija vazamento; pedal baixo não permite rodar.",
+        "partIds": ["part.brakes.master-cylinder", "part.brakes.brake-lines"],
+        "tools": ["lanterna"],
+        "warning": "Fluido de freio é tóxico/corrosivo; use luvas e descarte corretamente."
+      },
+      {
+        "id": "diag.brakes.performance.check-2",
+        "order": 2,
+        "title": "Pastilhas e discos dianteiros",
+        "test": "Verifique desgaste de pastilhas, riscos/empenamento do disco e vazamento da pinça.",
+        "expected": "Pastilhas acima do mínimo e disco sem riscos profundos.",
+        "ifFailed": "Troque pastilhas/discos em pares e limpe/repare pinças.",
+        "partIds": ["part.brakes.front-disc", "part.brakes.front-pad"],
+        "tools": ["chave de roda", "paquímetro"]
+      },
+      {
+        "id": "diag.brakes.performance.check-3",
+        "order": 3,
+        "title": "Lonas, tambores e cilindros traseiros",
+        "test": "Verifique lonas, tambor, cilindro de roda e vazamento de fluido.",
+        "expected": "Lonas secas/íntegras e tambor sem sulcos profundos.",
+        "ifFailed": "Troque lonas/tambor/cilindro em pares e faça sangria.",
+        "partIds": [
+          "part.brakes.rear-drum",
+          "part.brakes.rear-shoe",
+          "part.brakes.rear-wheel-cylinder"
+        ],
+        "tools": ["martelo de nylon", "pano limpo"]
+      },
+      {
+        "id": "diag.brakes.performance.check-4",
+        "order": 4,
+        "title": "Sangria e teste de pista",
+        "test": "Se o pedal ficar esponjoso após reparo, faça sangria completa; teste em baixa velocidade em local seguro.",
+        "expected": "Pedal firme, frenagem reta e sem ruído.",
+        "ifFailed": "Ar no circuito/vazamento exige nova sangria e inspeção; não rode com freio inseguro.",
+        "partIds": ["part.brakes.master-cylinder", "part.brakes.brake-lines"],
+        "tools": []
+      }
+    ],
+    "conclusion": "Freio é item de segurança: na dúvida ou com perda de eficiência, pare e procure oficina.",
+    "sources": ["ficha-carrosnaweb", "manual-reparacion-gol-g2", "manual-haynes-golf-jetta-mk2"],
+    "review": {
+      "status": "reviewed",
+      "notes": "Árvore conferida contra dados técnicos consolidados em 18/12/2026; conferência física pendente."
+    }
+  },
+  {
+    "id": "diag.body.water-rust",
+    "vehicleId": "gol-1995-cli-16",
+    "systemId": "body",
+    "title": "Água na cabine, ruído ou ferrugem",
+    "slug": "agua-na-cabine-ruido-ou-ferrugem",
+    "symptom": "Assoalho/carpete úmido, ruído em portas/tampa ou ferrugem visível.",
+    "summary": "Verifique borrachas, drenos, assoalho/túnel e fixações de portas/tampa/para-choques.",
+    "urgency": "low",
+    "order": 19,
+    "checks": [
+      {
+        "id": "diag.body.water-rust.check-1",
+        "order": 1,
+        "title": "Borrachas e vedações",
+        "test": "Inspecione borrachas de portas, tampa, vidros e pontos de entrada de água.",
+        "expected": "Borrachas íntegras e bem assentadas.",
+        "ifFailed": "Troque/reassente borrachas e limpe drenos.",
+        "partIds": ["part.body.doors-hatch", "part.body.shell"],
+        "tools": ["pano limpo"]
+      },
+      {
+        "id": "diag.body.water-rust.check-2",
+        "order": 2,
+        "title": "Assoalho e drenos",
+        "test": "Verifique carpete úmido, drenos entupidos, ferrugem e amassados no assoalho/túnel.",
+        "expected": "Assoalho seco, drenos livres e sem corrosão estrutural.",
+        "ifFailed": "Seque a cabine, desobstrua drenos e trate ferrugem superficial; corrosão estrutural exige oficina.",
+        "partIds": ["part.body.floor-pan"],
+        "tools": ["lanterna"]
+      },
+      {
+        "id": "diag.body.water-rust.check-3",
+        "order": 3,
+        "title": "Portas, tampa e dobradiças",
+        "test": "Verifique dobradiças, limitadores e fechaduras de portas/tampa.",
+        "expected": "Abrem/fecham sem folga, ruído ou esforço.",
+        "ifFailed": "Regule/aperte dobradiças e limitadores conforme manual.",
+        "partIds": ["part.body.doors-hatch", "part.comfort.door-locks"],
+        "tools": ["chave de soquete"]
+      },
+      {
+        "id": "diag.body.water-rust.check-4",
+        "order": 4,
+        "title": "Para-choques e fixações",
+        "test": "Confira trincas, grampos e alinhamento dos para-choques.",
+        "expected": "Para-choques firmes e alinhados.",
+        "ifFailed": "Troque grampos quebrados/repare trincas antes de piorar.",
+        "partIds": ["part.body.bumpers"],
+        "tools": ["chave de fenda"]
+      }
+    ],
+    "conclusion": "Corrosão estrutural ou infiltração recorrente deve ser tratada em oficina de funilaria.",
+    "sources": ["ficha-carrosnaweb", "manual-reparacion-gol-g2", "manual-haynes-golf-jetta-mk2"],
+    "review": {
+      "status": "reviewed",
+      "notes": "Árvore conferida contra dados técnicos consolidados em 18/12/2026; conferência física pendente."
+    }
   }
 ]

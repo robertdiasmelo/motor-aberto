@@ -1,0 +1,64 @@
+[
+  {
+    "id": "proc.body.inspection",
+    "vehicleId": "gol-1995-cli-16",
+    "systemId": "body",
+    "title": "Inspecionar carroceria, assoalho e corrosão",
+    "slug": "inspecionar-carroceria-assoalho-e-corrosao",
+    "difficulty": 1,
+    "estimatedMinutes": 20,
+    "tools": ["lanterna", "chave de fenda", "macaco e cavalete"],
+    "partIds": [
+      "part.body.shell",
+      "part.body.floor-pan",
+      "part.body.bumpers",
+      "part.body.doors-hatch"
+    ],
+    "safety": [
+      "Use cavaletes antes de acessar o assoalho.",
+      "Não levante em pontos frágeis da lataria."
+    ],
+    "steps": [
+      {
+        "id": "proc.body.inspection.step-1",
+        "order": 1,
+        "title": "Verifique borrachas e vedações",
+        "instruction": "Confira borrachas de portas, tampa e vidros quanto a rasgos ou pontos de entrada de água.",
+        "partIds": ["part.body.doors-hatch", "part.body.shell"],
+        "tools": ["pano limpo"],
+        "verification": "Borrachas flexíveis e sem vãos que deixem entrar água."
+      },
+      {
+        "id": "proc.body.inspection.step-2",
+        "order": 2,
+        "title": "Inspecione assoalho e túnel",
+        "instruction": "Com o carro em cavaletes, procure ferrugem, amassados ou furos no assoalho/túnel e drenos entupidos.",
+        "partIds": ["part.body.floor-pan"],
+        "tools": ["lanterna"],
+        "warning": "Furos de ferrugem estrutural exigem reparo profissional."
+      },
+      {
+        "id": "proc.body.inspection.step-3",
+        "order": 3,
+        "title": "Verifique para-choques e fixações",
+        "instruction": "Confira alinhamento, grampos e trincas nos para-choques dianteiro e traseiro.",
+        "partIds": ["part.body.bumpers"],
+        "tools": ["chave de fenda"],
+        "verification": "Para-choques firmes e sem trincas graves."
+      },
+      {
+        "id": "proc.body.inspection.step-4",
+        "order": 4,
+        "title": "Registre o resultado",
+        "instruction": "Lave e seque o assoalho após rodar na chuva; retoque pontos de pintura/anticorrosivo conforme necessidade.",
+        "partIds": ["part.body.shell", "part.body.floor-pan"],
+        "tools": []
+      }
+    ],
+    "sources": ["ficha-carrosnaweb", "manual-reparacion-gol-g2", "manual-haynes-golf-jetta-mk2"],
+    "review": {
+      "status": "reviewed",
+      "notes": "Inspeção baseada em fichas/manuais em 18/12/2026; conferência física pendente."
+    }
+  }
+]
