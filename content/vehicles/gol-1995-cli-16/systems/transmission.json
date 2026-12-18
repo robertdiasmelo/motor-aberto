@@ -1,0 +1,76 @@
+{
+  "id": "transmission",
+  "vehicleId": "gol-1995-cli-16",
+  "name": "Transmissão e embreagem",
+  "slug": "transmissao-e-embreagem",
+  "description": "Embreagem de 190 mm (disco e platô) e caixa de câmbio manual de 5 marchas com tração dianteira.",
+  "order": 5,
+  "assemblies": [
+    {
+      "id": "asm.transmission.system",
+      "name": "Sistema de transmissão",
+      "slug": "sistema-de-transmissao",
+      "description": "Conjunto que liga o motor às rodas dianteiras.",
+      "order": 1
+    },
+    {
+      "id": "asm.transmission.clutch",
+      "parentId": "asm.transmission.system",
+      "name": "Embreagem",
+      "slug": "embreagem",
+      "description": "Disco e platô de 190 mm que acoplam e desacoplam o motor da caixa.",
+      "order": 1
+    },
+    {
+      "id": "asm.transmission.gearbox",
+      "parentId": "asm.transmission.system",
+      "name": "Caixa de marchas",
+      "slug": "caixa-de-marchas",
+      "description": "Câmbio manual de 5 marchas com tração dianteira.",
+      "order": 2
+    }
+  ],
+  "occurrences": [
+    {
+      "id": "occ.transmission.clutch-disc",
+      "assemblyId": "asm.transmission.clutch",
+      "partId": "part.transmission.clutch-disc",
+      "quantity": 1
+    },
+    {
+      "id": "occ.transmission.clutch-pressure-plate",
+      "assemblyId": "asm.transmission.clutch",
+      "partId": "part.transmission.clutch-pressure-plate",
+      "quantity": 1
+    },
+    {
+      "id": "occ.transmission.gearbox",
+      "assemblyId": "asm.transmission.gearbox",
+      "partId": "part.transmission.gearbox",
+      "quantity": 1
+    }
+  ],
+  "relations": [
+    {
+      "id": "rel.transmission.pressure-plate.flywheel",
+      "type": "fastens",
+      "from": "occ.transmission.clutch-pressure-plate",
+      "to": ["occ.engine.flywheel"],
+      "description": "O platô é parafusado ao volante do motor, prendendo o disco no meio."
+    },
+    {
+      "id": "rel.transmission.disc.mates",
+      "type": "matesWith",
+      "from": "occ.transmission.clutch-disc",
+      "to": ["occ.transmission.clutch-pressure-plate", "occ.engine.flywheel"],
+      "description": "O disco de embreagem fica prensado entre o volante e o platô."
+    },
+    {
+      "id": "rel.transmission.disc.gearbox",
+      "type": "connectsMechanical",
+      "from": "occ.transmission.clutch-disc",
+      "to": ["occ.transmission.gearbox"],
+      "description": "O cubo estriado do disco transmite o torque ao eixo de entrada da caixa de 5 marchas."
+    }
+  ]
+}

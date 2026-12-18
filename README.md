@@ -22,7 +22,7 @@ Aprender mecânica é caro e arriscado: ferramentas, espaço, medo de quebrar a 
 
 ## O que já está no repositório
 
-- **41 peças** no catálogo do Gol: **25 do motor AP-1600** (12 montagens), **5 de Arrefecimento**, **6 de Ignição e injeção CFI** e **5 de Alimentação e escape** (bomba, filtro, tanque, canister e catalisador), com fontes, ocorrências e relações mecânicas, em **4 sistemas**, com **números OEM extraídos e cruzados nos dois catálogos VW** e dados técnicos revisados contra manuais (em revisão).
+- **44 peças** no catálogo do Gol: **25 do motor AP-1600** (12 montagens), **5 de Arrefecimento**, **6 de Ignição e injeção CFI** e **5 de Alimentação e escape** (bomba, filtro, tanque, canister e catalisador) e **3 de Transmissão e embreagem** (disco 190 mm, platô e câmbio de 5 marchas), com fontes, ocorrências e relações mecânicas, em **5 sistemas**, com **números OEM extraídos e cruzados nos dois catálogos VW** e dados técnicos revisados contra manuais (em revisão).
 - **Dados técnicos consolidados** ([docs/technical-data.md](docs/technical-data.md)): torques, sequências, folgas, capacidades e fluidos com fonte e nível de confiança — cabeçote 40 Nm + 60 Nm + 180°, cárter 20 Nm, bujão 30 Nm, tampa de válvulas 10 Nm, óleo 3,5 L com filtro, arrefecimento ~6,0 L, correia dentada e sincronismo.
 - **3 procedimentos** revisados contra manuais: junta da tampa de válvulas, junta do cárter e troca da correia dentada, com torque exibido em cada etapa.
 - **Player de procedimentos** com instrução da etapa antes do 3D no celular, barra fixa de avanço/volta, ferramentas, segurança, progresso, destaque das peças e conclusão salva no navegador.
@@ -98,8 +98,8 @@ motor-aberto/
 │     └─ gol-1995-cli-16/
 │        ├─ vehicle.json             # ficha pública (sem placa/VIN/RENAVAM)
 │        ├─ sources.json             # fontes citadas
-│        ├─ systems/engine, cooling, ignition, fuel-exhaust.json # montagens/ocorrências/relações
-│        ├─ parts/engine, cooling, ignition, fuel-exhaust.json   # 25 motor + 5 arref. + 6 ign. + 5 alim./escape
+│        ├─ systems/engine, cooling, ignition, fuel-exhaust, transmission.json # por sistema
+│        ├─ parts/engine, cooling, ignition, fuel-exhaust, transmission.json   # 44 peças
 │        └─ procedures/engine.json   # 3 procedimentos revisados contra manuais
 ├─ packages/schema/                  # contratos Zod
 ├─ packages/content/                 # loader + validador

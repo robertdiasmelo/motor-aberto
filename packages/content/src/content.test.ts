@@ -14,9 +14,9 @@ describe("conteúdo do Gol 1995", () => {
     expect(bundle.vehicle.engine?.displacementCc).toBe(1596);
     expect(bundle.vehicle.engine?.fuelSystem).toBe("single_point_injection");
     expect(bundle.vehicle.powertrain).toBe("combustion");
-    expect(bundle.systems).toHaveLength(4);
+    expect(bundle.systems).toHaveLength(5);
     expect(bundle.systems[0]?.assemblies).toHaveLength(12);
-    expect(bundle.parts).toHaveLength(41);
+    expect(bundle.parts).toHaveLength(44);
     expect(bundle.procedures).toHaveLength(3);
     expect(bundle.systems[0]?.occurrences).toHaveLength(25);
     expect(bundle.systems[0]?.relations).toHaveLength(21);
@@ -29,6 +29,9 @@ describe("conteúdo do Gol 1995", () => {
     expect(bundle.systems[3]?.id).toBe("fuel-exhaust");
     expect(bundle.systems[3]?.occurrences).toHaveLength(5);
     expect(bundle.systems[3]?.relations).toHaveLength(5);
+    expect(bundle.systems[4]?.id).toBe("transmission");
+    expect(bundle.systems[4]?.occurrences).toHaveLength(3);
+    expect(bundle.systems[4]?.relations).toHaveLength(3);
     expect(bundle.parts.every((part) => part.kind !== undefined)).toBe(true);
   });
 

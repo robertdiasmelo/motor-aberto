@@ -1,0 +1,97 @@
+[
+  {
+    "id": "part.transmission.clutch-disc",
+    "systemId": "transmission",
+    "assemblyId": "asm.transmission.clutch",
+    "name": "Disco de embreagem",
+    "slug": "disco-de-embreagem",
+    "aliases": ["disco de embreagem 190 mm", "clutch disc"],
+    "function": "Transmite o torque do volante do motor ao eixo de entrada do câmbio quando o pedal é solto, desacoplando ao pisar.",
+    "location": "Entre o volante do motor e o platô, dentro da caixa seca.",
+    "material": "Disco de aço com lona de atrito e cubo estriado",
+    "oemNumbers": ["029 141 031 13", "029 141 031 9"],
+    "serviceNotes": [
+      "Diâmetro de 190 mm; catálogo 2008 lista 029 141 031 13 (LUK) e 029 141 031 9 (SACHS).",
+      "Jogo completo de embreagem: LUK APS 198 015 B / SACHS APS 198 015 H.",
+      "Troca exige remover a caixa de câmbio; verifique retentor, rolamento e empenamento do volante."
+    ],
+    "tools": ["macaco e cavalete", "soquete de embreagem", "torquímetro", "travamento do volante"],
+    "warnings": [
+      "Sustente o veículo em cavaletes apropriados antes de trabalhar embaixo.",
+      "Não deixe a caixa pendurada pelo eixo de entrada."
+    ],
+    "difficulty": 5,
+    "sources": [
+      "catalogo-pecas-gol-saveiro-2008",
+      "manual-reparacion-gol-g2",
+      "manual-haynes-golf-jetta-mk2"
+    ],
+    "review": {
+      "status": "reviewed",
+      "notes": "Conferido contra catálogo 2008 em 18/12/2026; conferência física pendente."
+    },
+    "confidence": "medium",
+    "tags": ["transmissão", "embreagem", "câmbio"],
+    "kind": "rotating"
+  },
+  {
+    "id": "part.transmission.clutch-pressure-plate",
+    "systemId": "transmission",
+    "assemblyId": "asm.transmission.clutch",
+    "name": "Platô de embreagem",
+    "slug": "plato-de-embreagem",
+    "aliases": ["capa seca", "platô 190 mm", "pressure plate"],
+    "function": "Pressiona o disco contra o volante do motor por ação do diafragma e do rolamento de embreagem, transmitindo o torque sem patinação.",
+    "location": "Parafusado ao volante do motor, sobre o disco de embreagem.",
+    "material": "Carcaça de aço com mola diafragma",
+    "oemNumbers": ["029 141 117 3", "029 141 117 7"],
+    "serviceNotes": [
+      "Catálogo 2008 lista 029 141 117 3 (LUK) e 029 141 117 7 (SACHS) para a embreagem de 190 mm.",
+      "Substitua junto com o disco e o rolamento quando houver trinca, desgaste nas alavancas ou pedal pesado.",
+      "Jogo completo: LUK APS 198 015 B / SACHS APS 198 015 H."
+    ],
+    "tools": ["soquete de embreagem", "torquímetro", "travamento do volante"],
+    "warnings": [
+      "As molas diafragma estão sob tensão; use ferramenta adequada para remover a caixa."
+    ],
+    "difficulty": 4,
+    "sources": ["catalogo-pecas-gol-saveiro-2008", "manual-reparacion-gol-g2"],
+    "review": {
+      "status": "reviewed",
+      "notes": "Conferido contra catálogo 2008 em 18/12/2026; conferência física pendente."
+    },
+    "confidence": "medium",
+    "tags": ["transmissão", "embreagem", "câmbio"],
+    "kind": "spring"
+  },
+  {
+    "id": "part.transmission.gearbox",
+    "systemId": "transmission",
+    "assemblyId": "asm.transmission.gearbox",
+    "name": "Caixa de câmbio manual de 5 marchas",
+    "slug": "caixa-de-cambio-5-marchas",
+    "aliases": ["câmbio 5 marchas", "caixa de marchas", "gearbox"],
+    "function": "Seleciona as relações de marcha e transmite o torque do motor às rodas dianteiras por meio dos diferenciais e semi-eixos.",
+    "location": "Lado esquerdo do motor, acoplada à embreagem; tração dianteira.",
+    "material": "Carcaça de alumínio com engrenagens e rolamentos de aço",
+    "serviceNotes": [
+      "Câmbio manual de 5 marchas com tração dianteira (ficha pública do Gol CLi 1.6 1995).",
+      "Lubrificante: 2,0 L de óleo SAE 80 ou 80W-90 API GL-5 (manual de reparação Gol G2 p. 13–14); referências de oficina citam GL-4/GL-5 80W-90.",
+      "Nível deve ser conferido no bujão lateral com o veículo nivelado."
+    ],
+    "tools": ["macaco e cavalete", "chave de bujão", "bacia de óleo", "funil"],
+    "warnings": [
+      "Óleo de câmbio usado deve ser descartado em local autorizado.",
+      "Nunca gire o motor com a caixa desmontada e o câmbio em marcha."
+    ],
+    "difficulty": 5,
+    "sources": ["ficha-carrosnaweb", "manual-reparacion-gol-g2", "manual-haynes-golf-jetta-mk2"],
+    "review": {
+      "status": "reviewed",
+      "notes": "Conferido contra fichas e manuais em 18/12/2026; conferência física pendente."
+    },
+    "confidence": "medium",
+    "tags": ["transmissão", "câmbio", "lubrificante"],
+    "kind": "structural"
+  }
+]

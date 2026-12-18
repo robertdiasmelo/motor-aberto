@@ -20,7 +20,7 @@ describe("coleção de veículos no app", () => {
   it("carrega o Gol como padrão e mantém os próximos laboratórios no manifesto", async () => {
     expect(catalog.vehicle.id).toBe("gol-1995-cli-16");
     expect(getVehiclePreview("gol-1995-cli-16")?.model).toBe("Gol");
-    expect(getCachedVehicleCatalog("gol-1995-cli-16")?.parts).toHaveLength(41);
+    expect(getCachedVehicleCatalog("gol-1995-cli-16")?.parts).toHaveLength(44);
     expect(await loadVehicleCatalog("gol-1995-cli-16")).toBe(catalog);
     await expect(loadVehicleCatalog("nao-existe")).rejects.toThrow(/não está ativo/);
     expect(vehicleCatalogManifest.defaultVehicleId).toBe("gol-1995-cli-16");

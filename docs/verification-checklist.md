@@ -15,7 +15,7 @@
 
 **Revisor:** (nome/registro) **Data:** dd/mm/aaaa **Evidências:** (links/arquivos)
 
-## 2. Peças (41 do catálogo)
+## 2. Peças (44 do catálogo)
 
 Para cada peça marcar: **OEM** confere com catálogo/peça física; **Local** confere na unidade; **Função** descrita corretamente; **Evidência** registrada (foto sem identificadores, medição ou diagrama autoral).
 
@@ -62,6 +62,9 @@ Para cada peça marcar: **OEM** confere com catálogo/peça física; **Local** c
 | 39  | Tanque de combustível (`part.fuel-exhaust.tank`) — capacidade 51 L (fichas) / 47 L (manual argentino)                      | [ ] | [ ]   | [ ]    | [ ]       |                |
 | 40  | Canister (`part.fuel-exhaust.canister`) — OEM ref.: 377 201 801                                                            | [ ] | [ ]   | [ ]    | [ ]       |                |
 | 41  | Catalisador (`part.fuel-exhaust.catalyst`) — OEM ref.: 547 131 701; conferir presença na unidade                           | [ ] | [ ]   | [ ]    | [ ]       |                |
+| 42  | Disco de embreagem (`part.transmission.clutch-disc`) — OEM ref.: 029 141 031 13 (LUK) / 029 141 031 9 (SACHS)              | [ ] | [ ]   | [ ]    | [ ]       |                |
+| 43  | Platô de embreagem (`part.transmission.clutch-pressure-plate`) — OEM ref.: 029 141 117 3 / 029 141 117 7                   | [ ] | [ ]   | [ ]    | [ ]       |                |
+| 44  | Caixa de câmbio 5 marchas (`part.transmission.gearbox`) — óleo 2,0 L SAE 80/80W-90 API GL-5                                | [ ] | [ ]   | [ ]    | [ ]       |                |
 
 ## 3. Procedimentos (3)
 
