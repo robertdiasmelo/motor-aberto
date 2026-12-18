@@ -277,6 +277,7 @@ export function surfaceProfileFor(materialName: string): SurfaceProfile {
   const has = (...terms: string[]) => terms.some((term) => name.includes(term));
 
   if (has("ferro fundido — escape", "coletor de escape")) return EXHAUST_RUST;
+  if (has("aço inox do escape")) return EXHAUST_RUST;
   if (has("ferro fundido")) return CAST_IRON;
   if (has("alumínio fundido", "aluminio fundido")) return CAST_ALUMINUM;
   if (has("alumínio usinado", "aluminio usinado")) return MACHINED;

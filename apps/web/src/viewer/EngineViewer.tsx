@@ -26,7 +26,7 @@ import {
   useRef,
   useState,
 } from "react";
-import { ACESFilmicToneMapping, Vector3 } from "three";
+import { ACESFilmicToneMapping, Color, Vector3 } from "three";
 import { recordDiagnostic } from "../diagnostics.js";
 import {
   applyEnginePartMaterials,
@@ -527,40 +527,54 @@ function ViewerLighting({
             shadow-bias={-0.0005}
             shadow-normalBias={0.018}
           />
-          <directionalLight position={[-4, 2.5, -4]} intensity={1.1} color="#f3c58c" />
-          <directionalLight position={[0, 4, -5]} intensity={0.85} color="#86b0ff" />
-          <directionalLight position={[1.2, -3.2, 2.2]} intensity={2.7} color="#eef3fa" />
-          <directionalLight position={[-1.8, -2.4, -2.4]} intensity={1.35} color="#dce5ef" />
-          <pointLight position={[0, -2, 0]} intensity={0.18} color="#d93a2f" />
+          <directionalLight position={[-4, 2.5, -4]} intensity={1.15} color="#f3c58c" />
+          <directionalLight position={[0, 4, -5]} intensity={0.9} color="#86b0ff" />
+          <directionalLight position={[1.2, -3.2, 2.2]} intensity={1.55} color="#eef3fa" />
+          <directionalLight position={[-1.8, -2.4, -2.4]} intensity={0.85} color="#dce5ef" />
+          <pointLight position={[0, -2, 0]} intensity={0.16} color="#d93a2f" />
 
           <Environment resolution={profile.environmentResolution} frames={1}>
             <Lightformer
               form="rect"
-              intensity={2.7}
+              intensity={2.9}
               color="#fffaf2"
               position={[4, 5, 4]}
               scale={[6, 4, 1]}
             />
             <Lightformer
               form="rect"
-              intensity={2.3}
+              intensity={2.4}
               color="#f7f8ff"
               position={[0, 7, 0]}
               scale={[8, 3, 1]}
             />
             <Lightformer
               form="rect"
-              intensity={1.5}
+              intensity={1.6}
               color="#ffe0ba"
               position={[-5, 2.5, -3]}
               scale={[4, 3, 1]}
             />
             <Lightformer
               form="rect"
-              intensity={1.0}
+              intensity={1.1}
               color="#c9d9ff"
               position={[0, 3, -6]}
               scale={[7, 2, 1]}
+            />
+            <Lightformer
+              form="rect"
+              intensity={3.4}
+              color="#e7efff"
+              position={[-6.5, 3.2, -1.5]}
+              scale={[0.5, 4.4, 1]}
+            />
+            <Lightformer
+              form="rect"
+              intensity={2.6}
+              color="#ffe7cc"
+              position={[6.2, 3.8, 1.6]}
+              scale={[0.45, 4.0, 1]}
             />
             <Lightformer
               form="ring"
@@ -586,6 +600,60 @@ type MaterialProps = {
   edgeColor: string;
   showEdges: boolean;
 };
+
+const FLOOR_VERTEX = /* glsl */ `
+varying vec2 vFloorUv;
+void main() {
+  vFloorUv = uv;
+  gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0);
+}
+`;
+
+const FLOOR_FRAGMENT = /* glsl */ `
+varying vec2 vFloorUv;
+uniform vec3 uFloorCenter;
+uniform vec3 uFloorEdge;
+void main() {
+  float d = clamp(length(vFloorUv - 0.5) * 2.0, 0.0, 1.0);
+  float pool = pow(1.0 - d, 2.4);
+  vec3 color = mix(uFloorEdge, uFloorCenter, pool);
+  float alpha = smoothstep(1.0, 0.78, d);
+  gl_FragColor = vec4(color, alpha);
+  #include <colorspace_fragment>
+}
+`;
+
+/**
+ * Piscina de luz de estúdio no piso: um único quad com shader radial, sem
+ * texturas, que dá volume ao chão e faz a sombra de contato aparecer nos dois
+ * modos de cena.
+ */
+function StudioFloor({ y, sceneMode }: { y: number; sceneMode: ViewerScene }) {
+  const uniforms = useMemo(
+    () => ({
+      uFloorCenter: { value: new Color(sceneMode === "system" ? "#1b2128" : "#1d242c") },
+      uFloorEdge: { value: new Color(sceneMode === "system" ? "#090a0b" : "#0b0c0e") },
+    }),
+    [sceneMode],
+  );
+  return (
+    <mesh
+      rotation={[-Math.PI / 2, 0, 0]}
+      position={[0, y, 0]}
+      renderOrder={-2}
+      raycast={() => null}
+    >
+      <circleGeometry args={[sceneMode === "vehicle" ? 19 : 12, 64]} />
+      <shaderMaterial
+        vertexShader={FLOOR_VERTEX}
+        fragmentShader={FLOOR_FRAGMENT}
+        uniforms={uniforms}
+        transparent
+        depthWrite={false}
+      />
+    </mesh>
+  );
+}
 
 function SurfaceMaterial({ material }: { material: MaterialProps }) {
   return (
@@ -973,7 +1041,7 @@ export default function EngineViewer({
             {sceneMode === "system" ? (
               <mesh
                 rotation={[-Math.PI / 2, 0, 0]}
-                position={[0, cameraConfig.floorY - 0.01, 0]}
+                position={[0, cameraConfig.floorY - 0.012, 0]}
                 receiveShadow
               >
                 <circleGeometry args={[30, 96]} />
@@ -984,6 +1052,10 @@ export default function EngineViewer({
                   envMapIntensity={0.2}
                 />
               </mesh>
+            ) : null}
+
+            {!(sceneMode === "vehicle" && cameraPreset === "under") ? (
+              <StudioFloor y={cameraConfig.floorY - 0.006} sceneMode={sceneMode} />
             ) : null}
 
             {!(sceneMode === "vehicle" && cameraPreset === "under") ? (

@@ -12,8 +12,9 @@ import {
   type Object3D,
   Vector3,
 } from "three";
+import { applyCarPaintDetail, golDetailFinishFor } from "./carFinish.js";
 import { GOL_VEHICLE_MODEL_URL } from "./modelAssets.js";
-import { VEHICLE_DIMENSIONS } from "./vehicleSystems.js";
+import { BODY_GROUND_OFFSET, VEHICLE_DIMENSIONS } from "./vehicleSystems.js";
 
 export const GOL_MODEL_URL = GOL_VEHICLE_MODEL_URL;
 
@@ -31,7 +32,8 @@ export type GolModelParts = {
   wheelCorners: WheelCorner[];
 };
 
-const PAINT_COLOR = "#9f211d";
+/** Vidro fumê translúcido: deixa ver o interior sem perder os reflexos. */
+const GLASS_OPACITY = 0.4;
 
 function openBlackUnderside(mesh: Mesh, worldMatrix: import("three").Matrix4): void {
   const geo = mesh.geometry;
@@ -124,32 +126,33 @@ function isWheelMesh(mesh: Mesh, center: Vector3, size: Vector3): boolean {
 }
 
 function createBodyPaint(): MeshPhysicalMaterial {
-  return new MeshPhysicalMaterial({
+  const paint = new MeshPhysicalMaterial({
     name: "Gol vermelho — pintura",
-    color: PAINT_COLOR,
-    metalness: 0.38,
-    roughness: 0.21,
+    color: "#8e1f1b",
+    metalness: 0.42,
+    roughness: 0.19,
     clearcoat: 1,
-    clearcoatRoughness: 0.045,
-    envMapIntensity: 1.22,
+    clearcoatRoughness: 0.035,
+    envMapIntensity: 1.34,
   });
+  applyCarPaintDetail(paint, BODY_GROUND_OFFSET);
+  return paint;
 }
-
-const GLASS_OPACITY = 0.32;
 
 function createGlassMaterial(): MeshPhysicalMaterial {
   const glass = new MeshPhysicalMaterial({
     name: "Vidros — vidro fumê",
-    color: "#5d6c76",
+    color: "#33434c",
     metalness: 0,
-    roughness: 0.06,
+    roughness: 0.045,
     clearcoat: 1,
-    clearcoatRoughness: 0.04,
-    envMapIntensity: 1.35,
+    clearcoatRoughness: 0.03,
+    envMapIntensity: 1.85,
     transparent: true,
     opacity: GLASS_OPACITY,
     depthWrite: false,
     side: DoubleSide,
+    ior: 1.5,
   });
   glass.userData.baseOpacity = GLASS_OPACITY;
   return glass;
@@ -158,10 +161,30 @@ function createGlassMaterial(): MeshPhysicalMaterial {
 function createRimMaterial(): MeshStandardMaterial {
   return new MeshStandardMaterial({
     name: "Rodas — preto metálico",
-    color: "#16191d",
-    metalness: 0.78,
-    roughness: 0.3,
-    envMapIntensity: 0.95,
+    color: "#1b2026",
+    metalness: 0.84,
+    roughness: 0.26,
+    envMapIntensity: 1.08,
+  });
+}
+
+function createTrimMaterial(): MeshStandardMaterial {
+  return new MeshStandardMaterial({
+    name: "Plástico preto semibrilho",
+    color: "#15171a",
+    metalness: 0.05,
+    roughness: 0.54,
+    envMapIntensity: 0.62,
+  });
+}
+
+function createChromeMaterial(): MeshStandardMaterial {
+  return new MeshStandardMaterial({
+    name: "Cromado/aço polido",
+    color: "#b8bec4",
+    metalness: 0.92,
+    roughness: 0.2,
+    envMapIntensity: 1.28,
   });
 }
 
@@ -270,6 +293,36 @@ export function prepareGolModel(source: Object3D): GolModelParts {
   const paint = createBodyPaint();
   const rim = createRimMaterial();
   const glass = createGlassMaterial();
+  const trim = createTrimMaterial();
+  const chrome = createChromeMaterial();
+  const surfaceClones = new Map<MeshStandardMaterial, MeshStandardMaterial>();
+  const surfaceFor = (source: MeshStandardMaterial): MeshStandardMaterial => {
+    let clone = surfaceClones.get(source);
+    if (clone) {
+      return clone;
+    }
+    clone = source.clone();
+    const name = source.name ?? "";
+    if (name === "material_1") {
+      clone.name = "Pneus — borracha";
+      clone.metalness = 0;
+      clone.roughness = Math.max(0.8, clone.roughness);
+      clone.envMapIntensity = 0.52;
+    } else if (name === "material_3") {
+      clone.name = "Lanternas — lente";
+      clone.roughness = 0.12;
+      clone.envMapIntensity = 1.42;
+    } else if (name === "material_0") {
+      clone.name = "Emblemas — metal";
+      clone.envMapIntensity = 1.3;
+    } else if (name === "material_2") {
+      clone.name = "Acabamento texturizado";
+      clone.roughness = 0.56;
+      clone.envMapIntensity = 0.68;
+    }
+    surfaceClones.set(source, clone);
+    return clone;
+  };
   const wheelBox = new Box3();
   const wheelCenter = new Vector3();
   const wheelSize = new Vector3();
@@ -302,12 +355,28 @@ export function prepareGolModel(source: Object3D): GolModelParts {
     } else if (wheel && materialName === "material_0" && material) {
       const badge = material.clone() as MeshStandardMaterial;
       badge.name = "Centro das rodas — preto";
-      badge.color.set("#454b52");
-      badge.metalness = 0.72;
-      badge.roughness = 0.36;
+      badge.color.set("#2d3339");
+      badge.metalness = 0.76;
+      badge.roughness = 0.3;
+      badge.envMapIntensity = 1.04;
       mesh.material = badge;
     } else if (!wheel && (materialName === "Metallic" || materialName === "Paint")) {
       mesh.material = paint;
+    } else if (
+      materialName === "Black" ||
+      materialName === "Plastic" ||
+      materialName === "plastic"
+    ) {
+      mesh.material = trim;
+    } else if (materialName === "metal") {
+      mesh.material = chrome;
+    } else if (
+      materialName === "material_0" ||
+      materialName === "material_1" ||
+      materialName === "material_2" ||
+      materialName === "material_3"
+    ) {
+      mesh.material = surfaceFor(material as MeshStandardMaterial);
     }
 
     mesh.userData.systemId = wheel ? "wheels" : "body";
@@ -417,6 +486,22 @@ export function prepareGolDetails(source: Object3D, car: GolModelParts): Group {
     let cloneMaterial = materialClones.get(sourceMaterial as MeshStandardMaterial);
     if (!cloneMaterial) {
       cloneMaterial = sourceMaterial.clone() as MeshStandardMaterial;
+      cloneMaterial.envMapIntensity = 0.9;
+      const finish = golDetailFinishFor(sourceMaterial.name ?? "");
+      if (finish) {
+        if (finish.color) {
+          cloneMaterial.color.set(finish.color);
+        }
+        if (finish.metalness !== undefined) {
+          cloneMaterial.metalness = finish.metalness;
+        }
+        if (finish.roughness !== undefined) {
+          cloneMaterial.roughness = finish.roughness;
+        }
+        if (finish.envMapIntensity !== undefined) {
+          cloneMaterial.envMapIntensity = finish.envMapIntensity;
+        }
+      }
       materialClones.set(sourceMaterial as MeshStandardMaterial, cloneMaterial);
     }
     object.material = cloneMaterial;
@@ -475,6 +560,27 @@ export function prepareGolWheels(source: Object3D, car: GolModelParts): Group {
     let materialClone = materialClones.get(sourceMaterial as MeshStandardMaterial);
     if (!materialClone) {
       materialClone = sourceMaterial.clone() as MeshStandardMaterial;
+      const name = sourceMaterial.name ?? "";
+      if (name === "Aro usinado") {
+        materialClone.color.set("#3d444c");
+        materialClone.metalness = 0.88;
+        materialClone.roughness = 0.24;
+        materialClone.envMapIntensity = 1.12;
+      } else if (name === "Porca de roda") {
+        materialClone.color.set("#b6bcc1");
+        materialClone.metalness = 0.9;
+        materialClone.roughness = 0.24;
+        materialClone.envMapIntensity = 1.14;
+      } else if (name === "Cubo central") {
+        materialClone.color.set("#2a3036");
+        materialClone.metalness = 0.84;
+        materialClone.roughness = 0.28;
+        materialClone.envMapIntensity = 1.02;
+      } else if (name === "Banda de rodagem" || name === "Flanco do pneu") {
+        materialClone.envMapIntensity = 0.4;
+      } else {
+        materialClone.envMapIntensity = 0.86;
+      }
       materialClones.set(sourceMaterial as MeshStandardMaterial, materialClone);
     }
     const mesh = new Mesh(object.geometry, materialClone);

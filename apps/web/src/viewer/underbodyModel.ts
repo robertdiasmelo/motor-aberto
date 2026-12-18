@@ -1,4 +1,5 @@
 import type { Mesh, MeshStandardMaterial, Object3D } from "three";
+import { underbodyFinishFor } from "./carFinish.js";
 import type { Vec3 } from "./explode.js";
 import { GOL_UNDERBODY_MODEL_URL } from "./modelAssets.js";
 import { applySurfaceDetail, scaleSurfaceProfile, surfaceProfileFor } from "./surfaceDetail.js";
@@ -136,10 +137,25 @@ export function prepareUnderbodyModel(source: Object3D): Map<UnderbodySystemId, 
       let clone = materialClones.get(sourceMaterial);
       if (!clone) {
         const cloned = sourceMaterial.clone() as MeshStandardMaterial;
-        cloned.envMapIntensity = 1.45;
+        cloned.envMapIntensity = 0.9;
+        const finish = underbodyFinishFor(sourceMaterial.name ?? "");
+        if (finish) {
+          if (finish.color) {
+            cloned.color.set(finish.color);
+          }
+          if (finish.metalness !== undefined) {
+            cloned.metalness = finish.metalness;
+          }
+          if (finish.roughness !== undefined) {
+            cloned.roughness = finish.roughness;
+          }
+          if (finish.envMapIntensity !== undefined) {
+            cloned.envMapIntensity = finish.envMapIntensity;
+          }
+        }
         applySurfaceDetail(
           cloned,
-          scaleSurfaceProfile(surfaceProfileFor(sourceMaterial.name), 0.58),
+          scaleSurfaceProfile(surfaceProfileFor(sourceMaterial.name), 0.72),
         );
         clone = cloned;
         materialClones.set(sourceMaterial, clone);

@@ -154,9 +154,13 @@ Além de assoalho, escape, tanque/linhas, transmissão, suspensão e freios, o `
 
 O `gol-details.glb` ganhou limpadores de para-brisa (palhetas, braços e pivôs) e lavadores no capô. Os GLBs são gerados por `tools/blender/build_underbody.py`, `tools/blender/build_gol_details.py` e `tools/blender/build_gol_wheels.py` e comprimidos com `gltfpack -cc -kn -km -ke` (Meshopt).
 
-### Vidros, interior e acabamentos externos
+### Pintura, vidros e acabamentos do carro
 
-O `prepareGolModel` identifica a malha grande de material `Black` do GLB licenciado como o conjunto de vidros e a substitui por um `MeshPhysicalMaterial` de vidro fumê translúcido (opacidade base 0,32, `depthWrite: false`, clearcoat). `applyGolMaterialState` multiplica a opacidade da carroceria pela `baseOpacity` de cada material, então o vidro continua translúcido no modo sólido e desaparece junto com a carroceria fantasma no modo foco.
+O `prepareGolModel` identifica a malha grande de material `Black` do GLB licenciado como o conjunto de vidros e a substitui por um `MeshPhysicalMaterial` de vidro fumê translúcido (opacidade base 0,4, `depthWrite: false`, clearcoat, IOR 1,5 e `envMapIntensity` 1,85). `applyGolMaterialState` multiplica a opacidade da carroceria pela `baseOpacity` de cada material, então o vidro continua translúcido no modo sólido e desaparece junto com a carroceria fantasma no modo foco.
+
+A pintura vermelha usa `MeshPhysicalMaterial` com clearcoat e um shader procedural próprio (`applyCarPaintDetail` em `carFinish.ts`) em espaço de mundo, sem UVs: micro-flocos metálicos variam cor/rugosidade/`clearcoatRoughness`, há leve variação de tonalidade em baixa frequência e poeira de estrada acumulada nas saias e para-choques baixos. Materiais `metal`, `Plastic` e `material_*` do GLB recebem clones com acabamento coerente (cromado, plástico preto semibrilho, pneus, lentes e emblemas). O piso usa uma piscina de luz radial em shader (`StudioFloor`) para dar volume e revelar a sombra de contato nos dois modos.
+
+Os materiais do `underbody.glb` passam por `UNDERBODY_FINISH` (`carFinish.ts`), que troca o brilho excessivo do export por proteção de chassi fosca, aço estampado, alumínio usinado, escape oxidado, borrachas e plásticos; o micro-acabamento procedural entra em intensidade 0,72. Os detalhes do `gol-details.glb` (tecidos, cromados, placas, borrachas) têm ajustes em `GOL_DETAIL_FINISH`.
 
 O `gol-wheels.glb` (próprio, CC BY-SA, gerado por `tools/blender/build_gol_wheels.py`) complementa as quatro rodas sem substituir o desenho original: banda de rodagem em blocos com ombros, frisos de flanco, aro do talão, cubo central, porcas hexagonais 4×100 com sede e hastes de válvula. Os detalhes são acoplados aos grupos `wheelCorners` e acompanham a seleção de “Rodas e pneus”, o raio-X e a vista explodida.
 
