@@ -757,6 +757,7 @@ function VehicleWorkspace({
   const [viewMode, setViewMode] = useState<ViewMode>(initialViewMode);
   const [explode, setExplode] = useState(0);
   const [showLabels, setShowLabels] = useState(false);
+  const [showExplodedLabels, setShowExplodedLabels] = useState(true);
   const [transparent, setTransparent] = useState(false);
   const [cameraPreset, setCameraPreset] = useState<CameraPreset>("threeQuarter");
   const [filtersOpen, setFiltersOpen] = useState(false);
@@ -1164,6 +1165,7 @@ function VehicleWorkspace({
     setViewerScene(scene);
     setExplode(0);
     setShowLabels(false);
+    setShowExplodedLabels(true);
     setSelectedPartId(null);
     setDetailSheetOpen(false);
     if (scene === "vehicle") {
@@ -1180,6 +1182,7 @@ function VehicleWorkspace({
   const resetViewer = () => {
     setExplode(0);
     setShowLabels(false);
+    setShowExplodedLabels(true);
     setTransparent(false);
     setCameraPreset("threeQuarter");
     setSelectedSystemId(null);
@@ -1513,6 +1516,7 @@ function VehicleWorkspace({
               data-selected-part={selectedPartId ?? ""}
               data-explode={explode}
               data-labels={showLabels}
+              data-exploded-labels={showExplodedLabels}
               data-transparent={transparent}
               data-camera={cameraPreset}
               data-scene={viewerScene}
@@ -1573,6 +1577,7 @@ function VehicleWorkspace({
                     onSelectPart={handleViewerSelectPart}
                     explode={explode / 100}
                     showLabels={showLabels}
+                    showExplodedLabels={showExplodedLabels}
                     transparent={transparent}
                     cameraPreset={cameraPreset}
                     focusPartIds={focusPartIds}
@@ -1583,15 +1588,29 @@ function VehicleWorkspace({
 
                   <p className="viewer-hint">
                     {viewerScene === "vehicle"
-                      ? `Toque em um sistema para isolá-lo · use “Explodir carro” para ver todos os sistemas separados · gire e aproxime com o mouse, os dedos ou o teclado (setas e +/−).`
+                      ? explode > 0
+                        ? `Toque em um sistema para destacá-lo · ${
+                            showExplodedLabels
+                              ? "use “Ocultar nomes” para ver cada sistema sem rótulos"
+                              : "os rótulos estão ocultos; use “Ocultar nomes” novamente para mostrá-los"
+                          } · gire e aproxime com o mouse, os dedos ou o teclado (setas e +/−).`
+                        : `Toque em um sistema para isolá-lo · use “Explodir carro” para ver todos os sistemas separados · gire e aproxime com o mouse, os dedos ou o teclado (setas e +/−).`
                       : "Arraste para girar · use a roda ou dois dedos para aproximar · no teclado, setas giram e +/− aproximam · toque em uma peça para ver os detalhes."}
                   </p>
 
                   <ViewerControls
                     explode={explode}
                     onExplodeChange={setExplode}
-                    showLabels={showLabels}
-                    onToggleLabels={() => setShowLabels((current) => !current)}
+                    showLabels={
+                      viewerScene === "vehicle" && explode > 0 ? showExplodedLabels : showLabels
+                    }
+                    onToggleLabels={() => {
+                      if (viewerScene === "vehicle" && explode > 0) {
+                        setShowExplodedLabels((current) => !current);
+                      } else {
+                        setShowLabels((current) => !current);
+                      }
+                    }}
                     transparent={transparent}
                     onToggleTransparent={() => setTransparent((current) => !current)}
                     camera={cameraPreset}

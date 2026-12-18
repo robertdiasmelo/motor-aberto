@@ -39,6 +39,8 @@ export function ViewerControls({
   onReset,
   variant = "system",
 }: ViewerControlsProps) {
+  const vehicleExploded = variant === "vehicle" && explode > 0;
+
   return (
     <div className="viewer-toolbar">
       <div className="viewer-toolbar__row viewer-toolbar__row--primary">
@@ -65,20 +67,37 @@ export function ViewerControls({
         <div
           className={`viewer-toolbar__toggles${variant === "vehicle" ? " viewer-toolbar__toggles--single" : ""}`}
         >
-          <button
-            type="button"
-            className="viewer-toggle"
-            aria-pressed={showLabels}
-            title={
-              variant === "system"
-                ? "Mostrar o nome das peças no motor"
-                : "Mostrar o nome dos sistemas no carro"
-            }
-            onClick={onToggleLabels}
-          >
-            <Icon name="tag" />
-            Rótulos
-          </button>
+          {vehicleExploded ? (
+            <button
+              type="button"
+              className="viewer-toggle"
+              aria-pressed={!showLabels}
+              title={
+                showLabels
+                  ? "Ocultar os nomes dos sistemas na vista explodida"
+                  : "Mostrar os nomes dos sistemas na vista explodida"
+              }
+              onClick={onToggleLabels}
+            >
+              <Icon name="tag" />
+              Ocultar nomes
+            </button>
+          ) : (
+            <button
+              type="button"
+              className="viewer-toggle"
+              aria-pressed={showLabels}
+              title={
+                variant === "system"
+                  ? "Mostrar o nome das peças no motor"
+                  : "Mostrar o nome dos sistemas no carro"
+              }
+              onClick={onToggleLabels}
+            >
+              <Icon name="tag" />
+              Rótulos
+            </button>
+          )}
           {variant === "system" ? (
             <button
               type="button"

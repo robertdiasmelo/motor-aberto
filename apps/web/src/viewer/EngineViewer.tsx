@@ -58,6 +58,7 @@ export type EngineViewerProps = {
   onSelectPart: (partId: string | null) => void;
   explode: number;
   showLabels: boolean;
+  showExplodedLabels?: boolean;
   transparent: boolean;
   cameraPreset: CameraPreset;
   focusPartIds?: ReadonlySet<string> | null;
@@ -916,6 +917,7 @@ export default function EngineViewer({
   onSelectPart,
   explode,
   showLabels,
+  showExplodedLabels = true,
   transparent,
   cameraPreset,
   focusPartIds = null,
@@ -1120,6 +1122,7 @@ export default function EngineViewer({
                   selectedSystemId={selectedSystemId}
                   onSelectSystem={(systemId) => onSelectSystem?.(systemId)}
                   showLabels={showLabels}
+                  showExplodedLabels={showExplodedLabels}
                   explode={explode}
                 />
               ) : (

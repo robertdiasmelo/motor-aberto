@@ -163,6 +163,45 @@ test.describe("rótulos da vista explodida", () => {
       }
     }
   });
+
+  test("oculta os nomes na vista explodida sem perder a seleção dos sistemas", async ({ page }) => {
+    await page.goto("/");
+    await page.getByRole("tab", { name: "Vista 3D" }).click();
+    await page.getByRole("button", { name: "Carro completo" }).click();
+    await expect
+      .poll(() => page.evaluate(() => window.__motorAberto?.getState().cameraPosition))
+      .not.toBeNull();
+
+    const shell = page.getByTestId("viewer-shell");
+    const hideNames = page.getByRole("button", { name: "Ocultar nomes", exact: true });
+    await expect(hideNames).toHaveCount(0);
+
+    await page.getByLabel("Explodir carro").press("End");
+    await expect(page.locator(".viewer-label")).toHaveCount(18, { timeout: 20_000 });
+    await expect(hideNames).toBeVisible();
+    await expect(hideNames).toHaveAttribute("aria-pressed", "false");
+    await expect(shell).toHaveAttribute("data-exploded-labels", "true");
+
+    await hideNames.click();
+    await expect(hideNames).toHaveAttribute("aria-pressed", "true");
+    await expect(shell).toHaveAttribute("data-exploded-labels", "false");
+    await expect(page.locator(".viewer-label")).toHaveCount(0);
+
+    const cooling = page.locator('[data-testid="vehicle-system-chip"][data-system-id="cooling"]');
+    await cooling.click();
+    await expect(shell).toHaveAttribute("data-selected-system", "cooling");
+    await expect(page.locator(".viewer-label")).toHaveCount(0);
+    await cooling.click();
+    await expect(shell).toHaveAttribute("data-selected-system", "");
+
+    await hideNames.click();
+    await expect(hideNames).toHaveAttribute("aria-pressed", "false");
+    await expect(page.locator(".viewer-label")).toHaveCount(18, { timeout: 20_000 });
+
+    await page.getByLabel("Explodir carro").press("Home");
+    await expect(hideNames).toHaveCount(0);
+    await expect(page.getByRole("button", { name: "Rótulos", exact: true })).toBeVisible();
+  });
 });
 
 test.describe("catálogo expandido no 3D", () => {

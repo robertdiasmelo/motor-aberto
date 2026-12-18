@@ -48,6 +48,8 @@ export type VehicleBlockoutProps = {
   selectedSystemId: string | null;
   onSelectSystem: (systemId: string | null) => void;
   showLabels: boolean;
+  /** Permite esconder todos os rótulos/sublabels na vista explodida do carro. */
+  showExplodedLabels?: boolean;
   explode: number;
 };
 
@@ -120,6 +122,7 @@ export default function VehicleBlockout({
   selectedSystemId,
   onSelectSystem,
   showLabels,
+  showExplodedLabels = true,
   explode,
 }: VehicleBlockoutProps) {
   const [hoveredSystemId, setHoveredSystemId] = useState<string | null>(null);
@@ -352,10 +355,13 @@ export default function VehicleBlockout({
     invalidate();
   }, [underbody, explode, invalidate]);
 
+  const labelsAllowed = !exploded || showExplodedLabels;
   const bodyLabelVisible =
-    showLabels || bodySelected || hoveredSystemId === "body" || (exploded && !hasSelection);
+    labelsAllowed &&
+    (showLabels || bodySelected || hoveredSystemId === "body" || (exploded && !hasSelection));
   const wheelsLabelVisible =
-    showLabels || wheelsSelected || hoveredSystemId === "wheels" || (exploded && !hasSelection);
+    labelsAllowed &&
+    (showLabels || wheelsSelected || hoveredSystemId === "wheels" || (exploded && !hasSelection));
   const bodyLabelOffset = vehicleExplodeOffset("body", explode);
   const wheelsLabelOffset = vehicleExplodeOffset("wheelsLabel", explode);
 
@@ -463,9 +469,11 @@ export default function VehicleBlockout({
         const hovered = hoveredSystemId === system.id;
         const hasSubLabels = Boolean(underbodyPart?.subParts.length);
         const labelVisible =
+          labelsAllowed &&
           (showLabels || selected || hovered || (exploded && !hasSelection)) &&
           !(hasSubLabels && (selected || hovered));
-        const subLabelsVisible = hasSubLabels && (selected || hovered || (exploded && showLabels));
+        const subLabelsVisible =
+          labelsAllowed && hasSubLabels && (selected || hovered || (exploded && showLabels));
         const showEdges = selected || hovered;
         const offset = vehicleExplodeOffset(system.id, explode);
 
