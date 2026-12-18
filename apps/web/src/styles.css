@@ -6102,3 +6102,144 @@ a.brand:hover .brand__title span {
     transition: none;
   }
 }
+
+/* Diário de manutenção */
+
+.progress-panel__action {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  min-height: 40px;
+  padding: 8px 10px;
+  border: 1px solid var(--border-strong);
+  border-radius: 3px;
+  background: #161616;
+  color: var(--text);
+  font: inherit;
+  font-size: 11px;
+  cursor: pointer;
+}
+
+.progress-panel__action:hover {
+  border-color: var(--accent);
+  color: #fff;
+}
+
+.maintenance-sheet {
+  width: min(620px, calc(100vw - 32px));
+}
+
+.maintenance-sheet__note {
+  margin: 14px 0 12px;
+  color: var(--muted);
+  font-size: 12px;
+  line-height: 1.5;
+}
+
+.maintenance-form {
+  display: grid;
+  gap: 10px;
+  margin-bottom: 16px;
+  padding-bottom: 16px;
+  border-bottom: 1px solid var(--border);
+}
+
+.maintenance-form label {
+  display: grid;
+  gap: 5px;
+  color: var(--muted);
+  font-size: 11px;
+}
+
+.maintenance-form__row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+}
+
+.maintenance-form input,
+.maintenance-form select,
+.maintenance-form textarea {
+  width: 100%;
+  min-height: 40px;
+  padding: 8px;
+  border: 1px solid var(--border-strong);
+  border-radius: 3px;
+  background: #0b0b0b;
+  color: var(--text);
+  font: inherit;
+  font-size: 13px;
+}
+
+.maintenance-form__error {
+  margin: 0;
+  color: #ffb3a6;
+  font-size: 12px;
+}
+
+.maintenance-list h3 {
+  margin: 0 0 8px;
+  font-size: 13px;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.maintenance-list h3 span {
+  color: var(--muted);
+}
+
+.maintenance-list__empty {
+  margin: 0;
+  color: var(--muted);
+  font-size: 12px;
+}
+
+.maintenance-list ol {
+  display: grid;
+  gap: 8px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.maintenance-list li {
+  display: grid;
+  gap: 4px;
+  padding: 10px;
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  background: #111;
+  font-size: 13px;
+  line-height: 1.45;
+}
+
+.maintenance-list li p {
+  margin: 0;
+}
+
+.maintenance-entry__head {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.maintenance-entry__head button {
+  margin-left: auto;
+}
+
+.maintenance-entry__head span {
+  color: var(--muted);
+  font-size: 12px;
+}
+
+.maintenance-entry__procedure {
+  color: var(--accent-2);
+  font-size: 12px;
+}
+
+@media (max-width: 520px) {
+  .maintenance-form__row {
+    grid-template-columns: 1fr;
+  }
+}

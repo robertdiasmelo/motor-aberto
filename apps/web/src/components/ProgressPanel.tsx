@@ -7,6 +7,7 @@ type ProgressPanelProps = {
   partIds: string[];
   procedureIds: string[];
   diagnosticIds: string[];
+  onOpenMaintenance?: () => void;
 };
 
 function ProgressRow({
@@ -49,6 +50,7 @@ export default function ProgressPanel({
   partIds,
   procedureIds,
   diagnosticIds,
+  onOpenMaintenance,
 }: ProgressPanelProps) {
   const targets = useMemo(
     () => ({ partIds, procedureIds, diagnosticIds }),
@@ -112,6 +114,13 @@ export default function ProgressPanel({
           </li>
         ))}
       </ul>
+
+      {onOpenMaintenance ? (
+        <button type="button" className="progress-panel__action" onClick={onOpenMaintenance}>
+          <Icon name="wrench" size={14} />
+          Diário de manutenção
+        </button>
+      ) : null}
     </section>
   );
 }

@@ -24,6 +24,7 @@ import {
 } from "./content";
 import { recordDiagnostic } from "./diagnostics";
 import DiagnosticsView from "./diagnostics/DiagnosticsView";
+import MaintenanceLogDialog from "./maintenance/MaintenanceLogDialog";
 import ProceduresView from "./procedures/ProceduresView";
 import { markPartViewed } from "./progress";
 import QuizView from "./quiz/QuizView";
@@ -659,6 +660,7 @@ function VehicleWorkspace({
   const [diagnosticRequest, setDiagnosticRequest] = useState<{ id: string; token: number } | null>(
     null,
   );
+  const [maintenanceOpen, setMaintenanceOpen] = useState(false);
 
   const viewerProfile = getVehicleViewerProfile(catalog.vehicle.id);
   const homeSearch = buildVehicleSearch("", catalog.vehicle.id, DEFAULT_VEHICLE_ID);
@@ -730,6 +732,8 @@ function VehicleWorkspace({
 
       if (vehicleSheetOpen) {
         setVehicleSheetOpen(false);
+      } else if (maintenanceOpen) {
+        setMaintenanceOpen(false);
       } else if (infoTopic) {
         setInfoTopic(null);
       } else if (helpOpen) {
@@ -744,7 +748,7 @@ function VehicleWorkspace({
 
     window.addEventListener("keydown", handleKeyDown);
     return () => window.removeEventListener("keydown", handleKeyDown);
-  }, [vehicleSheetOpen, infoTopic, helpOpen, filtersOpen, detailSheetOpen]);
+  }, [vehicleSheetOpen, maintenanceOpen, infoTopic, helpOpen, filtersOpen, detailSheetOpen]);
 
   const activeAssemblyIds = useMemo(() => {
     if (!selectedAssemblyId) {
@@ -1140,6 +1144,10 @@ function VehicleWorkspace({
             partIds={progressTargets.partIds}
             procedureIds={progressTargets.procedureIds}
             diagnosticIds={progressTargets.diagnosticIds}
+            onOpenMaintenance={() => {
+              setMaintenanceOpen(true);
+              setFiltersOpen(false);
+            }}
           />
 
           <p className="sidebar__note">
@@ -1553,6 +1561,13 @@ function VehicleWorkspace({
       ) : null}
       {helpOpen ? <HelpSheet onClose={() => setHelpOpen(false)} /> : null}
       {infoTopic ? <InfoSheet topic={infoTopic} onClose={() => setInfoTopic(null)} /> : null}
+      {maintenanceOpen ? (
+        <MaintenanceLogDialog
+          vehicleId={catalog.vehicle.id}
+          procedures={catalog.procedures}
+          onClose={() => setMaintenanceOpen(false)}
+        />
+      ) : null}
     </>
   );
 }
