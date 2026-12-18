@@ -53,9 +53,44 @@ test.describe("prévia 3D interativa da peça", () => {
     await expect(preview).toHaveAttribute("data-preview-kind", "part-model");
     await expect(preview.locator("canvas")).toBeVisible();
     await expect(preview).toHaveAttribute("aria-label", /Modelo 3D interativo de Bateria/);
+  });
 
+  test("reutiliza a malha detalhada do underbody nas peças do piloto de arrefecimento e lubrificação", async ({
+    page,
+  }) => {
+    await page.setViewportSize({ width: 1280, height: 900 });
+    await page.goto("/");
+
+    const preview = page.getByTestId("part-preview-3d");
     await page.locator('[data-testid="part-card"][data-part-id="part.cooling.radiator"]').click();
+    await expect(preview).toBeVisible({ timeout: 20_000 });
     await expect(preview).toHaveAttribute("aria-label", /Modelo 3D interativo de Radiador/);
-    await expect(preview).toHaveAttribute("data-preview-kind", "part-model");
+    await expect(preview).toHaveAttribute("data-preview-kind", "underbody-part");
+    await expect(preview.locator("canvas")).toBeVisible();
+    await page.waitForTimeout(350);
+    const initial = await preview.screenshot();
+
+    const box = await preview.boundingBox();
+    expect(box).not.toBeNull();
+    if (!box) {
+      return;
+    }
+    await page.mouse.move(box.x + box.width * 0.62, box.y + box.height * 0.42);
+    await page.mouse.down();
+    await page.mouse.move(box.x + box.width * 0.34, box.y + box.height * 0.64, { steps: 8 });
+    await page.mouse.up();
+    await page.waitForTimeout(250);
+    const dragged = await preview.screenshot();
+    expect(dragged.equals(initial)).toBe(false);
+
+    await page
+      .locator('[data-testid="part-card"][data-part-id="part.lubrication.oil-pressure-switch"]')
+      .click();
+    await expect(preview).toHaveAttribute(
+      "aria-label",
+      /Modelo 3D interativo de Interruptor de pressão de óleo/,
+    );
+    await expect(preview).toHaveAttribute("data-preview-kind", "underbody-part");
+    await expect(preview.locator("canvas")).toBeVisible();
   });
 });

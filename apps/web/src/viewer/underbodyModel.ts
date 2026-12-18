@@ -74,6 +74,11 @@ export type UnderbodyPart = {
   subParts: UnderbodySubPart[];
 };
 
+export type UnderbodyPreparedPart = {
+  object: Object3D;
+  materials: MeshStandardMaterial[];
+};
+
 function sanitized(name: string): string {
   return name.replace(/\s/g, "_").replace(/[[\].:/]/g, "");
 }
@@ -88,6 +93,88 @@ const SUBPART_BY_NODE = new Map(
     { id, ...info },
   ]),
 );
+
+function prepareUnderbodyMaterial(
+  sourceMaterial: MeshStandardMaterial,
+  materialClones: Map<MeshStandardMaterial, MeshStandardMaterial>,
+  materials: MeshStandardMaterial[],
+): MeshStandardMaterial {
+  const cached = materialClones.get(sourceMaterial);
+  if (cached) {
+    return cached;
+  }
+  const cloned = sourceMaterial.clone();
+  cloned.envMapIntensity = 0.9;
+  const finish = underbodyFinishFor(sourceMaterial.name ?? "");
+  if (finish) {
+    if (finish.color) {
+      cloned.color.set(finish.color);
+    }
+    if (finish.metalness !== undefined) {
+      cloned.metalness = finish.metalness;
+    }
+    if (finish.roughness !== undefined) {
+      cloned.roughness = finish.roughness;
+    }
+    if (finish.envMapIntensity !== undefined) {
+      cloned.envMapIntensity = finish.envMapIntensity;
+    }
+  }
+  applySurfaceDetail(cloned, scaleSurfaceProfile(surfaceProfileFor(sourceMaterial.name), 0.72));
+  materialClones.set(sourceMaterial, cloned);
+  materials.push(cloned);
+  return cloned;
+}
+
+/**
+ * Isola um nó `part.*` do underbody (ex.: `part.cooling.radiator`) para a
+ * prévia 3D da ficha, com o mesmo acabamento PBR/micro-relevo usado no carro.
+ */
+export function prepareUnderbodyPartModel(
+  source: Object3D,
+  nodeName: string,
+): UnderbodyPreparedPart | null {
+  source.updateMatrixWorld(true);
+  const target = normalizedNodeName(nodeName);
+  let matched: Object3D | null = null;
+  source.traverse((object) => {
+    if (matched || !object.name) {
+      return;
+    }
+    if (normalizedNodeName(object.name) === target) {
+      matched = object;
+    }
+  });
+  const node = matched as Object3D | null;
+  if (!node) {
+    return null;
+  }
+
+  const object = node.clone(true);
+  object.position.set(0, 0, 0);
+  object.quaternion.identity();
+  object.scale.set(1, 1, 1);
+
+  const materialClones = new Map<MeshStandardMaterial, MeshStandardMaterial>();
+  const materials: MeshStandardMaterial[] = [];
+  object.traverse((child) => {
+    const mesh = child as Mesh;
+    if (!mesh.isMesh) {
+      return;
+    }
+    const sourceMaterial = Array.isArray(mesh.material) ? mesh.material[0] : mesh.material;
+    if (!sourceMaterial) {
+      return;
+    }
+    mesh.material = prepareUnderbodyMaterial(
+      sourceMaterial as MeshStandardMaterial,
+      materialClones,
+      materials,
+    );
+  });
+
+  return { object, materials };
+}
 
 export function prepareUnderbodyModel(source: Object3D): Map<UnderbodySystemId, UnderbodyPart> {
   source.updateMatrixWorld(true);
@@ -108,7 +195,7 @@ export function prepareUnderbodyModel(source: Object3D): Map<UnderbodySystemId, 
     }
 
     const object = node.clone(true);
-    const materialClones = new Map<object, MeshStandardMaterial>();
+    const materialClones = new Map<MeshStandardMaterial, MeshStandardMaterial>();
     const materials: MeshStandardMaterial[] = [];
     const subParts: UnderbodySubPart[] = [];
 
@@ -134,34 +221,11 @@ export function prepareUnderbodyModel(source: Object3D): Map<UnderbodySystemId, 
       if (!sourceMaterial) {
         return;
       }
-      let clone = materialClones.get(sourceMaterial);
-      if (!clone) {
-        const cloned = sourceMaterial.clone() as MeshStandardMaterial;
-        cloned.envMapIntensity = 0.9;
-        const finish = underbodyFinishFor(sourceMaterial.name ?? "");
-        if (finish) {
-          if (finish.color) {
-            cloned.color.set(finish.color);
-          }
-          if (finish.metalness !== undefined) {
-            cloned.metalness = finish.metalness;
-          }
-          if (finish.roughness !== undefined) {
-            cloned.roughness = finish.roughness;
-          }
-          if (finish.envMapIntensity !== undefined) {
-            cloned.envMapIntensity = finish.envMapIntensity;
-          }
-        }
-        applySurfaceDetail(
-          cloned,
-          scaleSurfaceProfile(surfaceProfileFor(sourceMaterial.name), 0.72),
-        );
-        clone = cloned;
-        materialClones.set(sourceMaterial, clone);
-        materials.push(clone);
-      }
-      mesh.material = clone;
+      mesh.material = prepareUnderbodyMaterial(
+        sourceMaterial as MeshStandardMaterial,
+        materialClones,
+        materials,
+      );
     });
 
     prepared.set(systemId, { systemId, object, materials, subParts });

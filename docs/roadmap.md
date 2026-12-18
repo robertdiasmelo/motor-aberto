@@ -43,7 +43,17 @@
 
 ## Fase 1.75 — Catálogo amigável e trilha guiada (concluída)
 
-- [x] Prévia 3D interativa na ficha da peça: mesmo modelo do motor AP-1600 para as 25 peças com malha própria e modelos 3D procedurais próprios para as demais 78; giro/zoom por mouse, toque e teclado; ilustrações SVG próprias como fallback.
+- [x] Prévia 3D interativa na ficha da peça: mesmo modelo do motor AP-1600 para as 25 peças com malha própria, nós `part.*` do `underbody.glb` para as 6 peças do piloto de Lubrificação/Arrefecimento e modelos 3D procedurais próprios para as demais 72; giro/zoom por mouse, toque e teclado; ilustrações SVG próprias como fallback.
+
+## Fase 1.8 — Padronização 3D por peça (em andamento)
+
+- [x] Pipeline de nós `part.*` no `underbody.glb` reaproveitando a geometria já modelada no carro completo.
+- [x] Piloto Lubrificação + Arrefecimento: 6 peças migradas (31/103 com malha detalhada; 72 procedurais restantes).
+- [ ] Ignição + Alimentação/Escape.
+- [ ] Transmissão + Suspensão + Freios + Rodas.
+- [ ] Elétrica + Iluminação + Painel + HVAC + Limpadores.
+- [ ] Cabine + Conforto + Carroceria.
+- [ ] Mapa de cobertura do catálogo G2 (Nível 1 — núcleo de serviço) e expansão por vertical slice.
 - [x] Explicação em português simples + analogia em todas as peças; dados técnicos dos manuais recolhidos em “Detalhes técnicos e do manual”.
 - [x] Trilha guiada em 10 etapas com dificuldade progressiva, atividades integradas ao catálogo/3D/procedimentos/diagnósticos/quiz e progresso local.
 - [x] Testes de schema, conteúdo, unidade e E2E (trilha, ficha amigável, axe e snapshots visuais).

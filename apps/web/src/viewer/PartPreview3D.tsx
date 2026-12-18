@@ -14,6 +14,8 @@ import { prepareEngineModel } from "./engineModel.js";
 import { buildPartGeometry, type PartGeometry } from "./meshGeometry.js";
 import { PART_PREVIEW_MODELS } from "./partPreviewModels.js";
 import type { PartView } from "./partViews.js";
+import { prepareUnderbodyPartModel } from "./underbodyModel.js";
+import { UNDERBODY_PART_MODEL_BY_ID, type UnderbodyPartModel } from "./underbodyPartModels.js";
 import type { VehicleViewerProfile } from "./vehicleProfiles.js";
 
 type OrbitControlsImpl = ComponentRef<typeof OrbitControls>;
@@ -136,6 +138,57 @@ function EnginePartMesh({
   );
 }
 
+type PreviewSource =
+  | { kind: "engine-part" }
+  | { kind: "underbody-part"; model: UnderbodyPartModel }
+  | { kind: "part-model" };
+
+function previewSource(partId: string, viewerProfile: VehicleViewerProfile): PreviewSource {
+  if (viewerProfile.partModelsById.has(partId)) {
+    return { kind: "engine-part" };
+  }
+  const model = UNDERBODY_PART_MODEL_BY_ID.get(partId);
+  if (model) {
+    return { kind: "underbody-part", model };
+  }
+  return { kind: "part-model" };
+}
+
+function UnderbodyPartMesh({ model }: { model: UnderbodyPartModel }) {
+  const { scene } = useGLTF(model.url);
+  const prepared = useMemo(() => {
+    const entry = prepareUnderbodyPartModel(scene, model.nodeName);
+    if (!entry) {
+      return null;
+    }
+    if (model.rotation) {
+      entry.object.rotation.set(...model.rotation);
+    }
+    return { object: entry.object, materials: entry.materials, fit: fitObject(entry.object) };
+  }, [scene, model]);
+
+  useEffect(() => {
+    return () => {
+      for (const material of prepared?.materials ?? []) {
+        material.dispose();
+      }
+    };
+  }, [prepared]);
+
+  if (!prepared) {
+    throw new Error(`Malha 3D da peça ausente no underbody: ${model.nodeName}`);
+  }
+  const { object, fit } = prepared;
+  return (
+    <group
+      position={[-fit.center.x * fit.scale, -fit.center.y * fit.scale, -fit.center.z * fit.scale]}
+      scale={fit.scale}
+    >
+      <primitive object={object} />
+    </group>
+  );
+}
+
 function ProceduralPartMesh({ partId }: { partId: string }) {
   const geometry = useMemo(() => {
     const meshes = PART_PREVIEW_MODELS[partId];
@@ -225,12 +278,14 @@ function PreviewScene({
     invalidate();
   }, [part.id, resetTick, camera, controlsRef, invalidate]);
 
-  const isEnginePart = viewerProfile.partModelsById.has(part.id);
+  const source = previewSource(part.id, viewerProfile);
   return (
     <>
       <PreviewLights />
-      {isEnginePart ? (
+      {source.kind === "engine-part" ? (
         <EnginePartMesh partId={part.id} viewerProfile={viewerProfile} />
+      ) : source.kind === "underbody-part" ? (
+        <UnderbodyPartMesh model={source.model} />
       ) : (
         <ProceduralPartMesh partId={part.id} />
       )}
@@ -260,7 +315,7 @@ export default function PartPreview3D({
   const [resetTick, setResetTick] = useState(0);
   const controlsRef = useRef<OrbitControlsImpl | null>(null);
   const invalidateRef = useRef<() => void>(() => {});
-  const isEnginePart = viewerProfile.partModelsById.has(part.id);
+  const sourceKind = previewSource(part.id, viewerProfile).kind;
 
   const rotateBy = (azimuthDelta: number, elevationDelta: number) => {
     const controls = controlsRef.current;
@@ -322,7 +377,7 @@ export default function PartPreview3D({
     <section
       className="part-preview"
       data-testid="part-preview-3d"
-      data-preview-kind={isEnginePart ? "engine-part" : "part-model"}
+      data-preview-kind={sourceKind}
       // biome-ignore lint/a11y/noNoninteractiveTabindex: cena 3D interativa com controles de câmera por teclado
       tabIndex={0}
       aria-label={`Modelo 3D interativo de ${part.name}. Arraste para girar em todos os ângulos, use a roda ou pinça para aproximar; no teclado, setas giram e +/− aproximam.`}

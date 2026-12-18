@@ -665,78 +665,313 @@ def build_brakes():
 # ---------------------------------------------------------------- COOLING
 def build_cooling():
     set_group("cooling")
-    # radiator core with fins, tanks and mounting brackets
-    box("radiador-nucleo", (-1.69, 0.585, 0.0), (0.045, 0.42, 0.86), M["radiator"], 0.008)
-    for row in range(9):
-        y = 0.405 + row * 0.045
-        box("radiador-aleta", (-1.715, y, 0.0), (0.006, 0.008, 0.82), M["alu_light"], 0.0015)
-    box("radiador-tanque-superior", (-1.69, 0.805, 0.0), (0.065, 0.055, 0.91), M["plastic_satin"], 0.015)
-    box("radiador-tanque-inferior", (-1.69, 0.36, 0.0), (0.065, 0.05, 0.91), M["plastic_satin"], 0.014)
+    # ------------------------------------------------------------ radiador
+    box("radiador-nucleo", (-1.69, 0.585, 0.0), (0.042, 0.42, 0.86), M["radiator"], 0.008)
+    for row in range(18):
+        y = 0.393 + row * 0.0225
+        box(
+            f"radiador-aleta-{row}",
+            (-1.714, y, 0.0),
+            (0.008, 0.006, 0.83),
+            M["alu_light"],
+            0.0012,
+        )
+    for column in range(13):
+        z = -0.39 + column * 0.065
+        box(
+            f"radiador-tubo-{column}",
+            (-1.719, 0.585, z),
+            (0.005, 0.40, 0.008),
+            M["steel_dark"],
+            0.001,
+        )
+    box(
+        "radiador-tanque-superior",
+        (-1.69, 0.805, 0.0),
+        (0.066, 0.058, 0.91),
+        M["plastic_satin"],
+        0.018,
+    )
+    box(
+        "radiador-tanque-inferior",
+        (-1.69, 0.36, 0.0),
+        (0.066, 0.054, 0.91),
+        M["plastic_satin"],
+        0.016,
+    )
+    for index, z in enumerate((-0.34, -0.17, 0.0, 0.17, 0.34)):
+        box(
+            f"radiador-tanque-nervura-superior-{index}",
+            (-1.724, 0.805, z),
+            (0.012, 0.05, 0.026),
+            M["steel_dark"],
+            0.004,
+        )
+        box(
+            f"radiador-tanque-nervura-inferior-{index}",
+            (-1.724, 0.36, z),
+            (0.012, 0.046, 0.026),
+            M["steel_dark"],
+            0.004,
+        )
     for side in (-1, 1):
-        box("radiador-lateral", (-1.69, 0.585, side * 0.435), (0.055, 0.43, 0.035), M["plastic_satin"], 0.01)
-        box("radiador-aba-suporte", (-1.655, 0.79, side * 0.40), (0.075, 0.045, 0.03), M["steel_dark"], 0.005)
+        box(
+            "radiador-lateral",
+            (-1.69, 0.585, side * 0.44),
+            (0.056, 0.43, 0.035),
+            M["plastic_satin"],
+            0.012,
+        )
+        box(
+            "radiador-aba-suporte",
+            (-1.655, 0.79, side * 0.40),
+            (0.075, 0.045, 0.03),
+            M["steel_dark"],
+            0.005,
+        )
         bolt("radiador-suporte-parafuso", (-1.655, 0.79, side * 0.40), 0.006, 0.026, M["zinc"], "Y")
-    cyl("radiador-tampa", (-1.685, 0.845, -0.28), 0.034, 0.028, M["copper"], "Y", 28, 0.004)
-    torus("radiador-tampa-aba", (-1.685, 0.858, -0.28), 0.03, 0.004, M["steel"], "Y", 24, 6)
-    # fan shroud + 7-blade fan + motor behind radiator
-    torus("ventoinha-carenagem", (-1.575, 0.585, 0.0), 0.175, 0.016, M["plastic_satin"], "X", 40, 10)
+        cyl(
+            f"radiador-pino-{side}",
+            (-1.69, 0.325, side * 0.33),
+            0.008,
+            0.035,
+            M["steel_dark"],
+            "Y",
+            16,
+            0.002,
+        )
+    # bocal e tampa com grip
+    cyl("radiador-bocal", (-1.685, 0.842, -0.28), 0.026, 0.022, M["steel"], "Y", 28, 0.004)
+    cyl("radiador-tampa", (-1.685, 0.865, -0.28), 0.034, 0.022, M["steel"], "Y", 28, 0.005)
+    torus("radiador-tampa-aba", (-1.685, 0.877, -0.28), 0.031, 0.004, M["steel_dark"], "Y", 28, 6)
+    for index in range(6):
+        angle = index * math.pi * 2 / 6
+        box(
+            f"radiador-tampa-grip-{index}",
+            (-1.685 + 0.031 * math.cos(angle), 0.861, -0.28 + 0.031 * math.sin(angle)),
+            (0.008, 0.02, 0.008),
+            M["plastic_satin"],
+            0.002,
+        )
+    cyl("radiador-bocal-superior", (-1.646, 0.80, 0.28), 0.026, 0.064, M["steel_dark"], "X", 24, 0.003)
+    cyl("radiador-bocal-inferior", (-1.646, 0.365, -0.18), 0.024, 0.064, M["steel_dark"], "X", 24, 0.003)
+    cyl("radiador-respiro", (-1.712, 0.82, -0.25), 0.008, 0.03, M["steel"], "Z", 16, 0.002)
+
+    # ------------------------------------------------------------ eletroventilador
+    torus("ventoinha-carenagem", (-1.575, 0.585, 0.0), 0.175, 0.016, M["plastic_satin"], "X", 48, 10)
+    for index, angle in enumerate((0.0, 2 * math.pi / 3, 4 * math.pi / 3)):
+        rod(
+            f"ventoinha-suporte-{index}",
+            (-1.585, 0.585 + math.cos(angle) * 0.16, math.sin(angle) * 0.16),
+            (-1.63, 0.585 + math.cos(angle) * 0.13, math.sin(angle) * 0.13),
+            0.006,
+            M["steel_dark"],
+        )
     cyl("ventoinha-motor", (-1.49, 0.585, 0.0), 0.052, 0.09, M["steel_dark"], "X", 32, 0.008)
+    cyl("ventoinha-motor-tampa", (-1.438, 0.585, 0.0), 0.038, 0.02, M["steel"], "X", 28, 0.004)
     cyl("ventoinha-cubo", (-1.545, 0.585, 0.0), 0.045, 0.05, M["plastic_satin"], "X", 32, 0.005)
+    bolt_circle("ventoinha-hub-parafuso", (-1.522, 0.585, 0.0), 0.026, 3, 0.0035, 0.008, "X", M["zinc"])
     for index in range(7):
         angle = index * 2 * math.pi / 7
         box(
-            "ventoinha-pa",
+            f"ventoinha-pa-{index}",
             (-1.545, 0.585 + math.cos(angle) * 0.105, math.sin(angle) * 0.105),
             (0.016, 0.115, 0.045),
             M["plastic_satin"],
             0.004,
             (angle, 0, 0),
         )
-    for angle in (0, 2 * math.pi / 3, 4 * math.pi / 3):
-        rod(
-            "ventoinha-suporte",
-            (-1.585, 0.585 + math.cos(angle) * 0.16, math.sin(angle) * 0.16),
-            (-1.63, 0.585 + math.cos(angle) * 0.13, math.sin(angle) * 0.13),
-            0.006,
-            M["steel_dark"],
-        )
-    # upper and lower radiator hoses with clamps
+    box("ventoinha-conector", (-1.435, 0.585, -0.058), (0.03, 0.018, 0.022), M["plastic"], 0.004)
+    tube(
+        "ventoinha-chicote-positivo",
+        [(-1.435, 0.585, -0.064), (-1.46, 0.61, -0.10), (-1.50, 0.67, -0.15)],
+        0.004,
+        M["cable_red"],
+    )
+    tube(
+        "ventoinha-chicote-negativo",
+        [(-1.435, 0.585, -0.054), (-1.45, 0.60, -0.085), (-1.47, 0.64, -0.11)],
+        0.0035,
+        M["cable_black"],
+    )
+
+    # ------------------------------------------------------------ mangueiras
     tube(
         "arrefecimento-mangueira-superior",
-        [(-1.67, 0.80, 0.28), (-1.42, 0.91, 0.27), (-1.18, 0.86, 0.23), (-1.06, 0.82, 0.20)],
+        [(-1.63, 0.80, 0.28), (-1.47, 0.91, 0.28), (-1.29, 0.89, 0.25), (-1.17, 0.825, 0.23)],
         0.026,
         M["rubber"],
     )
     tube(
         "arrefecimento-mangueira-inferior",
-        [(-1.67, 0.365, -0.18), (-1.42, 0.34, -0.2), (-1.2, 0.38, -0.15), (-1.05, 0.46, -0.12)],
+        [(-1.63, 0.365, -0.18), (-1.42, 0.34, -0.2), (-1.2, 0.38, -0.15), (-1.06, 0.46, -0.12)],
         0.024,
         M["rubber"],
     )
-    for name, center, radius in (
-        ("radiador", (-1.63, 0.80, 0.28), 0.029),
-        ("motor-sup", (-1.07, 0.82, 0.20), 0.029),
-        ("radiador", (-1.63, 0.365, -0.18), 0.027),
-        ("motor-inf", (-1.06, 0.46, -0.12), 0.027),
-    ):
-        torus(f"arrefecimento-abracadeira-{name}", center, radius, 0.0042, M["steel"], "X", 24, 6)
-    # expansion reservoir with cap and return hose
-    box("arrefecimento-reservatorio", (-1.36, 0.86, -0.55), (0.16, 0.11, 0.13), M["label_white"], 0.022)
-    box("arrefecimento-reservatorio-tampa", (-1.36, 0.923, -0.55), (0.125, 0.022, 0.10), M["plastic_satin"], 0.01)
-    cyl("arrefecimento-reservatorio-bocal", (-1.36, 0.945, -0.55), 0.02, 0.024, M["plastic_satin"], "Y", 24, 0.004)
     tube(
-        "arrefecimento-mangueira-reservatorio",
-        [(-1.36, 0.815, -0.55), (-1.44, 0.79, -0.5), (-1.6, 0.79, -0.35), (-1.68, 0.80, -0.25)],
+        "arrefecimento-mangueira-bypass",
+        [(-1.11, 0.73, 0.17), (-1.16, 0.65, 0.1), (-1.11, 0.57, 0.04)],
+        0.014,
+        M["rubber"],
+    )
+    for name, center, radius in (
+        ("radiador-superior", (-1.61, 0.80, 0.28), 0.029),
+        ("motor-superior", (-1.19, 0.82, 0.235), 0.029),
+        ("radiador-inferior", (-1.61, 0.365, -0.18), 0.027),
+        ("motor-inferior", (-1.07, 0.46, -0.12), 0.027),
+    ):
+        torus(
+            f"arrefecimento-abracadeira-{name}",
+            center,
+            radius,
+            0.0042,
+            M["zinc"],
+            "X",
+            28,
+            8,
+        )
+
+    # ------------------------------------------------------------ reservatório de expansão
+    box(
+        "arrefecimento-reservatorio",
+        (-1.36, 0.86, -0.55),
+        (0.16, 0.11, 0.13),
+        M["label_white"],
+        0.028,
+    )
+    box(
+        "arrefecimento-reservatorio-cinta",
+        (-1.36, 0.86, -0.55),
+        (0.166, 0.014, 0.136),
+        M["label_white"],
+        0.006,
+    )
+    for index, z in enumerate((-0.595, -0.56, -0.525)):
+        box(
+            f"arrefecimento-reservatorio-nervura-{index}",
+            (-1.442, 0.86, z),
+            (0.008, 0.082, 0.01),
+            M["label_white"],
+            0.002,
+        )
+    for index, y in enumerate((0.897, 0.88, 0.863, 0.846)):
+        box(
+            f"arrefecimento-reservatorio-marca-{index}",
+            (-1.444, y, -0.523),
+            (0.004, 0.005, 0.032 if index in (0, 3) else 0.018),
+            M["steel_dark"],
+            0.0008,
+        )
+    box(
+        "arrefecimento-reservatorio-tampa",
+        (-1.36, 0.923, -0.55),
+        (0.125, 0.022, 0.10),
+        M["plastic_satin"],
+        0.01,
+    )
+    for index, dx in enumerate((-0.04, 0.0, 0.04)):
+        box(
+            f"arrefecimento-reservatorio-tampa-grip-{index}",
+            (-1.36 + dx, 0.937, -0.55),
+            (0.01, 0.012, 0.086),
+            M["plastic_satin"],
+            0.003,
+        )
+    cyl("arrefecimento-reservatorio-bocal", (-1.36, 0.943, -0.55), 0.02, 0.024, M["plastic_satin"], "Y", 24, 0.004)
+    cyl(
+        "arrefecimento-reservatorio-saida",
+        (-1.36, 0.80, -0.49),
+        0.012,
+        0.022,
+        M["plastic_satin"],
+        "Y",
+        16,
+        0.003,
+    )
+    tube(
+        "arrefecimento-reservatorio-mangueira",
+        [(-1.36, 0.79, -0.49), (-1.44, 0.79, -0.45), (-1.6, 0.79, -0.34), (-1.68, 0.80, -0.25)],
         0.007,
         M["rubber"],
     )
-    box("arrefecimento-reservatorio-suporte", (-1.36, 0.795, -0.55), (0.175, 0.016, 0.07), M["steel_dark"], 0.004)
+    box(
+        "arrefecimento-reservatorio-suporte",
+        (-1.36, 0.795, -0.55),
+        (0.175, 0.016, 0.07),
+        M["steel_dark"],
+        0.004,
+    )
     for dx in (-0.06, 0.06):
         bolt("arrefecimento-reservatorio-parafuso", (-1.36 + dx, 0.795, -0.55), 0.0045, 0.02, M["zinc"], "Y")
-    # thermostat housing and bypass hose on engine side
-    cyl("arrefecimento-termostato", (-1.08, 0.80, 0.22), 0.042, 0.07, M["alu"], "X", 28, 0.006)
-    bolt_circle("arrefecimento-termostato-parafusos", (-1.045, 0.80, 0.22), 0.034, 2, 0.0045, 0.016, "X")
-    # windshield washer reservoir on the opposite side with cap, bracket and hose
+
+    # ------------------------------------------------------------ válvula termostática
+    cyl("arrefecimento-termostato-flange", (-1.032, 0.815, 0.21), 0.052, 0.012, M["alu"], "X", 36, 0.004)
+    cyl("arrefecimento-termostato-corpo", (-1.075, 0.815, 0.21), 0.043, 0.075, M["alu"], "X", 36, 0.008)
+    cyl("arrefecimento-termostato-tampa", (-1.119, 0.815, 0.21), 0.039, 0.014, M["steel_dark"], "X", 32, 0.004)
+    torus("arrefecimento-termostato-vedacao", (-1.127, 0.815, 0.21), 0.035, 0.0035, M["rubber"], "X", 32, 8)
+    cyl("arrefecimento-termostato-bocal", (-1.145, 0.815, 0.218), 0.025, 0.05, M["alu"], "X", 28, 0.004)
+    tube(
+        "arrefecimento-termostato-cotovelo",
+        [(-1.165, 0.815, 0.22), (-1.187, 0.825, 0.238)],
+        0.023,
+        M["alu"],
+    )
+    torus(
+        "arrefecimento-termostato-abracadeira",
+        (-1.172, 0.82, 0.229),
+        0.026,
+        0.0035,
+        M["zinc"],
+        "X",
+        24,
+        6,
+    )
+    tube(
+        "arrefecimento-termostato-desvio",
+        [(-1.075, 0.785, 0.185), (-1.095, 0.74, 0.155), (-1.105, 0.69, 0.12)],
+        0.011,
+        M["alu"],
+    )
+    torus(
+        "arrefecimento-termostato-desvio-abracadeira",
+        (-1.094, 0.745, 0.158),
+        0.013,
+        0.0025,
+        M["zinc"],
+        "X",
+        20,
+        6,
+    )
+    cyl("arrefecimento-termostato-sensor", (-1.06, 0.872, 0.20), 0.013, 0.032, M["plastic_satin"], "Y", 24, 0.003)
+    cyl("arrefecimento-termostato-sensor-pino", (-1.06, 0.893, 0.20), 0.007, 0.012, M["copper"], "Y", 16, 0.002)
+    box(
+        "arrefecimento-termostato-sensor-conector",
+        (-1.06, 0.858, 0.185),
+        (0.028, 0.018, 0.032),
+        M["plastic_satin"],
+        0.004,
+    )
+    for index, (dy, dz) in enumerate(((-0.042, 0.01), (0.042, 0.01))):
+        py, pz = 0.815 + dy, 0.21 + dz
+        rod(
+            f"arrefecimento-termostato-prisioneiro-{index}",
+            (-1.026, py, pz),
+            (-1.052, py, pz),
+            0.0045,
+            M["zinc"],
+        )
+        cyl(
+            f"arrefecimento-termostato-porca-{index}",
+            (-1.038, py, pz),
+            0.0085,
+            0.012,
+            M["zinc"],
+            "X",
+            6,
+            0.001,
+        )
+
+    # lavador (fica em system.cooling.rest; pertence ao catálogo de limpadores)
     box("arrefecimento-lavador-reservatorio", (-1.36, 0.82, 0.56), (0.13, 0.15, 0.11), M["label_white"], 0.025)
     box("arrefecimento-lavador-tampa", (-1.36, 0.902, 0.56), (0.095, 0.022, 0.085), M["plastic_satin"], 0.009)
     cyl("arrefecimento-lavador-bocal", (-1.36, 0.924, 0.56), 0.019, 0.024, M["plastic_satin"], "Y", 24, 0.004)
@@ -798,12 +1033,36 @@ def build_lubrication():
         0.012,
         M["alu"],
     )
-    # oil pressure switch and lower block fittings
-    cyl("lubrificacao-sensor-pressao", (-1.16, 0.37, -0.22), 0.026, 0.05, M["copper"], "X", 24, 0.003)
-    cyl("lubrificacao-sensor-conector", (-1.195, 0.37, -0.22), 0.012, 0.022, M["plastic_satin"], "X", 20, 0.002)
+    # interruptor de pressão de óleo: rosca, corpo sextavado, crimpagem,
+    # conector plástico com trava e chicote (o chicote fica em system.lubrication.rest)
+    cyl("lubrificacao-sensor-rosca", (-1.125, 0.37, -0.22), 0.012, 0.03, M["steel"], "X", 24, 0.001)
+    for index, x in enumerate((-1.136, -1.126, -1.116)):
+        torus(
+            f"lubrificacao-sensor-filete-{index}",
+            (x, 0.37, -0.22),
+            0.0125,
+            0.0018,
+            M["zinc"],
+            "X",
+            20,
+            6,
+        )
+    cyl("lubrificacao-sensor-corpo", (-1.17, 0.37, -0.22), 0.026, 0.052, M["copper"], "X", 6, 0.003)
+    cyl("lubrificacao-sensor-crimp", (-1.202, 0.37, -0.22), 0.027, 0.014, M["steel"], "X", 28, 0.002)
+    torus("lubrificacao-sensor-crimp-anel", (-1.21, 0.37, -0.22), 0.026, 0.0025, M["steel_dark"], "X", 28, 6)
+    cyl("lubrificacao-sensor-conector", (-1.232, 0.37, -0.22), 0.016, 0.036, M["plastic_satin"], "X", 24, 0.003)
+    box(
+        "lubrificacao-sensor-conector-trava",
+        (-1.236, 0.37, -0.2),
+        (0.024, 0.012, 0.008),
+        M["plastic_satin"],
+        0.002,
+    )
+    box("lubrificacao-sensor-terminal", (-1.254, 0.37, -0.22), (0.008, 0.007, 0.012), M["zinc"], 0.001)
+    torus("lubrificacao-sensor-borracha", (-1.213, 0.37, -0.22), 0.02, 0.004, M["rubber"], "X", 24, 6)
     tube(
         "lubrificacao-chicote-sensor",
-        [(-1.2, 0.37, -0.22), (-1.25, 0.41, -0.27), (-1.33, 0.55, -0.36)],
+        [(-1.26, 0.37, -0.22), (-1.3, 0.45, -0.3), (-1.35, 0.55, -0.37)],
         0.0045,
         M["cable_black"],
     )
@@ -951,6 +1210,27 @@ SUBGROUP_PREFIXES = {
     ],
 }
 
+# peças do catálogo já modeladas dentro de um sistema, isoladas por nó `part.*`
+# para reutilizar a mesma malha na prévia da ficha e no carro completo.
+PART_PREFIXES: dict[str, list[tuple[str, tuple[str, ...]]]] = {
+    "cooling": [
+        ("part.cooling.radiator", ("radiador-",)),
+        ("part.cooling.radiator-fan", ("ventoinha-",)),
+        (
+            "part.cooling.radiator-hoses",
+            ("arrefecimento-mangueira-", "arrefecimento-abracadeira-"),
+        ),
+        ("part.cooling.coolant-reservoir", ("arrefecimento-reservatorio",)),
+        ("part.cooling.thermostat", ("arrefecimento-termostato",)),
+    ],
+    "lubrication": [
+        (
+            "part.lubrication.oil-pressure-switch",
+            ("lubrificacao-sensor-",),
+        ),
+    ],
+}
+
 # join each system (or subconjunto), bake coordinates to Blender Z-up (glTF export goes back to Y-up)
 TO_BLENDER = Matrix.Rotation(math.pi / 2, 4, "X")
 exported = []
@@ -972,6 +1252,24 @@ def join_bucket(objects, name):
 
 for sys_id, objects in GROUPS.items():
     if not objects:
+        continue
+    part_prefixes = PART_PREFIXES.get(sys_id)
+    if part_prefixes:
+        parent = bpy.data.objects.new(f"system.{sys_id}", None)
+        bpy.context.collection.objects.link(parent)
+        exported.append(parent)
+        buckets: dict[str, list[bpy.types.Object]] = {}
+        for obj in objects:
+            match = next(
+                (part_id for part_id, prefixes in part_prefixes if obj.name.startswith(prefixes)),
+                None,
+            )
+            bucket = match or f"system.{sys_id}.rest"
+            buckets.setdefault(bucket, []).append(obj)
+        for bucket_name, bucket_objects in buckets.items():
+            mesh = join_bucket(bucket_objects, bucket_name)
+            mesh.parent = parent
+            exported.append(mesh)
         continue
     subparts = SUBGROUP_PREFIXES.get(sys_id)
     if not subparts:
