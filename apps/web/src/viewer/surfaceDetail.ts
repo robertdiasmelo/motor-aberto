@@ -38,6 +38,10 @@ export type SurfaceProfile = {
   edgeWear?: number;
   /** Cor linear da pátina/ferrugem. */
   patinaColor?: [number, number, number];
+  /** Manchas de óleo/graxa acumuladas (escurecem e dão brilho úmido). */
+  oilAmount?: number;
+  /** Oxidação térmica (palha/azulado) em coletor/escape. */
+  heatTintAmount?: number;
 };
 
 type ResolvedSurfaceProfile = Required<SurfaceProfile>;
@@ -54,9 +58,11 @@ const CAST_IRON: SurfaceProfile = {
   pitAmount: 0.26,
   grimeAmount: 0.36,
   dustAmount: 0.07,
-  patinaAmount: 0.24,
-  edgeWear: 0.22,
-  patinaColor: [0.23, 0.1, 0.04],
+  patinaAmount: 0.26,
+  edgeWear: 0.24,
+  patinaColor: [0.25, 0.11, 0.045],
+  oilAmount: 0.3,
+  heatTintAmount: 0,
 };
 
 const EXHAUST_RUST: SurfaceProfile = {
@@ -69,9 +75,11 @@ const EXHAUST_RUST: SurfaceProfile = {
   pitAmount: 0.48,
   grimeAmount: 0.24,
   dustAmount: 0.17,
-  patinaAmount: 0.56,
-  patinaColor: [0.34, 0.13, 0.04],
+  patinaAmount: 0.62,
+  patinaColor: [0.38, 0.16, 0.05],
   edgeWear: 0.16,
+  oilAmount: 0.08,
+  heatTintAmount: 0.24,
 };
 
 const CAST_ALUMINUM: SurfaceProfile = {
@@ -87,6 +95,8 @@ const CAST_ALUMINUM: SurfaceProfile = {
   patinaAmount: 0.055,
   patinaColor: [0.22, 0.24, 0.245],
   edgeWear: 0.3,
+  oilAmount: 0.16,
+  heatTintAmount: 0,
 };
 
 const MACHINED: SurfaceProfile = {
@@ -101,6 +111,8 @@ const MACHINED: SurfaceProfile = {
   dustAmount: 0.03,
   patinaAmount: 0.03,
   patinaColor: [0.27, 0.15, 0.07],
+  oilAmount: 0.07,
+  heatTintAmount: 0,
 };
 
 const BRUSHED: SurfaceProfile = {
@@ -129,6 +141,8 @@ const STAMPED: SurfaceProfile = {
   dustAmount: 0.11,
   patinaAmount: 0.2,
   patinaColor: [0.24, 0.11, 0.05],
+  oilAmount: 0.24,
+  heatTintAmount: 0,
 };
 
 const FORGED_DARK: SurfaceProfile = {
@@ -143,6 +157,8 @@ const FORGED_DARK: SurfaceProfile = {
   dustAmount: 0.08,
   patinaAmount: 0.18,
   patinaColor: [0.22, 0.12, 0.06],
+  oilAmount: 0.22,
+  heatTintAmount: 0,
 };
 
 const ZINC: SurfaceProfile = {
@@ -327,6 +343,8 @@ function resolveProfile(profile: SurfaceProfile): ResolvedSurfaceProfile {
     patinaAmount: profile.patinaAmount ?? 0.14,
     patinaColor: profile.patinaColor ?? DEFAULT_PATINA,
     edgeWear: profile.edgeWear ?? 0.2,
+    oilAmount: profile.oilAmount ?? 0.08,
+    heatTintAmount: profile.heatTintAmount ?? 0,
   };
 }
 
@@ -345,6 +363,8 @@ uniform float uSurfaceGrimeAmount;
 uniform float uSurfaceDustAmount;
 uniform float uSurfacePatinaAmount;
 uniform float uSurfaceEdgeWear;
+uniform float uSurfaceOilAmount;
+uniform float uSurfaceHeatTint;
 uniform vec3 uSurfacePatinaColor;
 
 float maHash13(vec3 p) {
@@ -397,6 +417,15 @@ float maDustMask = smoothstep(0.45, 0.92, maUp + (maMottle - 0.5) * 0.45);
 float maGrimeMask = clamp(maGrimeNoise * (0.55 + 0.45 * maDown) + (maPit - 0.22) * 0.35, 0.0, 1.0);
 float maStreak = smoothstep(0.55, 0.86, maNoise3(vec3(vSurfacePosition.x * 8.0, vSurfacePosition.y * 2.1, vSurfacePosition.z * 8.0) + vec3(6.0, 1.0, 3.0)));
 float maEdgeMask = maEdge * uSurfaceEdgeWear;
+float maOilNoise = smoothstep(0.58, 0.84, maFbm3(vSurfacePosition * (uSurfaceMottleFreq * 0.72) + vec3(9.4, 2.2, 5.6)));
+float maOilMask = clamp(maOilNoise * uSurfaceOilAmount * (0.45 + 0.55 * maGrimeMask), 0.0, 1.0);
+float maHeatNoise = maFbm3(vSurfacePosition * (uSurfaceMottleFreq * 0.46) + vec3(12.0, 3.0, 7.0));
+float maHeatBand = smoothstep(0.42, 0.74, maHeatNoise);
+vec3 maRustColor = mix(
+  uSurfacePatinaColor,
+  uSurfacePatinaColor * vec3(1.55, 0.78, 0.45),
+  smoothstep(0.35, 0.8, maMottle)
+);
 
 vec3 maBase = diffuseColor.rgb;
 maBase *= 1.0
@@ -406,8 +435,8 @@ maBase *= 1.0
 maBase = mix(maBase, maBase * 0.48 + vec3(0.012, 0.01, 0.008), maPit * uSurfacePitAmount);
 maBase = mix(
   maBase,
-  uSurfacePatinaColor,
-  clamp(maRustNoise * uSurfacePatinaAmount * (0.55 + 0.45 * maGrimeMask), 0.0, 0.85)
+  maRustColor,
+  clamp(maRustNoise * uSurfacePatinaAmount * (0.55 + 0.45 * maGrimeMask), 0.0, 0.88)
 );
 maBase = mix(
   maBase,
@@ -423,6 +452,9 @@ maBase = mix(
   vec3(0.27, 0.255, 0.225),
   clamp(maDustMask * uSurfaceDustAmount * (0.55 + 0.45 * maMottle) * (1.0 - maEdgeMask * 0.7), 0.0, 0.55)
 );
+maBase = mix(maBase, maBase * 0.5 + vec3(0.018, 0.014, 0.01), maOilMask);
+vec3 maHeatColor = mix(vec3(0.34, 0.2, 0.08), vec3(0.13, 0.16, 0.28), smoothstep(0.55, 0.86, maHeatNoise));
+maBase = mix(maBase, maHeatColor, clamp(maHeatBand * uSurfaceHeatTint * (0.6 + 0.4 * maMottle), 0.0, 0.5));
 maBase = mix(maBase, maBase * 1.28 + vec3(0.03, 0.03, 0.03), clamp(maEdgeMask, 0.0, 0.55));
 diffuseColor.rgb = maBase;
 `;
@@ -436,6 +468,7 @@ roughnessFactor = clamp(
     + maPit * uSurfacePitAmount * 0.2
     + maGrimeMask * uSurfaceGrimeAmount * 0.16
     + maDustMask * uSurfaceDustAmount * 0.32
+    - maOilMask * 0.52
     - maEdgeMask * 0.24,
   0.045,
   0.99
@@ -474,6 +507,8 @@ export function scaleSurfaceProfile(profile: SurfaceProfile, factor: number): Su
     dustAmount: resolved.dustAmount * detailScale,
     patinaAmount: resolved.patinaAmount * detailScale,
     edgeWear: resolved.edgeWear * detailScale,
+    oilAmount: resolved.oilAmount * detailScale,
+    heatTintAmount: resolved.heatTintAmount * detailScale,
   };
 }
 
@@ -501,6 +536,8 @@ export function applySurfaceDetail(
     shader.uniforms.uSurfaceDustAmount = { value: resolved.dustAmount };
     shader.uniforms.uSurfacePatinaAmount = { value: resolved.patinaAmount };
     shader.uniforms.uSurfaceEdgeWear = { value: resolved.edgeWear };
+    shader.uniforms.uSurfaceOilAmount = { value: resolved.oilAmount };
+    shader.uniforms.uSurfaceHeatTint = { value: resolved.heatTintAmount };
     shader.uniforms.uSurfacePatinaColor = { value: patinaColor };
 
     shader.vertexShader = shader.vertexShader
@@ -525,6 +562,6 @@ export function applySurfaceDetail(
         `#include <normal_fragment_begin>\n${SURFACE_NORMAL_GLSL}`,
       );
   };
-  material.customProgramCacheKey = () => "motor-aberto-surface-detail-v3";
+  material.customProgramCacheKey = () => "motor-aberto-surface-detail-v4";
   material.needsUpdate = true;
 }

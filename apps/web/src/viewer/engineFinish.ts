@@ -160,16 +160,16 @@ const EXHAUST_IRON: EngineFinish = {
 
 const PART_FINISH: Record<string, Record<string, EngineFinish>> = {
   "part.engine.block": {
-    "Ferro fundido": { color: "#3d454a", metalness: 0.42, roughness: 0.66 },
-    "Ferro fundido escuro": { color: "#2f363a", roughness: 0.74 },
+    "Ferro fundido": { color: "#433f3b", metalness: 0.42, roughness: 0.66 },
+    "Ferro fundido escuro": { color: "#34302d", roughness: 0.74 },
     "Aço estampado": { color: "#4f575c", metalness: 0.52, roughness: 0.54 },
     "Alumínio fundido escuro": { color: "#565f64", metalness: 0.66, roughness: 0.5 },
     "Alumínio fundido": { color: "#7d878c", metalness: 0.72, roughness: 0.44 },
     "Aço usinado": { color: "#a7acae", metalness: 0.86, roughness: 0.24 },
   },
   "part.engine.crankcase": {
-    "Aço estampado": { color: "#353b40", metalness: 0.56, roughness: 0.56 },
-    "Aço estampado claro": { color: "#4a5257", metalness: 0.54, roughness: 0.5 },
+    "Aço estampado": { color: "#3a3734", metalness: 0.56, roughness: 0.56 },
+    "Aço estampado claro": { color: "#4e4a45", metalness: 0.54, roughness: 0.5 },
     "Aço usinado": { color: "#9fa4a6", metalness: 0.82, roughness: 0.28 },
   },
   "part.engine.cylinder-head": {

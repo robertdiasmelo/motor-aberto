@@ -22,6 +22,8 @@ describe("surfaceProfileFor", () => {
     const exhaust = surfaceProfileFor("Ferro fundido — escape");
     expect(exhaust.patinaAmount ?? 0).toBeGreaterThan(iron.patinaAmount ?? 0);
     expect(exhaust.patinaColor?.[0] ?? 0).toBeGreaterThan(exhaust.patinaColor?.[2] ?? 0);
+    expect(exhaust.heatTintAmount ?? 0).toBeGreaterThan(iron.heatTintAmount ?? 0);
+    expect(iron.oilAmount ?? 0).toBeGreaterThan(0.2);
   });
 
   it("mantém o mesmo perfil para nomes equivalentes do underbody", () => {
@@ -49,7 +51,7 @@ describe("engineFinishFor", () => {
     const head = engineFinishFor("part.engine.cylinder-head", "Alumínio fundido");
     const exhaust = engineFinishFor("part.engine.exhaust-manifold", "Ferro fundido escuro");
 
-    expect(block?.color).toBe("#3d454a");
+    expect(block?.color).toBe("#433f3b");
     expect(head?.roughness).toBeLessThan(block?.roughness ?? 1);
     expect(exhaust?.roughness).toBeGreaterThan(0.7);
     expect(exhaust?.color).not.toBe(block?.color);

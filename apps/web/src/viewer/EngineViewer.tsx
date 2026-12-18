@@ -617,7 +617,7 @@ void main() {
   float d = clamp(length(vFloorUv - 0.5) * 2.0, 0.0, 1.0);
   float pool = pow(1.0 - d, 2.4);
   vec3 color = mix(uFloorEdge, uFloorCenter, pool);
-  float alpha = smoothstep(1.0, 0.78, d);
+  float alpha = 1.0 - smoothstep(0.72, 1.0, d);
   gl_FragColor = vec4(color, alpha);
   #include <colorspace_fragment>
 }
@@ -1054,7 +1054,7 @@ export default function EngineViewer({
               </mesh>
             ) : null}
 
-            {!(sceneMode === "vehicle" && cameraPreset === "under") ? (
+            {sceneMode === "vehicle" && cameraPreset !== "under" ? (
               <StudioFloor y={cameraConfig.floorY - 0.006} sceneMode={sceneMode} />
             ) : null}
 
