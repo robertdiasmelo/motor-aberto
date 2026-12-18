@@ -46,7 +46,7 @@ test.describe("modelo Lego", () => {
 
     const shell = page.getByTestId("viewer-shell");
     await expect(shell).toHaveAttribute("data-scene", "vehicle");
-    await expect(page.getByTestId("vehicle-system-chip")).toHaveCount(11);
+    await expect(page.getByTestId("vehicle-system-chip")).toHaveCount(18);
     await expect(page.getByLabel("Explodir o motor")).toHaveCount(0);
     await expect(page.getByLabel("Explodir carro")).toBeVisible();
 
@@ -116,7 +116,7 @@ test.describe("rótulos da vista explodida", () => {
       .poll(() => page.evaluate(() => window.__motorAberto?.getState().cameraPosition))
       .not.toBeNull();
     await page.getByLabel("Explodir carro").press("End");
-    await expect(page.locator(".viewer-label")).toHaveCount(11, { timeout: 20_000 });
+    await expect(page.locator(".viewer-label")).toHaveCount(18, { timeout: 20_000 });
     await page.waitForTimeout(900);
 
     const layout = await page.evaluate(() => {

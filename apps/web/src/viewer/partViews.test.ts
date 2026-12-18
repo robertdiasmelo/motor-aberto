@@ -2,6 +2,7 @@ import { describe, expect, it } from "vitest";
 import { loadVehicleCatalog } from "../content";
 
 import { explodePosition } from "./explode";
+import { GOL_AUXILIARY_SYSTEM_MESHES } from "./golAuxiliarySystems";
 import { PART_VIEWS } from "./partViews";
 import { GOL_VIEWER_PROFILE } from "./vehicleProfiles";
 
@@ -42,6 +43,27 @@ describe("partViews", () => {
     for (const [partId, systemId] of GOL_VIEWER_PROFILE.partSystemFocusById) {
       expect(catalog.partById.has(partId)).toBe(true);
       expect(systemsById.has(systemId)).toBe(true);
+    }
+  });
+
+  it("dá sistema 3D próprio com malha para todos os sistemas do catálogo", () => {
+    const systemsById = GOL_VIEWER_PROFILE.vehicleScene.systemsById;
+    expect(systemsById.size).toBe(18);
+    expect(systemsById.has("fuel")).toBe(true);
+    expect(systemsById.has("exhaust")).toBe(true);
+
+    for (const system of catalog.systems) {
+      const targetIds = system.id === "fuel-exhaust" ? ["fuel", "exhaust"] : [system.id];
+      for (const id of targetIds) {
+        const sceneSystem = systemsById.get(id);
+        expect(sceneSystem, `sistema 3D ausente para ${system.id}: ${id}`).toBeDefined();
+        expect(sceneSystem?.status).toBe("detailed");
+        const meshes =
+          sceneSystem && sceneSystem.meshes.length > 0
+            ? sceneSystem.meshes
+            : GOL_AUXILIARY_SYSTEM_MESHES[id];
+        expect(meshes?.length ?? 0, `malha 3D ausente para ${id}`).toBeGreaterThan(0);
+      }
     }
   });
 

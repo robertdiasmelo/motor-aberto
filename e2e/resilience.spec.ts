@@ -62,6 +62,6 @@ test.describe("resiliência do 3D", () => {
     ).toBeVisible();
 
     await page.getByRole("button", { name: "Carro completo" }).click();
-    await expect(fallback.getByTestId("viewer-2d-system")).toHaveCount(11);
+    await expect(fallback.getByTestId("viewer-2d-system")).toHaveCount(18);
   });
 });

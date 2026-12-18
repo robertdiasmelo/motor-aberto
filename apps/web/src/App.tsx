@@ -1039,9 +1039,15 @@ function VehicleWorkspace({
     }
     const diagnosticsBySystem = new Map<string, Diagnostic[]>();
     for (const diagnostic of catalog.diagnostics) {
-      const entries = diagnosticsBySystem.get(diagnostic.systemId) ?? [];
-      entries.push(diagnostic);
-      diagnosticsBySystem.set(diagnostic.systemId, entries);
+      const systemIds =
+        diagnostic.systemId === "fuel-exhaust" ? ["fuel", "exhaust"] : [diagnostic.systemId];
+      for (const systemId of systemIds) {
+        const entries = diagnosticsBySystem.get(systemId) ?? [];
+        if (!entries.some((entry) => entry.id === diagnostic.id)) {
+          entries.push(diagnostic);
+        }
+        diagnosticsBySystem.set(systemId, entries);
+      }
     }
     return { partsBySystem, proceduresBySystem, diagnosticsBySystem };
   }, [catalog, viewerProfile]);

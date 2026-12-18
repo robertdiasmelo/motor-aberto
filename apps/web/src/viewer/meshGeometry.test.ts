@@ -1,4 +1,5 @@
 import { describe, expect, it } from "vitest";
+import { GOL_AUXILIARY_SYSTEM_MESHES } from "./golAuxiliarySystems";
 import { buildPartGeometry, getPartGeometry } from "./meshGeometry";
 import { PART_VIEWS, type PartView } from "./partViews";
 import { VEHICLE_SYSTEMS } from "./vehicleSystems";
@@ -30,9 +31,11 @@ describe("meshGeometry", () => {
   });
 
   it("gera blockouts para todos os sistemas do veículo", () => {
-    expect(VEHICLE_SYSTEMS).toHaveLength(11);
+    expect(VEHICLE_SYSTEMS).toHaveLength(18);
 
     for (const system of VEHICLE_SYSTEMS) {
+      const meshes =
+        system.meshes.length > 0 ? system.meshes : (GOL_AUXILIARY_SYSTEM_MESHES[system.id] ?? []);
       const view: PartView = {
         partId: `system.${system.id}`,
         position: [0, 0, 0],
@@ -40,11 +43,11 @@ describe("meshGeometry", () => {
         color: system.color,
         metalness: 0.35,
         roughness: 0.5,
-        meshes: system.meshes,
+        meshes,
       };
       const geometry = buildPartGeometry(view);
 
-      expect(system.meshes.length).toBeGreaterThan(0);
+      expect(meshes.length).toBeGreaterThan(0);
       expect(geometry.buckets.length).toBeGreaterThan(0);
       for (const bucket of geometry.buckets) {
         expect(bucket.geometry.getAttribute("position").count).toBeGreaterThan(0);

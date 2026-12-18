@@ -2,6 +2,7 @@ import { describe, expect, it } from "vitest";
 import { UNDERBODY_SUBPART_INFO } from "./underbodyModel";
 import {
   VEHICLE_EXPLODE_OFFSETS,
+  VEHICLE_FOCUS_VIEWS,
   VEHICLE_SUB_EXPLODE_OFFSETS,
   vehicleExplodeOffset,
   vehicleSubExplodeOffset,
@@ -43,6 +44,34 @@ describe("vista explodida do carro", () => {
     expect(VEHICLE_EXPLODE_OFFSETS["rear-left"]?.[0]).toBeGreaterThan(0);
     expect(VEHICLE_EXPLODE_OFFSETS.engine?.[0]).toBeLessThan(0);
     expect(VEHICLE_EXPLODE_OFFSETS.exhaust?.[2]).not.toBe(VEHICLE_EXPLODE_OFFSETS.fuel?.[2]);
+  });
+
+  it("separa e enquadra também os sete sistemas auxiliares", () => {
+    const keys = [
+      "electrical",
+      "lighting",
+      "instrumentation",
+      "hvac",
+      "wipers",
+      "cabin",
+      "comfort",
+    ];
+    for (const key of keys) {
+      const offset = VEHICLE_EXPLODE_OFFSETS[key];
+      expect(offset, `offset ${key}`).toBeDefined();
+      expect(
+        offset?.some((value) => Math.abs(value) > 0.05),
+        `offset ${key}`,
+      ).toBe(true);
+      const focus = VEHICLE_FOCUS_VIEWS[key];
+      expect(focus, `foco ${key}`).toBeDefined();
+      expect(focus?.distance ?? 0).toBeGreaterThan(0);
+      expect(focus?.target.every((value) => Number.isFinite(value))).toBe(true);
+    }
+    expect(VEHICLE_FOCUS_VIEWS.instrumentation?.direction).toBeDefined();
+    expect(VEHICLE_FOCUS_VIEWS.hvac?.direction).toBeDefined();
+    expect(VEHICLE_FOCUS_VIEWS.cabin?.direction).toBeDefined();
+    expect(VEHICLE_FOCUS_VIEWS.comfort?.direction).toBeDefined();
   });
 
   it("sub-explode os subconjuntos de freios e suspensão com rótulos correspondentes", () => {

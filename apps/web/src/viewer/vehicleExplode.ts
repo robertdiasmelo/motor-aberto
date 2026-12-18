@@ -23,6 +23,13 @@ export const VEHICLE_EXPLODE_OFFSETS: Record<string, Vec3> = {
   transmission: [0.1, 0.14, -0.34],
   suspension: [0.08, 0.4, 0],
   brakes: [0, 0.03, 0],
+  electrical: [-0.35, 0.36, -0.5],
+  lighting: [0, 0.4, 0],
+  instrumentation: [0.05, 0.3, 0.72],
+  hvac: [-0.15, 0.28, -0.7],
+  wipers: [-0.1, 0.28, 0.78],
+  cabin: [0.2, 0.02, 0.95],
+  comfort: [0.25, 0.06, -0.88],
 };
 
 /**
@@ -61,6 +68,8 @@ export function vehicleExplodeOffset(systemId: string, explode: number): Vec3 {
 export type VehicleFocusView = {
   target: Vec3;
   distance: number;
+  /** Direção da câmera em relação ao alvo; ausente usa a câmera três-quartos dianteira. */
+  direction?: Vec3;
 };
 
 /**
@@ -77,4 +86,27 @@ export const VEHICLE_FOCUS_VIEWS: Record<string, VehicleFocusView> = {
   transmission: { target: [-0.35, 0.4, 0], distance: 1.9 },
   suspension: { target: [-0.1, 0.42, 0], distance: 4.1 },
   brakes: { target: [0, 0.42, 0], distance: 4.6 },
+  electrical: { target: [-1.27, 0.66, -0.08], distance: 2.8 },
+  lighting: { target: [0, 0.76, 0], distance: 5.6 },
+  instrumentation: {
+    target: [-0.48, 0.94, 0.35],
+    distance: 1.4,
+    direction: [0.95, 0.45, 0.35],
+  },
+  hvac: {
+    target: [-0.58, 0.78, -0.05],
+    distance: 2.2,
+    direction: [0.85, 0.42, 0.3],
+  },
+  wipers: { target: [-1.05, 0.92, 0], distance: 2.5 },
+  cabin: {
+    target: [0.28, 0.76, 0],
+    distance: 4.2,
+    direction: [0.62, 0.5, 0.58],
+  },
+  comfort: {
+    target: [0.05, 0.78, 0],
+    distance: 3.4,
+    direction: [0.72, 0.42, 0.55],
+  },
 };

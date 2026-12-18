@@ -143,11 +143,11 @@ Valores medidos no build de referência e verificados por `pnpm check:budgets`:
 
 | Item                   | Limite do gate | Estado de referência |
 | ---------------------- | -------------- | -------------------- |
-| JS inicial do catálogo | 170 KB gzip    | ~147 KB gzip         |
-| Chunk lazy do viewer   | 470 KB gzip    | ~427 KB gzip         |
-| CSS total              | 16 KB gzip     | ~13 KB gzip          |
-| Total de GLBs          | 7 MB           | ~6,2 MB              |
-| Maior GLB individual   | 3,2 MB         | ~2,84 MB (`ap1600`)  |
-| GLBs versionados       | 8              | 4                    |
+| JS inicial do catálogo | 145 KB gzip    | ~142 KB gzip         |
+| Chunk lazy do viewer   | 465 KB gzip    | ~444 KB gzip         |
+| CSS total              | 16 KB gzip     | ~15 KB gzip          |
+| Total de GLBs          | 4 MB           | ~3,31 MB             |
+| Maior GLB individual   | 2 MB           | ~1,64 MB (`ap1600`)  |
+| GLBs versionados       | 8              | 5                    |
 
 Carregamento por veículo já está dividido em chunks e o viewer reduz qualidade sozinho (`high → medium → low`) após janelas sustentadas abaixo de 24 fps durante interação; metas aspiracionais para os próximos ciclos: LOD/KTX2 quando houver texturas, 60 fps em Android intermediário e fallback 2.5D abaixo disso.

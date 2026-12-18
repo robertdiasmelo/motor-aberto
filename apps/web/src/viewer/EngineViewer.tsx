@@ -252,7 +252,9 @@ function CameraRig({
       tx = focusView.target[0];
       ty = focusView.target[1];
       tz = focusView.target[2];
-      const direction = new Vector3(baseX - baseTargetX, baseY - baseTargetY, baseZ - baseTargetZ);
+      const direction = focusView.direction
+        ? new Vector3(...focusView.direction)
+        : new Vector3(baseX - baseTargetX, baseY - baseTargetY, baseZ - baseTargetZ);
       if (direction.lengthSq() < 1e-6) {
         direction.set(-0.6, 0.4, 0.7);
       }
@@ -950,6 +952,7 @@ export default function EngineViewer({
         rawFocus.target[2],
       ],
       distance: rawFocus.distance,
+      direction: rawFocus.direction,
     };
   }, [sceneMode, selectedSystemId, explode, viewerProfile]);
 

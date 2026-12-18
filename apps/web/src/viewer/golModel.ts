@@ -520,6 +520,17 @@ export function prepareGolDetails(source: Object3D, car: GolModelParts): Group {
     object.castShadow = true;
     object.receiveShadow = true;
     object.userData.systemId = "body";
+    let ancestor: Object3D | null = object;
+    let detailName = "";
+    while (ancestor) {
+      if (ancestor.name) {
+        detailName = ancestor.name;
+        break;
+      }
+      ancestor = ancestor.parent;
+    }
+    const isBodyOnlyDetail = /^(faixa-lateral|placa-|emblema-|para-barro)/.test(detailName);
+    object.userData.systemDetail = !isBodyOnlyDetail;
 
     const sourceMaterial = Array.isArray(object.material) ? object.material[0] : object.material;
     if (!sourceMaterial) {

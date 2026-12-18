@@ -3,6 +3,7 @@ import { type ThreeEvent, useThree } from "@react-three/fiber";
 import { useCallback, useEffect, useMemo, useState } from "react";
 import { Group, Vector3 } from "three";
 import { applyEnginePartMaterials, prepareEngineModel } from "./engineModel.js";
+import { GOL_AUXILIARY_SYSTEM_MESHES } from "./golAuxiliarySystems.js";
 import { prepareGolDetails, prepareGolWheels } from "./golModel.js";
 import { getPartGeometry } from "./meshGeometry.js";
 import type { PartView } from "./partViews.js";
@@ -127,7 +128,17 @@ export default function VehicleBlockout({
   if (!adapter) {
     throw new Error(`Adaptador de cena 3D não encontrado: ${sceneProfile.adapterId}`);
   }
-  const systemViews = useMemo(() => buildSystemViews(sceneProfile.systems), [sceneProfile]);
+  const systemViews = useMemo(
+    () =>
+      buildSystemViews(
+        sceneProfile.systems.map((system) =>
+          system.meshes.length > 0
+            ? system
+            : { ...system, meshes: GOL_AUXILIARY_SYSTEM_MESHES[system.id] ?? [] },
+        ),
+      ),
+    [sceneProfile],
+  );
   const { scene } = useGLTF(sceneProfile.vehicleModelUrl);
   const { scene: detailScene } = useGLTF(
     sceneProfile.detailsModelUrl ?? sceneProfile.vehicleModelUrl,
@@ -214,6 +225,16 @@ export default function VehicleBlockout({
     wheelsEmissive = HIGHLIGHT;
     wheelsEmissiveIntensity = 0.05;
   }
+
+  useEffect(() => {
+    const showSystemDetails = !exploded && !(hasSelection && !bodySelected);
+    model.body.traverse((object) => {
+      if (object.userData.systemDetail === true) {
+        object.visible = showSystemDetails;
+      }
+    });
+    invalidate();
+  }, [model, exploded, hasSelection, bodySelected, invalidate]);
 
   useEffect(() => {
     applyMaterialState(model.body, {
@@ -538,7 +559,15 @@ export default function VehicleBlockout({
 
             {labelVisible ? (
               <Html
-                position={system.labelPosition}
+                position={
+                  exploded && system.labelExplodeOffset
+                    ? [
+                        system.labelPosition[0] + system.labelExplodeOffset[0],
+                        system.labelPosition[1] + system.labelExplodeOffset[1],
+                        system.labelPosition[2] + system.labelExplodeOffset[2],
+                      ]
+                    : system.labelPosition
+                }
                 center
                 style={{ pointerEvents: "none" }}
                 zIndexRange={[20, 0]}

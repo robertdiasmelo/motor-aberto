@@ -41,6 +41,8 @@ export type VehicleSystem = {
   color: string;
   status: VehicleSystemStatus;
   labelPosition: Vec3;
+  /** Ajuste opcional do rótulo apenas na vista explodida, em coordenadas locais. */
+  labelExplodeOffset?: Vec3;
   meshes: MeshSpec[];
 };
 
@@ -209,6 +211,14 @@ const tailRed: Finish = {
 const badgeSilver: Finish = { color: "#c8cdd1", metalness: 0.82, roughness: 0.28 };
 
 /**
+ * Metadados leves dos sistemas auxiliares; as malhas procedurais ficam em
+ * `golAuxiliarySystems.ts`, carregado sob demanda com o chunk do viewer 3D.
+ */
+function auxiliarySystem(system: Omit<VehicleSystem, "status" | "meshes">): VehicleSystem {
+  return { ...system, status: "detailed", meshes: [] };
+}
+
+/**
  * Blockout calibrado do Gol G2/AB9 1995, em metros e com o solo em Y=0.
  *
  * A silhueta segue a referência lateral do Gol G2 (getoutlines, CC BY 4.0),
@@ -329,9 +339,9 @@ export const VEHICLE_SYSTEMS: VehicleSystem[] = [
   },
   {
     id: "ignition",
-    name: "Ignição e elétrica",
+    name: "Ignição e injeção CFI",
     description:
-      "Bateria com terminais e cabos, bobina, distribuidor, velas, cabos de vela e caixa elétrica.",
+      "Bobina, distribuidor, velas, cabos de vela, central EEC-IV, sensor MAP e relé; elétrica, partida e carga em sistema próprio.",
     color: "#d5cf58",
     status: "detailed",
     labelPosition: [-1.3, 0.94, -0.45],
@@ -529,6 +539,69 @@ export const VEHICLE_SYSTEMS: VehicleSystem[] = [
       }),
     ),
   },
+  auxiliarySystem({
+    id: "electrical",
+    name: "Elétrica, partida e carga",
+    description:
+      "Bateria, motor de partida, alternador com correia, caixa de fusíveis/relés e cabos de alimentação e terra.",
+    color: "#f4c542",
+    labelPosition: [-1.38, 1.02, -0.3],
+    labelExplodeOffset: [-0.09, -0.09, -0.01],
+  }),
+  auxiliarySystem({
+    id: "lighting",
+    name: "Iluminação e sinalização",
+    description:
+      "Faróis, lanternas traseiras, luz da placa, interruptor de luz de freio e chicotes elétricos.",
+    color: "#fff1a8",
+    labelPosition: [0, 1.02, 0],
+    labelExplodeOffset: [0.23, 0.72, -0.1],
+  }),
+  auxiliarySystem({
+    id: "instrumentation",
+    name: "Painel e instrumentação",
+    description:
+      "Mostradores com aros e ponteiros, cabo do velocímetro, chave de ignição/chave e chicote do painel.",
+    color: "#5eead4",
+    labelPosition: [-0.48, 1.14, 0.35],
+    labelExplodeOffset: [0.23, 0.41, 0.02],
+  }),
+  auxiliarySystem({
+    id: "hvac",
+    name: "Ventilação e aquecimento",
+    description:
+      "Núcleo do aquecedor com mangueiras, ventoinha/soprador, comandos, difusores de ar e dutos sob o painel.",
+    color: "#86efac",
+    labelPosition: [-0.58, 0.99, -0.18],
+    labelExplodeOffset: [-0.18, 0.69, -0.38],
+  }),
+  auxiliarySystem({
+    id: "wipers",
+    name: "Limpadores e lavador",
+    description:
+      "Palhetas e braços do limpador, motor e articulação, reservatório, bomba e mangueiras do lavador.",
+    color: "#60a5fa",
+    labelPosition: [-0.94, 1.14, 0],
+    labelExplodeOffset: [0.07, -0.26, 0.19],
+  }),
+  auxiliarySystem({
+    id: "cabin",
+    name: "Cabine, segurança e acabamento",
+    description:
+      "Bancos dianteiros e traseiro, cintos de segurança, volante e coluna, painel, console, carpete, forrações e retrovisor interno.",
+    color: "#e8b4b8",
+    labelPosition: [0.35, 1.5, 0],
+    labelExplodeOffset: [0.16, 0.4, 0],
+  }),
+  auxiliarySystem({
+    id: "comfort",
+    name: "Travas, vidros, retrovisores e áudio",
+    description:
+      "Fechaduras e maçanetas, máquinas de vidro com manivela, retrovisores externos/interno, rádio e alto-falantes.",
+    color: "#c084fc",
+    labelPosition: [0.02, 1.02, -0.86],
+    labelExplodeOffset: [-0.28, 0.24, -0.29],
+  }),
   {
     id: "body",
     name: "Carroceria e chassi",
