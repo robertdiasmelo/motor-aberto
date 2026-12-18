@@ -73,6 +73,25 @@ test.describe("axe — acessibilidade automatizada", () => {
         },
       ],
       [
+        "diagnóstico",
+        async () => {
+          await page.getByRole("tab", { name: "Diagnóstico" }).click();
+        },
+      ],
+      [
+        "diário de manutenção",
+        async () => {
+          await page.getByRole("button", { name: "Diário de manutenção" }).click();
+          await expect(page.getByTestId("maintenance-sheet")).toBeVisible();
+        },
+      ],
+      [
+        "fechar diário",
+        async () => {
+          await page.keyboard.press("Escape");
+        },
+      ],
+      [
         "quiz",
         async () => {
           await page.getByRole("tab", { name: "Quiz" }).click();
