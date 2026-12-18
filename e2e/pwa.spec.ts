@@ -58,4 +58,37 @@ test.describe("PWA e recursos locais", () => {
 
     await context.setOffline(false);
   });
+
+  test("mostra convite de instalação quando o navegador permite e dispensa", async ({ page }) => {
+    await page.goto("/");
+    await page.evaluate(() => {
+      const event = new Event("beforeinstallprompt");
+      Object.defineProperty(event, "prompt", {
+        value: () => {
+          (window as unknown as { __installPrompted?: boolean }).__installPrompted = true;
+          return Promise.resolve();
+        },
+      });
+      window.dispatchEvent(event);
+    });
+    const install = page.getByRole("button", { name: "Instalar app" });
+    await expect(install).toBeVisible();
+    await install.click();
+    await expect
+      .poll(() =>
+        page.evaluate(() =>
+          Boolean((window as unknown as { __installPrompted?: boolean }).__installPrompted),
+        ),
+      )
+      .toBe(true);
+    await expect(install).toBeHidden();
+
+    await page.evaluate(() => {
+      window.dispatchEvent(new Event("beforeinstallprompt"));
+    });
+    const dismiss = page.getByRole("button", { name: "Dispensar convite de instalação" });
+    await expect(dismiss).toBeVisible();
+    await dismiss.click();
+    await expect(dismiss).toBeHidden();
+  });
 });

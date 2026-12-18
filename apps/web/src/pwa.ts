@@ -1,13 +1,20 @@
 export type PwaSnapshot = {
   offline: boolean;
   updateAvailable: boolean;
+  installAvailable: boolean;
+};
+
+type BeforeInstallPromptEvent = Event & {
+  prompt: () => Promise<void>;
+  userChoice?: Promise<{ outcome: "accepted" | "dismissed" }>;
 };
 
 type Listener = (snapshot: PwaSnapshot) => void;
 
-let snapshot: PwaSnapshot = { offline: false, updateAvailable: false };
+let snapshot: PwaSnapshot = { offline: false, updateAvailable: false, installAvailable: false };
 let started = false;
 let registration: ServiceWorkerRegistration | null = null;
+let installPromptEvent: BeforeInstallPromptEvent | null = null;
 let applyingUpdate = false;
 let reloading = false;
 const listeners = new Set<Listener>();
@@ -20,7 +27,11 @@ function emit(): void {
 
 function setSnapshot(patch: Partial<PwaSnapshot>): void {
   const next = { ...snapshot, ...patch };
-  if (next.offline === snapshot.offline && next.updateAvailable === snapshot.updateAvailable) {
+  if (
+    next.offline === snapshot.offline &&
+    next.updateAvailable === snapshot.updateAvailable &&
+    next.installAvailable === snapshot.installAvailable
+  ) {
     return;
   }
   snapshot = next;
@@ -90,6 +101,15 @@ export function initPwa(): void {
   }
   started = true;
   trackOnlineStatus();
+  window.addEventListener("beforeinstallprompt", (event) => {
+    event.preventDefault();
+    installPromptEvent = event as BeforeInstallPromptEvent;
+    setSnapshot({ installAvailable: true });
+  });
+  window.addEventListener("appinstalled", () => {
+    installPromptEvent = null;
+    setSnapshot({ installAvailable: false });
+  });
   if (import.meta.env.PROD) {
     void registerServiceWorker();
   }
@@ -101,4 +121,22 @@ export function applyPwaUpdate(): void {
     applyingUpdate = true;
     registration.waiting.postMessage({ type: "SKIP_WAITING" });
   }
+}
+
+/** Abre o convite nativo de instalação do PWA quando o navegador permitir. */
+export async function promptPwaInstall(): Promise<void> {
+  const event = installPromptEvent;
+  installPromptEvent = null;
+  setSnapshot({ installAvailable: false });
+  if (!event) {
+    return;
+  }
+  await event.prompt();
+  await event.userChoice?.catch(() => undefined);
+}
+
+/** Dispensa o convite de instalação nesta sessão. */
+export function dismissPwaInstall(): void {
+  installPromptEvent = null;
+  setSnapshot({ installAvailable: false });
 }

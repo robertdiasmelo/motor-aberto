@@ -6461,3 +6461,13 @@ a.brand:hover .brand__title span {
   background: rgba(217, 58, 47, 0.16);
   color: #fff;
 }
+
+.pwa-status__dismiss {
+  min-width: 32px;
+  min-height: 32px;
+  border: 1px solid var(--border-strong);
+  border-radius: 3px;
+  background: transparent;
+  color: var(--text);
+  cursor: pointer;
+}
