@@ -9,6 +9,7 @@ import { FeedbackPreferences } from "./components/FeedbackPreferences";
 import { Icon, type IconName } from "./components/Icon";
 import { InfoSheet, type InfoTopic } from "./components/InfoSheet";
 import { OnboardingTutorial } from "./components/OnboardingTutorial";
+import ProgressPanel from "./components/ProgressPanel";
 import { useFocusTrap } from "./components/useFocusTrap";
 import { type ActiveVehicleOption, VehicleSheet } from "./components/VehicleSheet";
 import {
@@ -24,6 +25,7 @@ import {
 import { recordDiagnostic } from "./diagnostics";
 import DiagnosticsView from "./diagnostics/DiagnosticsView";
 import ProceduresView from "./procedures/ProceduresView";
+import { markPartViewed } from "./progress";
 import QuizView from "./quiz/QuizView";
 import { normalizeSearch } from "./search";
 import {
@@ -794,6 +796,21 @@ function VehicleWorkspace({
     ? catalog.assemblyById.get(selectedAssemblyId)
     : undefined;
 
+  useEffect(() => {
+    if (selectedPartId) {
+      markPartViewed(catalog.vehicle.id, selectedPartId);
+    }
+  }, [catalog.vehicle.id, selectedPartId]);
+
+  const progressTargets = useMemo(
+    () => ({
+      partIds: catalog.parts.map((part) => part.id),
+      procedureIds: catalog.procedures.map((procedure) => procedure.id),
+      diagnosticIds: catalog.diagnostics.map((diagnostic) => diagnostic.id),
+    }),
+    [catalog],
+  );
+
   const changeViewMode = (mode: ViewMode) => {
     setViewMode(mode);
     setFiltersOpen(false);
@@ -1118,6 +1135,13 @@ function VehicleWorkspace({
             ))}
           </div>
 
+          <ProgressPanel
+            vehicleId={catalog.vehicle.id}
+            partIds={progressTargets.partIds}
+            procedureIds={progressTargets.procedureIds}
+            diagnosticIds={progressTargets.diagnosticIds}
+          />
+
           <p className="sidebar__note">
             Conteúdo baseado em manuais do veículo. Confirme sempre no seu carro antes de mexer.
           </p>
@@ -1211,6 +1235,7 @@ function VehicleWorkspace({
             <div role="tabpanel" id="panel-diagnostics" aria-labelledby="tab-diagnostics">
               <DiagnosticsView
                 key={`${catalog.vehicle.id}:${diagnosticRequest?.token ?? 0}`}
+                vehicleId={catalog.vehicle.id}
                 diagnostics={catalog.diagnostics}
                 parts={catalog.parts}
                 systems={catalog.systems}

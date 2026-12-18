@@ -1,7 +1,9 @@
 import type { Diagnostic, Part, Source, System } from "@motor-aberto/schema";
-import { Fragment, useState } from "react";
+import { Fragment, useEffect, useState } from "react";
+import { markDiagnosticViewed } from "../progress";
 
 type DiagnosticsViewProps = {
+  vehicleId: string;
   diagnostics: Diagnostic[];
   parts: Part[];
   systems: System[];
@@ -17,6 +19,7 @@ const URGENCY_LABELS: Record<Diagnostic["urgency"], string> = {
 };
 
 export default function DiagnosticsView({
+  vehicleId,
   diagnostics,
   parts,
   systems,
@@ -33,6 +36,12 @@ export default function DiagnosticsView({
   const systemById = new Map(systems.map((system) => [system.id, system]));
   const sourceById = new Map(sources.map((source) => [source.id, source]));
   const selected = diagnostics.find((diagnostic) => diagnostic.id === selectedId);
+
+  useEffect(() => {
+    if (selected) {
+      markDiagnosticViewed(vehicleId, selected.id);
+    }
+  }, [vehicleId, selected]);
 
   return (
     <div className="diagnostics">

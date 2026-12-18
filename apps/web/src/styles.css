@@ -6002,3 +6002,103 @@ a.brand:hover .brand__title span {
 .diagnostic-part-link:hover {
   color: #fff;
 }
+
+/* Progresso e conquistas */
+
+.progress-panel {
+  display: grid;
+  gap: 10px;
+  margin-top: 14px;
+  padding: 12px;
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  background: #101010;
+}
+
+.progress-panel__head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 8px;
+  font-size: 12px;
+}
+
+.progress-panel__head strong {
+  font-family: var(--font-mono);
+  font-size: 10px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+.progress-panel__head span {
+  color: var(--muted);
+  font-size: 10px;
+}
+
+.progress-row {
+  display: grid;
+  gap: 4px;
+}
+
+.progress-row__label {
+  display: flex;
+  justify-content: space-between;
+  gap: 8px;
+  color: var(--muted);
+  font-size: 11px;
+}
+
+.progress-row__label strong {
+  color: var(--text);
+  font-size: 11px;
+  font-weight: 600;
+}
+
+.progress-row__track {
+  height: 5px;
+  overflow: hidden;
+  border-radius: 2px;
+  background: #1d1d1d;
+}
+
+.progress-row__track span {
+  display: block;
+  height: 100%;
+  background: var(--accent-2);
+  transition: width 160ms ease;
+}
+
+.progress-achievements {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px;
+  margin: 2px 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.progress-achievement {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 3px 6px;
+  border: 1px solid var(--border);
+  border-radius: 3px;
+  color: #8f8980;
+  font-family: var(--font-mono);
+  font-size: 9px;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+.progress-achievement.is-unlocked {
+  border-color: var(--accent-2);
+  background: rgba(240, 179, 90, 0.12);
+  color: var(--text);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .progress-row__track span {
+    transition: none;
+  }
+}

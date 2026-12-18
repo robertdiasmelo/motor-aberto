@@ -65,4 +65,7 @@ export function writeVehicleStorage(
   } catch {
     // Sem storage: o estado vale só para esta sessão.
   }
+  if (typeof window !== "undefined" && typeof window.dispatchEvent === "function") {
+    window.dispatchEvent(new Event("motor-aberto:progress"));
+  }
 }
