@@ -1,5 +1,6 @@
 import type {
   Assembly,
+  Diagnostic,
   Occurrence,
   Part,
   Procedure,
@@ -10,6 +11,7 @@ import type {
   VehicleCatalogManifest,
 } from "@motor-aberto/schema";
 import {
+  DiagnosticListSchema,
   PartListSchema,
   ProcedureListSchema,
   SourceListSchema,
@@ -25,6 +27,7 @@ export type VehicleBundle = {
   systems: System[];
   parts: Part[];
   procedures: Procedure[];
+  diagnostics: Diagnostic[];
 };
 
 type BundleDraft = {
@@ -33,6 +36,7 @@ type BundleDraft = {
   rawSystems: { path: string; value: unknown }[];
   rawParts: { path: string; value: unknown }[];
   rawProcedures: { path: string; value: unknown }[];
+  rawDiagnostics: { path: string; value: unknown }[];
 };
 
 type JsonModuleLoader = () => Promise<unknown>;
@@ -42,6 +46,7 @@ type ContentPaths = {
   systems: string[];
   parts: string[];
   procedures: string[];
+  diagnostics: string[];
 };
 
 // Metadados leves de todos os veículos entram no bundle principal para o
@@ -63,6 +68,9 @@ const partModules = import.meta.glob("../../../content/vehicles/*/parts/*.json",
 const procedureModules = import.meta.glob("../../../content/vehicles/*/procedures/*.json", {
   import: "default",
 }) as Record<string, JsonModuleLoader>;
+const diagnosticModules = import.meta.glob("../../../content/vehicles/*/diagnostics.json", {
+  import: "default",
+}) as Record<string, JsonModuleLoader>;
 
 function vehicleIdFromPath(path: string): string {
   const segments = path.split("/");
@@ -79,7 +87,7 @@ const pathsByVehicleId = new Map<string, ContentPaths>();
 function pathsFor(vehicleId: string): ContentPaths {
   let paths = pathsByVehicleId.get(vehicleId);
   if (!paths) {
-    paths = { sources: [], systems: [], parts: [], procedures: [] };
+    paths = { sources: [], systems: [], parts: [], procedures: [], diagnostics: [] };
     pathsByVehicleId.set(vehicleId, paths);
   }
   return paths;
@@ -96,6 +104,9 @@ for (const path of Object.keys(partModules).sort((a, b) => a.localeCompare(b))) 
 }
 for (const path of Object.keys(procedureModules).sort((a, b) => a.localeCompare(b))) {
   pathsFor(vehicleIdFromPath(path)).procedures.push(path);
+}
+for (const path of Object.keys(diagnosticModules).sort((a, b) => a.localeCompare(b))) {
+  pathsFor(vehicleIdFromPath(path)).diagnostics.push(path);
 }
 
 const vehicleRawById = new Map<string, unknown>();
@@ -140,7 +151,11 @@ function parseBundle(vehicleId: string, draft: BundleDraft): VehicleBundle {
         (systemRank.get(b.systemId) ?? systems.length),
     );
 
-  return { vehicle, sources, systems, parts, procedures };
+  const diagnostics = draft.rawDiagnostics
+    .flatMap(({ value }) => DiagnosticListSchema.parse(value))
+    .sort((a, b) => a.order - b.order);
+
+  return { vehicle, sources, systems, parts, procedures, diagnostics };
 }
 
 const manifest = VehicleCatalogManifestSchema.parse(catalogJson);
@@ -187,6 +202,7 @@ export type VehicleCatalogModel = {
   systemById: ReadonlyMap<string, System>;
   parts: Part[];
   procedures: Procedure[];
+  diagnostics: Diagnostic[];
   sources: Source[];
   assemblies: Assembly[];
   assemblyById: Map<string, Assembly>;
@@ -207,7 +223,7 @@ export type VehicleCatalogModel = {
  * quiz. Exportado para testes com veículos sintéticos (híbrido/elétrico etc.).
  */
 export function buildVehicleCatalog(bundle: VehicleBundle): VehicleCatalogModel {
-  const { vehicle, sources, systems, parts, procedures } = bundle;
+  const { vehicle, sources, systems, parts, procedures, diagnostics } = bundle;
   const system = systems[0];
   if (!system) {
     throw new Error(`Veículo ${vehicle.id}: nenhum sistema encontrado.`);
@@ -254,6 +270,7 @@ export function buildVehicleCatalog(bundle: VehicleBundle): VehicleCatalogModel 
     systemById,
     parts,
     procedures,
+    diagnostics,
     sources,
     assemblies: allAssemblies,
     assemblyById,
@@ -321,11 +338,14 @@ async function loadVehicleBundle(vehicleId: string): Promise<VehicleBundle> {
     );
   }
 
-  const [rawSource, rawSystems, rawParts, rawProcedures] = await Promise.all([
+  const [rawSource, rawSystems, rawParts, rawProcedures, rawDiagnostics] = await Promise.all([
     loadJsonModule(sourceModules, defaultSourcePath, vehicleId),
     Promise.all(paths.systems.map((path) => loadJsonModule(systemModules, path, vehicleId))),
     Promise.all(paths.parts.map((path) => loadJsonModule(partModules, path, vehicleId))),
     Promise.all(paths.procedures.map((path) => loadJsonModule(procedureModules, path, vehicleId))),
+    Promise.all(
+      paths.diagnostics.map((path) => loadJsonModule(diagnosticModules, path, vehicleId)),
+    ),
   ]);
 
   return parseBundle(vehicleId, {
@@ -339,6 +359,10 @@ async function loadVehicleBundle(vehicleId: string): Promise<VehicleBundle> {
     rawProcedures: paths.procedures.map((path, index) => ({
       path,
       value: rawProcedures[index],
+    })),
+    rawDiagnostics: paths.diagnostics.map((path, index) => ({
+      path,
+      value: rawDiagnostics[index],
     })),
   });
 }

@@ -1,4 +1,11 @@
-import type { Assembly, Occurrence, Part, Procedure, System } from "@motor-aberto/schema";
+import type {
+  Assembly,
+  Diagnostic,
+  Occurrence,
+  Part,
+  Procedure,
+  System,
+} from "@motor-aberto/schema";
 import type { VehicleBundle } from "./load.js";
 
 export type ValidationReport = {
@@ -246,6 +253,7 @@ export function validateBundle(bundle: VehicleBundle): ValidationReport {
 
   checkUnique(bundle.parts, "Peça", errors);
   checkUnique(bundle.procedures, "Procedimento", errors);
+  checkUnique(bundle.diagnostics, "Diagnóstico", errors);
 
   checkSourceRefs(bundle.vehicle.sources, sourceIds, `veículo ${bundle.vehicle.id}`, errors);
   checkReviewRules(`veículo ${bundle.vehicle.id}`, bundle.vehicle, undefined, errors, warnings);
@@ -320,6 +328,38 @@ export function validateBundle(bundle: VehicleBundle): ValidationReport {
     }
   }
 
+  for (const diagnostic of bundle.diagnostics) {
+    const label = `diagnóstico ${diagnostic.id}`;
+    if (diagnostic.vehicleId !== bundle.vehicle.id) {
+      errors.push(`${label}: vehicleId não corresponde ao veículo.`);
+    }
+    if (!systemIds.has(diagnostic.systemId)) {
+      errors.push(`${label}: systemId inexistente "${diagnostic.systemId}".`);
+    }
+    checkSourceRefs(diagnostic.sources, sourceIds, label, errors);
+    checkReviewRules(label, diagnostic, undefined, errors, warnings);
+
+    const checkIds = new Set<string>();
+    let expectedOrder = 1;
+    for (const check of diagnostic.checks) {
+      if (checkIds.has(check.id)) {
+        errors.push(`${label}: verificação duplicada "${check.id}".`);
+      }
+      checkIds.add(check.id);
+      if (check.order !== expectedOrder) {
+        warnings.push(
+          `${label}: verificação "${check.id}" fora de ordem (esperado ${expectedOrder}, encontrado ${check.order}).`,
+        );
+      }
+      expectedOrder += 1;
+      for (const partId of check.partIds) {
+        if (!partIds.has(partId)) {
+          errors.push(`${label}/${check.id}: peça inexistente "${partId}".`);
+        }
+      }
+    }
+  }
+
   scanForPrivateKeys(bundle, "bundle", errors);
 
   return { errors, warnings };
@@ -332,11 +372,14 @@ export function summarize(bundle: VehicleBundle): {
   occurrences: number;
   relations: number;
   procedures: number;
+  diagnostics: number;
   drafts: number;
 } {
   const drafts =
     bundle.parts.filter((part: Part) => part.review.status === "draft").length +
-    bundle.procedures.filter((procedure: Procedure) => procedure.review.status === "draft").length;
+    bundle.procedures.filter((procedure: Procedure) => procedure.review.status === "draft").length +
+    bundle.diagnostics.filter((diagnostic: Diagnostic) => diagnostic.review.status === "draft")
+      .length;
 
   return {
     systems: bundle.systems.length,
@@ -345,8 +388,9 @@ export function summarize(bundle: VehicleBundle): {
     occurrences: bundle.systems.reduce((sum, system) => sum + system.occurrences.length, 0),
     relations: bundle.systems.reduce((sum, system) => sum + system.relations.length, 0),
     procedures: bundle.procedures.length,
+    diagnostics: bundle.diagnostics.length,
     drafts,
   };
 }
 
-export type { Part, Procedure };
+export type { Diagnostic, Part, Procedure };

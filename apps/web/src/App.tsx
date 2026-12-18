@@ -22,6 +22,7 @@ import {
   vehicleCatalogManifest,
 } from "./content";
 import { recordDiagnostic } from "./diagnostics";
+import DiagnosticsView from "./diagnostics/DiagnosticsView";
 import ProceduresView from "./procedures/ProceduresView";
 import QuizView from "./quiz/QuizView";
 import { normalizeSearch } from "./search";
@@ -39,7 +40,7 @@ import LazyEngineViewer from "./viewer/LazyEngineViewer";
 import { ViewerControls } from "./viewer/ViewerControls";
 import { getVehicleViewerProfile, type VehicleViewerProfile } from "./viewer/vehicleProfiles";
 
-type ViewMode = "catalog" | "3d" | "procedures" | "quiz";
+type ViewMode = "catalog" | "3d" | "procedures" | "diagnostics" | "quiz";
 type ReviewStatus = Part["review"]["status"];
 
 const REVIEW_LABELS: Record<ReviewStatus, string> = {
@@ -104,6 +105,7 @@ const VIEW_TABS: Array<{ id: ViewMode; label: string; icon: IconName }> = [
   { id: "catalog", label: "Catálogo", icon: "book" },
   { id: "3d", label: "Vista 3D", icon: "cube" },
   { id: "procedures", label: "Procedimentos", icon: "listChecks" },
+  { id: "diagnostics", label: "Diagnóstico", icon: "diagnostics" },
   { id: "quiz", label: "Quiz", icon: "quiz" },
 ];
 
@@ -860,11 +862,13 @@ function VehicleWorkspace({
       ? "Quiz de identificação"
       : viewMode === "procedures"
         ? "Procedimentos guiados"
-        : viewMode === "3d"
-          ? viewerScene === "vehicle"
-            ? "Carro completo em 3D"
-            : vehicle3DTitle(catalog.vehicle)
-          : (selectedAssembly?.name ?? detailedTitle);
+        : viewMode === "diagnostics"
+          ? "Diagnóstico rápido"
+          : viewMode === "3d"
+            ? viewerScene === "vehicle"
+              ? "Carro completo em 3D"
+              : vehicle3DTitle(catalog.vehicle)
+            : (selectedAssembly?.name ?? detailedTitle);
 
   useEffect(() => {
     document.title = `${title} — Motor Aberto`;
@@ -875,14 +879,16 @@ function VehicleWorkspace({
       ? `Responda 10 perguntas geradas do catálogo para fixar o nome, a função e a montagem de cada peça do ${catalog.vehicle.model}.`
       : viewMode === "procedures"
         ? "Siga o passo a passo com ferramentas, cuidados e a peça destacada no 3D. O progresso fica salvo neste aparelho."
-        : viewMode === "3d"
-          ? viewerScene === "vehicle"
-            ? `Veja o ${catalog.vehicle.model} completo em 3D, toque em um sistema para isolá-lo ou use “Explodir carro” para separar todos os sistemas em camadas.`
-            : viewerProfile
-              ? "Arraste para girar e use a roda ou dois dedos para aproximar. Toque em uma peça para saber o que ela faz e use “Separar peças” para ver o conjunto em partes."
-              : "O modelo 3D deste veículo ainda está em preparação. Enquanto isso, use o catálogo, os procedimentos e o quiz."
-          : (selectedAssembly?.description ??
-            `Toque em uma peça para ver para que serve, onde fica e como ela aparece no 3D ${detailedSubject}.`);
+        : viewMode === "diagnostics"
+          ? "Escolha um sintoma e siga as verificações na ordem: teste, valor esperado, o que fazer se falhar e conclusão."
+          : viewMode === "3d"
+            ? viewerScene === "vehicle"
+              ? `Veja o ${catalog.vehicle.model} completo em 3D, toque em um sistema para isolá-lo ou use “Explodir carro” para separar todos os sistemas em camadas.`
+              : viewerProfile
+                ? "Arraste para girar e use a roda ou dois dedos para aproximar. Toque em uma peça para saber o que ela faz e use “Separar peças” para ver o conjunto em partes."
+                : "O modelo 3D deste veículo ainda está em preparação. Enquanto isso, use o catálogo, os procedimentos e o quiz."
+            : (selectedAssembly?.description ??
+              `Toque em uma peça para ver para que serve, onde fica e como ela aparece no 3D ${detailedSubject}.`);
 
   const showPageHeading = !(viewMode === "procedures" && procedurePlayerActive);
   const backdropVisible =
@@ -1085,6 +1091,11 @@ function VehicleWorkspace({
                     <span aria-hidden="true">/</span>
                     <strong aria-current="page">Procedimentos</strong>
                   </>
+                ) : viewMode === "diagnostics" ? (
+                  <>
+                    <span aria-hidden="true">/</span>
+                    <strong aria-current="page">Diagnóstico</strong>
+                  </>
                 ) : viewMode === "3d" ? (
                   <>
                     <span aria-hidden="true">/</span>
@@ -1125,6 +1136,16 @@ function VehicleWorkspace({
                 selectedPartId={selectedPartId}
                 onSelectPart={setSelectedPartId}
                 onPlayerChange={setProcedurePlayerActive}
+              />
+            </div>
+          ) : viewMode === "diagnostics" ? (
+            <div role="tabpanel" id="panel-diagnostics" aria-labelledby="tab-diagnostics">
+              <DiagnosticsView
+                key={catalog.vehicle.id}
+                diagnostics={catalog.diagnostics}
+                parts={catalog.parts}
+                systems={catalog.systems}
+                sources={catalog.sources}
               />
             </div>
           ) : viewMode === "3d" ? (

@@ -4,6 +4,7 @@ export type IconName =
   | "book"
   | "cube"
   | "listChecks"
+  | "diagnostics"
   | "quiz"
   | "help"
   | "search"
@@ -46,6 +47,7 @@ const ICONS: Record<IconName, ReactNode> = {
       <path d="M10 6h11M10 12h11M10 18h11" />
     </>
   ),
+  diagnostics: <path d="M3 12h4l2-6 4 12 2-6h6" />,
   quiz: (
     <>
       <circle cx="12" cy="12" r="9" />

@@ -1,0 +1,137 @@
+import type { Diagnostic, Part, Source, System } from "@motor-aberto/schema";
+import { useState } from "react";
+
+type DiagnosticsViewProps = {
+  diagnostics: Diagnostic[];
+  parts: Part[];
+  systems: System[];
+  sources: Source[];
+};
+
+const URGENCY_LABELS: Record<Diagnostic["urgency"], string> = {
+  low: "rotina",
+  medium: "atenção",
+  high: "urgente",
+};
+
+export default function DiagnosticsView({
+  diagnostics,
+  parts,
+  systems,
+  sources,
+}: DiagnosticsViewProps) {
+  const [selectedId, setSelectedId] = useState<string | null>(diagnostics[0]?.id ?? null);
+  const partById = new Map(parts.map((part) => [part.id, part]));
+  const systemById = new Map(systems.map((system) => [system.id, system]));
+  const sourceById = new Map(sources.map((source) => [source.id, source]));
+  const selected = diagnostics.find((diagnostic) => diagnostic.id === selectedId);
+
+  return (
+    <div className="diagnostics">
+      <section className="diagnostics__list" aria-label="Sintomas diagnosticáveis">
+        {diagnostics.map((diagnostic) => {
+          const selectedCard = diagnostic.id === selectedId;
+          const system = systemById.get(diagnostic.systemId);
+          return (
+            <button
+              key={diagnostic.id}
+              type="button"
+              className={`diagnostic-card${selectedCard ? " is-selected" : ""}`}
+              data-testid="diagnostic-card"
+              data-diagnostic-id={diagnostic.id}
+              aria-pressed={selectedCard}
+              onClick={() => setSelectedId(diagnostic.id)}
+            >
+              <span className="diagnostic-card__top">
+                <span className="diagnostic-card__system">{system?.name ?? "Veículo"}</span>
+                <span className={`diagnostic-card__urgency is-${diagnostic.urgency}`}>
+                  {URGENCY_LABELS[diagnostic.urgency]}
+                </span>
+              </span>
+              <strong>{diagnostic.title}</strong>
+              <span className="diagnostic-card__symptom">{diagnostic.symptom}</span>
+            </button>
+          );
+        })}
+      </section>
+
+      {selected ? (
+        <article
+          className="diagnostic-detail"
+          data-testid="diagnostic-detail"
+          aria-live="polite"
+          key={selected.id}
+        >
+          <header className="diagnostic-detail__header">
+            <span className={`diagnostic-card__urgency is-${selected.urgency}`}>
+              {URGENCY_LABELS[selected.urgency]}
+            </span>
+            <h2>{selected.title}</h2>
+            <p>{selected.summary}</p>
+          </header>
+
+          <ol className="diagnostic-checks">
+            {selected.checks.map((check) => (
+              <li key={check.id} className="diagnostic-check" data-testid="diagnostic-check">
+                <span className="diagnostic-check__order" aria-hidden="true">
+                  {String(check.order).padStart(2, "0")}
+                </span>
+                <div className="diagnostic-check__body">
+                  <h3>{check.title}</h3>
+                  <p>
+                    <strong>Teste:</strong> {check.test}
+                  </p>
+                  <p>
+                    <strong>Esperado:</strong> {check.expected}
+                  </p>
+                  <p className="diagnostic-check__failed">
+                    <strong>Se falhar:</strong> {check.ifFailed}
+                  </p>
+                  {check.warning ? (
+                    <p className="diagnostic-check__warning">{check.warning}</p>
+                  ) : null}
+                  {(check.partIds.length > 0 || check.tools.length > 0) && (
+                    <div className="diagnostic-check__meta">
+                      {check.partIds.length > 0 ? (
+                        <span>
+                          <strong>Peças:</strong>{" "}
+                          {check.partIds
+                            .map((partId) => partById.get(partId)?.name ?? partId)
+                            .join(" · ")}
+                        </span>
+                      ) : null}
+                      {check.tools.length > 0 ? (
+                        <span>
+                          <strong>Ferramentas:</strong> {check.tools.join(" · ")}
+                        </span>
+                      ) : null}
+                    </div>
+                  )}
+                </div>
+              </li>
+            ))}
+          </ol>
+
+          <section className="diagnostic-conclusion" aria-label="Conclusão do diagnóstico">
+            <h3>Conclusão</h3>
+            <p>{selected.conclusion}</p>
+          </section>
+
+          <footer className="diagnostic-detail__footer">
+            <p className="diagnostic-detail__review">
+              Revisão: {selected.review.notes ?? "Aguardando revisão técnica."}
+            </p>
+            {selected.sources.length > 0 ? (
+              <p className="diagnostic-detail__sources">
+                <strong>Fontes:</strong>{" "}
+                {selected.sources
+                  .map((sourceId) => sourceById.get(sourceId)?.title ?? sourceId)
+                  .join(" · ")}
+              </p>
+            ) : null}
+          </footer>
+        </article>
+      ) : null}
+    </div>
+  );
+}

@@ -2,6 +2,7 @@ import { access, readdir, readFile } from "node:fs/promises";
 import { join } from "node:path";
 import { fileURLToPath } from "node:url";
 import type {
+  Diagnostic,
   Part,
   Procedure,
   Source,
@@ -10,6 +11,7 @@ import type {
   VehicleCatalogManifest,
 } from "@motor-aberto/schema";
 import {
+  DiagnosticListSchema,
   PartListSchema,
   ProcedureListSchema,
   SourceListSchema,
@@ -28,6 +30,7 @@ export type VehicleBundle = {
   systems: System[];
   parts: Part[];
   procedures: Procedure[];
+  diagnostics: Diagnostic[];
 };
 
 export class ContentLoadError extends Error {
@@ -167,7 +170,12 @@ export async function loadBundle(vehicleId: string): Promise<VehicleBundle> {
     procedures.push(...systemProcedures);
   }
 
-  return { vehicle, sources, systems, parts, procedures };
+  const diagnostics = await readJsonArray(
+    join(vehicleDir, "diagnostics.json"),
+    DiagnosticListSchema,
+  );
+
+  return { vehicle, sources, systems, parts, procedures, diagnostics };
 }
 
 export async function loadAllBundles(): Promise<VehicleBundle[]> {

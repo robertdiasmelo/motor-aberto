@@ -1,4 +1,5 @@
 export * from "./common.js";
+export * from "./diagnostic.js";
 export * from "./part.js";
 export * from "./procedure.js";
 export * from "./system.js";

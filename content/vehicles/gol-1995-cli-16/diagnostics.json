@@ -1,0 +1,288 @@
+[
+  {
+    "id": "diag.cooling.overheat",
+    "vehicleId": "gol-1995-cli-16",
+    "systemId": "cooling",
+    "title": "Motor superaquece",
+    "slug": "motor-superaquece",
+    "symptom": "Indicador de temperatura sobe, sai vapor pelo capô ou o nível do reservatório cai.",
+    "summary": "Comece pelo circuito de arrefecimento e pela ventilação forçada antes de desmontar o motor.",
+    "urgency": "high",
+    "order": 1,
+    "checks": [
+      {
+        "id": "diag.cooling.overheat.check-1",
+        "order": 1,
+        "title": "Nível e mistura no reservatório",
+        "test": "Com o motor frio, confira o nível no reservatório de expansão e a proporção da mistura.",
+        "expected": "Nível entre mínimo e máximo com 40% aditivo VW N-052.774-A060 (ou G11) + 60% água.",
+        "ifFailed": "Complete com a mistura correta; água pura ferve antes e não protege contra corrosão.",
+        "partIds": ["part.cooling.coolant-reservoir", "part.cooling.radiator-hoses"],
+        "tools": ["pano limpo", "funil"],
+        "warning": "Nunca abra a tampa com o motor quente: vapor pressurizado causa queimaduras."
+      },
+      {
+        "id": "diag.cooling.overheat.check-2",
+        "order": 2,
+        "title": "Vazamentos no radiador e nas mangueiras",
+        "test": "Inspecione radiador, mangueiras e abraçadeiras com o motor frio em busca de rachaduras, umidade ou crostas.",
+        "expected": "Mangueiras flexíveis sem trincas, abraçadeiras firmes e radiador sem marcas de vazamento.",
+        "ifFailed": "Troque mangueiras ressecadas ou o radiador danificado antes de rodar.",
+        "partIds": ["part.cooling.radiator", "part.cooling.radiator-hoses"],
+        "tools": ["pano limpo"]
+      },
+      {
+        "id": "diag.cooling.overheat.check-3",
+        "order": 3,
+        "title": "Abertura do termostato",
+        "test": "Aqueça o motor e acompanhe a temperatura: o termostato deve abrir entre 85–89 °C e ficar totalmente aberto entre 99–105 °C (gasolina).",
+        "expected": "Aquecimento progressivo e circulação aberta na faixa especificada.",
+        "ifFailed": "Substitua o termostato 056 121 113 D e o anel 026 121 119.",
+        "partIds": ["part.cooling.thermostat"],
+        "tools": ["chave 10 mm", "bacia"],
+        "warning": "Termostato travado fechado leva o motor ao superaquecimento rápido."
+      },
+      {
+        "id": "diag.cooling.overheat.check-4",
+        "order": 4,
+        "title": "Eletroventilador",
+        "test": "Com o motor quente, confira se o eletroventilador aciona. Referência do interruptor térmico em versões AP-600: liga 90–95 °C e desliga 93–97 °C.",
+        "expected": "Ventoinha aciona antes de o ponteiro entrar na faixa vermelha e desliga depois.",
+        "ifFailed": "Verifique fusível, chicote, interruptor térmico e motor da ventoinha antes de trocar o radiador.",
+        "partIds": ["part.cooling.radiator-fan"],
+        "tools": ["multímetro"],
+        "warning": "O eletroventilador pode acionar sozinho com o motor quente; mantenha as mãos afastadas."
+      },
+      {
+        "id": "diag.cooling.overheat.check-5",
+        "order": 5,
+        "title": "Bomba d'água e correia de acessórios",
+        "test": "Confira a correia de acessórios Poly-V e a bomba d'água; no AP-1600 a bomba é acionada pela correia de acessórios, não pela correia dentada.",
+        "expected": "Correia íntegra e tensionada; bomba sem vazamento ou ruído anormal.",
+        "ifFailed": "Inspecione ou troque a bomba d'água (parafusos de fixação: 20 Nm na referência AP 1800).",
+        "partIds": ["part.engine.water-pump"],
+        "tools": ["chave 10 mm", "alicate"]
+      }
+    ],
+    "conclusion": "Se nível, mistura, termostato, ventoinha e bomba estiverem corretos e a temperatura continuar subindo, desligue o motor e procure oficina antes de danificar o cabeçote.",
+    "sources": [
+      "manual-ap1800-vw-ford",
+      "manual-reparacion-gol-g2",
+      "manual-haynes-golf-jetta-mk2",
+      "ficha-hpdopassat-ap600"
+    ],
+    "review": {
+      "status": "reviewed",
+      "notes": "Árvore conferida contra dados técnicos consolidados em 18/12/2026; conferência física pendente."
+    }
+  },
+  {
+    "id": "diag.ignition.rough-idle",
+    "vehicleId": "gol-1995-cli-16",
+    "systemId": "ignition",
+    "title": "Marcha lenta irregular ou consumo alto",
+    "slug": "marcha-lenta-irregular-consumo",
+    "symptom": "Motor oscila na marcha lenta, perde resposta ou aumenta o consumo sem falha óbvia de ignição.",
+    "summary": "Trave primeiro sincronismo, entradas falsas de ar e sensores antes de condenar a central EEC-IV.",
+    "urgency": "medium",
+    "order": 2,
+    "checks": [
+      {
+        "id": "diag.ignition.rough-idle.check-1",
+        "order": 1,
+        "title": "Sincronismo da correia dentada",
+        "test": "Confira as marcas OT do volante, a marca da polia do comando e o rotor do distribuidor apontando para o cilindro 1 (ordem 1-3-4-2).",
+        "expected": "Marcas alinhadas e rotor no cilindro 1 com o motor em PMS do cilindro 1 no fim da compressão.",
+        "ifFailed": "Refaça o sincronismo e verifique a correia dentada antes de regular mistura.",
+        "partIds": ["part.engine.timing-belt", "part.ignition.distributor"],
+        "tools": ["chave 10 mm"]
+      },
+      {
+        "id": "diag.ignition.rough-idle.check-2",
+        "order": 2,
+        "title": "Entradas falsas de ar",
+        "test": "Inspecione mangueiras do coletor, corpo de borboleta e vedações em busca de rachaduras ou abraçadeiras frouxas.",
+        "expected": "Nenhum assobio, trinca ou vazamento de ar após o medidor de fluxo/corpo de borboleta.",
+        "ifFailed": "Troque mangueiras ressecadas e vedações do coletor e do corpo de borboleta.",
+        "partIds": ["part.engine.intake-manifold", "part.engine.throttle-body"],
+        "tools": ["pano limpo"]
+      },
+      {
+        "id": "diag.ignition.rough-idle.check-3",
+        "order": 3,
+        "title": "Corpo de borboleta CFI",
+        "test": "Verifique sujeira, borboleta presa e conectores do corpo de borboleta monoponto.",
+        "expected": "Borboleta retorna livre e conectores firmes, sem oxidação.",
+        "ifFailed": "Limpe ou repare o corpo de borboleta e o chicote antes de ajustar a central.",
+        "partIds": ["part.engine.throttle-body"],
+        "tools": ["chave de fenda", "multímetro"]
+      },
+      {
+        "id": "diag.ignition.rough-idle.check-4",
+        "order": 4,
+        "title": "Sensor de pressão (MAP)",
+        "test": "Confira o sensor de pressão 325 906 311 4, sua mangueira de vácuo e o conector.",
+        "expected": "Mangueira íntegra e sem obstrução; sinal coerente com a pressão da admissão.",
+        "ifFailed": "Corrija mangueira obstruída ou substitua o sensor/conector.",
+        "partIds": ["part.ignition.control-unit", "part.engine.intake-manifold"],
+        "tools": ["multímetro"]
+      },
+      {
+        "id": "diag.ignition.rough-idle.check-5",
+        "order": 5,
+        "title": "Sonda lambda e velas",
+        "test": "Confira a sonda lambda 026 906 265 4, velas e cabos de vela.",
+        "expected": "Velas com eletrodo íntegro, cabos sem fuga e sonda respondendo à mistura.",
+        "ifFailed": "Troque velas/cabos conforme o procedimento e investigue a sonda lambda.",
+        "partIds": [
+          "part.ignition.lambda-sensor",
+          "part.ignition.spark-plug",
+          "part.ignition.spark-plug-wires"
+        ],
+        "tools": ["multímetro", "chave de vela"]
+      }
+    ],
+    "conclusion": "Se sincronismo, ar, corpo de borboleta, MAP, sonda e velas estiverem corretos, avalie a central EEC-IV e a pressão de combustível com profissional habilitado.",
+    "sources": [
+      "catalogo-pecas-gol-saveiro-2008",
+      "manual-ap1800-vw-ford",
+      "manual-reparacion-gol-g2",
+      "manual-haynes-golf-jetta-mk2"
+    ],
+    "review": {
+      "status": "reviewed",
+      "notes": "Árvore conferida contra dados técnicos consolidados em 18/12/2026; conferência física pendente."
+    }
+  },
+  {
+    "id": "diag.lubrication.oil-pressure",
+    "vehicleId": "gol-1995-cli-16",
+    "systemId": "lubrication",
+    "title": "Luz de pressão de óleo acesa",
+    "slug": "luz-pressao-oleo",
+    "symptom": "A luz de pressão de óleo acende no painel com o motor funcionando.",
+    "summary": "Trate como emergência: pare o motor e confirme nível, pressão e sensor antes de continuar.",
+    "urgency": "high",
+    "order": 3,
+    "checks": [
+      {
+        "id": "diag.lubrication.oil-pressure.check-1",
+        "order": 1,
+        "title": "Nível e tipo de óleo",
+        "test": "Com o carro nivelado e o motor desligado há alguns minutos, confira a vareta.",
+        "expected": "Nível entre mínimo e máximo com 3,0 L sem filtro / 3,5 L com filtro; 15W-40 ou 20W-50 API SL ou superior conforme a fonte.",
+        "ifFailed": "Não complete com óleo errado: use a especificação correta e procure vazamento.",
+        "partIds": ["part.engine.dipstick", "part.engine.crankcase"],
+        "tools": ["pano limpo", "funil"],
+        "warning": "Óleo quente queima; espere esfriar antes de mexer na vareta/bujão."
+      },
+      {
+        "id": "diag.lubrication.oil-pressure.check-2",
+        "order": 2,
+        "title": "Pressão real de óleo",
+        "test": "Meça a pressão com manômetro calibrado a 2000 rpm e 80 °C.",
+        "expected": "Pressão mínima de 2,0 bar a 2000 rpm e 80 °C.",
+        "ifFailed": "Desligue o motor e investigue bomba, filtro obstruído e folgas nos mancais.",
+        "partIds": ["part.engine.oil-pump"],
+        "tools": ["manômetro de óleo"],
+        "warning": "Pressão abaixo do mínimo pode destruir buchas e virabrequim em poucos minutos."
+      },
+      {
+        "id": "diag.lubrication.oil-pressure.check-3",
+        "order": 3,
+        "title": "Filtro e bomba de óleo",
+        "test": "Confira o filtro de óleo 026 115 561 3 e suspeite da bomba se não houver vazamento externo.",
+        "expected": "Filtro dentro do período de troca e bomba fornecendo pressão estável.",
+        "ifFailed": "Troque o filtro e verifique a bomba de óleo (fixação M8 20 Nm; folgas conforme manual).",
+        "partIds": ["part.engine.oil-filter", "part.engine.oil-pump"],
+        "tools": ["chave de filtro", "torquímetro"]
+      },
+      {
+        "id": "diag.lubrication.oil-pressure.check-4",
+        "order": 4,
+        "title": "Interruptor de pressão e chicote",
+        "test": "Teste o interruptor de pressão de óleo e o chicote até o painel com multímetro.",
+        "expected": "Interruptor sem vazamento e sinal coerente com a pressão medida.",
+        "ifFailed": "Substitua o interruptor defeituoso ou repare o chicote/resistência de terminal.",
+        "partIds": ["part.lubrication.oil-pressure-switch"],
+        "tools": ["multímetro", "chave de soquete"]
+      }
+    ],
+    "conclusion": "Se a luz acender com pressão medida abaixo do mínimo, pare o motor e procure oficina especializada. Se a pressão estiver correta, corrija o interruptor ou o chicote.",
+    "sources": [
+      "manual-ap1800-vw-ford",
+      "manual-reparacion-gol-g2",
+      "manual-haynes-golf-jetta-mk2",
+      "manualdooleo-gol"
+    ],
+    "review": {
+      "status": "reviewed",
+      "notes": "Árvore conferida contra dados técnicos consolidados em 18/12/2026; conferência física pendente."
+    }
+  },
+  {
+    "id": "diag.lubrication.oil-leak",
+    "vehicleId": "gol-1995-cli-16",
+    "systemId": "lubrication",
+    "title": "Vazamento de óleo",
+    "slug": "vazamento-de-oleo",
+    "symptom": "Manchas de óleo no chão ou partes úmidas na parte inferior/lateral do motor.",
+    "summary": "Limpe a região e localize a origem antes de trocar juntas: tampa, cárter, bujão e retentores têm causas diferentes.",
+    "urgency": "medium",
+    "order": 4,
+    "checks": [
+      {
+        "id": "diag.lubrication.oil-leak.check-1",
+        "order": 1,
+        "title": "Tampa de válvulas",
+        "test": "Verifique óleo escorrendo pela lateral do cabeçote a partir da tampa de válvulas.",
+        "expected": "Tampa seca, junta nova instalada seca e parafusos em cruz a 10 Nm (Haynes 1.6/1.8 8V; há tabela brasileira citando 15 Nm).",
+        "ifFailed": "Troque a junta da tampa, limpe as canaletas e aperte em duas etapas em cruz sem deformar.",
+        "partIds": ["part.engine.valve-cover", "part.engine.valve-cover-gasket"],
+        "tools": ["chave 10 mm", "torquímetro", "limpa juntas"]
+      },
+      {
+        "id": "diag.lubrication.oil-leak.check-2",
+        "order": 2,
+        "title": "Junta do cárter",
+        "test": "Confira a borda do cárter e a região da junta com o carro em cavaletes.",
+        "expected": "Junta seca, sem adesivo, parafusos M6 a 20 Nm em cruz e em duas etapas.",
+        "ifFailed": "Troque a junta do cárter seca e reaperte em cruz em duas etapas.",
+        "partIds": ["part.engine.crankcase", "part.engine.crankcase-gasket"],
+        "tools": ["chave 10 mm", "torquímetro", "cavaletes"],
+        "warning": "Nunca trabalhe embaixo do carro só com o macaco; use cavaletes."
+      },
+      {
+        "id": "diag.lubrication.oil-leak.check-3",
+        "order": 3,
+        "title": "Bujão do cárter",
+        "test": "Verifique se há óleo úmido na rosca do bujão de dreno.",
+        "expected": "Bujão seco com anel de vedação novo N 013 849 2 e torque de 30 Nm.",
+        "ifFailed": "Troque o anel de vedação e reaperte o bujão a 30 Nm sem exceder.",
+        "partIds": ["part.engine.crankcase-plug", "part.engine.crankcase"],
+        "tools": ["chave sextavada", "torquímetro", "bacia"]
+      },
+      {
+        "id": "diag.lubrication.oil-leak.check-4",
+        "order": 4,
+        "title": "Retentores e vazamento atrás do volante",
+        "test": "Se o óleo aparece entre o motor e a caixa de câmbio ou atrás da polia do virabrequim, avalie retentores.",
+        "expected": "Sem óleo acumulado na caixa seca da embreagem.",
+        "ifFailed": "Troca de retentor exige remover câmbio/embreagem: procure oficina especializada.",
+        "partIds": [],
+        "tools": ["lanterna"]
+      }
+    ],
+    "conclusion": "Após corrigir a origem, limpe o motor, rode alguns quilômetros e confira novamente o nível e as marcas de óleo antes de considerar o vazamento resolvido.",
+    "sources": [
+      "manual-ap1800-vw-ford",
+      "manual-reparacion-gol-g2",
+      "manual-haynes-golf-jetta-mk2",
+      "manualdooleo-gol"
+    ],
+    "review": {
+      "status": "reviewed",
+      "notes": "Árvore conferida contra dados técnicos consolidados em 18/12/2026; conferência física pendente."
+    }
+  }
+]
