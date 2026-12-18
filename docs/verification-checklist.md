@@ -81,7 +81,7 @@ Para cada peça marcar: **OEM** confere com catálogo/peça física; **Local** c
 | 58  | Interruptor de pressão de óleo (`part.lubrication.oil-pressure-switch`) — pressão mínima 2,0 bar                           | [ ] | [ ]   | [ ]    | [ ]       |                |
 | 59  | Alternador (`part.ignition.alternator`) — OEM ref.: 026 903 015 45 / 048 903 017                                           | [ ] | [ ]   | [ ]    | [ ]       |                |
 
-## 3. Procedimentos (5)
+## 3. Procedimentos (6)
 
 ### Trocar a junta da tampa de válvulas (`proc.engine.valve-cover-gasket`)
 
@@ -127,6 +127,14 @@ Para cada peça marcar: **OEM** confere com catálogo/peça física; **Local** c
 - [ ] Ordem 1-3-4-2 e identificação dos cabos conferidas.
 - [ ] Torque de 25 Nm (rosca M14×1,25) conferido no manual da unidade.
 - [ ] Folga dos eletrodos confirmada no manual (pendente nas fontes consolidadas).
+- [ ] Evidência registrada sem placa/VIN/nº do motor. Revisor: (nome/registro) — Data: dd/mm/aaaa
+
+### Trocar o óleo e o filtro de óleo (`proc.engine.oil-change`)
+
+- Passos: 7 · Ferramentas citadas: 7 · Avisos: 3
+- [ ] Capacidades 3,0 L (sem filtro) / 3,5 L (com filtro) e especificação do óleo conferidas no manual.
+- [ ] Torque do bujão 30 Nm com anel novo N 013 849 2 e filtro 026 115 561 3 (suporte 25 Nm, se removido).
+- [ ] Descarte do óleo usado e conferência final da vareta sem vazamentos.
 - [ ] Evidência registrada sem placa/VIN/nº do motor. Revisor: (nome/registro) — Data: dd/mm/aaaa
 
 ## 4. Promoção para `verified`

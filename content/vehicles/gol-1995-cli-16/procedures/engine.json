@@ -372,5 +372,123 @@
       "status": "reviewed",
       "notes": "Passo a passo e torques conferidos contra o manual técnico AP 1800 (VW/Ford), o manual de reparação Gol G2, o Haynes Golf/Jetta Mk2 1.6/1.8 8V e o manual ContiTech de correias em 15/12/2026; conferência física no veículo pendente."
     }
+  },
+  {
+    "id": "proc.engine.oil-change",
+    "vehicleId": "gol-1995-cli-16",
+    "systemId": "engine",
+    "title": "Trocar o óleo e o filtro de óleo",
+    "slug": "trocar-oleo-e-filtro-de-oleo",
+    "difficulty": 1,
+    "estimatedMinutes": 40,
+    "tools": [
+      "macaco e cavalete",
+      "chave para bujão do cárter",
+      "torquímetro",
+      "chave de filtro",
+      "recipiente para óleo",
+      "funil",
+      "pano limpo"
+    ],
+    "partIds": [
+      "part.engine.crankcase",
+      "part.engine.crankcase-plug",
+      "part.engine.oil-filter",
+      "part.engine.dipstick"
+    ],
+    "safety": [
+      "Nunca trabalhe embaixo do carro apenas com o macaco; use cavaletes em piso firme.",
+      "Óleo quente pode causar queimaduras; espere amornar antes de drenar.",
+      "Descarte o óleo usado em local autorizado e nunca no solo ou na rede de esgoto."
+    ],
+    "steps": [
+      {
+        "id": "proc.engine.oil-change.step-1",
+        "order": 1,
+        "title": "Prepare o carro",
+        "instruction": "Estacione em local plano, ligue o motor por alguns minutos para aquecer levemente o óleo e desligue. Calce as rodas e apoie a dianteira em cavaletes.",
+        "partIds": [],
+        "tools": ["macaco e cavalete"],
+        "warning": "Óleo quente queima; espere alguns minutos antes de drenar."
+      },
+      {
+        "id": "proc.engine.oil-change.step-2",
+        "order": 2,
+        "title": "Separe óleo, filtro e anel novos",
+        "instruction": "Confira a especificação do óleo nas fontes: 15W-40 semissintético/mineral ou 20W-50 mineral API SL ou superior. Capacidade: 3,5 L com filtro (3,0 L sem filtro). Tenha o filtro 026 115 561 3 e um anel novo N 013 849 2 para o bujão.",
+        "partIds": ["part.engine.oil-filter", "part.engine.crankcase-plug"],
+        "tools": []
+      },
+      {
+        "id": "proc.engine.oil-change.step-3",
+        "order": 3,
+        "title": "Drene o óleo",
+        "instruction": "Posicione o recipiente sob o cárter, solte o bujão de dreno com a chave adequada e deixe o óleo escorrer completamente.",
+        "partIds": ["part.engine.crankcase", "part.engine.crankcase-plug"],
+        "tools": ["chave para bujão do cárter", "recipiente para óleo"],
+        "warning": "Segure o bujão ao soltar para não deixá-lo cair no recipiente."
+      },
+      {
+        "id": "proc.engine.oil-change.step-4",
+        "order": 4,
+        "title": "Troque o anel e reaperte o bujão",
+        "instruction": "Limpe a rosca, instale um anel de vedação novo N 013 849 2 e aperte o bujão do cárter com torque de 30 Nm.",
+        "partIds": ["part.engine.crankcase-plug"],
+        "tools": ["torquímetro", "chave para bujão do cárter"],
+        "torque": {
+          "value": 30,
+          "unit": "Nm",
+          "notes": "Manual técnico AP 1800 p. 104; manual de reparação Gol G2 p. 68; Haynes 2C•4. Usar anel novo N 013 849 2."
+        },
+        "warning": "Não aperte além de 30 Nm: a rosca do cárter pode espanar."
+      },
+      {
+        "id": "proc.engine.oil-change.step-5",
+        "order": 5,
+        "title": "Troque o filtro de óleo",
+        "instruction": "Remova o filtro antigo 026 115 561 3 com a chave de filtro. Lubrifique levemente a borracha do filtro novo com óleo limpo, rosqueie até encostar e aperte com a mão conforme as instruções do fabricante. Se o suporte for removido, os parafusos de fixação ao bloco são de 25 Nm.",
+        "partIds": ["part.engine.oil-filter"],
+        "tools": ["chave de filtro", "pano limpo", "torquímetro"],
+        "torque": {
+          "value": 25,
+          "unit": "Nm",
+          "notes": "Parafusos do suporte/filtro ao bloco: 25 Nm (manual AP 1800 p. 104; manual Gol G2 p. 68). O corpo do filtro aperta com a mão conforme o fabricante."
+        },
+        "warning": "Não use chave de filtro para dar aperto final no corpo do filtro; risco de deformar a vedação."
+      },
+      {
+        "id": "proc.engine.oil-change.step-6",
+        "order": 6,
+        "title": "Complete o óleo",
+        "instruction": "Com o bujão e o filtro no lugar, adicione óleo novo pelo bocal até perto da capacidade com filtro (3,5 L no total), usando funil limpo.",
+        "partIds": ["part.engine.dipstick"],
+        "tools": ["funil", "recipiente para óleo"],
+        "warning": "Não ultrapasse o nível máximo da vareta."
+      },
+      {
+        "id": "proc.engine.oil-change.step-7",
+        "order": 7,
+        "title": "Confira o resultado",
+        "instruction": "Ligue o motor por alguns segundos e desligue; aguarde o óleo escoar, confira a vareta e complete se necessário. Verifique se não há vazamento no bujão e no filtro e se a luz de pressão de óleo apaga logo após a partida.",
+        "partIds": [
+          "part.engine.crankcase",
+          "part.engine.crankcase-plug",
+          "part.engine.oil-filter",
+          "part.engine.dipstick"
+        ],
+        "tools": ["pano limpo"],
+        "verification": "Nível entre mínimo e máximo com o motor desligado, sem vazamentos no bujão/filtro e luz de pressão de óleo apagando após a partida."
+      }
+    ],
+    "sources": [
+      "manual-ap1800-vw-ford",
+      "manual-reparacion-gol-g2",
+      "manual-haynes-golf-jetta-mk2",
+      "manualdooleo-gol"
+    ],
+    "review": {
+      "status": "reviewed",
+      "notes": "Passos, capacidades, especificação do óleo e torque do bujão conferidos contra manual AP 1800 (p. 103–104), manual Gol G2 (p. 13–14, 68), Haynes (2C•4) e fonte de óleo em 18/12/2026; conferência física pendente."
+    }
   }
 ]

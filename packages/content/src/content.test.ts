@@ -17,7 +17,7 @@ describe("conteúdo do Gol 1995", () => {
     expect(bundle.systems).toHaveLength(10);
     expect(bundle.systems[0]?.assemblies).toHaveLength(12);
     expect(bundle.parts).toHaveLength(59);
-    expect(bundle.procedures).toHaveLength(5);
+    expect(bundle.procedures).toHaveLength(6);
     expect(bundle.diagnostics).toHaveLength(6);
     expect(bundle.diagnostics.map((d) => d.id)).toEqual([
       "diag.cooling.overheat",
@@ -64,6 +64,14 @@ describe("conteúdo do Gol 1995", () => {
     expect(plugs?.steps).toHaveLength(8);
     expect(plugs?.steps.find((step) => step.order === 6)?.torque).toMatchObject({
       value: 25,
+      unit: "Nm",
+    });
+    const oilChange = bundle.procedures.find(
+      (procedure) => procedure.id === "proc.engine.oil-change",
+    );
+    expect(oilChange?.steps).toHaveLength(7);
+    expect(oilChange?.steps.find((step) => step.order === 4)?.torque).toMatchObject({
+      value: 30,
       unit: "Nm",
     });
   });
