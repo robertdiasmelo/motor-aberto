@@ -708,6 +708,38 @@ function initialVehicleId(): string {
   return resolveVehicleId(window.location.search, ACTIVE_VEHICLE_IDS, DEFAULT_VEHICLE_ID);
 }
 
+const VIEW_MODE_PARAM: Record<string, ViewMode> = {
+  catalogo: "catalog",
+  catalog: "catalog",
+  "3d": "3d",
+  procedimentos: "procedures",
+  procedures: "procedures",
+  diagnostico: "diagnostics",
+  diagnostics: "diagnostics",
+  quiz: "quiz",
+};
+
+const VIEW_MODE_TO_PARAM: Record<ViewMode, string> = {
+  catalog: "catalogo",
+  "3d": "3d",
+  procedures: "procedimentos",
+  diagnostics: "diagnostico",
+  quiz: "quiz",
+};
+
+function initialQueryParam(name: string): string | null {
+  if (typeof window === "undefined") {
+    return null;
+  }
+  const value = new URLSearchParams(window.location.search).get(name)?.trim();
+  return value ? value : null;
+}
+
+function initialViewMode(): ViewMode {
+  const aba = initialQueryParam("aba");
+  return (aba && VIEW_MODE_PARAM[aba.toLowerCase()]) || "catalog";
+}
+
 function VehicleWorkspace({
   catalog,
   onSelectVehicle,
@@ -718,9 +750,11 @@ function VehicleWorkspace({
   const [vehicleSheetOpen, setVehicleSheetOpen] = useState(false);
   const [infoTopic, setInfoTopic] = useState<InfoTopic | null>(null);
   const [selectedAssemblyId, setSelectedAssemblyId] = useState<string | null>(null);
-  const [selectedPartId, setSelectedPartId] = useState<string | null>(null);
+  const [selectedPartId, setSelectedPartId] = useState<string | null>(() =>
+    initialQueryParam("peca"),
+  );
   const [query, setQuery] = useState("");
-  const [viewMode, setViewMode] = useState<ViewMode>("catalog");
+  const [viewMode, setViewMode] = useState<ViewMode>(initialViewMode);
   const [explode, setExplode] = useState(0);
   const [showLabels, setShowLabels] = useState(false);
   const [transparent, setTransparent] = useState(false);
@@ -729,8 +763,12 @@ function VehicleWorkspace({
   const [helpOpen, setHelpOpen] = useState(false);
   const [procedurePlayerActive, setProcedurePlayerActive] = useState(false);
   const [detailSheetOpen, setDetailSheetOpen] = useState(false);
-  const [viewerScene, setViewerScene] = useState<ViewerScene>("system");
-  const [selectedSystemId, setSelectedSystemId] = useState<string | null>(null);
+  const [viewerScene, setViewerScene] = useState<ViewerScene>(() =>
+    initialQueryParam("sistema") ? "vehicle" : "system",
+  );
+  const [selectedSystemId, setSelectedSystemId] = useState<string | null>(() =>
+    initialQueryParam("sistema"),
+  );
   const [procedureRequest, setProcedureRequest] = useState<{ id: string; token: number } | null>(
     null,
   );
@@ -745,6 +783,34 @@ function VehicleWorkspace({
   const viewerProfile = getVehicleViewerProfile(catalog.vehicle.id);
   const homeSearch = buildVehicleSearch("", catalog.vehicle.id, DEFAULT_VEHICLE_ID);
   const homeHref = homeSearch ? `/${homeSearch}` : "/";
+
+  useEffect(() => {
+    if (typeof window === "undefined") {
+      return;
+    }
+    const params = new URLSearchParams(window.location.search);
+    if (viewMode === "catalog") {
+      params.delete("aba");
+    } else {
+      params.set("aba", VIEW_MODE_TO_PARAM[viewMode]);
+    }
+    if (selectedPartId) {
+      params.set("peca", selectedPartId);
+    } else {
+      params.delete("peca");
+    }
+    if (viewMode === "3d" && viewerScene === "vehicle" && selectedSystemId) {
+      params.set("sistema", selectedSystemId);
+    } else {
+      params.delete("sistema");
+    }
+    const query = params.toString();
+    const next = `${window.location.pathname}${query ? `?${query}` : ""}${window.location.hash}`;
+    const current = `${window.location.pathname}${window.location.search}${window.location.hash}`;
+    if (next !== current) {
+      window.history.replaceState({}, "", next);
+    }
+  }, [viewMode, selectedPartId, selectedSystemId, viewerScene]);
 
   const goHome = () => {
     setViewMode("catalog");
