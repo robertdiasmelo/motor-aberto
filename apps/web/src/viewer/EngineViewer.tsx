@@ -386,7 +386,7 @@ function ViewerEffects({ sceneMode }: { sceneMode: ViewerScene }) {
 function SceneExposure({ sceneMode }: { sceneMode: ViewerScene }) {
   const gl = useThree((state) => state.gl);
   useEffect(() => {
-    gl.toneMappingExposure = sceneMode === "system" ? 0.95 : 1.06;
+    gl.toneMappingExposure = sceneMode === "system" ? 1.0 : 1.06;
   }, [gl, sceneMode]);
   return null;
 }
@@ -411,11 +411,11 @@ function ViewerLighting({
 
       {system ? (
         <>
-          <ambientLight intensity={0.055} />
-          <hemisphereLight args={["#dfe6ee", "#14110e", 0.16]} />
+          <ambientLight intensity={0.05} />
+          <hemisphereLight args={["#e2e9f1", "#161310", 0.17]} />
           <directionalLight
             position={[-3.6, 4.9, 1.8]}
-            intensity={4.4}
+            intensity={4.9}
             color="#fff8f0"
             castShadow={profile.directionalShadows}
             shadow-mapSize={[profile.shadowMapSize, profile.shadowMapSize]}
@@ -428,15 +428,15 @@ function ViewerLighting({
             shadow-bias={-0.0002}
             shadow-normalBias={0.022}
           />
-          <directionalLight position={[3.8, 2.2, 3.0]} intensity={0.85} color="#c7d6ea" />
-          <directionalLight position={[1.2, 2.8, -4.6]} intensity={1.9} color="#c0cde0" />
-          <directionalLight position={[-4.2, 1.6, -2.8]} intensity={0.9} color="#ffd0a0" />
-          <directionalLight position={[0.2, -2.2, 2.8]} intensity={0.25} color="#bfc9d8" />
-          <pointLight position={[0.3, -1.9, 0.4]} intensity={0.1} color="#d93a2f" />
+          <directionalLight position={[3.8, 2.2, 3.0]} intensity={1.0} color="#c7d6ea" />
+          <directionalLight position={[1.2, 2.8, -4.6]} intensity={2.3} color="#c0cde0" />
+          <directionalLight position={[-4.2, 1.6, -2.8]} intensity={1.1} color="#ffd0a0" />
+          <directionalLight position={[0.2, -2.2, 2.8]} intensity={0.2} color="#bfc9d8" />
+          <pointLight position={[0.3, -1.9, 0.4]} intensity={0.12} color="#d93a2f" />
           <Environment resolution={profile.environmentResolution} frames={1}>
             <Lightformer
               form="rect"
-              intensity={9.5}
+              intensity={10.5}
               color="#fff4e6"
               position={[-3.4, 4.5, 2.2]}
               scale={[3.0, 2.0, 1]}
@@ -444,7 +444,7 @@ function ViewerLighting({
             />
             <Lightformer
               form="rect"
-              intensity={2.4}
+              intensity={2.6}
               color="#d2ddee"
               position={[3.6, 2.8, 2.6]}
               scale={[1.6, 3.2, 1]}
@@ -452,7 +452,7 @@ function ViewerLighting({
             />
             <Lightformer
               form="rect"
-              intensity={3.0}
+              intensity={3.2}
               color="#cfe0ff"
               position={[-2.8, 2.4, -4.0]}
               scale={[1.4, 3.0, 1]}
@@ -460,7 +460,7 @@ function ViewerLighting({
             />
             <Lightformer
               form="rect"
-              intensity={1.4}
+              intensity={1.7}
               color="#ffd6aa"
               position={[2.8, 1.2, 3.6]}
               scale={[1.6, 2.2, 1]}
@@ -468,11 +468,35 @@ function ViewerLighting({
             />
             <Lightformer
               form="rect"
-              intensity={1.0}
+              intensity={1.1}
               color="#f5f7fb"
               position={[0, 5.5, 0.5]}
               scale={[2.2, 0.9, 1]}
               target={[0, 0, 0]}
+            />
+            <Lightformer
+              form="rect"
+              intensity={5.2}
+              color="#e8f0ff"
+              position={[-3.9, 2.6, -1.4]}
+              scale={[0.42, 3.4, 1]}
+              target={[0, 0, 0]}
+            />
+            <Lightformer
+              form="rect"
+              intensity={3.8}
+              color="#fff0dc"
+              position={[3.8, 3.0, -1.6]}
+              scale={[0.38, 3.0, 1]}
+              target={[0, 0, 0]}
+            />
+            <Lightformer
+              form="rect"
+              intensity={2.0}
+              color="#ffd9b8"
+              position={[0.6, 0.7, 4.6]}
+              scale={[2.6, 0.34, 1]}
+              target={[0, 0.3, 0]}
             />
             <Lightformer
               form="ring"

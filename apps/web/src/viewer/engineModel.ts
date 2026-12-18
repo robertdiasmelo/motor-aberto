@@ -72,8 +72,8 @@ export function prepareEngineModel(
         // Acabamento técnico: brilho controlado, mas com contraste real entre
         // fundido fosco, alumínio acetinado, aço usinado e borracha.
         standard.metalness = Math.min(0.62, standard.metalness * 0.92);
-        standard.roughness = Math.min(0.88, Math.max(0.26, standard.roughness + 0.03));
-        standard.envMapIntensity = 0.86;
+        standard.roughness = Math.min(0.88, Math.max(0.24, standard.roughness + 0.02));
+        standard.envMapIntensity = 0.92;
         standard.flatShading = false;
 
         const finish = engineFinishFor(partId, sourceMaterial.name);

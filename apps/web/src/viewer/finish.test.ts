@@ -49,7 +49,7 @@ describe("engineFinishFor", () => {
     const head = engineFinishFor("part.engine.cylinder-head", "Alumínio fundido");
     const exhaust = engineFinishFor("part.engine.exhaust-manifold", "Ferro fundido escuro");
 
-    expect(block?.color).toBe("#484e51");
+    expect(block?.color).toBe("#3d454a");
     expect(head?.roughness).toBeLessThan(block?.roughness ?? 1);
     expect(exhaust?.roughness).toBeGreaterThan(0.7);
     expect(exhaust?.color).not.toBe(block?.color);
@@ -58,8 +58,8 @@ describe("engineFinishFor", () => {
   it("casa por prefixo e ignora acentos", () => {
     const finish = engineFinishFor("part.engine.cylinder-head", "Aluminio fundido");
     expect(finish).toBeDefined();
-    expect(engineFinishFor("part.engine.oil-filter", "Filtro branco")?.color).toBe("#c9c6b9");
-    expect(engineFinishFor("part.engine.inexistente", "Aço usinado")?.metalness).toBe(0.8);
+    expect(engineFinishFor("part.engine.oil-filter", "Filtro branco")?.color).toBe("#d6d3c5");
+    expect(engineFinishFor("part.engine.inexistente", "Aço usinado")?.metalness).toBe(0.88);
     expect(engineFinishFor(undefined, "Material inexistente")).toBeUndefined();
   });
 });
