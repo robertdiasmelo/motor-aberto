@@ -39,6 +39,7 @@ type ProceduresViewProps = {
   selectedPartId: string | null;
   onSelectPart: (partId: string | null) => void;
   onPlayerChange?: (active: boolean) => void;
+  initialProcedureId?: string | null;
 };
 
 function readCompletedIds(vehicleId: string): string[] {
@@ -101,8 +102,13 @@ export default function ProceduresView({
   selectedPartId,
   onSelectPart,
   onPlayerChange,
+  initialProcedureId = null,
 }: ProceduresViewProps) {
-  const [procedureId, setProcedureId] = useState<string | null>(null);
+  const [procedureId, setProcedureId] = useState<string | null>(() =>
+    initialProcedureId && procedures.some((item) => item.id === initialProcedureId)
+      ? initialProcedureId
+      : null,
+  );
   const [stepIndex, setStepIndex] = useState(0);
   const [completed, setCompleted] = useState(false);
   const [explode, setExplode] = useState(0);

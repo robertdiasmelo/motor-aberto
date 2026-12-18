@@ -28,4 +28,35 @@ test.describe("diagnóstico rápido", () => {
     await expect(detail.getByTestId("diagnostic-check")).toHaveCount(4);
     await expect(detail).toContainText("2,0 bar a 2000 rpm");
   });
+
+  test("liga peça, diagnóstico e procedimento relacionados", async ({ page }) => {
+    await page.goto("/");
+    await expect(page.getByTestId("part-card").first()).toBeVisible();
+    await page
+      .getByRole("button", { name: "Pular tour" })
+      .click()
+      .catch(() => {});
+    await page
+      .locator('[data-testid="part-card"][data-part-id="part.cooling.coolant-reservoir"]')
+      .click();
+    const detail = page.locator("aside.detail--part");
+    await expect(detail.getByRole("heading", { name: "Reservatório de expansão" })).toBeVisible();
+    await detail.getByRole("button", { name: "Motor superaquece" }).click();
+    await expect(
+      page.getByTestId("diagnostic-detail").getByRole("heading", { name: "Motor superaquece" }),
+    ).toBeVisible();
+
+    await page
+      .getByTestId("diagnostic-detail")
+      .getByRole("button", { name: "Reservatório de expansão" })
+      .click();
+    await expect(detail.getByRole("heading", { name: "Reservatório de expansão" })).toBeVisible();
+    await detail
+      .getByRole("button", { name: "Verificar e completar o fluido de arrefecimento" })
+      .click();
+    await expect(page.getByTestId("procedure-player")).toBeVisible();
+    await expect(page.getByTestId("procedure-player")).toContainText(
+      "Verificar e completar o fluido de arrefecimento",
+    );
+  });
 });

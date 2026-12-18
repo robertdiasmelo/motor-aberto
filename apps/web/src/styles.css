@@ -5957,3 +5957,48 @@ a.brand:hover .brand__title span {
     grid-template-columns: 1fr;
   }
 }
+
+/* Links cruzados entre peça, procedimentos e diagnósticos */
+
+.detail__link-list {
+  display: grid;
+  gap: 6px;
+}
+
+.detail__link {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  min-height: 36px;
+  padding: 6px 9px;
+  border: 1px solid var(--border);
+  border-radius: 3px;
+  background: #111;
+  color: var(--text);
+  font: inherit;
+  font-size: 12px;
+  line-height: 1.35;
+  text-align: left;
+  cursor: pointer;
+}
+
+.detail__link:hover {
+  border-color: var(--accent);
+  color: #fff;
+}
+
+.diagnostic-part-link {
+  display: inline;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--accent-2);
+  font: inherit;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+  cursor: pointer;
+}
+
+.diagnostic-part-link:hover {
+  color: #fff;
+}

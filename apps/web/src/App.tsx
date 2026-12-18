@@ -172,6 +172,8 @@ function PartDetail({
   mode,
   sheetOpen,
   onOpen3D,
+  onOpenProcedure,
+  onOpenDiagnostic,
   onClose,
 }: {
   catalog: VehicleCatalogModel;
@@ -180,6 +182,8 @@ function PartDetail({
   mode: ViewMode;
   sheetOpen: boolean;
   onOpen3D: () => void;
+  onOpenProcedure?: (procedureId: string) => void;
+  onOpenDiagnostic?: (diagnosticId: string) => void;
   onClose: () => void;
 }) {
   const assembly = catalog.assemblyById.get(part.assemblyId);
@@ -196,6 +200,12 @@ function PartDetail({
   const occurrences = catalog.occurrencesByPartId.get(part.id) ?? [];
   const occurrence = occurrences[0];
   const connections = getPartConnections(catalog, part.id);
+  const relatedProcedures = catalog.procedures.filter((procedure) =>
+    procedure.partIds.includes(part.id),
+  );
+  const relatedDiagnostics = catalog.diagnostics.filter((diagnostic) =>
+    diagnostic.checks.some((check) => check.partIds.includes(part.id)),
+  );
   const partSources = part.sources
     .map((sourceId) => catalog.sourceById.get(sourceId))
     .filter((source): source is Source => source !== undefined);
@@ -328,6 +338,42 @@ function PartDetail({
           <p>Fonte ainda não cadastrada.</p>
         )}
       </DetailSection>
+
+      {relatedProcedures.length > 0 && onOpenProcedure ? (
+        <DetailSection title="Procedimentos relacionados">
+          <div className="detail__link-list">
+            {relatedProcedures.map((procedure) => (
+              <button
+                key={procedure.id}
+                type="button"
+                className="detail__link"
+                onClick={() => onOpenProcedure(procedure.id)}
+              >
+                <Icon name="listChecks" size={14} />
+                {procedure.title}
+              </button>
+            ))}
+          </div>
+        </DetailSection>
+      ) : null}
+
+      {relatedDiagnostics.length > 0 && onOpenDiagnostic ? (
+        <DetailSection title="Diagnósticos relacionados">
+          <div className="detail__link-list">
+            {relatedDiagnostics.map((diagnostic) => (
+              <button
+                key={diagnostic.id}
+                type="button"
+                className="detail__link"
+                onClick={() => onOpenDiagnostic(diagnostic.id)}
+              >
+                <Icon name="diagnostics" size={14} />
+                {diagnostic.title}
+              </button>
+            ))}
+          </div>
+        </DetailSection>
+      ) : null}
 
       <DetailSection title="Revisão">
         <p>{part.review.notes ?? "Aguardando revisão técnica."}</p>
@@ -605,6 +651,12 @@ function VehicleWorkspace({
   const [detailSheetOpen, setDetailSheetOpen] = useState(false);
   const [viewerScene, setViewerScene] = useState<ViewerScene>("system");
   const [selectedSystemId, setSelectedSystemId] = useState<string | null>(null);
+  const [procedureRequest, setProcedureRequest] = useState<{ id: string; token: number } | null>(
+    null,
+  );
+  const [diagnosticRequest, setDiagnosticRequest] = useState<{ id: string; token: number } | null>(
+    null,
+  );
 
   const viewerProfile = getVehicleViewerProfile(catalog.vehicle.id);
   const homeSearch = buildVehicleSearch("", catalog.vehicle.id, DEFAULT_VEHICLE_ID);
@@ -810,6 +862,22 @@ function VehicleWorkspace({
     setDetailSheetOpen(false);
     setFiltersOpen(false);
     setProcedurePlayerActive(false);
+  };
+
+  const openRelatedProcedure = (procedureId: string) => {
+    setProcedureRequest({ id: procedureId, token: Date.now() });
+    setSelectedPartId(null);
+    setDetailSheetOpen(false);
+    setFiltersOpen(false);
+    changeViewMode("procedures");
+  };
+
+  const openRelatedDiagnostic = (diagnosticId: string) => {
+    setDiagnosticRequest({ id: diagnosticId, token: Date.now() });
+    setSelectedPartId(null);
+    setDetailSheetOpen(false);
+    setFiltersOpen(false);
+    changeViewMode("diagnostics");
   };
 
   const handleViewerPartSelect = (part: Part) => {
@@ -1126,7 +1194,7 @@ function VehicleWorkspace({
           ) : viewMode === "procedures" ? (
             <div role="tabpanel" id="panel-procedures" aria-labelledby="tab-procedures">
               <ProceduresView
-                key={catalog.vehicle.id}
+                key={`${catalog.vehicle.id}:${procedureRequest?.token ?? 0}`}
                 vehicleId={catalog.vehicle.id}
                 parts={catalog.parts}
                 procedures={catalog.procedures}
@@ -1136,16 +1204,22 @@ function VehicleWorkspace({
                 selectedPartId={selectedPartId}
                 onSelectPart={setSelectedPartId}
                 onPlayerChange={setProcedurePlayerActive}
+                initialProcedureId={procedureRequest?.id ?? null}
               />
             </div>
           ) : viewMode === "diagnostics" ? (
             <div role="tabpanel" id="panel-diagnostics" aria-labelledby="tab-diagnostics">
               <DiagnosticsView
-                key={catalog.vehicle.id}
+                key={`${catalog.vehicle.id}:${diagnosticRequest?.token ?? 0}`}
                 diagnostics={catalog.diagnostics}
                 parts={catalog.parts}
                 systems={catalog.systems}
                 sources={catalog.sources}
+                initialDiagnosticId={diagnosticRequest?.id ?? null}
+                onSelectPart={(partId) => {
+                  setSelectedPartId(partId);
+                  setDetailSheetOpen(true);
+                }}
               />
             </div>
           ) : viewMode === "3d" ? (
@@ -1378,6 +1452,8 @@ function VehicleWorkspace({
             mode={viewMode}
             sheetOpen={detailSheetOpen}
             onOpen3D={() => openPartIn3D(selectedPart)}
+            onOpenProcedure={openRelatedProcedure}
+            onOpenDiagnostic={openRelatedDiagnostic}
             onClose={closeDetails}
           />
         ) : (

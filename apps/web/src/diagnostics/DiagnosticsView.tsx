@@ -1,11 +1,13 @@
 import type { Diagnostic, Part, Source, System } from "@motor-aberto/schema";
-import { useState } from "react";
+import { Fragment, useState } from "react";
 
 type DiagnosticsViewProps = {
   diagnostics: Diagnostic[];
   parts: Part[];
   systems: System[];
   sources: Source[];
+  initialDiagnosticId?: string | null;
+  onSelectPart?: (partId: string) => void;
 };
 
 const URGENCY_LABELS: Record<Diagnostic["urgency"], string> = {
@@ -19,8 +21,14 @@ export default function DiagnosticsView({
   parts,
   systems,
   sources,
+  initialDiagnosticId = null,
+  onSelectPart,
 }: DiagnosticsViewProps) {
-  const [selectedId, setSelectedId] = useState<string | null>(diagnostics[0]?.id ?? null);
+  const [selectedId, setSelectedId] = useState<string | null>(() =>
+    initialDiagnosticId && diagnostics.some((item) => item.id === initialDiagnosticId)
+      ? initialDiagnosticId
+      : (diagnostics[0]?.id ?? null),
+  );
   const partById = new Map(parts.map((part) => [part.id, part]));
   const systemById = new Map(systems.map((system) => [system.id, system]));
   const sourceById = new Map(sources.map((source) => [source.id, source]));
@@ -95,9 +103,26 @@ export default function DiagnosticsView({
                       {check.partIds.length > 0 ? (
                         <span>
                           <strong>Peças:</strong>{" "}
-                          {check.partIds
-                            .map((partId) => partById.get(partId)?.name ?? partId)
-                            .join(" · ")}
+                          {check.partIds.map((partId, index) => {
+                            const part = partById.get(partId);
+                            const name = part?.name ?? partId;
+                            return (
+                              <Fragment key={partId}>
+                                {index > 0 ? " · " : null}
+                                {onSelectPart && part ? (
+                                  <button
+                                    type="button"
+                                    className="diagnostic-part-link"
+                                    onClick={() => onSelectPart(partId)}
+                                  >
+                                    {name}
+                                  </button>
+                                ) : (
+                                  name
+                                )}
+                              </Fragment>
+                            );
+                          })}
                         </span>
                       ) : null}
                       {check.tools.length > 0 ? (
