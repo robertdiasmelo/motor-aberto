@@ -40,6 +40,8 @@ export type VehicleViewerProfile = {
   partModelsById: ReadonlyMap<string, PartModel>;
   partViews: readonly PartView[];
   partViewsById: ReadonlyMap<string, PartView>;
+  /** Peças sem malha própria do motor que abrem um sistema no carro completo. */
+  partSystemFocusById: ReadonlyMap<string, string>;
   vehicleScene: {
     vehicleModelUrl: string;
     detailsModelUrl?: string;
@@ -55,6 +57,29 @@ export type VehicleViewerProfile = {
   };
 };
 
+/** Peças do catálogo expandido que não têm malha no motor: abrem o sistema no carro. */
+const GOL_PART_SYSTEM_FOCUS_BY_ID: ReadonlyMap<string, string> = new Map([
+  ["part.cooling.radiator", "cooling"],
+  ["part.cooling.radiator-fan", "cooling"],
+  ["part.cooling.thermostat", "cooling"],
+  ["part.cooling.radiator-hoses", "cooling"],
+  ["part.cooling.coolant-reservoir", "cooling"],
+  ["part.ignition.control-unit", "ignition"],
+  ["part.ignition.distributor", "ignition"],
+  ["part.ignition.coil", "ignition"],
+  ["part.ignition.spark-plug", "ignition"],
+  ["part.ignition.spark-plug-wires", "ignition"],
+  ["part.ignition.lambda-sensor", "exhaust"],
+  ["part.fuel-exhaust.fuel-pump", "fuel"],
+  ["part.fuel-exhaust.fuel-filter", "fuel"],
+  ["part.fuel-exhaust.tank", "fuel"],
+  ["part.fuel-exhaust.canister", "fuel"],
+  ["part.fuel-exhaust.catalyst", "exhaust"],
+  ["part.transmission.clutch-disc", "transmission"],
+  ["part.transmission.clutch-pressure-plate", "transmission"],
+  ["part.transmission.gearbox", "transmission"],
+]);
+
 export const GOL_VIEWER_PROFILE: VehicleViewerProfile = {
   vehicleId: "gol-1995-cli-16",
   detailedSceneLabel: "Motor detalhado",
@@ -62,6 +87,7 @@ export const GOL_VIEWER_PROFILE: VehicleViewerProfile = {
   partModelsById: PART_MODEL_BY_ID,
   partViews: PART_VIEWS,
   partViewsById: PART_VIEW_BY_ID,
+  partSystemFocusById: GOL_PART_SYSTEM_FOCUS_BY_ID,
   vehicleScene: {
     vehicleModelUrl: GOL_VEHICLE_MODEL_URL,
     detailsModelUrl: GOL_DETAILS_MODEL_URL,

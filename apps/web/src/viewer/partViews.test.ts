@@ -3,6 +3,7 @@ import { loadVehicleCatalog } from "../content";
 
 import { explodePosition } from "./explode";
 import { PART_VIEWS } from "./partViews";
+import { GOL_VIEWER_PROFILE } from "./vehicleProfiles";
 
 const catalog = await loadVehicleCatalog("gol-1995-cli-16");
 
@@ -22,6 +23,24 @@ describe("partViews", () => {
     }
     for (const id of viewIds) {
       expect(engineIds.has(id)).toBe(true);
+    }
+  });
+
+  it("abre um sistema 3D do carro para toda peça do catálogo sem malha própria", () => {
+    const viewIds = new Set(PART_VIEWS.map((view) => view.partId));
+    const systemsById = GOL_VIEWER_PROFILE.vehicleScene.systemsById;
+
+    for (const part of catalog.parts) {
+      if (viewIds.has(part.id)) {
+        continue;
+      }
+      const systemId = GOL_VIEWER_PROFILE.partSystemFocusById.get(part.id);
+      expect(systemId, `peça ${part.id} sem sistema 3D`).toBeDefined();
+      expect(systemsById.has(systemId ?? "")).toBe(true);
+    }
+    for (const [partId, systemId] of GOL_VIEWER_PROFILE.partSystemFocusById) {
+      expect(catalog.partById.has(partId)).toBe(true);
+      expect(systemsById.has(systemId)).toBe(true);
     }
   });
 

@@ -182,7 +182,15 @@ function PartDetail({
 }) {
   const assembly = catalog.assemblyById.get(part.assemblyId);
   const view = viewerProfile?.partViewsById.get(part.id);
-  const has3D = view !== undefined;
+  const systemFocusId = viewerProfile?.partSystemFocusById.get(part.id);
+  const hasDetailed3D = view !== undefined;
+  const hasSystem3D = systemFocusId !== undefined;
+  const has3D = hasDetailed3D || hasSystem3D;
+  const ctaLabel = hasDetailed3D
+    ? "Ver no 3D"
+    : hasSystem3D
+      ? "Ver sistema no 3D"
+      : "Sem 3D disponível";
   const occurrences = catalog.occurrencesByPartId.get(part.id) ?? [];
   const occurrence = occurrences[0];
   const connections = getPartConnections(catalog, part.id);
@@ -225,7 +233,7 @@ function PartDetail({
       {mode === "catalog" ? (
         <button type="button" className="detail__cta" disabled={!has3D} onClick={onOpen3D}>
           <Icon name="cube" />
-          {has3D ? "Ver no 3D" : "Sem 3D disponível"}
+          {ctaLabel}
         </button>
       ) : null}
 
@@ -329,9 +337,11 @@ function PartDetail({
             ? "O modelo 3D deste veículo ainda está em preparação."
             : !has3D
               ? "Esta peça ainda não tem modelo em 3D."
-              : view.internal
+              : view?.internal
                 ? "Peça interna: ative “Ver internos” no 3D para enxergá-la."
-                : "Modelo ilustrativo disponível na vista 3D do veículo."}
+                : hasDetailed3D
+                  ? "Modelo ilustrativo disponível na vista 3D do veículo."
+                  : "O sistema desta peça está disponível no carro completo em 3D."}
         </p>
       </DetailSection>
 
@@ -777,13 +787,24 @@ function VehicleWorkspace({
   };
 
   const openPartIn3D = (part: Part) => {
+    const view = viewerProfile?.partViewsById.get(part.id);
+    const systemFocusId = viewerProfile?.partSystemFocusById.get(part.id);
     setSelectedPartId(part.id);
-    if (viewerProfile?.partViewsById.get(part.id)?.internal) {
+    if (view?.internal) {
       setTransparent(true);
     }
     setViewMode("3d");
-    setViewerScene("system");
-    setSelectedSystemId(null);
+    setExplode(0);
+    if (view) {
+      setViewerScene("system");
+      setSelectedSystemId(null);
+    } else if (systemFocusId) {
+      setViewerScene("vehicle");
+      setSelectedSystemId(systemFocusId);
+    } else {
+      setViewerScene("system");
+      setSelectedSystemId(null);
+    }
     setDetailSheetOpen(false);
     setFiltersOpen(false);
     setProcedurePlayerActive(false);

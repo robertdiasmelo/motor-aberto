@@ -165,6 +165,21 @@ test.describe("rótulos da vista explodida", () => {
   });
 });
 
+test.describe("catálogo expandido no 3D", () => {
+  test("abre o sistema de arrefecimento em foco no carro completo", async ({ page }) => {
+    await page.goto("/");
+    await page.locator('[data-testid="part-card"][data-part-id="part.cooling.radiator"]').click();
+    const open3D = page.getByRole("button", { name: "Ver sistema no 3D" });
+    await expect(open3D).toBeVisible();
+    await open3D.click();
+
+    const shell = page.getByTestId("viewer-shell");
+    await expect(shell).toHaveAttribute("data-scene", "vehicle");
+    await expect(shell).toHaveAttribute("data-selected-system", "cooling");
+    await expect(page.locator(".vehicle-system-info h2")).toHaveText("Arrefecimento");
+  });
+});
+
 test.describe("modelo Lego mobile", () => {
   test.use({ viewport: { width: 390, height: 844 } });
 
