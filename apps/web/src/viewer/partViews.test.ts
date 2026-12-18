@@ -7,15 +7,21 @@ import { PART_VIEWS } from "./partViews";
 const catalog = await loadVehicleCatalog("gol-1995-cli-16");
 
 describe("partViews", () => {
-  it("mapeia exatamente as 25 peças do catálogo", () => {
-    const catalogIds = new Set(catalog.parts.map((part) => part.id));
+  it("mapeia exatamente as 25 peças do sistema do motor", () => {
+    const engineIds = new Set(
+      catalog.parts.filter((part) => part.systemId === "engine").map((part) => part.id),
+    );
     const viewIds = new Set(PART_VIEWS.map((view) => view.partId));
 
     expect(PART_VIEWS).toHaveLength(25);
+    expect(engineIds.size).toBe(25);
     expect(viewIds.size).toBe(PART_VIEWS.length);
 
-    for (const id of catalogIds) {
+    for (const id of engineIds) {
       expect(viewIds.has(id)).toBe(true);
+    }
+    for (const id of viewIds) {
+      expect(engineIds.has(id)).toBe(true);
     }
   });
 

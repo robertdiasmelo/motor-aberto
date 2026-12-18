@@ -146,9 +146,9 @@ export async function loadBundle(vehicleId: string): Promise<VehicleBundle> {
     .filter((file) => file.endsWith(".json"))
     .sort((a, b) => a.localeCompare(b));
 
-  const systems = await Promise.all(
-    systemFiles.map((file) => readJson(join(systemsDir, file), SystemSchema)),
-  );
+  const systems = (
+    await Promise.all(systemFiles.map((file) => readJson(join(systemsDir, file), SystemSchema)))
+  ).sort((a, b) => a.order - b.order || a.id.localeCompare(b.id));
 
   const parts: Part[] = [];
   const procedures: Procedure[] = [];

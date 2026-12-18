@@ -11,7 +11,7 @@ test.describe("PWA e recursos locais", () => {
     });
 
     await page.goto("/");
-    await expect(page.getByTestId("part-card")).toHaveCount(25);
+    await expect(page.getByTestId("part-card")).toHaveCount(30);
 
     const fontsLoaded = await page.evaluate(async () => {
       await Promise.all([
@@ -32,7 +32,7 @@ test.describe("PWA e recursos locais", () => {
 
   test("continua funcionando offline após a primeira visita", async ({ page, context }) => {
     await page.goto("/");
-    await expect(page.getByTestId("part-card")).toHaveCount(25);
+    await expect(page.getByTestId("part-card")).toHaveCount(30);
 
     await page.evaluate(async () => {
       await navigator.serviceWorker.ready;
@@ -51,7 +51,7 @@ test.describe("PWA e recursos locais", () => {
     await expect(
       page.getByRole("link", { name: /Motor Aberto .* voltar à página inicial/ }),
     ).toBeVisible();
-    await expect(page.getByTestId("part-card")).toHaveCount(25);
+    await expect(page.getByTestId("part-card")).toHaveCount(30);
     await expect(
       page.getByText("Sem conexão — usando o conteúdo salvo neste aparelho."),
     ).toBeVisible();

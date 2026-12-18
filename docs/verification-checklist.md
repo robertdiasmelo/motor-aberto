@@ -15,7 +15,7 @@
 
 **Revisor:** (nome/registro) **Data:** dd/mm/aaaa **Evidências:** (links/arquivos)
 
-## 2. Peças (25 do catálogo)
+## 2. Peças (30 do catálogo)
 
 Para cada peça marcar: **OEM** confere com catálogo/peça física; **Local** confere na unidade; **Função** descrita corretamente; **Evidência** registrada (foto sem identificadores, medição ou diagrama autoral).
 
@@ -46,6 +46,11 @@ Para cada peça marcar: **OEM** confere com catálogo/peça física; **Local** c
 | 23  | Coletor de escape (`part.engine.exhaust-manifold`) — OEM ref.: 026 129 587 13, 026 129 587 16                         | [ ] | [ ]   | [ ]    | [ ]       |                |
 | 24  | Coxim do motor (`part.engine.engine-mount`) — OEM ref.: 377 199 381 E, 377 199 382 E                                  | [ ] | [ ]   | [ ]    | [ ]       |                |
 | 25  | Volante do motor (`part.engine.flywheel`) — OEM ref.: 026 105 269 E                                                   | [ ] | [ ]   | [ ]    | [ ]       |                |
+| 26  | Radiador (`part.cooling.radiator`) — sem OEM no catálogo; conferir no veículo                                         | [ ] | [ ]   | [ ]    | [ ]       |                |
+| 27  | Eletroventilador (`part.cooling.radiator-fan`) — conferir interruptor térmico                                         | [ ] | [ ]   | [ ]    | [ ]       |                |
+| 28  | Termostato (`part.cooling.thermostat`) — OEM ref.: 056 121 113 D, anel 026 121 119                                    | [ ] | [ ]   | [ ]    | [ ]       |                |
+| 29  | Mangueiras do radiador (`part.cooling.radiator-hoses`) — sem OEM; conferir estado                                     | [ ] | [ ]   | [ ]    | [ ]       |                |
+| 30  | Reservatório de expansão (`part.cooling.coolant-reservoir`) — sem OEM; conferir nível                                 | [ ] | [ ]   | [ ]    | [ ]       |                |
 
 ## 3. Procedimentos (3)
 

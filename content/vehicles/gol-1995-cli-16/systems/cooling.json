@@ -1,0 +1,95 @@
+{
+  "id": "cooling",
+  "vehicleId": "gol-1995-cli-16",
+  "name": "Arrefecimento",
+  "slug": "arrefecimento",
+  "description": "Circuito que mantém o motor AP-1600 na temperatura de trabalho: radiador, ventilação forçada, termostato, mangueiras e reservatório de expansão.",
+  "order": 2,
+  "assemblies": [
+    {
+      "id": "asm.cooling.system",
+      "name": "Sistema de arrefecimento",
+      "slug": "sistema-de-arrefecimento",
+      "description": "Conjunto do circuito de água e controle de temperatura.",
+      "order": 1
+    },
+    {
+      "id": "asm.cooling.radiator",
+      "parentId": "asm.cooling.system",
+      "name": "Radiador e ventoinha",
+      "slug": "radiador-e-ventoinha",
+      "description": "Troca de calor com o ar e ventilação forçada.",
+      "order": 1
+    },
+    {
+      "id": "asm.cooling.circuit",
+      "parentId": "asm.cooling.system",
+      "name": "Circuito e controle",
+      "slug": "circuito-e-controle",
+      "description": "Termostato, mangueiras e reservatório de expansão.",
+      "order": 2
+    }
+  ],
+  "occurrences": [
+    {
+      "id": "occ.cooling.radiator",
+      "assemblyId": "asm.cooling.radiator",
+      "partId": "part.cooling.radiator",
+      "quantity": 1
+    },
+    {
+      "id": "occ.cooling.radiator-fan",
+      "assemblyId": "asm.cooling.radiator",
+      "partId": "part.cooling.radiator-fan",
+      "quantity": 1
+    },
+    {
+      "id": "occ.cooling.thermostat",
+      "assemblyId": "asm.cooling.circuit",
+      "partId": "part.cooling.thermostat",
+      "quantity": 1
+    },
+    {
+      "id": "occ.cooling.radiator-hoses",
+      "assemblyId": "asm.cooling.circuit",
+      "partId": "part.cooling.radiator-hoses",
+      "quantity": 2
+    },
+    {
+      "id": "occ.cooling.coolant-reservoir",
+      "assemblyId": "asm.cooling.circuit",
+      "partId": "part.cooling.coolant-reservoir",
+      "quantity": 1
+    }
+  ],
+  "relations": [
+    {
+      "id": "rel.cooling.fan.mates",
+      "type": "matesWith",
+      "from": "occ.cooling.radiator-fan",
+      "to": ["occ.cooling.radiator"],
+      "description": "O eletroventilador é fixado atrás do radiador para puxar ar através do núcleo."
+    },
+    {
+      "id": "rel.cooling.hoses.connects-fluid",
+      "type": "connectsFluid",
+      "from": "occ.cooling.radiator-hoses",
+      "to": ["occ.cooling.radiator", "occ.cooling.thermostat", "occ.cooling.coolant-reservoir"],
+      "description": "As mangueiras ligam o radiador ao termostato/motor e ao reservatório de expansão."
+    },
+    {
+      "id": "rel.cooling.thermostat.mates",
+      "type": "matesWith",
+      "from": "occ.cooling.thermostat",
+      "to": ["occ.cooling.radiator-hoses"],
+      "description": "O termostato fica na saída de água do cabeçote, ligado à mangueira superior."
+    },
+    {
+      "id": "rel.cooling.reservoir.connects-fluid",
+      "type": "connectsFluid",
+      "from": "occ.cooling.coolant-reservoir",
+      "to": ["occ.cooling.radiator-hoses"],
+      "description": "O reservatório se comunica com o circuito para compensar a dilatação do líquido."
+    }
+  ]
+}

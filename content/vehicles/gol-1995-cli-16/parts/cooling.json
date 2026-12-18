@@ -1,0 +1,161 @@
+[
+  {
+    "id": "part.cooling.radiator",
+    "systemId": "cooling",
+    "assemblyId": "asm.cooling.radiator",
+    "name": "Radiador",
+    "slug": "radiador",
+    "aliases": ["radiador de água", "radiador do motor", "radiator"],
+    "function": "Troca o calor do líquido de arrefecimento com o ar que atravessa o frontal do carro, mantendo o motor na temperatura de trabalho.",
+    "location": "Parte frontal do compartimento do motor, atrás da grade.",
+    "material": "Alumínio e plástico",
+    "serviceNotes": [
+      "Capacidade do sistema de arrefecimento: cerca de 6,0 L com aquecedor (manual técnico AP 1800 p. 103; manual de reparação Gol G2 p. 13).",
+      "Mistura recomendada: 40% aditivo VW N-052.774-A060 (ou equivalente tipo G11) e 60% água (manual AP 1800 p. 103).",
+      "Parafusos de fixação do radiador: 10 Nm (manual técnico AP 1800 p. 104).",
+      "Não abra a tampa do sistema com o motor quente: o circuito trabalha pressurizado."
+    ],
+    "tools": ["chave 10 mm", "torquímetro"],
+    "warnings": [
+      "Líquido quente e pressurizado pode causar queimaduras.",
+      "Descarte o líquido usado em local autorizado."
+    ],
+    "difficulty": 2,
+    "sources": [
+      "manual-ap1800-vw-ford",
+      "manual-reparacion-gol-g2",
+      "manual-haynes-golf-jetta-mk2"
+    ],
+    "review": {
+      "status": "reviewed",
+      "notes": "Conferido contra manuais em 18/12/2026; conferência física no veículo pendente."
+    },
+    "confidence": "medium",
+    "tags": ["arrefecimento", "radiador"],
+    "kind": "other"
+  },
+  {
+    "id": "part.cooling.radiator-fan",
+    "systemId": "cooling",
+    "assemblyId": "asm.cooling.radiator",
+    "name": "Eletroventilador do radiador",
+    "slug": "eletroventilador-do-radiador",
+    "aliases": ["ventoinha do radiador", "ventilador", "fan"],
+    "function": "Força a passagem de ar pelo radiador quando o carro está parado ou em baixa velocidade.",
+    "location": "Atrás do radiador, voltado para o compartimento do motor.",
+    "material": "Plástico e motor elétrico",
+    "serviceNotes": [
+      "Referência de acionamento do interruptor térmico em versões AP-600: liga entre 90–95 °C e desliga entre 93–97 °C; confirmar a calibração na unidade do Gol.",
+      "Com o motor quente, o eletroventilador pode acionar mesmo com a chave desligada em alguns circuitos; mantenha mãos e ferramentas afastadas."
+    ],
+    "tools": ["chave de fenda", "multímetro"],
+    "warnings": [
+      "Não gire as hélices com o motor em funcionamento.",
+      "O ventilador pode acionar sozinho com o motor quente."
+    ],
+    "difficulty": 2,
+    "sources": [
+      "manual-reparacion-gol-g2",
+      "manual-haynes-golf-jetta-mk2",
+      "ficha-hpdopassat-ap600"
+    ],
+    "review": {
+      "status": "reviewed",
+      "notes": "Conferido contra manuais em 18/12/2026; confirmar o interruptor térmico instalado no veículo."
+    },
+    "confidence": "low",
+    "tags": ["arrefecimento", "ventoinha", "elétrica"],
+    "kind": "actuator"
+  },
+  {
+    "id": "part.cooling.thermostat",
+    "systemId": "cooling",
+    "assemblyId": "asm.cooling.circuit",
+    "name": "Termostato",
+    "slug": "termostato",
+    "aliases": ["válvula termostática", "valvula termostatica", "thermostat"],
+    "function": "Controla a passagem do líquido de arrefecimento para manter o motor na temperatura de trabalho e acelerar o aquecimento.",
+    "location": "Saída de água do cabeçote, junto à mangueira superior.",
+    "material": "Latão/alumínio com elemento termostático",
+    "oemNumbers": ["056 121 113 D"],
+    "serviceNotes": [
+      "Abre entre 85–89 °C e fica totalmente aberto entre 99–105 °C (gasolina) (manual técnico AP 1800 p. 103).",
+      "Válvula de pressão do sistema: 1,20–1,35 kgf/cm²; anel de vedação 026 121 119 (catálogo 121-10).",
+      "Catálogo 2008, grupo 121-10, lista 056 121 113 D."
+    ],
+    "tools": ["chave 10 mm", "bacia para líquido", "torquímetro"],
+    "warnings": [
+      "Espere o motor esfriar antes de abrir o circuito.",
+      "Não reaproveite anel de vedação ressecado."
+    ],
+    "difficulty": 2,
+    "sources": [
+      "manual-ap1800-vw-ford",
+      "catalogo-pecas-gol-saveiro-2008",
+      "manual-reparacion-gol-g2"
+    ],
+    "review": {
+      "status": "reviewed",
+      "notes": "Conferido contra manual e catálogo em 18/12/2026; conferência física pendente."
+    },
+    "confidence": "high",
+    "tags": ["arrefecimento", "termostato", "controle de temperatura"],
+    "kind": "valve"
+  },
+  {
+    "id": "part.cooling.radiator-hoses",
+    "systemId": "cooling",
+    "assemblyId": "asm.cooling.circuit",
+    "name": "Mangueiras do radiador",
+    "slug": "mangueiras-do-radiador",
+    "aliases": ["mangueira superior", "mangueira inferior", "mangueiras de água", "hoses"],
+    "function": "Conduzem o líquido de arrefecimento entre o motor, o radiador e o reservatório de expansão.",
+    "location": "Entre o cabeçote/bomba d'água e o radiador.",
+    "material": "Borracha com reforço têxtil",
+    "serviceNotes": [
+      "Inspecione rachaduras, amolecimento e vazamento nas abraçadeiras; troque o líquido conforme o manual e faça a sangria do sistema.",
+      "Use a mistura 40% aditivo + 60% água já diluída no circuito (manual AP 1800 p. 103)."
+    ],
+    "tools": ["chave de fenda", "alicate de abraçadeira", "bacia"],
+    "warnings": ["Sistema pressurizado: espere o motor esfriar antes de desconectar."],
+    "difficulty": 1,
+    "sources": ["manual-reparacion-gol-g2", "manual-haynes-golf-jetta-mk2"],
+    "review": {
+      "status": "reviewed",
+      "notes": "Conferido contra manuais em 18/12/2026; conferência física pendente."
+    },
+    "confidence": "medium",
+    "tags": ["arrefecimento", "mangueira"],
+    "kind": "hose"
+  },
+  {
+    "id": "part.cooling.coolant-reservoir",
+    "systemId": "cooling",
+    "assemblyId": "asm.cooling.circuit",
+    "name": "Reservatório de expansão",
+    "slug": "reservatorio-de-expansao",
+    "aliases": ["reservatório de arrefecimento", "vasilhame de água", "coolant reservoir"],
+    "function": "Compensa a dilatação do líquido de arrefecimento e permite conferir o nível com o motor frio.",
+    "location": "Lateral do compartimento do motor.",
+    "material": "Plástico translúcido",
+    "serviceNotes": [
+      "Confira o nível com o motor frio, entre as marcas de mínimo e máximo.",
+      "Use mistura 40% aditivo VW N-052.774-A060 (ou equivalente G11) + 60% água; não use água pura.",
+      "Nunca abra a tampa com o motor quente."
+    ],
+    "warnings": ["Vapor e líquido quentes sob pressão podem causar queimaduras."],
+    "difficulty": 1,
+    "sources": [
+      "manual-ap1800-vw-ford",
+      "manual-reparacion-gol-g2",
+      "manual-haynes-golf-jetta-mk2"
+    ],
+    "review": {
+      "status": "reviewed",
+      "notes": "Conferido contra manuais em 18/12/2026; conferência física pendente."
+    },
+    "confidence": "medium",
+    "tags": ["arrefecimento", "reservatório", "fluido"],
+    "kind": "other"
+  }
+]

@@ -14,12 +14,15 @@ describe("conteúdo do Gol 1995", () => {
     expect(bundle.vehicle.engine?.displacementCc).toBe(1596);
     expect(bundle.vehicle.engine?.fuelSystem).toBe("single_point_injection");
     expect(bundle.vehicle.powertrain).toBe("combustion");
-    expect(bundle.systems).toHaveLength(1);
+    expect(bundle.systems).toHaveLength(2);
     expect(bundle.systems[0]?.assemblies).toHaveLength(12);
-    expect(bundle.parts).toHaveLength(25);
+    expect(bundle.parts).toHaveLength(30);
     expect(bundle.procedures).toHaveLength(3);
     expect(bundle.systems[0]?.occurrences).toHaveLength(25);
     expect(bundle.systems[0]?.relations).toHaveLength(21);
+    expect(bundle.systems[1]?.id).toBe("cooling");
+    expect(bundle.systems[1]?.occurrences).toHaveLength(5);
+    expect(bundle.systems[1]?.relations).toHaveLength(4);
     expect(bundle.parts.every((part) => part.kind !== undefined)).toBe(true);
   });
 
