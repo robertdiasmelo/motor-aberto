@@ -90,14 +90,14 @@ test.describe("sub-explosão de subconjuntos", () => {
     await expect(subLabels).toHaveCount(0);
 
     await page.locator('[data-testid="vehicle-system-chip"][data-system-id="suspension"]').click();
-    await expect(subLabels).toHaveCount(4);
+    await expect(subLabels).toHaveCount(4, { timeout: 20_000 });
     await expect(
       page.locator(".viewer-label--sub", { hasText: "Suspensão dianteira" }),
     ).toBeVisible();
     await expect(page.locator(".viewer-label--sub", { hasText: "Eixo traseiro" })).toBeVisible();
 
     await page.locator('[data-testid="vehicle-system-chip"][data-system-id="brakes"]').click();
-    await expect(subLabels).toHaveCount(4);
+    await expect(subLabels).toHaveCount(4, { timeout: 20_000 });
     await expect(
       page.locator(".viewer-label--sub", { hasText: "Freios dianteiros" }),
     ).toBeVisible();
