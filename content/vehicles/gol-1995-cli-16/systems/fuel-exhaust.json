@@ -60,6 +60,12 @@
       "assemblyId": "asm.fuel-exhaust.exhaust",
       "partId": "part.fuel-exhaust.catalyst",
       "quantity": 1
+    },
+    {
+      "id": "occ.fuel-exhaust.fuel-lines",
+      "assemblyId": "asm.fuel-exhaust.fuel",
+      "partId": "part.fuel-exhaust.fuel-lines",
+      "quantity": 1
     }
   ],
   "relations": [
@@ -97,6 +103,17 @@
       "from": "occ.fuel-exhaust.catalyst",
       "to": ["occ.engine.exhaust-manifold"],
       "description": "O catalisador integra a linha de escape após o coletor, antes do silencioso traseiro."
+    },
+    {
+      "id": "rel.fuel-exhaust.lines.connect",
+      "type": "connectsFluid",
+      "from": "occ.fuel-exhaust.fuel-lines",
+      "to": [
+        "occ.fuel-exhaust.fuel-pump",
+        "occ.fuel-exhaust.fuel-filter",
+        "occ.engine.throttle-body"
+      ],
+      "description": "As linhas ligam o tanque/bomba ao filtro e ao corpo de borboleta CFI."
     }
   ]
 }

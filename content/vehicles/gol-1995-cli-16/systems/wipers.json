@@ -1,0 +1,82 @@
+{
+  "id": "wipers",
+  "vehicleId": "gol-1995-cli-16",
+  "name": "Limpadores e lavador",
+  "slug": "limpadores-e-lavador",
+  "description": "Palhetas, braços, motor do limpador, bomba e reservatório do lavador.",
+  "order": 15,
+  "assemblies": [
+    {
+      "id": "asm.wipers.system",
+      "name": "Limpadores e lavador",
+      "slug": "limpadores-e-lavador",
+      "description": "Para-brisa limpo e visível.",
+      "order": 1
+    },
+    {
+      "id": "asm.wipers.wipers",
+      "name": "Limpadores",
+      "slug": "limpadores",
+      "description": "Palhetas, braços e motor.",
+      "order": 1,
+      "parentId": "asm.wipers.system"
+    },
+    {
+      "id": "asm.wipers.washer",
+      "name": "Lavador",
+      "slug": "lavador",
+      "description": "Reservatório e bomba do lavador.",
+      "order": 2,
+      "parentId": "asm.wipers.system"
+    }
+  ],
+  "occurrences": [
+    {
+      "id": "occ.wipers.wiper-blades",
+      "assemblyId": "asm.wipers.wipers",
+      "partId": "part.wipers.wiper-blades",
+      "quantity": 2
+    },
+    {
+      "id": "occ.wipers.wiper-motor",
+      "assemblyId": "asm.wipers.wipers",
+      "partId": "part.wipers.wiper-motor",
+      "quantity": 1
+    },
+    {
+      "id": "occ.wipers.washer-pump",
+      "assemblyId": "asm.wipers.washer",
+      "partId": "part.wipers.washer-pump",
+      "quantity": 1
+    },
+    {
+      "id": "occ.wipers.washer-reservoir",
+      "assemblyId": "asm.wipers.washer",
+      "partId": "part.wipers.washer-reservoir",
+      "quantity": 1
+    }
+  ],
+  "relations": [
+    {
+      "id": "rel.wipers.motor.blades",
+      "type": "connectsMechanical",
+      "from": "occ.wipers.wiper-motor",
+      "to": ["occ.wipers.wiper-blades"],
+      "description": "O motor aciona a articulação que move as palhetas no para-brisa."
+    },
+    {
+      "id": "rel.wipers.pump.reservoir",
+      "type": "connectsFluid",
+      "from": "occ.wipers.washer-pump",
+      "to": ["occ.wipers.washer-reservoir"],
+      "description": "A bomba retira líquido do reservatório do lavador."
+    },
+    {
+      "id": "rel.wipers.motor.fuse-box",
+      "type": "connectsElectrical",
+      "from": "occ.wipers.wiper-motor",
+      "to": ["occ.electrical.fuse-box"],
+      "description": "O motor do limpador é alimentado via caixa de fusíveis."
+    }
+  ]
+}

@@ -1,0 +1,89 @@
+{
+  "id": "lighting",
+  "vehicleId": "gol-1995-cli-16",
+  "name": "Iluminação e sinalização",
+  "slug": "iluminacao-e-sinalizacao",
+  "description": "Faróis dianteiros, lanternas traseiras, luz de placa e interruptor de luz de freio.",
+  "order": 12,
+  "assemblies": [
+    {
+      "id": "asm.lighting.system",
+      "name": "Iluminação e sinalização",
+      "slug": "iluminacao-e-sinalizacao",
+      "description": "Faróis, lanternas, luz de placa e interruptor de freio.",
+      "order": 1
+    },
+    {
+      "id": "asm.lighting.external",
+      "name": "Faróis e lanternas",
+      "slug": "farois-e-lanternas",
+      "description": "Conjuntos ópticos dianteiros e traseiros.",
+      "order": 1,
+      "parentId": "asm.lighting.system"
+    },
+    {
+      "id": "asm.lighting.control",
+      "name": "Comando de luzes",
+      "slug": "comando-de-luzes",
+      "description": "Interruptor da luz de freio.",
+      "order": 2,
+      "parentId": "asm.lighting.system"
+    }
+  ],
+  "occurrences": [
+    {
+      "id": "occ.lighting.headlights",
+      "assemblyId": "asm.lighting.external",
+      "partId": "part.lighting.headlights",
+      "quantity": 2
+    },
+    {
+      "id": "occ.lighting.taillights",
+      "assemblyId": "asm.lighting.external",
+      "partId": "part.lighting.taillights",
+      "quantity": 2
+    },
+    {
+      "id": "occ.lighting.license-plate-light",
+      "assemblyId": "asm.lighting.external",
+      "partId": "part.lighting.license-plate-light",
+      "quantity": 1
+    },
+    {
+      "id": "occ.lighting.brake-light-switch",
+      "assemblyId": "asm.lighting.control",
+      "partId": "part.lighting.brake-light-switch",
+      "quantity": 1
+    }
+  ],
+  "relations": [
+    {
+      "id": "rel.lighting.headlights.body",
+      "type": "matesWith",
+      "from": "occ.lighting.headlights",
+      "to": ["occ.body.shell"],
+      "description": "Os faróis ficam integrados à frente da carroceria."
+    },
+    {
+      "id": "rel.lighting.taillights.body",
+      "type": "matesWith",
+      "from": "occ.lighting.taillights",
+      "to": ["occ.body.shell"],
+      "description": "As lanternas ficam fixadas à traseira da carroceria."
+    },
+    {
+      "id": "rel.lighting.brake-switch.lights",
+      "type": "connectsElectrical",
+      "from": "occ.lighting.brake-light-switch",
+      "to": ["occ.lighting.taillights"],
+      "description": "O interruptor do pedal aciona as luzes de freio nas lanternas."
+    },
+    {
+      "id": "rel.lighting.headlights.fuse-box",
+      "type": "connectsElectrical",
+      "from": "occ.lighting.headlights",
+      "to": ["occ.electrical.fuse-box"],
+      "description": "Os faróis são alimentados e protegidos pela caixa de fusíveis."
+    }
+  ]
+}

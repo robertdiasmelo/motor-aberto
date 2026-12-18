@@ -157,5 +157,43 @@
     "confidence": "medium",
     "tags": ["arrefecimento", "reservatório", "fluido"],
     "kind": "other"
+  },
+  {
+    "id": "part.engine.water-pump",
+    "systemId": "cooling",
+    "assemblyId": "asm.cooling.circuit",
+    "name": "Bomba d'água",
+    "slug": "bomba-de-agua",
+    "aliases": ["bomba d'água", "bomba de água", "water pump"],
+    "function": "Circula o líquido de arrefecimento pelo motor e pelo radiador.",
+    "location": "Parte frontal do motor; em muitas versões do AP é acionada pela correia dentada.",
+    "material": "Alumínio e ferro",
+    "serviceNotes": [
+      "Verifique vazamento pelo furo de dreno e folga do rolamento.",
+      "Acionada pela correia de acessórios (Poly-V), não pela correia dentada. Para acessar a correia dentada, remover a correia de acessórios e a polia da bomba (ContiTech p. 19–20).",
+      "Troca: inspecionar vazamentos/folga e usar junta nova; não é necessário selante líquido entre bomba e carcaça no AP 1.6; apertar em cruz e gradualmente (O Mecânico/SKF).",
+      "Torque dos parafusos da bomba: 20 Nm (Haynes 1.6/1.8 8V); polia da bomba 20 Nm (tabela brasileira de torques AP, contraprova).",
+      "Catálogo 121-10: carcaça 026 121 035 para 505/529 (01/09/94-30/09/96) + tampa 026 121 005 Q (Gol 2 portas, 30/05/94-31/05/02); para direção hidráulica a tampa listada é 026 121 005 N (a partir de 08/01/96).",
+      "Componentes internos: rotor 056 121 021, polia 026 121 031 D, cubo 068 121 033 3 e mancal 026 119 111 1. Termostato 056 121 113 D e anel 026 121 119."
+    ],
+    "warnings": ["Superaquecimento pode destruir a junta do cabeçote."],
+    "difficulty": 4,
+    "sources": [
+      "catalogo-pecas-gol-g2-catalogoeservico",
+      "catalogo-pecas-gol-saveiro-2008",
+      "contitech-manual-correias-2015",
+      "omecanico-bomba-agua-ap",
+      "manual-haynes-golf-jetta-mk2",
+      "manual-reparacion-gol-g2",
+      "vipracing-torque-ap"
+    ],
+    "review": {
+      "status": "reviewed",
+      "notes": "Conferido contra catálogos e manuais em 15/12/2026; conferência física no veículo pendente."
+    },
+    "confidence": "medium",
+    "tags": ["arrefecimento", "auxiliares"],
+    "oemNumbers": ["026 121 035", "026 121 005 Q"],
+    "kind": "pump"
   }
 ]

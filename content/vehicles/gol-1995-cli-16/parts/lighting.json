@@ -1,0 +1,112 @@
+[
+  {
+    "id": "part.lighting.headlights",
+    "systemId": "lighting",
+    "assemblyId": "asm.lighting.external",
+    "name": "Faróis dianteiros",
+    "slug": "farois-dianteiros",
+    "aliases": ["faróis", "farol", "headlights"],
+    "function": "Iluminam a pista à frente do veículo em baixa e alta luminosidade.",
+    "location": "Frente do carro, integrados à grade dianteira.",
+    "serviceNotes": [
+      "O Gol G2 2 portas usa faróis retangulares integrados à grade preta (referências do veículo).",
+      "Verifique lâmpada, fusível e conector antes de trocar o farol completo.",
+      "Alinhamento do facho e tipo/tensão de lâmpada: conferir no manual da unidade."
+    ],
+    "tools": ["chave de fenda", "pano limpo"],
+    "warnings": ["Não toque na ampola de vidro com os dedos; a gordura reduz a vida útil."],
+    "difficulty": 2,
+    "sources": [
+      "manual-proprietario-gol-1995",
+      "manual-reparacion-gol-g2",
+      "manual-haynes-golf-jetta-mk2"
+    ],
+    "review": {
+      "status": "reviewed",
+      "notes": "Conferido contra fontes em 18/12/2026; conferência física pendente."
+    },
+    "confidence": "medium",
+    "tags": ["iluminação", "faróis", "dianteira"],
+    "kind": "electrical"
+  },
+  {
+    "id": "part.lighting.taillights",
+    "systemId": "lighting",
+    "assemblyId": "asm.lighting.external",
+    "name": "Lanternas traseiras",
+    "slug": "lanternas-traseiras",
+    "aliases": ["lanternas", "lanterna traseira", "taillights"],
+    "function": "Sinalizam presença, freio e ré na traseira do veículo.",
+    "location": "Laterais da traseira, ao lado da tampa do porta-malas.",
+    "serviceNotes": [
+      "Lanternas verticais com seção inferior âmbar nas referências visuais do Gol G2.",
+      "Se a luz de freio ou seta falhar, verifique lâmpada, soquete, terra e fusível.",
+      "Tipo de lâmpada não consolidado nas fontes: conferir na peça/manual."
+    ],
+    "tools": ["chave de fenda", "pano limpo"],
+    "warnings": ["Não force o soquete plástico ressecado ao trocar a lâmpada."],
+    "difficulty": 2,
+    "sources": [
+      "manual-proprietario-gol-1995",
+      "manual-reparacion-gol-g2",
+      "manual-haynes-golf-jetta-mk2"
+    ],
+    "review": {
+      "status": "reviewed",
+      "notes": "Conferido contra fontes em 18/12/2026; conferência física pendente."
+    },
+    "confidence": "medium",
+    "tags": ["iluminação", "lanternas", "traseira"],
+    "kind": "electrical"
+  },
+  {
+    "id": "part.lighting.license-plate-light",
+    "systemId": "lighting",
+    "assemblyId": "asm.lighting.external",
+    "name": "Luz da placa traseira",
+    "slug": "luz-da-placa",
+    "aliases": ["luz de placa", "lanterna de placa"],
+    "function": "Ilumina a placa traseira quando o farol está aceso.",
+    "location": "Tampa traseira/acima da placa.",
+    "serviceNotes": [
+      "Verifique lâmpada, soquete e vedação da tampa contra entrada de água.",
+      "Equipamento obrigatório de iluminação traseira; mantenha funcionando."
+    ],
+    "tools": ["chave de fenda"],
+    "warnings": ["Evite apertar demais os parafusos plásticos."],
+    "difficulty": 2,
+    "sources": ["manual-proprietario-gol-1995", "manual-reparacion-gol-g2"],
+    "review": {
+      "status": "reviewed",
+      "notes": "Conferido contra fontes em 18/12/2026; conferência física pendente."
+    },
+    "confidence": "low",
+    "tags": ["iluminação", "placa"],
+    "kind": "electrical"
+  },
+  {
+    "id": "part.lighting.brake-light-switch",
+    "systemId": "lighting",
+    "assemblyId": "asm.lighting.control",
+    "name": "Interruptor da luz de freio",
+    "slug": "interruptor-luz-de-freio",
+    "aliases": ["cinterruptor de pedaleira", "brake light switch"],
+    "function": "Aciona as luzes de freio quando o pedal é pressionado.",
+    "location": "Junto ao suporte do pedal de freio, sob o painel.",
+    "serviceNotes": [
+      "Se as luzes de freio não acendem ou ficam acesas, verifique o interruptor e a regulagem junto ao pedal.",
+      "Confira também lâmpadas, fusível e terra antes de trocar o interruptor."
+    ],
+    "tools": ["contorcionista", "chave de fenda", "multímetro"],
+    "warnings": ["Desligue a chave antes de mexer no interruptor."],
+    "difficulty": 2,
+    "sources": ["manual-reparacion-gol-g2", "manual-haynes-golf-jetta-mk2"],
+    "review": {
+      "status": "reviewed",
+      "notes": "Conferido contra fontes em 18/12/2026; conferência física pendente."
+    },
+    "confidence": "medium",
+    "tags": ["iluminação", "freio", "sensor"],
+    "kind": "sensor"
+  }
+]

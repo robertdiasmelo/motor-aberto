@@ -1,0 +1,68 @@
+{
+  "id": "instrumentation",
+  "vehicleId": "gol-1995-cli-16",
+  "name": "Painel e instrumentação",
+  "slug": "painel-e-instrumentacao",
+  "description": "Painel de mostradores, cabo do velocímetro e chave de ignição.",
+  "order": 13,
+  "assemblies": [
+    {
+      "id": "asm.instrumentation.system",
+      "name": "Painel e instrumentação",
+      "slug": "painel-e-instrumentacao",
+      "description": "Mostradores, velocímetro e comutador de ignição.",
+      "order": 1
+    },
+    {
+      "id": "asm.instrumentation.panel",
+      "name": "Mostradores e chave",
+      "slug": "mostradores-e-chave",
+      "description": "Painel de instrumentos e comandos no volante.",
+      "order": 1,
+      "parentId": "asm.instrumentation.system"
+    }
+  ],
+  "occurrences": [
+    {
+      "id": "occ.instrumentation.cluster",
+      "assemblyId": "asm.instrumentation.panel",
+      "partId": "part.instrumentation.cluster",
+      "quantity": 1
+    },
+    {
+      "id": "occ.instrumentation.speedometer-cable",
+      "assemblyId": "asm.instrumentation.panel",
+      "partId": "part.instrumentation.speedometer-cable",
+      "quantity": 1
+    },
+    {
+      "id": "occ.instrumentation.ignition-switch",
+      "assemblyId": "asm.instrumentation.panel",
+      "partId": "part.instrumentation.ignition-switch",
+      "quantity": 1
+    }
+  ],
+  "relations": [
+    {
+      "id": "rel.instrumentation.ignition-switch.fuse-box",
+      "type": "connectsElectrical",
+      "from": "occ.instrumentation.ignition-switch",
+      "to": ["occ.electrical.fuse-box"],
+      "description": "A chave de ignição alimenta os circuitos protegidos pela caixa de fusíveis."
+    },
+    {
+      "id": "rel.instrumentation.speedometer.gearbox",
+      "type": "matesWith",
+      "from": "occ.instrumentation.speedometer-cable",
+      "to": ["occ.transmission.gearbox"],
+      "description": "O cabo do velocímetro é acionado pela caixa de câmbio."
+    },
+    {
+      "id": "rel.instrumentation.cluster.speedometer",
+      "type": "connectsMechanical",
+      "from": "occ.instrumentation.speedometer-cable",
+      "to": ["occ.instrumentation.cluster"],
+      "description": "O cabo transmite a rotação da caixa ao velocímetro no painel."
+    }
+  ]
+}

@@ -28,6 +28,14 @@
       "slug": "para-choques-e-acabamento",
       "description": "Para-choques dianteiro e traseiro.",
       "order": 2
+    },
+    {
+      "id": "asm.body.floor",
+      "name": "Assoalho e plataforma",
+      "slug": "assoalho-e-plataforma",
+      "description": "Assoalho estampado, túnel e travessas.",
+      "order": 3,
+      "parentId": "asm.body.system"
     }
   ],
   "occurrences": [
@@ -42,6 +50,18 @@
       "assemblyId": "asm.body.trim",
       "partId": "part.body.bumpers",
       "quantity": 2
+    },
+    {
+      "id": "occ.body.floor-pan",
+      "assemblyId": "asm.body.floor",
+      "partId": "part.body.floor-pan",
+      "quantity": 1
+    },
+    {
+      "id": "occ.body.doors-hatch",
+      "assemblyId": "asm.body.shell",
+      "partId": "part.body.doors-hatch",
+      "quantity": 3
     }
   ],
   "relations": [
@@ -51,6 +71,20 @@
       "from": "occ.body.bumpers",
       "to": ["occ.body.shell"],
       "description": "Os para-choques são fixados às extremidades da carroceria."
+    },
+    {
+      "id": "rel.body.floor.shell",
+      "type": "matesWith",
+      "from": "occ.body.floor-pan",
+      "to": ["occ.body.shell"],
+      "description": "O assoalho estampado é soldado à carroceria formando o monobloco."
+    },
+    {
+      "id": "rel.body.doors.shell",
+      "type": "matesWith",
+      "from": "occ.body.doors-hatch",
+      "to": ["occ.body.shell"],
+      "description": "Portas e tampa traseira articulam-se na carroceria."
     }
   ]
 }

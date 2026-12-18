@@ -28,6 +28,22 @@
       "slug": "caixa-de-marchas",
       "description": "Câmbio manual de 5 marchas com tração dianteira.",
       "order": 2
+    },
+    {
+      "id": "asm.transmission.driveshafts",
+      "name": "Diferencial e semi-eixos",
+      "slug": "diferencial-e-semi-eixos",
+      "description": "Transmissão final para as rodas dianteiras.",
+      "order": 3,
+      "parentId": "asm.transmission.system"
+    },
+    {
+      "id": "asm.transmission.controls",
+      "name": "Comando de marchas",
+      "slug": "comando-de-marchas",
+      "description": "Alavanca e cabos de seleção.",
+      "order": 4,
+      "parentId": "asm.transmission.system"
     }
   ],
   "occurrences": [
@@ -47,6 +63,24 @@
       "id": "occ.transmission.gearbox",
       "assemblyId": "asm.transmission.gearbox",
       "partId": "part.transmission.gearbox",
+      "quantity": 1
+    },
+    {
+      "id": "occ.transmission.differential",
+      "assemblyId": "asm.transmission.driveshafts",
+      "partId": "part.transmission.differential",
+      "quantity": 1
+    },
+    {
+      "id": "occ.transmission.half-shafts",
+      "assemblyId": "asm.transmission.driveshafts",
+      "partId": "part.transmission.half-shafts",
+      "quantity": 2
+    },
+    {
+      "id": "occ.transmission.shift-linkage",
+      "assemblyId": "asm.transmission.controls",
+      "partId": "part.transmission.shift-linkage",
       "quantity": 1
     }
   ],
@@ -71,6 +105,27 @@
       "from": "occ.transmission.clutch-disc",
       "to": ["occ.transmission.gearbox"],
       "description": "O cubo estriado do disco transmite o torque ao eixo de entrada da caixa de 5 marchas."
+    },
+    {
+      "id": "rel.transmission.differential.half-shafts",
+      "type": "connectsMechanical",
+      "from": "occ.transmission.differential",
+      "to": ["occ.transmission.half-shafts"],
+      "description": "O diferencial transmite o torque aos dois semi-eixos dianteiros."
+    },
+    {
+      "id": "rel.transmission.half-shafts.wheels",
+      "type": "connectsMechanical",
+      "from": "occ.transmission.half-shafts",
+      "to": ["occ.wheels.rim"],
+      "description": "As juntas homocinéticas acionam os cubos das rodas dianteiras."
+    },
+    {
+      "id": "rel.transmission.shift-linkage.gearbox",
+      "type": "matesWith",
+      "from": "occ.transmission.shift-linkage",
+      "to": ["occ.transmission.gearbox"],
+      "description": "A alavanca e os cabos selecionam as marchas na caixa de câmbio."
     }
   ]
 }

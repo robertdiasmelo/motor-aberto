@@ -1,0 +1,91 @@
+[
+  {
+    "id": "part.instrumentation.cluster",
+    "systemId": "instrumentation",
+    "assemblyId": "asm.instrumentation.panel",
+    "name": "Painel de instrumentos (mostradores)",
+    "slug": "painel-de-instrumentos",
+    "aliases": ["painel", "mostradores", "instrument cluster"],
+    "function": "Mostra velocidade, rotação, temperatura, combustível e luzes de aviso ao motorista.",
+    "location": "À frente do motorista, embutido no painel.",
+    "serviceNotes": [
+      "Se vários mostradores/luzes falharem, confira fusíveis e conectores/terra do painel.",
+      "Luz de pressão de óleo, bateria e temperatura devem funcionar; não ignore avisos.",
+      "Esquema elétrico e tipo de iluminação: conferir no manual da unidade."
+    ],
+    "tools": ["chave de fenda", "multímetro"],
+    "warnings": ["Desconecte a bateria antes de remover o painel para evitar curto."],
+    "difficulty": 2,
+    "sources": [
+      "manual-proprietario-gol-1995",
+      "manual-reparacion-gol-g2",
+      "manual-haynes-golf-jetta-mk2"
+    ],
+    "review": {
+      "status": "reviewed",
+      "notes": "Conferido contra fontes em 18/12/2026; conferência física pendente."
+    },
+    "confidence": "medium",
+    "tags": ["painel", "instrumentos", "cabine"],
+    "kind": "electrical"
+  },
+  {
+    "id": "part.instrumentation.speedometer-cable",
+    "systemId": "instrumentation",
+    "assemblyId": "asm.instrumentation.panel",
+    "name": "Cabo do velocímetro",
+    "slug": "cabo-do-velocimetro",
+    "aliases": ["cabo do velocímetro", "speedometer cable"],
+    "function": "Transmite mecanicamente a rotação da caixa de câmbio ao velocímetro.",
+    "location": "Da caixa de câmbio até o painel de instrumentos.",
+    "serviceNotes": [
+      "Ruído ou oscilação do ponteiro podem indicar cabo seco/rompido ou engrenagem gasta.",
+      "Lubrifique/aprove apenas conforme especificação do manual; não dobre o cabo.",
+      "Aplicação do cabo mecânico depende do painel instalado: conferir na unidade."
+    ],
+    "tools": ["chave de fenda", "alicate"],
+    "warnings": ["Não solte o cabo na caixa sem apoiar o carro em local seguro."],
+    "difficulty": 2,
+    "sources": [
+      "manual-reparacion-gol-g2",
+      "manual-haynes-golf-jetta-mk2",
+      "manual-proprietario-gol-1995"
+    ],
+    "review": {
+      "status": "reviewed",
+      "notes": "Conferido contra fontes em 18/12/2026; conferência física pendente."
+    },
+    "confidence": "low",
+    "tags": ["painel", "velocímetro", "câmbio"],
+    "kind": "other"
+  },
+  {
+    "id": "part.instrumentation.ignition-switch",
+    "systemId": "instrumentation",
+    "assemblyId": "asm.instrumentation.panel",
+    "name": "Chave de ignição e miolo",
+    "slug": "chave-de-ignicao",
+    "aliases": ["chave de ignição", "miolo", "comutador de ignição"],
+    "function": "Liga/desliga a alimentação elétrica e aciona o motor de partida pela chave.",
+    "location": "Coluna de direção, à direita do volante (conferir na unidade).",
+    "serviceNotes": [
+      "Se o carro não liga ou a chave não retorna, verifique contatos do miolo/comutador e fusíveis.",
+      "Chave travada no contato pode descarregar a bateria e queimar a bobina/ignição."
+    ],
+    "tools": ["chave de fenda", "multímetro"],
+    "warnings": ["Desconecte a bateria antes de remover o comutador."],
+    "difficulty": 2,
+    "sources": [
+      "manual-reparacion-gol-g2",
+      "manual-proprietario-gol-1995",
+      "manual-haynes-golf-jetta-mk2"
+    ],
+    "review": {
+      "status": "reviewed",
+      "notes": "Conferido contra fontes em 18/12/2026; conferência física pendente."
+    },
+    "confidence": "medium",
+    "tags": ["elétrica", "ignição", "cabine"],
+    "kind": "electrical"
+  }
+]

@@ -15,71 +15,113 @@
 
 **Revisor:** (nome/registro) **Data:** dd/mm/aaaa **Evidências:** (links/arquivos)
 
-## 2. Peças (59 do catálogo)
+## 2. Peças (103 do catálogo)
 
-Para cada peça marcar: **OEM** confere com catálogo/peça física; **Local** confere na unidade; **Função** descrita corretamente; **Evidência** registrada (foto sem identificadores, medição ou diagrama autoral).
-
-| #   | Peça (`partId`)                                                                                                            | OEM | Local | Função | Evidência | Revisor / data |
-| --- | -------------------------------------------------------------------------------------------------------------------------- | --- | ----- | ------ | --------- | -------------- |
-| 1   | Bloco do motor (`part.engine.block`) — OEM ref.: 027 103 011 12                                                            | [ ] | [ ]   | [ ]    | [ ]       |                |
-| 2   | Cárter (`part.engine.crankcase`) — OEM ref.: 048 103 601 1                                                                 | [ ] | [ ]   | [ ]    | [ ]       |                |
-| 3   | Bujão do cárter (`part.engine.crankcase-plug`) — OEM ref.: N 908 560 01                                                    | [ ] | [ ]   | [ ]    | [ ]       |                |
-| 4   | Junta do cárter (`part.engine.crankcase-gasket`) — OEM ref.: 026 103 609 2, 041 103 609                                    | [ ] | [ ]   | [ ]    | [ ]       |                |
-| 5   | Cabeçote (`part.engine.cylinder-head`) — OEM ref.: 026 103 351 10                                                          | [ ] | [ ]   | [ ]    | [ ]       |                |
-| 6   | Junta do cabeçote (`part.engine.head-gasket`) — OEM ref.: 050 103 383 A, 026 103 383 3                                     | [ ] | [ ]   | [ ]    | [ ]       |                |
-| 7   | Parafusos do cabeçote (`part.engine.head-bolts`) — OEM ref.: 049 103 385 A, 049 103 385 3                                  | [ ] | [ ]   | [ ]    | [ ]       |                |
-| 8   | Tampa de válvulas (`part.engine.valve-cover`) — OEM ref.: 026 103 469 26                                                   | [ ] | [ ]   | [ ]    | [ ]       |                |
-| 9   | Junta da tampa de válvulas (`part.engine.valve-cover-gasket`) — OEM ref.: 026 103 483 1, 026 103 483 2                     | [ ] | [ ]   | [ ]    | [ ]       |                |
-| 10  | Comando de válvulas (`part.engine.camshaft`) — OEM ref.: 026 109 101 12                                                    | [ ] | [ ]   | [ ]    | [ ]       |                |
-| 11  | Válvulas (`part.engine.valves`) — OEM ref.: 035 109 601 G, 026 109 611 A                                                   | [ ] | [ ]   | [ ]    | [ ]       |                |
-| 12  | Correia dentada (`part.engine.timing-belt`) — OEM ref.: 026 109 119 C, 056 109 119 A                                       | [ ] | [ ]   | [ ]    | [ ]       |                |
-| 13  | Tensor da correia dentada (`part.engine.timing-tensioner`) — OEM ref.: 026 109 243 E                                       | [ ] | [ ]   | [ ]    | [ ]       |                |
-| 14  | Virabrequim (`part.engine.crankshaft`) — OEM ref.: 026 105 101 3                                                           | [ ] | [ ]   | [ ]    | [ ]       |                |
-| 15  | Pistão (`part.engine.piston`) — OEM ref.: 026 107 103 12                                                                   | [ ] | [ ]   | [ ]    | [ ]       |                |
-| 16  | Biela (`part.engine.connecting-rod`) — OEM ref.: 026 105 401 B                                                             | [ ] | [ ]   | [ ]    | [ ]       |                |
-| 17  | Bomba de óleo (`part.engine.oil-pump`) — OEM ref.: 026 115 105 A                                                           | [ ] | [ ]   | [ ]    | [ ]       |                |
-| 18  | Filtro de óleo (`part.engine.oil-filter`) — OEM ref.: 026 115 561 3                                                        | [ ] | [ ]   | [ ]    | [ ]       |                |
-| 19  | Vareta de óleo (`part.engine.dipstick`) — OEM ref.: 026 115 611 4                                                          | [ ] | [ ]   | [ ]    | [ ]       |                |
-| 20  | Bomba d'água (`part.engine.water-pump`) — OEM ref.: 026 121 035, 026 121 005 Q                                             | [ ] | [ ]   | [ ]    | [ ]       |                |
-| 21  | Coletor de admissão (`part.engine.intake-manifold`) — OEM ref.: 026 129 711 16                                             | [ ] | [ ]   | [ ]    | [ ]       |                |
-| 22  | Corpo de borboleta (monoponto) (`part.engine.throttle-body`) — OEM ref.: 026 133 063 43, 026 198 065 2, 026 133 065 5      | [ ] | [ ]   | [ ]    | [ ]       |                |
-| 23  | Coletor de escape (`part.engine.exhaust-manifold`) — OEM ref.: 026 129 587 13, 026 129 587 16                              | [ ] | [ ]   | [ ]    | [ ]       |                |
-| 24  | Coxim do motor (`part.engine.engine-mount`) — OEM ref.: 377 199 381 E, 377 199 382 E                                       | [ ] | [ ]   | [ ]    | [ ]       |                |
-| 25  | Volante do motor (`part.engine.flywheel`) — OEM ref.: 026 105 269 E                                                        | [ ] | [ ]   | [ ]    | [ ]       |                |
-| 26  | Radiador (`part.cooling.radiator`) — sem OEM no catálogo; conferir no veículo                                              | [ ] | [ ]   | [ ]    | [ ]       |                |
-| 27  | Eletroventilador (`part.cooling.radiator-fan`) — conferir interruptor térmico                                              | [ ] | [ ]   | [ ]    | [ ]       |                |
-| 28  | Termostato (`part.cooling.thermostat`) — OEM ref.: 056 121 113 D, anel 026 121 119                                         | [ ] | [ ]   | [ ]    | [ ]       |                |
-| 29  | Mangueiras do radiador (`part.cooling.radiator-hoses`) — sem OEM; conferir estado                                          | [ ] | [ ]   | [ ]    | [ ]       |                |
-| 30  | Reservatório de expansão (`part.cooling.coolant-reservoir`) — sem OEM; conferir nível                                      | [ ] | [ ]   | [ ]    | [ ]       |                |
-| 31  | Central EEC-IV (`part.ignition.control-unit`) — OEM ref.: 377 906 021 BE, relé 325 911 261 4                               | [ ] | [ ]   | [ ]    | [ ]       |                |
-| 32  | Distribuidor eletrônico (`part.ignition.distributor`) — OEM ref.: 026 905 215 32, tampa 026 905 207 2, rotor 026 905 225 1 | [ ] | [ ]   | [ ]    | [ ]       |                |
-| 33  | Bobina de ignição (`part.ignition.coil`) — OEM ref.: 547 905 105 B                                                         | [ ] | [ ]   | [ ]    | [ ]       |                |
-| 34  | Velas de ignição (`part.ignition.spark-plug`) — OEM ref.: 026 905 999 18 (x4), torque 25 Nm                                | [ ] | [ ]   | [ ]    | [ ]       |                |
-| 35  | Cabos de vela (`part.ignition.spark-plug-wires`) — OEM ref.: 027 905 431 4 / 433 4 / 435 4 / 437 4                         | [ ] | [ ]   | [ ]    | [ ]       |                |
-| 36  | Sonda lambda (`part.ignition.lambda-sensor`) — OEM ref.: 026 906 265 4                                                     | [ ] | [ ]   | [ ]    | [ ]       |                |
-| 37  | Bomba de combustível (`part.fuel-exhaust.fuel-pump`) — OEM ref.: 377 919 051 AD                                            | [ ] | [ ]   | [ ]    | [ ]       |                |
-| 38  | Filtro de combustível (`part.fuel-exhaust.fuel-filter`) — OEM ref.: 325 133 511 1                                          | [ ] | [ ]   | [ ]    | [ ]       |                |
-| 39  | Tanque de combustível (`part.fuel-exhaust.tank`) — capacidade 51 L (fichas) / 47 L (manual argentino)                      | [ ] | [ ]   | [ ]    | [ ]       |                |
-| 40  | Canister (`part.fuel-exhaust.canister`) — OEM ref.: 377 201 801                                                            | [ ] | [ ]   | [ ]    | [ ]       |                |
-| 41  | Catalisador (`part.fuel-exhaust.catalyst`) — OEM ref.: 547 131 701; conferir presença na unidade                           | [ ] | [ ]   | [ ]    | [ ]       |                |
-| 42  | Disco de embreagem (`part.transmission.clutch-disc`) — OEM ref.: 029 141 031 13 (LUK) / 029 141 031 9 (SACHS)              | [ ] | [ ]   | [ ]    | [ ]       |                |
-| 43  | Platô de embreagem (`part.transmission.clutch-pressure-plate`) — OEM ref.: 029 141 117 3 / 029 141 117 7                   | [ ] | [ ]   | [ ]    | [ ]       |                |
-| 44  | Caixa de câmbio 5 marchas (`part.transmission.gearbox`) — óleo 2,0 L SAE 80/80W-90 API GL-5                                | [ ] | [ ]   | [ ]    | [ ]       |                |
-| 45  | Pneu 175/70 R13 (`part.wheels.tire`) — medida 175 mm, aro 330,2 mm, diâmetro 575,2 mm                                      | [ ] | [ ]   | [ ]    | [ ]       |                |
-| 46  | Roda de aço 13" (`part.wheels.rim`) — furação 4×100, cubo 57,1 mm, rosca M12×1,5, ET38                                     | [ ] | [ ]   | [ ]    | [ ]       |                |
-| 47  | Porcas de roda (`part.wheels.wheel-nut`) — 4 por roda, 16 no total                                                         | [ ] | [ ]   | [ ]    | [ ]       |                |
-| 48  | Amortecedor dianteiro McPherson (`part.suspension.front-strut`) — conferir torque/medida no manual                         | [ ] | [ ]   | [ ]    | [ ]       |                |
-| 49  | Mola helicoidal dianteira (`part.suspension.front-spring`) — medida/taxa a conferir                                        | [ ] | [ ]   | [ ]    | [ ]       |                |
-| 50  | Eixo de torção traseiro (`part.suspension.rear-beam`) — estrutura e buchas                                                 | [ ] | [ ]   | [ ]    | [ ]       |                |
-| 51  | Amortecedor traseiro (`part.suspension.rear-shock`) — conferir vazamento/fixação                                           | [ ] | [ ]   | [ ]    | [ ]       |                |
-| 52  | Disco de freio dianteiro (`part.brakes.front-disc`) — disco sólido; espessura mínima a conferir                            | [ ] | [ ]   | [ ]    | [ ]       |                |
-| 53  | Pastilha de freio dianteira (`part.brakes.front-pad`) — espessura mínima a conferir                                        | [ ] | [ ]   | [ ]    | [ ]       |                |
-| 54  | Tambor de freio traseiro (`part.brakes.rear-drum`) — diâmetro máximo a conferir                                            | [ ] | [ ]   | [ ]    | [ ]       |                |
-| 55  | Lona de freio traseira (`part.brakes.rear-shoe`) — espessura mínima a conferir                                             | [ ] | [ ]   | [ ]    | [ ]       |                |
-| 56  | Carroceria hatch 2 portas (`part.body.shell`) — dimensões 3.807 × 1.647 × 1.411 mm                                         | [ ] | [ ]   | [ ]    | [ ]       |                |
-| 57  | Para-choques dianteiro/traseiro (`part.body.bumpers`) — fixadores a conferir                                               | [ ] | [ ]   | [ ]    | [ ]       |                |
-| 58  | Interruptor de pressão de óleo (`part.lubrication.oil-pressure-switch`) — pressão mínima 2,0 bar                           | [ ] | [ ]   | [ ]    | [ ]       |                |
-| 59  | Alternador (`part.ignition.alternator`) — OEM ref.: 026 903 015 45 / 048 903 017                                           | [ ] | [ ]   | [ ]    | [ ]       |                |
+| #   | Peça (`partId`) — sistema — OEM                                                                                                                           | OEM | Local | Função | Evidência | Revisor / data |
+| --- | --------------------------------------------------------------------------------------------------------------------------------------------------------- | --- | ----- | ------ | --------- | -------------- |
+| 1   | Bloco do motor (`part.engine.block`) — Motor AP-1600 — OEM ref.: 027 103 011 12                                                                           | [ ] | [ ]   | [ ]    | [ ]       |                |
+| 2   | Comando de válvulas (`part.engine.camshaft`) — Motor AP-1600 — OEM ref.: 026 109 101 12                                                                   | [ ] | [ ]   | [ ]    | [ ]       |                |
+| 3   | Biela (`part.engine.connecting-rod`) — Motor AP-1600 — OEM ref.: 026 105 401 B                                                                            | [ ] | [ ]   | [ ]    | [ ]       |                |
+| 4   | Virabrequim (`part.engine.crankshaft`) — Motor AP-1600 — OEM ref.: 026 105 101 3                                                                          | [ ] | [ ]   | [ ]    | [ ]       |                |
+| 5   | Cabeçote (`part.engine.cylinder-head`) — Motor AP-1600 — OEM ref.: 026 103 351 10                                                                         | [ ] | [ ]   | [ ]    | [ ]       |                |
+| 6   | Coxim do motor (`part.engine.engine-mount`) — Motor AP-1600 — OEM ref.: 377 199 381 E, 377 199 382 E                                                      | [ ] | [ ]   | [ ]    | [ ]       |                |
+| 7   | Coletor de escape (`part.engine.exhaust-manifold`) — Motor AP-1600 — OEM ref.: 026 129 587 13, 026 129 587 16                                             | [ ] | [ ]   | [ ]    | [ ]       |                |
+| 8   | Volante do motor (`part.engine.flywheel`) — Motor AP-1600 — OEM ref.: 026 105 269 E                                                                       | [ ] | [ ]   | [ ]    | [ ]       |                |
+| 9   | Parafusos do cabeçote (`part.engine.head-bolts`) — Motor AP-1600 — OEM ref.: 049 103 385 A, 049 103 385 3                                                 | [ ] | [ ]   | [ ]    | [ ]       |                |
+| 10  | Junta do cabeçote (`part.engine.head-gasket`) — Motor AP-1600 — OEM ref.: 050 103 383 A, 026 103 383 3                                                    | [ ] | [ ]   | [ ]    | [ ]       |                |
+| 11  | Coletor de admissão (`part.engine.intake-manifold`) — Motor AP-1600 — OEM ref.: 026 129 711 16                                                            | [ ] | [ ]   | [ ]    | [ ]       |                |
+| 12  | Pistão (`part.engine.piston`) — Motor AP-1600 — OEM ref.: 026 107 103 12                                                                                  | [ ] | [ ]   | [ ]    | [ ]       |                |
+| 13  | Corpo de borboleta (monoponto) (`part.engine.throttle-body`) — Motor AP-1600 — OEM ref.: 026 133 063 43, 026 198 065 2, 026 133 065 5                     | [ ] | [ ]   | [ ]    | [ ]       |                |
+| 14  | Correia dentada (`part.engine.timing-belt`) — Motor AP-1600 — OEM ref.: 026 109 119 C, 056 109 119 A                                                      | [ ] | [ ]   | [ ]    | [ ]       |                |
+| 15  | Tensor da correia dentada (`part.engine.timing-tensioner`) — Motor AP-1600 — OEM ref.: 026 109 243 E                                                      | [ ] | [ ]   | [ ]    | [ ]       |                |
+| 16  | Tampa de válvulas (`part.engine.valve-cover`) — Motor AP-1600 — OEM ref.: 026 103 469 26                                                                  | [ ] | [ ]   | [ ]    | [ ]       |                |
+| 17  | Junta da tampa de válvulas (`part.engine.valve-cover-gasket`) — Motor AP-1600 — OEM ref.: 026 103 483 1, 026 103 483 2                                    | [ ] | [ ]   | [ ]    | [ ]       |                |
+| 18  | Válvulas (`part.engine.valves`) — Motor AP-1600 — OEM ref.: 035 109 601 G, 026 109 611 A                                                                  | [ ] | [ ]   | [ ]    | [ ]       |                |
+| 19  | Reservatório de expansão (`part.cooling.coolant-reservoir`) — Arrefecimento — OEM ref.: sem OEM consolidado; conferir                                     | [ ] | [ ]   | [ ]    | [ ]       |                |
+| 20  | Radiador (`part.cooling.radiator`) — Arrefecimento — OEM ref.: sem OEM consolidado; conferir                                                              | [ ] | [ ]   | [ ]    | [ ]       |                |
+| 21  | Eletroventilador do radiador (`part.cooling.radiator-fan`) — Arrefecimento — OEM ref.: sem OEM consolidado; conferir                                      | [ ] | [ ]   | [ ]    | [ ]       |                |
+| 22  | Mangueiras do radiador (`part.cooling.radiator-hoses`) — Arrefecimento — OEM ref.: sem OEM consolidado; conferir                                          | [ ] | [ ]   | [ ]    | [ ]       |                |
+| 23  | Termostato (`part.cooling.thermostat`) — Arrefecimento — OEM ref.: 056 121 113 D                                                                          | [ ] | [ ]   | [ ]    | [ ]       |                |
+| 24  | Bomba d'água (`part.engine.water-pump`) — Arrefecimento — OEM ref.: 026 121 035, 026 121 005 Q                                                            | [ ] | [ ]   | [ ]    | [ ]       |                |
+| 25  | Bobina de ignição (`part.ignition.coil`) — Ignição e injeção CFI — OEM ref.: 547 905 105 B                                                                | [ ] | [ ]   | [ ]    | [ ]       |                |
+| 26  | Central EEC-IV (injeção e ignição) (`part.ignition.control-unit`) — Ignição e injeção CFI — OEM ref.: 377 906 021 BE, 325 911 261 4                       | [ ] | [ ]   | [ ]    | [ ]       |                |
+| 27  | Distribuidor eletrônico (`part.ignition.distributor`) — Ignição e injeção CFI — OEM ref.: 026 905 215 32, 026 905 207 2, 026 905 225 1                    | [ ] | [ ]   | [ ]    | [ ]       |                |
+| 28  | Relé EEC-IV CFI (`part.ignition.eec-relay`) — Ignição e injeção CFI — OEM ref.: 325 911 261 4                                                             | [ ] | [ ]   | [ ]    | [ ]       |                |
+| 29  | Sonda lambda (`part.ignition.lambda-sensor`) — Ignição e injeção CFI — OEM ref.: 026 906 265 4                                                            | [ ] | [ ]   | [ ]    | [ ]       |                |
+| 30  | Sensor de pressão da admissão (MAP) (`part.ignition.map-sensor`) — Ignição e injeção CFI — OEM ref.: 325 906 311 4                                        | [ ] | [ ]   | [ ]    | [ ]       |                |
+| 31  | Velas de ignição (`part.ignition.spark-plug`) — Ignição e injeção CFI — OEM ref.: 026 905 999 18                                                          | [ ] | [ ]   | [ ]    | [ ]       |                |
+| 32  | Cabos de vela (`part.ignition.spark-plug-wires`) — Ignição e injeção CFI — OEM ref.: 027 905 431 4, 027 905 433 4, 027 905 435 4, 027 905 437 4           | [ ] | [ ]   | [ ]    | [ ]       |                |
+| 33  | Reservatório de carvão ativado (canister) (`part.fuel-exhaust.canister`) — Alimentação e escape — OEM ref.: 377 201 801                                   | [ ] | [ ]   | [ ]    | [ ]       |                |
+| 34  | Catalisador (`part.fuel-exhaust.catalyst`) — Alimentação e escape — OEM ref.: 547 131 701                                                                 | [ ] | [ ]   | [ ]    | [ ]       |                |
+| 35  | Filtro de combustível (`part.fuel-exhaust.fuel-filter`) — Alimentação e escape — OEM ref.: 325 133 511 1                                                  | [ ] | [ ]   | [ ]    | [ ]       |                |
+| 36  | Linhas de combustível (`part.fuel-exhaust.fuel-lines`) — Alimentação e escape — OEM ref.: sem OEM consolidado; conferir                                   | [ ] | [ ]   | [ ]    | [ ]       |                |
+| 37  | Bomba de combustível (`part.fuel-exhaust.fuel-pump`) — Alimentação e escape — OEM ref.: 377 919 051 AD                                                    | [ ] | [ ]   | [ ]    | [ ]       |                |
+| 38  | Tanque de combustível (`part.fuel-exhaust.tank`) — Alimentação e escape — OEM ref.: sem OEM consolidado; conferir                                         | [ ] | [ ]   | [ ]    | [ ]       |                |
+| 39  | Disco de embreagem (`part.transmission.clutch-disc`) — Transmissão e embreagem — OEM ref.: 029 141 031 13, 029 141 031 9                                  | [ ] | [ ]   | [ ]    | [ ]       |                |
+| 40  | Platô de embreagem (`part.transmission.clutch-pressure-plate`) — Transmissão e embreagem — OEM ref.: 029 141 117 3, 029 141 117 7                         | [ ] | [ ]   | [ ]    | [ ]       |                |
+| 41  | Diferencial (`part.transmission.differential`) — Transmissão e embreagem — OEM ref.: sem OEM consolidado; conferir                                        | [ ] | [ ]   | [ ]    | [ ]       |                |
+| 42  | Caixa de câmbio manual de 5 marchas (`part.transmission.gearbox`) — Transmissão e embreagem — OEM ref.: sem OEM consolidado; conferir                     | [ ] | [ ]   | [ ]    | [ ]       |                |
+| 43  | Semi-eixos com juntas homocinéticas (`part.transmission.half-shafts`) — Transmissão e embreagem — OEM ref.: sem OEM consolidado; conferir                 | [ ] | [ ]   | [ ]    | [ ]       |                |
+| 44  | Alavanca e cabos de seleção de marchas (`part.transmission.shift-linkage`) — Transmissão e embreagem — OEM ref.: sem OEM consolidado; conferir            | [ ] | [ ]   | [ ]    | [ ]       |                |
+| 45  | Roda de aço 13'' (4×100) (`part.wheels.rim`) — Rodas e pneus — OEM ref.: sem OEM consolidado; conferir                                                    | [ ] | [ ]   | [ ]    | [ ]       |                |
+| 46  | Pneu 175/70 R13 (`part.wheels.tire`) — Rodas e pneus — OEM ref.: sem OEM consolidado; conferir                                                            | [ ] | [ ]   | [ ]    | [ ]       |                |
+| 47  | Porcas de roda (`part.wheels.wheel-nut`) — Rodas e pneus — OEM ref.: sem OEM consolidado; conferir                                                        | [ ] | [ ]   | [ ]    | [ ]       |                |
+| 48  | Bandeja de suspensão dianteira (`part.suspension.front-control-arm`) — Suspensão e direção — OEM ref.: sem OEM consolidado; conferir                      | [ ] | [ ]   | [ ]    | [ ]       |                |
+| 49  | Mola helicoidal dianteira (`part.suspension.front-spring`) — Suspensão e direção — OEM ref.: sem OEM consolidado; conferir                                | [ ] | [ ]   | [ ]    | [ ]       |                |
+| 50  | Amortecedor dianteiro (McPherson) (`part.suspension.front-strut`) — Suspensão e direção — OEM ref.: sem OEM consolidado; conferir                         | [ ] | [ ]   | [ ]    | [ ]       |                |
+| 51  | Eixo de torção traseiro (`part.suspension.rear-beam`) — Suspensão e direção — OEM ref.: sem OEM consolidado; conferir                                     | [ ] | [ ]   | [ ]    | [ ]       |                |
+| 52  | Amortecedor traseiro (`part.suspension.rear-shock`) — Suspensão e direção — OEM ref.: sem OEM consolidado; conferir                                       | [ ] | [ ]   | [ ]    | [ ]       |                |
+| 53  | Coluna de direção (`part.suspension.steering-column`) — Suspensão e direção — OEM ref.: sem OEM consolidado; conferir                                     | [ ] | [ ]   | [ ]    | [ ]       |                |
+| 54  | Caixa de direção (`part.suspension.steering-rack`) — Suspensão e direção — OEM ref.: sem OEM consolidado; conferir                                        | [ ] | [ ]   | [ ]    | [ ]       |                |
+| 55  | Terminais de direção (`part.suspension.tie-rod-ends`) — Suspensão e direção — OEM ref.: sem OEM consolidado; conferir                                     | [ ] | [ ]   | [ ]    | [ ]       |                |
+| 56  | Servo de freio (`part.brakes.brake-booster`) — Freios — OEM ref.: sem OEM consolidado; conferir                                                           | [ ] | [ ]   | [ ]    | [ ]       |                |
+| 57  | Linhas e mangueiras de freio (`part.brakes.brake-lines`) — Freios — OEM ref.: sem OEM consolidado; conferir                                               | [ ] | [ ]   | [ ]    | [ ]       |                |
+| 58  | Disco de freio dianteiro (`part.brakes.front-disc`) — Freios — OEM ref.: sem OEM consolidado; conferir                                                    | [ ] | [ ]   | [ ]    | [ ]       |                |
+| 59  | Pastilha de freio dianteira (`part.brakes.front-pad`) — Freios — OEM ref.: sem OEM consolidado; conferir                                                  | [ ] | [ ]   | [ ]    | [ ]       |                |
+| 60  | Cilindro mestre de freios (`part.brakes.master-cylinder`) — Freios — OEM ref.: sem OEM consolidado; conferir                                              | [ ] | [ ]   | [ ]    | [ ]       |                |
+| 61  | Tambor de freio traseiro (`part.brakes.rear-drum`) — Freios — OEM ref.: sem OEM consolidado; conferir                                                     | [ ] | [ ]   | [ ]    | [ ]       |                |
+| 62  | Lona de freio traseira (`part.brakes.rear-shoe`) — Freios — OEM ref.: sem OEM consolidado; conferir                                                       | [ ] | [ ]   | [ ]    | [ ]       |                |
+| 63  | Cilindro de roda traseiro (`part.brakes.rear-wheel-cylinder`) — Freios — OEM ref.: sem OEM consolidado; conferir                                          | [ ] | [ ]   | [ ]    | [ ]       |                |
+| 64  | Para-choques dianteiro e traseiro (`part.body.bumpers`) — Carroceria e chassi — OEM ref.: sem OEM consolidado; conferir                                   | [ ] | [ ]   | [ ]    | [ ]       |                |
+| 65  | Portas e tampa traseira (hatch) (`part.body.doors-hatch`) — Carroceria e chassi — OEM ref.: sem OEM consolidado; conferir                                 | [ ] | [ ]   | [ ]    | [ ]       |                |
+| 66  | Assoalho estampado e túnel central (`part.body.floor-pan`) — Carroceria e chassi — OEM ref.: sem OEM consolidado; conferir                                | [ ] | [ ]   | [ ]    | [ ]       |                |
+| 67  | Carroceria hatch 2 portas (`part.body.shell`) — Carroceria e chassi — OEM ref.: sem OEM consolidado; conferir                                             | [ ] | [ ]   | [ ]    | [ ]       |                |
+| 68  | Cárter (`part.engine.crankcase`) — Lubrificação — OEM ref.: 048 103 601 1                                                                                 | [ ] | [ ]   | [ ]    | [ ]       |                |
+| 69  | Junta do cárter (`part.engine.crankcase-gasket`) — Lubrificação — OEM ref.: 026 103 609 2, 041 103 609                                                    | [ ] | [ ]   | [ ]    | [ ]       |                |
+| 70  | Bujão do cárter (`part.engine.crankcase-plug`) — Lubrificação — OEM ref.: N 908 560 01                                                                    | [ ] | [ ]   | [ ]    | [ ]       |                |
+| 71  | Vareta de óleo (`part.engine.dipstick`) — Lubrificação — OEM ref.: 026 115 611 4                                                                          | [ ] | [ ]   | [ ]    | [ ]       |                |
+| 72  | Filtro de óleo (`part.engine.oil-filter`) — Lubrificação — OEM ref.: 026 115 561 3                                                                        | [ ] | [ ]   | [ ]    | [ ]       |                |
+| 73  | Bomba de óleo (`part.engine.oil-pump`) — Lubrificação — OEM ref.: 026 115 105 A                                                                           | [ ] | [ ]   | [ ]    | [ ]       |                |
+| 74  | Interruptor de pressão de óleo (`part.lubrication.oil-pressure-switch`) — Lubrificação — OEM ref.: sem OEM consolidado; conferir                          | [ ] | [ ]   | [ ]    | [ ]       |                |
+| 75  | Bateria (`part.electrical.battery`) — Elétrica, partida e carga — OEM ref.: sem OEM consolidado; conferir                                                 | [ ] | [ ]   | [ ]    | [ ]       |                |
+| 76  | Caixa de fusíveis e relés (`part.electrical.fuse-box`) — Elétrica, partida e carga — OEM ref.: sem OEM consolidado; conferir                              | [ ] | [ ]   | [ ]    | [ ]       |                |
+| 77  | Cabos de alimentação e terra (`part.electrical.ground-cables`) — Elétrica, partida e carga — OEM ref.: sem OEM consolidado; conferir                      | [ ] | [ ]   | [ ]    | [ ]       |                |
+| 78  | Motor de partida (`part.electrical.starter-motor`) — Elétrica, partida e carga — OEM ref.: sem OEM consolidado; conferir                                  | [ ] | [ ]   | [ ]    | [ ]       |                |
+| 79  | Alternador (`part.ignition.alternator`) — Elétrica, partida e carga — OEM ref.: 026 903 015 45, 048 903 017                                               | [ ] | [ ]   | [ ]    | [ ]       |                |
+| 80  | Interruptor da luz de freio (`part.lighting.brake-light-switch`) — Iluminação e sinalização — OEM ref.: sem OEM consolidado; conferir                     | [ ] | [ ]   | [ ]    | [ ]       |                |
+| 81  | Faróis dianteiros (`part.lighting.headlights`) — Iluminação e sinalização — OEM ref.: sem OEM consolidado; conferir                                       | [ ] | [ ]   | [ ]    | [ ]       |                |
+| 82  | Luz da placa traseira (`part.lighting.license-plate-light`) — Iluminação e sinalização — OEM ref.: sem OEM consolidado; conferir                          | [ ] | [ ]   | [ ]    | [ ]       |                |
+| 83  | Lanternas traseiras (`part.lighting.taillights`) — Iluminação e sinalização — OEM ref.: sem OEM consolidado; conferir                                     | [ ] | [ ]   | [ ]    | [ ]       |                |
+| 84  | Painel de instrumentos (mostradores) (`part.instrumentation.cluster`) — Painel e instrumentação — OEM ref.: sem OEM consolidado; conferir                 | [ ] | [ ]   | [ ]    | [ ]       |                |
+| 85  | Chave de ignição e miolo (`part.instrumentation.ignition-switch`) — Painel e instrumentação — OEM ref.: sem OEM consolidado; conferir                     | [ ] | [ ]   | [ ]    | [ ]       |                |
+| 86  | Cabo do velocímetro (`part.instrumentation.speedometer-cable`) — Painel e instrumentação — OEM ref.: sem OEM consolidado; conferir                        | [ ] | [ ]   | [ ]    | [ ]       |                |
+| 87  | Ventoinha (soprador) do ar da cabine (`part.hvac.blower-motor`) — Ventilação e aquecimento — OEM ref.: sem OEM consolidado; conferir                      | [ ] | [ ]   | [ ]    | [ ]       |                |
+| 88  | Comandos de ventilação e aquecimento (`part.hvac.controls`) — Ventilação e aquecimento — OEM ref.: sem OEM consolidado; conferir                          | [ ] | [ ]   | [ ]    | [ ]       |                |
+| 89  | Núcleo do aquecedor (`part.hvac.heater-core`) — Ventilação e aquecimento — OEM ref.: sem OEM consolidado; conferir                                        | [ ] | [ ]   | [ ]    | [ ]       |                |
+| 90  | Bomba do lavador de para-brisa (`part.wipers.washer-pump`) — Limpadores e lavador — OEM ref.: sem OEM consolidado; conferir                               | [ ] | [ ]   | [ ]    | [ ]       |                |
+| 91  | Reservatório do lavador (`part.wipers.washer-reservoir`) — Limpadores e lavador — OEM ref.: sem OEM consolidado; conferir                                 | [ ] | [ ]   | [ ]    | [ ]       |                |
+| 92  | Palhetas do limpador (`part.wipers.wiper-blades`) — Limpadores e lavador — OEM ref.: sem OEM consolidado; conferir                                        | [ ] | [ ]   | [ ]    | [ ]       |                |
+| 93  | Motor do limpador (`part.wipers.wiper-motor`) — Limpadores e lavador — OEM ref.: sem OEM consolidado; conferir                                            | [ ] | [ ]   | [ ]    | [ ]       |                |
+| 94  | Bancos dianteiros (`part.cabin.front-seats`) — Cabine, segurança e acabamento — OEM ref.: sem OEM consolidado; conferir                                   | [ ] | [ ]   | [ ]    | [ ]       |                |
+| 95  | Forrações, carpete e painel de acabamento (`part.cabin.interior-trim`) — Cabine, segurança e acabamento — OEM ref.: sem OEM consolidado; conferir         | [ ] | [ ]   | [ ]    | [ ]       |                |
+| 96  | Banco traseiro (`part.cabin.rear-seat`) — Cabine, segurança e acabamento — OEM ref.: sem OEM consolidado; conferir                                        | [ ] | [ ]   | [ ]    | [ ]       |                |
+| 97  | Cintos de segurança (`part.cabin.seat-belts`) — Cabine, segurança e acabamento — OEM ref.: sem OEM consolidado; conferir                                  | [ ] | [ ]   | [ ]    | [ ]       |                |
+| 98  | Volante (`part.cabin.steering-wheel`) — Cabine, segurança e acabamento — OEM ref.: sem OEM consolidado; conferir                                          | [ ] | [ ]   | [ ]    | [ ]       |                |
+| 99  | Fechaduras e travas das portas (`part.comfort.door-locks`) — Travas, vidros, retrovisores e áudio — OEM ref.: sem OEM consolidado; conferir               | [ ] | [ ]   | [ ]    | [ ]       |                |
+| 100 | Retrovisores externos (`part.comfort.exterior-mirrors`) — Travas, vidros, retrovisores e áudio — OEM ref.: sem OEM consolidado; conferir                  | [ ] | [ ]   | [ ]    | [ ]       |                |
+| 101 | Rádio automotivo (`part.comfort.radio`) — Travas, vidros, retrovisores e áudio — OEM ref.: sem OEM consolidado; conferir                                  | [ ] | [ ]   | [ ]    | [ ]       |                |
+| 102 | Alto-falantes (`part.comfort.speakers`) — Travas, vidros, retrovisores e áudio — OEM ref.: sem OEM consolidado; conferir                                  | [ ] | [ ]   | [ ]    | [ ]       |                |
+| 103 | Máquinas de vidro e vidros das portas (`part.comfort.window-regulators`) — Travas, vidros, retrovisores e áudio — OEM ref.: sem OEM consolidado; conferir | [ ] | [ ]   | [ ]    | [ ]       |                |
 
 ## 3. Procedimentos (6)
 

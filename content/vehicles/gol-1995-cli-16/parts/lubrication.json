@@ -32,5 +32,212 @@
     "confidence": "medium",
     "tags": ["lubrificação", "sensor", "pressão"],
     "kind": "sensor"
+  },
+  {
+    "id": "part.engine.crankcase",
+    "systemId": "lubrication",
+    "assemblyId": "asm.lubrication.crankcase",
+    "name": "Cárter",
+    "slug": "carter",
+    "aliases": ["cárter de óleo", "panela de óleo", "oil pan"],
+    "function": "Reservatório de óleo na parte inferior do motor. Armazena o lubrificante e protege o virabrequim.",
+    "location": "Parte inferior do bloco, abaixo do virabrequim.",
+    "material": "Aço estampado",
+    "serviceNotes": [
+      "Parafusos M6 de fixação do cárter: 20 Nm, em cruz e em duas etapas (manual técnico AP 1800 p. 104; Haynes Golf/Jetta Mk2 1.6/1.8 8V).",
+      "Use junta nova seca; o manual Haynes orienta não aplicar adesivo. Excesso de vedante pode obstruir a bomba de óleo.",
+      "Catálogo 103-10: 048 103 601 1 para GOL 2 PORTAS 505/529 (01/09/94-30/09/96), entre outras aplicações.",
+      "O catálogo 2008 não repete o cárter no grupo AP (lista a peça para o Gol 4P 222 diesel); o catálogo de 1.832 páginas lista 505/529. Conferir a peça no motor."
+    ],
+    "tools": ["chave 10 mm", "chave 13 mm", "torquímetro"],
+    "warnings": ["Não solte o bujão com o óleo quente.", "Descarte o óleo em local autorizado."],
+    "difficulty": 2,
+    "sources": [
+      "catalogo-pecas-gol-g2-catalogoeservico",
+      "catalogo-pecas-gol-saveiro-2008",
+      "manual-ap1800-vw-ford",
+      "manual-reparacion-gol-g2",
+      "manual-haynes-golf-jetta-mk2"
+    ],
+    "review": {
+      "status": "reviewed",
+      "notes": "Conferido contra catálogos e manuais em 15/12/2026; conferência física no veículo pendente."
+    },
+    "confidence": "medium",
+    "tags": ["lubrificação", "bloco"],
+    "oemNumbers": ["048 103 601 1"],
+    "kind": "structural"
+  },
+  {
+    "id": "part.engine.crankcase-plug",
+    "systemId": "lubrication",
+    "assemblyId": "asm.lubrication.crankcase",
+    "name": "Bujão do cárter",
+    "slug": "bujao-do-carter",
+    "aliases": ["bujão de dreno", "parafuso do cárter", "drain plug"],
+    "function": "Fecha o furo de drenagem do óleo no cárter.",
+    "location": "Parte inferior do cárter.",
+    "material": "Aço",
+    "serviceNotes": [
+      "Torque: 30 Nm (manual técnico AP 1800 p. 104; Haynes; manual de reparação Gol p. 68).",
+      "Usa anel de vedação N 013 849 2 (A14x20); troque o anel a cada drenagem.",
+      "Catálogo 103-10 (refs. 27-28): bujão N 908 560 01 (M14x1,5) + anel de vedação N 013 849 2 para GOL 2 PORTAS 505/529 (01/09/94-30/09/96).",
+      "O catálogo 2008 repete o bujão N 908 560 01 em outros grupos (AT, diesel 1.6L e 1.9L), mas não lista o cárter no grupo AP."
+    ],
+    "tools": ["chave sextavada conforme a medida", "torquímetro"],
+    "warnings": ["Óleo quente pode queimar.", "Não aperte demais para não espanar a rosca."],
+    "difficulty": 1,
+    "sources": [
+      "catalogo-pecas-gol-g2-catalogoeservico",
+      "catalogo-pecas-gol-saveiro-2008",
+      "manual-ap1800-vw-ford",
+      "manual-reparacion-gol-g2",
+      "manual-haynes-golf-jetta-mk2"
+    ],
+    "review": {
+      "status": "reviewed",
+      "notes": "Conferido contra catálogos e manuais em 15/12/2026; conferência física no veículo pendente."
+    },
+    "confidence": "high",
+    "tags": ["lubrificação", "cárter"],
+    "oemNumbers": ["N 908 560 01"],
+    "kind": "fastener"
+  },
+  {
+    "id": "part.engine.crankcase-gasket",
+    "systemId": "lubrication",
+    "assemblyId": "asm.lubrication.crankcase",
+    "name": "Junta do cárter",
+    "slug": "junta-do-carter",
+    "aliases": ["junta da panela", "oil pan gasket"],
+    "function": "Veda a união entre o cárter e o bloco, evitando vazamento de óleo.",
+    "location": "Entre o cárter e a parte inferior do bloco.",
+    "serviceNotes": [
+      "Troque a junta a cada remoção do cárter; instale seca, sem adesivo (Haynes Golf/Jetta Mk2 1.6/1.8 8V).",
+      "041 103 609: 505/528/529 até 25/02/96 (também 521/522 e 504).",
+      "026 103 609 2: 505/522/529 a partir de 26/02/96 (até 30/09/96 no AP).",
+      "O catálogo 2008 não lista a junta no grupo AP (lista 041 103 609 no diesel 222); conferir a data de produção da unidade para escolher a junta."
+    ],
+    "tools": ["espátula", "limpa juntas", "torquímetro"],
+    "warnings": ["Não use excesso de vedante: o excesso pode obstruir a bomba de óleo."],
+    "difficulty": 3,
+    "sources": [
+      "catalogo-pecas-gol-g2-catalogoeservico",
+      "catalogo-pecas-gol-saveiro-2008",
+      "manual-haynes-golf-jetta-mk2",
+      "manual-reparacion-gol-g2"
+    ],
+    "review": {
+      "status": "reviewed",
+      "notes": "Conferido contra catálogos e manuais em 15/12/2026; conferência física no veículo pendente."
+    },
+    "confidence": "medium",
+    "tags": ["lubrificação", "vedação"],
+    "oemNumbers": ["026 103 609 2", "041 103 609"],
+    "kind": "gasket"
+  },
+  {
+    "id": "part.engine.oil-pump",
+    "systemId": "lubrication",
+    "assemblyId": "asm.lubrication.pump",
+    "name": "Bomba de óleo",
+    "slug": "bomba-de-oleo",
+    "aliases": ["bomba de óleo", "oil pump"],
+    "function": "Pressuriza e circula o óleo para lubrificar e resfriar as partes móveis do motor.",
+    "location": "Parte inferior do motor, próxima ao cárter.",
+    "material": "Alumínio e ferro",
+    "serviceNotes": [
+      "Pressão de óleo mínima: 2,0 bar a 2000 rpm e 80 °C (Haynes 1.6/1.8 8V).",
+      "Catálogo 115-10: 026 115 105 A para 505/529 (01/09/94-30/09/96); a variante 505+MMX usa 026 115 105 E (cancelada).",
+      "Torques: bomba ao bloco M8 20 Nm; tampa M6 10 Nm; suporte M8 25 Nm (manual técnico AP 1800 p. 104; Haynes lista 10 Nm para os parafusos da bomba).",
+      "Folga entre flancos das engrenagens: 0,05–0,20 mm; jogo axial máximo 0,15 mm (manual de reparação Gol p. 70).",
+      "Componentes associados: carcaça 026 115 107 B, eixo 026 115 115 A, roda 037 115 123 e tampa 026 115 151 3."
+    ],
+    "warnings": ["Nunca ligue o motor sem óleo ou com o pescador obstruído."],
+    "difficulty": 4,
+    "sources": [
+      "catalogo-pecas-gol-g2-catalogoeservico",
+      "catalogo-pecas-gol-saveiro-2008",
+      "manual-ap1800-vw-ford",
+      "manual-reparacion-gol-g2",
+      "manual-haynes-golf-jetta-mk2"
+    ],
+    "review": {
+      "status": "reviewed",
+      "notes": "Conferido contra catálogos e manuais em 15/12/2026; conferência física no veículo pendente."
+    },
+    "confidence": "medium",
+    "tags": ["lubrificação"],
+    "oemNumbers": ["026 115 105 A"],
+    "kind": "pump"
+  },
+  {
+    "id": "part.engine.oil-filter",
+    "systemId": "lubrication",
+    "assemblyId": "asm.lubrication.pump",
+    "name": "Filtro de óleo",
+    "slug": "filtro-de-oleo",
+    "aliases": ["filtro de óleo", "oil filter"],
+    "function": "Filtra impurezas do óleo antes de ele circular pelo motor.",
+    "location": "Lateral ou parte inferior do bloco, conforme a versão.",
+    "material": "Aço e papel filtrante",
+    "serviceNotes": [
+      "Trocar a cada troca de óleo; lubrifique a vedação do filtro antes de instalar e aperte conforme o fabricante.",
+      "Capacidade de óleo do motor: 3,0 L sem filtro / 3,5 L com filtro (manual de reparação Gol p. 13; ficha AP-600).",
+      "Óleo recomendado para 1995/1996 1.6 8V EFI gasolina: 15W-40 semissintético/mineral ou 20W-50 mineral, API SL ou superior (Manual do Óleo); manual de época cita 20W-40 API SE/SF e Haynes cita 15W-50/20W-50. Ver docs/technical-data.md.",
+      "Catálogo 115-10: 026 115 561 3 para 505/522/529 (30/05/94-30/09/96); alternativa SPA 115 561 ('BR.'). Verificar o equivalente atual.",
+      "Suporte/flange do filtro de óleo: parafusos 25 Nm (manual de reparação Gol p. 68; Haynes)."
+    ],
+    "tools": ["chave de filtro", "recipiente de óleo"],
+    "warnings": ["Filtro solto ou vedação ressecada causa vazamento e perda de pressão."],
+    "difficulty": 1,
+    "sources": [
+      "catalogo-pecas-gol-g2-catalogoeservico",
+      "catalogo-pecas-gol-saveiro-2008",
+      "manual-reparacion-gol-g2",
+      "manual-haynes-golf-jetta-mk2",
+      "ficha-hpdopassat-ap600",
+      "manualdooleo-gol"
+    ],
+    "review": {
+      "status": "reviewed",
+      "notes": "Conferido contra catálogos e manuais em 15/12/2026; conferência física no veículo pendente."
+    },
+    "confidence": "medium",
+    "tags": ["lubrificação", "manutenção"],
+    "oemNumbers": ["026 115 561 3"],
+    "kind": "filter"
+  },
+  {
+    "id": "part.engine.dipstick",
+    "systemId": "lubrication",
+    "assemblyId": "asm.lubrication.pump",
+    "name": "Vareta de óleo",
+    "slug": "vareta-de-oleo",
+    "aliases": ["vareta do nível de óleo", "dipstick"],
+    "function": "Permite verificar o nível de óleo no cárter.",
+    "location": "Lateral do bloco, com acesso pelo compartimento do motor.",
+    "material": "Aço e plástico",
+    "serviceNotes": [
+      "Verifique com o carro nivelado e o motor desligado há alguns minutos; o nível deve ficar entre mínimo e máximo.",
+      "Capacidade de óleo: 3,0 L sem filtro / 3,5 L com filtro.",
+      "Catálogo 115-10: 026 115 611 4 para 505/529 (01/09/94-30/09/96); tubo 026 103 634 3 (grupo 103-10)."
+    ],
+    "warnings": ["Excesso de óleo também é prejudicial."],
+    "difficulty": 1,
+    "sources": [
+      "catalogo-pecas-gol-g2-catalogoeservico",
+      "catalogo-pecas-gol-saveiro-2008",
+      "manual-reparacion-gol-g2",
+      "ficha-hpdopassat-ap600"
+    ],
+    "review": {
+      "status": "reviewed",
+      "notes": "Conferido contra catálogos e manuais em 15/12/2026; conferência física no veículo pendente."
+    },
+    "confidence": "medium",
+    "tags": ["lubrificação", "inspeção"],
+    "oemNumbers": ["026 115 611 4"],
+    "kind": "other"
   }
 ]

@@ -1,0 +1,111 @@
+{
+  "id": "comfort",
+  "vehicleId": "gol-1995-cli-16",
+  "name": "Travas, vidros, retrovisores e áudio",
+  "slug": "travas-vidros-retrovisores-e-audio",
+  "description": "Fechaduras, máquinas de vidro, retrovisores, rádio e alto-falantes.",
+  "order": 17,
+  "assemblies": [
+    {
+      "id": "asm.comfort.system",
+      "name": "Travas, vidros, retrovisores e áudio",
+      "slug": "travas-vidros-retrovisores-e-audio",
+      "description": "Conforto e conveniência da cabine.",
+      "order": 1
+    },
+    {
+      "id": "asm.comfort.locks",
+      "parentId": "asm.comfort.system",
+      "name": "Fechaduras e travas",
+      "slug": "fechaduras-e-travas",
+      "description": "Fechaduras das portas e tampa.",
+      "order": 1
+    },
+    {
+      "id": "asm.comfort.windows",
+      "parentId": "asm.comfort.system",
+      "name": "Vidros",
+      "slug": "vidros",
+      "description": "Máquinas de vidro das portas.",
+      "order": 2
+    },
+    {
+      "id": "asm.comfort.mirrors",
+      "parentId": "asm.comfort.system",
+      "name": "Retrovisores",
+      "slug": "retrovisores",
+      "description": "Retrovisores externos.",
+      "order": 3
+    },
+    {
+      "id": "asm.comfort.audio",
+      "parentId": "asm.comfort.system",
+      "name": "Rádio e alto-falantes",
+      "slug": "radio-e-alto-falantes",
+      "description": "Áudio da cabine.",
+      "order": 4
+    }
+  ],
+  "occurrences": [
+    {
+      "id": "occ.comfort.door-locks",
+      "assemblyId": "asm.comfort.locks",
+      "partId": "part.comfort.door-locks",
+      "quantity": 1
+    },
+    {
+      "id": "occ.comfort.window-regulators",
+      "assemblyId": "asm.comfort.windows",
+      "partId": "part.comfort.window-regulators",
+      "quantity": 2
+    },
+    {
+      "id": "occ.comfort.exterior-mirrors",
+      "assemblyId": "asm.comfort.mirrors",
+      "partId": "part.comfort.exterior-mirrors",
+      "quantity": 2
+    },
+    {
+      "id": "occ.comfort.radio",
+      "assemblyId": "asm.comfort.audio",
+      "partId": "part.comfort.radio",
+      "quantity": 1
+    },
+    {
+      "id": "occ.comfort.speakers",
+      "assemblyId": "asm.comfort.audio",
+      "partId": "part.comfort.speakers",
+      "quantity": 2
+    }
+  ],
+  "relations": [
+    {
+      "id": "rel.comfort.locks.doors",
+      "type": "matesWith",
+      "from": "occ.comfort.door-locks",
+      "to": ["occ.body.doors-hatch"],
+      "description": "As fechaduras atuam nas portas e tampa traseira."
+    },
+    {
+      "id": "rel.comfort.windows.doors",
+      "type": "matesWith",
+      "from": "occ.comfort.window-regulators",
+      "to": ["occ.body.doors-hatch"],
+      "description": "As máquinas de vidro ficam dentro das portas."
+    },
+    {
+      "id": "rel.comfort.mirrors.doors",
+      "type": "matesWith",
+      "from": "occ.comfort.exterior-mirrors",
+      "to": ["occ.body.doors-hatch"],
+      "description": "Os retrovisores externos fixam-se às portas dianteiras."
+    },
+    {
+      "id": "rel.comfort.radio.speakers",
+      "type": "connectsElectrical",
+      "from": "occ.comfort.radio",
+      "to": ["occ.comfort.speakers", "occ.electrical.fuse-box"],
+      "description": "O rádio alimenta os alto-falantes e recebe proteção da caixa de fusíveis."
+    }
+  ]
+}

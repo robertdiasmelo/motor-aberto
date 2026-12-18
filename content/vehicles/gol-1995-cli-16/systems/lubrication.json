@@ -10,8 +10,24 @@
       "id": "asm.lubrication.system",
       "name": "Sistema de lubrificação",
       "slug": "sistema-de-lubrificacao",
-      "description": "Pressão, óleo e componentes do circuito.",
+      "description": "Cárter, bomba, filtro, vareta e pressão de óleo.",
       "order": 1
+    },
+    {
+      "id": "asm.lubrication.crankcase",
+      "name": "Cárter e vedação",
+      "slug": "carter-e-vedacao",
+      "description": "Reservatório de óleo, bujão de dreno e junta.",
+      "order": 1,
+      "parentId": "asm.lubrication.system"
+    },
+    {
+      "id": "asm.lubrication.pump",
+      "name": "Bomba, filtro e vareta",
+      "slug": "bomba-filtro-e-vareta",
+      "description": "Circulação, filtragem e conferência do nível.",
+      "order": 2,
+      "parentId": "asm.lubrication.system"
     }
   ],
   "occurrences": [
@@ -19,6 +35,42 @@
       "id": "occ.lubrication.oil-pressure-switch",
       "assemblyId": "asm.lubrication.system",
       "partId": "part.lubrication.oil-pressure-switch",
+      "quantity": 1
+    },
+    {
+      "id": "occ.engine.crankcase",
+      "assemblyId": "asm.lubrication.crankcase",
+      "partId": "part.engine.crankcase",
+      "quantity": 1
+    },
+    {
+      "id": "occ.engine.crankcase-plug",
+      "assemblyId": "asm.lubrication.crankcase",
+      "partId": "part.engine.crankcase-plug",
+      "quantity": 1
+    },
+    {
+      "id": "occ.engine.crankcase-gasket",
+      "assemblyId": "asm.lubrication.crankcase",
+      "partId": "part.engine.crankcase-gasket",
+      "quantity": 1
+    },
+    {
+      "id": "occ.engine.oil-pump",
+      "assemblyId": "asm.lubrication.pump",
+      "partId": "part.engine.oil-pump",
+      "quantity": 1
+    },
+    {
+      "id": "occ.engine.oil-filter",
+      "assemblyId": "asm.lubrication.pump",
+      "partId": "part.engine.oil-filter",
+      "quantity": 1
+    },
+    {
+      "id": "occ.engine.dipstick",
+      "assemblyId": "asm.lubrication.pump",
+      "partId": "part.engine.dipstick",
       "quantity": 1
     }
   ],

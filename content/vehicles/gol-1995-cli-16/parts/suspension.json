@@ -113,5 +113,110 @@
     "confidence": "medium",
     "tags": ["suspensão", "amortecedor", "traseira"],
     "kind": "actuator"
+  },
+  {
+    "id": "part.suspension.steering-rack",
+    "systemId": "suspension",
+    "assemblyId": "asm.suspension.steering",
+    "name": "Caixa de direção",
+    "slug": "caixa-de-direcao",
+    "aliases": ["caixa de direção", "rack and pinion"],
+    "function": "Transforma o movimento do volante em deslocamento lateral das barras de direção para virar as rodas dianteiras.",
+    "location": "Fixada à travessa dianteira, atrás do motor.",
+    "serviceNotes": [
+      "Volda lista caixas/peças de direção para o Gol G2.",
+      "Direção hidráulica é opcional e precisa ser confirmada na unidade (muda também a bomba d’água).",
+      "Folga no volante, vazamento ou ruído exigem inspeção da caixa e buchas."
+    ],
+    "tools": ["chave de soquete", "alicate"],
+    "warnings": [
+      "Não gire o volante com o motor desligado desnecessariamente se houver direção hidráulica."
+    ],
+    "difficulty": 2,
+    "sources": ["volda-catalogo", "manual-reparacion-gol-g2", "manual-haynes-golf-jetta-mk2"],
+    "review": {
+      "status": "reviewed",
+      "notes": "Conferido contra fontes em 18/12/2026; conferência física pendente."
+    },
+    "confidence": "medium",
+    "tags": ["direção", "suspensão", "dianteira"],
+    "kind": "other"
+  },
+  {
+    "id": "part.suspension.tie-rod-ends",
+    "systemId": "suspension",
+    "assemblyId": "asm.suspension.steering",
+    "name": "Terminais de direção",
+    "slug": "terminais-de-direcao",
+    "aliases": ["terminais de direção", "pivôs de direção", "tie rod ends"],
+    "function": "Ligam a caixa de direção às mangas de eixo para esterçar as rodas dianteiras.",
+    "location": "Nas laterais da caixa de direção, junto às rodas dianteiras.",
+    "serviceNotes": [
+      "Volda lista axiais, terminais e buchas de direção para o Gol G2.",
+      "Folga ou batidas ao girar o volante podem indicar terminal ou axial desgastado.",
+      "Após troca, faça alinhamento da direção."
+    ],
+    "tools": ["macaco e cavalete", "chave de aperto", "torquímetro"],
+    "warnings": ["Nunca trabalhe embaixo do carro apenas com o macaco."],
+    "difficulty": 2,
+    "sources": ["volda-catalogo", "manual-reparacion-gol-g2", "manual-haynes-golf-jetta-mk2"],
+    "review": {
+      "status": "reviewed",
+      "notes": "Conferido contra fontes em 18/12/2026; conferência física pendente."
+    },
+    "confidence": "medium",
+    "tags": ["direção", "suspensão", "alinhamento"],
+    "kind": "other"
+  },
+  {
+    "id": "part.suspension.steering-column",
+    "systemId": "suspension",
+    "assemblyId": "asm.suspension.steering",
+    "name": "Coluna de direção",
+    "slug": "coluna-de-direcao",
+    "aliases": ["coluna de direção", "volante coluna"],
+    "function": "Conduz o movimento do volante até a caixa de direção e abriga a chave de seta/ignição.",
+    "location": "Do volante até a caixa de direção, atravessando o painel.",
+    "serviceNotes": [
+      "A coluna liga o volante à caixa de direção e suporta comandos do painel.",
+      "Folga ou ruído podem indicar rolamento/coxim da coluna; conferir no manual."
+    ],
+    "tools": ["chave de soquete"],
+    "warnings": ["Peça de segurança: consulte profissional antes de desmontar a coluna."],
+    "difficulty": 2,
+    "sources": ["manual-reparacion-gol-g2", "manual-haynes-golf-jetta-mk2"],
+    "review": {
+      "status": "reviewed",
+      "notes": "Conferido contra fontes em 18/12/2026; conferência física pendente."
+    },
+    "confidence": "low",
+    "tags": ["direção", "cabine", "coluna"],
+    "kind": "structural"
+  },
+  {
+    "id": "part.suspension.front-control-arm",
+    "systemId": "suspension",
+    "assemblyId": "asm.suspension.front",
+    "name": "Bandeja de suspensão dianteira",
+    "slug": "bandeja-de-suspensao",
+    "aliases": ["bandeja dianteira", "braço em A", "lower control arm"],
+    "function": "Articula a manga de eixo com o subchassi, guiando o movimento vertical da roda dianteira.",
+    "location": "Sob o motor, entre o subchassi e a roda dianteira.",
+    "serviceNotes": [
+      "Suspensão dianteira independente McPherson (ficha pública do Gol CLi 1.6 1995).",
+      "Verifique buchas e pivô da bandeja; folgas causam batidas e desgaste irregular dos pneus.",
+      "Após troca, faça alinhamento."
+    ],
+    "tools": ["macaco e cavalete", "torquímetro", "chave de soquete"],
+    "warnings": ["Use cavaletes antes de trabalhar suspensão."],
+    "difficulty": 2,
+    "sources": ["ficha-carrosnaweb", "manual-reparacion-gol-g2", "manual-haynes-golf-jetta-mk2"],
+    "review": {
+      "status": "reviewed",
+      "notes": "Conferido contra fontes em 18/12/2026; conferência física pendente."
+    },
+    "confidence": "medium",
+    "tags": ["suspensão", "dianteira", "bandeja"],
+    "kind": "structural"
   }
 ]

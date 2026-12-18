@@ -68,9 +68,15 @@
       "quantity": 1
     },
     {
-      "id": "occ.ignition.alternator",
+      "id": "occ.ignition.map-sensor",
       "assemblyId": "asm.ignition.electronic",
-      "partId": "part.ignition.alternator",
+      "partId": "part.ignition.map-sensor",
+      "quantity": 1
+    },
+    {
+      "id": "occ.ignition.eec-relay",
+      "assemblyId": "asm.ignition.electronic",
+      "partId": "part.ignition.eec-relay",
       "quantity": 1
     }
   ],
@@ -132,11 +138,25 @@
       "description": "A sonda lambda fica roscada no coletor de escape para medir o oxigênio dos gases."
     },
     {
-      "id": "rel.ignition.alternator.block",
-      "type": "connectsMechanical",
-      "from": "occ.ignition.alternator",
-      "to": ["occ.engine.block"],
-      "description": "O alternador é fixado ao bloco e acionado pela correia de acessórios Poly-V."
+      "id": "rel.ignition.control-unit.map",
+      "type": "connectsElectrical",
+      "from": "occ.ignition.control-unit",
+      "to": ["occ.ignition.map-sensor"],
+      "description": "A central EEC-IV recebe o sinal de pressão da admissão pelo sensor MAP."
+    },
+    {
+      "id": "rel.ignition.eec-relay.control-unit",
+      "type": "connectsElectrical",
+      "from": "occ.ignition.eec-relay",
+      "to": ["occ.ignition.control-unit"],
+      "description": "O relé EEC-IV CFI alimenta a central e os atuadores da injeção."
+    },
+    {
+      "id": "rel.ignition.map-sensor.intake",
+      "type": "matesWith",
+      "from": "occ.ignition.map-sensor",
+      "to": ["occ.engine.intake-manifold"],
+      "description": "O sensor MAP fica ligado ao coletor de admissão por mangueira de vácuo."
     }
   ]
 }

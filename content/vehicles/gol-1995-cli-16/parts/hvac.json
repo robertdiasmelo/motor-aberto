@@ -1,0 +1,87 @@
+[
+  {
+    "id": "part.hvac.heater-core",
+    "systemId": "hvac",
+    "assemblyId": "asm.hvac.heating",
+    "name": "Núcleo do aquecedor",
+    "slug": "nucleo-do-aquecedor",
+    "aliases": ["radiador do aquecedor", "heater core"],
+    "function": "Troca calor entre o líquido de arrefecimento quente e o ar que entra na cabine.",
+    "location": "Dentro do painel/caixa de ventilação, no centro do carro.",
+    "serviceNotes": [
+      "O circuito de arrefecimento cita cerca de 6,0 L com aquecedor (manual AP 1800 p. 103) — conferir se a unidade tem aquecedor.",
+      "Vazamento no núcleo deixa cheiro doce/umidade no vidro e baixa o nível do reservatório.",
+      "A troca costuma exigir remover o painel; procure profissional."
+    ],
+    "tools": ["bacia", "pano limpo"],
+    "warnings": ["Não abra o sistema de arrefecimento quente: risco de queimadura."],
+    "difficulty": 2,
+    "sources": [
+      "manual-ap1800-vw-ford",
+      "manual-reparacion-gol-g2",
+      "manual-proprietario-gol-1995"
+    ],
+    "review": {
+      "status": "reviewed",
+      "notes": "Conferido contra fontes em 18/12/2026; conferência física pendente."
+    },
+    "confidence": "low",
+    "tags": ["arrefecimento", "cabine", "aquecimento"],
+    "kind": "other"
+  },
+  {
+    "id": "part.hvac.blower-motor",
+    "systemId": "hvac",
+    "assemblyId": "asm.hvac.ventilation",
+    "name": "Ventoinha (soprador) do ar da cabine",
+    "slug": "ventoinha-do-ar",
+    "aliases": ["soprador", "motor da ventoinha", "blower motor"],
+    "function": "Força a passagem de ar pelas saídas, aquecimento e vidro embaçado.",
+    "location": "Caixa de ventilação atrás do porta-luvas/painel central.",
+    "serviceNotes": [
+      "Sem ventilação em nenhuma velocidade, verifique fusível, resistência de velocidades e motor.",
+      "Ruído/frequência indica folhas ou rolamento da ventoinha.",
+      "Posição exata e resistência: conferir no manual da unidade."
+    ],
+    "tools": ["chave de fenda", "multímetro"],
+    "warnings": ["Não force a ventoinha com a mão com o motor elétrico energizado."],
+    "difficulty": 2,
+    "sources": [
+      "manual-reparacion-gol-g2",
+      "manual-proprietario-gol-1995",
+      "manual-haynes-golf-jetta-mk2"
+    ],
+    "review": {
+      "status": "reviewed",
+      "notes": "Conferido contra fontes em 18/12/2026; conferência física pendente."
+    },
+    "confidence": "low",
+    "tags": ["cabine", "ventilação", "ar-condicionado"],
+    "kind": "actuator"
+  },
+  {
+    "id": "part.hvac.controls",
+    "systemId": "hvac",
+    "assemblyId": "asm.hvac.ventilation",
+    "name": "Comandos de ventilação e aquecimento",
+    "slug": "comandos-de-ventilacao",
+    "aliases": ["controles de ventilação", "botões do aquecedor", "painel de ar"],
+    "function": "Selecionam velocidade da ventoinha, temperatura e saída de ar (vidro, pés, central).",
+    "location": "Console/painel central do veículo.",
+    "serviceNotes": [
+      "Cabos/engrenagens atrás dos comandos podem travar; verifique o funcionamento das abas.",
+      "Se a unidade tiver ar-condicionado, isso deve ser confirmado antes de listar compressor/condensador/evaporador."
+    ],
+    "tools": ["chave de fenda"],
+    "warnings": ["Não force botões travados; desmonte o console com cuidado."],
+    "difficulty": 2,
+    "sources": ["manual-proprietario-gol-1995", "manual-reparacion-gol-g2"],
+    "review": {
+      "status": "reviewed",
+      "notes": "Conferido contra fontes em 18/12/2026; conferência física pendente."
+    },
+    "confidence": "low",
+    "tags": ["cabine", "ventilação", "controles"],
+    "kind": "other"
+  }
+]

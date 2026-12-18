@@ -1,0 +1,119 @@
+[
+  {
+    "id": "part.wipers.wiper-blades",
+    "systemId": "wipers",
+    "assemblyId": "asm.wipers.wipers",
+    "name": "Palhetas do limpador",
+    "slug": "palhetas-do-limpador",
+    "aliases": ["palhetas", "palheta", "wiper blades"],
+    "function": "Varrem a água e sujeira do para-brisa para manter a visibilidade.",
+    "location": "Apoiadas no para-brisa, presas aos braços do limpador.",
+    "serviceNotes": [
+      "Palhetas endurecidas/ressecadas deixam riscos e aumento de ruído.",
+      "O modelo 3D do Gol inclui limpadores na base do para-brisa.",
+      "Medida/comprimento das palhetas: conferir no manual ou na peça instalada."
+    ],
+    "tools": ["pano limpo"],
+    "warnings": ["Não levante os braços com o limpador ligado."],
+    "difficulty": 2,
+    "sources": [
+      "manual-proprietario-gol-1995",
+      "manual-reparacion-gol-g2",
+      "manual-haynes-golf-jetta-mk2"
+    ],
+    "review": {
+      "status": "reviewed",
+      "notes": "Conferido contra fontes em 18/12/2026; conferência física pendente."
+    },
+    "confidence": "medium",
+    "tags": ["visibilidade", "para-brisa", "manutenção"],
+    "kind": "other"
+  },
+  {
+    "id": "part.wipers.wiper-motor",
+    "systemId": "wipers",
+    "assemblyId": "asm.wipers.wipers",
+    "name": "Motor do limpador",
+    "slug": "motor-do-limpador",
+    "aliases": ["motor do limpador", "máquina do limpador", "wiper motor"],
+    "function": "Aciona o mecanismo de articulação dos braços do limpador em velocidades intermitente/baixa/alta.",
+    "location": "Caixa de entrada de ar junto ao para-brisa, sob capô (conferir na unidade).",
+    "serviceNotes": [
+      "Se o limpador não se move, verifique fusível, relé/comando, conexões e articulação presa.",
+      "Ruído forte pode indicar braço/articulação em atrito ou motor desgastado."
+    ],
+    "tools": ["chave de soquete", "chave de fenda", "multímetro"],
+    "warnings": ["Não deixe ferramentas caírem na articulação do limpador."],
+    "difficulty": 2,
+    "sources": [
+      "manual-reparacion-gol-g2",
+      "manual-proprietario-gol-1995",
+      "manual-haynes-golf-jetta-mk2"
+    ],
+    "review": {
+      "status": "reviewed",
+      "notes": "Conferido contra fontes em 18/12/2026; conferência física pendente."
+    },
+    "confidence": "medium",
+    "tags": ["visibilidade", "para-brisa", "elétrica"],
+    "kind": "actuator"
+  },
+  {
+    "id": "part.wipers.washer-pump",
+    "systemId": "wipers",
+    "assemblyId": "asm.wipers.washer",
+    "name": "Bomba do lavador de para-brisa",
+    "slug": "bomba-do-lavador",
+    "aliases": ["bomba do lavador", "bomba de água do para-brisa", "washer pump"],
+    "function": "Bombeia o líquido do reservatório para os bicos do lavador do para-brisa.",
+    "location": "Reservatório do lavador, no compartimento do motor/lateral (conferir na unidade).",
+    "serviceNotes": [
+      "O underbody 3D inclui reservatório do lavador e mangueira.",
+      "Se o jato não sai, verifique nível, bico entupido, mangueira e alimentação da bomba."
+    ],
+    "tools": ["chave de fenda", "multímetro", "pano limpo"],
+    "warnings": ["Use líquido de lavador apropriado; água pura pode congelar/entupir."],
+    "difficulty": 2,
+    "sources": [
+      "manual-reparacion-gol-g2",
+      "manual-proprietario-gol-1995",
+      "manual-haynes-golf-jetta-mk2"
+    ],
+    "review": {
+      "status": "reviewed",
+      "notes": "Conferido contra fontes em 18/12/2026; conferência física pendente."
+    },
+    "confidence": "medium",
+    "tags": ["visibilidade", "lavador", "elétrica"],
+    "kind": "pump"
+  },
+  {
+    "id": "part.wipers.washer-reservoir",
+    "systemId": "wipers",
+    "assemblyId": "asm.wipers.washer",
+    "name": "Reservatório do lavador",
+    "slug": "reservatorio-do-lavador",
+    "aliases": ["reservatório do lavador", "vasilhame do para-brisa"],
+    "function": "Armazena o líquido do lavador do para-brisa.",
+    "location": "Compartimento do motor/lateral (conferir na unidade).",
+    "serviceNotes": [
+      "Inspecione trincas e vazamentos; mantenha o nível e use aditivo adequado.",
+      "Capacidade do reservatório do lavador não consolidada nas fontes: conferir no manual da unidade."
+    ],
+    "tools": ["chave de fenda", "funil"],
+    "warnings": ["Não confunda o reservatório do lavador com o reservatório de arrefecimento."],
+    "difficulty": 2,
+    "sources": [
+      "manual-reparacion-gol-g2",
+      "manual-proprietario-gol-1995",
+      "manual-haynes-golf-jetta-mk2"
+    ],
+    "review": {
+      "status": "reviewed",
+      "notes": "Conferido contra fontes em 18/12/2026; conferência física pendente."
+    },
+    "confidence": "medium",
+    "tags": ["visibilidade", "lavador", "fluido"],
+    "kind": "other"
+  }
+]

@@ -120,5 +120,113 @@
     "confidence": "medium",
     "tags": ["freios", "lona", "traseira"],
     "kind": "other"
+  },
+  {
+    "id": "part.brakes.master-cylinder",
+    "systemId": "brakes",
+    "assemblyId": "asm.brakes.hydraulic",
+    "name": "Cilindro mestre de freios",
+    "slug": "cilindro-mestre",
+    "aliases": ["cilindro mestre", "bomba de freio"],
+    "function": "Converte a força do pedal em pressão hidráulica para os circuitos dianteiro e traseiro.",
+    "location": "No compartimento do motor, junto ao servo de freio.",
+    "serviceNotes": [
+      "Fluido de freio DOT 4, capacidade 0,34 L (manual de reparação Gol G2 p. 13–14).",
+      "Nível baixando sem vazamento externo pode indicar falha interna do cilindro ou cilindro de roda.",
+      "Sangria e torques não consolidados nas fontes: conferir no manual da unidade."
+    ],
+    "tools": ["chave de freio", "bacia", "pano limpo"],
+    "warnings": ["Use apenas fluido DOT 4 novo e descarte o usado corretamente."],
+    "difficulty": 2,
+    "sources": ["manual-reparacion-gol-g2", "manual-haynes-golf-jetta-mk2"],
+    "review": {
+      "status": "reviewed",
+      "notes": "Conferido contra fontes em 18/12/2026; conferência física pendente."
+    },
+    "confidence": "medium",
+    "tags": ["freios", "hidráulico", "cilindro mestre"],
+    "kind": "pump"
+  },
+  {
+    "id": "part.brakes.brake-booster",
+    "systemId": "brakes",
+    "assemblyId": "asm.brakes.hydraulic",
+    "name": "Servo de freio",
+    "slug": "servo-de-freio",
+    "aliases": ["servo freio", "hidrovácuo", "brake booster"],
+    "function": "Aproveita o vácuo do motor para multiplicar a força aplicada ao pedal de freio.",
+    "location": "Entre o pedal e o cilindro mestre, no painel corta-fogo.",
+    "serviceNotes": [
+      "Mangueira de vácuo trincada deixa o pedal duro e altera a marcha lenta.",
+      "Pedal duro ou motor acelerando ao pisar no freio indicam verificar a mangueira/vedação do servo.",
+      "Substituição exige cuidado com o cilindro mestre e sangria."
+    ],
+    "tools": ["alicate", "chave de soquete", "multímetro"],
+    "warnings": ["Não desmonte o servo: é uma peça selada a vácuo."],
+    "difficulty": 2,
+    "sources": ["manual-reparacion-gol-g2", "manual-haynes-golf-jetta-mk2"],
+    "review": {
+      "status": "reviewed",
+      "notes": "Conferido contra fontes em 18/12/2026; conferência física pendente."
+    },
+    "confidence": "medium",
+    "tags": ["freios", "servo", "vácuo"],
+    "kind": "actuator"
+  },
+  {
+    "id": "part.brakes.brake-lines",
+    "systemId": "brakes",
+    "assemblyId": "asm.brakes.hydraulic",
+    "name": "Linhas e mangueiras de freio",
+    "slug": "linhas-e-mangueiras-de-freio",
+    "aliases": ["tubulação de freio", "mangueiras de freio", "brake lines"],
+    "function": "Transportam a pressão hidráulica do cilindro mestre até os cilindros de roda e pinças.",
+    "location": "Sob o assoalho e junto às rodas, em tubos metálicos e trechos flexíveis.",
+    "serviceNotes": [
+      "Inspecione vazamento, ferrugem em tubos metálicos e trincas nas mangueiras flexíveis.",
+      "Ao trocar fluidos ou linhas, faça a sangria completa do circuito.",
+      "Fluido DOT 4, capacidade 0,34 L (manual Gol G2)."
+    ],
+    "tools": ["chave de linha", "bacia", "pano limpo"],
+    "warnings": ["Mangueira de freio rompida causa perda de frenagem: troque preventivamente."],
+    "difficulty": 2,
+    "sources": [
+      "manual-reparacion-gol-g2",
+      "manual-haynes-golf-jetta-mk2",
+      "catalogo-pecas-gol-saveiro-2008"
+    ],
+    "review": {
+      "status": "reviewed",
+      "notes": "Conferido contra fontes em 18/12/2026; conferência física pendente."
+    },
+    "confidence": "medium",
+    "tags": ["freios", "hidráulico", "linhas"],
+    "kind": "pipe"
+  },
+  {
+    "id": "part.brakes.rear-wheel-cylinder",
+    "systemId": "brakes",
+    "assemblyId": "asm.brakes.rear",
+    "name": "Cilindro de roda traseiro",
+    "slug": "cilindro-de-roda-traseiro",
+    "aliases": ["cilindro de roda", "wheel cylinder"],
+    "function": "Empurra as lonas contra o tambor traseiro quando o pedal é acionado.",
+    "location": "Dentro do tambor de freio traseiro.",
+    "serviceNotes": [
+      "Vazamento interno deixa as lonas contaminadas e o tambor escorregadio.",
+      "Troque em pares no mesmo eixo e faça a sangria do circuito.",
+      "Diâmetro e kit de reparo não consolidados nas fontes: conferir no manual da unidade."
+    ],
+    "tools": ["alicate", "chave de linha", "bacia"],
+    "warnings": ["Não reutilize lonas contaminadas por fluido de freio."],
+    "difficulty": 2,
+    "sources": ["manual-reparacion-gol-g2", "manual-haynes-golf-jetta-mk2"],
+    "review": {
+      "status": "reviewed",
+      "notes": "Conferido contra fontes em 18/12/2026; conferência física pendente."
+    },
+    "confidence": "medium",
+    "tags": ["freios", "traseira", "hidráulico"],
+    "kind": "pump"
   }
 ]

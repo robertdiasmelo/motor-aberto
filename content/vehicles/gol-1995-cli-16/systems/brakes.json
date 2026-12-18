@@ -28,6 +28,14 @@
       "slug": "freios-traseiros-a-tambor",
       "description": "Tambor e lonas traseiras.",
       "order": 2
+    },
+    {
+      "id": "asm.brakes.hydraulic",
+      "name": "Sistema hidráulico de freios",
+      "slug": "sistema-hidraulico-de-freios",
+      "description": "Cilindro mestre, servo, linhas e fluido DOT 4.",
+      "order": 3,
+      "parentId": "asm.brakes.system"
     }
   ],
   "occurrences": [
@@ -54,6 +62,30 @@
       "assemblyId": "asm.brakes.rear",
       "partId": "part.brakes.rear-shoe",
       "quantity": 4
+    },
+    {
+      "id": "occ.brakes.master-cylinder",
+      "assemblyId": "asm.brakes.hydraulic",
+      "partId": "part.brakes.master-cylinder",
+      "quantity": 1
+    },
+    {
+      "id": "occ.brakes.brake-booster",
+      "assemblyId": "asm.brakes.hydraulic",
+      "partId": "part.brakes.brake-booster",
+      "quantity": 1
+    },
+    {
+      "id": "occ.brakes.brake-lines",
+      "assemblyId": "asm.brakes.hydraulic",
+      "partId": "part.brakes.brake-lines",
+      "quantity": 1
+    },
+    {
+      "id": "occ.brakes.rear-wheel-cylinder",
+      "assemblyId": "asm.brakes.rear",
+      "partId": "part.brakes.rear-wheel-cylinder",
+      "quantity": 2
     }
   ],
   "relations": [
@@ -84,6 +116,34 @@
       "from": "occ.brakes.rear-drum",
       "to": ["occ.wheels.rim"],
       "description": "O tambor traseiro gira junto ao cubo da roda traseira."
+    },
+    {
+      "id": "rel.brakes.booster.master",
+      "type": "matesWith",
+      "from": "occ.brakes.brake-booster",
+      "to": ["occ.brakes.master-cylinder"],
+      "description": "O servo de freio atua sobre o cilindro mestre."
+    },
+    {
+      "id": "rel.brakes.master.lines",
+      "type": "connectsFluid",
+      "from": "occ.brakes.master-cylinder",
+      "to": ["occ.brakes.brake-lines"],
+      "description": "O cilindro mestre pressuriza as linhas de freio."
+    },
+    {
+      "id": "rel.brakes.lines.front",
+      "type": "connectsFluid",
+      "from": "occ.brakes.brake-lines",
+      "to": ["occ.brakes.front-pad", "occ.brakes.front-disc"],
+      "description": "As linhas levam pressão hidráulica às pinças dianteiras."
+    },
+    {
+      "id": "rel.brakes.lines.rear",
+      "type": "connectsFluid",
+      "from": "occ.brakes.brake-lines",
+      "to": ["occ.brakes.rear-wheel-cylinder", "occ.brakes.rear-shoe"],
+      "description": "As linhas levam pressão aos cilindros de roda traseiros."
     }
   ]
 }

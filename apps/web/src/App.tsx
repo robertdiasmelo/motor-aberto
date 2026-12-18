@@ -1004,9 +1004,14 @@ function VehicleWorkspace({
   );
 
   const relatedBySystem = useMemo(() => {
-    const partSystemId = (part: Part): string | undefined =>
-      viewerProfile?.partSystemFocusById.get(part.id) ??
-      (part.systemId === "engine" ? "engine" : undefined);
+    const partSystemId = (part: Part): string | undefined => {
+      const mapped = viewerProfile?.partSystemFocusById.get(part.id);
+      if (mapped) {
+        return mapped;
+      }
+      const direct = part.systemId;
+      return viewerProfile?.vehicleScene.systemsById.has(direct) ? direct : undefined;
+    };
     const partsBySystem = new Map<string, Part[]>();
     const systemByPartId = new Map<string, string>();
     for (const part of catalog.parts) {

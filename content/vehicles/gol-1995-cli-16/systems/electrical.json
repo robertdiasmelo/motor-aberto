@@ -1,0 +1,110 @@
+{
+  "id": "electrical",
+  "vehicleId": "gol-1995-cli-16",
+  "name": "Elétrica, partida e carga",
+  "slug": "eletrica-partida-e-carga",
+  "description": "Bateria, motor de partida, alternador, fusíveis/relés e cabos de alimentação/terra.",
+  "order": 11,
+  "assemblies": [
+    {
+      "id": "asm.electrical.system",
+      "name": "Sistema elétrico",
+      "slug": "sistema-eletrico",
+      "description": "Bateria, partida, carga e proteção.",
+      "order": 1
+    },
+    {
+      "id": "asm.electrical.charging",
+      "name": "Carga (alternador)",
+      "slug": "carga-alternador",
+      "description": "Alternador e correia de acessórios.",
+      "order": 1,
+      "parentId": "asm.electrical.system"
+    },
+    {
+      "id": "asm.electrical.starting",
+      "name": "Partida e bateria",
+      "slug": "partida-e-bateria",
+      "description": "Bateria e motor de partida.",
+      "order": 2,
+      "parentId": "asm.electrical.system"
+    },
+    {
+      "id": "asm.electrical.protection",
+      "name": "Proteção e cabos",
+      "slug": "protecao-e-cabos",
+      "description": "Fusíveis, relés e cabos de terra.",
+      "order": 3,
+      "parentId": "asm.electrical.system"
+    }
+  ],
+  "occurrences": [
+    {
+      "id": "occ.electrical.alternator",
+      "assemblyId": "asm.electrical.charging",
+      "partId": "part.ignition.alternator",
+      "quantity": 1
+    },
+    {
+      "id": "occ.electrical.battery",
+      "assemblyId": "asm.electrical.starting",
+      "partId": "part.electrical.battery",
+      "quantity": 1
+    },
+    {
+      "id": "occ.electrical.starter-motor",
+      "assemblyId": "asm.electrical.starting",
+      "partId": "part.electrical.starter-motor",
+      "quantity": 1
+    },
+    {
+      "id": "occ.electrical.fuse-box",
+      "assemblyId": "asm.electrical.protection",
+      "partId": "part.electrical.fuse-box",
+      "quantity": 1
+    },
+    {
+      "id": "occ.electrical.ground-cables",
+      "assemblyId": "asm.electrical.protection",
+      "partId": "part.electrical.ground-cables",
+      "quantity": 1
+    }
+  ],
+  "relations": [
+    {
+      "id": "rel.ignition.alternator.block",
+      "type": "connectsMechanical",
+      "from": "occ.electrical.alternator",
+      "to": ["occ.engine.block"],
+      "description": "O alternador é fixado ao bloco e acionado pela correia de acessórios Poly-V."
+    },
+    {
+      "id": "rel.electrical.battery.starter",
+      "type": "connectsElectrical",
+      "from": "occ.electrical.battery",
+      "to": ["occ.electrical.starter-motor"],
+      "description": "A bateria fornece corrente ao motor de partida."
+    },
+    {
+      "id": "rel.electrical.starter.flywheel",
+      "type": "matesWith",
+      "from": "occ.electrical.starter-motor",
+      "to": ["occ.engine.flywheel"],
+      "description": "O pinhão do motor de partida engrena na cremalheira do volante."
+    },
+    {
+      "id": "rel.electrical.ground.block",
+      "type": "connectsElectrical",
+      "from": "occ.electrical.ground-cables",
+      "to": ["occ.engine.block", "occ.electrical.battery"],
+      "description": "Cabos de terra ligam bloco/bateria à carroceria."
+    },
+    {
+      "id": "rel.electrical.fuse-box.protection",
+      "type": "connectsElectrical",
+      "from": "occ.electrical.fuse-box",
+      "to": ["occ.electrical.battery", "occ.electrical.alternator"],
+      "description": "A caixa de fusíveis distribui e protege os circuitos alimentados pela bateria/alternador."
+    }
+  ]
+}

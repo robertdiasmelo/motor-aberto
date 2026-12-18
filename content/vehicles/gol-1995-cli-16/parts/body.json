@@ -55,5 +55,57 @@
     "confidence": "low",
     "tags": ["carroceria", "acabamento"],
     "kind": "other"
+  },
+  {
+    "id": "part.body.floor-pan",
+    "systemId": "body",
+    "assemblyId": "asm.body.floor",
+    "name": "Assoalho estampado e túnel central",
+    "slug": "assoalho-estampado",
+    "aliases": ["assoalho", "túnel central", "floor pan"],
+    "function": "Forma o piso estrutural do habitáculo, abriga o túnel da transmissão e recebe travessas e pontos de fixação.",
+    "location": "Parte inferior da carroceria, entre os estribos laterais.",
+    "serviceNotes": [
+      "O assoalho do Gol G2 tem túnel central para escape/transmissão e travessas de reforço.",
+      "Verifique corrosão e amassados após impactos; reparos estruturais exigem profissional habilitado.",
+      "Furações e tratamento anticorrosivo devem ser refundidos após qualquer reparo."
+    ],
+    "tools": ["macaco e cavalete", "lanterna"],
+    "warnings": ["Não levante o carro em pontos frágeis do assoalho."],
+    "difficulty": 2,
+    "sources": ["ficha-carrosnaweb", "manual-reparacion-gol-g2", "manual-haynes-golf-jetta-mk2"],
+    "review": {
+      "status": "reviewed",
+      "notes": "Conferido contra fontes em 18/12/2026; conferência física pendente."
+    },
+    "confidence": "medium",
+    "tags": ["carroceria", "assoalho", "estrutura"],
+    "kind": "structural"
+  },
+  {
+    "id": "part.body.doors-hatch",
+    "systemId": "body",
+    "assemblyId": "asm.body.shell",
+    "name": "Portas e tampa traseira (hatch)",
+    "slug": "portas-e-tampa-traseira",
+    "aliases": ["portas", "tampa traseira", "hatch"],
+    "function": "Fecham o habitáculo e o porta-malas, com dobradiças, borrachas e fechaduras.",
+    "location": "Laterais e traseira do veículo.",
+    "serviceNotes": [
+      "Carroceria hatch de 2 portas (ficha pública do Gol CLi 1.6 1995).",
+      "Verifique borrachas de vedação, dobradiças e limitadores; ruídos indicam folga ou regulagem.",
+      "Torques e regulagens não consolidados nas fontes: conferir no manual da unidade."
+    ],
+    "tools": ["chave de soquete", "chave de fenda"],
+    "warnings": ["Apoie a tampa traseira antes de remover os amortecedores/limitadores."],
+    "difficulty": 2,
+    "sources": ["ficha-carrosnaweb", "manual-reparacion-gol-g2"],
+    "review": {
+      "status": "reviewed",
+      "notes": "Conferido contra fontes em 18/12/2026; conferência física pendente."
+    },
+    "confidence": "medium",
+    "tags": ["carroceria", "portas", "tampa"],
+    "kind": "structural"
   }
 ]

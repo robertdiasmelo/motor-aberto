@@ -93,5 +93,85 @@
     "confidence": "medium",
     "tags": ["transmissão", "câmbio", "lubrificante"],
     "kind": "structural"
+  },
+  {
+    "id": "part.transmission.differential",
+    "systemId": "transmission",
+    "assemblyId": "asm.transmission.driveshafts",
+    "name": "Diferencial",
+    "slug": "diferencial",
+    "aliases": ["diferencial dianteiro", "final drive"],
+    "function": "Divide o torque entre as rodas dianteiras e permite que girem em velocidades diferentes em curvas.",
+    "location": "Dentro da caixa de câmbio, integrado ao eixo de saída dianteiro.",
+    "serviceNotes": [
+      "O Gol CLi 1.6 1995 tem tração dianteira e câmbio manual de 5 marchas (ficha pública).",
+      "Ruídos ou vazamento nos retentores dos semi-eixos indicam revisão do diferencial.",
+      "Relação de diferencial e folgas não consolidadas nas fontes: conferir no manual da unidade."
+    ],
+    "tools": ["macaco e cavalete", "bacia de óleo"],
+    "warnings": ["Trabalho interno de câmbio exige oficina especializada."],
+    "difficulty": 2,
+    "sources": ["ficha-carrosnaweb", "manual-reparacion-gol-g2", "volda-catalogo"],
+    "review": {
+      "status": "reviewed",
+      "notes": "Conferido contra fontes em 18/12/2026; conferência física pendente."
+    },
+    "confidence": "medium",
+    "tags": ["transmissão", "diferencial", "tração dianteira"],
+    "kind": "rotating"
+  },
+  {
+    "id": "part.transmission.half-shafts",
+    "systemId": "transmission",
+    "assemblyId": "asm.transmission.driveshafts",
+    "name": "Semi-eixos com juntas homocinéticas",
+    "slug": "semi-eixos-homocineticas",
+    "aliases": ["semi-eixo", "homocinética", "coifa", "CV joint"],
+    "function": "Transmitem o torque do diferencial às rodas dianteiras permitindo o movimento da suspensão.",
+    "location": "Entre o câmbio/diferencial e os cubos das rodas dianteiras.",
+    "serviceNotes": [
+      "Volda lista homocinéticas, pivôs, semi-eixos e coifas para o Gol G2.",
+      "Inspecione coifas rasgadas e vazamento de graxa; troque a coifa antes de perder a junta.",
+      "Torque da porca do cubo não consolidado nas fontes: conferir no manual da unidade."
+    ],
+    "tools": ["macaco e cavalete", "chave de roda", "alicate"],
+    "warnings": [
+      "Não rode com coifa rasgada: a perda de graxa danifica a homocinética rapidamente."
+    ],
+    "difficulty": 2,
+    "sources": ["ficha-carrosnaweb", "volda-catalogo", "manual-reparacion-gol-g2"],
+    "review": {
+      "status": "reviewed",
+      "notes": "Conferido contra fontes em 18/12/2026; conferência física pendente."
+    },
+    "confidence": "medium",
+    "tags": ["transmissão", "semi-eixo", "homocinética"],
+    "kind": "rotating"
+  },
+  {
+    "id": "part.transmission.shift-linkage",
+    "systemId": "transmission",
+    "assemblyId": "asm.transmission.controls",
+    "name": "Alavanca e cabos de seleção de marchas",
+    "slug": "alavanca-e-cabos-de-marchas",
+    "aliases": ["alavanca de câmbio", "cabos de seleção", "shift linkage"],
+    "function": "Conectam a alavanca no habitáculo à caixa de marchas para selecionar as 5 marchas e a ré.",
+    "location": "Do console central até a caixa de câmbio.",
+    "serviceNotes": [
+      "Câmbio manual de 5 marchas com tração dianteira (ficha pública).",
+      "Folga ou dificuldade para engatar marchas pode indicar buchas/cabos desgastados ou regulagem.",
+      "Regulagem e torques não consolidados nas fontes: conferir no manual da unidade."
+    ],
+    "tools": ["chave de fenda", "alicate"],
+    "warnings": ["Não force a alavanca com o carro em movimento para evitar danos à caixa."],
+    "difficulty": 2,
+    "sources": ["manual-reparacion-gol-g2", "manual-haynes-golf-jetta-mk2", "ficha-carrosnaweb"],
+    "review": {
+      "status": "reviewed",
+      "notes": "Conferido contra fontes em 18/12/2026; conferência física pendente."
+    },
+    "confidence": "low",
+    "tags": ["transmissão", "câmbio", "comando"],
+    "kind": "other"
   }
 ]

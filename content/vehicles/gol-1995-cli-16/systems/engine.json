@@ -165,24 +165,6 @@
       "quantity": 1
     },
     {
-      "id": "occ.engine.crankcase",
-      "assemblyId": "asm.engine.crankcase",
-      "partId": "part.engine.crankcase",
-      "quantity": 1
-    },
-    {
-      "id": "occ.engine.crankcase-plug",
-      "assemblyId": "asm.engine.crankcase",
-      "partId": "part.engine.crankcase-plug",
-      "quantity": 1
-    },
-    {
-      "id": "occ.engine.crankcase-gasket",
-      "assemblyId": "asm.engine.crankcase",
-      "partId": "part.engine.crankcase-gasket",
-      "quantity": 1
-    },
-    {
       "id": "occ.engine.cylinder-head",
       "assemblyId": "asm.engine.cylinder-head",
       "partId": "part.engine.cylinder-head",
@@ -253,30 +235,6 @@
       "assemblyId": "asm.engine.block",
       "partId": "part.engine.connecting-rod",
       "quantity": 4
-    },
-    {
-      "id": "occ.engine.oil-pump",
-      "assemblyId": "asm.engine.lubrication",
-      "partId": "part.engine.oil-pump",
-      "quantity": 1
-    },
-    {
-      "id": "occ.engine.oil-filter",
-      "assemblyId": "asm.engine.lubrication",
-      "partId": "part.engine.oil-filter",
-      "quantity": 1
-    },
-    {
-      "id": "occ.engine.dipstick",
-      "assemblyId": "asm.engine.lubrication",
-      "partId": "part.engine.dipstick",
-      "quantity": 1
-    },
-    {
-      "id": "occ.engine.water-pump",
-      "assemblyId": "asm.engine.auxiliaries",
-      "partId": "part.engine.water-pump",
-      "quantity": 1
     },
     {
       "id": "occ.engine.intake-manifold",

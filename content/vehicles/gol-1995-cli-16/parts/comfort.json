@@ -1,0 +1,133 @@
+[
+  {
+    "id": "part.comfort.door-locks",
+    "systemId": "comfort",
+    "assemblyId": "asm.comfort.locks",
+    "name": "Fechaduras e travas das portas",
+    "slug": "fechaduras-e-travas",
+    "aliases": ["fechadura", "trava", "door lock"],
+    "function": "Travam e liberam portas e tampa traseira, com tambor/chave e trava interna.",
+    "location": "Nas bordas das portas e tampa traseira.",
+    "serviceNotes": [
+      "Se uma porta não abre/tranca, verifique haste, cilindro e trava interna antes de forçar.",
+      "Travamento elétrico/centralizado é opcional e deve ser confirmado na unidade."
+    ],
+    "tools": ["chave de fenda", "alicate de plástico"],
+    "warnings": ["Não force a chave com a porta travada por outro lado."],
+    "difficulty": 2,
+    "sources": ["manual-reparacion-gol-g2", "manual-proprietario-gol-1995"],
+    "review": {
+      "status": "reviewed",
+      "notes": "Conferido contra fontes em 18/12/2026; conferência física pendente."
+    },
+    "confidence": "low",
+    "tags": ["cabine", "portas", "fechaduras"],
+    "kind": "other"
+  },
+  {
+    "id": "part.comfort.window-regulators",
+    "systemId": "comfort",
+    "assemblyId": "asm.comfort.windows",
+    "name": "Máquinas de vidro e vidros das portas",
+    "slug": "maquinas-de-vidro",
+    "aliases": ["máquina de vidro", "vidro elétrico", "window regulator"],
+    "function": "Movimentam os vidros das portas para ventilação e fechamento.",
+    "location": "Dentro das portas.",
+    "serviceNotes": [
+      "Vidros elétricos são opcionais e precisam ser confirmados; o acionamento manual usa manivela.",
+      "Vidro emperrado pode indicar trilho sujo ou máquina desgastada."
+    ],
+    "tools": ["chave de fenda", "pano limpo"],
+    "warnings": ["Ao remover a forração, apoie o vidro para não quebrar."],
+    "difficulty": 2,
+    "sources": ["manual-reparacion-gol-g2", "manual-proprietario-gol-1995"],
+    "review": {
+      "status": "reviewed",
+      "notes": "Conferido contra fontes em 18/12/2026; conferência física pendente."
+    },
+    "confidence": "low",
+    "tags": ["cabine", "portas", "vidros"],
+    "kind": "other"
+  },
+  {
+    "id": "part.comfort.exterior-mirrors",
+    "systemId": "comfort",
+    "assemblyId": "asm.comfort.mirrors",
+    "name": "Retrovisores externos",
+    "slug": "retrovisores-externos",
+    "aliases": ["retrovisores", "espelhos", "door mirrors"],
+    "function": "Permitem ver o trânsito atrás e nas laterais do carro.",
+    "location": "Portas dianteiras, junto à base dos vidros.",
+    "serviceNotes": [
+      "O modelo 3D inclui retrovisores na linha da cintura.",
+      "Ajuste elétrico é opcional e deve ser confirmado na unidade.",
+      "Verifique fixação/borracha e regulagem; vidro solto exige troca."
+    ],
+    "tools": ["chave de fenda"],
+    "warnings": ["Não force o ajuste manual se houver motor elétrico."],
+    "difficulty": 2,
+    "sources": [
+      "manual-proprietario-gol-1995",
+      "manual-reparacion-gol-g2",
+      "manual-haynes-golf-jetta-mk2"
+    ],
+    "review": {
+      "status": "reviewed",
+      "notes": "Conferido contra fontes em 18/12/2026; conferência física pendente."
+    },
+    "confidence": "low",
+    "tags": ["carroceria", "cabine", "retrovisores"],
+    "kind": "other"
+  },
+  {
+    "id": "part.comfort.radio",
+    "systemId": "comfort",
+    "assemblyId": "asm.comfort.audio",
+    "name": "Rádio automotivo",
+    "slug": "radio",
+    "aliases": ["rádio", "som", "head unit"],
+    "function": "Recebe transmissão de rádio e amplifica o som para os alto-falantes.",
+    "location": "Console central do painel.",
+    "serviceNotes": [
+      "O modelo 3D inclui rádio no console central.",
+      "O rádio de época pode ser AM/FM com toca-fitas ou opcional; confirmar na unidade.",
+      "Se não liga, verifique fusível e alimentação/terra antes de condenar o aparelho."
+    ],
+    "tools": ["chave de fenda", "multímetro"],
+    "warnings": ["Desconecte a bateria antes de remover o rádio."],
+    "difficulty": 2,
+    "sources": ["manual-proprietario-gol-1995", "manual-reparacion-gol-g2"],
+    "review": {
+      "status": "reviewed",
+      "notes": "Conferido contra fontes em 18/12/2026; conferência física pendente."
+    },
+    "confidence": "low",
+    "tags": ["cabine", "áudio", "elétrica"],
+    "kind": "electrical"
+  },
+  {
+    "id": "part.comfort.speakers",
+    "systemId": "comfort",
+    "assemblyId": "asm.comfort.audio",
+    "name": "Alto-falantes",
+    "slug": "alto-falantes",
+    "aliases": ["alto-falante", "speakers"],
+    "function": "Reproduzem o áudio do rádio no interior da cabine.",
+    "location": "Forrações das portas/tampa traseira (conferir na unidade).",
+    "serviceNotes": [
+      "O modelo 3D inclui alto-falantes nas portas.",
+      "Distorção ou ausência de som em um lado pode indicar falante ou fiação; troque em pares se possível."
+    ],
+    "tools": ["chave de fenda"],
+    "warnings": ["Não fure a forração sem conferir a posição original do alto-falante."],
+    "difficulty": 2,
+    "sources": ["manual-reparacion-gol-g2", "manual-proprietario-gol-1995"],
+    "review": {
+      "status": "reviewed",
+      "notes": "Conferido contra fontes em 18/12/2026; conferência física pendente."
+    },
+    "confidence": "low",
+    "tags": ["cabine", "áudio"],
+    "kind": "other"
+  }
+]

@@ -1,0 +1,104 @@
+{
+  "id": "cabin",
+  "vehicleId": "gol-1995-cli-16",
+  "name": "Cabine, segurança e acabamento",
+  "slug": "cabine-seguranca-e-acabamento",
+  "description": "Bancos, cintos de segurança, volante e acabamento interno.",
+  "order": 16,
+  "assemblies": [
+    {
+      "id": "asm.cabin.system",
+      "name": "Cabine, segurança e acabamento",
+      "slug": "cabine-seguranca-e-acabamento",
+      "description": "Bancos, cintos, volante e acabamento interno.",
+      "order": 1
+    },
+    {
+      "id": "asm.cabin.seats",
+      "name": "Bancos",
+      "slug": "bancos",
+      "description": "Bancos dianteiros e traseiro.",
+      "order": 1,
+      "parentId": "asm.cabin.system"
+    },
+    {
+      "id": "asm.cabin.safety",
+      "name": "Segurança passiva",
+      "slug": "seguranca-passiva",
+      "description": "Cintos de segurança.",
+      "order": 2,
+      "parentId": "asm.cabin.system"
+    },
+    {
+      "id": "asm.cabin.controls",
+      "name": "Comandos e acabamento",
+      "slug": "comandos-e-acabamento",
+      "description": "Volante e revestimentos internos.",
+      "order": 3,
+      "parentId": "asm.cabin.system"
+    },
+    {
+      "id": "asm.cabin.trim",
+      "parentId": "asm.cabin.system",
+      "name": "Acabamento interno",
+      "slug": "acabamento-interno",
+      "description": "Carpete, forrações e painéis internos.",
+      "order": 4
+    }
+  ],
+  "occurrences": [
+    {
+      "id": "occ.cabin.front-seats",
+      "assemblyId": "asm.cabin.seats",
+      "partId": "part.cabin.front-seats",
+      "quantity": 2
+    },
+    {
+      "id": "occ.cabin.rear-seat",
+      "assemblyId": "asm.cabin.seats",
+      "partId": "part.cabin.rear-seat",
+      "quantity": 1
+    },
+    {
+      "id": "occ.cabin.seat-belts",
+      "assemblyId": "asm.cabin.safety",
+      "partId": "part.cabin.seat-belts",
+      "quantity": 1
+    },
+    {
+      "id": "occ.cabin.steering-wheel",
+      "assemblyId": "asm.cabin.controls",
+      "partId": "part.cabin.steering-wheel",
+      "quantity": 1
+    },
+    {
+      "id": "occ.cabin.interior-trim",
+      "assemblyId": "asm.cabin.trim",
+      "partId": "part.cabin.interior-trim",
+      "quantity": 1
+    }
+  ],
+  "relations": [
+    {
+      "id": "rel.cabin.seats.belts",
+      "type": "matesWith",
+      "from": "occ.cabin.seat-belts",
+      "to": ["occ.cabin.front-seats", "occ.cabin.rear-seat"],
+      "description": "Os cintos prendem os ocupantes aos bancos."
+    },
+    {
+      "id": "rel.cabin.steering.column",
+      "type": "connectsMechanical",
+      "from": "occ.cabin.steering-wheel",
+      "to": ["occ.suspension.steering-column"],
+      "description": "O volante transmite o giro à coluna de direção."
+    },
+    {
+      "id": "rel.cabin.seats.floor",
+      "type": "fastens",
+      "from": "occ.cabin.front-seats",
+      "to": ["occ.body.floor-pan"],
+      "description": "Os bancos são fixados ao assoalho por parafusos/trilhos."
+    }
+  ]
+}

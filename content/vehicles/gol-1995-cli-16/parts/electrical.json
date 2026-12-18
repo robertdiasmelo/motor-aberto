@@ -1,0 +1,153 @@
+[
+  {
+    "id": "part.ignition.alternator",
+    "systemId": "electrical",
+    "assemblyId": "asm.electrical.charging",
+    "name": "Alternador",
+    "slug": "alternador",
+    "aliases": ["gerador", "alternator"],
+    "function": "Gera energia elétrica com o motor funcionando para recarregar a bateria e alimentar os sistemas do carro.",
+    "location": "Lateral do bloco do motor, acionado pela correia de acessórios Poly-V.",
+    "material": "Carcaça de alumínio com enrolamentos de cobre e retificador",
+    "oemNumbers": ["026 903 015 45", "048 903 017"],
+    "serviceNotes": [
+      "Catálogo 2008 lista 026 903 015 45 (14V 34–90A Bosch) e 048 903 017 (14V 50–90A para ar-condicionado/direção hidráulica).",
+      "É acionado pela correia de acessórios Poly-V, não pela correia dentada.",
+      "Meça a tensão de carga com multímetro conforme o manual da unidade — valor de referência não consolidado nas fontes."
+    ],
+    "tools": ["multímetro", "chave de fenda", "alicate"],
+    "warnings": [
+      "Desconecte a bateria antes de remover o alternador.",
+      "Não teste desconectando o polo da bateria com o motor ligado: pode danificar a eletrônica."
+    ],
+    "difficulty": 2,
+    "sources": [
+      "catalogo-pecas-gol-saveiro-2008",
+      "manual-reparacion-gol-g2",
+      "manual-haynes-golf-jetta-mk2"
+    ],
+    "review": {
+      "status": "reviewed",
+      "notes": "Conferido contra catálogo 2008 em 18/12/2026; conferência física pendente."
+    },
+    "confidence": "medium",
+    "tags": ["ignição", "elétrica", "alternador", "bateria"],
+    "kind": "electrical"
+  },
+  {
+    "id": "part.electrical.battery",
+    "systemId": "electrical",
+    "assemblyId": "asm.electrical.starting",
+    "name": "Bateria",
+    "slug": "bateria",
+    "aliases": ["bateria", "acumulador"],
+    "function": "Armazena energia para a partida e alimenta os circuitos elétricos com o motor desligado ou em baixa rotação.",
+    "location": "Compartimento do motor, em bandeja fixa.",
+    "serviceNotes": [
+      "Confira terminais limpos e apertados; gás liberado pela bateria é inflamável.",
+      "Ao desconectar, prefira primeiro o polo negativo para evitar curto.",
+      "Capacidade (Ah) e dimensões não consolidadas nas fontes: conferir na etiqueta da bateria instalada."
+    ],
+    "tools": ["chave 10 mm", "escova de aço", "multímetro"],
+    "warnings": ["Não provoque faíscas perto da bateria e use óculos ao manusear."],
+    "difficulty": 2,
+    "sources": [
+      "manual-reparacion-gol-g2",
+      "manual-haynes-golf-jetta-mk2",
+      "manual-proprietario-gol-g2"
+    ],
+    "review": {
+      "status": "reviewed",
+      "notes": "Conferido contra fontes em 18/12/2026; conferência física pendente."
+    },
+    "confidence": "medium",
+    "tags": ["elétrica", "bateria", "partida"],
+    "kind": "battery"
+  },
+  {
+    "id": "part.electrical.starter-motor",
+    "systemId": "electrical",
+    "assemblyId": "asm.electrical.starting",
+    "name": "Motor de partida",
+    "slug": "motor-de-partida",
+    "aliases": ["motor de arranque", "bendix", "starter motor"],
+    "function": "Transforma energia elétrica em rotação para girar o volante do motor e iniciar a combustão.",
+    "location": "Lateral do bloco, junto ao volante do motor.",
+    "serviceNotes": [
+      "Catálogo 2008 cobre o motor de partida AP 8V no grupo 911-30 (componentes internos ZBC/ZBA).",
+      "Se só houver estalo, verifique bateria, cabos e solenoide antes de trocar o motor de partida.",
+      "Torque dos parafusos de fixação não consolidado nas fontes: conferir no manual da unidade."
+    ],
+    "tools": ["chave de soquete", "multímetro", "macaco e cavalete"],
+    "warnings": ["Desconecte o polo negativo da bateria antes de remover o motor de partida."],
+    "difficulty": 2,
+    "sources": [
+      "catalogo-pecas-gol-saveiro-2008",
+      "manual-reparacion-gol-g2",
+      "manual-haynes-golf-jetta-mk2"
+    ],
+    "review": {
+      "status": "reviewed",
+      "notes": "Conferido contra fontes em 18/12/2026; conferência física pendente."
+    },
+    "confidence": "medium",
+    "tags": ["elétrica", "partida", "motor de partida"],
+    "kind": "electric_motor"
+  },
+  {
+    "id": "part.electrical.fuse-box",
+    "systemId": "electrical",
+    "assemblyId": "asm.electrical.protection",
+    "name": "Caixa de fusíveis e relés",
+    "slug": "caixa-de-fusiveis",
+    "aliases": ["caixa de fusíveis", "central de fusíveis", "fuse box"],
+    "function": "Concentra fusíveis e relés que protegem os circuitos do carro.",
+    "location": "Sob o painel/lado do motorista ou no compartimento do motor (conferir na unidade).",
+    "serviceNotes": [
+      "Substitua fusível sempre por outro de mesma amperagem.",
+      "Se um fusível queimar repetidamente, procure curto no circuito antes de trocar de novo.",
+      "Diagrama e posição dos fusíveis: conferir na tampa/manual do veículo."
+    ],
+    "tools": ["chave de fenda", "multímetro"],
+    "warnings": ["Nunca use arame ou lâmina no lugar do fusível."],
+    "difficulty": 2,
+    "sources": [
+      "manual-reparacion-gol-g2",
+      "manual-proprietario-gol-g2",
+      "manual-haynes-golf-jetta-mk2"
+    ],
+    "review": {
+      "status": "reviewed",
+      "notes": "Conferido contra fontes em 18/12/2026; conferência física pendente."
+    },
+    "confidence": "medium",
+    "tags": ["elétrica", "fusíveis", "proteção"],
+    "kind": "electrical"
+  },
+  {
+    "id": "part.electrical.ground-cables",
+    "systemId": "electrical",
+    "assemblyId": "asm.electrical.protection",
+    "name": "Cabos de alimentação e terra",
+    "slug": "cabos-de-alimentacao-e-terra",
+    "aliases": ["cabo de bateria", "cabo terra", "wiring harness"],
+    "function": "Ligam bateria, motor de partida, alternador e carroceria ao terra comum.",
+    "location": "Da bateria ao motor de partida/bloco e à carroceria.",
+    "serviceNotes": [
+      "Oxidação nos terminais causa partida lenta, luzes fracas e falhas elétricas.",
+      "Inspecione isolamento, terminais e pontos de massa; troque cabos ressecados.",
+      "Bitola e roteamento não consolidados nas fontes: conferir no manual da unidade."
+    ],
+    "tools": ["chave 10 mm", "multímetro"],
+    "warnings": ["Desconecte o polo negativo antes de mexer nos cabos."],
+    "difficulty": 2,
+    "sources": ["manual-reparacion-gol-g2", "manual-haynes-golf-jetta-mk2"],
+    "review": {
+      "status": "reviewed",
+      "notes": "Conferido contra fontes em 18/12/2026; conferência física pendente."
+    },
+    "confidence": "low",
+    "tags": ["elétrica", "cabos", "terra"],
+    "kind": "electrical"
+  }
+]

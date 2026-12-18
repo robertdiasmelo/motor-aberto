@@ -1,0 +1,69 @@
+{
+  "id": "hvac",
+  "vehicleId": "gol-1995-cli-16",
+  "name": "Ventilação e aquecimento",
+  "slug": "ventilacao-e-aquecimento",
+  "description": "Núcleo do aquecedor, ventoinha e comandos (ar-condicionado opcional a confirmar).",
+  "order": 14,
+  "assemblies": [
+    {
+      "id": "asm.hvac.system",
+      "name": "Ventilação e aquecimento",
+      "slug": "ventilacao-e-aquecimento",
+      "description": "Sistema de ventilação e aquecimento da cabine (ar-condicionado a confirmar).",
+      "order": 1
+    },
+    {
+      "id": "asm.hvac.heating",
+      "name": "Aquecimento",
+      "slug": "aquecimento",
+      "description": "Núcleo do aquecedor.",
+      "order": 1,
+      "parentId": "asm.hvac.system"
+    },
+    {
+      "id": "asm.hvac.ventilation",
+      "name": "Ventilação",
+      "slug": "ventilacao",
+      "description": "Soprador e comandos de ar.",
+      "order": 2,
+      "parentId": "asm.hvac.system"
+    }
+  ],
+  "occurrences": [
+    {
+      "id": "occ.hvac.heater-core",
+      "assemblyId": "asm.hvac.heating",
+      "partId": "part.hvac.heater-core",
+      "quantity": 1
+    },
+    {
+      "id": "occ.hvac.blower-motor",
+      "assemblyId": "asm.hvac.ventilation",
+      "partId": "part.hvac.blower-motor",
+      "quantity": 1
+    },
+    {
+      "id": "occ.hvac.controls",
+      "assemblyId": "asm.hvac.ventilation",
+      "partId": "part.hvac.controls",
+      "quantity": 1
+    }
+  ],
+  "relations": [
+    {
+      "id": "rel.hvac.heater-core.cooling",
+      "type": "connectsFluid",
+      "from": "occ.hvac.heater-core",
+      "to": ["occ.engine.water-pump", "occ.cooling.thermostat"],
+      "description": "O núcleo do aquecedor recebe líquido quente do motor/circuito de arrefecimento."
+    },
+    {
+      "id": "rel.hvac.blower.heating",
+      "type": "matesWith",
+      "from": "occ.hvac.blower-motor",
+      "to": ["occ.hvac.heater-core", "occ.hvac.controls"],
+      "description": "A ventoinha sopra ar pelo aquecedor conforme os comandos."
+    }
+  ]
+}

@@ -158,5 +158,34 @@
     "confidence": "medium",
     "tags": ["escape", "emissões", "catalisador"],
     "kind": "other"
+  },
+  {
+    "id": "part.fuel-exhaust.fuel-lines",
+    "systemId": "fuel-exhaust",
+    "assemblyId": "asm.fuel-exhaust.fuel",
+    "name": "Linhas de combustível",
+    "slug": "linhas-de-combustivel",
+    "aliases": ["tubulação de combustível", "mangueiras de combustível", "fuel lines"],
+    "function": "Levam o combustível do tanque/bomba até o filtro e o corpo de borboleta, com retorno e respiro de vapores.",
+    "location": "Sob o assoalho, pelo túnel central, até o compartimento do motor.",
+    "serviceNotes": [
+      "Inspecione ressecamento, amassados e vazamentos nas conexões; não dobre mangueiras rígidas.",
+      "Trabalhe com o sistema despressurizado e longe de fontes de ignição."
+    ],
+    "tools": ["alicate de abraçadeira", "pano limpo"],
+    "warnings": ["Combustível é inflamável: não fume nem gere faíscas."],
+    "difficulty": 2,
+    "sources": [
+      "manual-reparacion-gol-g2",
+      "manual-haynes-golf-jetta-mk2",
+      "catalogo-pecas-gol-saveiro-2008"
+    ],
+    "review": {
+      "status": "reviewed",
+      "notes": "Conferido contra fontes em 18/12/2026; conferência física pendente."
+    },
+    "confidence": "medium",
+    "tags": ["alimentação", "combustível", "linhas"],
+    "kind": "pipe"
   }
 ]

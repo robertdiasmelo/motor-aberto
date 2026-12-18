@@ -28,6 +28,14 @@
       "slug": "suspensao-traseira-eixo-de-torcao",
       "description": "Eixo de torção e amortecedores traseiros.",
       "order": 2
+    },
+    {
+      "id": "asm.suspension.steering",
+      "name": "Direção",
+      "slug": "direcao",
+      "description": "Caixa de direção, terminais e coluna.",
+      "order": 3,
+      "parentId": "asm.suspension.system"
     }
   ],
   "occurrences": [
@@ -54,6 +62,30 @@
       "assemblyId": "asm.suspension.rear",
       "partId": "part.suspension.rear-shock",
       "quantity": 1
+    },
+    {
+      "id": "occ.suspension.steering-rack",
+      "assemblyId": "asm.suspension.steering",
+      "partId": "part.suspension.steering-rack",
+      "quantity": 1
+    },
+    {
+      "id": "occ.suspension.tie-rod-ends",
+      "assemblyId": "asm.suspension.steering",
+      "partId": "part.suspension.tie-rod-ends",
+      "quantity": 2
+    },
+    {
+      "id": "occ.suspension.steering-column",
+      "assemblyId": "asm.suspension.steering",
+      "partId": "part.suspension.steering-column",
+      "quantity": 1
+    },
+    {
+      "id": "occ.suspension.front-control-arm",
+      "assemblyId": "asm.suspension.front",
+      "partId": "part.suspension.front-control-arm",
+      "quantity": 2
     }
   ],
   "relations": [
@@ -77,6 +109,34 @@
       "from": "occ.suspension.rear-shock",
       "to": ["occ.suspension.rear-beam"],
       "description": "O amortecedor traseiro controla o movimento do eixo de torção."
+    },
+    {
+      "id": "rel.suspension.steering-column.rack",
+      "type": "connectsMechanical",
+      "from": "occ.suspension.steering-column",
+      "to": ["occ.suspension.steering-rack"],
+      "description": "A coluna transmite o giro do volante à caixa de direção."
+    },
+    {
+      "id": "rel.suspension.rack.tie-rods",
+      "type": "connectsMechanical",
+      "from": "occ.suspension.steering-rack",
+      "to": ["occ.suspension.tie-rod-ends"],
+      "description": "A caixa de direção movimenta os terminais de direção."
+    },
+    {
+      "id": "rel.suspension.tie-rods.hubs",
+      "type": "matesWith",
+      "from": "occ.suspension.tie-rod-ends",
+      "to": ["occ.wheels.rim"],
+      "description": "Os terminais de direção esterçam as mangas de eixo das rodas dianteiras."
+    },
+    {
+      "id": "rel.suspension.control-arm.strut",
+      "type": "matesWith",
+      "from": "occ.suspension.front-control-arm",
+      "to": ["occ.suspension.front-strut", "occ.wheels.rim"],
+      "description": "A bandeja liga o subchassi à manga de eixo, formando a suspensão McPherson."
     }
   ]
 }

@@ -60,6 +60,12 @@
       "assemblyId": "asm.cooling.circuit",
       "partId": "part.cooling.coolant-reservoir",
       "quantity": 1
+    },
+    {
+      "id": "occ.engine.water-pump",
+      "assemblyId": "asm.cooling.circuit",
+      "partId": "part.engine.water-pump",
+      "quantity": 1
     }
   ],
   "relations": [

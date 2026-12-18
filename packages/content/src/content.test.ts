@@ -14,9 +14,9 @@ describe("conteúdo do Gol 1995", () => {
     expect(bundle.vehicle.engine?.displacementCc).toBe(1596);
     expect(bundle.vehicle.engine?.fuelSystem).toBe("single_point_injection");
     expect(bundle.vehicle.powertrain).toBe("combustion");
-    expect(bundle.systems).toHaveLength(10);
+    expect(bundle.systems).toHaveLength(17);
     expect(bundle.systems[0]?.assemblies).toHaveLength(12);
-    expect(bundle.parts).toHaveLength(59);
+    expect(bundle.parts).toHaveLength(103);
     expect(bundle.procedures).toHaveLength(6);
     expect(bundle.diagnostics).toHaveLength(6);
     expect(bundle.diagnostics.map((d) => d.id)).toEqual([
@@ -27,28 +27,37 @@ describe("conteúdo do Gol 1995", () => {
       "diag.ignition.no-start",
       "diag.ignition.no-charge",
     ]);
-    expect(bundle.systems[0]?.occurrences).toHaveLength(25);
+    expect(bundle.systems[0]?.occurrences).toHaveLength(18);
     expect(bundle.systems[0]?.relations).toHaveLength(21);
     expect(bundle.systems[1]?.id).toBe("cooling");
-    expect(bundle.systems[1]?.occurrences).toHaveLength(5);
+    expect(bundle.systems[1]?.occurrences).toHaveLength(6);
     expect(bundle.systems[1]?.relations).toHaveLength(4);
     expect(bundle.systems[2]?.id).toBe("ignition");
-    expect(bundle.systems[2]?.occurrences).toHaveLength(7);
-    expect(bundle.systems[2]?.relations).toHaveLength(9);
+    expect(bundle.systems[2]?.occurrences).toHaveLength(8);
+    expect(bundle.systems[2]?.relations).toHaveLength(11);
     expect(bundle.systems[3]?.id).toBe("fuel-exhaust");
-    expect(bundle.systems[3]?.occurrences).toHaveLength(5);
-    expect(bundle.systems[3]?.relations).toHaveLength(5);
+    expect(bundle.systems[3]?.occurrences).toHaveLength(6);
+    expect(bundle.systems[3]?.relations).toHaveLength(6);
     expect(bundle.systems[4]?.id).toBe("transmission");
-    expect(bundle.systems[4]?.occurrences).toHaveLength(3);
-    expect(bundle.systems[4]?.relations).toHaveLength(3);
+    expect(bundle.systems[4]?.occurrences).toHaveLength(6);
+    expect(bundle.systems[4]?.relations).toHaveLength(6);
     expect(bundle.systems[5]?.id).toBe("wheels");
     expect(bundle.systems[5]?.occurrences).toHaveLength(3);
     expect(bundle.systems[6]?.id).toBe("suspension");
-    expect(bundle.systems[6]?.occurrences).toHaveLength(4);
+    expect(bundle.systems[6]?.occurrences).toHaveLength(8);
     expect(bundle.systems[7]?.id).toBe("brakes");
-    expect(bundle.systems[7]?.relations).toHaveLength(4);
+    expect(bundle.systems[7]?.relations).toHaveLength(8);
     expect(bundle.systems[8]?.id).toBe("body");
     expect(bundle.systems[9]?.id).toBe("lubrication");
+    expect(bundle.systems[9]?.occurrences).toHaveLength(7);
+    expect(bundle.systems[10]?.id).toBe("electrical");
+    expect(bundle.systems[10]?.occurrences).toHaveLength(5);
+    expect(bundle.systems[11]?.id).toBe("lighting");
+    expect(bundle.systems[12]?.id).toBe("instrumentation");
+    expect(bundle.systems[13]?.id).toBe("hvac");
+    expect(bundle.systems[14]?.id).toBe("wipers");
+    expect(bundle.systems[15]?.id).toBe("cabin");
+    expect(bundle.systems[16]?.id).toBe("comfort");
     expect(bundle.parts.every((part) => part.kind !== undefined)).toBe(true);
   });
 
