@@ -1,0 +1,72 @@
+[
+  {
+    "id": "proc.lighting.inspection",
+    "vehicleId": "gol-1995-cli-16",
+    "systemId": "lighting",
+    "title": "Revisar iluminação e sinalização",
+    "slug": "revisar-iluminacao-e-sinalizacao",
+    "difficulty": 1,
+    "estimatedMinutes": 15,
+    "tools": ["chave de fenda", "pano limpo", "multímetro"],
+    "partIds": [
+      "part.lighting.headlights",
+      "part.lighting.taillights",
+      "part.lighting.license-plate-light",
+      "part.lighting.brake-light-switch"
+    ],
+    "safety": [
+      "Não toque na ampola de vidro com os dedos; use pano limpo.",
+      "Desligue a chave ao trocar lâmpadas/fusíveis."
+    ],
+    "steps": [
+      {
+        "id": "proc.lighting.inspection.step-1",
+        "order": 1,
+        "title": "Verifique faróis e lanternas",
+        "instruction": "Ligue os faróis (baixo/alto) e confira faróis dianteiros e lanternas traseiras, observando lâmpadas queimadas ou embaçadas.",
+        "partIds": ["part.lighting.headlights", "part.lighting.taillights"],
+        "tools": ["pano limpo"],
+        "verification": "Todas as funções de iluminação dianteira e traseira acendem com brilho uniforme."
+      },
+      {
+        "id": "proc.lighting.inspection.step-2",
+        "order": 2,
+        "title": "Confira setas, luz de placa e luz de freio",
+        "instruction": "Acione setas, marcha a ré e peça para alguém observar as lanternas/luz de placa enquanto pisa no freio.",
+        "partIds": [
+          "part.lighting.taillights",
+          "part.lighting.license-plate-light",
+          "part.lighting.brake-light-switch"
+        ],
+        "tools": [],
+        "verification": "Setas, luz de ré, luz de placa e luz de freio funcionam dos dois lados."
+      },
+      {
+        "id": "proc.lighting.inspection.step-3",
+        "order": 3,
+        "title": "Substitua lâmpadas queimadas",
+        "instruction": "Troque a lâmpada por outra de mesmo tipo/tensão conforme manual ou peça instalada; não force o soquete ressecado.",
+        "partIds": ["part.lighting.headlights", "part.lighting.taillights"],
+        "tools": ["chave de fenda"],
+        "warning": "Não aperte demais parafusos plásticos do soquete."
+      },
+      {
+        "id": "proc.lighting.inspection.step-4",
+        "order": 4,
+        "title": "Verifique fusíveis e interruptor de freio",
+        "instruction": "Se várias luzes falharem, confira fusíveis; se só a luz de freio falhar, inspecione o interruptor junto ao pedal.",
+        "partIds": ["part.lighting.brake-light-switch", "part.electrical.fuse-box"],
+        "tools": ["multímetro"]
+      }
+    ],
+    "sources": [
+      "manual-proprietario-gol-1995",
+      "manual-reparacion-gol-g2",
+      "manual-haynes-golf-jetta-mk2"
+    ],
+    "review": {
+      "status": "reviewed",
+      "notes": "Inspeção baseada em manuais em 18/12/2026; tipos de lâmpada a confirmar na unidade."
+    }
+  }
+]

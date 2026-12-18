@@ -123,7 +123,7 @@
 | 102 | Alto-falantes (`part.comfort.speakers`) — Travas, vidros, retrovisores e áudio — OEM ref.: sem OEM consolidado; conferir                                  | [ ] | [ ]   | [ ]    | [ ]       |                |
 | 103 | Máquinas de vidro e vidros das portas (`part.comfort.window-regulators`) — Travas, vidros, retrovisores e áudio — OEM ref.: sem OEM consolidado; conferir | [ ] | [ ]   | [ ]    | [ ]       |                |
 
-## 3. Procedimentos (6)
+## 3. Procedimentos (13)
 
 ### Trocar a junta da tampa de válvulas (`proc.engine.valve-cover-gasket`)
 
@@ -177,6 +177,55 @@
 - [ ] Capacidades 3,0 L (sem filtro) / 3,5 L (com filtro) e especificação do óleo conferidas no manual.
 - [ ] Torque do bujão 30 Nm com anel novo N 013 849 2 e filtro 026 115 561 3 (suporte 25 Nm, se removido).
 - [ ] Descarte do óleo usado e conferência final da vareta sem vazamentos.
+- [ ] Evidência registrada sem placa/VIN/nº do motor. Revisor: (nome/registro) — Data: dd/mm/aaaa
+
+### Verificar bateria, terminais e carga do alternador (`proc.electrical.charging-check`)
+
+- Passos: 5
+- [ ] Sequência reproduzível e segura na unidade física.
+- [ ] Ferramentas, avisos e critérios de verificação conferidos.
+- [ ] Evidência registrada sem placa/VIN/nº do motor. Revisor: (nome/registro) — Data: dd/mm/aaaa
+
+### Revisar iluminação e sinalização (`proc.lighting.inspection`)
+
+- Passos: 4
+- [ ] Sequência reproduzível e segura na unidade física.
+- [ ] Ferramentas, avisos e critérios de verificação conferidos.
+- [ ] Evidência registrada sem placa/VIN/nº do motor. Revisor: (nome/registro) — Data: dd/mm/aaaa
+
+### Conferir painel e luzes de aviso (`proc.instrumentation.warning-lights`)
+
+- Passos: 4
+- [ ] Sequência reproduzível e segura na unidade física.
+- [ ] Ferramentas, avisos e critérios de verificação conferidos.
+- [ ] Evidência registrada sem placa/VIN/nº do motor. Revisor: (nome/registro) — Data: dd/mm/aaaa
+
+### Testar ventilação, aquecimento e desembaçamento (`proc.hvac.ventilation-check`)
+
+- Passos: 4
+- [ ] Sequência reproduzível e segura na unidade física.
+- [ ] Ferramentas, avisos e critérios de verificação conferidos.
+- [ ] Evidência registrada sem placa/VIN/nº do motor. Revisor: (nome/registro) — Data: dd/mm/aaaa
+
+### Inspecionar e trocar palhetas do limpador (`proc.wipers.inspection`)
+
+- Passos: 4
+- [ ] Sequência reproduzível e segura na unidade física.
+- [ ] Ferramentas, avisos e critérios de verificação conferidos.
+- [ ] Evidência registrada sem placa/VIN/nº do motor. Revisor: (nome/registro) — Data: dd/mm/aaaa
+
+### Inspecionar cintos e fixações dos bancos (`proc.cabin.safety-check`)
+
+- Passos: 4
+- [ ] Sequência reproduzível e segura na unidade física.
+- [ ] Ferramentas, avisos e critérios de verificação conferidos.
+- [ ] Evidência registrada sem placa/VIN/nº do motor. Revisor: (nome/registro) — Data: dd/mm/aaaa
+
+### Verificar travas, vidros, retrovisores e áudio (`proc.comfort.inspection`)
+
+- Passos: 4
+- [ ] Sequência reproduzível e segura na unidade física.
+- [ ] Ferramentas, avisos e critérios de verificação conferidos.
 - [ ] Evidência registrada sem placa/VIN/nº do motor. Revisor: (nome/registro) — Data: dd/mm/aaaa
 
 ## 4. Promoção para `verified`

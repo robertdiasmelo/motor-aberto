@@ -1,0 +1,63 @@
+[
+  {
+    "id": "proc.instrumentation.warning-lights",
+    "vehicleId": "gol-1995-cli-16",
+    "systemId": "instrumentation",
+    "title": "Conferir painel e luzes de aviso",
+    "slug": "conferir-painel-e-luzes-de-aviso",
+    "difficulty": 1,
+    "estimatedMinutes": 10,
+    "tools": ["lanterna", "pano limpo"],
+    "partIds": ["part.instrumentation.cluster", "part.instrumentation.ignition-switch"],
+    "safety": [
+      "Não dirija com luz de óleo ou temperatura acesa.",
+      "Não desmonte o painel com a bateria conectada."
+    ],
+    "steps": [
+      {
+        "id": "proc.instrumentation.warning-lights.step-1",
+        "order": 1,
+        "title": "Teste as luzes de aviso",
+        "instruction": "Ao ligar a chave (sem dar partida), confira se as luzes de bateria, óleo e demais avisos acendem e apagam após a partida.",
+        "partIds": ["part.instrumentation.cluster", "part.instrumentation.ignition-switch"],
+        "tools": [],
+        "verification": "Luzes de aviso acendem no teste e apagam com o motor funcionando normalmente."
+      },
+      {
+        "id": "proc.instrumentation.warning-lights.step-2",
+        "order": 2,
+        "title": "Confira os mostradores",
+        "instruction": "Com o motor ligado em local seguro, observe velocímetro, temperatura e combustível; verifique oscilações ou ponteiro parado.",
+        "partIds": ["part.instrumentation.cluster"],
+        "tools": [],
+        "warning": "Não manuseie o painel com o carro em movimento."
+      },
+      {
+        "id": "proc.instrumentation.warning-lights.step-3",
+        "order": 3,
+        "title": "Verifique cabo do velocímetro e fusíveis",
+        "instruction": "Se apenas o velocímetro falhar, inspecione o cabo do velocímetro; se o painel estiver apagado, confira fusíveis e conectores.",
+        "partIds": ["part.instrumentation.speedometer-cable", "part.electrical.fuse-box"],
+        "tools": ["multímetro"]
+      },
+      {
+        "id": "proc.instrumentation.warning-lights.step-4",
+        "order": 4,
+        "title": "Registre o resultado",
+        "instruction": "Se uma luz de aviso crítica permanecer acesa, consulte o diagnóstico correspondente antes de rodar.",
+        "partIds": ["part.instrumentation.cluster"],
+        "tools": [],
+        "verification": "Painel iluminado e mostradores respondendo sem luz de aviso indevida."
+      }
+    ],
+    "sources": [
+      "manual-proprietario-gol-1995",
+      "manual-reparacion-gol-g2",
+      "manual-haynes-golf-jetta-mk2"
+    ],
+    "review": {
+      "status": "reviewed",
+      "notes": "Passos conferidos contra manuais em 18/12/2026; conferência física pendente."
+    }
+  }
+]

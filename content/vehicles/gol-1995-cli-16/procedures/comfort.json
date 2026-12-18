@@ -1,0 +1,65 @@
+[
+  {
+    "id": "proc.comfort.inspection",
+    "vehicleId": "gol-1995-cli-16",
+    "systemId": "comfort",
+    "title": "Verificar travas, vidros, retrovisores e áudio",
+    "slug": "verificar-travas-vidros-retrovisores-e-audio",
+    "difficulty": 1,
+    "estimatedMinutes": 15,
+    "tools": ["chave de fenda", "multímetro", "pano limpo"],
+    "partIds": [
+      "part.comfort.door-locks",
+      "part.comfort.window-regulators",
+      "part.comfort.exterior-mirrors",
+      "part.comfort.radio",
+      "part.comfort.speakers"
+    ],
+    "safety": [
+      "Não force manivelas, fechaduras ou botões travados.",
+      "Desligue a chave antes de mexer em fusíveis ou conectores do rádio."
+    ],
+    "steps": [
+      {
+        "id": "proc.comfort.inspection.step-1",
+        "order": 1,
+        "title": "Teste fechaduras e travas",
+        "instruction": "Abra e feche as portas e a tampa traseira com chave e trava interna, verificando se todas travam e destravam.",
+        "partIds": ["part.comfort.door-locks"],
+        "tools": [],
+        "verification": "Portas e tampa travam/destravam sem esforço anormal."
+      },
+      {
+        "id": "proc.comfort.inspection.step-2",
+        "order": 2,
+        "title": "Teste as máquinas de vidro",
+        "instruction": "Percorra os vidros das portas até o fim do curso (manual ou elétrico, se equipado), ouvindo ruídos de trilho.",
+        "partIds": ["part.comfort.window-regulators"],
+        "tools": ["pano limpo"],
+        "warning": "Se o vidro elétrico não existir, não force o mecanismo manual."
+      },
+      {
+        "id": "proc.comfort.inspection.step-3",
+        "order": 3,
+        "title": "Ajuste e inspecione os retrovisores",
+        "instruction": "Verifique fixação e regulagem dos retrovisores; se elétrico (opcional), confirme funcionamento.",
+        "partIds": ["part.comfort.exterior-mirrors"],
+        "tools": ["chave de fenda"]
+      },
+      {
+        "id": "proc.comfort.inspection.step-4",
+        "order": 4,
+        "title": "Teste rádio e alto-falantes",
+        "instruction": "Ligue o rádio em volume baixo e confira som nos alto-falantes; se não ligar, verifique fusível e alimentação.",
+        "partIds": ["part.comfort.radio", "part.comfort.speakers", "part.electrical.fuse-box"],
+        "tools": ["multímetro"],
+        "verification": "Rádio liga e ambos os alto-falantes reproduzem áudio sem distorção forte."
+      }
+    ],
+    "sources": ["manual-proprietario-gol-1995", "manual-reparacion-gol-g2"],
+    "review": {
+      "status": "reviewed",
+      "notes": "Passos conferidos contra manuais em 18/12/2026; opcionais (vidro elétrico/retrovisor elétrico) a confirmar na unidade."
+    }
+  }
+]

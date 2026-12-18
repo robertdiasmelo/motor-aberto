@@ -1,0 +1,69 @@
+[
+  {
+    "id": "proc.wipers.inspection",
+    "vehicleId": "gol-1995-cli-16",
+    "systemId": "wipers",
+    "title": "Inspecionar e trocar palhetas do limpador",
+    "slug": "inspecionar-e-trocar-palhetas-do-limpador",
+    "difficulty": 1,
+    "estimatedMinutes": 10,
+    "tools": ["pano limpo", "alicate"],
+    "partIds": [
+      "part.wipers.wiper-blades",
+      "part.wipers.wiper-motor",
+      "part.wipers.washer-pump",
+      "part.wipers.washer-reservoir"
+    ],
+    "safety": [
+      "Não mova os braços do limpador com o sistema ligado.",
+      "Levante os braços com cuidado para não trincar o para-brisa."
+    ],
+    "steps": [
+      {
+        "id": "proc.wipers.inspection.step-1",
+        "order": 1,
+        "title": "Levante os braços e inspecione as palhetas",
+        "instruction": "Levante os braços do limpador e verifique borracha ressecada, rasgos ou trepidação ao passar no vidro.",
+        "partIds": ["part.wipers.wiper-blades"],
+        "tools": ["pano limpo"],
+        "verification": "Borracha flexível e sem riscos/trincas."
+      },
+      {
+        "id": "proc.wipers.inspection.step-2",
+        "order": 2,
+        "title": "Troque as palhetas",
+        "instruction": "Solte a trava da palheta e encaixe a nova no braço até ouvir o clique de fixação.",
+        "partIds": ["part.wipers.wiper-blades"],
+        "tools": ["alicate"],
+        "warning": "Não force o encaixe plástico; confira o modelo da palheta."
+      },
+      {
+        "id": "proc.wipers.inspection.step-3",
+        "order": 3,
+        "title": "Teste o motor e as velocidades",
+        "instruction": "Ligue o limpador em todas as velocidades e no intermitente; observe se o braço percorre todo o curso sem prender.",
+        "partIds": ["part.wipers.wiper-motor", "part.wipers.wiper-blades"],
+        "tools": [],
+        "verification": "Limpador percorre o curso completo sem ruído de atrito."
+      },
+      {
+        "id": "proc.wipers.inspection.step-4",
+        "order": 4,
+        "title": "Teste o lavador",
+        "instruction": "Acione o lavador e confira se a bomba envia líquido aos bicos; se não houver jato, verifique nível, bicos e fusível.",
+        "partIds": ["part.wipers.washer-pump", "part.wipers.washer-reservoir"],
+        "tools": [],
+        "verification": "Jato de líquido sai pelos bicos e o nível do reservatório está adequado."
+      }
+    ],
+    "sources": [
+      "manual-proprietario-gol-1995",
+      "manual-reparacion-gol-g2",
+      "manual-haynes-golf-jetta-mk2"
+    ],
+    "review": {
+      "status": "reviewed",
+      "notes": "Passos conferidos contra manuais em 18/12/2026; conferência física pendente."
+    }
+  }
+]

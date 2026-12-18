@@ -1,0 +1,78 @@
+[
+  {
+    "id": "proc.electrical.charging-check",
+    "vehicleId": "gol-1995-cli-16",
+    "systemId": "electrical",
+    "title": "Verificar bateria, terminais e carga do alternador",
+    "slug": "verificar-bateria-terminais-e-carga",
+    "difficulty": 1,
+    "estimatedMinutes": 20,
+    "tools": ["chave 10 mm", "escova de aço", "multímetro"],
+    "partIds": [
+      "part.electrical.battery",
+      "part.ignition.alternator",
+      "part.electrical.ground-cables",
+      "part.electrical.fuse-box"
+    ],
+    "safety": [
+      "Trabalhe com o motor desligado ao mexer nos terminais.",
+      "Bateria libera gás inflamável: não faça faíscas perto dela.",
+      "Não desconecte o polo da bateria com o motor ligado."
+    ],
+    "steps": [
+      {
+        "id": "proc.electrical.charging-check.step-1",
+        "order": 1,
+        "title": "Inspecione os terminais da bateria",
+        "instruction": "Com o motor desligado, verifique sujeira, oxidação e aperto dos terminais positivo e terra.",
+        "partIds": ["part.electrical.battery", "part.electrical.ground-cables"],
+        "tools": ["chave 10 mm", "escova de aço"],
+        "warning": "Evite encostar ferramentas nos dois polos ao mesmo tempo."
+      },
+      {
+        "id": "proc.electrical.charging-check.step-2",
+        "order": 2,
+        "title": "Confira fusíveis e cabos",
+        "instruction": "Verifique fusíveis do circuito de carga/partida e o estado dos cabos de alimentação e terra.",
+        "partIds": ["part.electrical.fuse-box", "part.electrical.ground-cables"],
+        "tools": ["multímetro"],
+        "verification": "Fusíveis íntegros e cabos sem isolamento ressecado."
+      },
+      {
+        "id": "proc.electrical.charging-check.step-3",
+        "order": 3,
+        "title": "Meça a tensão de carga",
+        "instruction": "Com o motor em marcha lenta, meça a tensão nos terminais da bateria e compare com a especificação do manual da unidade (valor não consolidado nas fontes).",
+        "partIds": ["part.ignition.alternator", "part.electrical.battery"],
+        "tools": ["multímetro"],
+        "verification": "Tensão de carga estável dentro da faixa indicada pelo manual e sem luz de bateria acesa."
+      },
+      {
+        "id": "proc.electrical.charging-check.step-4",
+        "order": 4,
+        "title": "Confira a correia de acessórios",
+        "instruction": "Inspecione a correia Poly-V que aciona o alternador e a bomba d’água, verificando rachaduras e tensão.",
+        "partIds": ["part.ignition.alternator"],
+        "tools": ["chave 13 mm"],
+        "warning": "Desligue o motor antes de tocar na correia e mantenha os dedos longe das polias."
+      },
+      {
+        "id": "proc.electrical.charging-check.step-5",
+        "order": 5,
+        "title": "Registre o resultado",
+        "instruction": "Se a tensão de carga estiver fora da faixa ou a luz permanecer acesa, encaminhe a verificação do alternador/fiação para oficina.",
+        "partIds": ["part.ignition.alternator", "part.electrical.battery"],
+        "tools": []
+      }
+    ],
+    "sources": [
+      "catalogo-pecas-gol-saveiro-2008",
+      "manual-reparacion-gol-g2",
+      "manual-haynes-golf-jetta-mk2"
+    ],
+    "review": {
+      "status": "reviewed",
+      "notes": "Passos conferidos contra dados técnicos consolidados em 18/12/2026; conferência física pendente."
+    }
+  }
+]

@@ -288,7 +288,7 @@
   {
     "id": "diag.ignition.no-start",
     "vehicleId": "gol-1995-cli-16",
-    "systemId": "ignition",
+    "systemId": "electrical",
     "title": "Motor não pega",
     "slug": "motor-nao-pega",
     "symptom": "Ao dar partida o motor gira mas não entra em funcionamento, ou nem gira.",
@@ -374,7 +374,7 @@
   {
     "id": "diag.ignition.no-charge",
     "vehicleId": "gol-1995-cli-16",
-    "systemId": "ignition",
+    "systemId": "electrical",
     "title": "Bateria não carrega (luz de bateria acesa)",
     "slug": "bateria-nao-carrega",
     "symptom": "Luz de bateria acesa com o motor ligado ou bateria descarregando com o carro em uso.",
@@ -431,6 +431,391 @@
       "manual-reparacion-gol-g2",
       "manual-haynes-golf-jetta-mk2"
     ],
+    "review": {
+      "status": "reviewed",
+      "notes": "Árvore conferida contra dados técnicos consolidados em 18/12/2026; conferência física pendente."
+    }
+  },
+  {
+    "id": "diag.lighting.dark",
+    "vehicleId": "gol-1995-cli-16",
+    "systemId": "lighting",
+    "title": "Farol ou lanterna não acende",
+    "slug": "farol-ou-lanterna-nao-acende",
+    "symptom": "Um ou mais faróis, lanternas, setas ou luz de freio não funcionam.",
+    "summary": "Comece por lâmpada, fusível e terra antes de trocar o conjunto óptico.",
+    "urgency": "medium",
+    "order": 7,
+    "checks": [
+      {
+        "id": "diag.lighting.dark.check-1",
+        "order": 1,
+        "title": "Lâmpada e soquete",
+        "test": "Verifique a lâmpada e o soquete do farol/lanterna afetado.",
+        "expected": "Lâmpada íntegra (sem filamento rompido/escurecido) e soquete sem oxidação.",
+        "ifFailed": "Substitua a lâmpada por outra de mesmo tipo/tensão e limpe o soquete.",
+        "partIds": ["part.lighting.headlights", "part.lighting.taillights"],
+        "tools": ["pano limpo", "chave de fenda"]
+      },
+      {
+        "id": "diag.lighting.dark.check-2",
+        "order": 2,
+        "title": "Fusível do circuito",
+        "test": "Confira o fusível correspondente na caixa de fusíveis.",
+        "expected": "Fusível íntegro e de amperagem correta.",
+        "ifFailed": "Troque por fusível de mesma amperagem; se queimar de novo, procure curto.",
+        "partIds": ["part.electrical.fuse-box"],
+        "tools": ["multímetro"]
+      },
+      {
+        "id": "diag.lighting.dark.check-3",
+        "order": 3,
+        "title": "Terra e conector",
+        "test": "Verifique massa e conector do conjunto óptico.",
+        "expected": "Conector firme, sem oxidação, e massa com continuidade.",
+        "ifFailed": "Limpe/repare conector e ponto de terra.",
+        "partIds": [
+          "part.lighting.headlights",
+          "part.lighting.taillights",
+          "part.electrical.ground-cables"
+        ],
+        "tools": ["multímetro"]
+      },
+      {
+        "id": "diag.lighting.dark.check-4",
+        "order": 4,
+        "title": "Interruptor da luz de freio",
+        "test": "Se somente a luz de freio falhar, verifique o interruptor junto ao pedal.",
+        "expected": "Interruptor acionando com o pedal pressionado e liberando ao soltar.",
+        "ifFailed": "Regule ou substitua o interruptor; verifique fusível e lâmpadas.",
+        "partIds": ["part.lighting.brake-light-switch", "part.lighting.taillights"],
+        "tools": ["multímetro"],
+        "warning": "Desligue a chave antes de mexer no interruptor."
+      }
+    ],
+    "conclusion": "Se lâmpadas, fusíveis, conectores e interruptor estiverem corretos e o circuito continuar sem tensão, encaminhe a fiação elétrica para oficina.",
+    "sources": [
+      "manual-proprietario-gol-1995",
+      "manual-reparacion-gol-g2",
+      "manual-haynes-golf-jetta-mk2"
+    ],
+    "review": {
+      "status": "reviewed",
+      "notes": "Árvore conferida contra dados técnicos consolidados em 18/12/2026; conferência física pendente."
+    }
+  },
+  {
+    "id": "diag.instrumentation.panel",
+    "vehicleId": "gol-1995-cli-16",
+    "systemId": "instrumentation",
+    "title": "Painel apagado ou mostradores falhando",
+    "slug": "painel-apagado-ou-mostradores-falhando",
+    "symptom": "Luzes do painel não acendem, ponteiros caem ou velocímetro oscila.",
+    "summary": "Verifique fusíveis, terra e cabo do velocímetro antes de condenar o painel.",
+    "urgency": "medium",
+    "order": 8,
+    "checks": [
+      {
+        "id": "diag.instrumentation.panel.check-1",
+        "order": 1,
+        "title": "Fusíveis do painel",
+        "test": "Confira fusíveis dos instrumentos e iluminação interna.",
+        "expected": "Fusíveis íntegros e de amperagem correta.",
+        "ifFailed": "Substitua fusível rompido e investigue curto se reincidir.",
+        "partIds": ["part.electrical.fuse-box", "part.instrumentation.cluster"],
+        "tools": ["multímetro"]
+      },
+      {
+        "id": "diag.instrumentation.panel.check-2",
+        "order": 2,
+        "title": "Luzes de aviso no teste",
+        "test": "Ligue a chave sem dar partida e observe luzes de bateria/óleo.",
+        "expected": "Luzes acendem no teste e apagam com o motor funcionando.",
+        "ifFailed": "Se não acenderem, verifique lâmpadas do painel e conexões; não ignore luz acesa com motor ligado.",
+        "partIds": ["part.instrumentation.cluster"],
+        "tools": []
+      },
+      {
+        "id": "diag.instrumentation.panel.check-3",
+        "order": 3,
+        "title": "Cabo do velocímetro",
+        "test": "Se apenas o velocímetro falha/ruidoso, inspecione o cabo e engrenagem.",
+        "expected": "Ponteiro estável e cabo sem dobras/ruído.",
+        "ifFailed": "Troque o cabo ou engrenagem conforme manual da unidade.",
+        "partIds": ["part.instrumentation.speedometer-cable"],
+        "tools": ["chave de fenda"]
+      },
+      {
+        "id": "diag.instrumentation.panel.check-4",
+        "order": 4,
+        "title": "Chave de ignição",
+        "test": "Se o painel nem liga, verifique alimentação pela chave e fusíveis.",
+        "expected": "Chave aciona alimentação e retorna corretamente.",
+        "ifFailed": "Repare/substitua comutador ou miolo com a bateria desconectada.",
+        "partIds": ["part.instrumentation.ignition-switch", "part.electrical.battery"],
+        "tools": ["multímetro"],
+        "warning": "Desconecte a bateria antes de remover o comutador."
+      }
+    ],
+    "conclusion": "Sem fusíveis, terra, cabo e chave em ordem, encaminhe o painel/fiação para oficina especializada.",
+    "sources": [
+      "manual-proprietario-gol-1995",
+      "manual-reparacion-gol-g2",
+      "manual-haynes-golf-jetta-mk2"
+    ],
+    "review": {
+      "status": "reviewed",
+      "notes": "Árvore conferida contra dados técnicos consolidados em 18/12/2026; conferência física pendente."
+    }
+  },
+  {
+    "id": "diag.hvac.no-air",
+    "vehicleId": "gol-1995-cli-16",
+    "systemId": "hvac",
+    "title": "Sem ventilação, ar frio ou aquecimento fraco",
+    "slug": "sem-ventilacao-ou-aquecimento-fraco",
+    "symptom": "Ventoinha não funciona, ar não sai ou aquecimento não aquece.",
+    "summary": "Separe comando, soprador e núcleo do aquecedor; confirme se há aquecedor/AC na unidade.",
+    "urgency": "low",
+    "order": 9,
+    "checks": [
+      {
+        "id": "diag.hvac.no-air.check-1",
+        "order": 1,
+        "title": "Funcionamento da ventoinha",
+        "test": "Percorra as velocidades do soprador com o motor ligado.",
+        "expected": "Ar sai em todas as velocidades selecionadas.",
+        "ifFailed": "Se não funciona em nenhuma, verifique fusível, resistência e motor; se só em uma, resistência/comando.",
+        "partIds": ["part.hvac.blower-motor", "part.hvac.controls", "part.electrical.fuse-box"],
+        "tools": ["multímetro"]
+      },
+      {
+        "id": "diag.hvac.no-air.check-2",
+        "order": 2,
+        "title": "Saídas de ar e comandos",
+        "test": "Teste as posições vidro/pés/central e o comando de temperatura.",
+        "expected": "Abas mudam de posição e temperatura responde ao comando.",
+        "ifFailed": "Verifique cabos/engrenagens atrás dos comandos.",
+        "partIds": ["part.hvac.controls"],
+        "tools": ["chave de fenda"]
+      },
+      {
+        "id": "diag.hvac.no-air.check-3",
+        "order": 3,
+        "title": "Nível do arrefecimento e aquecedor",
+        "test": "Confira nível do reservatório com motor frio e se o ar quente esquenta após o motor aquecer.",
+        "expected": "Nível correto e ar morno/quente sem cheiro de vazamento.",
+        "ifFailed": "Complete com mistura 40/60; cheiro doce/umidade indica vazamento no núcleo do aquecedor.",
+        "partIds": ["part.hvac.heater-core", "part.cooling.coolant-reservoir"],
+        "tools": ["pano limpo"],
+        "warning": "Nunca abra o reservatório com o motor quente."
+      },
+      {
+        "id": "diag.hvac.no-air.check-4",
+        "order": 4,
+        "title": "Ar-condicionado (se equipado)",
+        "test": "Confirme se a unidade possui ar-condicionado e se o compressor aciona ao comandar frio.",
+        "expected": "Sistema gela quando equipado e acionado.",
+        "ifFailed": "Ar-condicionado é opcional a confirmar; se existir e não gelar, encaminhe para carga/compressor em oficina.",
+        "partIds": [],
+        "tools": []
+      }
+    ],
+    "conclusion": "Se soprador, comandos e nível de arrefecimento estão corretos, verifique vazamento no núcleo do aquecedor ou sistema de AC em oficina.",
+    "sources": [
+      "manual-proprietario-gol-1995",
+      "manual-reparacion-gol-g2",
+      "manual-haynes-golf-jetta-mk2"
+    ],
+    "review": {
+      "status": "reviewed",
+      "notes": "Árvore conferida contra dados técnicos consolidados em 18/12/2026; conferência física pendente."
+    }
+  },
+  {
+    "id": "diag.wipers.fail",
+    "vehicleId": "gol-1995-cli-16",
+    "systemId": "wipers",
+    "title": "Limpador ou lavador não funciona",
+    "slug": "limpador-ou-lavador-nao-funciona",
+    "symptom": "Palheta risca, limpador não se move ou lavador não jorra líquido.",
+    "summary": "Verifique palheta, motor/articulação, fusível, bicos e bomba do lavador.",
+    "urgency": "medium",
+    "order": 10,
+    "checks": [
+      {
+        "id": "diag.wipers.fail.check-1",
+        "order": 1,
+        "title": "Palheta e braço",
+        "test": "Inspecione borracha e fixação da palheta no braço.",
+        "expected": "Palheta flexível, fixada e sem rasgos.",
+        "ifFailed": "Troque a palheta e limpe o vidro.",
+        "partIds": ["part.wipers.wiper-blades"],
+        "tools": ["pano limpo"]
+      },
+      {
+        "id": "diag.wipers.fail.check-2",
+        "order": 2,
+        "title": "Motor e articulação",
+        "test": "Acione o limpador em todas as velocidades; verifique ruído/travamento.",
+        "expected": "Braços percorrem o curso completo sem travar.",
+        "ifFailed": "Verifique fusível, relé/comando e articulação presa; se motor não gira, teste alimentação.",
+        "partIds": ["part.wipers.wiper-motor", "part.electrical.fuse-box"],
+        "tools": ["multímetro"],
+        "warning": "Afaste as mãos da articulação ao testar o limpador."
+      },
+      {
+        "id": "diag.wipers.fail.check-3",
+        "order": 3,
+        "title": "Bicos e mangueira do lavador",
+        "test": "Acione o lavador e observe se sai líquido pelos bicos.",
+        "expected": "Jato atinge o para-brisa nos dois lados.",
+        "ifFailed": "Desobstrua bicos com agulha/pincel e verifique mangueira; use líquido de lavador adequado.",
+        "partIds": ["part.wipers.washer-reservoir"],
+        "tools": ["pano limpo"]
+      },
+      {
+        "id": "diag.wipers.fail.check-4",
+        "order": 4,
+        "title": "Bomba do lavador",
+        "test": "Se não sai líquido mesmo com reservatório cheio, verifique alimentação da bomba.",
+        "expected": "Bomba aciona e bombeia líquido.",
+        "ifFailed": "Verifique fusível/conector ou substitua a bomba do lavador.",
+        "partIds": ["part.wipers.washer-pump", "part.electrical.fuse-box"],
+        "tools": ["multímetro"]
+      }
+    ],
+    "conclusion": "Sem limpador ou lavador funcionando, evite dirigir sob chuva até corrigir o sistema.",
+    "sources": [
+      "manual-proprietario-gol-1995",
+      "manual-reparacion-gol-g2",
+      "manual-haynes-golf-jetta-mk2"
+    ],
+    "review": {
+      "status": "reviewed",
+      "notes": "Árvore conferida contra dados técnicos consolidados em 18/12/2026; conferência física pendente."
+    }
+  },
+  {
+    "id": "diag.cabin.seatbelt",
+    "vehicleId": "gol-1995-cli-16",
+    "systemId": "cabin",
+    "title": "Cinto travado ou banco solto",
+    "slug": "cinto-travado-ou-banco-solto",
+    "symptom": "Cinto não recolhe/trava, ou banco/encosto se move com folga.",
+    "summary": "Verifique integridade dos cintos e fixações/trilhos dos bancos.",
+    "urgency": "high",
+    "order": 11,
+    "checks": [
+      {
+        "id": "diag.cabin.seatbelt.check-1",
+        "order": 1,
+        "title": "Travamento dos cintos",
+        "test": "Puxe cada cinto com firmeza e teste a fivela.",
+        "expected": "Cinto trava sob puxão firme e destrava na fivela.",
+        "ifFailed": "Substitua cinto/fivela danificados; não altere o sistema de segurança.",
+        "partIds": ["part.cabin.seat-belts"],
+        "tools": ["lanterna"],
+        "warning": "Cintos são essenciais: não transporte passageiros com cinto defeituoso."
+      },
+      {
+        "id": "diag.cabin.seatbelt.check-2",
+        "order": 2,
+        "title": "Retrator e tecido",
+        "test": "Puxe o cinto até o fim e observe se recolhe e se há cortes/desfiados.",
+        "expected": "Cinto recolhe sozinho e tecido íntegro.",
+        "ifFailed": "Troque o conjunto do cinto por peça adequada.",
+        "partIds": ["part.cabin.seat-belts"],
+        "tools": []
+      },
+      {
+        "id": "diag.cabin.seatbelt.check-3",
+        "order": 3,
+        "title": "Trilhos e fixações dos bancos",
+        "test": "Verifique folga ao movimentar o banco e estado dos parafusos/trilhos.",
+        "expected": "Banco trava em todas as posições e fixações firmes.",
+        "ifFailed": "Reaperte com torque do manual ou substitua trilhos/parafusos danificados.",
+        "partIds": ["part.cabin.front-seats", "part.cabin.rear-seat"],
+        "tools": ["chave de soquete"],
+        "warning": "Não solte os parafusos sem consultar o torque no manual."
+      },
+      {
+        "id": "diag.cabin.seatbelt.check-4",
+        "order": 4,
+        "title": "Volante e coluna",
+        "test": "Se houver folga no volante, verifique coluna/caixa de direção.",
+        "expected": "Sem folga perceptível no volante.",
+        "ifFailed": "Verifique coxim/rolamento da coluna e caixa de direção com profissional.",
+        "partIds": ["part.cabin.steering-wheel", "part.suspension.steering-column"],
+        "tools": []
+      }
+    ],
+    "conclusion": "Cintos e fixações comprometidos devem ser corrigidos imediatamente antes de rodar com passageiros.",
+    "sources": [
+      "manual-proprietario-gol-1995",
+      "manual-reparacion-gol-g2",
+      "manual-haynes-golf-jetta-mk2"
+    ],
+    "review": {
+      "status": "reviewed",
+      "notes": "Árvore conferida contra dados técnicos consolidados em 18/12/2026; conferência física pendente."
+    }
+  },
+  {
+    "id": "diag.comfort.access",
+    "vehicleId": "gol-1995-cli-16",
+    "systemId": "comfort",
+    "title": "Porta, vidro, retrovisor ou rádio com problema",
+    "slug": "porta-vidro-retrovisor-ou-radio-com-problema",
+    "symptom": "Fechadura não trava, vidro emperra, retrovisor solto ou rádio sem som.",
+    "summary": "Verifique mecanismo, trilhos, fixação e fusíveis antes de trocar peças.",
+    "urgency": "low",
+    "order": 12,
+    "checks": [
+      {
+        "id": "diag.comfort.access.check-1",
+        "order": 1,
+        "title": "Fechadura e trava da porta",
+        "test": "Teste abrir/fechar e travar destravar com chave e trava interna.",
+        "expected": "Porta fecha firme e trava/destrava sem esforço.",
+        "ifFailed": "Verifique haste/regulagem ou troque fechadura danificada.",
+        "partIds": ["part.comfort.door-locks"],
+        "tools": ["chave de fenda"]
+      },
+      {
+        "id": "diag.comfort.access.check-2",
+        "order": 2,
+        "title": "Máquina de vidro",
+        "test": "Percorra o vidro até o fim do curso e observe ruído/travamento.",
+        "expected": "Vidro sobe/desce sem emperrar.",
+        "ifFailed": "Limpe trilho e verifique máquina; se elétrico (opcional) confira fusível/comando.",
+        "partIds": ["part.comfort.window-regulators", "part.electrical.fuse-box"],
+        "tools": ["pano limpo"],
+        "warning": "Apoie o vidro ao remover a forração."
+      },
+      {
+        "id": "diag.comfort.access.check-3",
+        "order": 3,
+        "title": "Retrovisores",
+        "test": "Verifique fixação e regulagem do retrovisor.",
+        "expected": "Retrovisor firme e ajuste funcionando.",
+        "ifFailed": "Reaperte base ou substitua peça; se elétrico (opcional), verifique comando.",
+        "partIds": ["part.comfort.exterior-mirrors"],
+        "tools": ["chave de fenda"]
+      },
+      {
+        "id": "diag.comfort.access.check-4",
+        "order": 4,
+        "title": "Rádio e alto-falantes",
+        "test": "Verifique fusível, alimentação e som nos alto-falantes.",
+        "expected": "Rádio liga e alto-falantes reproduzem som.",
+        "ifFailed": "Confira fusível/cabos ou substitua rádio/alto-falante defeituoso.",
+        "partIds": ["part.comfort.radio", "part.comfort.speakers", "part.electrical.fuse-box"],
+        "tools": ["multímetro"]
+      }
+    ],
+    "conclusion": "Se mecanismos e alimentação estão em ordem e o defeito persiste, encaminhe o item para reparo específico.",
+    "sources": ["manual-proprietario-gol-1995", "manual-reparacion-gol-g2"],
     "review": {
       "status": "reviewed",
       "notes": "Árvore conferida contra dados técnicos consolidados em 18/12/2026; conferência física pendente."

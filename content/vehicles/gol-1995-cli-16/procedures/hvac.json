@@ -1,0 +1,64 @@
+[
+  {
+    "id": "proc.hvac.ventilation-check",
+    "vehicleId": "gol-1995-cli-16",
+    "systemId": "hvac",
+    "title": "Testar ventilação, aquecimento e desembaçamento",
+    "slug": "testar-ventilacao-aquecimento-e-desembacamento",
+    "difficulty": 1,
+    "estimatedMinutes": 15,
+    "tools": [],
+    "partIds": ["part.hvac.controls", "part.hvac.blower-motor", "part.hvac.heater-core"],
+    "safety": [
+      "Ligue o motor em local ventilado; não deixe o carro fechado com o motor ligado.",
+      "Não abra o reservatório de arrefecimento quente."
+    ],
+    "steps": [
+      {
+        "id": "proc.hvac.ventilation-check.step-1",
+        "order": 1,
+        "title": "Teste as velocidades da ventoinha",
+        "instruction": "Com o motor ligado, percorra todas as velocidades da ventoinha e confira se o ar sai pelas saídas corretas.",
+        "partIds": ["part.hvac.controls", "part.hvac.blower-motor"],
+        "tools": [],
+        "verification": "Soprador responde a todas as velocidades sem ruído anormal."
+      },
+      {
+        "id": "proc.hvac.ventilation-check.step-2",
+        "order": 2,
+        "title": "Teste o aquecimento",
+        "instruction": "Com o motor aquecido, abra o comando de temperatura quente e verifique se o ar sai morno/quente sem cheiro de vazamento.",
+        "partIds": ["part.hvac.controls", "part.hvac.heater-core"],
+        "tools": [],
+        "warning": "Cheiro doce/umidade no vidro pode indicar vazamento no núcleo do aquecedor."
+      },
+      {
+        "id": "proc.hvac.ventilation-check.step-3",
+        "order": 3,
+        "title": "Teste o desembaçamento",
+        "instruction": "Direcione o ar para o para-brisa e confirme que o vidro desembaça de forma progressiva.",
+        "partIds": ["part.hvac.controls"],
+        "tools": [],
+        "verification": "Ar direcionado ao para-brisa desembaça sem falhas nos comandos."
+      },
+      {
+        "id": "proc.hvac.ventilation-check.step-4",
+        "order": 4,
+        "title": "Confira ar-condicionado se equipado",
+        "instruction": "Ar-condicionado é opcional e deve ser confirmado na unidade; se existir e não gelar, encaminhe para verificação de carga/compressor em oficina.",
+        "partIds": [],
+        "tools": [],
+        "warning": "Não abra o circuito de ar-condicionado por conta própria."
+      }
+    ],
+    "sources": [
+      "manual-proprietario-gol-1995",
+      "manual-reparacion-gol-g2",
+      "manual-ap1800-vw-ford"
+    ],
+    "review": {
+      "status": "reviewed",
+      "notes": "Passos conferidos contra manuais em 18/12/2026; presença de aquecedor/AC a confirmar na unidade."
+    }
+  }
+]

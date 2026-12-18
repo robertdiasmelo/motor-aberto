@@ -1,0 +1,63 @@
+[
+  {
+    "id": "proc.cabin.safety-check",
+    "vehicleId": "gol-1995-cli-16",
+    "systemId": "cabin",
+    "title": "Inspecionar cintos e fixações dos bancos",
+    "slug": "inspecionar-cintos-e-fixacoes-dos-bancos",
+    "difficulty": 1,
+    "estimatedMinutes": 15,
+    "tools": ["chave de soquete", "lanterna"],
+    "partIds": ["part.cabin.seat-belts", "part.cabin.front-seats", "part.cabin.rear-seat"],
+    "safety": [
+      "Não altere nem desative cintos de segurança.",
+      "Se a unidade tiver airbag (confirmar), desconecte a bateria antes de mexer em volante/painel."
+    ],
+    "steps": [
+      {
+        "id": "proc.cabin.safety-check.step-1",
+        "order": 1,
+        "title": "Inspecione cintos dianteiros",
+        "instruction": "Puxe cada cinto até o fim e verifique travas, retrator, costura e desgaste do tecido.",
+        "partIds": ["part.cabin.seat-belts"],
+        "tools": ["lanterna"],
+        "verification": "Cintos recolhem, travam sob puxão firme e não têm cortes/desfiados."
+      },
+      {
+        "id": "proc.cabin.safety-check.step-2",
+        "order": 2,
+        "title": "Inspecione cintos traseiros e fechos",
+        "instruction": "Verifique disponibilidade, fixação e travamento dos cintos traseiros.",
+        "partIds": ["part.cabin.seat-belts", "part.cabin.rear-seat"],
+        "tools": [],
+        "verification": "Todos os cintos presentes travam corretamente."
+      },
+      {
+        "id": "proc.cabin.safety-check.step-3",
+        "order": 3,
+        "title": "Verifique trilhos e fixações dos bancos",
+        "instruction": "Confira se os bancos deslizam e travam nas posições, sem parafusos soltos ou ferrugem nas fixações.",
+        "partIds": ["part.cabin.front-seats", "part.cabin.rear-seat"],
+        "tools": ["chave de soquete"],
+        "warning": "Não solte parafusos de fixação sem consultar o torque no manual."
+      },
+      {
+        "id": "proc.cabin.safety-check.step-4",
+        "order": 4,
+        "title": "Registre o resultado",
+        "instruction": "Cintos danificados ou fixações comprometidas devem ser corrigidos antes de transportar passageiros.",
+        "partIds": ["part.cabin.seat-belts"],
+        "tools": []
+      }
+    ],
+    "sources": [
+      "manual-proprietario-gol-1995",
+      "manual-reparacion-gol-g2",
+      "manual-haynes-golf-jetta-mk2"
+    ],
+    "review": {
+      "status": "reviewed",
+      "notes": "Passos conferidos contra manuais em 18/12/2026; conferência física pendente."
+    }
+  }
+]

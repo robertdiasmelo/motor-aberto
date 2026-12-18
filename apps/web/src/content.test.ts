@@ -16,7 +16,7 @@ describe("modelo Lego do motor", () => {
 
     expect(catalog.occurrences).toHaveLength(103);
     expect(catalog.relations).toHaveLength(93);
-    expect(catalog.diagnostics).toHaveLength(6);
+    expect(catalog.diagnostics).toHaveLength(12);
     expect(catalog.vehicle.dimensions).toMatchObject({
       lengthMm: 3807,
       widthMm: 1647,

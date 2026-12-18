@@ -24,8 +24,8 @@ Aprender mecânica é caro e arriscado: ferramentas, espaço, medo de quebrar a 
 
 - **103 peças em 17 sistemas**: 25 peças com malha própria do motor AP-1600 (12 montagens), lubrificação (7), arrefecimento (6), ignição e injeção CFI (8), alimentação e escape (6), transmissão e embreagem (6), rodas e pneus (3), suspensão e direção (8), freios (8), carroceria e chassi (4), elétrica/partida/carga (5), iluminação e sinalização (4), painel e instrumentação (3), ventilação e aquecimento (3), limpadores e lavador (4), cabine/segurança/acabamento (5) e travas/vidros/retrovisores/áudio (5), com fontes, ocorrências e relações mecânicas, OEMs confirmados e dados revisados contra manuais (em revisão).
 - **Dados técnicos consolidados** ([docs/technical-data.md](docs/technical-data.md)): torques, sequências, folgas, capacidades e fluidos com fonte e nível de confiança — cabeçote 40 Nm + 60 Nm + 180°, cárter 20 Nm, bujão 30 Nm, tampa de válvulas 10 Nm, óleo 3,5 L com filtro, arrefecimento ~6,0 L, correia dentada e sincronismo.
-- **6 diagnósticos rápidos** (motor superaquece, marcha lenta irregular/consumo, luz de pressão de óleo, vazamento de óleo, motor não pega e bateria não carrega) com verificações ordenadas, esperado, ação se falhar e conclusão, na aba **Diagnóstico**; cada verificação pode ser marcada como concluída com progresso por árvore salvo no aparelho.
-- **6 procedimentos** revisados contra manuais: junta da tampa de válvulas, junta do cárter, troca da correia dentada, troca do óleo e filtro (bujão 30 Nm, anel novo, 3,0/3,5 L), verificação/complemento do fluido de arrefecimento e troca das velas de ignição (25 Nm), com torque exibido nas etapas aplicáveis.
+- **12 diagnósticos rápidos** (superaquecimento, marcha lenta/consumo, pressão de óleo, vazamento de óleo, motor não pega, bateria não carrega, iluminação, painel, ventilação/aquecimento, limpadores/lavador, cintos/bancos e travas/vidros/áudio) com verificações ordenadas, esperado, ação se falhar e conclusão, na aba **Diagnóstico**; cada verificação pode ser marcada como concluída com progresso por árvore salvo no aparelho.
+- **13 procedimentos** revisados contra manuais (motor, arrefecimento, ignição, elétrica, iluminação, painel, ventilação, limpadores, cabine e conforto): junta da tampa de válvulas, junta do cárter, troca da correia dentada, troca do óleo e filtro (bujão 30 Nm, anel novo, 3,0/3,5 L), verificação/complemento do fluido de arrefecimento e troca das velas de ignição (25 Nm), com torque exibido nas etapas aplicáveis.
 - **Player de procedimentos** com instrução da etapa antes do 3D no celular, barra fixa de avanço/volta, ferramentas, segurança, progresso, destaque das peças e conclusão salva no navegador.
 - **Modo desafio** nos procedimentos: etapas embaralhadas, validação de ordem, feedback imediato e melhor resultado salvo no navegador.
 - **Lista de peças** por procedimento, com OEM do catálogo VW, cópia em texto e download CSV.
@@ -107,7 +107,7 @@ motor-aberto/
 │        ├─ sources.json             # fontes citadas
 │        ├─ systems/<sistema>.json  # 17 sistemas (motor, elétrica, iluminação, cabine, etc.)
 │        ├─ parts/<sistema>.json    # 103 peças com fontes, OEMs e notas
-│        └─ procedures/<sistema>.json # 6 procedimentos revisados contra manuais
+│        └─ procedures/<sistema>.json # 13 procedimentos revisados contra manuais
 ├─ packages/schema/                  # contratos Zod
 ├─ packages/content/                 # loader + validador
 ├─ e2e/                              # Playwright (fluxos, axe, PWA, resiliência, onboarding)
