@@ -9,3 +9,12 @@ export function normalizeSearch(value: string): string {
     .toLowerCase()
     .trim();
 }
+
+/** Verifica se algum dos campos contém o termo normalizado. */
+export function matchesText(query: string, fields: readonly string[]): boolean {
+  const normalized = normalizeSearch(query);
+  if (!normalized) {
+    return false;
+  }
+  return fields.some((field) => normalizeSearch(field).includes(normalized));
+}

@@ -6343,3 +6343,29 @@ a.brand:hover .brand__title span {
 .diagnostic-check.is-done .diagnostic-check__order {
   color: var(--accent-2);
 }
+
+/* Busca em procedimentos e diagnósticos */
+
+.search-related {
+  display: grid;
+  gap: 10px;
+  margin-bottom: 12px;
+  padding: 12px;
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  background: #101010;
+}
+
+.search-related__group {
+  display: grid;
+  gap: 6px;
+}
+
+.search-related__group h2 {
+  margin: 0;
+  color: var(--muted);
+  font-family: var(--font-mono);
+  font-size: 9px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}

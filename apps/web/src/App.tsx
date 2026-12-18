@@ -36,7 +36,7 @@ import MaintenanceLogDialog from "./maintenance/MaintenanceLogDialog";
 import ProceduresView from "./procedures/ProceduresView";
 import { markPartViewed } from "./progress";
 import QuizView from "./quiz/QuizView";
-import { normalizeSearch } from "./search";
+import { matchesText, normalizeSearch } from "./search";
 import {
   buildVehicleSearch,
   resolveVehicleId,
@@ -854,6 +854,42 @@ function VehicleWorkspace({
     });
   }, [activeAssemblyIds, query, catalog]);
 
+  const relatedSearchMatches = useMemo(() => {
+    const trimmed = query.trim();
+    if (!trimmed) {
+      return { procedures: [], diagnostics: [] };
+    }
+    const procedures = catalog.procedures.filter((procedure) =>
+      matchesText(trimmed, [
+        procedure.title,
+        ...procedure.tools,
+        ...procedure.safety,
+        ...procedure.steps.flatMap((step) => [
+          step.title,
+          step.instruction,
+          step.warning ?? "",
+          step.verification ?? "",
+        ]),
+      ]),
+    );
+    const diagnostics = catalog.diagnostics.filter((diagnostic) =>
+      matchesText(trimmed, [
+        diagnostic.title,
+        diagnostic.symptom,
+        diagnostic.summary,
+        diagnostic.conclusion,
+        ...diagnostic.checks.flatMap((check) => [
+          check.title,
+          check.test,
+          check.expected,
+          check.ifFailed,
+          check.warning ?? "",
+        ]),
+      ]),
+    );
+    return { procedures, diagnostics };
+  }, [catalog, query]);
+
   const viewerParts = useMemo(
     () =>
       catalog.parts.filter(
@@ -1562,6 +1598,53 @@ function VehicleWorkspace({
                     }
                   }}
                 />
+              ) : null}
+
+              {query.trim() &&
+              (relatedSearchMatches.procedures.length > 0 ||
+                relatedSearchMatches.diagnostics.length > 0) ? (
+                <section
+                  className="search-related"
+                  data-testid="search-related"
+                  aria-label="Resultados em procedimentos e diagnósticos"
+                >
+                  {relatedSearchMatches.diagnostics.length > 0 ? (
+                    <div className="search-related__group">
+                      <h2>Diagnósticos</h2>
+                      <div className="detail__link-list">
+                        {relatedSearchMatches.diagnostics.map((diagnostic) => (
+                          <button
+                            key={diagnostic.id}
+                            type="button"
+                            className="detail__link"
+                            onClick={() => openRelatedDiagnostic(diagnostic.id)}
+                          >
+                            <Icon name="diagnostics" size={14} />
+                            {diagnostic.title}
+                          </button>
+                        ))}
+                      </div>
+                    </div>
+                  ) : null}
+                  {relatedSearchMatches.procedures.length > 0 ? (
+                    <div className="search-related__group">
+                      <h2>Procedimentos</h2>
+                      <div className="detail__link-list">
+                        {relatedSearchMatches.procedures.map((procedure) => (
+                          <button
+                            key={procedure.id}
+                            type="button"
+                            className="detail__link"
+                            onClick={() => openRelatedProcedure(procedure.id)}
+                          >
+                            <Icon name="listChecks" size={14} />
+                            {procedure.title}
+                          </button>
+                        ))}
+                      </div>
+                    </div>
+                  ) : null}
+                </section>
               ) : null}
 
               <div className="results" aria-live="polite">
