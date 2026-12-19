@@ -60,6 +60,18 @@ for (const artifact of requiredArtifacts) {
   }
 }
 
+// O GLTFLoader converte texturas embutidas dos GLBs em URLs blob: e as busca
+// via fetch; sem `blob:` em connect-src a CSP bloqueia as texturas (pneus e
+// demais superfícies texturizadas ficam brancos/brilhantes só em produção).
+const headersPath = join(DIST_DIR, "_headers");
+if (existsSync(headersPath)) {
+  const headers = readFileSync(headersPath, "utf8");
+  const csp = headers.match(/Content-Security-Policy:\s*(.+)/)?.[1] ?? "";
+  if (!/connect-src[^;]*'self'[^;]*\bblob:/.test(csp)) {
+    errors.push("CSP sem `blob:` em connect-src (texturas embutidas dos GLBs não carregam).");
+  }
+}
+
 const assetFiles = existsSync(ASSETS_DIR) ? readdirSync(ASSETS_DIR) : [];
 const catalogJs = assetFiles.filter((file) => /^index-.*\.js$/.test(file));
 const viewerJs = assetFiles.filter((file) => /^EngineViewer-.*\.js$/.test(file));

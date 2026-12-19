@@ -24,7 +24,7 @@ Sem os segredos configurados o job de deploy falha e não afeta o CI de qualidad
 
 `apps/web/public/_headers` é copiado para `dist/_headers` e aplicado pelo Cloudflare Pages:
 
-- CSP restritiva: scripts apenas do próprio domínio + `'wasm-unsafe-eval'` (necessário para o decoder Meshopt em WebAssembly); estilos inline permitidos para os estilos dinâmicos do React/R3F; `frame-ancestors 'none'`; `object-src 'none'`. Se um novo recurso precisar de terceiro (analytics, fonte externa, CDN), a CSP **precisa** ser revista e justificada.
+- CSP restritiva: scripts apenas do próprio domínio + `'wasm-unsafe-eval'` (necessário para o decoder Meshopt em WebAssembly); estilos inline permitidos para os estilos dinâmicos do React/R3F; `connect-src 'self' blob:` e `img-src 'self' data: blob:` porque o GLTFLoader converte as texturas embutidas dos GLBs em URLs `blob:` (sem `blob:` em `connect-src` os pneus e demais superfícies texturizadas ficam brancos só em produção); `frame-ancestors 'none'`; `object-src 'none'`. Se um novo recurso precisar de terceiro (analytics, fonte externa, CDN), a CSP **precisa** ser revista e justificada.
 - HSTS, `X-Content-Type-Options`, `X-Frame-Options`, `Cross-Origin-Opener-Policy`, `Cross-Origin-Resource-Policy`, `Referrer-Policy` e `Permissions-Policy` (câmera/microfone/geolocalização bloqueados até existir AR/uso real).
 - Cache: `assets/*` e `fonts/*` com hash no nome são `immutable` por 1 ano; `/sw.js` nunca é cacheado; `/models/*` revalida no HTTP (o cache offline fica por conta do service worker versionado); HTML revalida.
 
