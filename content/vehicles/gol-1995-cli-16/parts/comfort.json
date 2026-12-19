@@ -36,6 +36,77 @@
         "credit": "Ilustração própria Motor Aberto",
         "license": "CC BY-SA 4.0"
       }
+    ],
+    "technicalFacts": [
+      {
+        "id": "fact.comfort.door-locks.handles",
+        "label": "Maçanetas e cilindros de fechadura",
+        "value": "Conferir variante por ano (até 30/04/99 e a partir) e OEM na unidade; catálogo 2008 grupos 837-00/837-05",
+        "sources": ["catalogo-pecas-gol-saveiro-2008"],
+        "confidence": "low",
+        "status": "to-confirm"
+      },
+      {
+        "id": "fact.comfort.door-locks.adjust",
+        "label": "Hastes/regulagem da fechadura",
+        "value": "Conferir folga/curso e travas internas; torque de fixação não consolidado nas fontes",
+        "sources": ["manual-proprietario-gol-1995", "manual-reparacion-gol-g2"],
+        "confidence": "low",
+        "status": "to-confirm"
+      }
+    ],
+    "kits": [
+      {
+        "id": "kit.comfort.door-locks.handles-cylinders",
+        "name": "Maçanetas externas/internas e cilindros de fechadura",
+        "type": "other",
+        "description": "Maçanetas, buchas, cilindros e reparos de fechadura das portas; separar variantes por ano (até 30/04/99 e a partir) e conferir chave compartilhada.",
+        "status": "to-confirm",
+        "sources": [
+          "catalogo-pecas-gol-saveiro-2008",
+          "manual-proprietario-gol-1995",
+          "manual-proprietario-gol-g2",
+          "manual-reparacion-gol-g2"
+        ],
+        "items": [
+          {
+            "id": "item.comfort.door-locks.handles-cylinders.outer-handle",
+            "name": "Maçaneta externa da porta",
+            "quantity": 2,
+            "specification": "Conferir versão por ano e lado",
+            "position": "Portas dianteiras",
+            "status": "to-confirm",
+            "note": "Catálogo 2008 grupos 837-00/837-05 separam aplicação até 30/04/99 e a partir; confirmar a unidade."
+          },
+          {
+            "id": "item.comfort.door-locks.handles-cylinders.inner-handle",
+            "name": "Maçaneta/acionador interno da porta",
+            "quantity": 1,
+            "specification": "Conferir versão/estado",
+            "position": "Forração interna das portas",
+            "status": "to-confirm",
+            "note": "Pode ser integrado ao conjunto da fechadura; conferir na unidade."
+          },
+          {
+            "id": "item.comfort.door-locks.handles-cylinders.lock-cylinder",
+            "name": "Cilindro de fechadura com chave",
+            "quantity": 1,
+            "specification": "Conferir lado e versão da chave",
+            "position": "Porta do motorista (conferir)",
+            "status": "to-confirm",
+            "note": "Cilindros podem ser codificados para a chave original; não comprar sem confirmar versão."
+          },
+          {
+            "id": "item.comfort.door-locks.handles-cylinders.bushings-repair",
+            "name": "Buchas/reparos da maçaneta e haste",
+            "quantity": 1,
+            "specification": "Conferir quantidade/estado",
+            "position": "Encaixe da maçaneta/haste",
+            "status": "to-confirm",
+            "note": "Buchas gastas deixam a maçaneta folgada e a porta difícil de abrir."
+          }
+        ]
+      }
     ]
   },
   {
@@ -74,6 +145,82 @@
         "alt": "Ilustração esquemática de Máquinas de vidro e vidros das portas",
         "credit": "Ilustração própria Motor Aberto",
         "license": "CC BY-SA 4.0"
+      }
+    ],
+    "technicalFacts": [
+      {
+        "id": "fact.comfort.window-regulators.channels",
+        "label": "Canaletas, trilhos e manivelas",
+        "value": "Conferir desgaste das canaletas/trilhos e folga da manivela; confirmar se a unidade é manual ou elétrica (opcional)",
+        "sources": [
+          "manual-proprietario-gol-1995",
+          "manual-reparacion-gol-g2",
+          "catalogo-pecas-gol-saveiro-2008"
+        ],
+        "confidence": "low",
+        "status": "to-confirm"
+      },
+      {
+        "id": "fact.comfort.window-regulators.adjust",
+        "label": "Regulagem do vidro manual",
+        "value": "Ajustar folga nos parafusos do trilho/canaleta com o vidro apoiado; conferir curso completo sem forçar manivela",
+        "sources": ["manual-reparacion-gol-g2", "manual-haynes-golf-jetta-mk2"],
+        "confidence": "medium",
+        "status": "reviewed",
+        "note": "Vidro desalinhado pode quebrar a canaleta ou a máquina se forçado."
+      }
+    ],
+    "kits": [
+      {
+        "id": "kit.comfort.window-regulators.channels-manual",
+        "name": "Canaletas, trilhos, buchas e manivelas dos vidros manuais",
+        "type": "seal",
+        "description": "Canaletas, trilhos/coxim, manivela e buchas dos vidros manuais; vidro que trava, desalinha ou range costuma ter canaleta ressecada/trilho desgastado.",
+        "status": "to-confirm",
+        "sources": [
+          "catalogo-pecas-gol-saveiro-2008",
+          "manual-proprietario-gol-1995",
+          "manual-reparacion-gol-g2",
+          "manual-haynes-golf-jetta-mk2"
+        ],
+        "items": [
+          {
+            "id": "item.comfort.window-regulators.channels-manual.channel",
+            "name": "Canaleta do vidro da porta",
+            "quantity": 2,
+            "specification": "Conferir lado, comprimento e versão",
+            "position": "Guias do vidro dentro da porta",
+            "status": "to-confirm",
+            "note": "Catálogo 2008 grupo 837-60; confirmar se a unidade é manual (vidro elétrico é opcional a confirmar)."
+          },
+          {
+            "id": "item.comfort.window-regulators.channels-manual.rail",
+            "name": "Trilho/coxim guia do vidro",
+            "quantity": 1,
+            "specification": "Conferir estado/folga",
+            "position": "Interior da porta",
+            "status": "to-confirm",
+            "note": "Trilho empenado/desgastado desalinha o vidro."
+          },
+          {
+            "id": "item.comfort.window-regulators.channels-manual.crank",
+            "name": "Manivela do vidro manual",
+            "quantity": 1,
+            "specification": "Conferir encaixe/versão",
+            "position": "Forração interna da porta",
+            "status": "to-confirm",
+            "note": "Confirmar eixo/encaixe e estado da manivela."
+          },
+          {
+            "id": "item.comfort.window-regulators.channels-manual.bushings",
+            "name": "Buchas/presilhas da máquina e manivela",
+            "quantity": 1,
+            "specification": "Conferir quantidade/estado",
+            "position": "Máquina do vidro/manivela",
+            "status": "to-confirm",
+            "note": "Folga na manivela/máquina causa salto de dente e travamento."
+          }
+        ]
       }
     ]
   },
@@ -118,6 +265,63 @@
         "alt": "Ilustração esquemática de Retrovisores externos",
         "credit": "Ilustração própria Motor Aberto",
         "license": "CC BY-SA 4.0"
+      }
+    ],
+    "technicalFacts": [
+      {
+        "id": "fact.comfort.exterior-mirrors.glass-base",
+        "label": "Vidro e base de fixação",
+        "value": "Conferir tipo de vidro (plano/convexo), base, borracha e fixação na unidade; OEM a confirmar",
+        "sources": [
+          "manual-proprietario-gol-1995",
+          "manual-reparacion-gol-g2",
+          "catalogo-pecas-gol-saveiro-2008"
+        ],
+        "confidence": "low",
+        "status": "to-confirm"
+      }
+    ],
+    "kits": [
+      {
+        "id": "kit.comfort.exterior-mirrors.glass-base",
+        "name": "Vidro, base e fixação do retrovisor externo",
+        "type": "other",
+        "description": "Lente/vidro de espelho, base e fixação que completam os retrovisores; vidro solto/trincado ou base folgada prejudicam a visão e a segurança.",
+        "status": "to-confirm",
+        "sources": [
+          "catalogo-pecas-gol-saveiro-2008",
+          "manual-proprietario-gol-1995",
+          "manual-reparacion-gol-g2"
+        ],
+        "items": [
+          {
+            "id": "item.comfort.exterior-mirrors.glass-base.glass",
+            "name": "Vidro/lente do retrovisor externo",
+            "quantity": 2,
+            "specification": "Conferir lado, formato e tipo (plano/convexo)",
+            "position": "Carcaça do retrovisor",
+            "status": "to-confirm",
+            "note": "Catálogo 2008 grupos 857-40/857-45; confirmar versão e lado."
+          },
+          {
+            "id": "item.comfort.exterior-mirrors.glass-base.base",
+            "name": "Base/suporte de fixação do retrovisor",
+            "quantity": 2,
+            "specification": "Conferir versão/lado",
+            "position": "Porta dianteira",
+            "status": "to-confirm",
+            "note": "Base folgada/trincada deixa o retrovisor vibrar ou soltar."
+          },
+          {
+            "id": "item.comfort.exterior-mirrors.glass-base.seal-fastener",
+            "name": "Borrachas e fixações da base/espelho",
+            "quantity": 1,
+            "specification": "Conferir quantidade/estado",
+            "position": "Encaixe do retrovisor",
+            "status": "to-confirm",
+            "note": "Veda entrada de água e evita vibração."
+          }
+        ]
       }
     ]
   },
@@ -195,6 +399,216 @@
         "type": "diagram",
         "url": "/part-illustrations/part.comfort.speakers.svg",
         "alt": "Ilustração esquemática de Alto-falantes",
+        "credit": "Ilustração própria Motor Aberto",
+        "license": "CC BY-SA 4.0"
+      }
+    ],
+    "technicalFacts": [
+      {
+        "id": "fact.comfort.speakers.grilles",
+        "label": "Grades e fixação dos alto-falantes",
+        "value": "Conferir grades, parafusos e encaixes na unidade; alto-falantes traseiros/tweeters são opcionais a confirmar",
+        "sources": [
+          "manual-proprietario-gol-1995",
+          "manual-reparacion-gol-g2",
+          "catalogo-pecas-gol-saveiro-2008"
+        ],
+        "confidence": "low",
+        "status": "to-confirm"
+      }
+    ],
+    "kits": [
+      {
+        "id": "kit.comfort.speakers.grilles-fixing",
+        "name": "Grade/cobertura de alto-falante e fixação",
+        "type": "clip",
+        "description": "Cobertura/grade, parafusos e encaixe que completam a ficha dos alto-falantes; evitam vibração e protegem o cone.",
+        "status": "to-confirm",
+        "sources": [
+          "catalogo-pecas-gol-saveiro-2008",
+          "manual-proprietario-gol-1995",
+          "manual-reparacion-gol-g2"
+        ],
+        "items": [
+          {
+            "id": "item.comfort.speakers.grilles-fixing.grille",
+            "name": "Grade/cobertura do alto-falante",
+            "quantity": 2,
+            "specification": "Conferir quantidade/versão",
+            "position": "Forração das portas/bandeja",
+            "status": "to-confirm",
+            "note": "Catálogo 2008 grupo 035-30; confirmar posições/número de alto-falantes na unidade."
+          },
+          {
+            "id": "item.comfort.speakers.grilles-fixing.screws",
+            "name": "Parafusos de fixação do alto-falante/grade",
+            "quantity": 1,
+            "specification": "Conferir quantidade/medida",
+            "position": "Encaixe do alto-falante",
+            "status": "to-confirm",
+            "note": "Parafuso solto causa vibração/ruído."
+          },
+          {
+            "id": "item.comfort.speakers.grilles-fixing.clips",
+            "name": "Presilhas/encaixes da grade",
+            "quantity": 1,
+            "specification": "Conferir quantidade/estado",
+            "position": "Acabamento interno",
+            "status": "to-confirm",
+            "note": "Presilha quebrada deixa a grade solta/chiando."
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "part.comfort.trunk-lock",
+    "systemId": "comfort",
+    "assemblyId": "asm.comfort.locks",
+    "kind": "other",
+    "name": "Fechadura e cilindro da tampa traseira",
+    "slug": "fechadura-e-cilindro-da-tampa-traseira",
+    "aliases": [
+      "fechadura do porta-malas",
+      "cilindro da tampa",
+      "maçaneta do porta-malas",
+      "trunk lock"
+    ],
+    "function": "Mantém a tampa traseira (hatch) travada e permite abri-la pela chave/maçaneta, integrando o sistema de fechaduras do carro.",
+    "location": "Tampa traseira (hatch), junto à maçaneta/soleira de abertura.",
+    "material": "Corpo de fechadura metálico/plástico, haste, cilindro e vedação",
+    "oemNumbers": [],
+    "serviceNotes": [
+      "Conferir se o cilindro da tampa compartilha a chave da porta ou é separado na unidade; catálogo 2008 grupo 827-10 orienta a consulta.",
+      "Se a tampa não abre pelo lado de fora, teste a haste/maçaneta e o cilindro antes de forçar; graxa/lubrificante adequado resolve mecanismo seco.",
+      "Fechadura que não trava firme ou abre sozinha em buraco exige inspeção do linguete/ajuste na soleira."
+    ],
+    "tools": ["chave de fenda", "chave de soquete", "alicate", "lanterna"],
+    "warnings": [
+      "Ao remover a forração da tampa, apoie-a e não puxe pelos clipes/fios.",
+      "Não feche a tampa com a chave/cilindro desmontado sem conferir se há risco de ficar presa."
+    ],
+    "difficulty": 2,
+    "sources": [
+      "catalogo-pecas-gol-saveiro-2008",
+      "manual-proprietario-gol-1995",
+      "manual-proprietario-gol-g2",
+      "manual-reparacion-gol-g2"
+    ],
+    "review": {
+      "status": "reviewed",
+      "notes": "Conferido contra catálogo/manuais em 19/12/2026; chave compartilhada e OEM a confirmar na unidade."
+    },
+    "confidence": "low",
+    "tags": ["conforto", "fechadura", "porta-malas", "tampa", "cilindro"],
+    "beginner": {
+      "description": "É a fechadura que prende a tampa traseira e o cilindro onde você gira a chave para abrir o porta-malas.",
+      "analogy": "Como o cadeado e a chave de um armário: o linguete prende a tampa e o cilindro libera quando você gira a chave certa."
+    },
+    "technicalFacts": [
+      {
+        "id": "fact.comfort.trunk-lock.key",
+        "label": "Chave/cilindro",
+        "value": "Conferir se compartilha a chave da porta e o número do cilindro na unidade (não consolidado nas fontes)",
+        "sources": [
+          "manual-proprietario-gol-1995",
+          "manual-proprietario-gol-g2",
+          "catalogo-pecas-gol-saveiro-2008"
+        ],
+        "confidence": "low",
+        "status": "to-confirm"
+      },
+      {
+        "id": "fact.comfort.trunk-lock.oem",
+        "label": "OEM/versão",
+        "value": "Não consolidado no catálogo consultado; confirmar número gravado/versão na unidade (grupo 827-10)",
+        "sources": ["catalogo-pecas-gol-saveiro-2008"],
+        "confidence": "low",
+        "status": "to-confirm"
+      }
+    ],
+    "media": [
+      {
+        "id": "media.comfort.trunk-lock",
+        "type": "diagram",
+        "url": "/part-illustrations/comfort.trunk-lock.svg",
+        "alt": "Ilustração esquemática de Fechadura e cilindro da tampa traseira",
+        "credit": "Ilustração própria Motor Aberto",
+        "license": "CC BY-SA 4.0"
+      }
+    ]
+  },
+  {
+    "id": "part.comfort.antenna",
+    "systemId": "comfort",
+    "assemblyId": "asm.comfort.antenna",
+    "kind": "electrical",
+    "name": "Antena e cabo",
+    "slug": "antena-e-cabo",
+    "aliases": ["antena", "antena de rádio", "cabo da antena", "radio antenna"],
+    "function": "Capta os sinais de rádio (AM/FM) e os leva pelo cabo até o aparelho de som no painel, melhorando a recepção das emissoras.",
+    "location": "Teto/para-brisa conforme versão, com base e cabo até a traseira do rádio (conferir tipo e rota na unidade).",
+    "material": "Haste/base da antena, cabo coaxial e conector",
+    "oemNumbers": [],
+    "applicability": {
+      "status": "to-confirm",
+      "note": "Confirmar tipo de antena (teto/para-brisa/embutida), base e cabo na unidade 505 base."
+    },
+    "serviceNotes": [
+      "Recepção fraca ou chiado pode ser antena/cabo rompido, conector solto atrás do rádio ou massa da base — teste antes de trocar o rádio.",
+      "Catálogo 2008 grupo 035-40 cobre antena/cabo; confirmar tipo e versão na unidade.",
+      "Cuidado ao remover base/forração: cabo coaxial não deve ser dobrado com força nem apertado por parafusos."
+    ],
+    "tools": ["chave de fenda", "pano limpo", "lanterna", "multímetro"],
+    "warnings": [
+      "Desligue a chave/rádio ao manusear o conector da antena.",
+      "Não force a base/haste para não amassar o teto ou trincar o para-brisa."
+    ],
+    "difficulty": 1,
+    "sources": [
+      "catalogo-pecas-gol-saveiro-2008",
+      "manual-proprietario-gol-1995",
+      "manual-proprietario-gol-g2",
+      "manual-reparacion-gol-g2"
+    ],
+    "review": {
+      "status": "reviewed",
+      "notes": "Conferido contra catálogo/manuais em 19/12/2026; tipo/base e OEM a confirmar na unidade."
+    },
+    "confidence": "low",
+    "tags": ["conforto", "áudio", "antena", "rádio", "recepção"],
+    "beginner": {
+      "description": "É a haste/cabo que capta as ondas do rádio e entrega o sinal ao aparelho de som para você sintonizar as emissoras.",
+      "analogy": "Como uma antena de TV em miniatura: quanto melhor capta o sinal, mais limpo fica o som."
+    },
+    "technicalFacts": [
+      {
+        "id": "fact.comfort.antenna.type",
+        "label": "Tipo/base da antena",
+        "value": "Conferir antena de teto/para-brisa embutida, base e fixação na unidade (não consolidado nas fontes)",
+        "sources": [
+          "manual-proprietario-gol-1995",
+          "manual-proprietario-gol-g2",
+          "catalogo-pecas-gol-saveiro-2008"
+        ],
+        "confidence": "low",
+        "status": "to-confirm"
+      },
+      {
+        "id": "fact.comfort.antenna.cable",
+        "label": "Cabo/conector",
+        "value": "Cabo coaxial e conector atrás do rádio; conferir continuidade/estado sem dobrar o cabo",
+        "sources": ["manual-reparacion-gol-g2", "manual-haynes-golf-jetta-mk2"],
+        "confidence": "low",
+        "status": "to-confirm"
+      }
+    ],
+    "media": [
+      {
+        "id": "media.comfort.antenna",
+        "type": "diagram",
+        "url": "/part-illustrations/comfort.antenna.svg",
+        "alt": "Ilustração esquemática de Antena e cabo",
         "credit": "Ilustração própria Motor Aberto",
         "license": "CC BY-SA 4.0"
       }

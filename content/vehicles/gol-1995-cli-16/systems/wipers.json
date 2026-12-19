@@ -28,6 +28,14 @@
       "description": "Reservatório e bomba do lavador.",
       "order": 2,
       "parentId": "asm.wipers.system"
+    },
+    {
+      "id": "asm.wipers.rear",
+      "parentId": "asm.wipers.system",
+      "name": "Limpador traseiro (condicional)",
+      "slug": "limpador-traseiro-condicional",
+      "description": "Conjunto do limpador/lavador do vidro traseiro, se equipado.",
+      "order": 3
     }
   ],
   "occurrences": [
@@ -54,6 +62,24 @@
       "assemblyId": "asm.wipers.washer",
       "partId": "part.wipers.washer-reservoir",
       "quantity": 1
+    },
+    {
+      "id": "occ.wipers.wiper-arms",
+      "assemblyId": "asm.wipers.wipers",
+      "partId": "part.wipers.wiper-arms",
+      "quantity": 2
+    },
+    {
+      "id": "occ.wipers.wiper-timer",
+      "assemblyId": "asm.wipers.wipers",
+      "partId": "part.wipers.wiper-timer",
+      "quantity": 1
+    },
+    {
+      "id": "occ.wipers.rear-wiper",
+      "assemblyId": "asm.wipers.rear",
+      "partId": "part.wipers.rear-wiper",
+      "quantity": 1
     }
   ],
   "relations": [
@@ -77,6 +103,27 @@
       "from": "occ.wipers.wiper-motor",
       "to": ["occ.electrical.fuse-box"],
       "description": "O motor do limpador é alimentado via caixa de fusíveis."
+    },
+    {
+      "id": "rel.wipers.wiper-arms.blades",
+      "type": "connectsMechanical",
+      "from": "occ.wipers.wiper-arms",
+      "to": ["occ.wipers.wiper-blades", "occ.wipers.wiper-motor"],
+      "description": "Os braços recebem o movimento da articulação/motor e mantêm as palhetas pressionadas contra o para-brisa."
+    },
+    {
+      "id": "rel.wipers.wiper-timer.motor",
+      "type": "connectsElectrical",
+      "from": "occ.wipers.wiper-timer",
+      "to": ["occ.wipers.wiper-motor", "occ.electrical.fuse-box"],
+      "description": "O temporizador/relé e o interruptor comandam velocidades/intermitente e o retorno do motor do limpador."
+    },
+    {
+      "id": "rel.wipers.rear-wiper.hatch",
+      "type": "matesWith",
+      "from": "occ.wipers.rear-wiper",
+      "to": ["occ.body.doors-hatch"],
+      "description": "Opcional: o conjunto do limpador/lavador traseiro fica montado na tampa traseira (hatch), se equipado."
     }
   ]
 }

@@ -739,20 +739,25 @@
         "id": "diag.hvac.no-air.check-1",
         "order": 1,
         "title": "Funcionamento da ventoinha",
-        "test": "Percorra as velocidades do soprador com o motor ligado.",
+        "test": "Percorra todas as velocidades do soprador com o motor ligado: observe se funciona em todas, só na máxima ou em nenhuma.",
         "expected": "Ar sai em todas as velocidades selecionadas.",
-        "ifFailed": "Se não funciona em nenhuma, verifique fusível, resistência e motor; se só em uma, resistência/comando.",
-        "partIds": ["part.hvac.blower-motor", "part.hvac.controls", "part.electrical.fuse-box"],
+        "ifFailed": "Se só funciona na máxima, teste a resistência do ventilador; se nenhuma velocidade funciona, verifique fusível, motor e conectores.",
+        "partIds": [
+          "part.hvac.blower-motor",
+          "part.hvac.blower-resistor",
+          "part.hvac.controls",
+          "part.electrical.fuse-box"
+        ],
         "tools": ["multímetro"]
       },
       {
         "id": "diag.hvac.no-air.check-2",
         "order": 2,
         "title": "Saídas de ar e comandos",
-        "test": "Teste as posições vidro/pés/central e o comando de temperatura.",
+        "test": "Teste as posições vidro/pés/central, o comando de temperatura e a válvula de água quente; observe se as abas mudam de posição e o ar alterna quente/frio.",
         "expected": "Abas mudam de posição e temperatura responde ao comando.",
-        "ifFailed": "Verifique cabos/engrenagens atrás dos comandos.",
-        "partIds": ["part.hvac.controls"],
+        "ifFailed": "Verifique cabos/alavancas/presilhas atrás dos comandos e a válvula de água quente (confirmar comando por cabo na unidade).",
+        "partIds": ["part.hvac.controls", "part.hvac.heater-valve"],
         "tools": ["chave de fenda"]
       },
       {
@@ -775,6 +780,21 @@
         "ifFailed": "Ar-condicionado é opcional a confirmar; se existir e não gelar, encaminhe para carga/compressor em oficina.",
         "partIds": [],
         "tools": []
+      },
+      {
+        "id": "diag.hvac.no-air.check-5",
+        "order": 5,
+        "title": "Resistência do soprador e válvula de água quente",
+        "test": "Se o soprador só funciona na velocidade máxima, teste/inspecione a resistência e seu conector; se o ar não aquece com o motor em temperatura normal, verifique o comando/cabo e a válvula de água quente.",
+        "expected": "Soprador responde a todas as velocidades e a válvula abre/fecha com o comando de temperatura.",
+        "ifFailed": "Troque a resistência do soprador ou ajuste/troque a válvula/cabo; confira também o nível/mistura do arrefecimento e possível ar no circuito.",
+        "partIds": [
+          "part.hvac.blower-resistor",
+          "part.hvac.heater-valve",
+          "part.hvac.controls",
+          "part.hvac.heater-core"
+        ],
+        "tools": ["multímetro", "chave de fenda"]
       }
     ],
     "conclusion": "Se soprador, comandos e nível de arrefecimento estão corretos, verifique vazamento no núcleo do aquecedor ou sistema de AC em oficina.",
@@ -815,8 +835,13 @@
         "title": "Motor e articulação",
         "test": "Acione o limpador em todas as velocidades; verifique ruído/travamento.",
         "expected": "Braços percorrem o curso completo sem travar.",
-        "ifFailed": "Verifique fusível, relé/comando e articulação presa; se motor não gira, teste alimentação.",
-        "partIds": ["part.wipers.wiper-motor", "part.electrical.fuse-box"],
+        "ifFailed": "Verifique fusível, relé/temporizador/comando, articulação/pivôs presos e alimentação do motor.",
+        "partIds": [
+          "part.wipers.wiper-motor",
+          "part.wipers.wiper-arms",
+          "part.wipers.wiper-timer",
+          "part.electrical.fuse-box"
+        ],
         "tools": ["multímetro"],
         "warning": "Afaste as mãos da articulação ao testar o limpador."
       },
@@ -826,8 +851,8 @@
         "title": "Bicos e mangueira do lavador",
         "test": "Acione o lavador e observe se sai líquido pelos bicos.",
         "expected": "Jato atinge o para-brisa nos dois lados.",
-        "ifFailed": "Desobstrua bicos com agulha/pincel e verifique mangueira; use líquido de lavador adequado.",
-        "partIds": ["part.wipers.washer-reservoir"],
+        "ifFailed": "Desobstrua bicos com agulha fina/pincel sem alargar o orifício e verifique mangueiras/válvula de retenção; use líquido de lavador adequado.",
+        "partIds": ["part.wipers.washer-pump", "part.wipers.washer-reservoir"],
         "tools": ["pano limpo"]
       },
       {
@@ -839,6 +864,22 @@
         "ifFailed": "Verifique fusível/conector ou substitua a bomba do lavador.",
         "partIds": ["part.wipers.washer-pump", "part.electrical.fuse-box"],
         "tools": ["multímetro"]
+      },
+      {
+        "id": "diag.wipers.fail.check-5",
+        "order": 5,
+        "title": "Articulação, pivôs, temporizador e relé",
+        "test": "Se o limpador trava, volta na posição errada ou o intermitente não funciona, inspecione articulação/alavanca/pivôs, relé/temporizador e comando.",
+        "expected": "Articulação livre, braços no curso completo, intermitente funcionando e retorno à posição de repouso.",
+        "ifFailed": "Limpe/lubrifique ou troque pivôs/articulação; teste/substitua relé/temporizador ou interruptor e confira fusível/massa.",
+        "partIds": [
+          "part.wipers.wiper-arms",
+          "part.wipers.wiper-timer",
+          "part.wipers.wiper-motor",
+          "part.electrical.fuse-box"
+        ],
+        "tools": ["multímetro", "chave de fenda"],
+        "warning": "Desligue a chave ao remover relé/alavanca ou mexer na articulação."
       }
     ],
     "conclusion": "Sem limpador ou lavador funcionando, evite dirigir sob chuva até corrigir o sistema.",
@@ -934,17 +975,17 @@
         "title": "Fechadura e trava da porta",
         "test": "Teste abrir/fechar e travar destravar com chave e trava interna.",
         "expected": "Porta fecha firme e trava/destrava sem esforço.",
-        "ifFailed": "Verifique haste/regulagem ou troque fechadura danificada.",
-        "partIds": ["part.comfort.door-locks"],
+        "ifFailed": "Verifique maçaneta/haste/regulagem ou troque fechadura/cilindro danificado; confira a variante por ano na unidade.",
+        "partIds": ["part.comfort.door-locks", "part.comfort.trunk-lock"],
         "tools": ["chave de fenda"]
       },
       {
         "id": "diag.comfort.access.check-2",
         "order": 2,
         "title": "Máquina de vidro",
-        "test": "Percorra o vidro até o fim do curso e observe ruído/travamento.",
+        "test": "Percorra o vidro até o fim do curso e observe ruído/travamento/desalinhamento; verifique canaleta, trilho e manivela/buchas (ou comando elétrico condicional).",
         "expected": "Vidro sobe/desce sem emperrar.",
-        "ifFailed": "Limpe trilho e verifique máquina; se elétrico (opcional) confira fusível/comando.",
+        "ifFailed": "Limpe/ajuste trilho, troque canaleta/buchas ou manivela; se elétrico (opcional a confirmar), confira fusível/comando.",
         "partIds": ["part.comfort.window-regulators", "part.electrical.fuse-box"],
         "tools": ["pano limpo"],
         "warning": "Apoie o vidro ao remover a forração."
@@ -953,9 +994,9 @@
         "id": "diag.comfort.access.check-3",
         "order": 3,
         "title": "Retrovisores",
-        "test": "Verifique fixação e regulagem do retrovisor.",
+        "test": "Verifique fixação da base, estado do vidro/lente e regulagem do retrovisor.",
         "expected": "Retrovisor firme e ajuste funcionando.",
-        "ifFailed": "Reaperte base ou substitua peça; se elétrico (opcional), verifique comando.",
+        "ifFailed": "Reaperte base, troque vidro/lente ou base; se elétrico (opcional), verifique comando.",
         "partIds": ["part.comfort.exterior-mirrors"],
         "tools": ["chave de fenda"]
       },
@@ -963,11 +1004,26 @@
         "id": "diag.comfort.access.check-4",
         "order": 4,
         "title": "Rádio e alto-falantes",
-        "test": "Verifique fusível, alimentação e som nos alto-falantes.",
+        "test": "Verifique fusível/alimentação, som nos alto-falantes, ajuste das grades e antena/cabo de recepção.",
         "expected": "Rádio liga e alto-falantes reproduzem som.",
-        "ifFailed": "Confira fusível/cabos ou substitua rádio/alto-falante defeituoso.",
-        "partIds": ["part.comfort.radio", "part.comfort.speakers", "part.electrical.fuse-box"],
+        "ifFailed": "Confira fusível/cabos, antena/cabo e grades; substitua rádio/alto-falante se o defeito persistir.",
+        "partIds": [
+          "part.comfort.radio",
+          "part.comfort.speakers",
+          "part.comfort.antenna",
+          "part.electrical.fuse-box"
+        ],
         "tools": ["multímetro"]
+      },
+      {
+        "id": "diag.comfort.access.check-5",
+        "order": 5,
+        "title": "Maçanetas, cilindros de fechadura e tampa traseira",
+        "test": "Teste a chave nos cilindros das portas e da tampa traseira, as maçanetas interna/externa e a trava; observe folga, dificuldade de girar ou tampa que não abre/trava.",
+        "expected": "Chave gira suave, maçanetas abrem sem folga e a tampa traseira abre/trava firme.",
+        "ifFailed": "Verifique haste/clipe, buchas ou cilindro; troque o reparo/fechadura compatível com a versão (até 30/04/99 ou posterior) e confira a chave compartilhada.",
+        "partIds": ["part.comfort.door-locks", "part.comfort.trunk-lock"],
+        "tools": ["chave de fenda", "lanterna"]
       }
     ],
     "conclusion": "Se mecanismos e alimentação estão em ordem e o defeito persiste, encaminhe o item para reparo específico.",
@@ -2258,6 +2314,204 @@
     "review": {
       "status": "reviewed",
       "notes": "Árvore conferida contra manuais em 19/12/2026; valores/resistência e conferência física pendentes."
+    }
+  },
+  {
+    "id": "diag.hvac.blower-max-only",
+    "vehicleId": "gol-1995-cli-16",
+    "systemId": "hvac",
+    "title": "Soprador só funciona na velocidade máxima",
+    "slug": "soprador-so-funciona-na-velocidade-maxima",
+    "symptom": "A ventoinha da cabine só sopra quando o seletor está na velocidade máxima; nas demais posições não sai ar.",
+    "summary": "Na maioria dos casos é a resistência do ventilador (pré-resistor) ou seu conector/fusível; confirme antes de trocar o motor.",
+    "urgency": "low",
+    "order": 30,
+    "checks": [
+      {
+        "id": "diag.hvac.blower-max-only.check-1",
+        "order": 1,
+        "title": "Confirme o sintoma em todas as velocidades",
+        "test": "Ligue o motor e percorra o seletor de velocidade: o soprador funciona normalmente na máxima e para/silencia nas velocidades menores?",
+        "expected": "Sopro normal na máxima e ausência nas velocidades reduzidas (sintoma clássico de resistência aberta).",
+        "ifFailed": "Se nenhuma velocidade funciona, siga o diagnóstico de ventilação geral (fusível/motor); se todas funcionam, não é resistência.",
+        "partIds": ["part.hvac.blower-motor", "part.hvac.controls", "part.hvac.blower-resistor"],
+        "tools": []
+      },
+      {
+        "id": "diag.hvac.blower-max-only.check-2",
+        "order": 2,
+        "title": "Fusível e conector da resistência",
+        "test": "Confira o fusível do circuito de ventilação e o estado do conector da resistência (oxidação/derretimento/folga); desconecte a bateria antes de inspecionar.",
+        "expected": "Fusível íntegro de amperagem correta e conector limpo/firme.",
+        "ifFailed": "Troque o fusível por outro de mesma amperagem ou repare/substitua o conector; se queimar de novo, procure curto.",
+        "partIds": ["part.electrical.fuse-box", "part.hvac.blower-resistor"],
+        "tools": ["multímetro", "chave de fenda"],
+        "warning": "Desligue a chave e desconecte o polo negativo da bateria ao mexer no conector."
+      },
+      {
+        "id": "diag.hvac.blower-max-only.check-3",
+        "order": 3,
+        "title": "Resistência do ventilador",
+        "test": "Acesse a resistência no duto do soprador e inspecione visualmente (queimado/corrosão) e/ou meça conforme o manual da unidade (valores a confirmar no manual).",
+        "expected": "Resistência íntegra, fixada e com continuidade conforme o manual; sem sinais de superaquecimento.",
+        "ifFailed": "Substitua a resistência por outra de mesma versão/conector (OEMs de referência 377 820 261 / 377 819 022 — confirmar na unidade).",
+        "partIds": ["part.hvac.blower-resistor"],
+        "tools": ["multímetro", "chave de fenda", "chave de soquete"],
+        "warning": "A resistência pode estar quente; aguarde esfriar e trabalhe com a bateria desconectada."
+      },
+      {
+        "id": "diag.hvac.blower-max-only.check-4",
+        "order": 4,
+        "title": "Seletor/comando e motor do soprador",
+        "test": "Se a resistência/conector estiverem ok, teste o seletor de velocidades e a alimentação do motor nas velocidades intermediárias; observe ruído/folga no motor.",
+        "expected": "Seletor altera a alimentação do motor e o motor gira suave em todas as velocidades com resistência ok.",
+        "ifFailed": "Repare/substitua o comando ou o motor do soprador conforme o teste; confira massa e chicote.",
+        "partIds": ["part.hvac.controls", "part.hvac.blower-motor"],
+        "tools": ["multímetro"]
+      }
+    ],
+    "conclusion": "Confirmada a resistência queimada, substitua-a e teste todas as velocidades. Se o defeito persistir, verifique comando/motor com a bateria desconectada e encaminhe o chicote para oficina.",
+    "sources": [
+      "catalogo-pecas-gol-saveiro-2008",
+      "manual-proprietario-gol-1995",
+      "manual-reparacion-gol-g2",
+      "manual-haynes-golf-jetta-mk2"
+    ],
+    "review": {
+      "status": "reviewed",
+      "notes": "Árvore conferida contra manuais/catálogo em 19/12/2026; valores elétricos e conferência física pendentes."
+    }
+  },
+  {
+    "id": "diag.wipers.park-position",
+    "vehicleId": "gol-1995-cli-16",
+    "systemId": "wipers",
+    "title": "Limpador trava ou volta na posição errada",
+    "slug": "limpador-trava-ou-volta-na-posicao-errada",
+    "symptom": "Os braços do limpador param fora da posição de repouso, travam no meio do curso, batem na moldura ou o intermitente não funciona.",
+    "summary": "Separe articulação/pivôs travados, motor/posição inicial, relé/temporizador e fixação dos braços nos pivôs.",
+    "urgency": "medium",
+    "order": 31,
+    "checks": [
+      {
+        "id": "diag.wipers.park-position.check-1",
+        "order": 1,
+        "title": "Articulação, alavanca e pivôs",
+        "test": "Com a chave desligada, mova os braços manualmente com cuidado e inspecione articulação, alavanca e pivôs sob a grade: procure travamento, ferrugem, haste solta ou bucha desgastada.",
+        "expected": "Articulação move livre e uniforme, sem travamento/folga excessiva.",
+        "ifFailed": "Limpe/lubrifique ou troque pivôs/buchas/articulação; não force o motor contra articulação travada.",
+        "partIds": ["part.wipers.wiper-arms", "part.wipers.wiper-blades"],
+        "tools": ["chave de fenda", "lanterna"],
+        "warning": "Desligue a chave antes de mover/inspectionar a articulação."
+      },
+      {
+        "id": "diag.wipers.park-position.check-2",
+        "order": 2,
+        "title": "Posição inicial e fixação dos braços",
+        "test": "Verifique se os braços estão na posição correta nos pivôs (marcas/ângulo de repouso) e se as porcas/travas estão firmes.",
+        "expected": "Braços alinhados e fixos nos pivôs, parando na posição de repouso.",
+        "ifFailed": "Solte a fixação, reposicione os braços conforme o manual e aperte; se o eixo estiver espanado, substitua a peça.",
+        "partIds": ["part.wipers.wiper-arms"],
+        "tools": ["chave de soquete"]
+      },
+      {
+        "id": "diag.wipers.park-position.check-3",
+        "order": 3,
+        "title": "Motor, contato de retorno e alimentação",
+        "test": "Acione o limpador e observe se o motor gira até o fim do curso e retorna à posição de repouso; meça alimentação/fusível e confira conectores.",
+        "expected": "Motor completa o ciclo e para na posição de repouso em todas as velocidades.",
+        "ifFailed": "Verifique fusível/massa/conector; se o motor não retorna corretamente, teste/encaminhe o motor ou o contato de retorno interno.",
+        "partIds": ["part.wipers.wiper-motor", "part.electrical.fuse-box"],
+        "tools": ["multímetro"],
+        "warning": "Afaste as mãos da articulação ao testar o limpador."
+      },
+      {
+        "id": "diag.wipers.park-position.check-4",
+        "order": 4,
+        "title": "Relé/temporizador e interruptor",
+        "test": "Se o problema ocorrer só no intermitente ou o limpador ligar/desligar sozinho, inspecione relé/temporizador, interruptor/alavanca e conectores.",
+        "expected": "Intermitente com intervalo regular, velocidades selecionáveis e desligamento correto.",
+        "ifFailed": "Limpe/substitua relé/temporizador ou interruptor compatível com a versão; confira massa.",
+        "partIds": ["part.wipers.wiper-timer"],
+        "tools": ["multímetro", "chave de fenda"],
+        "warning": "Desligue a chave e desconecte a bateria ao remover relé/alavanca."
+      }
+    ],
+    "conclusion": "Se articulação, braços, motor e relé/interruptor estiverem em ordem e o limpador continuar travando ou parando errado, encaminhe o mecanismo/chicote para oficina antes de rodar sob chuva.",
+    "sources": [
+      "catalogo-pecas-gol-saveiro-2008",
+      "manual-proprietario-gol-1995",
+      "manual-reparacion-gol-g2",
+      "manual-haynes-golf-jetta-mk2"
+    ],
+    "review": {
+      "status": "reviewed",
+      "notes": "Árvore conferida contra manuais/catálogo em 19/12/2026; conferência física pendente."
+    }
+  },
+  {
+    "id": "diag.comfort.manual-window",
+    "vehicleId": "gol-1995-cli-16",
+    "systemId": "comfort",
+    "title": "Vidro manual desalinha ou trava",
+    "slug": "vidro-manual-desalinha-ou-trava",
+    "symptom": "O vidro da porta sobe/desce torto, emperra, range ou a manivela parece patinar/solta.",
+    "summary": "Verifique canaleta/trilho, regulagem/folga do vidro, manivela/máquina e fixação antes de forçar.",
+    "urgency": "low",
+    "order": 32,
+    "checks": [
+      {
+        "id": "diag.comfort.manual-window.check-1",
+        "order": 1,
+        "title": "Canaleta e trilho",
+        "test": "Observe a canaleta (endurecida, rasgada, suja) e o trilho (sujo, empenado, sem fixação) ao longo do curso do vidro; tente limpar a guia e testar suavemente.",
+        "expected": "Canaleta flexível/íntegra, trilho limpo e alinhado, vidro correndo na guia.",
+        "ifFailed": "Limpe/lubrifique a guia com produto adequado ou substitua canaleta/trilho; não force a manivela.",
+        "partIds": ["part.comfort.window-regulators"],
+        "tools": ["pincel", "pano limpo"]
+      },
+      {
+        "id": "diag.comfort.manual-window.check-2",
+        "order": 2,
+        "title": "Regulagem/folga do vidro",
+        "test": "Com a forração removida e o vidro apoiado, verifique parafusos do trilho/guia e se o vidro está centralizado na canaleta (folga/torção).",
+        "expected": "Vidro centralizado, trilho firme e parafusos de regulagem apertados.",
+        "ifFailed": "Ajuste a posição do trilho/vidro conforme o manual e aperte as fixações com o vidro apoiado.",
+        "partIds": ["part.comfort.window-regulators"],
+        "tools": ["chave de soquete", "pano limpo"],
+        "warning": "Apoie o vidro ao remover a forração para não cair e quebrar."
+      },
+      {
+        "id": "diag.comfort.manual-window.check-3",
+        "order": 3,
+        "title": "Manivela, buchas e máquina",
+        "test": "Teste a manivela: observe folga excessiva, dentes pulando, buchas gastas ou máquina travada/engrenagem danificada.",
+        "expected": "Manivela firme, engrenagem engatada e máquina movendo o vidro sem patinar.",
+        "ifFailed": "Troque buchas/manivela ou reparo/máquina compatível; confira eixo/encaixe.",
+        "partIds": ["part.comfort.window-regulators", "part.comfort.door-locks"],
+        "tools": ["chave de fenda"]
+      },
+      {
+        "id": "diag.comfort.manual-window.check-4",
+        "order": 4,
+        "title": "Forração, fixações e teste completo",
+        "test": "Após o ajuste, remonte a forração com todos os clipes/parafusos e teste o vidro até o fim do curso várias vezes, observando ruído/travamento.",
+        "expected": "Vidro sobe/desce suave até o fim do curso, sem raspar, e forração firme.",
+        "ifFailed": "Reabra e revise alinhamento/fixação; se persistir, encaminhe a máquina/porta para oficina.",
+        "partIds": ["part.comfort.window-regulators"],
+        "tools": ["chave de fenda", "pano limpo"]
+      }
+    ],
+    "conclusion": "Se canaleta/trilho, regulagem, manivela e máquina estiverem em ordem e o vidro continuar travando/desalinhando, encaminhe a porta para oficina especializada.",
+    "sources": [
+      "catalogo-pecas-gol-saveiro-2008",
+      "manual-proprietario-gol-1995",
+      "manual-reparacion-gol-g2",
+      "manual-haynes-golf-jetta-mk2"
+    ],
+    "review": {
+      "status": "reviewed",
+      "notes": "Árvore conferida contra manuais/catálogo em 19/12/2026; conferência física pendente."
     }
   }
 ]

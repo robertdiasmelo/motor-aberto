@@ -15,7 +15,7 @@
 
 **Revisor:** (nome/registro) **Data:** dd/mm/aaaa **Evidências:** (links/arquivos)
 
-## 2. Peças (142 do catálogo)
+## 2. Peças (149 do catálogo)
 
 | #   | Peça (`partId`) — sistema — OEM                                                                                                                                       | OEM | Local | Função | Evidência | Revisor / data |
 | --- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------- | --- | ----- | ------ | --------- | -------------- |
@@ -161,8 +161,15 @@
 | 140 | Faróis de neblina (se equipados) (`part.lighting.fog-lights`) — Iluminação e sinalização — OEM ref.: confirmar na unidade (opcional condicional)                      | [ ] | [ ]   | [ ]    | [ ]       |                |
 | 141 | Luz adicional de freio (se equipada) (`part.lighting.third-brake-light`) — Iluminação e sinalização — OEM ref.: confirmar na unidade (opcional condicional)           | [ ] | [ ]   | [ ]    | [ ]       |                |
 | 142 | Sensor de nível de combustível (boia) (`part.instrumentation.fuel-sender`) — Painel e instrumentação — OEM ref.: confirmar na unidade                                 | [ ] | [ ]   | [ ]    | [ ]       |                |
+| 143 | Resistência do ventilador (pré-resistor) (`part.hvac.blower-resistor`) — Ventilação e aquecimento — OEM ref.: 377 820 261 / 377 819 022                               | [ ] | [ ]   | [ ]    | [ ]       |                |
+| 144 | Válvula de água quente / torneira do aquecedor (`part.hvac.heater-valve`) — Ventilação e aquecimento — OEM ref.: confirmar na unidade (condicional a confirmar)       | [ ] | [ ]   | [ ]    | [ ]       |                |
+| 145 | Braços do limpador do para-brisa (`part.wipers.wiper-arms`) — Limpadores e lavador — OEM ref.: confirmar na unidade                                                   | [ ] | [ ]   | [ ]    | [ ]       |                |
+| 146 | Temporizador/relé e interruptor do limpador (`part.wipers.wiper-timer`) — Limpadores e lavador — OEM ref.: confirmar na unidade                                       | [ ] | [ ]   | [ ]    | [ ]       |                |
+| 147 | Limpador/lavador do vidro traseiro (se equipado) (`part.wipers.rear-wiper`) — Limpadores e lavador — OEM ref.: confirmar na unidade (condicional a confirmar)         | [ ] | [ ]   | [ ]    | [ ]       |                |
+| 148 | Fechadura e cilindro da tampa traseira (`part.comfort.trunk-lock`) — Travas, vidros, retrovisores e áudio — OEM ref.: confirmar na unidade                            | [ ] | [ ]   | [ ]    | [ ]       |                |
+| 149 | Antena e cabo (`part.comfort.antenna`) — Travas, vidros, retrovisores e áudio — OEM ref.: confirmar na unidade                                                        | [ ] | [ ]   | [ ]    | [ ]       |                |
 
-## 3. Procedimentos (44)
+## 3. Procedimentos (53)
 
 ### Trocar a junta da tampa de válvulas (`proc.engine.valve-cover-gasket`)
 
@@ -482,6 +489,69 @@
 ### Remover e reinstalar o painel de instrumentos com segurança (`proc.instrumentation.cluster-remove`)
 
 - Passos: 6
+- [ ] Sequência reproduzível e segura na unidade física.
+- [ ] Ferramentas, avisos e critérios de verificação conferidos.
+- [ ] Evidência registrada sem placa/VIN/nº do motor. Revisor: (nome/registro) — Data: dd/mm/aaaa
+
+### Trocar a resistência do ventilador (`proc.hvac.blower-resistor-replace`)
+
+- Passos: 5
+- [ ] Sequência reproduzível e segura na unidade física.
+- [ ] Ferramentas, avisos e critérios de verificação conferidos.
+- [ ] Evidência registrada sem placa/VIN/nº do motor. Revisor: (nome/registro) — Data: dd/mm/aaaa
+
+### Inspecionar cabos e alavancas dos comandos de ar (`proc.hvac.controls-cables-check`)
+
+- Passos: 5
+- [ ] Sequência reproduzível e segura na unidade física.
+- [ ] Ferramentas, avisos e critérios de verificação conferidos.
+- [ ] Evidência registrada sem placa/VIN/nº do motor. Revisor: (nome/registro) — Data: dd/mm/aaaa
+
+### Limpar e sangrar o circuito do aquecedor (`proc.hvac.heater-core-flush`)
+
+- Passos: 6
+- [ ] Sequência reproduzível e segura na unidade física.
+- [ ] Ferramentas, avisos e critérios de verificação conferidos.
+- [ ] Evidência registrada sem placa/VIN/nº do motor. Revisor: (nome/registro) — Data: dd/mm/aaaa
+
+### Trocar palhetas e braços do limpador (`proc.wipers.arms-replace`)
+
+- Passos: 4
+- [ ] Sequência reproduzível e segura na unidade física.
+- [ ] Ferramentas, avisos e critérios de verificação conferidos.
+- [ ] Evidência registrada sem placa/VIN/nº do motor. Revisor: (nome/registro) — Data: dd/mm/aaaa
+
+### Desentupir bicos e mangueiras do lavador (`proc.wipers.washer-clean`)
+
+- Passos: 5
+- [ ] Sequência reproduzível e segura na unidade física.
+- [ ] Ferramentas, avisos e critérios de verificação conferidos.
+- [ ] Evidência registrada sem placa/VIN/nº do motor. Revisor: (nome/registro) — Data: dd/mm/aaaa
+
+### Trocar o motor do limpador (`proc.wipers.motor-replace`)
+
+- Passos: 6
+- [ ] Sequência reproduzível e segura na unidade física.
+- [ ] Ferramentas, avisos e critérios de verificação conferidos.
+- [ ] Evidência registrada sem placa/VIN/nº do motor. Revisor: (nome/registro) — Data: dd/mm/aaaa
+
+### Regular vidro manual e trocar canaleta (`proc.comfort.window-regulator-adjust`)
+
+- Passos: 5
+- [ ] Sequência reproduzível e segura na unidade física.
+- [ ] Ferramentas, avisos e critérios de verificação conferidos.
+- [ ] Evidência registrada sem placa/VIN/nº do motor. Revisor: (nome/registro) — Data: dd/mm/aaaa
+
+### Trocar cilindro/fechadura de porta (`proc.comfort.door-lock-cylinder`)
+
+- Passos: 6
+- [ ] Sequência reproduzível e segura na unidade física.
+- [ ] Ferramentas, avisos e critérios de verificação conferidos.
+- [ ] Evidência registrada sem placa/VIN/nº do motor. Revisor: (nome/registro) — Data: dd/mm/aaaa
+
+### Trocar vidro/base do retrovisor externo (`proc.comfort.mirror-glass`)
+
+- Passos: 4
 - [ ] Sequência reproduzível e segura na unidade física.
 - [ ] Ferramentas, avisos e critérios de verificação conferidos.
 - [ ] Evidência registrada sem placa/VIN/nº do motor. Revisor: (nome/registro) — Data: dd/mm/aaaa

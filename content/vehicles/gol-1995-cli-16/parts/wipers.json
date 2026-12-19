@@ -84,6 +84,64 @@
         "credit": "Ilustração própria Motor Aberto",
         "license": "CC BY-SA 4.0"
       }
+    ],
+    "technicalFacts": [
+      {
+        "id": "fact.wipers.wiper-motor.linkage",
+        "label": "Articulação, alavanca e pivôs",
+        "value": "Conferir folga, travamento e graxa/buchas dos pivôs na unidade",
+        "sources": [
+          "manual-proprietario-gol-1995",
+          "manual-reparacion-gol-g2",
+          "manual-haynes-golf-jetta-mk2"
+        ],
+        "confidence": "low",
+        "status": "to-confirm"
+      }
+    ],
+    "kits": [
+      {
+        "id": "kit.wipers.wiper-motor.linkage",
+        "name": "Articulação, alavanca e pivôs do limpador",
+        "type": "other",
+        "description": "Hastes/alavanca, buchas e pivôs que transmitem o movimento do motor aos braços; folga ou travamento deixam o limpador lento, torto ou parado.",
+        "status": "to-confirm",
+        "sources": [
+          "catalogo-pecas-gol-saveiro-2008",
+          "manual-proprietario-gol-1995",
+          "manual-reparacion-gol-g2",
+          "manual-haynes-golf-jetta-mk2"
+        ],
+        "items": [
+          {
+            "id": "item.wipers.wiper-motor.linkage.arm",
+            "name": "Alavanca/haste da articulação",
+            "quantity": 1,
+            "specification": "Conferir versão/comprimento",
+            "position": "Sob a grade/cowling do para-brisa",
+            "status": "to-confirm",
+            "note": "Catálogo 2008 grupo 955-00; confirmar peça da unidade."
+          },
+          {
+            "id": "item.wipers.wiper-motor.linkage.pivots",
+            "name": "Pivôs/eixos dos braços",
+            "quantity": 2,
+            "specification": "Conferir folga e fixação",
+            "position": "Base do para-brisa",
+            "status": "to-confirm",
+            "note": "Pivô seco/travado força o motor e pode queimar o fusível."
+          },
+          {
+            "id": "item.wipers.wiper-motor.linkage.bushings",
+            "name": "Buchas/coifas da articulação",
+            "quantity": 1,
+            "specification": "Conferir quantidade/estado",
+            "position": "Juntas da articulação",
+            "status": "to-confirm",
+            "note": "Buchas desgastadas causam folga/ruído e desalinhamento."
+          }
+        ]
+      }
     ]
   },
   {
@@ -127,6 +185,81 @@
         "credit": "Ilustração própria Motor Aberto",
         "license": "CC BY-SA 4.0"
       }
+    ],
+    "technicalFacts": [
+      {
+        "id": "fact.wipers.washer-pump.nozzles",
+        "label": "Bicos, mangueiras e válvula de retenção",
+        "value": "Conferir quantidade/posição dos bicos, estado das mangueiras e válvula de retenção na unidade",
+        "sources": [
+          "manual-proprietario-gol-1995",
+          "manual-reparacion-gol-g2",
+          "catalogo-pecas-gol-saveiro-2008"
+        ],
+        "confidence": "low",
+        "status": "to-confirm"
+      },
+      {
+        "id": "fact.wipers.washer-pump.nozzle-cleaning",
+        "label": "Limpeza dos bicos",
+        "value": "Usar agulha fina/pincel macio sem alargar o orifício; conferir jato nos dois lados",
+        "sources": ["manual-proprietario-gol-1995", "manual-reparacion-gol-g2"],
+        "confidence": "medium",
+        "status": "reviewed",
+        "note": "Não furar/alargar o bico; se permanecer entupido, substituir."
+      }
+    ],
+    "kits": [
+      {
+        "id": "kit.wipers.washer-pump.nozzles-lines",
+        "name": "Bicos lavadores, mangueiras e válvula de retenção",
+        "type": "hose",
+        "description": "Bicos, tubos/mangueiras e válvula de retenção que levam o líquido do reservatório até o para-brisa; entupimento ou vazamento prejudicam o jato.",
+        "status": "to-confirm",
+        "sources": [
+          "catalogo-pecas-gol-saveiro-2008",
+          "manual-proprietario-gol-1995",
+          "manual-reparacion-gol-g2"
+        ],
+        "items": [
+          {
+            "id": "item.wipers.washer-pump.nozzles-lines.nozzles",
+            "name": "Bicos lavadores do para-brisa",
+            "quantity": 2,
+            "specification": "Conferir tipo/âmbito do jato e fixação no capô",
+            "position": "Capô/para-brisa",
+            "status": "to-confirm",
+            "note": "Catálogo 2008 grupo 955-10; confirmar formato/posição na unidade."
+          },
+          {
+            "id": "item.wipers.washer-pump.nozzles-lines.hoses",
+            "name": "Mangueiras/tubos do lavador",
+            "quantity": 1,
+            "specification": "Conferir comprimento/rota e estado",
+            "position": "Reservatório até os bicos",
+            "status": "to-confirm",
+            "note": "Mangueira ressecada/dobrada restringe o fluxo ou vaza."
+          },
+          {
+            "id": "item.wipers.washer-pump.nozzles-lines.check-valve",
+            "name": "Válvula de retenção do lavador",
+            "quantity": 1,
+            "specification": "Conferir presença/versão",
+            "position": "Linha do lavador",
+            "status": "to-confirm",
+            "note": "Impede o líquido de escorrer de volta; conferir na unidade."
+          },
+          {
+            "id": "item.wipers.washer-pump.nozzles-lines.clips",
+            "name": "Presilhas/fixação das mangueiras",
+            "quantity": 1,
+            "specification": "Conferir quantidade",
+            "position": "Rota das mangueiras no capô",
+            "status": "to-confirm",
+            "note": "Evitam mangueira solta/dobrada."
+          }
+        ]
+      }
     ]
   },
   {
@@ -167,6 +300,280 @@
         "type": "diagram",
         "url": "/part-illustrations/part.wipers.washer-reservoir.svg",
         "alt": "Ilustração esquemática de Reservatório do lavador",
+        "credit": "Ilustração própria Motor Aberto",
+        "license": "CC BY-SA 4.0"
+      }
+    ],
+    "technicalFacts": [
+      {
+        "id": "fact.wipers.washer-reservoir.cap-strainer",
+        "label": "Tampa, coador e fixação",
+        "value": "Conferir tampa, coador e suporte na unidade; usar líquido de lavador adequado",
+        "sources": ["manual-proprietario-gol-1995", "manual-reparacion-gol-g2"],
+        "confidence": "low",
+        "status": "to-confirm"
+      }
+    ],
+    "kits": [
+      {
+        "id": "kit.wipers.washer-reservoir.cap-strainer",
+        "name": "Tampa, coador e fixação do reservatório do lavador",
+        "type": "other",
+        "description": "Tampa, coador e suporte que completam o reservatório; evitam sujeira no circuito e vazamento/folga do reservatório.",
+        "status": "to-confirm",
+        "sources": [
+          "catalogo-pecas-gol-saveiro-2008",
+          "manual-proprietario-gol-1995",
+          "manual-reparacion-gol-g2"
+        ],
+        "items": [
+          {
+            "id": "item.wipers.washer-reservoir.cap-strainer.cap",
+            "name": "Tampa do reservatório do lavador",
+            "quantity": 1,
+            "specification": "Conferir encaixe/vedação",
+            "position": "Boca do reservatório",
+            "status": "to-confirm",
+            "note": "Catálogo 2008 grupo 955-10; confirmar versão na unidade."
+          },
+          {
+            "id": "item.wipers.washer-reservoir.cap-strainer.strainer",
+            "name": "Coador/filtro da boca do reservatório",
+            "quantity": 1,
+            "specification": "Conferir presença/tela",
+            "position": "Boca do reservatório",
+            "status": "to-confirm",
+            "note": "Impede folhas/sujeira de entupir a bomba e os bicos."
+          },
+          {
+            "id": "item.wipers.washer-reservoir.cap-strainer.mount",
+            "name": "Suporte/fixação do reservatório",
+            "quantity": 1,
+            "specification": "Conferir quantidade/estado",
+            "position": "Compartimento do motor",
+            "status": "to-confirm",
+            "note": "Evita vibração/atrito e vazamento por trinca."
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "part.wipers.wiper-arms",
+    "systemId": "wipers",
+    "assemblyId": "asm.wipers.wipers",
+    "kind": "other",
+    "name": "Braços do limpador do para-brisa",
+    "slug": "bracos-do-limpador-do-parabrisa",
+    "aliases": ["braços do limpador", "braço do para-brisa", "haste do limpador", "wiper arms"],
+    "function": "Transmitem o movimento do motor/articulação às palhetas e mantêm a pressão da palheta contra o para-brisa.",
+    "location": "Face externa do para-brisa, presos aos pivôs/eixos da articulação do limpador.",
+    "material": "Braços metálicos com mola e encaixe/gancho para a palheta",
+    "oemNumbers": [],
+    "serviceNotes": [
+      "O catálogo 2008 grupo 955-00 cobre limpadores; confirmar comprimento, encaixe e versão esquerdo/direito na unidade.",
+      "Braço com mola fraca ou encaixe folgado faz a palheta trepidar, riscar ou não encostar direito no vidro.",
+      "Ao trocar braço/palheta, marque a posição de repouso no vidro antes de remover para remontar alinhado."
+    ],
+    "tools": ["chave de fenda", "chave de soquete", "pano limpo"],
+    "warnings": [
+      "Desligue a chave antes de levantar/remover os braços: o limpador pode acionar sozinho e machucar.",
+      "Cubra/apoie os braços sem deixar o metal nu encostar com força no para-brisa."
+    ],
+    "difficulty": 1,
+    "sources": [
+      "catalogo-pecas-gol-saveiro-2008",
+      "manual-proprietario-gol-1995",
+      "manual-reparacion-gol-g2",
+      "manual-haynes-golf-jetta-mk2"
+    ],
+    "review": {
+      "status": "reviewed",
+      "notes": "Conferido contra catálogo/manuais em 19/12/2026; comprimento/encaixe e OEM a confirmar na unidade."
+    },
+    "confidence": "low",
+    "tags": ["limpador", "para-brisa", "braço", "palheta"],
+    "beginner": {
+      "description": "São os braços de metal que seguram as palhetas e as pressionam contra o para-brisa, levando o movimento do motor até o vidro.",
+      "analogy": "Como os braços de uma pessoa essuando um vidro: seguram o pano e fazem a pressão para limpar."
+    },
+    "technicalFacts": [
+      {
+        "id": "fact.wipers.wiper-arms.length-fit",
+        "label": "Comprimento e encaixe",
+        "value": "Conferir comprimento, gancho/encaixe e posição esquerda/direita na unidade (não consolidados nas fontes)",
+        "sources": [
+          "manual-proprietario-gol-1995",
+          "manual-reparacion-gol-g2",
+          "catalogo-pecas-gol-saveiro-2008"
+        ],
+        "confidence": "low",
+        "status": "to-confirm"
+      },
+      {
+        "id": "fact.wipers.wiper-arms.rest-position",
+        "label": "Posição de repouso",
+        "value": "Marcar a posição dos braços no vidro antes de remover; conferir ângulo/encosto conforme manual da unidade",
+        "sources": ["manual-reparacion-gol-g2", "manual-haynes-golf-jetta-mk2"],
+        "confidence": "medium",
+        "status": "reviewed",
+        "note": "Braço fora de posição pode bater na moldura ou não limpar a área correta."
+      }
+    ],
+    "media": [
+      {
+        "id": "media.wipers.wiper-arms",
+        "type": "diagram",
+        "url": "/part-illustrations/wipers.wiper-arms.svg",
+        "alt": "Ilustração esquemática de Braços do limpador do para-brisa",
+        "credit": "Ilustração própria Motor Aberto",
+        "license": "CC BY-SA 4.0"
+      }
+    ]
+  },
+  {
+    "id": "part.wipers.wiper-timer",
+    "systemId": "wipers",
+    "assemblyId": "asm.wipers.wipers",
+    "kind": "electrical",
+    "name": "Temporizador/relé e interruptor do limpador",
+    "slug": "temporizador-rele-e-interruptor-do-limpador",
+    "aliases": [
+      "relé do limpador",
+      "temporizador do limpador",
+      "intermitente do limpador",
+      "wiper relay"
+    ],
+    "function": "Comanda as velocidades, o modo intermitente e o retorno à posição de repouso do limpador, recebendo o comando da alavanca/coluna.",
+    "location": "Caixa de relés/fusíveis e coluna de direção (conferir versão e posição na unidade).",
+    "material": "Relé/módulo eletrônico, interruptor/alavanca e conectores",
+    "oemNumbers": [],
+    "applicability": {
+      "status": "to-confirm",
+      "note": "Confirmar versão do sistema (relé/temporizador separado e alavanca) na unidade 505 base."
+    },
+    "serviceNotes": [
+      "Se o limpador não para na posição de repouso ou o intermitente falha, verifique relé/temporizador, contato de retorno do motor e massa.",
+      "Catálogo 2008 grupos 955-00/937-00 orientam a consulta; confirmar part number/versão na unidade.",
+      "Antes de trocar relé/alavanca, confira fusível, conectores e alimentação do motor."
+    ],
+    "tools": ["multímetro", "chave de fenda", "chave de soquete"],
+    "warnings": [
+      "Desligue a chave e desconecte a bateria ao remover relé/alavanca ou conectores.",
+      "Não force a alavanca plástica ressecada; risco de quebrar o mecanismo."
+    ],
+    "difficulty": 2,
+    "sources": [
+      "catalogo-pecas-gol-saveiro-2008",
+      "manual-proprietario-gol-1995",
+      "manual-reparacion-gol-g2",
+      "manual-haynes-golf-jetta-mk2"
+    ],
+    "review": {
+      "status": "reviewed",
+      "notes": "Conferido contra catálogo/manuais em 19/12/2026; versão/part number e conferência física pendentes."
+    },
+    "confidence": "low",
+    "tags": ["limpador", "relé", "temporizador", "intermitente", "interruptor"],
+    "beginner": {
+      "description": "É o conjunto que decide o ritmo do limpador: liga/desliga, escolhe a velocidade, faz o modo intermitente e manda o braço voltar ao lugar de descanso.",
+      "analogy": "Como o timer de um irrigador: diz quando ligar, quanto tempo ficar ligado e quando desligar na posição certa."
+    },
+    "technicalFacts": [
+      {
+        "id": "fact.wipers.wiper-timer.part-number",
+        "label": "Relé/temporizador e interruptor",
+        "value": "Conferir part number/versão na unidade; catálogo 2008 grupos 955-00/937-00 orientam a consulta",
+        "sources": ["catalogo-pecas-gol-saveiro-2008"],
+        "confidence": "low",
+        "status": "to-confirm"
+      },
+      {
+        "id": "fact.wipers.wiper-timer.wiring",
+        "label": "Fusível, ligação e tensão",
+        "value": "Conferir fusível, conector e tensão de alimentação no motor/relé conforme diagrama da unidade (valores não consolidados)",
+        "sources": ["manual-reparacion-gol-g2", "manual-haynes-golf-jetta-mk2"],
+        "confidence": "low",
+        "status": "to-confirm"
+      }
+    ],
+    "media": [
+      {
+        "id": "media.wipers.wiper-timer",
+        "type": "diagram",
+        "url": "/part-illustrations/wipers.wiper-timer.svg",
+        "alt": "Ilustração esquemática de Temporizador/relé e interruptor do limpador",
+        "credit": "Ilustração própria Motor Aberto",
+        "license": "CC BY-SA 4.0"
+      }
+    ]
+  },
+  {
+    "id": "part.wipers.rear-wiper",
+    "systemId": "wipers",
+    "assemblyId": "asm.wipers.rear",
+    "kind": "other",
+    "name": "Limpador/lavador do vidro traseiro (se equipado)",
+    "slug": "limpador-lavador-do-vidro-traseiro-condicional",
+    "aliases": ["limpador traseiro", "lavador traseiro", "wiper traseiro", "rear wiper"],
+    "function": "Limpa e jorra líquido no vidro traseiro do hatch, melhorando a visão em chuva/sujeira quando a unidade possui o equipamento.",
+    "location": "Tampa traseira/vidro traseiro (hatch), se a unidade tiver o opcional.",
+    "material": "Braço/palheta, motor elétrico, bico/mangueira e comandos (conforme versão)",
+    "oemNumbers": [],
+    "applicability": {
+      "status": "optional",
+      "note": "Opcional: o Gol hatch 1995 pode não ter — confirmar presença de braço, motor, bico e comando na unidade antes de cadastrar peças/serviço."
+    },
+    "serviceNotes": [
+      "Confirmar presença do limpador/lavador traseiro na unidade; não presumir equipamento na 505 base.",
+      "Se o braço não retorna ou a palheta risca, verifique pivô/articulação, fixação e borracha da palheta.",
+      "Catálogo 2008 grupo 955-20 orienta a consulta; OEM/versão a confirmar."
+    ],
+    "tools": ["chave de fenda", "pano limpo", "multímetro"],
+    "warnings": [
+      "Confirmar presença do sistema na unidade antes de comprar peças.",
+      "Desligue a chave ao remover braço/palheta para evitar acionamento acidental."
+    ],
+    "difficulty": 1,
+    "sources": [
+      "catalogo-pecas-gol-saveiro-2008",
+      "manual-proprietario-gol-g2",
+      "manual-reparacion-gol-g2"
+    ],
+    "review": {
+      "status": "reviewed",
+      "notes": "Conferido contra catálogo/manuais em 19/12/2026; opcional, presença/OEM a confirmar na unidade."
+    },
+    "confidence": "low",
+    "tags": ["limpador", "traseiro", "hatch", "opcional", "condicional"],
+    "beginner": {
+      "description": "É um limpador menor, com lavador, para o vidro de trás do carro hatch; ajuda a enxergar quem vem atrás em dias de chuva.",
+      "analogy": "Como um mini limpador de janela dedicado ao vidro traseiro."
+    },
+    "technicalFacts": [
+      {
+        "id": "fact.wipers.rear-wiper.presence",
+        "label": "Presença na unidade",
+        "value": "Opcional: confirmar braço, motor, bico/mangueira e comando no hatch 1995",
+        "sources": ["manual-proprietario-gol-g2", "catalogo-pecas-gol-saveiro-2008"],
+        "confidence": "low",
+        "status": "to-confirm"
+      },
+      {
+        "id": "fact.wipers.rear-wiper.part-number",
+        "label": "OEM/versão",
+        "value": "Não consolidado nas fontes; confirmar na unidade",
+        "sources": ["catalogo-pecas-gol-saveiro-2008"],
+        "confidence": "low",
+        "status": "to-confirm"
+      }
+    ],
+    "media": [
+      {
+        "id": "media.wipers.rear-wiper",
+        "type": "diagram",
+        "url": "/part-illustrations/wipers.rear-wiper.svg",
+        "alt": "Ilustração esquemática de Limpador/lavador do vidro traseiro",
         "credit": "Ilustração própria Motor Aberto",
         "license": "CC BY-SA 4.0"
       }

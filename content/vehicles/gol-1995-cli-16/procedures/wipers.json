@@ -65,5 +65,251 @@
       "status": "reviewed",
       "notes": "Passos conferidos contra manuais em 18/12/2026; conferência física pendente."
     }
+  },
+  {
+    "id": "proc.wipers.arms-replace",
+    "vehicleId": "gol-1995-cli-16",
+    "systemId": "wipers",
+    "title": "Trocar palhetas e braços do limpador",
+    "slug": "trocar-palhetas-e-bracos-do-limpador",
+    "difficulty": 1,
+    "estimatedMinutes": 15,
+    "tools": ["chave de fenda", "chave de soquete", "pano limpo"],
+    "partIds": ["part.wipers.wiper-blades", "part.wipers.wiper-arms"],
+    "safety": [
+      "Desligue a chave antes de levantar/remover os braços.",
+      "Não deixe o braço metálico nu bater com força no para-brisa."
+    ],
+    "steps": [
+      {
+        "id": "proc.wipers.arms-replace.step-1",
+        "order": 1,
+        "title": "Marque a posição de repouso e levante os braços",
+        "instruction": "Com a chave desligada, observe/marque com fita ou pano a posição das palhetas em repouso no vidro, apoie o limpador em posição que facilite o acesso e levante o braço com cuidado.",
+        "partIds": ["part.wipers.wiper-arms", "part.wipers.wiper-blades"],
+        "tools": ["chave de fenda", "pano limpo"],
+        "verification": "Posição de repouso anotada e braço apoiado sem forçar o pivô."
+      },
+      {
+        "id": "proc.wipers.arms-replace.step-2",
+        "order": 2,
+        "title": "Remova as palhetas antigas",
+        "instruction": "Libere a trava/gancho da palheta no braço e deslize-a para fora no sentido oposto ao gancho; confira o encaixe/adaptação da palheta nova antes de instalar.",
+        "partIds": ["part.wipers.wiper-blades", "part.wipers.wiper-arms"],
+        "tools": ["chave de fenda"],
+        "verification": "Palheta removida sem quebrar o gancho/encaixe do braço."
+      },
+      {
+        "id": "proc.wipers.arms-replace.step-3",
+        "order": 3,
+        "title": "Troque os braços se houver folga/mola fraca",
+        "instruction": "Se for trocar o braço, solte a porca/trava no pivô, marque o ângulo e remova o braço com cuidado; instale o novo na mesma posição de repouso e aperte a fixação conforme manual da unidade.",
+        "partIds": ["part.wipers.wiper-arms", "part.wipers.wiper-blades"],
+        "tools": ["chave de soquete"],
+        "warning": "Não solte a porca do pivô com o braço tensionado; segure o braço com cuidado.",
+        "verification": "Braço firme no pivô, na posição de repouso correta."
+      },
+      {
+        "id": "proc.wipers.arms-replace.step-4",
+        "order": 4,
+        "title": "Instale palhetas novas e teste o curso",
+        "instruction": "Encaixe as palhetas novas nos braços até travar, abaixe os braços e acione o limpador em todas as velocidades/intermitente; verifique se limpam a área sem riscar, bater na moldura ou sair da posição.",
+        "partIds": ["part.wipers.wiper-arms", "part.wipers.wiper-blades"],
+        "tools": ["pano limpo"],
+        "verification": "Palhetas firmes, limpam o para-brisa sem ruído/bater e retornam à posição de repouso."
+      }
+    ],
+    "sources": [
+      "catalogo-pecas-gol-saveiro-2008",
+      "manual-proprietario-gol-1995",
+      "manual-reparacion-gol-g2",
+      "manual-haynes-golf-jetta-mk2"
+    ],
+    "review": {
+      "status": "reviewed",
+      "notes": "Passos conferidos contra manuais e catálogo em 19/12/2026; valores pendentes de conferência física estão explicitados no texto."
+    }
+  },
+  {
+    "id": "proc.wipers.washer-clean",
+    "vehicleId": "gol-1995-cli-16",
+    "systemId": "wipers",
+    "title": "Desentupir bicos e mangueiras do lavador",
+    "slug": "desentupir-bicos-e-mangueiras-do-lavador",
+    "difficulty": 1,
+    "estimatedMinutes": 20,
+    "tools": ["agulha fina ou pincel macio", "pano limpo", "alicate", "multímetro"],
+    "partIds": [
+      "part.wipers.washer-pump",
+      "part.wipers.washer-reservoir",
+      "part.electrical.fuse-box"
+    ],
+    "safety": [
+      "Use líquido de lavador/água adequada; não use produtos que danifiquem pintura/borrachas sem diluição correta.",
+      "Não force agulha nos bicos além de leve desobstrução para não alargar o orifício.",
+      "Evite derramar líquido em conectores/componentes elétricos."
+    ],
+    "steps": [
+      {
+        "id": "proc.wipers.washer-clean.step-1",
+        "order": 1,
+        "title": "Confira nível e tipo de líquido no reservatório",
+        "instruction": "Verifique se há líquido adequado no reservatório e se a tampa/coador estão no lugar; complete se necessário sem ultrapassar o máximo.",
+        "partIds": ["part.wipers.washer-reservoir"],
+        "tools": ["pano limpo"],
+        "verification": "Reservatório com líquido adequado e tampa/coador ok."
+      },
+      {
+        "id": "proc.wipers.washer-clean.step-2",
+        "order": 2,
+        "title": "Acione o lavador e observe os jatos",
+        "instruction": "Com a chave ligada, acione o lavador e observe se sai líquido pelos bicos e se atinge o para-brisa dos dois lados; se não sai nada, escute se a bomba aciona.",
+        "partIds": ["part.wipers.washer-pump"],
+        "tools": [],
+        "verification": "Jato sai pelos bicos e cobre o para-brisa; ouve-se a bomba acionando."
+      },
+      {
+        "id": "proc.wipers.washer-clean.step-3",
+        "order": 3,
+        "title": "Limpe os bicos com agulha fina/pincel",
+        "instruction": "Remova sujeira superficial dos bicos e desobstrua levemente o orifício com agulha fina/pincel macio, sem alargar o furo; teste o jato novamente.",
+        "partIds": ["part.wipers.washer-pump"],
+        "tools": ["agulha fina ou pincel macio", "pano limpo"],
+        "warning": "Não alargue o orifício do bico; se continuar entupido, substitua o bico.",
+        "verification": "Jato direcionado e uniforme nos dois bicos."
+      },
+      {
+        "id": "proc.wipers.washer-clean.step-4",
+        "order": 4,
+        "title": "Inspecione mangueiras/presilhas e válvula de retenção",
+        "instruction": "Siga a mangueira do reservatório até o capô: procure dobras, rachaduras, vazamentos ou presilhas soltas; se o líquido escorrer de volta ou não chegar aos bicos, verifique a válvula de retenção.",
+        "partIds": ["part.wipers.washer-pump", "part.wipers.washer-reservoir"],
+        "tools": ["alicate", "pano limpo"],
+        "verification": "Mangueiras sem dobras/vazamentos e bem presas; válvula de retenção funcional."
+      },
+      {
+        "id": "proc.wipers.washer-clean.step-5",
+        "order": 5,
+        "title": "Teste a bomba e o circuito elétrico se necessário",
+        "instruction": "Se não houver líquido chegando mesmo com mangueiras livres, verifique fusível e conector da bomba com multímetro; troque a bomba se ela não acionar com alimentação presente.",
+        "partIds": ["part.wipers.washer-pump", "part.electrical.fuse-box"],
+        "tools": ["multímetro"],
+        "warning": "Desligue a chave ao desconectar o conector da bomba.",
+        "verification": "Bomba aciona, jorra líquido nos dois bicos e fusível/conexões estão ok."
+      }
+    ],
+    "sources": [
+      "manual-proprietario-gol-1995",
+      "manual-reparacion-gol-g2",
+      "manual-haynes-golf-jetta-mk2"
+    ],
+    "review": {
+      "status": "reviewed",
+      "notes": "Passos conferidos contra manuais e catálogo em 19/12/2026; valores pendentes de conferência física estão explicitados no texto."
+    }
+  },
+  {
+    "id": "proc.wipers.motor-replace",
+    "vehicleId": "gol-1995-cli-16",
+    "systemId": "wipers",
+    "title": "Trocar o motor do limpador",
+    "slug": "trocar-o-motor-do-limpador",
+    "difficulty": 3,
+    "estimatedMinutes": 60,
+    "tools": ["chave de soquete", "chave de fenda", "multímetro", "lanterna"],
+    "partIds": [
+      "part.wipers.wiper-motor",
+      "part.wipers.wiper-arms",
+      "part.wipers.wiper-blades",
+      "part.wipers.wiper-timer",
+      "part.electrical.fuse-box"
+    ],
+    "safety": [
+      "Desligue a chave e desconecte o polo negativo da bateria antes de remover o motor/articulação.",
+      "Afaste as mãos da articulação; o sistema tem mola/pressão e pode acionar se alimentado.",
+      "Não force a articulação travada: se houver corrosão, trate/substitua pivôs antes de instalar o motor novo."
+    ],
+    "steps": [
+      {
+        "id": "proc.wipers.motor-replace.step-1",
+        "order": 1,
+        "title": "Confirme o defeito e marque a posição dos braços",
+        "instruction": "Verifique fusível, relé/alimentação antes de condenar o motor; com a chave desligada, marque a posição de repouso dos braços no para-brisa e desconecte o polo negativo da bateria.",
+        "partIds": [
+          "part.wipers.wiper-motor",
+          "part.wipers.wiper-timer",
+          "part.electrical.fuse-box"
+        ],
+        "tools": ["multímetro", "pano limpo"],
+        "warning": "Não teste o motor com as mãos na articulação.",
+        "verification": "Falha confirmada no motor/alimentação e posição de repouso anotada."
+      },
+      {
+        "id": "proc.wipers.motor-replace.step-2",
+        "order": 2,
+        "title": "Remova braços e acesso à articulação",
+        "instruction": "Solte as porcas/travas dos braços nos pivôs, remova os braços e retire a grade/forração do cowling conforme o manual, apoiando as peças.",
+        "partIds": ["part.wipers.wiper-arms", "part.wipers.wiper-blades"],
+        "tools": ["chave de soquete", "chave de fenda"],
+        "verification": "Braços removidos e acesso ao motor/articulação liberado sem quebrar clipes."
+      },
+      {
+        "id": "proc.wipers.motor-replace.step-3",
+        "order": 3,
+        "title": "Desconecte o conector e remova o motor/articulação",
+        "instruction": "Desconecte o conector do motor segurando pelo corpo, remova os parafusos de fixação e retire o conjunto motor/articulação com cuidado; observe a posição dos pivôs/hastes.",
+        "partIds": ["part.wipers.wiper-motor"],
+        "tools": ["chave de soquete", "lanterna"],
+        "warning": "Não puxe pelos fios; segure pelo conector/borracha.",
+        "verification": "Conjunto removido sem danificar conectores ou hastes."
+      },
+      {
+        "id": "proc.wipers.motor-replace.step-4",
+        "order": 4,
+        "title": "Instale o motor novo na posição inicial",
+        "instruction": "Monte o motor novo/articulação na posição de repouso indicada (pivôs soltos para alinhar), aperte as fixações conforme o manual da unidade e conecte o conector até travar.",
+        "partIds": ["part.wipers.wiper-motor"],
+        "tools": ["chave de soquete"],
+        "warning": "Torque/ordem de fixação conforme manual da unidade; não forçar a articulação.",
+        "verification": "Motor/articulação fixos, conectados e na posição inicial de repouso."
+      },
+      {
+        "id": "proc.wipers.motor-replace.step-5",
+        "order": 5,
+        "title": "Reconecte a bateria e teste velocidades/intermitente",
+        "instruction": "Reconecte o terminal negativo, ligue a chave e teste todas as velocidades, intermitente e retorno à posição de repouso antes de instalar os braços; observe ruído/travamento.",
+        "partIds": [
+          "part.wipers.wiper-motor",
+          "part.wipers.wiper-timer",
+          "part.electrical.fuse-box"
+        ],
+        "tools": ["multímetro"],
+        "warning": "Mantenha mãos/ferramentas longe da articulação durante o teste.",
+        "verification": "Motor gira em todas as velocidades/intermitente e para na posição de repouso."
+      },
+      {
+        "id": "proc.wipers.motor-replace.step-6",
+        "order": 6,
+        "title": "Instale os braços/palhetas alinhados e teste no vidro",
+        "instruction": "Encaixe os braços nos pivôs na posição marcada, aperte as porcas/travas, instale as palhetas e teste o curso completo com o para-brisa molhado, ajustando o ângulo se necessário.",
+        "partIds": [
+          "part.wipers.wiper-arms",
+          "part.wipers.wiper-blades",
+          "part.wipers.wiper-motor"
+        ],
+        "tools": ["chave de soquete", "pano limpo"],
+        "verification": "Braços/palhetas limpam corretamente e param na posição de repouso sem bater."
+      }
+    ],
+    "sources": [
+      "catalogo-pecas-gol-saveiro-2008",
+      "manual-proprietario-gol-1995",
+      "manual-reparacion-gol-g2",
+      "manual-haynes-golf-jetta-mk2"
+    ],
+    "review": {
+      "status": "reviewed",
+      "notes": "Passos conferidos contra manuais e catálogo em 19/12/2026; valores pendentes de conferência física estão explicitados no texto."
+    }
   }
 ]

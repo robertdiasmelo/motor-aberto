@@ -48,6 +48,18 @@
       "assemblyId": "asm.hvac.ventilation",
       "partId": "part.hvac.controls",
       "quantity": 1
+    },
+    {
+      "id": "occ.hvac.blower-resistor",
+      "assemblyId": "asm.hvac.ventilation",
+      "partId": "part.hvac.blower-resistor",
+      "quantity": 1
+    },
+    {
+      "id": "occ.hvac.heater-valve",
+      "assemblyId": "asm.hvac.heating",
+      "partId": "part.hvac.heater-valve",
+      "quantity": 1
     }
   ],
   "relations": [
@@ -64,6 +76,20 @@
       "from": "occ.hvac.blower-motor",
       "to": ["occ.hvac.heater-core", "occ.hvac.controls"],
       "description": "A ventoinha sopra ar pelo aquecedor conforme os comandos."
+    },
+    {
+      "id": "rel.hvac.blower-resistor.blower",
+      "type": "connectsElectrical",
+      "from": "occ.hvac.blower-resistor",
+      "to": ["occ.hvac.blower-motor", "occ.hvac.controls", "occ.electrical.fuse-box"],
+      "description": "A resistência recebe o comando do seletor de velocidade e limita a corrente do motor do soprador; é protegida pela caixa de fusíveis."
+    },
+    {
+      "id": "rel.hvac.heater-valve.core",
+      "type": "connectsFluid",
+      "from": "occ.hvac.heater-valve",
+      "to": ["occ.hvac.heater-core", "occ.engine.water-pump"],
+      "description": "A válvula controla a passagem de água quente do motor para o núcleo do aquecedor."
     }
   ]
 }

@@ -60,5 +60,271 @@
       "status": "reviewed",
       "notes": "Passos conferidos contra manuais em 18/12/2026; presença de aquecedor/AC a confirmar na unidade."
     }
+  },
+  {
+    "id": "proc.hvac.blower-resistor-replace",
+    "vehicleId": "gol-1995-cli-16",
+    "systemId": "hvac",
+    "title": "Trocar a resistência do ventilador",
+    "slug": "trocar-a-resistencia-do-ventilador",
+    "difficulty": 2,
+    "estimatedMinutes": 25,
+    "tools": ["chave de fenda", "multímetro", "chave de soquete"],
+    "partIds": [
+      "part.hvac.blower-resistor",
+      "part.hvac.blower-motor",
+      "part.hvac.controls",
+      "part.electrical.fuse-box"
+    ],
+    "safety": [
+      "Desligue a chave e desconecte o polo negativo da bateria antes de remover a resistência/conector.",
+      "A resistência pode estar quente após o uso; aguarde esfriar antes de tocar.",
+      "Não force conectores/plásticos antigos do painel."
+    ],
+    "steps": [
+      {
+        "id": "proc.hvac.blower-resistor-replace.step-1",
+        "order": 1,
+        "title": "Confirme o sintoma e teste as velocidades",
+        "instruction": "Com o motor ligado, percorra todas as velocidades do soprador: se só a máxima funciona, anote o sintoma; se nenhuma funciona, verifique fusível e motor antes de condenar a resistência.",
+        "partIds": [
+          "part.hvac.controls",
+          "part.hvac.blower-motor",
+          "part.hvac.blower-resistor",
+          "part.electrical.fuse-box"
+        ],
+        "tools": ["multímetro"],
+        "verification": "Sintoma confirmado: soprador funciona apenas na velocidade máxima ou todas as velocidades falham."
+      },
+      {
+        "id": "proc.hvac.blower-resistor-replace.step-2",
+        "order": 2,
+        "title": "Desligue e acesse a resistência",
+        "instruction": "Desligue a chave, desconecte o terminal negativo da bateria e remova a tampa/forração do lado do passageiro conforme o manual para acessar a resistência no duto do soprador.",
+        "partIds": ["part.hvac.blower-resistor"],
+        "tools": ["chave de fenda"],
+        "warning": "Bateria desconectada evita curto no conector da resistência."
+      },
+      {
+        "id": "proc.hvac.blower-resistor-replace.step-3",
+        "order": 3,
+        "title": "Desconecte o conector e remova a resistência",
+        "instruction": "Pressione a trava do conector elétrico sem puxar pelos fios, remova os parafusos/travas da resistência e retire a peça do duto; compare formato/conector com a peça nova.",
+        "partIds": ["part.hvac.blower-resistor"],
+        "tools": ["chave de soquete", "chave de fenda"],
+        "verification": "Resistência removida sem danificar o conector/duto; peça nova de formato/conector compatível."
+      },
+      {
+        "id": "proc.hvac.blower-resistor-replace.step-4",
+        "order": 4,
+        "title": "Instale a resistência nova e reconecte",
+        "instruction": "Encaixe a resistência nova no duto com a vedação/fixação correta, aperte os parafusos sem forçar plástico e conecte o conector até a trava clicar.",
+        "partIds": ["part.hvac.blower-resistor"],
+        "tools": ["chave de soquete"],
+        "verification": "Resistência bem fixada, vedação no lugar e conector travado."
+      },
+      {
+        "id": "proc.hvac.blower-resistor-replace.step-5",
+        "order": 5,
+        "title": "Reconecte a bateria e teste todas as velocidades",
+        "instruction": "Reinstale a forração/tampa, reconecte o polo negativo e teste o soprador em todas as velocidades e posições de recirculação/desembaçamento; confira se não há cheiro de aquecimento anormal.",
+        "partIds": ["part.hvac.blower-resistor", "part.hvac.blower-motor", "part.hvac.controls"],
+        "tools": ["multímetro"],
+        "verification": "Soprador funciona em todas as velocidades, sem ruído/cheiro anormal."
+      }
+    ],
+    "sources": [
+      "catalogo-pecas-gol-saveiro-2008",
+      "manual-proprietario-gol-1995",
+      "manual-reparacion-gol-g2",
+      "manual-haynes-golf-jetta-mk2"
+    ],
+    "review": {
+      "status": "reviewed",
+      "notes": "Passos conferidos contra manuais e catálogo em 19/12/2026; valores pendentes de conferência física estão explicitados no texto."
+    }
+  },
+  {
+    "id": "proc.hvac.controls-cables-check",
+    "vehicleId": "gol-1995-cli-16",
+    "systemId": "hvac",
+    "title": "Inspecionar cabos e alavancas dos comandos de ar",
+    "slug": "inspecionar-cabos-e-alavancas-dos-comandos-de-ar",
+    "difficulty": 2,
+    "estimatedMinutes": 30,
+    "tools": ["chave de fenda", "lanterna", "alicate"],
+    "partIds": [
+      "part.hvac.controls",
+      "part.hvac.blower-motor",
+      "part.hvac.heater-core",
+      "part.hvac.heater-valve"
+    ],
+    "safety": [
+      "Desligue a chave e desconecte a bateria se for remover painel/console com componentes elétricos.",
+      "Não force botões/alavancas plásticas ressecadas.",
+      "Não abra o reservatório/sistema de arrefecimento com o motor quente."
+    ],
+    "steps": [
+      {
+        "id": "proc.hvac.controls-cables-check.step-1",
+        "order": 1,
+        "title": "Teste todas as posições dos comandos",
+        "instruction": "Com o motor ligado e a ventoinha em velocidade média, percorra as posições de direcionamento (vidro/pés/central), temperatura e recirculação, anotando comandos que não mudam o ar.",
+        "partIds": ["part.hvac.controls", "part.hvac.blower-motor"],
+        "tools": [],
+        "verification": "Todas as posições alteram o fluxo/direção do ar de forma clara."
+      },
+      {
+        "id": "proc.hvac.controls-cables-check.step-2",
+        "order": 2,
+        "title": "Acesse cabos e alavancas atrás dos comandos",
+        "instruction": "Desligue a chave, remova a moldura/console conforme o manual e observe os cabos, alavancas e presilhas atrás dos comandos; procure cabos soltos, dobrados ou presilhas quebradas.",
+        "partIds": ["part.hvac.controls"],
+        "tools": ["chave de fenda", "lanterna"],
+        "verification": "Acesso obtido sem quebrar clipes; cabos/presilhas inspecionados."
+      },
+      {
+        "id": "proc.hvac.controls-cables-check.step-3",
+        "order": 3,
+        "title": "Confira a válvula de água quente e o comando de temperatura",
+        "instruction": "Acione o comando de temperatura e verifique se o cabo/alavanca move a válvula de água quente; se o comando for por cabo, confirme se a válvula abre/fecha por completo (motor frio).",
+        "partIds": ["part.hvac.controls", "part.hvac.heater-valve", "part.hvac.heater-core"],
+        "tools": ["lanterna", "alicate"],
+        "warning": "Motor frio ao mexer na válvula/mangueiras do aquecedor.",
+        "verification": "Válvula abre/fecha junto com o comando, sem folga excessiva no cabo."
+      },
+      {
+        "id": "proc.hvac.controls-cables-check.step-4",
+        "order": 4,
+        "title": "Reconecte/ajuste cabos e presilhas",
+        "instruction": "Encaixe cabos/alavancas nas guias, substitua presilhas ou cabos danificados e ajuste o curso conforme o manual da unidade; confira se as abas chegam aos batentes.",
+        "partIds": ["part.hvac.controls", "part.hvac.heater-valve"],
+        "tools": ["alicate", "chave de fenda"],
+        "verification": "Cabos/presilhas firmes e comandos percorrendo todo o curso."
+      },
+      {
+        "id": "proc.hvac.controls-cables-check.step-5",
+        "order": 5,
+        "title": "Remonte e teste ar quente, frio e desembaçamento",
+        "instruction": "Reinstale moldura/console, reconecte a bateria se desconectada, ligue o motor e teste todas as posições, ar quente/frio e desembaçamento.",
+        "partIds": [
+          "part.hvac.controls",
+          "part.hvac.blower-motor",
+          "part.hvac.heater-core",
+          "part.hvac.heater-valve"
+        ],
+        "tools": ["chave de fenda"],
+        "verification": "Todos os comandos respondem, ar quente/frio alterna e desembaçamento funciona."
+      }
+    ],
+    "sources": [
+      "catalogo-pecas-gol-saveiro-2008",
+      "manual-proprietario-gol-1995",
+      "manual-reparacion-gol-g2",
+      "manual-haynes-golf-jetta-mk2"
+    ],
+    "review": {
+      "status": "reviewed",
+      "notes": "Passos conferidos contra manuais e catálogo em 19/12/2026; valores pendentes de conferência física estão explicitados no texto."
+    }
+  },
+  {
+    "id": "proc.hvac.heater-core-flush",
+    "vehicleId": "gol-1995-cli-16",
+    "systemId": "hvac",
+    "title": "Limpar e sangrar o circuito do aquecedor",
+    "slug": "limpar-e-sangrar-o-circuito-do-aquecedor",
+    "difficulty": 3,
+    "estimatedMinutes": 45,
+    "tools": ["chave de fenda", "chave de mangueira", "bacia", "pano limpo", "funil"],
+    "partIds": [
+      "part.hvac.heater-core",
+      "part.hvac.heater-valve",
+      "part.cooling.radiator-hoses",
+      "part.cooling.coolant-reservoir",
+      "part.engine.water-pump"
+    ],
+    "safety": [
+      "Trabalhe com o motor frio: líquido quente/pressurizado causa queimaduras.",
+      "Use a mistura 40% aditivo VW N-052.774-A060 (ou G11) + 60% água e descarte o líquido usado de forma adequada.",
+      "Não deixe líquido/ferramenta presa em mangueiras; confira abraçadeiras antes de ligar o motor."
+    ],
+    "steps": [
+      {
+        "id": "proc.hvac.heater-core-flush.step-1",
+        "order": 1,
+        "title": "Prepare o carro e proteja a área",
+        "instruction": "Estacione em piso plano com motor frio, abaixe a pressão do reservatório, proteja pintura/componentes próximos com panos e separe a bacia para recolher o líquido.",
+        "partIds": ["part.cooling.coolant-reservoir"],
+        "tools": ["pano limpo", "bacia"],
+        "warning": "Nunca abra o reservatório com o motor quente."
+      },
+      {
+        "id": "proc.hvac.heater-core-flush.step-2",
+        "order": 2,
+        "title": "Drene o líquido pelo ponto inferior/radiar",
+        "instruction": "Desconecte a mangueira inferior ou abra o dreno conforme o manual e recolha o líquido usado na bacia; confira o estado do líquido (ferrugem/óleo).",
+        "partIds": ["part.cooling.radiator-hoses"],
+        "tools": ["chave de mangueira", "bacia"],
+        "verification": "Líquido drenado recolhido e estado observado."
+      },
+      {
+        "id": "proc.hvac.heater-core-flush.step-3",
+        "order": 3,
+        "title": "Desconecte as mangueiras do núcleo/válvula",
+        "instruction": "Solte as abraçadeiras e retire as mangueiras do núcleo do aquecedor e da válvula de água quente conforme a versão, apoiando-as para não torcer.",
+        "partIds": ["part.hvac.heater-core", "part.hvac.heater-valve"],
+        "tools": ["chave de fenda", "alicate"],
+        "verification": "Mangueiras soltas sem rasgar/trincar; conexões acessíveis."
+      },
+      {
+        "id": "proc.hvac.heater-core-flush.step-4",
+        "order": 4,
+        "title": "Lave/sopre o núcleo em baixa pressão",
+        "instruction": "Se houver obstrução/ferrugem, lave o núcleo em baixa pressão nos dois sentidos (ou use ar comprimido suave conforme manual) até o fluxo sair limpo; não use pressão excessiva.",
+        "partIds": ["part.hvac.heater-core"],
+        "tools": ["bacia", "pano limpo"],
+        "warning": "Pressão alta pode romper o núcleo; use apenas baixa pressão.",
+        "verification": "Fluxo sai limpo e com vazão uniforme; sem vazamento no núcleo."
+      },
+      {
+        "id": "proc.hvac.heater-core-flush.step-5",
+        "order": 5,
+        "title": "Reconecte mangueiras e abraçadeiras",
+        "instruction": "Reinstale as mangueiras/sede da válvula e apertas as abraçadeiras conforme manual da unidade; confira se estão bem assentadas e sem dobras.",
+        "partIds": [
+          "part.hvac.heater-core",
+          "part.hvac.heater-valve",
+          "part.cooling.radiator-hoses"
+        ],
+        "tools": ["chave de mangueira"],
+        "verification": "Mangueiras/abraçadeiras firmes, sem dobras ou folga."
+      },
+      {
+        "id": "proc.hvac.heater-core-flush.step-6",
+        "order": 6,
+        "title": "Encha, sangre com ar quente ligado e teste",
+        "instruction": "Complete o sistema com a mistura 40/60, ligue o motor com o comando de temperatura no quente e ventoinha em velocidade baixa, aguarde abrir o termostato/ar quente e complete o nível; confira vazamentos e aquecimento da cabine.",
+        "partIds": [
+          "part.cooling.coolant-reservoir",
+          "part.hvac.heater-core",
+          "part.hvac.heater-valve",
+          "part.engine.water-pump"
+        ],
+        "tools": ["funil", "pano limpo"],
+        "warning": "Confira vazamentos antes de rodar; nível entre mínimo/máximo com motor frio.",
+        "verification": "Ar quente na cabine, nível correto e sem vazamentos."
+      }
+    ],
+    "sources": [
+      "manual-ap1800-vw-ford",
+      "manual-proprietario-gol-1995",
+      "manual-reparacion-gol-g2",
+      "manual-haynes-golf-jetta-mk2"
+    ],
+    "review": {
+      "status": "reviewed",
+      "notes": "Passos conferidos contra manuais e catálogo em 19/12/2026; valores pendentes de conferência física estão explicitados no texto."
+    }
   }
 ]

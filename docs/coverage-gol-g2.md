@@ -5,11 +5,11 @@
 
 ## 1. Resumo executivo
 
-- **Base atual:** 142 peças em 17 sistemas, 71 montagens, 142 ocorrências e 134 relações mecânicas.
-- **Didática e mídia:** 142/142 peças com explicação simples, 142/142 com analogia e 142/142 com ilustração SVG própria. A prévia 3D detalhada cobre todas as 142 peças (25 no motor, 108 em nós de cena e 9 por reuso de nó) e não depende mais de modelos procedurais (validado por `scenePartModels.test.ts`).
-- **Prática:** 44 procedimentos (232 etapas, 10 com torque estruturado), 29 diagnósticos (140 verificações) e 10 etapas na trilha guiada. Todos os sistemas têm ao menos 1 procedimento e 1 diagnóstico.
-- **Oficina (dados duros):** 70/142 peças com OEM (126 referências ao todo, ~1,8 por peça com OEM); 95/142 com material; 142/142 com notas de serviço; 123/142 com ferramentas. **É aqui que está a maior lacuna.**
-- **Lacunas mapeadas:** 57 itens — 35 de Nível 1 (14 novas fichas + 21 kits de fixação/vedação/acabamento) e 22 de Nível 2 (internos/oficina). Se todo o Nível 1 for concluído, o catálogo passa de 142 para ~156 fichas de peça, com mais de uma centena de micro-peças dentro de kits — sem transformar cada parafuso em card.
+- **Base atual:** 149 peças em 17 sistemas, 73 montagens, 149 ocorrências e 141 relações mecânicas.
+- **Didática e mídia:** 149/149 peças com explicação simples, 149/149 com analogia e 149/149 com ilustração SVG própria. A prévia 3D detalhada cobre todas as 149 peças (25 no motor, 115 em nós de cena e 9 por reuso de nó) e não depende mais de modelos procedurais (validado por `scenePartModels.test.ts`).
+- **Prática:** 53 procedimentos (278 etapas, 10 com torque estruturado), 32 diagnósticos (155 verificações) e 10 etapas na trilha guiada. Todos os sistemas têm ao menos 1 procedimento e 1 diagnóstico.
+- **Oficina (dados duros):** 71/149 peças com OEM (128 referências ao todo, ~1,8 por peça com OEM); 102/149 com material; 149/149 com notas de serviço; 130/149 com ferramentas. **É aqui que está a maior lacuna.**
+- **Lacunas mapeadas:** 40 itens — 17 de Nível 1 (7 novas fichas + 10 kits de fixação/vedação/acabamento) e 23 de Nível 2 (internos/oficina). Se todo o Nível 1 for concluído, o catálogo passa de 149 para ~156 fichas de peça, com mais de uma centena de micro-peças dentro de kits — sem transformar cada parafuso em card.
 - **Universo do catálogo G2 (Edição 06/2008):** 2.124 páginas, 234 grupos e 4.270 entradas extraídas automaticamente; 393 citam literalmente a aplicação 505 (piso aproximado, ver ressalvas). O catálogo cobre todas as versões Gol/Saveiro 1994–2002; o laboratório foca a 505 base (Gol 2 portas 1.6 AP-1600 CFI, 1995).
 - **Estratégia:** níveis 1/2/3 + apresentação em camadas (Entender → No carro → Oficina) + micro-peças agrupadas em kits. O plano em lotes verticais está em [plan-cobertura-gol-g2.md](plan-cobertura-gol-g2.md).
 
@@ -30,37 +30,37 @@
 
 ## 3. Radiografia atual por sistema
 
-| Sistema                                  | Peças   | Mont.  | Ocorr.  | Rel.    | Proc. (torques) | Diag. (checks) | OEM        | Material   | Lacunas N1 (ficha+kit) | Lacunas N2 | Novas fichas N1 |
-| ---------------------------------------- | ------- | ------ | ------- | ------- | --------------- | -------------- | ---------- | ---------- | ---------------------- | ---------- | --------------- |
-| 1. Motor AP-1600                         | 23      | 12     | 23      | 26      | 4 (7)           | 2 (11)         | 23/23      | 22/23      | 0 (0+0)                | 1          | 0               |
-| 2. Arrefecimento                         | 9       | 3      | 9       | 8       | 4 (0)           | 3 (15)         | 8/9        | 9/9        | 0 (0+0)                | 1          | 0               |
-| 3. Ignição e injeção CFI                 | 15      | 3      | 15      | 18      | 3 (1)           | 1 (7)          | 13/15      | 13/15      | 0 (0+0)                | 2          | 0               |
-| 4. Alimentação e escape                  | 9       | 3      | 9       | 9       | 2 (0)           | 2 (9)          | 7/9        | 7/9        | 0 (0+0)                | 1          | 0               |
-| 5. Transmissão e embreagem               | 8       | 5      | 8       | 8       | 3 (0)           | 2 (9)          | 4/8        | 5/8        | 0 (0+0)                | 1          | 0               |
-| 6. Rodas e pneus                         | 5       | 2      | 5       | 4       | 3 (0)           | 2 (9)          | 2/5        | 5/5        | 0 (0+0)                | 1          | 0               |
-| 7. Suspensão e direção                   | 12      | 4      | 12      | 11      | 2 (0)           | 2 (10)         | 2/12       | 8/12       | 0 (0+0)                | 2          | 0               |
-| 8. Freios                                | 11      | 4      | 11      | 11      | 4 (0)           | 2 (9)          | 2/11       | 7/11       | 0 (0+0)                | 2          | 0               |
-| 9. Carroceria e chassi                   | 4       | 4      | 4       | 3       | 1 (0)           | 1 (4)          | 0/4        | 2/4        | 9 (3+6)                | 2          | 3               |
-| 10. Lubrificação                         | 8       | 3      | 8       | 2       | 2 (2)           | 2 (10)         | 8/8        | 7/8        | 0 (0+0)                | 2          | 0               |
-| 11. Elétrica, partida e carga            | 8       | 5      | 8       | 8       | 4 (0)           | 2 (12)         | 1/8        | 4/8        | 0 (0+0)                | 1          | 0               |
-| 12. Iluminação e sinalização             | 9       | 4      | 9       | 9       | 4 (0)           | 2 (9)          | 0/9        | 5/9        | 0 (0+0)                | 1          | 0               |
-| 13. Painel e instrumentação              | 4       | 3      | 4       | 5       | 4 (0)           | 2 (10)         | 0/4        | 1/4        | 0 (0+0)                | 1          | 0               |
-| 14. Ventilação e aquecimento             | 3       | 3      | 3       | 2       | 1 (0)           | 1 (4)          | 0/3        | 0/3        | 6 (2+4)                | 1          | 2               |
-| 15. Limpadores e lavador                 | 4       | 3      | 4       | 3       | 1 (0)           | 1 (4)          | 0/4        | 0/4        | 6 (3+3)                | 0          | 3               |
-| 16. Cabine, segurança e acabamento       | 5       | 5      | 5       | 3       | 1 (0)           | 1 (4)          | 0/5        | 0/5        | 8 (4+4)                | 0          | 4               |
-| 17. Travas, vidros, retrovisores e áudio | 5       | 5      | 5       | 4       | 1 (0)           | 1 (4)          | 0/5        | 0/5        | 6 (2+4)                | 3          | 2               |
-| **Total**                                | **142** | **71** | **142** | **134** | **44 (10)**     | **29 (140)**   | **70/142** | **95/142** | **35 (14+21)**         | **22**     | **14**          |
+| Sistema                                  | Peças   | Mont.  | Ocorr.  | Rel.    | Proc. (torques) | Diag. (checks) | OEM        | Material    | Lacunas N1 (ficha+kit) | Lacunas N2 | Novas fichas N1 |
+| ---------------------------------------- | ------- | ------ | ------- | ------- | --------------- | -------------- | ---------- | ----------- | ---------------------- | ---------- | --------------- |
+| 1. Motor AP-1600                         | 23      | 12     | 23      | 26      | 4 (7)           | 2 (11)         | 23/23      | 22/23       | 0 (0+0)                | 1          | 0               |
+| 2. Arrefecimento                         | 9       | 3      | 9       | 8       | 4 (0)           | 3 (15)         | 8/9        | 9/9         | 0 (0+0)                | 1          | 0               |
+| 3. Ignição e injeção CFI                 | 15      | 3      | 15      | 18      | 3 (1)           | 1 (7)          | 13/15      | 13/15       | 0 (0+0)                | 2          | 0               |
+| 4. Alimentação e escape                  | 9       | 3      | 9       | 9       | 2 (0)           | 2 (9)          | 7/9        | 7/9         | 0 (0+0)                | 1          | 0               |
+| 5. Transmissão e embreagem               | 8       | 5      | 8       | 8       | 3 (0)           | 2 (9)          | 4/8        | 5/8         | 0 (0+0)                | 1          | 0               |
+| 6. Rodas e pneus                         | 5       | 2      | 5       | 4       | 3 (0)           | 2 (9)          | 2/5        | 5/5         | 0 (0+0)                | 1          | 0               |
+| 7. Suspensão e direção                   | 12      | 4      | 12      | 11      | 2 (0)           | 2 (10)         | 2/12       | 8/12        | 0 (0+0)                | 2          | 0               |
+| 8. Freios                                | 11      | 4      | 11      | 11      | 4 (0)           | 2 (9)          | 2/11       | 7/11        | 0 (0+0)                | 2          | 0               |
+| 9. Carroceria e chassi                   | 4       | 4      | 4       | 3       | 1 (0)           | 1 (4)          | 0/4        | 2/4         | 9 (3+6)                | 2          | 3               |
+| 10. Lubrificação                         | 8       | 3      | 8       | 2       | 2 (2)           | 2 (10)         | 8/8        | 7/8         | 0 (0+0)                | 2          | 0               |
+| 11. Elétrica, partida e carga            | 8       | 5      | 8       | 8       | 4 (0)           | 2 (12)         | 1/8        | 4/8         | 0 (0+0)                | 1          | 0               |
+| 12. Iluminação e sinalização             | 9       | 4      | 9       | 9       | 4 (0)           | 2 (9)          | 0/9        | 5/9         | 0 (0+0)                | 1          | 0               |
+| 13. Painel e instrumentação              | 4       | 3      | 4       | 5       | 4 (0)           | 2 (10)         | 0/4        | 1/4         | 0 (0+0)                | 1          | 0               |
+| 14. Ventilação e aquecimento             | 5       | 3      | 5       | 4       | 4 (0)           | 2 (9)          | 1/5        | 2/5         | 0 (0+0)                | 1          | 0               |
+| 15. Limpadores e lavador                 | 7       | 4      | 7       | 6       | 4 (0)           | 2 (9)          | 0/7        | 3/7         | 0 (0+0)                | 1          | 0               |
+| 16. Cabine, segurança e acabamento       | 5       | 5      | 5       | 3       | 1 (0)           | 1 (4)          | 0/5        | 0/5         | 8 (4+4)                | 0          | 4               |
+| 17. Travas, vidros, retrovisores e áudio | 7       | 6      | 7       | 6       | 4 (0)           | 2 (9)          | 0/7        | 2/7         | 0 (0+0)                | 3          | 0               |
+| **Total**                                | **149** | **73** | **149** | **141** | **53 (10)**     | **32 (155)**   | **71/149** | **102/149** | **17 (7+10)**          | **23**     | **7**           |
 
 ### Dimensões de cobertura
 
 | Dimensão                   | O que mede                                              | Estado atual                                      | Leitura                                                                                                    |
 | -------------------------- | ------------------------------------------------------- | ------------------------------------------------- | ---------------------------------------------------------------------------------------------------------- |
-| **Identidade e navegação** | Peça com ocorrência, sistema, montagem e relações       | 142/142 ocorrências · 134 relações                | Base sólida; relações ainda concentradas em matesWith/elétricas/fluido — ampliar fixação/vedação com kits. |
+| **Identidade e navegação** | Peça com ocorrência, sistema, montagem e relações       | 149/149 ocorrências · 141 relações                | Base sólida; relações ainda concentradas em matesWith/elétricas/fluido — ampliar fixação/vedação com kits. |
 | **Didática**               | Explicação simples, analogia, mídia e localização       | 100,0% descrição · 100,0% analogia · 100,0% SVG   | Cobertura total; manter o mesmo padrão em cada peça nova.                                                  |
-| **3D**                     | Prévia 3D detalhada própria por peça                    | Todas as peças (25 motor + 108 cena + 9 reuso)    | Completo, mas o orçamento de GLBs está apertado (ver riscos no plano).                                     |
-| **Oficina**                | OEM, material, medidas, torques, ferramentas, variantes | 49,3% OEM · 66,9% material · 10 etapas com torque | Prioridade máxima: dados estruturados e kits de fixação/vedação.                                           |
-| **Prática**                | Procedimentos, diagnósticos, quiz e trilha              | 44 proc. · 29 diag. · 10 etapas                   | Todo sistema tem ao menos 1 de cada; faltam procedimentos de troca reais e diagnósticos mais profundos.    |
-| **Lacunas mapeadas**       | Itens candidatos com grupo de catálogo                  | 57 itens em 8 lotes                               | Inventário vivo; diminui conforme os lotes são concluídos.                                                 |
+| **3D**                     | Prévia 3D detalhada própria por peça                    | Todas as peças (25 motor + 115 cena + 9 reuso)    | Completo, mas o orçamento de GLBs está apertado (ver riscos no plano).                                     |
+| **Oficina**                | OEM, material, medidas, torques, ferramentas, variantes | 47,7% OEM · 68,5% material · 10 etapas com torque | Prioridade máxima: dados estruturados e kits de fixação/vedação.                                           |
+| **Prática**                | Procedimentos, diagnósticos, quiz e trilha              | 53 proc. · 32 diag. · 10 etapas                   | Todo sistema tem ao menos 1 de cada; faltam procedimentos de troca reais e diagnósticos mais profundos.    |
+| **Lacunas mapeadas**       | Itens candidatos com grupo de catálogo                  | 40 itens em 8 lotes                               | Inventário vivo; diminui conforme os lotes são concluídos.                                                 |
 
 ## 4. Universo do catálogo G2 × escopo do laboratório
 
@@ -86,10 +86,10 @@ O snapshot de **Catálogo de Peças e Acessórios Gol/Saveiro 1994–2002 — Ed
 | Elétrica, partida e carga                               | 8          | 14                 | 224     | 340                | 56           |
 | Iluminação e sinalização                                | 9          | 3                  | 30      | 37                 | 0            |
 | Painel e instrumentação                                 | 4          | 2                  | 31      | 36                 | 13           |
-| Ventilação e aquecimento                                | 3          | 12                 | 100     | 210                | 0            |
-| Limpadores e lavador                                    | 4          | 3                  | 17      | 54                 | 0            |
+| Ventilação e aquecimento                                | 5          | 12                 | 100     | 210                | 0            |
+| Limpadores e lavador                                    | 7          | 3                  | 17      | 54                 | 0            |
 | Cabine, segurança e acabamento                          | 5          | 22                 | 344     | 243                | 0            |
-| Travas, vidros, retrovisores e áudio                    | 5          | 13                 | 112     | 177                | 1            |
+| Travas, vidros, retrovisores e áudio                    | 7          | 13                 | 112     | 177                | 1            |
 | Insumos/ferramentas/fluidos (fora do catálogo didático) | —          | 3                  | 17      | 18                 | 0            |
 
 O detalhamento grupo a grupo (código, páginas, entradas e título) está em [coverage-catalogo-gol-g2-2008.md](coverage-catalogo-gol-g2-2008.md).
@@ -345,76 +345,59 @@ Os lotes são fatias verticais: cada um fecha um conjunto de sistemas em conteú
 
 **Objetivo:** Cobrir resistência do ventilador, válvula do aquecedor, dutos, braços/bicos do limpador, antena, maçanetas, canaletas e retrovisores.
 
-#### 14. Ventilação e aquecimento (`hvac`) — 3 peças hoje · +2 fichas N1 + 4 kits N1 · 1 item N2
+#### 14. Ventilação e aquecimento (`hvac`) — 5 peças hoje · +0 fichas N1 + 0 kits N1 · 1 item N2
 
 **Meta do sistema:** Ventilação e aquecimento completos no que existe na 505 base; A/C como aprofundamento condicional.
 
 **Foco de micro-peças e dados:** Resistência do ventilador, cabos/alavancas, válvula de água quente, dutos/difusores e fixação do soprador.
 
-| Candidato                                                                      | Forma | Nível | Prioridade | Grupo(s)                               | Por que / observação                                                                             |
-| ------------------------------------------------------------------------------ | ----- | ----- | ---------- | -------------------------------------- | ------------------------------------------------------------------------------------------------ |
-| Resistência do ventilador (pré-resistor)                                       | ficha | N1    | P0         | `819-20`, `819-25`                     | Só funciona na velocidade máxima = resistência queimada; OEMs 377 820 261 / 377 819 022.         |
-| Válvula de água quente / torneira do aquecedor                                 | ficha | N1    | P0         | `819-20`, `819-25`                     | Controle de passagem de água quente; confirmar comando por cabo na unidade.                      |
-| Cabos, alavancas e presilhas dos comandos de ar/aquecimento                    | kit   | N1    | P1         | `819-40`                               | Cabos e travas dos comandos; soltam e deixam de mudar a posição.                                 |
-| Dutos, difusores, saídas de ar e vedações                                      | kit   | N1    | P1         | `819-00`, `819-05`, `121-75`, `121-80` | Dutos do painel/desembaçador, difusores e vedação; ar vazado e ruído.                            |
-| Soprador: pás, eixo e fixação                                                  | kit   | N1    | P1         | `819-20`, `819-25`                     | Pás/ventoinha, eixo e fixação; complementa a ficha do soprador.                                  |
-| Vedações, alavancas e fixação da caixa do aquecedor                            | kit   | N1    | P1         | `819-20`                               | Borrachas, travas e parafusos; complementa a ficha do núcleo do aquecedor.                       |
-| Ar-condicionado: compressor, condensador, evaporador, filtro secador e válvula | kit   | N2    | P2         | `097-10`, `820-00`, `820-50`           | Condicional: só se a unidade tiver A/C; se sim, abrir lote próprio com gás/óleo e procedimentos. |
+| Candidato                                                                      | Forma | Nível | Prioridade | Grupo(s)                     | Por que / observação                                                                             |
+| ------------------------------------------------------------------------------ | ----- | ----- | ---------- | ---------------------------- | ------------------------------------------------------------------------------------------------ |
+| Ar-condicionado: compressor, condensador, evaporador, filtro secador e válvula | kit   | N2    | P2         | `097-10`, `820-00`, `820-50` | Condicional: só se a unidade tiver A/C; se sim, abrir lote próprio com gás/óleo e procedimentos. |
 
 **Lacunas de dados e oficina:**
 
 - Confirmar presença de A/C na unidade; se houver, registrar carga de gás, óleo e capacidades com fonte.
-- Tensão/ligação da resistência do ventilador, curso dos cabos e procedimento de sangria do aquecedor.
-- OEMs de resistência, válvula de água, cabos, dutos e difusores.
+- Valores elétricos/ligação da resistência do soprador, curso dos cabos e torque de fixação das caixas: validar no manual/diagrama da unidade.
+- OEMs/versões de válvula de água quente, cabos, dutos, difusores e fixações: confirmar na unidade.
 
 **Prática sugerida:** procedimentos — Trocar a resistência do ventilador; Inspecionar cabos e alavancas dos comandos de ar; Limpar/sangrar o circuito do aquecedor. Diagnósticos — Ampliar 'Sem ventilação, ar frio ou aquecimento fraco' com resistência, cabos e válvula de água quente; Novo: soprador só funciona na velocidade máxima.
 
-#### 15. Limpadores e lavador (`wipers`) — 4 peças hoje · +3 fichas N1 + 3 kits N1 · 0 itens N2
+#### 15. Limpadores e lavador (`wipers`) — 7 peças hoje · +0 fichas N1 + 0 kits N1 · 1 item N2
 
 **Meta do sistema:** Limpadores e lavador completos, com traseiro apenas se confirmado na unidade.
 
 **Foco de micro-peças e dados:** Braços, bicos, mangueiras, articulação/pivôs, relé/temporizador, tampa/coador do reservatório.
 
-| Candidato                                          | Forma | Nível | Prioridade | Grupo(s)           | Por que / observação                                                       |
-| -------------------------------------------------- | ----- | ----- | ---------- | ------------------ | -------------------------------------------------------------------------- |
-| Articulação, alavanca e pivôs do limpador          | kit   | N1    | P1         | `955-00`           | Hastes/alavanca, buchas e pivôs; folga e travamento.                       |
-| Bicos lavadores, mangueiras e válvula de retenção  | kit   | N1    | P1         | `955-10`           | Bicos, tubos e válvula; entupimento e vazamento.                           |
-| Braços do limpador do para-brisa                   | ficha | N1    | P1         | `955-00`           | Braços esquerdo/direito, mola e fixação; conferir comprimento/adaptador.   |
-| Tampa, coador e fixação do reservatório do lavador | kit   | N1    | P1         | `955-10`           | Tampa, coador e suporte; complementa a ficha do reservatório.              |
-| Limpador/lavador do vidro traseiro (se equipado)   | ficha | N1    | P2         | `955-20`           | Condicional: o Gol hatch 1995 pode não ter — confirmar antes de cadastrar. |
-| Temporizador/relé e interruptor do limpador        | ficha | N1    | P2         | `955-00`, `937-00` | Intermitente e comando; conferir versão e part number.                     |
+| Candidato                                                          | Forma | Nível | Prioridade | Grupo(s) | Por que / observação                                                                                                  |
+| ------------------------------------------------------------------ | ----- | ----- | ---------- | -------- | --------------------------------------------------------------------------------------------------------------------- |
+| Escovas/buchas internas e mecanismo do motor do limpador (Nível 2) | ficha | N2    | P2         | `955-00` | Serviço interno de oficina no motor do limpador; braços, articulação, relé/interruptor e lavador já cobrem o Nível 1. |
 
 **Lacunas de dados e oficina:**
 
-- Comprimento das palhetas, pressão/fusível do sistema, tensão do motor e ligação do temporizador.
-- OEMs de braços, bicos, mangueiras, articulação e reservatório; confirmar limpador traseiro.
-- Procedimento de troca de palhetas e limpeza de bicos/entupimentos.
+- Comprimento das palhetas/braços, pressão do jato, fusível e tensão/corrente do motor: conferir no manual e na unidade.
+- OEMs/versões de braços, bicos, mangueiras, articulação, relé/temporizador e reservatório: validar na unidade.
+- Confirmar presença de limpador/lavador traseiro na unidade antes de considerar peças/serviço.
 
 **Prática sugerida:** procedimentos — Trocar palhetas e braços do limpador; Desentupir bicos e mangueiras do lavador; Trocar motor do limpador. Diagnósticos — Ampliar 'Limpador ou lavador não funciona' com articulação, relé e bicos; Novo: limpador trava ou volta na posição errada.
 
-#### 17. Travas, vidros, retrovisores e áudio (`comfort`) — 5 peças hoje · +2 fichas N1 + 4 kits N1 · 3 itens N2
+#### 17. Travas, vidros, retrovisores e áudio (`comfort`) — 7 peças hoje · +0 fichas N1 + 0 kits N1 · 3 itens N2
 
 **Meta do sistema:** Conforto com maçanetas, fechaduras, canaletas, retrovisores e antena; elétricos/alarme só se a unidade tiver.
 
 **Foco de micro-peças e dados:** Maçanetas/cilindros, buchas/travas de fechadura, canaletas e manivelas, vidro/base de retrovisor, grades de alto-falante e antena.
 
-| Candidato                                                 | Forma | Nível | Prioridade | Grupo(s)           | Por que / observação                                                           |
-| --------------------------------------------------------- | ----- | ----- | ---------- | ------------------ | ------------------------------------------------------------------------------ |
-| Canaletas, trilhos, buchas e manivelas dos vidros manuais | kit   | N1    | P0         | `837-60`           | Canaleta, coxim, manivela e buchas; vidro manual trava/desalinha.              |
-| Antena e cabo                                             | ficha | N1    | P1         | `035-40`           | Antena (teto/para-brisa conforme versão), base, cabo e amplificador se houver. |
-| Fechadura e cilindro da tampa traseira                    | ficha | N1    | P1         | `827-10`           | Fechadura mecânica e cilindro; conferir se compartilha chave da porta.         |
-| Grade/cobertura de alto-falante e fixação                 | kit   | N1    | P1         | `035-30`           | Cobertura, parafusos e encaixe; complementa a ficha dos alto-falantes.         |
-| Maçanetas externas internas e cilindros de fechadura      | kit   | N1    | P1         | `837-00`, `837-05` | Maçaneta, bucha, cilindro e reparo; separar anos até 30/04/99 e a partir.      |
-| Vidro, base e fixação do retrovisor externo               | kit   | N1    | P1         | `857-40`, `857-45` | Lente/vidro de espelho, base e fixação; complementa os retrovisores.           |
-| Alto-falantes traseiros/tweeters (se equipados)           | ficha | N2    | P2         | `035-30`           | Condicional: conferir recorte/fiação na unidade.                               |
-| Travas elétricas: atuadores e chicote (se equipadas)      | kit   | N2    | P2         | `959-00`           | Condicional; não presumir em versão manual.                                    |
-| Vidros elétricos: motor, máquina e chicote (se equipados) | kit   | N2    | P2         | `839-60`, `837-60` | Condicional: a 1995 CLi pode ser manual; só cadastrar com confirmação.         |
+| Candidato                                                 | Forma | Nível | Prioridade | Grupo(s)           | Por que / observação                                                   |
+| --------------------------------------------------------- | ----- | ----- | ---------- | ------------------ | ---------------------------------------------------------------------- |
+| Alto-falantes traseiros/tweeters (se equipados)           | ficha | N2    | P2         | `035-30`           | Condicional: conferir recorte/fiação na unidade.                       |
+| Travas elétricas: atuadores e chicote (se equipadas)      | kit   | N2    | P2         | `959-00`           | Condicional; não presumir em versão manual.                            |
+| Vidros elétricos: motor, máquina e chicote (se equipados) | kit   | N2    | P2         | `839-60`, `837-60` | Condicional: a 1995 CLi pode ser manual; só cadastrar com confirmação. |
 
 **Lacunas de dados e oficina:**
 
-- OEMs de maçanetas, fechaduras, canaletas, retrovisores, antena e grades; variantes por ano (837-00 vs 837-05).
-- Confirmar na unidade vidros/travas elétricas, alarme, tweeters e recortes de porta; registrar como opcionais.
-- Diagramas de ligação de vidro/trava elétrica e procedimento de regulagem de vidro manual.
+- OEMs/versões de maçanetas, cilindros, fechadura da tampa, canaletas, retrovisores, grades e antena: validar na unidade.
+- Confirmar presença de vidros/travas elétricas, alarme, tweeters e recortes de porta (opcionais condicionais).
+- Folgas/torques de fixação de forrações, máquina de vidro, base de retrovisor e diagramas de vidro/trava elétrica: confirmar no manual da unidade.
 
 **Prática sugerida:** procedimentos — Regular vidro manual e trocar canaleta; Trocar cilindro/fechadura de porta; Trocar vidro/base de retrovisor externo. Diagnósticos — Ampliar 'Porta, vidro, retrovisor ou rádio com problema' com canaleta/maçaneta/antena; Novo: vidro manual desalinha ou trava.
 
@@ -531,7 +514,7 @@ Cada item Nível 1/2 só é dado como concluído quando:
 
 ## 8. Fontes e método
 
-- **Conteúdo:** bundle público `gol-1995-cli-16` (23 fontes catalogadas em `sources.json`, das quais 94 citações únicas por sistema — não somar como fontes distintas).
+- **Conteúdo:** bundle público `gol-1995-cli-16` (23 fontes catalogadas em `sources.json`, das quais 99 citações únicas por sistema — não somar como fontes distintas).
 - **Inventário:** `tools/content-coverage/data/gol-g2-inventory.json` (curadoria de lacunas e lotes; validado pelo script contra os IDs do conteúdo e os códigos do snapshot).
 - **Catálogo:** `tools/content-coverage/data/catalog-gol-g2-2008.json` — snapshot de cabeçalhos/contagens do PDF local `manual/catalogo_pecas_vw_gol_saveiro_1994_2002.pdf (ignorado pelo Git)`, citado como fonte `catalogo-pecas-gol-saveiro-2008`. O PDF, desenhos e pranchas não são redistribuídos.
 - **Regenerar:** `pnpm content:coverage --write`; conferir: `pnpm content:coverage --check`; resumo no terminal: `pnpm content:coverage`.

@@ -41,6 +41,59 @@
         "credit": "Ilustração própria Motor Aberto",
         "license": "CC BY-SA 4.0"
       }
+    ],
+    "technicalFacts": [
+      {
+        "id": "fact.hvac.heater-core.seals",
+        "label": "Vedações e fixação da caixa do aquecedor",
+        "value": "Espumas/borrachas e fixações conforme montagem da unidade; conferir vazamento de água/ar",
+        "sources": ["manual-reparacion-gol-g2", "manual-haynes-golf-jetta-mk2"],
+        "confidence": "low",
+        "status": "to-confirm"
+      }
+    ],
+    "kits": [
+      {
+        "id": "kit.hvac.heater-core.box-seals",
+        "name": "Vedações, alavancas e fixação da caixa do aquecedor",
+        "type": "seal",
+        "description": "Borrachas, espumas, alavancas e parafusos que vedam e fixam a caixa do aquecedor, evitando vazamento de ar/água e ruído.",
+        "status": "to-confirm",
+        "sources": [
+          "catalogo-pecas-gol-saveiro-2008",
+          "manual-reparacion-gol-g2",
+          "manual-haynes-golf-jetta-mk2"
+        ],
+        "items": [
+          {
+            "id": "item.hvac.heater-core.box-seals.foam",
+            "name": "Espumas/borrachas de vedação da caixa do aquecedor",
+            "quantity": 1,
+            "specification": "Conferir formato e espessura",
+            "position": "Encaixes da caixa no painel/duto",
+            "status": "to-confirm",
+            "note": "Ressecam e causam vazamento de ar/ruído; conferir na desmontagem."
+          },
+          {
+            "id": "item.hvac.heater-core.box-seals.levers",
+            "name": "Alavancas/abas internas da caixa",
+            "quantity": 1,
+            "specification": "Conferir versão/estado",
+            "position": "Dentro da caixa do aquecedor",
+            "status": "to-confirm",
+            "note": "Serviço de painel; confirmar necessidade após teste dos comandos."
+          },
+          {
+            "id": "item.hvac.heater-core.box-seals.bolts",
+            "name": "Parafusos de fixação da caixa do aquecedor",
+            "quantity": 1,
+            "specification": "Conferir quantidade/medida",
+            "position": "Fixação da caixa ao painel/carroceria",
+            "status": "to-confirm",
+            "torque": "Conferir no manual da unidade (não consolidado nas fontes)"
+          }
+        ]
+      }
     ]
   },
   {
@@ -85,6 +138,59 @@
         "credit": "Ilustração própria Motor Aberto",
         "license": "CC BY-SA 4.0"
       }
+    ],
+    "technicalFacts": [
+      {
+        "id": "fact.hvac.blower-motor.fan",
+        "label": "Pás, eixo e fixação",
+        "value": "Palhetas/ventoinha, eixo e fixações conforme versão; conferir ruído/vibração e folga",
+        "sources": ["manual-reparacion-gol-g2", "manual-haynes-golf-jetta-mk2"],
+        "confidence": "low",
+        "status": "to-confirm"
+      }
+    ],
+    "kits": [
+      {
+        "id": "kit.hvac.blower-motor.fan-fixing",
+        "name": "Soprador: pás, eixo e fixação",
+        "type": "other",
+        "description": "Pás/ventoinha, eixo e fixações que completam a ficha do soprador; conferir vibração, ruído e fixação no duto.",
+        "status": "to-confirm",
+        "sources": [
+          "catalogo-pecas-gol-saveiro-2008",
+          "manual-reparacion-gol-g2",
+          "manual-haynes-golf-jetta-mk2"
+        ],
+        "items": [
+          {
+            "id": "item.hvac.blower-motor.fan-fixing.fan",
+            "name": "Pás/ventoinha do soprador",
+            "quantity": 1,
+            "specification": "Conferir versão e balanceamento visual",
+            "position": "Caixa do soprador",
+            "status": "to-confirm",
+            "note": "Pás trincadas ou com sujeira aderida causam vibração/ruído."
+          },
+          {
+            "id": "item.hvac.blower-motor.fan-fixing.shaft-bush",
+            "name": "Eixo/buchas do soprador",
+            "quantity": 1,
+            "specification": "Conferir folga/desgaste",
+            "position": "Eixo do motor da ventoinha",
+            "status": "to-confirm",
+            "note": "Folga no eixo pode ter sido causada por resistência/conector em mau contato."
+          },
+          {
+            "id": "item.hvac.blower-motor.fan-fixing.mount",
+            "name": "Fixações/borrachas de apoio do soprador",
+            "quantity": 1,
+            "specification": "Conferir quantidade/estado",
+            "position": "Caixa do soprador",
+            "status": "to-confirm",
+            "note": "Evitam vibração e vazamento de ar; conferir na desmontagem."
+          }
+        ]
+      }
     ]
   },
   {
@@ -121,6 +227,291 @@
         "type": "diagram",
         "url": "/part-illustrations/part.hvac.controls.svg",
         "alt": "Ilustração esquemática de Comandos de ventilação e aquecimento",
+        "credit": "Ilustração própria Motor Aberto",
+        "license": "CC BY-SA 4.0"
+      }
+    ],
+    "technicalFacts": [
+      {
+        "id": "fact.hvac.controls.cables",
+        "label": "Cabos e alavancas dos comandos",
+        "value": "Folga/curso e fixação dos cabos conforme manual da unidade (não consolidados nas fontes)",
+        "sources": ["manual-proprietario-gol-1995", "manual-reparacion-gol-g2"],
+        "confidence": "low",
+        "status": "to-confirm"
+      },
+      {
+        "id": "fact.hvac.controls.ducts",
+        "label": "Dutos e difusores",
+        "value": "Vedação, fixação e posição das abas conforme montagem da unidade; peças plásticas antigas ficam quebradiças",
+        "sources": ["manual-reparacion-gol-g2", "manual-haynes-golf-jetta-mk2"],
+        "confidence": "low",
+        "status": "to-confirm"
+      }
+    ],
+    "kits": [
+      {
+        "id": "kit.hvac.controls.cables-levers",
+        "name": "Cabos, alavancas e presilhas dos comandos de ar/aquecimento",
+        "type": "other",
+        "description": "Cabos, hastes/alavancas e presilhas que ligam os botões do painel às abas de ar e à válvula de água quente; soltam e deixam de mudar a posição.",
+        "status": "to-confirm",
+        "sources": [
+          "catalogo-pecas-gol-saveiro-2008",
+          "manual-proprietario-gol-1995",
+          "manual-reparacion-gol-g2"
+        ],
+        "items": [
+          {
+            "id": "item.hvac.controls.cables-levers.cables",
+            "name": "Cabos de comando de ar/aquecimento",
+            "quantity": 2,
+            "specification": "Conferir quantidade, curso e fixação",
+            "position": "Traseira do painel de comandos",
+            "status": "to-confirm",
+            "note": "Catálogo 2008 grupo 819-40; confirmar quais funções usam cabo na unidade."
+          },
+          {
+            "id": "item.hvac.controls.cables-levers.levers",
+            "name": "Alavancas/hastes dos comandos",
+            "quantity": 1,
+            "specification": "Conferir formato/versão",
+            "position": "Conjunto de comandos",
+            "status": "to-confirm",
+            "note": "Conferir desgaste nas guias e encaixes."
+          },
+          {
+            "id": "item.hvac.controls.cables-levers.clips",
+            "name": "Presilhas/travas dos cabos e alavancas",
+            "quantity": 1,
+            "specification": "Conferir quantidade/tipo",
+            "position": "Fixação dos cabos/alavancas",
+            "status": "to-confirm",
+            "note": "Presilhas soltas ou quebradas deixam o comando sem resposta."
+          }
+        ]
+      },
+      {
+        "id": "kit.hvac.controls.ducts",
+        "name": "Dutos, difusores, saídas de ar e vedações",
+        "type": "seal",
+        "description": "Dutos do painel/desembaçador, difusores e vedações; ar vazado ou ruído indicam encaixe solto, vedação ressecada ou duto trincado.",
+        "status": "to-confirm",
+        "sources": [
+          "catalogo-pecas-gol-saveiro-2008",
+          "manual-proprietario-gol-1995",
+          "manual-reparacion-gol-g2",
+          "manual-haynes-golf-jetta-mk2"
+        ],
+        "items": [
+          {
+            "id": "item.hvac.controls.ducts.panel-ducts",
+            "name": "Dutos do painel/desembaçador",
+            "quantity": 1,
+            "specification": "Conferir versão/formato e fixações",
+            "position": "Traseira do painel até as saídas",
+            "status": "to-confirm",
+            "note": "Catálogo 2008 grupos 819-00/819-05; confirmar peças da unidade."
+          },
+          {
+            "id": "item.hvac.controls.ducts.diffusers",
+            "name": "Difusores/saídas de ar (central e laterais)",
+            "quantity": 1,
+            "specification": "Conferir quantidade e tipo de aba",
+            "position": "Painel/console",
+            "status": "to-confirm",
+            "note": "Confirmar número de saídas por versão."
+          },
+          {
+            "id": "item.hvac.controls.ducts.foam-seals",
+            "name": "Espumas/borrachas de vedação dos dutos e difusores",
+            "quantity": 1,
+            "specification": "Conferir formato e quantidade",
+            "position": "Encaixes dos dutos/difusores",
+            "status": "to-confirm",
+            "note": "Espuma ressecada vira pó e causa vazamento/ruído."
+          },
+          {
+            "id": "item.hvac.controls.ducts.retaining-clips",
+            "name": "Presilhas/parafusos de fixação dos dutos e difusores",
+            "quantity": 1,
+            "specification": "Conferir quantidade/medida",
+            "position": "Fixações do painel/difusores",
+            "status": "to-confirm",
+            "note": "Catálogo 2008 grupos 121-75/121-80 citam fixações/vedações associadas; confirmar aplicação."
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "part.hvac.blower-resistor",
+    "systemId": "hvac",
+    "assemblyId": "asm.hvac.ventilation",
+    "kind": "electrical",
+    "name": "Resistência do ventilador (pré-resistor)",
+    "slug": "resistencia-do-ventilador-pre-resistor",
+    "aliases": [
+      "resistência do ventilador",
+      "pré-resistor",
+      "resistor do soprador",
+      "blower resistor"
+    ],
+    "function": "Controla a corrente que chega ao motor do soprador em cada velocidade; quando queima, o ventilador costuma funcionar apenas na velocidade máxima.",
+    "location": "No duto/caixa do soprador, atrás do painel/lado do passageiro, junto ao fluxo de ar de refrigeração (conferir acesso na unidade).",
+    "material": "Resistores cerâmicos/bobinas em suporte com conector elétrico",
+    "oemNumbers": ["377 820 261", "377 819 022"],
+    "serviceNotes": [
+      "Sintoma clássico: o soprador só funciona na velocidade máxima — a velocidade máxima geralmente não passa pela resistência, indicando resistência queimada.",
+      "OEMs de referência do catálogo 2008 (grupos 819-20/819-25): 377 820 261 / 377 819 022; confirmar versão e conector na unidade.",
+      "Antes de trocar, confira fusível, conector e motor do soprador; resistência nova deve ter mesma fixação/conector."
+    ],
+    "tools": ["chave de fenda", "multímetro", "chave de soquete"],
+    "warnings": [
+      "Desligue a chave e desconecte o polo negativo da bateria antes de remover a resistência/conector.",
+      "A resistência pode estar quente após o uso; aguarde esfriar antes de tocar."
+    ],
+    "difficulty": 2,
+    "sources": [
+      "catalogo-pecas-gol-saveiro-2008",
+      "manual-proprietario-gol-1995",
+      "manual-reparacion-gol-g2",
+      "manual-haynes-golf-jetta-mk2"
+    ],
+    "review": {
+      "status": "reviewed",
+      "notes": "Conferido contra catálogo 2008 e manuais em 19/12/2026; versão/conector e resistência elétrica a confirmar na unidade."
+    },
+    "confidence": "medium",
+    "tags": ["ventilação", "soprador", "resistência", "elétrica"],
+    "beginner": {
+      "description": "É uma peça elétrica que “segura” a corrente do soprador para o ventilador girar mais devagar nas velocidades baixas; na máxima ela é desviada.",
+      "analogy": "Como um redutor de vazão numa mangueira: em certas posições ele limita a passagem; quando entope/queima, só sobra a vazão total."
+    },
+    "technicalFacts": [
+      {
+        "id": "fact.hvac.blower-resistor.oem",
+        "label": "OEMs de referência",
+        "value": "377 820 261 / 377 819 022 (catálogo 2008, grupos 819-20/819-25) — confirmar versão na unidade",
+        "sources": ["catalogo-pecas-gol-saveiro-2008"],
+        "confidence": "medium",
+        "status": "to-confirm",
+        "note": "Conferir formato, conector e número gravado na peça instalada."
+      },
+      {
+        "id": "fact.hvac.blower-resistor.symptom",
+        "label": "Sintoma típico",
+        "value": "Soprador funciona apenas na velocidade máxima indica resistência queimada ou conexão aberta",
+        "sources": [
+          "manual-proprietario-gol-1995",
+          "manual-reparacion-gol-g2",
+          "manual-haynes-golf-jetta-mk2"
+        ],
+        "confidence": "medium",
+        "status": "reviewed",
+        "note": "Confirmar também fusível, conector e motor antes de condenar a resistência."
+      },
+      {
+        "id": "fact.hvac.blower-resistor.values",
+        "label": "Resistência elétrica/ligação",
+        "value": "Valores ôhmicos e pinagem conforme manual/diagrama da unidade — não consolidados nas fontes",
+        "sources": ["manual-reparacion-gol-g2", "manual-haynes-golf-jetta-mk2"],
+        "confidence": "low",
+        "status": "to-confirm"
+      }
+    ],
+    "media": [
+      {
+        "id": "media.hvac.blower-resistor",
+        "type": "diagram",
+        "url": "/part-illustrations/hvac.blower-resistor.svg",
+        "alt": "Ilustração esquemática de Resistência do ventilador",
+        "credit": "Ilustração própria Motor Aberto",
+        "license": "CC BY-SA 4.0"
+      }
+    ]
+  },
+  {
+    "id": "part.hvac.heater-valve",
+    "systemId": "hvac",
+    "assemblyId": "asm.hvac.heating",
+    "kind": "valve",
+    "name": "Válvula de água quente / torneira do aquecedor",
+    "slug": "valvula-de-agua-quente-torneira-do-aquecedor",
+    "aliases": [
+      "válvula de água quente",
+      "torneira do aquecedor",
+      "válvula do heater",
+      "heater valve"
+    ],
+    "function": "Abre ou fecha a passagem de água quente do motor para o núcleo do aquecedor, controlando a temperatura do ar que sai pelas saídas de ar.",
+    "location": "Mangueira do circuito de arrefecimento/aquecedor no compartimento do motor ou atrás do painel (conferir comando e posição na unidade).",
+    "material": "Corpo metálico/plástico com palheta interna, alavanca e conexões de mangueira",
+    "oemNumbers": [],
+    "applicability": {
+      "status": "to-confirm",
+      "note": "Confirmar comando por cabo, posição e presença da válvula de água quente na unidade 505 base."
+    },
+    "serviceNotes": [
+      "Confirmar na unidade se o comando de temperatura é por cabo mecânico e onde está a válvula/torneira do aquecedor.",
+      "Ar que não aquece com motor em temperatura normal pode ser válvula travada fechada, cabo solto, núcleo obstruído ou ar no circuito.",
+      "Catálogo 2008 grupos 819-20/819-25 orientam a consulta; OEM a confirmar na unidade."
+    ],
+    "tools": ["chave de fenda", "alicate", "pano limpo", "lanterna"],
+    "warnings": [
+      "Trabalhe com o motor frio: água quente do circuito de arrefecimento pode causar queimaduras.",
+      "Não abra o reservatório com o motor quente; alivie a pressão antes de mexer em mangueiras."
+    ],
+    "difficulty": 2,
+    "sources": [
+      "catalogo-pecas-gol-saveiro-2008",
+      "manual-proprietario-gol-1995",
+      "manual-reparacion-gol-g2",
+      "manual-haynes-golf-jetta-mk2"
+    ],
+    "review": {
+      "status": "reviewed",
+      "notes": "Conferido contra catálogo/manuais em 19/12/2026; tipo de comando e OEM a confirmar na unidade."
+    },
+    "confidence": "low",
+    "tags": ["aquecimento", "válvula", "água quente", "arrefecimento", "cabine"],
+    "beginner": {
+      "description": "É uma torneira que deixa passar mais ou menos água quente do motor para o radiadorzinho do aquecedor; quanto mais água quente passa, mais quente fica o ar da cabine.",
+      "analogy": "Como a torneira de água quente do chuveiro: fechada, a água sai fria; aberta, esquenta."
+    },
+    "technicalFacts": [
+      {
+        "id": "fact.hvac.heater-valve.command",
+        "label": "Tipo de comando",
+        "value": "Confirmar comando por cabo/alavanca e posição da válvula na unidade (não consolidado nas fontes)",
+        "sources": ["manual-proprietario-gol-1995", "manual-reparacion-gol-g2"],
+        "confidence": "low",
+        "status": "to-confirm"
+      },
+      {
+        "id": "fact.hvac.heater-valve.oem",
+        "label": "OEM de referência",
+        "value": "Não consolidado no catálogo consultado; confirmar número gravado/versão na unidade",
+        "sources": ["catalogo-pecas-gol-saveiro-2008"],
+        "confidence": "low",
+        "status": "to-confirm"
+      },
+      {
+        "id": "fact.hvac.heater-valve.coolant",
+        "label": "Refrigerante/mistura",
+        "value": "Usar a mesma mistura 40% aditivo VW N-052.774-A060 (ou G11) + 60% água do sistema de arrefecimento",
+        "sources": ["manual-ap1800-vw-ford", "manual-reparacion-gol-g2"],
+        "confidence": "medium",
+        "status": "reviewed",
+        "note": "Não completar com água pura; conferir nível após sangrar o circuito."
+      }
+    ],
+    "media": [
+      {
+        "id": "media.hvac.heater-valve",
+        "type": "diagram",
+        "url": "/part-illustrations/hvac.heater-valve.svg",
+        "alt": "Ilustração esquemática de Válvula de água quente do aquecedor",
         "credit": "Ilustração própria Motor Aberto",
         "license": "CC BY-SA 4.0"
       }

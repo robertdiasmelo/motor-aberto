@@ -73,14 +73,14 @@ test.describe("sistema 3D ligado ao catálogo", () => {
       {
         id: "hvac",
         title: "Ventilação e aquecimento",
-        parts: 3,
+        parts: 5,
         procedure: "Testar ventilação, aquecimento e desembaçamento",
         diagnostic: "Sem ventilação, ar frio ou aquecimento fraco",
       },
       {
         id: "wipers",
         title: "Limpadores e lavador",
-        parts: 4,
+        parts: 7,
         procedure: "Inspecionar e trocar palhetas do limpador",
         diagnostic: "Limpador ou lavador não funciona",
       },
@@ -94,7 +94,7 @@ test.describe("sistema 3D ligado ao catálogo", () => {
       {
         id: "comfort",
         title: "Travas, vidros, retrovisores e áudio",
-        parts: 5,
+        parts: 7,
         procedure: "Verificar travas, vidros, retrovisores e áudio",
         diagnostic: "Porta, vidro, retrovisor ou rádio com problema",
       },

@@ -44,6 +44,14 @@
       "slug": "radio-e-alto-falantes",
       "description": "Áudio da cabine.",
       "order": 4
+    },
+    {
+      "id": "asm.comfort.antenna",
+      "parentId": "asm.comfort.system",
+      "name": "Antena",
+      "slug": "antena",
+      "description": "Antena e cabo de recepção do rádio.",
+      "order": 5
     }
   ],
   "occurrences": [
@@ -76,6 +84,18 @@
       "assemblyId": "asm.comfort.audio",
       "partId": "part.comfort.speakers",
       "quantity": 2
+    },
+    {
+      "id": "occ.comfort.trunk-lock",
+      "assemblyId": "asm.comfort.locks",
+      "partId": "part.comfort.trunk-lock",
+      "quantity": 1
+    },
+    {
+      "id": "occ.comfort.antenna",
+      "assemblyId": "asm.comfort.antenna",
+      "partId": "part.comfort.antenna",
+      "quantity": 1
     }
   ],
   "relations": [
@@ -106,6 +126,20 @@
       "from": "occ.comfort.radio",
       "to": ["occ.comfort.speakers", "occ.electrical.fuse-box"],
       "description": "O rádio alimenta os alto-falantes e recebe proteção da caixa de fusíveis."
+    },
+    {
+      "id": "rel.comfort.trunk-lock.hatch",
+      "type": "matesWith",
+      "from": "occ.comfort.trunk-lock",
+      "to": ["occ.body.doors-hatch", "occ.comfort.door-locks"],
+      "description": "A fechadura/cilindro da tampa traseira fixa-se ao hatch e complementa o conjunto de fechaduras do carro."
+    },
+    {
+      "id": "rel.comfort.antenna.radio",
+      "type": "connectsElectrical",
+      "from": "occ.comfort.antenna",
+      "to": ["occ.comfort.radio"],
+      "description": "A antena capta o sinal de rádio e o leva pelo cabo até o aparelho de som."
     }
   ]
 }

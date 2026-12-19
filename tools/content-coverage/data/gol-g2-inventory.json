@@ -510,54 +510,6 @@
       "microFocus": "Resistência do ventilador, cabos/alavancas, válvula de água quente, dutos/difusores e fixação do soprador.",
       "gaps": [
         {
-          "name": "Resistência do ventilador (pré-resistor)",
-          "level": 1,
-          "form": "ficha",
-          "priority": "P0",
-          "groups": ["819-20", "819-25"],
-          "note": "Só funciona na velocidade máxima = resistência queimada; OEMs 377 820 261 / 377 819 022."
-        },
-        {
-          "name": "Válvula de água quente / torneira do aquecedor",
-          "level": 1,
-          "form": "ficha",
-          "priority": "P0",
-          "groups": ["819-20", "819-25"],
-          "note": "Controle de passagem de água quente; confirmar comando por cabo na unidade."
-        },
-        {
-          "name": "Cabos, alavancas e presilhas dos comandos de ar/aquecimento",
-          "level": 1,
-          "form": "kit",
-          "priority": "P1",
-          "groups": ["819-40"],
-          "note": "Cabos e travas dos comandos; soltam e deixam de mudar a posição."
-        },
-        {
-          "name": "Dutos, difusores, saídas de ar e vedações",
-          "level": 1,
-          "form": "kit",
-          "priority": "P1",
-          "groups": ["819-00", "819-05", "121-75", "121-80"],
-          "note": "Dutos do painel/desembaçador, difusores e vedação; ar vazado e ruído."
-        },
-        {
-          "name": "Vedações, alavancas e fixação da caixa do aquecedor",
-          "level": 1,
-          "form": "kit",
-          "priority": "P1",
-          "groups": ["819-20"],
-          "note": "Borrachas, travas e parafusos; complementa a ficha do núcleo do aquecedor."
-        },
-        {
-          "name": "Soprador: pás, eixo e fixação",
-          "level": 1,
-          "form": "kit",
-          "priority": "P1",
-          "groups": ["819-20", "819-25"],
-          "note": "Pás/ventoinha, eixo e fixação; complementa a ficha do soprador."
-        },
-        {
           "name": "Ar-condicionado: compressor, condensador, evaporador, filtro secador e válvula",
           "level": 2,
           "form": "kit",
@@ -568,8 +520,8 @@
       ],
       "dataGaps": [
         "Confirmar presença de A/C na unidade; se houver, registrar carga de gás, óleo e capacidades com fonte.",
-        "Tensão/ligação da resistência do ventilador, curso dos cabos e procedimento de sangria do aquecedor.",
-        "OEMs de resistência, válvula de água, cabos, dutos e difusores."
+        "Valores elétricos/ligação da resistência do soprador, curso dos cabos e torque de fixação das caixas: validar no manual/diagrama da unidade.",
+        "OEMs/versões de válvula de água quente, cabos, dutos, difusores e fixações: confirmar na unidade."
       ],
       "practice": {
         "procedures": [
@@ -588,58 +540,18 @@
       "microFocus": "Braços, bicos, mangueiras, articulação/pivôs, relé/temporizador, tampa/coador do reservatório.",
       "gaps": [
         {
-          "name": "Braços do limpador do para-brisa",
-          "level": 1,
-          "form": "ficha",
-          "priority": "P1",
-          "groups": ["955-00"],
-          "note": "Braços esquerdo/direito, mola e fixação; conferir comprimento/adaptador."
-        },
-        {
-          "name": "Bicos lavadores, mangueiras e válvula de retenção",
-          "level": 1,
-          "form": "kit",
-          "priority": "P1",
-          "groups": ["955-10"],
-          "note": "Bicos, tubos e válvula; entupimento e vazamento."
-        },
-        {
-          "name": "Articulação, alavanca e pivôs do limpador",
-          "level": 1,
-          "form": "kit",
-          "priority": "P1",
-          "groups": ["955-00"],
-          "note": "Hastes/alavanca, buchas e pivôs; folga e travamento."
-        },
-        {
-          "name": "Temporizador/relé e interruptor do limpador",
-          "level": 1,
+          "name": "Escovas/buchas internas e mecanismo do motor do limpador (Nível 2)",
+          "level": 2,
           "form": "ficha",
           "priority": "P2",
-          "groups": ["955-00", "937-00"],
-          "note": "Intermitente e comando; conferir versão e part number."
-        },
-        {
-          "name": "Tampa, coador e fixação do reservatório do lavador",
-          "level": 1,
-          "form": "kit",
-          "priority": "P1",
-          "groups": ["955-10"],
-          "note": "Tampa, coador e suporte; complementa a ficha do reservatório."
-        },
-        {
-          "name": "Limpador/lavador do vidro traseiro (se equipado)",
-          "level": 1,
-          "form": "ficha",
-          "priority": "P2",
-          "groups": ["955-20"],
-          "note": "Condicional: o Gol hatch 1995 pode não ter — confirmar antes de cadastrar."
+          "groups": ["955-00"],
+          "note": "Serviço interno de oficina no motor do limpador; braços, articulação, relé/interruptor e lavador já cobrem o Nível 1."
         }
       ],
       "dataGaps": [
-        "Comprimento das palhetas, pressão/fusível do sistema, tensão do motor e ligação do temporizador.",
-        "OEMs de braços, bicos, mangueiras, articulação e reservatório; confirmar limpador traseiro.",
-        "Procedimento de troca de palhetas e limpeza de bicos/entupimentos."
+        "Comprimento das palhetas/braços, pressão do jato, fusível e tensão/corrente do motor: conferir no manual e na unidade.",
+        "OEMs/versões de braços, bicos, mangueiras, articulação, relé/temporizador e reservatório: validar na unidade.",
+        "Confirmar presença de limpador/lavador traseiro na unidade antes de considerar peças/serviço."
       ],
       "practice": {
         "procedures": [
@@ -657,54 +569,6 @@
       "goal": "Conforto com maçanetas, fechaduras, canaletas, retrovisores e antena; elétricos/alarme só se a unidade tiver.",
       "microFocus": "Maçanetas/cilindros, buchas/travas de fechadura, canaletas e manivelas, vidro/base de retrovisor, grades de alto-falante e antena.",
       "gaps": [
-        {
-          "name": "Maçanetas externas internas e cilindros de fechadura",
-          "level": 1,
-          "form": "kit",
-          "priority": "P1",
-          "groups": ["837-00", "837-05"],
-          "note": "Maçaneta, bucha, cilindro e reparo; separar anos até 30/04/99 e a partir."
-        },
-        {
-          "name": "Canaletas, trilhos, buchas e manivelas dos vidros manuais",
-          "level": 1,
-          "form": "kit",
-          "priority": "P0",
-          "groups": ["837-60"],
-          "note": "Canaleta, coxim, manivela e buchas; vidro manual trava/desalinha."
-        },
-        {
-          "name": "Fechadura e cilindro da tampa traseira",
-          "level": 1,
-          "form": "ficha",
-          "priority": "P1",
-          "groups": ["827-10"],
-          "note": "Fechadura mecânica e cilindro; conferir se compartilha chave da porta."
-        },
-        {
-          "name": "Vidro, base e fixação do retrovisor externo",
-          "level": 1,
-          "form": "kit",
-          "priority": "P1",
-          "groups": ["857-40", "857-45"],
-          "note": "Lente/vidro de espelho, base e fixação; complementa os retrovisores."
-        },
-        {
-          "name": "Antena e cabo",
-          "level": 1,
-          "form": "ficha",
-          "priority": "P1",
-          "groups": ["035-40"],
-          "note": "Antena (teto/para-brisa conforme versão), base, cabo e amplificador se houver."
-        },
-        {
-          "name": "Grade/cobertura de alto-falante e fixação",
-          "level": 1,
-          "form": "kit",
-          "priority": "P1",
-          "groups": ["035-30"],
-          "note": "Cobertura, parafusos e encaixe; complementa a ficha dos alto-falantes."
-        },
         {
           "name": "Alto-falantes traseiros/tweeters (se equipados)",
           "level": 2,
@@ -731,9 +595,9 @@
         }
       ],
       "dataGaps": [
-        "OEMs de maçanetas, fechaduras, canaletas, retrovisores, antena e grades; variantes por ano (837-00 vs 837-05).",
-        "Confirmar na unidade vidros/travas elétricas, alarme, tweeters e recortes de porta; registrar como opcionais.",
-        "Diagramas de ligação de vidro/trava elétrica e procedimento de regulagem de vidro manual."
+        "OEMs/versões de maçanetas, cilindros, fechadura da tampa, canaletas, retrovisores, grades e antena: validar na unidade.",
+        "Confirmar presença de vidros/travas elétricas, alarme, tweeters e recortes de porta (opcionais condicionais).",
+        "Folgas/torques de fixação de forrações, máquina de vidro, base de retrovisor e diagramas de vidro/trava elétrica: confirmar no manual da unidade."
       ],
       "practice": {
         "procedures": [

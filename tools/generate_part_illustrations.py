@@ -1921,6 +1921,104 @@ def m_fuel_sender():
     )
 
 
+def m_blower_resistor():
+    return (
+        rect(-150, -52, 300, 104, 16, STEEL_DARK, INK, 5)
+        + "".join(rect(-112 + i * 62, -28, 38, 56, 8, COPPER, INK, 4) for i in range(4))
+        + path("M-134 -28 Q-134 -54 -108 -54 M-72 -28 Q-72 -54 -46 -54 M-10 -28 Q-10 -54 16 -54 M52 -28 Q52 -54 78 -54", stroke=STEEL_LIGHT, sw=5)
+        + rect(-186, -20, 40, 40, 8, STEEL, INK, 4)
+        + circle(-166, 0, 8, AMBER, INK, 2)
+        + text(0, -76, "1 · 2 · 3", STEEL_LIGHT, 16, weight=700)
+        + text(0, 118, "limita a corrente do soprador nas velocidades baixas", AMBER, 13, weight=600)
+    )
+
+
+def m_heater_valve():
+    return (
+        circle(-34, 0, 84, STEEL_DARK, INK, 6)
+        + circle(-34, 0, 44, COPPER, INK, 4)
+        + rect(-84, -18, 44, 36, 8, STEEL, INK, 4)
+        + rect(26, -18, 44, 36, 8, STEEL, INK, 4)
+        + line(-42, 0, 58, 0, STEEL_LIGHT, 6, extra='stroke-dasharray="8 10"')
+        + circle(-34, -72, 20, STEEL, INK, 4)
+        + line(-34, -72, 22, -112, AMBER, 7)
+        + circle(30, -116, 14, AMBER, INK, 3)
+        + arrow(82, -64, 152, -64, BLUE, 5)
+        + arrow(152, 64, 82, 64, RED, 5)
+        + text(0, 126, "abre ou fecha a água quente para o aquecedor", AMBER, 13, weight=600)
+    )
+
+
+def m_wiper_arms():
+    return (
+        path("M-196 -58 Q0 -118 196 -58", stroke=BLUE, sw=5, extra='stroke-dasharray="8 12" opacity="0.7"')
+        + circle(-118, 28, 28, STEEL_DARK, INK, 5)
+        + circle(-118, 28, 10, STEEL_LIGHT, INK, 3)
+        + path("M-118 28 L-34 -64", stroke=STEEL_LIGHT, sw=8)
+        + path("M-10 -92 L118 -14", stroke=STEEL_LIGHT, sw=12)
+        + path("M44 -54 L162 22", stroke=STEEL_LIGHT, sw=12)
+        + circle(62, 82, 28, STEEL_DARK, INK, 5)
+        + circle(62, 82, 10, STEEL_LIGHT, INK, 3)
+        + path("M62 82 L28 14", stroke=STEEL_LIGHT, sw=8)
+        + path("M18 -22 L126 36", stroke=STEEL_LIGHT, sw=12)
+        + text(0, 142, "seguram as palhetas e mantêm a pressão no vidro", AMBER, 13, weight=600)
+    )
+
+
+def m_wiper_timer():
+    return (
+        rect(-128, -58, 170, 116, 16, STEEL_DARK, INK, 5)
+        + rect(-104, -36, 122, 72, 10, BLUE, INK, 4, extra='opacity="0.4"')
+        + bolt(-96, 0, 12)
+        + bolt(-30, 0, 12)
+        + circle(112, -8, 58, STEEL, INK, 5)
+        + line(112, -8, 112, -44, INK, 5)
+        + line(112, -8, 142, 8, INK, 5)
+        + circle(112, -8, 8, AMBER, INK, 3)
+        + path("M52 76 Q112 108 172 76", stroke=AMBER, sw=5, extra='stroke-dasharray="8 10"')
+        + text(0, 144, "comanda velocidades, intermitente e retorno", STEEL_LIGHT, 13, weight=600)
+    )
+
+
+def m_rear_wiper():
+    return (
+        rect(-156, -92, 312, 184, 26, GLASS, INK, 5, extra='opacity="0.55"')
+        + path("M-110 -68 Q0 -104 110 -68", stroke=STEEL_LIGHT, sw=4, extra='stroke-dasharray="8 10" opacity="0.5"')
+        + circle(-86, 48, 30, STEEL_DARK, INK, 5)
+        + circle(-86, 48, 11, STEEL_LIGHT, INK, 3)
+        + path("M-86 48 L10 -38", stroke=STEEL_LIGHT, sw=8)
+        + path("M30 -55 L116 34", stroke=STEEL_LIGHT, sw=13)
+        + path("M18 66 Q88 102 154 52", stroke=AMBER, sw=5, extra='stroke-dasharray="8 10"')
+        + text(0, 132, "limpador/lavador do vidro traseiro (se equipado)", AMBER, 13, weight=600)
+    )
+
+
+def m_trunk_lock():
+    return (
+        rect(-190, -50, 170, 100, 18, STEEL_DARK, INK, 5)
+        + circle(-105, 0, 30, STEEL, INK, 4)
+        + path("M-125 0 H-85", stroke=INK, sw=6)
+        + path("M-105 -30 V-8", stroke=INK, sw=6)
+        + path("M-20 0 H28 Q72 0 72 42 Q72 78 34 78", stroke=STEEL_LIGHT, sw=10)
+        + rect(26, 52, 32, 26, 6, STEEL_DARK, INK, 4)
+        + circle(110, -34, 18, AMBER, INK, 4)
+        + line(110, -34, 146, -62, AMBER, 6)
+        + text(24, 130, "tranca a tampa traseira e libera com a chave", AMBER, 13, weight=600)
+    )
+
+
+def m_antenna():
+    return (
+        path("M-136 106 Q-96 50 -88 -96", stroke=STEEL_LIGHT, sw=8)
+        + circle(-134, 106, 18, STEEL_DARK, INK, 4)
+        + path("M-134 112 Q-82 150 -26 108 Q24 68 86 86", stroke=RUBBER, sw=8)
+        + rect(84, 64, 96, 48, 12, STEEL_DARK, INK, 5)
+        + circle(112, 88, 12, AMBER, INK, 3)
+        + "".join(path(f"M{ -46 + i * 34} {-104 + i * 8} q18 -18 0 -36", stroke=BLUE, sw=5) for i in range(3))
+        + text(0, 152, "capta o sinal de rádio e leva o cabo até o aparelho", AMBER, 13, weight=600)
+    )
+
+
 def fallback(part):
     return (
         gear_shape(0, 0, 82, 62, 12, STEEL_DARK)
@@ -2020,6 +2118,13 @@ MOTIFS = {
     "part.comfort.exterior-mirrors": m_exterior_mirrors,
     "part.comfort.radio": m_radio,
     "part.comfort.speakers": m_speakers,
+    "part.hvac.blower-resistor": m_blower_resistor,
+    "part.hvac.heater-valve": m_heater_valve,
+    "part.wipers.wiper-arms": m_wiper_arms,
+    "part.wipers.wiper-timer": m_wiper_timer,
+    "part.wipers.rear-wiper": m_rear_wiper,
+    "part.comfort.trunk-lock": m_trunk_lock,
+    "part.comfort.antenna": m_antenna,
     "part.lighting.headlights": m_headlights,
     "part.lighting.taillights": m_taillights,
     "part.lighting.license-plate-light": m_plate_light,

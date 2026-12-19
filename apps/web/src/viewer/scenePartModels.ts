@@ -402,12 +402,47 @@ export const SCENE_PART_MODEL_BY_ID: ReadonlyMap<string, ScenePartModel> = new M
   scenePart("part.hvac.heater-core", "hvac", [0, -0.32, 0], GOL_CATALOG_PARTS_MODEL_URL),
   scenePart("part.hvac.blower-motor", "hvac", [0, -0.35, 0], GOL_CATALOG_PARTS_MODEL_URL),
   scenePart("part.hvac.controls", "hvac", [0, -0.28, 0], GOL_CATALOG_PARTS_MODEL_URL),
+  scenePart(
+    "part.hvac.blower-resistor",
+    "hvac",
+    [0, -0.35, 0],
+    GOL_CATALOG_PARTS_MODEL_URL,
+    "part.hvac.blower-motor",
+  ),
+  scenePart(
+    "part.hvac.heater-valve",
+    "hvac",
+    [0, -0.32, 0],
+    GOL_CATALOG_PARTS_MODEL_URL,
+    "part.hvac.heater-core",
+  ),
 
   // Limpadores e lavador
   scenePart("part.wipers.washer-reservoir", "cooling", [0, -0.35, 0]),
   scenePart("part.wipers.wiper-blades", "wipers", [0.1, -0.2, 0.95], GOL_CATALOG_PARTS_MODEL_URL),
   scenePart("part.wipers.wiper-motor", "wipers", [0, -0.35, 0], GOL_CATALOG_PARTS_MODEL_URL),
   scenePart("part.wipers.washer-pump", "wipers", [0, -0.35, 0], GOL_CATALOG_PARTS_MODEL_URL),
+  scenePart(
+    "part.wipers.wiper-arms",
+    "wipers",
+    [0.1, -0.2, 0.95],
+    GOL_CATALOG_PARTS_MODEL_URL,
+    "part.wipers.wiper-blades",
+  ),
+  scenePart(
+    "part.wipers.wiper-timer",
+    "wipers",
+    [0, -0.35, 0],
+    GOL_CATALOG_PARTS_MODEL_URL,
+    "part.wipers.wiper-motor",
+  ),
+  scenePart(
+    "part.wipers.rear-wiper",
+    "wipers",
+    [0.1, -0.2, 0.95],
+    GOL_CATALOG_PARTS_MODEL_URL,
+    "part.wipers.wiper-blades",
+  ),
 
   // Cabine (geometria detalhada já existente no gol-details.glb)
   scenePartGroup(
@@ -456,6 +491,20 @@ export const SCENE_PART_MODEL_BY_ID: ReadonlyMap<string, ScenePartModel> = new M
   scenePart("part.comfort.exterior-mirrors", "comfort", [0, -0.32, 0], GOL_CATALOG_PARTS_MODEL_URL),
   scenePart("part.comfort.radio", "comfort", [0, -0.35, 0], GOL_CATALOG_PARTS_MODEL_URL),
   scenePart("part.comfort.speakers", "comfort", [0, -0.3, 0.05], GOL_CATALOG_PARTS_MODEL_URL),
+  scenePart(
+    "part.comfort.trunk-lock",
+    "comfort",
+    [0, -0.3, 0.1],
+    GOL_CATALOG_PARTS_MODEL_URL,
+    "part.comfort.door-locks",
+  ),
+  scenePart(
+    "part.comfort.antenna",
+    "comfort",
+    [0, -0.35, 0],
+    GOL_CATALOG_PARTS_MODEL_URL,
+    "part.comfort.radio",
+  ),
 
   // Carroceria (modelos próprios + assoalho do underbody)
   scenePart("part.body.shell", "body", [0, 2.3, 0], GOL_CATALOG_PARTS_MODEL_URL),

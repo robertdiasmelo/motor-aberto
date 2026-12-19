@@ -61,5 +61,226 @@
       "status": "reviewed",
       "notes": "Passos conferidos contra manuais em 18/12/2026; opcionais (vidro elétrico/retrovisor elétrico) a confirmar na unidade."
     }
+  },
+  {
+    "id": "proc.comfort.window-regulator-adjust",
+    "vehicleId": "gol-1995-cli-16",
+    "systemId": "comfort",
+    "title": "Regular vidro manual e trocar canaleta",
+    "slug": "regular-vidro-manual-e-trocar-canaleta",
+    "difficulty": 2,
+    "estimatedMinutes": 40,
+    "tools": ["chave de fenda", "chave de soquete", "pano limpo", "pincel"],
+    "partIds": ["part.comfort.window-regulators", "part.comfort.door-locks"],
+    "safety": [
+      "Desligue a chave; se o vidro for elétrico (opcional condicional), desconecte a bateria antes de remover a forração.",
+      "Apoie o vidro ao remover a forração/trilho para não cair e quebrar.",
+      "Não force a manivela/máquina com o vidro travado: identifique o ponto de obstrução primeiro."
+    ],
+    "steps": [
+      {
+        "id": "proc.comfort.window-regulator-adjust.step-1",
+        "order": 1,
+        "title": "Apoie o vidro e remova a forração da porta",
+        "instruction": "Com o vidro fechado/subinho, remova os parafusos/clipes da forração da porta com cuidado, apoie o vidro com cunha/pano conforme o manual e acesse a máquina/trilho.",
+        "partIds": ["part.comfort.window-regulators", "part.comfort.door-locks"],
+        "tools": ["chave de fenda", "pano limpo"],
+        "warning": "Não deixe o vidro solto sem apoio dentro da porta.",
+        "verification": "Forração removida sem quebrar clipes e vidro apoiado com segurança."
+      },
+      {
+        "id": "proc.comfort.window-regulator-adjust.step-2",
+        "order": 2,
+        "title": "Inspecione canaleta, trilho, manivela e buchas",
+        "instruction": "Observe a canaleta (endurecida/rasgada), o trilho (empenado/sujo), a manivela/buchas (folga) e a máquina (dentes/engrenagem); teste o movimento manualmente com o vidro apoiado.",
+        "partIds": ["part.comfort.window-regulators"],
+        "tools": ["pincel", "pano limpo"],
+        "verification": "Defeito identificado: canaleta ressecada, trilho sujo/empenado ou folga na manivela/máquina."
+      },
+      {
+        "id": "proc.comfort.window-regulator-adjust.step-3",
+        "order": 3,
+        "title": "Troque a canaleta/trilho e limpe as guias",
+        "instruction": "Remova a canaleta/trilho antigos, limpe a guia/porta e instale a canaleta/trilho novos com a fixação correta, sem esticar ou rasgar a borracha.",
+        "partIds": ["part.comfort.window-regulators"],
+        "tools": ["chave de fenda", "chave de soquete"],
+        "verification": "Canaleta/trilho novos assentados e fixos; guias limpas."
+      },
+      {
+        "id": "proc.comfort.window-regulator-adjust.step-4",
+        "order": 4,
+        "title": "Ajuste o vidro e a manivela",
+        "instruction": "Encaixe o vidro na canaleta/máquina, ajuste os parafusos de trilho/folga deixando o curso centralizado e instale a manivela/espaçadores no eixo conforme a versão.",
+        "partIds": ["part.comfort.window-regulators"],
+        "tools": ["chave de soquete"],
+        "verification": "Vidro sobe/desce sem raspar ou sair da guia; manivela sem folga excessiva."
+      },
+      {
+        "id": "proc.comfort.window-regulator-adjust.step-5",
+        "order": 5,
+        "title": "Remonte a forração e teste o curso completo",
+        "instruction": "Reinstale a forração com todos os clipes/parafusos, feche a porta e teste o vidro até o fim do curso algumas vezes; se elétrico condicional, reconecte a bateria e confira o comando.",
+        "partIds": ["part.comfort.window-regulators", "part.comfort.door-locks"],
+        "tools": ["chave de fenda"],
+        "verification": "Vidro fecha até o topo, sobe/desce suave e forração firme sem ruído."
+      }
+    ],
+    "sources": [
+      "catalogo-pecas-gol-saveiro-2008",
+      "manual-proprietario-gol-1995",
+      "manual-reparacion-gol-g2",
+      "manual-haynes-golf-jetta-mk2"
+    ],
+    "review": {
+      "status": "reviewed",
+      "notes": "Passos conferidos contra manuais e catálogo em 19/12/2026; valores pendentes de conferência física estão explicitados no texto."
+    }
+  },
+  {
+    "id": "proc.comfort.door-lock-cylinder",
+    "vehicleId": "gol-1995-cli-16",
+    "systemId": "comfort",
+    "title": "Trocar cilindro/fechadura de porta",
+    "slug": "trocar-cilindro-fechadura-de-porta",
+    "difficulty": 3,
+    "estimatedMinutes": 50,
+    "tools": ["chave de fenda", "chave de soquete", "alicate", "lanterna"],
+    "partIds": ["part.comfort.door-locks", "part.comfort.trunk-lock"],
+    "safety": [
+      "Desligue a chave e desconecte o polo negativo da bateria (necessário se o vidro for elétrico condicional ou houver componentes elétricos na porta).",
+      "Apoie o vidro/forração; não puxe pelos fios nem force clipes ressecados.",
+      "Não feche a porta com a fechadura desmontada sem conferir risco de ficar presa."
+    ],
+    "steps": [
+      {
+        "id": "proc.comfort.door-lock-cylinder.step-1",
+        "order": 1,
+        "title": "Confirme o defeito e identifique a versão",
+        "instruction": "Teste a chave no cilindro e a maçaneta interna/externa, maçaneta e trava; identifique se a unidade é anterior/posterior a 30/04/99 e se o cilindro compartilha a chave da tampa/conjunto.",
+        "partIds": ["part.comfort.door-locks", "part.comfort.trunk-lock"],
+        "tools": ["lanterna"],
+        "verification": "Defeito confirmado (cilindro/maçaneta/haste) e versão/variante identificada."
+      },
+      {
+        "id": "proc.comfort.door-lock-cylinder.step-2",
+        "order": 2,
+        "title": "Remova a forração da porta com cuidado",
+        "instruction": "Remova parafusos/clipes da forração, apoie-a sem esticar fios e acesse a parte interna da porta junto à maçaneta/fechadura (se vidro elétrico condicional, desconecte o conector do comando antes).",
+        "partIds": ["part.comfort.door-locks"],
+        "tools": ["chave de fenda", "pano limpo"],
+        "warning": "Bateria desconectada evita curto em comandos elétricos condicionais.",
+        "verification": "Forração removida sem quebrar clipes; acesso à fechadura liberado."
+      },
+      {
+        "id": "proc.comfort.door-lock-cylinder.step-3",
+        "order": 3,
+        "title": "Solte a haste/clipe e remova o cilindro/fechadura",
+        "instruction": "Pressione a trava/clipe da haste, solte a fixação do cilindro ou da fechadura e remova a peça pelo lado externo/interno conforme o manual, observando a posição das hastes.",
+        "partIds": ["part.comfort.door-locks"],
+        "tools": ["chave de soquete", "alicate"],
+        "verification": "Cilindro/fechadura removidos sem danificar hastes, clipes ou a chave."
+      },
+      {
+        "id": "proc.comfort.door-lock-cylinder.step-4",
+        "order": 4,
+        "title": "Instale a peça nova ou recodifique o cilindro",
+        "instruction": "Se for manter a chave original, transfira/recodifique o cilindro conforme o manual; caso contrário instale o cilindro/fechadura compatível com a versão, encaixe as hastes e travas com folga correta.",
+        "partIds": ["part.comfort.door-locks"],
+        "tools": ["chave de soquete", "alicate"],
+        "verification": "Peça instalada firme, hastes encaixadas e chave gira sem esforço."
+      },
+      {
+        "id": "proc.comfort.door-lock-cylinder.step-5",
+        "order": 5,
+        "title": "Remonte a forração e teste com porta aberta/fechada",
+        "instruction": "Reinstale a forração com todos os clipes/parafusos, reconecte a bateria se desconectada e teste com a porta aberta/fechada: abrir/fechar por dentro/fora, travar/destravar e chave no cilindro.",
+        "partIds": ["part.comfort.door-locks"],
+        "tools": ["chave de fenda"],
+        "verification": "Porta abre/fecha/trava suave por dentro e por fora; cilindro gira sem travar."
+      },
+      {
+        "id": "proc.comfort.door-lock-cylinder.step-6",
+        "order": 6,
+        "title": "Confira alinhamento e fechamento seguro",
+        "instruction": "Feche a porta e observe folga/alinhamento e se acende/apaga a luz interna (se aplicável); se a porta oferecer resistência, ajuste o linguete/folga da fechadura antes de rodar.",
+        "partIds": ["part.comfort.door-locks"],
+        "tools": ["pano limpo"],
+        "verification": "Porta fecha firme, sem folga anormal e atende aos comandos de trava."
+      }
+    ],
+    "sources": [
+      "catalogo-pecas-gol-saveiro-2008",
+      "manual-proprietario-gol-1995",
+      "manual-proprietario-gol-g2",
+      "manual-reparacion-gol-g2"
+    ],
+    "review": {
+      "status": "reviewed",
+      "notes": "Passos conferidos contra manuais e catálogo em 19/12/2026; valores pendentes de conferência física estão explicitados no texto."
+    }
+  },
+  {
+    "id": "proc.comfort.mirror-glass",
+    "vehicleId": "gol-1995-cli-16",
+    "systemId": "comfort",
+    "title": "Trocar vidro/base do retrovisor externo",
+    "slug": "trocar-vidro-base-do-retrovisor-externo",
+    "difficulty": 1,
+    "estimatedMinutes": 20,
+    "tools": ["chave de fenda", "chave de soquete", "pano limpo"],
+    "partIds": ["part.comfort.exterior-mirrors"],
+    "safety": [
+      "Desligue a chave; se o retrovisor elétrico condicional existir, não force o mecanismo.",
+      "Use pano para proteger a carcaça e evite alavancar contra a pintura.",
+      "Não solte a base com o carro apoiado por cima/conectores tensionados."
+    ],
+    "steps": [
+      {
+        "id": "proc.comfort.mirror-glass.step-1",
+        "order": 1,
+        "title": "Confira a versão e proteja a peça",
+        "instruction": "Verifique se o vidro/base corresponde ao lado e à versão (retrovisor manual; elétrico condicional a confirmar), desligue a chave e proteja a carcaça com pano.",
+        "partIds": ["part.comfort.exterior-mirrors"],
+        "tools": ["pano limpo"],
+        "verification": "Lado/versão confirmados e carcaça protegida."
+      },
+      {
+        "id": "proc.comfort.mirror-glass.step-2",
+        "order": 2,
+        "title": "Remova o vidro/base com cuidado",
+        "instruction": "Alavanque o vidro antigo suavemente pelas travas conforme o manual (ou remova a tampa/base se o problema for fixação), sem torcer a carcaça; solte as fixações internas da base/porta se necessário.",
+        "partIds": ["part.comfort.exterior-mirrors"],
+        "tools": ["chave de fenda", "chave de soquete"],
+        "warning": "Não force o vidro contra a carcaça; risco de quebrar travas.",
+        "verification": "Vidro/base removidos sem danificar carcaça ou pintura."
+      },
+      {
+        "id": "proc.comfort.mirror-glass.step-3",
+        "order": 3,
+        "title": "Instale o vidro/base novo e conferir fixação",
+        "instruction": "Encaixe o vidro novo pressionando nas travas/alojamento até assentar, ou instale a base/fixações no suporte da porta e aperte sem exagerar.",
+        "partIds": ["part.comfort.exterior-mirrors"],
+        "tools": ["chave de soquete"],
+        "verification": "Vidro/base bem assentados, sem folga ou vibração."
+      },
+      {
+        "id": "proc.comfort.mirror-glass.step-4",
+        "order": 4,
+        "title": "Teste regulagem e visão",
+        "instruction": "Teste o ajuste manual (ou comando elétrico condicional) e verifique a visão/estabilidade do retrovisor sem vibração.",
+        "partIds": ["part.comfort.exterior-mirrors"],
+        "tools": ["pano limpo"],
+        "verification": "Retrovisor firme, ajustável e com boa visão."
+      }
+    ],
+    "sources": [
+      "catalogo-pecas-gol-saveiro-2008",
+      "manual-proprietario-gol-1995",
+      "manual-reparacion-gol-g2"
+    ],
+    "review": {
+      "status": "reviewed",
+      "notes": "Passos conferidos contra manuais e catálogo em 19/12/2026; valores pendentes de conferência física estão explicitados no texto."
+    }
   }
 ]

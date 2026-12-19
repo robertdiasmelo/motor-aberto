@@ -26,10 +26,10 @@
 | Elétrica, partida e carga            | 8          | 14     | 224     | 340                | 56           |
 | Iluminação e sinalização             | 9          | 3      | 30      | 37                 | 0            |
 | Painel e instrumentação              | 4          | 2      | 31      | 36                 | 13           |
-| Ventilação e aquecimento             | 3          | 12     | 100     | 210                | 0            |
-| Limpadores e lavador                 | 4          | 3      | 17      | 54                 | 0            |
+| Ventilação e aquecimento             | 5          | 12     | 100     | 210                | 0            |
+| Limpadores e lavador                 | 7          | 3      | 17      | 54                 | 0            |
 | Cabine, segurança e acabamento       | 5          | 22     | 344     | 243                | 0            |
-| Travas, vidros, retrovisores e áudio | 5          | 13     | 112     | 177                | 1            |
+| Travas, vidros, retrovisores e áudio | 7          | 13     | 112     | 177                | 1            |
 | Insumos/ferramentas/fluidos          | —          | 3      | 17      | 18                 | 0            |
 
 ## Grupos por sistema
