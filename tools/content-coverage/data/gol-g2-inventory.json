@@ -221,86 +221,6 @@
       "microFocus": "Abraçadeiras, anéis, tampa do radiador, buchas de suporte, palhetas/tampa/mancal da bomba e conector do eletroventilador.",
       "gaps": [
         {
-          "name": "Tampa do radiador",
-          "level": 1,
-          "form": "ficha",
-          "priority": "P0",
-          "groups": ["121-45"],
-          "note": "Vedação do sistema e ponto de inspeção de pressão; confirmar pressão/tipo na unidade."
-        },
-        {
-          "name": "Interruptor térmico da ventoinha (cebolinha)",
-          "level": 1,
-          "form": "ficha",
-          "priority": "P0",
-          "groups": ["121-45", "121-61"],
-          "note": "Aciona o eletroventilador; testar com termômetro/multímetro e confirmar rosca/temperatura."
-        },
-        {
-          "name": "Sensor de temperatura do líquido de arrefecimento",
-          "level": 1,
-          "form": "ficha",
-          "priority": "P0",
-          "groups": ["121-30", "103-50", "133-60"],
-          "note": "Leitura no painel e sinal para a central CFI; separar do interruptor térmico da ventoinha."
-        },
-        {
-          "name": "Abraçadeiras e anéis de vedação das mangueiras",
-          "level": 1,
-          "form": "kit",
-          "priority": "P0",
-          "groups": ["121-45", "121-10"],
-          "note": "Abraçadeiras de pressão e anéis; parte do kit de vedação, não vira card por abraçadeira."
-        },
-        {
-          "name": "Componentes internos e vedação da bomba d'água",
-          "level": 1,
-          "form": "kit",
-          "priority": "P1",
-          "groups": ["121-10"],
-          "note": "Rotor/palhetas (056 121 021), tampa, mancal, anel e parafusos; complementa a ficha da bomba."
-        },
-        {
-          "name": "Polia/cubo da bomba d'água e fixação",
-          "level": 1,
-          "form": "kit",
-          "priority": "P1",
-          "groups": ["121-10"],
-          "note": "Cubo, polia e parafusos (20 Nm no manual AP); a correia Poly-V fica na ficha de elétrica."
-        },
-        {
-          "name": "Buchas, coxins e fixação do radiador",
-          "level": 1,
-          "form": "kit",
-          "priority": "P1",
-          "groups": ["121-45"],
-          "note": "Buchas inferiores/superiores e suportes; evitam trinca por vibração."
-        },
-        {
-          "name": "Vedação e fixação do reservatório de expansão",
-          "level": 1,
-          "form": "kit",
-          "priority": "P1",
-          "groups": ["121-45"],
-          "note": "Tampa, anel de vedação, suporte e marcas de nível; complementa a ficha do reservatório."
-        },
-        {
-          "name": "Resistência e conector do eletroventilador",
-          "level": 1,
-          "form": "kit",
-          "priority": "P1",
-          "groups": ["959-50"],
-          "note": "Resistência (se equipada) e conector; conferir se a unidade usa resistor ou apenas relé."
-        },
-        {
-          "name": "Defletores e condutores de ar do radiador",
-          "level": 1,
-          "form": "kit",
-          "priority": "P2",
-          "groups": ["121-45"],
-          "note": "Canalização de ar e defletores; confirmar presença na versão 2 portas."
-        },
-        {
           "name": "Válvula reguladora do circuito de arrefecimento",
           "level": 2,
           "form": "ficha",
@@ -310,10 +230,9 @@
         }
       ],
       "dataGaps": [
-        "Capacidade ~6,0 L com aquecedor, mistura 40% aditivo VW N-052.774-A060 (ou G11) + 60% água e termostato 85–89 °C como ficha de insumo/medida do sistema.",
-        "Torque da bomba d'água (20 Nm), parafusos da polia/cubo, pressão da tampa e temperatura de acionamento da ventoinha, com fonte e pendência explícita.",
-        "OEMs de radiador, mangueiras, reservatório, ventoinha, interruptor térmico, sensor e abraçadeiras (catálogo 2008/1832, aplicação 505 base).",
-        "Confirmar na unidade: presença de A/C ou direção hidráulica (muda tampa/bomba e correia) e resistor do eletroventilador."
+        "Confirmar na unidade: presença de A/C ou direção hidráulica (muda tampa/bomba e correia), tipo de tampa do radiador, sensor(es) instalados e resistor do eletroventilador.",
+        "Conferir marca/pressão da tampa do radiador e valores elétricos do sensor de temperatura; não listados nos manuais/catálogo 2008 consultados.",
+        "Validar OEMs extraídos do catálogo 2008 contra etiqueta/VIN e peças instaladas; conferir variantes de abraçadeiras, defletores e suporte do radiador."
       ],
       "practice": {
         "procedures": [

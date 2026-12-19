@@ -13,7 +13,7 @@ O laboratório vai atrás do **quebra-cabeça completo do Gol G2**, mas com **di
 - **Opções da unidade** (A/C, direção hidráulica, vidros/travas elétricas, limpador traseiro, alarme) são condicionais: só cadastrar após confirmação na unidade física; nunca presumir.
 - **Verdade:** sem fonte ou conferência física, fica pendente. `reviewed` é o teto sem revisão humana; `verified` só com revisor, data e evidência.
 
-**Horizonte do plano:** 53 novas fichas Nível 1, 78 kits Nível 1 e 15 itens Nível 2 mapeados em 8 lotes. As contagens diminuem conforme o inventário é concluído.
+**Horizonte do plano:** 50 novas fichas Nível 1, 71 kits Nível 1 e 15 itens Nível 2 mapeados em 8 lotes. As contagens diminuem conforme o inventário é concluído.
 
 ## 2. Antes de conteúdo: fundação do detalhe (Fase A)
 
@@ -36,7 +36,7 @@ Cada lote é uma fatia vertical completa (conteúdo + dados + mídia/3D + práti
 
 | Lote | Título                                              | Sistemas                                    | N1 (fichas + kits) | N2  | Objetivo                                                                                                                                               |
 | ---- | --------------------------------------------------- | ------------------------------------------- | ------------------ | --- | ------------------------------------------------------------------------------------------------------------------------------------------------------ |
-| 0    | **Piloto — Arrefecimento completo**                 | `cooling`                                   | 10 (3 + 7)         | 1   | Fechar o primeiro sistema 100% Nível 1 e validar a fundação de detalhe progressivo (fatos técnicos, kits de fixação/vedação, oficina e prática).       |
+| 0    | **Piloto — Arrefecimento completo**                 | `cooling`                                   | 0 (0 + 0)          | 1   | Fechar o primeiro sistema 100% Nível 1 e validar a fundação de detalhe progressivo (fatos técnicos, kits de fixação/vedação, oficina e prática).       |
 | 1    | **Motor AP-1600 e lubrificação — dados de oficina** | `engine`, `lubrication`                     | 14 (6 + 8)         | 3   | Completar o motor que já é o sistema mais maduro em 3D: lacunas de serviço (filtro de ar, retentores, anéis, fixação) e dados estruturados de oficina. |
 | 2    | **Ignição/injeção CFI e alimentação/escape**        | `ignition`, `fuel-exhaust`                  | 19 (10 + 9)        | 3   | Cobrir o coração do CFI/TBI e o escape: itens de falha e desgaste com rastreabilidade de OEM e diagnóstico.                                            |
 | 3    | **Freios e suspensão/direção — segurança**          | `brakes`, `suspension`                      | 19 (7 + 12)        | 0   | Fechar os itens de segurança e desgaste mais cobrados: pinças, mangueiras, freio de mão, pivôs, buchas, coxins, molas e direção.                       |
@@ -49,10 +49,10 @@ Critérios de saída de cada lote:
 
 ### Lote 0 — Piloto — Arrefecimento completo
 
-- [ ] Todas as lacunas Nível 1 do sistema com ficha ou kit completo.
-- [ ] Dados de fluido, capacidade, torques e OEMs com fonte; pendências explícitas.
-- [ ] Uma ficha reformulada com camadas Entender / No carro / Oficina e micro-peças.
-- [ ] Procedimentos e diagnósticos revisados; testes, axe, snapshots e budgets verdes.
+- [x] Todas as lacunas Nível 1 do sistema com ficha ou kit completo.
+- [x] Dados de fluido, capacidade, torques e OEMs com fonte; pendências explícitas.
+- [x] Uma ficha reformulada com camadas Entender / No carro / Oficina e micro-peças.
+- [x] Procedimentos e diagnósticos revisados; testes, axe, snapshots e budgets verdes.
 
 ### Lote 1 — Motor AP-1600 e lubrificação — dados de oficina
 
@@ -98,29 +98,28 @@ Critérios de saída de cada lote:
 
 Critérios detalhados de DoD por peça/sistema e a arquitetura de apresentação estão em [coverage-gol-g2.md](coverage-gol-g2.md) seções 6 e 7.
 
-## 4. Lote 0 em detalhe — próximo trabalho
+## 4. Lote 0 em detalhe — concluído (histórico)
 
-**Piloto escolhido:** Arrefecimento (6 peças hoje, 1 procedimento, 1 diagnóstico, ~6,0 L de capacidade e dados já levantados em [technical-data.md](technical-data.md)). É pequeno o bastante para fechar de ponta a ponta e validar a fundação de detalhe sem retrabalho.
+**Piloto concluído:** Arrefecimento (hoje com 9 peças, 4 procedimentos e 3 diagnósticos; ~6,0 L de capacidade e dados em [technical-data.md](technical-data.md)). O sistema fechou o Nível 1 e validou a fundação de detalhe progressivo; resta apenas o item Nível 2 (válvula reguladora) condicionado à conferência na unidade.
 
 ### Checklist executável
 
-- [ ] **Fase A (fundação):** schema de fatos/kits + lint/testes + ficha em camadas + densidade + busca agrupada + mapa de domínio. _(feito: ADR 0004, schema, lint/testes, camadas, densidade e busca; falta o mapa de domínio)_
-- [ ] **Conteúdo Nível 1 (3 fichas novas):** Tampa do radiador; Interruptor térmico da ventoinha; Sensor de temperatura do líquido.
-- [ ] **Conteúdo Nível 1 (7 kits):** abraçadeiras/anéis; componentes internos e vedação da bomba d'água; polia/cubo da bomba; buchas/coxins do radiador; vedação/fixação do reservatório; resistência/conector do eletroventilador; defletores/condutores de ar do radiador (P2).
+- [x] **Fase A (fundação):** schema de fatos/kits + lint/testes + ficha em camadas + densidade + busca agrupada + mapa de domínio.
+- [x] **Conteúdo Nível 1 (3 fichas novas):** Tampa do radiador; Interruptor térmico da ventoinha; Sensor de temperatura do líquido.
+- [x] **Conteúdo Nível 1 (7 kits):** abraçadeiras/anéis; componentes internos e vedação da bomba d'água; polia/cubo da bomba; buchas/coxins do radiador; vedação/fixação do reservatório; resistência/conector do eletroventilador; defletores/condutores de ar do radiador (P2).
 - [ ] **Nível 2:** válvula reguladora do circuito de arrefecimento (conferir se a 505 base usa).
-- [ ] **Dados e insumos:** capacidade ~6,0 L com aquecedor, mistura 40% aditivo VW N-052.774-A060/G11 + 60% água, termostato 85–89 °C, torque da bomba 20 Nm, pressão da tampa e temperatura do interruptor — cada linha com fonte/status.
-- [ ] **OEMs:** extrair dos catálogos 1832/2008 para 505 base e validar etiqueta/VIN; registrar “confirmar na unidade” onde faltar.
-- [ ] **Mídia/3D:** ilustrações SVG das 3 novas peças + nós 3D detalhados em `catalog-parts.glb` (ou reaproveitamento justificado), respeitando o orçamento de GLBs; teste do manifesto 3D.
-- [ ] **Prática:** ampliar “Motor superaquece”; criar “Ventoinha não liga ou liga sempre” e “Consumo de água ou bolhas no reservatório”; procedimentos de troca do fluido/sangria, termostato e teste do eletroventilador/interruptor/sensor.
-- [ ] **Validação:** `lint`, `typecheck`, `test`, `content:lint`, `content:coverage --write` + `--check`, `build`, `check:budgets`, E2E/axe/snapshots; commit e deploy.
-- [ ] **Fechamento:** remover as lacunas concluídas do inventário e regenerar os documentos.
+- [x] **Dados e insumos:** capacidade ~6,0 L com aquecedor, mistura 40% aditivo VW N-052.774-A060/G11 + 60% água, termostato 85–89 °C, torque da bomba 20 Nm, pressão da tampa e temperatura do interruptor — cada linha com fonte/status.
+- [x] **OEMs:** extrair dos catálogos 1832/2008 para 505 base e validar etiqueta/VIN; registrar “confirmar na unidade” onde faltar.
+- [x] **Mídia/3D:** ilustrações SVG das 3 novas peças + nós 3D detalhados em `catalog-parts.glb` (ou reaproveitamento justificado), respeitando o orçamento de GLBs; teste do manifesto 3D.
+- [x] **Prática:** ampliar “Motor superaquece”; criar “Ventoinha não liga ou liga sempre” e “Consumo de água ou bolhas no reservatório”; procedimentos de troca do fluido/sangria, termostato e teste do eletroventilador/interruptor/sensor.
+- [x] **Validação:** `lint`, `typecheck`, `test`, `content:lint`, `content:coverage --write` + `--check`, `build`, `check:budgets`, E2E/axe/snapshots; commit e deploy.
+- [x] **Fechamento:** remover as lacunas concluídas do inventário e regenerar os documentos.
 
 ## 5. Próxima sessão — retomar
 
-1. Concluir a Fase A com o mapa de domínio por sistema (explorado/entendido/praticado).
-2. Abrir o conteúdo Nível 1 do Lote 0: 3 fichas novas de Arrefecimento e os 7 kits restantes.
-3. Ampliar procedimentos e diagnósticos de Arrefecimento conforme o checklist do Lote 0.
-4. Ao final de cada bloco: `pnpm content:coverage --write`, rodar os gates, commitar com Conventional Commits e publicar.
+1. Abrir o Lote 1 — Motor AP-1600 e lubrificação — dados de oficina: lacunas Nível 1 (filtro de ar, retentores, anéis, polia), kits de fixação e tabela de torques/folgas ligada a cada peça.
+2. Manter o item Nível 2 de Arrefecimento (válvula reguladora) em conferência na unidade antes de cadastrar.
+3. Ao final de cada bloco: `pnpm content:coverage --write`, rodar os gates, commitar com Conventional Commits e publicar.
 
 ## 6. Riscos e decisões em aberto
 

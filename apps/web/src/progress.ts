@@ -4,6 +4,7 @@ import { readVehicleStorage, writeVehicleStorage } from "./storage";
 
 export const PROGRESS_EVENT = "motor-aberto:progress";
 export const VIEWED_PARTS_KEY = "viewed-parts";
+export const UNDERSTOOD_PARTS_KEY = "understood-parts";
 export const VIEWED_DIAGNOSTICS_KEY = "viewed-diagnostics";
 export const COMPLETED_PROCEDURES_KEY = "completed-procedures";
 export const QUIZ_BEST_KEY = "quiz-best";
@@ -252,6 +253,15 @@ export function markPartViewed(vehicleId: string, partId: string): void {
     return;
   }
   writeVehicleStorage(vehicleId, VIEWED_PARTS_KEY, JSON.stringify([...list, partId]));
+  notifyProgress();
+}
+
+export function markPartUnderstood(vehicleId: string, partId: string): void {
+  const list = readStringArray(vehicleId, UNDERSTOOD_PARTS_KEY);
+  if (list.includes(partId)) {
+    return;
+  }
+  writeVehicleStorage(vehicleId, UNDERSTOOD_PARTS_KEY, JSON.stringify([...list, partId]));
   notifyProgress();
 }
 

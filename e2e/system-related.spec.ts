@@ -14,7 +14,7 @@ test.describe("sistema 3D ligado ao catálogo", () => {
 
     const parts = page.getByTestId("vehicle-system-parts");
     await expect(parts).toBeVisible();
-    await expect(parts.getByRole("button")).toHaveCount(6);
+    await expect(parts.getByRole("button")).toHaveCount(9);
     await expect(
       page
         .getByTestId("vehicle-system-procedures")

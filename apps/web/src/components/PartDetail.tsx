@@ -10,6 +10,7 @@ import {
   writeDetailDensity,
 } from "../partDetail";
 import { APPLICABILITY_LABELS } from "../partLabels";
+import { markPartUnderstood } from "../progress";
 import type { VehicleViewerProfile } from "../viewer/vehicleProfiles";
 import { Icon } from "./Icon";
 import PartPreview from "./PartPreview";
@@ -84,6 +85,12 @@ export default function PartDetail({
   useEffect(() => {
     setLayer(initialLayer ?? defaultLayerForDensity(density));
   }, [initialLayer, density]);
+
+  useEffect(() => {
+    if (layer === "understand") {
+      markPartUnderstood(catalog.vehicle.id, part.id);
+    }
+  }, [catalog.vehicle.id, part.id, layer]);
 
   const changeDensity = (next: DetailDensity) => {
     setDensity(next);

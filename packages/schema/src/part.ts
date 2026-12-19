@@ -67,6 +67,7 @@ export const KitTypeSchema = z.enum([
   "clip",
   "bushing",
   "mount",
+  "pulley",
   "electrical",
   "bulb",
   "fuse",

@@ -13,7 +13,9 @@
       "Capacidade do sistema de arrefecimento: cerca de 6,0 L com aquecedor (manual técnico AP 1800 p. 103; manual de reparação Gol G2 p. 13).",
       "Mistura recomendada: 40% aditivo VW N-052.774-A060 (ou equivalente tipo G11) e 60% água (manual AP 1800 p. 103).",
       "Parafusos de fixação do radiador: 10 Nm (manual técnico AP 1800 p. 104).",
-      "Não abra a tampa do sistema com o motor quente: o circuito trabalha pressurizado."
+      "Não abra a tampa do sistema com o motor quente: o circuito trabalha pressurizado.",
+      "Catálogo 2008 (121-45): radiador 377 121 253 B para Gol 2 portas 505/522/529 (30.05.94–30.09.96); a opção 188 usa 5X0 121 253 — conferir a etiqueta/aplicação na unidade.",
+      "O catálogo não lista a tampa do radiador separadamente; a tampa do reservatório de expansão aparece como 377 121 321 A (121-45)."
     ],
     "tools": ["chave 10 mm", "torquímetro"],
     "warnings": [
@@ -95,38 +97,130 @@
         "name": "Buchas, coxins e fixação do radiador",
         "type": "fastener",
         "description": "Apoios que isolam o radiador da vibração e os parafusos que o prendem à carroceria.",
-        "status": "to-confirm",
-        "sources": ["manual-ap1800-vw-ford"],
+        "status": "reviewed",
+        "sources": ["catalogo-pecas-gol-saveiro-2008", "manual-ap1800-vw-ford"],
         "items": [
           {
+            "id": "item.cooling.radiator.mounts.support",
+            "name": "Suporte do radiador",
+            "quantity": 1,
+            "specification": "Suporte metálico",
+            "position": "Apoio/fixação do radiador",
+            "oemNumbers": ["377 121 263"],
+            "sources": ["catalogo-pecas-gol-saveiro-2008"],
+            "status": "reviewed",
+            "note": "Catálogo 2008, grupo 121-45, uso 01 (30.05.94–30.04.99); a partir de 05/99 aparece 377 121 263 A."
+          },
+          {
             "id": "item.cooling.radiator.mounts.upper-bush",
-            "name": "Bucha/coxim superior do radiador",
+            "name": "Mancal de borracha do radiador",
             "quantity": 2,
-            "position": "Apoios superiores do radiador",
-            "note": "Medida e OEM não listados no catálogo 2008 consultado; confirmar na unidade.",
-            "status": "to-confirm"
+            "specification": "Coxim de borracha",
+            "position": "Apoios do radiador",
+            "oemNumbers": ["377 121 273"],
+            "sources": ["catalogo-pecas-gol-saveiro-2008"],
+            "status": "reviewed",
+            "note": "Catálogo 2008, grupo 121-45, uso 02 para Gol 2 portas."
           },
           {
             "id": "item.cooling.radiator.mounts.lower-bush",
-            "name": "Bucha/coxim inferior do radiador",
-            "quantity": 2,
-            "position": "Apoios inferiores do radiador",
-            "note": "Medida e OEM não listados no catálogo 2008 consultado; confirmar na unidade.",
-            "status": "to-confirm"
+            "name": "Mancal de borracha do radiador",
+            "quantity": 1,
+            "specification": "Coxim de borracha",
+            "position": "Apoio inferior do radiador",
+            "oemNumbers": ["377 121 275"],
+            "sources": ["catalogo-pecas-gol-saveiro-2008"],
+            "status": "reviewed",
+            "note": "Catálogo 2008, grupo 121-45, uso 01 para Gol 2 portas."
           },
           {
             "id": "item.cooling.radiator.mounts.bolt",
-            "name": "Parafuso de fixação do radiador",
+            "name": "Parafuso sextavado M6×15",
             "quantity": 2,
-            "specification": "Rosca não listada no catálogo 2008; confirmar na unidade",
-            "position": "Suportes superiores do radiador",
+            "specification": "M6×15",
+            "position": "Suportes do radiador",
             "torque": "10 Nm",
-            "sources": ["manual-ap1800-vw-ford"],
-            "status": "reviewed"
+            "oemNumbers": ["N 010 215 13"],
+            "sources": ["catalogo-pecas-gol-saveiro-2008", "manual-ap1800-vw-ford"],
+            "status": "reviewed",
+            "note": "Torque de referência dos parafusos de fixação do radiador no manual AP 1800 p. 104; o catálogo lista USO 01 por aplicação — conferir as duas fixações na unidade."
+          },
+          {
+            "id": "item.cooling.radiator.mounts.washer",
+            "name": "Arruela mola B6",
+            "quantity": 2,
+            "specification": "B6",
+            "position": "Fixações do suporte do radiador",
+            "oemNumbers": ["N 012 226 2"],
+            "sources": ["catalogo-pecas-gol-saveiro-2008"],
+            "status": "reviewed",
+            "note": "Catálogo 2008, grupo 121-45; conferir quantidade na unidade."
+          },
+          {
+            "id": "item.cooling.radiator.mounts.clamp",
+            "name": "Abraçadeira de aperto 25×12",
+            "quantity": 1,
+            "specification": "25×12 mm",
+            "position": "Fixação auxiliar do conjunto",
+            "oemNumbers": ["377 121 994"],
+            "sources": ["catalogo-pecas-gol-saveiro-2008"],
+            "status": "reviewed",
+            "note": "Listada no grupo 121-45 para 505/529; conferir posição na unidade."
+          }
+        ]
+      },
+      {
+        "id": "kit.cooling.radiator.air-deflectors",
+        "name": "Defletores e condutores de ar do radiador",
+        "type": "other",
+        "description": "Canalizam o ar que passa pelo radiador; presença, formato e fixações variam conforme a versão de 2 portas.",
+        "status": "to-confirm",
+        "sources": ["catalogo-pecas-gol-saveiro-2008"],
+        "applicability": {
+          "status": "to-confirm",
+          "note": "Confirmar presença e formato na unidade (grupo 121-80 do catálogo 2008)."
+        },
+        "items": [
+          {
+            "id": "item.cooling.radiator.air-deflectors.upper",
+            "name": "Condutor de ar superior do radiador",
+            "quantity": 1,
+            "specification": "Plástico; formato conforme versão",
+            "position": "Travessa superior, entre radiador e frente do carro",
+            "note": "OEM específico não confirmado para a 505 base; conferir na unidade.",
+            "status": "to-confirm"
+          },
+          {
+            "id": "item.cooling.radiator.air-deflectors.left",
+            "name": "Condutor de ar lateral esquerdo",
+            "quantity": 1,
+            "specification": "Plástico; formato conforme versão",
+            "position": "Lateral esquerda do radiador",
+            "note": "OEM específico não confirmado para a 505 base; conferir na unidade.",
+            "status": "to-confirm"
+          },
+          {
+            "id": "item.cooling.radiator.air-deflectors.right",
+            "name": "Condutor de ar lateral direito",
+            "quantity": 1,
+            "specification": "Plástico; formato conforme versão",
+            "position": "Lateral direita do radiador",
+            "note": "OEM específico não confirmado para a 505 base; conferir na unidade.",
+            "status": "to-confirm"
+          },
+          {
+            "id": "item.cooling.radiator.air-deflectors.lower",
+            "name": "Defletor inferior do radiador",
+            "quantity": 1,
+            "specification": "Plástico; formato conforme versão",
+            "position": "Parte inferior do radiador",
+            "note": "OEM específico não confirmado para a 505 base; conferir na unidade.",
+            "status": "to-confirm"
           }
         ]
       }
-    ]
+    ],
+    "oemNumbers": ["377 121 253 B", "5X0 121 253"]
   },
   {
     "id": "part.cooling.radiator-fan",
@@ -140,7 +234,9 @@
     "material": "Plástico e motor elétrico",
     "serviceNotes": [
       "Referência de acionamento do interruptor térmico em versões AP-600: liga entre 90–95 °C e desliga entre 93–97 °C; confirmar a calibração na unidade do Gol.",
-      "Com o motor quente, o eletroventilador pode acionar mesmo com a chave desligada em alguns circuitos; mantenha mãos e ferramentas afastadas."
+      "Com o motor quente, o eletroventilador pode acionar mesmo com a chave desligada em alguns circuitos; mantenha mãos e ferramentas afastadas.",
+      "Catálogo 2008 (959-50): ventilador elétrico 200 W 547 959 455 F para Gol 2 portas a partir de 30.05.94 (até 30.04.99); versões com 350 W usam 377 959 455 e outras variantes — conferir a unidade.",
+      "A resistência do eletroventilador aparece no catálogo 2008 como 377 959 493/A para outras séries; para a 505 base não está confirmada — verificar se a unidade usa resistor ou apenas relé."
     ],
     "tools": ["chave de fenda", "multímetro"],
     "warnings": [
@@ -177,7 +273,66 @@
     "applicability": {
       "status": "to-confirm",
       "note": "Confirmar na unidade se o eletroventilador usa resistor ou apenas relé, e a temperatura de acionamento do interruptor térmico."
-    }
+    },
+    "oemNumbers": ["547 959 455 F"],
+    "technicalFacts": [
+      {
+        "id": "fact.cooling.radiator-fan.power",
+        "label": "Potência do ventilador (versão 547 959 455 F)",
+        "value": "200",
+        "unit": "W",
+        "sources": ["catalogo-pecas-gol-saveiro-2008"],
+        "confidence": "medium",
+        "status": "reviewed",
+        "note": "Catálogo 2008, grupo 959-50; conferir a versão instalada."
+      },
+      {
+        "id": "fact.cooling.radiator-fan.switch-temp",
+        "label": "Acionamento do interruptor térmico (referência AP-600)",
+        "value": "90–95 (liga) / 93–97 (desliga)",
+        "unit": "°C",
+        "note": "Referência de versões AP-600; confirmar o interruptor e a calibração instalados na unidade do Gol.",
+        "sources": ["ficha-hpdopassat-ap600"],
+        "confidence": "low",
+        "status": "to-confirm"
+      }
+    ],
+    "kits": [
+      {
+        "id": "kit.cooling.fan.resistor-connector",
+        "name": "Resistência e conector do eletroventilador",
+        "type": "electrical",
+        "description": "Componentes elétricos que alimentam o eletroventilador; conferir se a unidade usa resistor ou apenas relé.",
+        "status": "to-confirm",
+        "sources": ["catalogo-pecas-gol-saveiro-2008"],
+        "applicability": {
+          "status": "to-confirm",
+          "note": "Confirmar na unidade se o eletroventilador usa resistor ou apenas relé."
+        },
+        "items": [
+          {
+            "id": "item.cooling.fan.resistor",
+            "name": "Resistência do eletroventilador (se equipada)",
+            "quantity": 1,
+            "specification": "Conferir versão e valor ôhmico na unidade",
+            "position": "Chicote do eletroventilador",
+            "oemNumbers": ["377 959 493", "377 959 493 A"],
+            "sources": ["catalogo-pecas-gol-saveiro-2008"],
+            "status": "to-confirm",
+            "note": "Catálogo 2008 lista 377 959 493/A para outras séries; não confirmado para a 505 base."
+          },
+          {
+            "id": "item.cooling.fan.connector",
+            "name": "Conector/chicote do eletroventilador",
+            "quantity": 1,
+            "specification": "Conferir número de vias e pinagem na unidade",
+            "position": "Motor do eletroventilador",
+            "status": "to-confirm",
+            "note": "OEM não listado no catálogo 2008 para a 505 base; inspecionar o conector instalado."
+          }
+        ]
+      }
+    ]
   },
   {
     "id": "part.cooling.thermostat",
@@ -226,6 +381,45 @@
         "credit": "Ilustração própria Motor Aberto",
         "license": "CC BY-SA 4.0"
       }
+    ],
+    "technicalFacts": [
+      {
+        "id": "fact.cooling.thermostat.opening",
+        "label": "Início de abertura (gasolina)",
+        "value": "85–89",
+        "unit": "°C",
+        "sources": ["manual-ap1800-vw-ford"],
+        "confidence": "high",
+        "status": "reviewed"
+      },
+      {
+        "id": "fact.cooling.thermostat.full-open",
+        "label": "Totalmente aberto (gasolina)",
+        "value": "99–105",
+        "unit": "°C",
+        "sources": ["manual-ap1800-vw-ford"],
+        "confidence": "high",
+        "status": "reviewed"
+      },
+      {
+        "id": "fact.cooling.thermostat.system-pressure",
+        "label": "Válvula de pressão do sistema",
+        "value": "1,20–1,35",
+        "unit": "kgf/cm²",
+        "note": "Referência do manual AP 1800; conferir a tampa/válvula instalada na unidade.",
+        "sources": ["manual-ap1800-vw-ford"],
+        "confidence": "medium",
+        "status": "reviewed"
+      },
+      {
+        "id": "fact.cooling.thermostat.seal",
+        "label": "Anel de vedação do termostato",
+        "value": "026 121 119",
+        "sources": ["catalogo-pecas-gol-saveiro-2008"],
+        "confidence": "medium",
+        "status": "reviewed",
+        "note": "Catálogo 2008, grupo 121-10; conferir a aplicação na unidade."
+      }
     ]
   },
   {
@@ -240,7 +434,9 @@
     "material": "Borracha com reforço têxtil",
     "serviceNotes": [
       "Inspecione rachaduras, amolecimento e vazamento nas abraçadeiras; troque o líquido conforme o manual e faça a sangria do sistema.",
-      "Use a mistura 40% aditivo + 60% água já diluída no circuito (manual AP 1800 p. 103)."
+      "Use a mistura 40% aditivo + 60% água já diluída no circuito (manual AP 1800 p. 103).",
+      "Catálogo 2008 (121-45): para a 505/529 aparecem, entre outras, 377 121 051 C (mangueira inferior), 026 121 053 3 e 377 121 056 A, 305 121 063 2, 377 121 065 F/G (esta última para 174+505), 377 121 101 C, 373 122 291 A e 377 121 109 A (reservatório → circuito). Conferir o conjunto instalado na unidade.",
+      "Abraçadeiras de aperto do catálogo 2008 (121-45): 377 121 994 (25×12, uso 01), ZBA 121 995 A (12×30, uso 01), ZBA 121 995 B (12×20, uso 01), N 024 510 3 (16×25, uso 01), N 906 871 01 (32×12, uso 03) e N 906 558 01 (40×12, uso 04). Não há anel separado de mangueira listado para a 505 base."
     ],
     "tools": ["chave de fenda", "alicate de abraçadeira", "bacia"],
     "warnings": ["Sistema pressurizado: espere o motor esfriar antes de desconectar."],
@@ -272,33 +468,93 @@
         "id": "kit.cooling.hoses.clamps",
         "name": "Abraçadeiras e anéis de vedação das mangueiras",
         "type": "clamp",
-        "description": "Abraçadeiras que mantêm as mangueiras firmes nos bocais e evitam vazamento.",
-        "status": "to-confirm",
+        "description": "Abraçadeiras de aperto que mantêm as mangueiras firmes nos bocais e evitam vazamento; o catálogo 2008 lista as abraçadeiras por medida para a 505 base.",
+        "status": "reviewed",
         "applicability": {
-          "status": "to-confirm",
-          "note": "Confirmar o tipo (abraçadeira de pressão ou arame) e o diâmetro instalados na unidade."
+          "status": "standard",
+          "note": "Quantidades e aplicação 505/529 conforme catálogo 2008; conferir posição de cada abraçadeira na unidade."
         },
         "items": [
           {
-            "id": "item.cooling.hoses.clamps.upper",
-            "name": "Abraçadeira da mangueira superior",
-            "quantity": 2,
-            "specification": "Diâmetro conforme a mangueira; medir na unidade",
-            "position": "Extremidades da mangueira superior (radiador e cabeçote/termostato)",
-            "note": "Catálogo 2008 lista abraçadeiras no grupo 121-45; OEM específico não confirmado para a 505 base.",
-            "status": "to-confirm"
+            "id": "item.cooling.hoses.clamps.25x12",
+            "name": "Abraçadeira de aperto 25×12",
+            "quantity": 1,
+            "specification": "25×12 mm",
+            "position": "Trechos do circuito de arrefecimento (conferir posição na unidade)",
+            "oemNumbers": ["377 121 994"],
+            "sources": ["catalogo-pecas-gol-saveiro-2008"],
+            "status": "reviewed",
+            "note": "Catálogo 2008, grupo 121-45, uso 01 para Gol 2 portas 505/529."
           },
           {
-            "id": "item.cooling.hoses.clamps.lower",
-            "name": "Abraçadeira da mangueira inferior",
-            "quantity": 2,
-            "specification": "Diâmetro conforme a mangueira; medir na unidade",
-            "position": "Extremidades da mangueira inferior (radiador e bomba d'água)",
-            "note": "Catálogo 2008 lista abraçadeiras no grupo 121-45; OEM específico não confirmado para a 505 base.",
-            "status": "to-confirm"
+            "id": "item.cooling.hoses.clamps.12x30",
+            "name": "Abraçadeira de aperto 12×30",
+            "quantity": 1,
+            "specification": "12×30 mm",
+            "position": "Trechos do circuito de arrefecimento (conferir posição na unidade)",
+            "oemNumbers": ["ZBA 121 995 A"],
+            "sources": ["catalogo-pecas-gol-saveiro-2008"],
+            "status": "reviewed",
+            "note": "Catálogo 2008, grupo 121-45, uso 01 para Gol 2 portas 505."
+          },
+          {
+            "id": "item.cooling.hoses.clamps.12x20",
+            "name": "Abraçadeira de aperto 12×20",
+            "quantity": 1,
+            "specification": "12×20 mm",
+            "position": "Trechos do circuito de arrefecimento (conferir posição na unidade)",
+            "oemNumbers": ["ZBA 121 995 B"],
+            "sources": ["catalogo-pecas-gol-saveiro-2008"],
+            "status": "reviewed",
+            "note": "Catálogo 2008, grupo 121-45, uso 01 para Gol 2 portas 505."
+          },
+          {
+            "id": "item.cooling.hoses.clamps.16x25",
+            "name": "Abraçadeira 16×25",
+            "quantity": 1,
+            "specification": "16×25 mm",
+            "position": "Trechos do circuito de arrefecimento (conferir posição na unidade)",
+            "oemNumbers": ["N 024 510 3"],
+            "sources": ["catalogo-pecas-gol-saveiro-2008"],
+            "status": "reviewed",
+            "note": "Catálogo 2008, grupo 121-45, uso 01 para Gol 2 portas 505."
+          },
+          {
+            "id": "item.cooling.hoses.clamps.32x12",
+            "name": "Abraçadeira de aperto 32×12",
+            "quantity": 3,
+            "specification": "32×12 mm",
+            "position": "Trechos do circuito de arrefecimento (conferir posição na unidade)",
+            "oemNumbers": ["N 906 871 01"],
+            "sources": ["catalogo-pecas-gol-saveiro-2008"],
+            "status": "reviewed",
+            "note": "Catálogo 2008, grupo 121-45, uso 03 para Gol 2 portas 505/529."
+          },
+          {
+            "id": "item.cooling.hoses.clamps.40x12",
+            "name": "Abraçadeira de aperto 40×12",
+            "quantity": 4,
+            "specification": "40×12 mm",
+            "position": "Trechos do circuito de arrefecimento (conferir posição na unidade)",
+            "oemNumbers": ["N 906 558 01"],
+            "sources": ["catalogo-pecas-gol-saveiro-2008"],
+            "status": "reviewed",
+            "note": "Catálogo 2008, grupo 121-45, uso 04 para Gol 2 portas 505/529."
           }
-        ]
+        ],
+        "sources": ["catalogo-pecas-gol-saveiro-2008"]
       }
+    ],
+    "oemNumbers": [
+      "377 121 051 C",
+      "026 121 053 3",
+      "377 121 056 A",
+      "305 121 063 2",
+      "377 121 065 F",
+      "377 121 065 G",
+      "377 121 101 C",
+      "373 122 291 A",
+      "377 121 109 A"
     ]
   },
   {
@@ -314,7 +570,9 @@
     "serviceNotes": [
       "Confira o nível com o motor frio, entre as marcas de mínimo e máximo.",
       "Use mistura 40% aditivo VW N-052.774-A060 (ou equivalente G11) + 60% água; não use água pura.",
-      "Nunca abra a tampa com o motor quente."
+      "Nunca abra a tampa com o motor quente.",
+      "Catálogo 2008 (121-45): reservatório de compensação 305 121 407 1 (30.05.94–31.05.00) e tampa 377 121 321 A (30.05.94–31.05.00). A partir de 06/00 aparecem 5X0 121 407 e 1H0 121 321 C — conferir a unidade.",
+      "Suporte/fixação do reservatório não aparece detalhado separadamente no catálogo 2008 consultado; confirmar parafusos e berço na unidade."
     ],
     "warnings": ["Vapor e líquido quentes sob pressão podem causar queimaduras."],
     "difficulty": 1,
@@ -342,6 +600,54 @@
         "alt": "Ilustração esquemática de Reservatório de expansão",
         "credit": "Ilustração própria Motor Aberto",
         "license": "CC BY-SA 4.0"
+      }
+    ],
+    "oemNumbers": ["305 121 407 1"],
+    "kits": [
+      {
+        "id": "kit.cooling.reservoir.seal-fix",
+        "name": "Vedação e fixação do reservatório de expansão",
+        "type": "seal",
+        "description": "Tampa e itens de fixação/vedação do reservatório; conferir o tipo de tampa instalado na unidade.",
+        "status": "reviewed",
+        "sources": ["catalogo-pecas-gol-saveiro-2008"],
+        "applicability": {
+          "status": "to-confirm",
+          "note": "Confirmar tampa e suporte instalados na unidade; variantes por ano existem no catálogo."
+        },
+        "items": [
+          {
+            "id": "item.cooling.reservoir.cap",
+            "name": "Tampa de fecho do reservatório de compensação",
+            "quantity": 1,
+            "specification": "Tampa com vedação; conferir pressão/marcação",
+            "position": "Boca do reservatório de expansão",
+            "oemNumbers": ["377 121 321 A"],
+            "sources": ["catalogo-pecas-gol-saveiro-2008"],
+            "status": "reviewed",
+            "note": "Catálogo 2008, grupo 121-45, uso 01 para Gol 2 portas 30.05.94–31.05.00."
+          },
+          {
+            "id": "item.cooling.reservoir.tank",
+            "name": "Reservatório de compensação (conjunto)",
+            "quantity": 1,
+            "specification": "Plástico translúcido com marcas de nível",
+            "position": "Lateral do compartimento do motor",
+            "oemNumbers": ["305 121 407 1"],
+            "sources": ["catalogo-pecas-gol-saveiro-2008"],
+            "status": "reviewed",
+            "note": "Referência da peça-mãe no catálogo 2008; substituir apenas se o reservatório estiver trincado ou amarelado."
+          },
+          {
+            "id": "item.cooling.reservoir.mount",
+            "name": "Suporte/berço de fixação do reservatório",
+            "quantity": 1,
+            "specification": "Conferir formato e parafusos na unidade",
+            "position": "Base do reservatório de expansão",
+            "status": "to-confirm",
+            "note": "OEM e quantidade não listados separadamente no catálogo 2008 consultado."
+          }
+        ]
       }
     ]
   },
@@ -392,6 +698,439 @@
         "type": "diagram",
         "url": "/part-illustrations/part.engine.water-pump.svg",
         "alt": "Ilustração esquemática de Bomba d'água",
+        "credit": "Ilustração própria Motor Aberto",
+        "license": "CC BY-SA 4.0"
+      }
+    ],
+    "technicalFacts": [
+      {
+        "id": "fact.engine.water-pump.drive",
+        "label": "Acionamento",
+        "value": "Correia de acessórios (Poly-V); não pela correia dentada",
+        "sources": ["contitech-manual-correias-2015"],
+        "confidence": "high",
+        "status": "reviewed"
+      },
+      {
+        "id": "fact.engine.water-pump.bolt-torque",
+        "label": "Parafusos da bomba d'água",
+        "value": "20",
+        "unit": "Nm",
+        "sources": ["manual-haynes-golf-jetta-mk2", "vipracing-torque-ap"],
+        "confidence": "medium",
+        "status": "reviewed",
+        "note": "Haynes 1.6/1.8 8V e tabela brasileira de torques AP; conferir no manual da unidade."
+      },
+      {
+        "id": "fact.engine.water-pump.pulley-torque",
+        "label": "Polia da bomba d'água",
+        "value": "20",
+        "unit": "Nm",
+        "sources": ["vipracing-torque-ap"],
+        "confidence": "low",
+        "status": "to-confirm",
+        "note": "Tabela brasileira de torques AP (contraprova); confirmar a especificação da fixação na unidade."
+      }
+    ],
+    "kits": [
+      {
+        "id": "kit.cooling.water-pump.internals",
+        "name": "Componentes internos e vedação da bomba d'água",
+        "type": "seal",
+        "description": "Peças internas e vedações da bomba d'água do AP-1600; usar junta nova e conferir a variante instalada.",
+        "status": "reviewed",
+        "sources": [
+          "catalogo-pecas-gol-saveiro-2008",
+          "omecanico-bomba-agua-ap",
+          "manual-haynes-golf-jetta-mk2"
+        ],
+        "items": [
+          {
+            "id": "item.cooling.water-pump.internals.rotor",
+            "name": "Roda de palhetas (rotor)",
+            "quantity": 1,
+            "specification": "Conferir sentido/montagem na bomba",
+            "position": "Interior da carcaça da bomba",
+            "oemNumbers": ["056 121 021"],
+            "sources": ["catalogo-pecas-gol-saveiro-2008"],
+            "status": "reviewed",
+            "note": "Catálogo 2008, grupo 121-10, aplicação 505/529."
+          },
+          {
+            "id": "item.cooling.water-pump.internals.housing",
+            "name": "Carcaça da bomba d'água",
+            "quantity": 1,
+            "specification": "Conferir versão com/sem direção hidráulica",
+            "position": "Corpo da bomba fixado ao bloco",
+            "oemNumbers": ["026 121 035"],
+            "sources": ["catalogo-pecas-gol-saveiro-2008"],
+            "status": "reviewed",
+            "note": "Catálogo 2008, grupo 121-10, aplicação 505/529 (01.09.94–30.09.96)."
+          },
+          {
+            "id": "item.cooling.water-pump.internals.cover",
+            "name": "Tampa da bomba d'água",
+            "quantity": 1,
+            "specification": "Conferir versão com/sem direção hidráulica",
+            "position": "Fechamento da bomba",
+            "oemNumbers": ["026 121 005 Q", "026 121 005 N"],
+            "sources": ["catalogo-pecas-gol-saveiro-2008"],
+            "status": "reviewed",
+            "note": "026 121 005 Q para Gol 2 portas (30.05.94–31.05.02); 026 121 005 N para veículos com direção hidráulica a partir de 08.01.96 — confirmar na unidade."
+          },
+          {
+            "id": "item.cooling.water-pump.internals.bearing",
+            "name": "Mancal da bomba d'água",
+            "quantity": 1,
+            "specification": "Mancal/rolamento",
+            "position": "Eixo da bomba",
+            "oemNumbers": ["026 119 111 1"],
+            "sources": ["catalogo-pecas-gol-saveiro-2008"],
+            "status": "reviewed",
+            "note": "Catálogo 2008, grupo 121-10, aplicação 505/529."
+          },
+          {
+            "id": "item.cooling.water-pump.internals.sliding-ring",
+            "name": "Anel deslizante",
+            "quantity": 1,
+            "specification": "Anel de vedação",
+            "position": "Vedação interna da bomba",
+            "oemNumbers": ["051 121 017"],
+            "sources": ["catalogo-pecas-gol-saveiro-2008"],
+            "status": "reviewed",
+            "note": "Catálogo 2008, grupo 121-10, aplicação 505/529."
+          },
+          {
+            "id": "item.cooling.water-pump.internals.seal",
+            "name": "Vedação da bomba d'água",
+            "quantity": 1,
+            "specification": "Conferir espessura/versão",
+            "position": "Entre carcaça e circuito de água",
+            "oemNumbers": ["026 121 041 M", "026 121 041 Q"],
+            "sources": ["catalogo-pecas-gol-saveiro-2008"],
+            "status": "reviewed",
+            "note": "Catálogo 2008 lista 026 121 041 M e 026 121 041 Q (1,5 mm) conforme acabamento/data; conferir na unidade. Não usar selante líquido; junta nova e aperto cruzado gradual (O Mecânico/SKF)."
+          },
+          {
+            "id": "item.cooling.water-pump.internals.plug",
+            "name": "Tampão da bomba d'água",
+            "quantity": 1,
+            "specification": "Tampão",
+            "position": "Carcaça da bomba",
+            "oemNumbers": ["049 121 099"],
+            "sources": ["catalogo-pecas-gol-saveiro-2008"],
+            "status": "reviewed",
+            "note": "Catálogo 2008, grupo 121-10, aplicação 505/529."
+          },
+          {
+            "id": "item.cooling.water-pump.internals.bolt-m6",
+            "name": "Parafuso sextavado M6×22 da bomba",
+            "quantity": 4,
+            "specification": "M6×22",
+            "position": "Fixação da tampa/carcaça da bomba",
+            "oemNumbers": ["N 010 222 8"],
+            "sources": ["catalogo-pecas-gol-saveiro-2008"],
+            "status": "reviewed",
+            "note": "Catálogo 2008 lista o parafuso no grupo 121-10; contar as fixações na unidade antes de comprar."
+          },
+          {
+            "id": "item.cooling.water-pump.internals.washer-m6",
+            "name": "Arruela mola 6",
+            "quantity": 4,
+            "specification": "B6",
+            "position": "Fixações da tampa/carcaça",
+            "oemNumbers": ["N 012 226 5"],
+            "sources": ["catalogo-pecas-gol-saveiro-2008"],
+            "status": "reviewed",
+            "note": "Catálogo 2008, grupo 121-10; conferir quantidade na unidade."
+          }
+        ]
+      },
+      {
+        "id": "kit.cooling.water-pump.pulley",
+        "name": "Polia/cubo da bomba d'água e fixação",
+        "type": "pulley",
+        "description": "Polia, cubo e parafusos que ligam a bomba d'água à correia de acessórios.",
+        "status": "reviewed",
+        "sources": [
+          "catalogo-pecas-gol-saveiro-2008",
+          "manual-haynes-golf-jetta-mk2",
+          "vipracing-torque-ap"
+        ],
+        "items": [
+          {
+            "id": "item.cooling.water-pump.pulley.pulley",
+            "name": "Polia da bomba d'água",
+            "quantity": 1,
+            "specification": "Conferir tipo de correia (Poly-V × trapezoidal) na unidade",
+            "position": "Extremidade do eixo da bomba",
+            "oemNumbers": ["026 121 031 D"],
+            "sources": ["catalogo-pecas-gol-saveiro-2008"],
+            "status": "reviewed",
+            "note": "Catálogo 2008 descreve 026 121 031 D como polia trapezoidal para 505/529; confirmar o tipo de correia instalado no veículo (Poly-V no AP-1600 de acessórios)."
+          },
+          {
+            "id": "item.cooling.water-pump.pulley.hub",
+            "name": "Cubo da bomba d'água",
+            "quantity": 1,
+            "specification": "Cubo de fixação da polia",
+            "position": "Eixo da bomba",
+            "oemNumbers": ["068 121 033 3"],
+            "sources": ["catalogo-pecas-gol-saveiro-2008"],
+            "status": "reviewed",
+            "note": "Catálogo 2008, grupo 121-10, aplicação 505/529."
+          },
+          {
+            "id": "item.cooling.water-pump.pulley.bolt",
+            "name": "Parafuso cilíndrico com cabeça sextavada interna M8×12",
+            "quantity": 3,
+            "specification": "M8×12",
+            "position": "Fixação da polia/cubo",
+            "torque": "20 Nm",
+            "oemNumbers": ["N 014 706 7"],
+            "sources": ["catalogo-pecas-gol-saveiro-2008", "vipracing-torque-ap"],
+            "status": "reviewed",
+            "note": "Catálogo 2008 lista uso 03 no grupo 121-10; torque de 20 Nm é a referência da polia da bomba na tabela AP — confirmar a fixação na unidade."
+          },
+          {
+            "id": "item.cooling.water-pump.pulley.washer",
+            "name": "Arruela mola 6",
+            "quantity": 3,
+            "specification": "B6",
+            "position": "Fixação da polia",
+            "oemNumbers": ["N 012 226 5"],
+            "sources": ["catalogo-pecas-gol-saveiro-2008"],
+            "status": "reviewed",
+            "note": "Conferir quantidade de arruelas nas fixações da polia na unidade."
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "part.cooling.radiator-cap",
+    "systemId": "cooling",
+    "assemblyId": "asm.cooling.radiator",
+    "kind": "other",
+    "name": "Tampa do radiador",
+    "slug": "tampa-do-radiador",
+    "aliases": ["tampa pressurizada do radiador", "tampa de pressão", "radiator cap"],
+    "function": "Veda o bocal do radiador (ou do reservatório pressurizado) e mantém o sistema sob pressão para elevar o ponto de ebulição do líquido de arrefecimento.",
+    "beginner": {
+      "description": "É a tampa que fecha o bocal do radiador ou do reservatório pressurizado. Ela mantém o sistema sob pressão para a água ferver mais tarde e protege contra vazamento.",
+      "analogy": "Como a tampa de uma panela de pressão: mantém o vapor dentro enquanto o motor trabalha e não deve ser aberta quente."
+    },
+    "location": "Bocal superior do radiador; em algumas versões a tampa pressurizada fica no reservatório de expansão — confirmar na unidade.",
+    "material": "Metal/plástico com mola e vedação de borracha",
+    "oemNumbers": [],
+    "serviceNotes": [
+      "O catálogo 2008 consultado não lista a tampa do radiador separadamente para a 505 base; a tampa do reservatório de expansão aparece como 377 121 321 A (121-45) e pode ser o componente pressurizado — confirmar na unidade.",
+      "Referência de pressão da válvula do sistema: 1,20–1,35 kgf/cm² (manual AP 1800 p. 103; ficha do termostato); conferir a marcação/valor da tampa instalada.",
+      "Nunca abra a tampa com o motor quente: o sistema trabalha pressurizado e o vapor causa queimaduras."
+    ],
+    "tools": ["pano limpo", "luvas"],
+    "warnings": [
+      "Motor quente mantém vapor e líquido pressurizados; abrir a tampa causa queimaduras.",
+      "Não troque por tampa de pressão diferente sem confirmar a especificação da unidade."
+    ],
+    "difficulty": 1,
+    "sources": [
+      "manual-ap1800-vw-ford",
+      "catalogo-pecas-gol-saveiro-2008",
+      "manual-reparacion-gol-g2"
+    ],
+    "review": {
+      "status": "reviewed",
+      "notes": "Conferido contra manual AP 1800 e catálogo 2008 em 19/12/2026; marca/pressão da tampa instalada a confirmar na unidade."
+    },
+    "confidence": "medium",
+    "tags": ["arrefecimento", "tampa", "pressão", "inspeção"],
+    "technicalFacts": [
+      {
+        "id": "fact.cooling.radiator-cap.pressure",
+        "label": "Pressão de referência do sistema",
+        "value": "1,20–1,35",
+        "unit": "kgf/cm²",
+        "note": "Valor do manual AP 1800 para a válvula de pressão do sistema; confirmar a marcação da tampa instalada na unidade.",
+        "sources": ["manual-ap1800-vw-ford"],
+        "confidence": "low",
+        "status": "to-confirm"
+      },
+      {
+        "id": "fact.cooling.radiator-cap.oem",
+        "label": "OEM da tampa",
+        "value": "Não listado separadamente no catálogo 2008; confirmar na unidade",
+        "note": "A tampa do reservatório de expansão listada para a 505 base é 377 121 321 A; conferir se é a mesma peça pressurizada no carro.",
+        "sources": ["catalogo-pecas-gol-saveiro-2008"],
+        "confidence": "low",
+        "status": "to-confirm"
+      }
+    ],
+    "media": [
+      {
+        "id": "media.cooling.radiator-cap",
+        "type": "diagram",
+        "url": "/part-illustrations/part.cooling.radiator-cap.svg",
+        "alt": "Ilustração esquemática de Tampa do radiador",
+        "credit": "Ilustração própria Motor Aberto",
+        "license": "CC BY-SA 4.0"
+      }
+    ]
+  },
+  {
+    "id": "part.cooling.fan-switch",
+    "systemId": "cooling",
+    "assemblyId": "asm.cooling.radiator",
+    "kind": "sensor",
+    "name": "Interruptor térmico da ventoinha (cebolinha)",
+    "slug": "interruptor-termico-da-ventoinha",
+    "aliases": [
+      "cebolinha",
+      "interruptor térmico",
+      "sensor de temperatura da ventoinha",
+      "fan switch"
+    ],
+    "function": "Fecha o circuito elétrico do eletroventilador quando o líquido atinge a temperatura de acionamento e desliga quando esfria.",
+    "beginner": {
+      "description": "É a 'cebolinha' que sente a temperatura da água e liga o eletroventilador quando o motor esquenta. Quando a água esfria, ela desliga a ventoinha.",
+      "analogy": "Como um interruptor de luz acionado pelo calor: quando a água chega a certa temperatura, o contato fecha e liga o ventilador."
+    },
+    "location": "Rosqueado no radiador ou na carcaça do termostato, conforme a versão — confirmar na unidade.",
+    "material": "Latão/bronze com contato bimetal e vedação",
+    "oemNumbers": ["547 959 481"],
+    "serviceNotes": [
+      "Catálogo 2008 (121-45): interruptor térmico 547 959 481 para Gol 2 portas (30.05.94–31.05.02); a variante 547 959 481 A aparece para séries posteriores — conferir a aplicação na unidade.",
+      "Anel de vedação citado no catálogo 2008: 377 121 980 (A22×29).",
+      "Referência de acionamento em versões AP-600: liga entre 90–95 °C e desliga entre 93–97 °C (ficha técnica AP-600); confirmar a calibração do interruptor instalado no Gol."
+    ],
+    "tools": ["chave de boca", "multímetro", "termômetro infravermelho ou bancada de teste"],
+    "warnings": [
+      "O eletroventilador pode acionar sozinho com o motor quente; mantenha mãos e ferramentas afastadas.",
+      "Não teste o interruptor com o sistema quente e pressurizado."
+    ],
+    "difficulty": 2,
+    "sources": [
+      "catalogo-pecas-gol-saveiro-2008",
+      "ficha-hpdopassat-ap600",
+      "manual-reparacion-gol-g2"
+    ],
+    "review": {
+      "status": "reviewed",
+      "notes": "Conferido contra catálogo 2008 e ficha AP-600 em 19/12/2026; rosca, anel e temperatura do interruptor instalado a confirmar na unidade."
+    },
+    "confidence": "medium",
+    "tags": ["arrefecimento", "ventoinha", "interruptor", "elétrica"],
+    "technicalFacts": [
+      {
+        "id": "fact.cooling.fan-switch.temp",
+        "label": "Temperatura de acionamento (referência AP-600)",
+        "value": "90–95 (liga) / 93–97 (desliga)",
+        "unit": "°C",
+        "note": "Referência de versões AP-600; confirmar a calibração do interruptor instalado na unidade.",
+        "sources": ["ficha-hpdopassat-ap600"],
+        "confidence": "low",
+        "status": "to-confirm"
+      },
+      {
+        "id": "fact.cooling.fan-switch.oem",
+        "label": "OEM e anel de vedação",
+        "value": "547 959 481 · anel 377 121 980 (A22×29)",
+        "note": "Catálogo 2008 lista 547 959 481 e a variante 547 959 481 A para outras séries; confirmar na unidade.",
+        "sources": ["catalogo-pecas-gol-saveiro-2008"],
+        "confidence": "medium",
+        "status": "reviewed"
+      },
+      {
+        "id": "fact.cooling.fan-switch.torque",
+        "label": "Torque de instalação",
+        "value": "Não listado no manual AP 1800; confirmar na unidade",
+        "sources": [],
+        "confidence": "low",
+        "status": "to-confirm"
+      }
+    ],
+    "media": [
+      {
+        "id": "media.cooling.fan-switch",
+        "type": "diagram",
+        "url": "/part-illustrations/part.cooling.fan-switch.svg",
+        "alt": "Ilustração esquemática de Interruptor térmico da ventoinha",
+        "credit": "Ilustração própria Motor Aberto",
+        "license": "CC BY-SA 4.0"
+      }
+    ]
+  },
+  {
+    "id": "part.cooling.coolant-temp-sensor",
+    "systemId": "cooling",
+    "assemblyId": "asm.cooling.circuit",
+    "kind": "sensor",
+    "name": "Sensor de temperatura do líquido de arrefecimento",
+    "slug": "sensor-de-temperatura-do-liquido-de-arrefecimento",
+    "aliases": ["sensor de temperatura da água", "sensor ECT", "coolant temperature sensor"],
+    "function": "Mede a temperatura do líquido de arrefecimento e envia o sinal para o painel e para a central de injeção.",
+    "beginner": {
+      "description": "É um sensor que mede o quão quente está a água que circula pelo motor. O painel usa essa informação para mostrar a temperatura e a central usa para ajustar a injeção.",
+      "analogy": "Como um termômetro que fala com o painel e com o cérebro do motor: mede a temperatura e manda o recado."
+    },
+    "location": "Rosqueado na flange de saída de água do cabeçote, junto ao termostato.",
+    "material": "Latão/níquel com elemento sensor",
+    "oemNumbers": ["027 919 501 1", "026 906 161 4"],
+    "serviceNotes": [
+      "Catálogo 2008 (103-50): 027 919 501 1 (sensor de temperatura) para Gol 2 portas 505/529; 026 906 161 4 aparece na mesma aplicação como sensor de impulsos do tacômetro/ECT — conferir na unidade qual sensor está instalado e a pinagem.",
+      "Flanges de saída de água associadas no catálogo 2008: 026 121 133 9 e 026 121 145 1; anel de vedação de referência da flange 028 206 1 (37,5×3,15) — conferir aplicação.",
+      "Não confundir com o interruptor térmico da ventoinha: são peças com funções diferentes."
+    ],
+    "tools": ["chave de boca", "multímetro"],
+    "warnings": [
+      "Não remova com o motor quente e o sistema pressurizado.",
+      "Não force o conector antigo: solte a trava antes de puxar."
+    ],
+    "difficulty": 2,
+    "sources": [
+      "catalogo-pecas-gol-saveiro-2008",
+      "manual-reparacion-gol-g2",
+      "manual-haynes-golf-jetta-mk2"
+    ],
+    "review": {
+      "status": "reviewed",
+      "notes": "Conferido contra catálogo 2008 e manuais em 19/12/2026; sensor instalado, pinagem e valores elétricos a confirmar na unidade."
+    },
+    "confidence": "medium",
+    "tags": ["arrefecimento", "sensor", "temperatura", "elétrica"],
+    "technicalFacts": [
+      {
+        "id": "fact.cooling.coolant-temp-sensor.oem",
+        "label": "OEMs possíveis na 505 base",
+        "value": "027 919 501 1 (painel) · 026 906 161 4 (ECT/central — conferir)",
+        "note": "O catálogo 2008 lista os dois na mesma família de aplicação; confirmar o sensor instalado e a pinagem na unidade.",
+        "sources": ["catalogo-pecas-gol-saveiro-2008"],
+        "confidence": "low",
+        "status": "to-confirm"
+      },
+      {
+        "id": "fact.cooling.coolant-temp-sensor.ohms",
+        "label": "Resistência elétrica de referência",
+        "value": "Não listada nos manuais consultados; medir na unidade",
+        "sources": [],
+        "confidence": "low",
+        "status": "to-confirm"
+      },
+      {
+        "id": "fact.cooling.coolant-temp-sensor.torque",
+        "label": "Torque de instalação",
+        "value": "Não listado no manual AP 1800; confirmar na unidade",
+        "sources": [],
+        "confidence": "low",
+        "status": "to-confirm"
+      }
+    ],
+    "media": [
+      {
+        "id": "media.cooling.coolant-temp-sensor",
+        "type": "diagram",
+        "url": "/part-illustrations/part.cooling.coolant-temp-sensor.svg",
+        "alt": "Ilustração esquemática de Sensor de temperatura do líquido de arrefecimento",
         "credit": "Ilustração própria Motor Aberto",
         "license": "CC BY-SA 4.0"
       }

@@ -10,18 +10,18 @@ test.describe("diagnóstico rápido", () => {
       .catch(() => {});
     await page.getByRole("tab", { name: "Diagnóstico" }).click();
 
-    await expect(page.getByTestId("diagnostic-card")).toHaveCount(19);
+    await expect(page.getByTestId("diagnostic-card")).toHaveCount(21);
     const detail = page.getByTestId("diagnostic-detail");
     await expect(detail.getByRole("heading", { name: "Motor superaquece" })).toBeVisible();
-    await expect(detail.getByTestId("diagnostic-check")).toHaveCount(5);
+    await expect(detail.getByTestId("diagnostic-check")).toHaveCount(7);
     await expect(detail).toContainText("40% aditivo VW N-052.774-A060");
     await expect(detail).toContainText("Conclusão");
     const progress = page.getByTestId("diagnostic-progress");
-    await expect(progress).toContainText("0/5 verificações concluídas");
+    await expect(progress).toContainText("0/7 verificações concluídas");
     await detail.locator('.diagnostic-check input[type="checkbox"]').first().check();
-    await expect(progress).toContainText("1/5 verificações concluídas");
+    await expect(progress).toContainText("1/7 verificações concluídas");
     await progress.getByRole("button", { name: "Limpar verificações" }).click();
-    await expect(progress).toContainText("0/5 verificações concluídas");
+    await expect(progress).toContainText("0/7 verificações concluídas");
 
     await page
       .locator(
@@ -56,6 +56,7 @@ test.describe("diagnóstico rápido", () => {
     await page
       .getByTestId("diagnostic-detail")
       .getByRole("button", { name: "Reservatório de expansão" })
+      .first()
       .click();
     await expect(detail.getByRole("heading", { name: "Reservatório de expansão" })).toBeVisible();
     await detail.getByRole("tab", { name: "No carro" }).click();

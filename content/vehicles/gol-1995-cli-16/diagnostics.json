@@ -62,9 +62,35 @@
         "ifFailed": "Inspecione ou troque a bomba d'água (parafusos de fixação: 20 Nm na referência AP 1800).",
         "partIds": ["part.engine.water-pump"],
         "tools": ["chave 10 mm", "alicate"]
+      },
+      {
+        "id": "diag.cooling.overheat.check-6",
+        "order": 6,
+        "title": "Tampa do radiador e pressurização",
+        "test": "Com o motor frio, inspecione a tampa do radiador/reservatório: vedação, mola e marcação de pressão. A referência do sistema no manual AP 1800 é 1,20–1,35 kgf/cm²; confirme a tampa instalada.",
+        "expected": "Tampa íntegra, com vedação flexível e pressão compatível com a especificação da unidade.",
+        "ifFailed": "Substitua a tampa por uma equivalente à especificação da unidade; nunca use tampa sem pressão correta.",
+        "partIds": [
+          "part.cooling.radiator-cap",
+          "part.cooling.coolant-reservoir",
+          "part.cooling.radiator"
+        ],
+        "tools": ["pano limpo"],
+        "warning": "Não abra a tampa com o motor quente; vapor pressurizado causa queimaduras."
+      },
+      {
+        "id": "diag.cooling.overheat.check-7",
+        "order": 7,
+        "title": "Interruptor térmico e resistência do eletroventilador",
+        "test": "Confira o conector do interruptor térmico, o anel de vedação e, se a unidade tiver resistor, o conector e a resistência do eletroventilador. Referência AP-600: liga 90–95 °C / desliga 93–97 °C.",
+        "expected": "Interruptor e chicote íntegros; ventoinha aciona na faixa esperada e desliga depois.",
+        "ifFailed": "Siga o diagnóstico da ventoinha e teste interruptor, resistência e motor antes de trocar o radiador.",
+        "partIds": ["part.cooling.fan-switch", "part.cooling.radiator-fan"],
+        "tools": ["multímetro", "termômetro infravermelho ou bancada de teste"],
+        "warning": "O eletroventilador pode acionar sozinho com o motor quente; mantenha mãos e ferramentas afastadas."
       }
     ],
-    "conclusion": "Se nível, mistura, termostato, ventoinha e bomba estiverem corretos e a temperatura continuar subindo, desligue o motor e procure oficina antes de danificar o cabeçote.",
+    "conclusion": "Se nível, mistura, tampa, termostato, ventoinha/interruptor e bomba estiverem corretos e a temperatura continuar subindo, desligue o motor e procure oficina antes de danificar o cabeçote.",
     "sources": [
       "manual-ap1800-vw-ford",
       "manual-reparacion-gol-g2",
@@ -1268,6 +1294,150 @@
     "review": {
       "status": "reviewed",
       "notes": "Árvore conferida contra dados técnicos consolidados em 18/12/2026; conferência física pendente."
+    }
+  },
+  {
+    "id": "diag.cooling.fan-fault",
+    "vehicleId": "gol-1995-cli-16",
+    "systemId": "cooling",
+    "title": "Ventoinha não liga ou liga sempre",
+    "slug": "ventoinha-nao-liga-ou-liga-sempre",
+    "symptom": "O eletroventilador não aciona com o motor quente, ou fica ligado direto mesmo com o motor frio.",
+    "summary": "Separe o circuito elétrico do comando térmico: primeiro alimentação/fusível, depois interruptor térmico e motor/resistência.",
+    "urgency": "medium",
+    "order": 20,
+    "checks": [
+      {
+        "id": "diag.cooling.fan-fault.check-1",
+        "order": 1,
+        "title": "Fusível, relé e chicote",
+        "test": "Confira o fusível do circuito de ventilação, o relé (se aplicável) e o estado do conector/chicote do eletroventilador, com o motor frio e desligado.",
+        "expected": "Fusível íntegro, terminais limpos e conector travado, sem fios partidos ou derretidos.",
+        "ifFailed": "Troque o fusível somente após localizar a causa; repare terminais oxidados ou fios rompidos.",
+        "partIds": ["part.cooling.radiator-fan"],
+        "tools": ["multímetro"],
+        "warning": "Desligue a bateria antes de mexer no chicote e nunca use fusível de amperagem maior."
+      },
+      {
+        "id": "diag.cooling.fan-fault.check-2",
+        "order": 2,
+        "title": "Motor da ventoinha",
+        "test": "Com o motor desligado, gire a hélice para verificar travamento/folga e teste o motor com alimentação de 12 V no conector, respeitando a polaridade.",
+        "expected": "Hélice gira livre, sem ruído anormal, e o motor funciona quando alimentado.",
+        "ifFailed": "Se o motor não girar ou estiver travado, substitua o conjunto/eletroventilador ou o motor conforme a versão.",
+        "partIds": ["part.cooling.radiator-fan"],
+        "tools": ["multímetro"],
+        "warning": "Mantenha as mãos longe das hélices ao aplicar alimentação."
+      },
+      {
+        "id": "diag.cooling.fan-fault.check-3",
+        "order": 3,
+        "title": "Interruptor térmico (cebolinha)",
+        "test": "Com o sistema frio, desconecte o conector do interruptor térmico e teste a continuidade conforme a temperatura (referência AP-600: liga 90–95 °C / desliga 93–97 °C; confirmar a unidade). Verifique o anel 377 121 980.",
+        "expected": "Contato fecha na faixa de acionamento e abre ao esfriar, sem vazamento no anel.",
+        "ifFailed": "Substitua o interruptor e o anel de vedação por equivalentes à especificação da unidade.",
+        "partIds": ["part.cooling.fan-switch", "part.cooling.radiator"],
+        "tools": ["multímetro", "termômetro infravermelho ou bancada de teste", "chave de boca"],
+        "warning": "Não remova o interruptor com o sistema quente e pressurizado."
+      },
+      {
+        "id": "diag.cooling.fan-fault.check-4",
+        "order": 4,
+        "title": "Resistência do eletroventilador (se equipada)",
+        "test": "Se a unidade usar resistor no chicote do eletroventilador, confira o conector e a resistência com o multímetro; se usar apenas relé, confirme o acionamento pelo relé.",
+        "expected": "Resistor e conector íntegros ou relé acionando corretamente; sem sinais de superaquecimento.",
+        "ifFailed": "Troque o resistor/conector ou o relé conforme o defeito; confirme na unidade se a peça existe.",
+        "partIds": ["part.cooling.radiator-fan"],
+        "tools": ["multímetro"],
+        "warning": "Desligue o motor e aguarde o circuito esfriar antes de medir."
+      }
+    ],
+    "conclusion": "Se fusível, motor, interruptor e resistência/relé estiverem corretos e a ventoinha ainda falhar, revise o chicote e a caixa de fusíveis antes de trocar peças por tentativa.",
+    "sources": [
+      "catalogo-pecas-gol-saveiro-2008",
+      "ficha-hpdopassat-ap600",
+      "manual-reparacion-gol-g2"
+    ],
+    "review": {
+      "status": "reviewed",
+      "notes": "Árvore conferida contra catálogo e ficha AP-600 em 19/12/2026; existência de resistor e temperaturas do interruptor instalado a confirmar na unidade."
+    }
+  },
+  {
+    "id": "diag.cooling.coolant-loss",
+    "vehicleId": "gol-1995-cli-16",
+    "systemId": "cooling",
+    "title": "Consumo de água ou bolhas no reservatório",
+    "slug": "consumo-de-agua-ou-bolhas-no-reservatorio",
+    "symptom": "O nível do reservatório cai com frequência, aparece umidade/crosta no circuito ou borbulham gases no reservatório com o motor funcionando.",
+    "summary": "Procure primeiro vazamento externo; bolhas persistentes ou óleo emulsificado apontam para passagem de compressão/junta do cabeçote.",
+    "urgency": "high",
+    "order": 21,
+    "checks": [
+      {
+        "id": "diag.cooling.coolant-loss.check-1",
+        "order": 1,
+        "title": "Vazamento externo no radiador, mangueiras e reservatório",
+        "test": "Com o motor frio, inspecione radiador, mangueiras, abraçadeiras, reservatório, tampa e a região do termostato/bomba em busca de umidade, crostas ou poças.",
+        "expected": "Componentes secos, abraçadeiras firmes e reservatório sem trincas.",
+        "ifFailed": "Substitua a peça vazante (mangueira, abraçadeira, tampa, reservatório ou radiador) e complete com a mistura 40/60.",
+        "partIds": [
+          "part.cooling.radiator",
+          "part.cooling.radiator-hoses",
+          "part.cooling.coolant-reservoir",
+          "part.cooling.radiator-cap",
+          "part.cooling.fan-switch",
+          "part.engine.water-pump"
+        ],
+        "tools": ["pano limpo"]
+      },
+      {
+        "id": "diag.cooling.coolant-loss.check-2",
+        "order": 2,
+        "title": "Tampa e pressurização do sistema",
+        "test": "Confira a tampa do radiador/reservatório (mola, vedação e pressão) e a vedação do bocal. Referência do sistema: 1,20–1,35 kgf/cm²; confirmar a tampa instalada.",
+        "expected": "Tampa e sede em bom estado, sem vazamento com o sistema em temperatura de trabalho.",
+        "ifFailed": "Troque a tampa por equivalente à especificação da unidade e teste novamente.",
+        "partIds": ["part.cooling.radiator-cap", "part.cooling.radiator"],
+        "tools": ["pano limpo"],
+        "warning": "Não abra o sistema quente e pressurizado."
+      },
+      {
+        "id": "diag.cooling.coolant-loss.check-3",
+        "order": 3,
+        "title": "Bolhas contínuas no reservatório",
+        "test": "Com o motor em marcha lenta, observe se saem bolhas contínuas do reservatório ou mangueira de retorno após a sangria inicial.",
+        "expected": "Após a sangria, o fluxo é suave e sem bolhas contínuas.",
+        "ifFailed": "Se houver bolhas contínuas com nível estável, faça teste de gases/compressão em oficina antes de rodar; pode haver passagem de compressão para o circuito.",
+        "partIds": [
+          "part.cooling.coolant-reservoir",
+          "part.cooling.radiator-cap",
+          "part.cooling.thermostat"
+        ],
+        "tools": ["pano limpo"],
+        "warning": "Não abra a tampa com o motor quente; mantenha o rosto afastado."
+      },
+      {
+        "id": "diag.cooling.coolant-loss.check-4",
+        "order": 4,
+        "title": "Óleo emulsificado ou fumaça branca",
+        "test": "Confira o nível/aspecto do óleo (aspecto leitoso) e a fumaça branca no escape; verifique também o óleo na tampa de válvulas e a cor do líquido no reservatório.",
+        "expected": "Óleo sem emulsão e líquido de arrefecimento limpo, sem filme de óleo.",
+        "ifFailed": "Pare o motor e procure oficina para teste de junta do cabeçote/coluna; não continue completando água sem investigar.",
+        "partIds": ["part.cooling.thermostat", "part.cooling.coolant-reservoir"],
+        "tools": [],
+        "warning": "Superaquecimento e vazamento interno podem danificar o cabeçote; pare o motor se o indicador subir."
+      }
+    ],
+    "conclusion": "Vazamento externo simples resolve com tampa, mangueira, abraçadeira, reservatório ou radiador. Bolhas persistentes, emulsão ou fumaça indicam investigação de junta/cabeçote em oficina.",
+    "sources": [
+      "manual-ap1800-vw-ford",
+      "manual-reparacion-gol-g2",
+      "manual-haynes-golf-jetta-mk2"
+    ],
+    "review": {
+      "status": "reviewed",
+      "notes": "Árvore conferida contra manuais e dados técnicos em 19/12/2026; conferência física e teste de gases na unidade pendentes."
     }
   }
 ]

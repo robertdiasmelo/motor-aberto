@@ -14,7 +14,7 @@
 | Sistema                              | Peças hoje | Grupos | Páginas | Entradas extraídas | Citações 505 |
 | ------------------------------------ | ---------- | ------ | ------- | ------------------ | ------------ |
 | Motor AP-1600                        | 18         | 57     | 384     | 1.000              | 108          |
-| Arrefecimento                        | 6          | 13     | 84      | 260                | 17           |
+| Arrefecimento                        | 9          | 13     | 84      | 260                | 17           |
 | Ignição e injeção CFI                | 8          | 11     | 80      | 195                | 52           |
 | Alimentação e escape                 | 6          | 15     | 121     | 403                | 52           |
 | Transmissão e embreagem              | 6          | 15     | 164     | 361                | 33           |

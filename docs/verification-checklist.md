@@ -15,7 +15,7 @@
 
 **Revisor:** (nome/registro) **Data:** dd/mm/aaaa **Evidências:** (links/arquivos)
 
-## 2. Peças (103 do catálogo)
+## 2. Peças (106 do catálogo)
 
 | #   | Peça (`partId`) — sistema — OEM                                                                                                                           | OEM | Local | Função | Evidência | Revisor / data |
 | --- | --------------------------------------------------------------------------------------------------------------------------------------------------------- | --- | ----- | ------ | --------- | -------------- |
@@ -122,8 +122,11 @@
 | 101 | Rádio automotivo (`part.comfort.radio`) — Travas, vidros, retrovisores e áudio — OEM ref.: sem OEM consolidado; conferir                                  | [ ] | [ ]   | [ ]    | [ ]       |                |
 | 102 | Alto-falantes (`part.comfort.speakers`) — Travas, vidros, retrovisores e áudio — OEM ref.: sem OEM consolidado; conferir                                  | [ ] | [ ]   | [ ]    | [ ]       |                |
 | 103 | Máquinas de vidro e vidros das portas (`part.comfort.window-regulators`) — Travas, vidros, retrovisores e áudio — OEM ref.: sem OEM consolidado; conferir | [ ] | [ ]   | [ ]    | [ ]       |                |
+| 104 | Tampa do radiador (`part.cooling.radiator-cap`) — Arrefecimento — OEM ref.: não listado separadamente; conferir pressão/marcação na unidade               | [ ] | [ ]   | [ ]    | [ ]       |                |
+| 105 | Interruptor térmico da ventoinha (`part.cooling.fan-switch`) — Arrefecimento — OEM ref.: 547 959 481; anel 377 121 980                                    | [ ] | [ ]   | [ ]    | [ ]       |                |
+| 106 | Sensor de temperatura do líquido (`part.cooling.coolant-temp-sensor`) — Arrefecimento — OEM ref.: 027 919 501 1 / 026 906 161 4 (conferir)                | [ ] | [ ]   | [ ]    | [ ]       |                |
 
-## 3. Procedimentos (19)
+## 3. Procedimentos (22)
 
 ### Trocar a junta da tampa de válvulas (`proc.engine.valve-cover-gasket`)
 
@@ -161,6 +164,29 @@
 - [ ] Sequência reproduzível no carro real (motor frio antes de abrir; nível entre mínimo e máximo).
 - [ ] Mistura 40% aditivo N-052.774-A060 (ou G11) + 60% água conferida.
 - [ ] Inspeção de mangueiras/radiador/termostato coerente com o manual.
+- [ ] Evidência registrada sem placa/VIN/nº do motor. Revisor: (nome/registro) — Data: dd/mm/aaaa
+
+### Trocar o fluido de arrefecimento e fazer a sangria (`proc.cooling.coolant-flush`)
+
+- Passos: 6 · Ferramentas citadas: 6 · Avisos: 3
+- [ ] Sequência reproduzível no carro real (motor frio, drenagem, mistura 40/60 e sangria).
+- [ ] Volume/capacidade ~6,0 L conferido e nível final entre mínimo e máximo com motor frio.
+- [ ] Ventoinha aciona e não há vazamentos após o aquecimento.
+- [ ] Evidência registrada sem placa/VIN/nº do motor. Revisor: (nome/registro) — Data: dd/mm/aaaa
+
+### Trocar o termostato e a vedação (`proc.cooling.thermostat-replace`)
+
+- Passos: 6 · Ferramentas citadas: 5 · Avisos: 3
+- [ ] Sequência reproduzível no carro real (motor frio, drenagem, troca de termostato/anel).
+- [ ] Orientação do termostato 056 121 113 D e anel 026 121 119 conferida na carcaça.
+- [ ] Abertura progressiva e fluxo pela mangueira superior confirmados; torque da carcaça conferido no manual da unidade.
+- [ ] Evidência registrada sem placa/VIN/nº do motor. Revisor: (nome/registro) — Data: dd/mm/aaaa
+
+### Testar eletroventilador, interruptor térmico e sensor de temperatura (`proc.cooling.fan-temp-test`)
+
+- Passos: 6 · Ferramentas citadas: 4 · Avisos: 3
+- [ ] Testes de motor da ventoinha, interruptor (547 959 481) e sensor (027 919 501 1 / 026 906 161 4) reproduzíveis.
+- [ ] Faixa de acionamento 90–95 °C / 93–97 °C (referência AP-600) confirmada na unidade.
 - [ ] Evidência registrada sem placa/VIN/nº do motor. Revisor: (nome/registro) — Data: dd/mm/aaaa
 
 ### Trocar as velas de ignição (`proc.ignition.spark-plugs`)

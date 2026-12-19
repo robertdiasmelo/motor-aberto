@@ -69,4 +69,23 @@ test.describe("ficha em camadas e dados de oficina", () => {
       "true",
     );
   });
+
+  test("novas fichas de Arrefecimento abrem com fatos e fontes", async ({ page }) => {
+    await page.goto("/");
+    for (const [partId, name, expected] of [
+      ["part.cooling.fan-switch", "Interruptor térmico da ventoinha (cebolinha)", "547 959 481"],
+      [
+        "part.cooling.coolant-temp-sensor",
+        "Sensor de temperatura do líquido de arrefecimento",
+        "027 919 501 1",
+      ],
+      ["part.cooling.radiator-cap", "Tampa do radiador", "1,20–1,35"],
+    ] as const) {
+      await page.locator(`[data-testid="part-card"][data-part-id="${partId}"]`).click();
+      const detail = page.getByRole("complementary", { name: `Detalhes de ${name}` });
+      await expect(detail).toBeVisible();
+      await detail.getByRole("tab", { name: "Oficina" }).click();
+      await expect(detail.getByTestId("part-technical-details")).toContainText(expected);
+    }
+  });
 });

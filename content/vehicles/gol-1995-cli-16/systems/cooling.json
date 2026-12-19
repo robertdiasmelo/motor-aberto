@@ -66,6 +66,24 @@
       "assemblyId": "asm.cooling.circuit",
       "partId": "part.engine.water-pump",
       "quantity": 1
+    },
+    {
+      "id": "occ.cooling.radiator-cap",
+      "assemblyId": "asm.cooling.radiator",
+      "partId": "part.cooling.radiator-cap",
+      "quantity": 1
+    },
+    {
+      "id": "occ.cooling.fan-switch",
+      "assemblyId": "asm.cooling.radiator",
+      "partId": "part.cooling.fan-switch",
+      "quantity": 1
+    },
+    {
+      "id": "occ.cooling.coolant-temp-sensor",
+      "assemblyId": "asm.cooling.circuit",
+      "partId": "part.cooling.coolant-temp-sensor",
+      "quantity": 1
     }
   ],
   "relations": [
@@ -96,6 +114,34 @@
       "from": "occ.cooling.coolant-reservoir",
       "to": ["occ.cooling.radiator-hoses"],
       "description": "O reservatório se comunica com o circuito para compensar a dilatação do líquido."
+    },
+    {
+      "id": "rel.cooling.cap.mates",
+      "type": "matesWith",
+      "from": "occ.cooling.radiator-cap",
+      "to": ["occ.cooling.radiator"],
+      "description": "A tampa fecha o bocal do radiador e mantém o sistema pressurizado."
+    },
+    {
+      "id": "rel.cooling.fan-switch.mates",
+      "type": "matesWith",
+      "from": "occ.cooling.fan-switch",
+      "to": ["occ.cooling.radiator", "occ.cooling.thermostat"],
+      "description": "O interruptor térmico fica em contato com o líquido no radiador/carcaça do termostato, conforme a versão."
+    },
+    {
+      "id": "rel.cooling.fan-switch.connects-fan",
+      "type": "connectsElectrical",
+      "from": "occ.cooling.fan-switch",
+      "to": ["occ.cooling.radiator-fan"],
+      "description": "O interruptor térmico fecha o circuito que aciona o eletroventilador."
+    },
+    {
+      "id": "rel.cooling.temp-sensor.mates",
+      "type": "matesWith",
+      "from": "occ.cooling.coolant-temp-sensor",
+      "to": ["occ.cooling.thermostat"],
+      "description": "O sensor de temperatura fica na flange de saída de água do cabeçote, junto ao termostato."
     }
   ],
   "fluidSpecs": [

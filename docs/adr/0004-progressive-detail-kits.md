@@ -54,4 +54,4 @@ Acima das camadas fica o seletor de densidade **Essencial / Oficina**, persistid
 
 ## Status
 
-Aceito. Implementado no piloto de Arrefecimento (fatos, kit de fixação do radiador, kit de abraçadeiras das mangueiras e insumo do sistema).
+Aceito e implementado. O piloto de Arrefecimento fechou o Nível 1 com 3 fichas novas, 7 kits, fatos técnicos, insumo do sistema, procedimentos e diagnósticos; o mapa de domínio por sistema (explorado/entendido/praticado + “continuar de onde parei”) usa progresso local. As 3 peças novas têm SVG próprio e reaproveitam nós 3D já existentes no `underbody.glb` (conjuntos do radiador/termostato), sem novo GLB — o total de 7 arquivos/4,59 MB permaneceu dentro do teto de 5,00 MB.

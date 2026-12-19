@@ -54,7 +54,9 @@
 - [x] Elétrica + Iluminação + Painel + HVAC + Limpadores: 19 peças migradas.
 - [x] Cabine + Conforto + Carroceria: 14 peças migradas (103/103 com malha detalhada; 0 procedurais).
 - [x] Mapa de cobertura do catálogo G2, níveis 1/2/3 e plano de continuidade em 8 lotes ([coverage-gol-g2.md](coverage-gol-g2.md), [plan-cobertura-gol-g2.md](plan-cobertura-gol-g2.md), `pnpm content:coverage`).
-- [ ] Executar os lotes de expansão do plano — próximo: fundação do detalhe progressivo (fatos + kits) e Lote 0 (Arrefecimento 100% Nível 1).
+- [x] Fundação do detalhe progressivo (ADR 0004): fatos técnicos, kits de micro-peças, insumos, ficha em camadas, densidade Essencial/Oficina, busca agrupada e mapa de domínio por sistema.
+- [x] Lote 0 — Arrefecimento Nível 1 completo (3 fichas novas, 7 kits, dados/OEMs, 3 SVGs, 3D reaproveitado, 3 procedimentos e 2 diagnósticos novos); item Nível 2 (válvula reguladora) condicionado à conferência na unidade.
+- [ ] Executar o Lote 1 — Motor AP-1600 e lubrificação: lacunas Nível 1 (filtro de ar, retentores, anéis, polia), kits de fixação e tabela de torques/folgas por peça.
 - [x] Explicação em português simples + analogia em todas as peças; dados técnicos dos manuais recolhidos em “Detalhes técnicos e do manual”.
 - [x] Trilha guiada em 10 etapas com dificuldade progressiva, atividades integradas ao catálogo/3D/procedimentos/diagnósticos/quiz e progresso local.
 - [x] Testes de schema, conteúdo, unidade e E2E (trilha, ficha amigável, axe e snapshots visuais).

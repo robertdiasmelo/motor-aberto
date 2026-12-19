@@ -61,9 +61,12 @@ export type VehicleViewerProfile = {
 const GOL_PART_SYSTEM_FOCUS_BY_ID: ReadonlyMap<string, string> = new Map([
   ["part.cooling.coolant-reservoir", "cooling"],
   ["part.cooling.radiator", "cooling"],
+  ["part.cooling.radiator-cap", "cooling"],
   ["part.cooling.radiator-fan", "cooling"],
   ["part.cooling.radiator-hoses", "cooling"],
   ["part.cooling.thermostat", "cooling"],
+  ["part.cooling.fan-switch", "cooling"],
+  ["part.cooling.coolant-temp-sensor", "cooling"],
   ["part.lubrication.oil-pressure-switch", "lubrication"],
   ["part.fuel-exhaust.canister", "fuel"],
   ["part.fuel-exhaust.fuel-filter", "fuel"],

@@ -5,11 +5,11 @@
 
 ## 1. Resumo executivo
 
-- **Base atual:** 103 peças em 17 sistemas, 68 montagens, 103 ocorrências e 93 relações mecânicas.
-- **Didática e mídia:** 103/103 peças com explicação simples, 103/103 com analogia e 103/103 com ilustração SVG própria. A prévia 3D detalhada cobre 103/103 peças e não depende mais de modelos procedurais (validado por `scenePartModels.test.ts`).
-- **Prática:** 19 procedimentos (99 etapas, 10 com torque estruturado), 19 diagnósticos (79 verificações) e 10 etapas na trilha guiada. Todos os sistemas têm ao menos 1 procedimento e 1 diagnóstico.
-- **Oficina (dados duros):** 41/103 peças com OEM (61 referências ao todo, ~1,5 por peça com OEM); 56/103 com material; 103/103 com notas de serviço; 84/103 com ferramentas. **É aqui que está a maior lacuna.**
-- **Lacunas mapeadas:** 146 itens — 131 de Nível 1 (53 novas fichas + 78 kits de fixação/vedação/acabamento) e 15 de Nível 2 (internos/oficina). Se todo o Nível 1 for concluído, o catálogo passa de 103 para ~156 fichas de peça, com mais de uma centena de micro-peças dentro de kits — sem transformar cada parafuso em card.
+- **Base atual:** 106 peças em 17 sistemas, 68 montagens, 106 ocorrências e 97 relações mecânicas.
+- **Didática e mídia:** 106/106 peças com explicação simples, 106/106 com analogia e 106/106 com ilustração SVG própria. A prévia 3D detalhada cobre 103/103 peças e não depende mais de modelos procedurais (validado por `scenePartModels.test.ts`).
+- **Prática:** 22 procedimentos (117 etapas, 10 com torque estruturado), 21 diagnósticos (89 verificações) e 10 etapas na trilha guiada. Todos os sistemas têm ao menos 1 procedimento e 1 diagnóstico.
+- **Oficina (dados duros):** 47/106 peças com OEM (77 referências ao todo, ~1,6 por peça com OEM); 59/106 com material; 106/106 com notas de serviço; 87/106 com ferramentas. **É aqui que está a maior lacuna.**
+- **Lacunas mapeadas:** 136 itens — 121 de Nível 1 (50 novas fichas + 71 kits de fixação/vedação/acabamento) e 15 de Nível 2 (internos/oficina). Se todo o Nível 1 for concluído, o catálogo passa de 106 para ~156 fichas de peça, com mais de uma centena de micro-peças dentro de kits — sem transformar cada parafuso em card.
 - **Universo do catálogo G2 (Edição 06/2008):** 2.124 páginas, 234 grupos e 4.270 entradas extraídas automaticamente; 393 citam literalmente a aplicação 505 (piso aproximado, ver ressalvas). O catálogo cobre todas as versões Gol/Saveiro 1994–2002; o laboratório foca a 505 base (Gol 2 portas 1.6 AP-1600 CFI, 1995).
 - **Estratégia:** níveis 1/2/3 + apresentação em camadas (Entender → No carro → Oficina) + micro-peças agrupadas em kits. O plano em lotes verticais está em [plan-cobertura-gol-g2.md](plan-cobertura-gol-g2.md).
 
@@ -33,7 +33,7 @@
 | Sistema                                  | Peças   | Mont.  | Ocorr.  | Rel.   | Proc. (torques) | Diag. (checks) | OEM        | Material   | Lacunas N1 (ficha+kit) | Lacunas N2 | Novas fichas N1 |
 | ---------------------------------------- | ------- | ------ | ------- | ------ | --------------- | -------------- | ---------- | ---------- | ---------------------- | ---------- | --------------- |
 | 1. Motor AP-1600                         | 18      | 12     | 18      | 21     | 3 (7)           | 1 (4)          | 18/18      | 17/18      | 9 (5+4)                | 1          | 5               |
-| 2. Arrefecimento                         | 6       | 3      | 6       | 4      | 1 (0)           | 1 (5)          | 2/6        | 6/6        | 10 (3+7)               | 1          | 3               |
+| 2. Arrefecimento                         | 9       | 3      | 9       | 8      | 4 (0)           | 3 (15)         | 8/9        | 9/9        | 0 (0+0)                | 1          | 0               |
 | 3. Ignição e injeção CFI                 | 8       | 3      | 8       | 11     | 1 (1)           | 1 (5)          | 8/8        | 6/8        | 10 (7+3)               | 2          | 7               |
 | 4. Alimentação e escape                  | 6       | 3      | 6       | 6      | 1 (0)           | 1 (4)          | 4/6        | 4/6        | 9 (3+6)                | 1          | 3               |
 | 5. Transmissão e embreagem               | 6       | 5      | 6       | 6      | 1 (0)           | 1 (4)          | 2/6        | 3/6        | 8 (2+6)                | 1          | 2               |
@@ -49,18 +49,18 @@
 | 15. Limpadores e lavador                 | 4       | 3      | 4       | 3      | 1 (0)           | 1 (4)          | 0/4        | 0/4        | 6 (3+3)                | 0          | 3               |
 | 16. Cabine, segurança e acabamento       | 5       | 5      | 5       | 3      | 1 (0)           | 1 (4)          | 0/5        | 0/5        | 8 (4+4)                | 0          | 4               |
 | 17. Travas, vidros, retrovisores e áudio | 5       | 5      | 5       | 4      | 1 (0)           | 1 (4)          | 0/5        | 0/5        | 6 (2+4)                | 3          | 2               |
-| **Total**                                | **103** | **68** | **103** | **93** | **19 (10)**     | **19 (79)**    | **41/103** | **56/103** | **131 (53+78)**        | **15**     | **53**          |
+| **Total**                                | **106** | **68** | **106** | **97** | **22 (10)**     | **21 (89)**    | **47/106** | **59/106** | **121 (50+71)**        | **15**     | **50**          |
 
 ### Dimensões de cobertura
 
 | Dimensão                   | O que mede                                              | Estado atual                                      | Leitura                                                                                                    |
 | -------------------------- | ------------------------------------------------------- | ------------------------------------------------- | ---------------------------------------------------------------------------------------------------------- |
-| **Identidade e navegação** | Peça com ocorrência, sistema, montagem e relações       | 103/103 ocorrências · 93 relações                 | Base sólida; relações ainda concentradas em matesWith/elétricas/fluido — ampliar fixação/vedação com kits. |
+| **Identidade e navegação** | Peça com ocorrência, sistema, montagem e relações       | 106/106 ocorrências · 97 relações                 | Base sólida; relações ainda concentradas em matesWith/elétricas/fluido — ampliar fixação/vedação com kits. |
 | **Didática**               | Explicação simples, analogia, mídia e localização       | 100,0% descrição · 100,0% analogia · 100,0% SVG   | Cobertura total; manter o mesmo padrão em cada peça nova.                                                  |
 | **3D**                     | Prévia 3D detalhada própria por peça                    | 103/103 peças (25 motor + 78 cena)                | Completo, mas o orçamento de GLBs está apertado (ver riscos no plano).                                     |
-| **Oficina**                | OEM, material, medidas, torques, ferramentas, variantes | 39,8% OEM · 54,4% material · 10 etapas com torque | Prioridade máxima: dados estruturados e kits de fixação/vedação.                                           |
-| **Prática**                | Procedimentos, diagnósticos, quiz e trilha              | 19 proc. · 19 diag. · 10 etapas                   | Todo sistema tem ao menos 1 de cada; faltam procedimentos de troca reais e diagnósticos mais profundos.    |
-| **Lacunas mapeadas**       | Itens candidatos com grupo de catálogo                  | 146 itens em 8 lotes                              | Inventário vivo; diminui conforme os lotes são concluídos.                                                 |
+| **Oficina**                | OEM, material, medidas, torques, ferramentas, variantes | 44,3% OEM · 55,7% material · 10 etapas com torque | Prioridade máxima: dados estruturados e kits de fixação/vedação.                                           |
+| **Prática**                | Procedimentos, diagnósticos, quiz e trilha              | 22 proc. · 21 diag. · 10 etapas                   | Todo sistema tem ao menos 1 de cada; faltam procedimentos de troca reais e diagnósticos mais profundos.    |
+| **Lacunas mapeadas**       | Itens candidatos com grupo de catálogo                  | 136 itens em 8 lotes                              | Inventário vivo; diminui conforme os lotes são concluídos.                                                 |
 
 ## 4. Universo do catálogo G2 × escopo do laboratório
 
@@ -74,7 +74,7 @@ O snapshot de **Catálogo de Peças e Acessórios Gol/Saveiro 1994–2002 — Ed
 | Sistema                                                 | Peças hoje | Grupos no catálogo | Páginas | Entradas extraídas | Citações 505 |
 | ------------------------------------------------------- | ---------- | ------------------ | ------- | ------------------ | ------------ |
 | Motor AP-1600                                           | 18         | 57                 | 384     | 1.000              | 108          |
-| Arrefecimento                                           | 6          | 13                 | 84      | 260                | 17           |
+| Arrefecimento                                           | 9          | 13                 | 84      | 260                | 17           |
 | Ignição e injeção CFI                                   | 8          | 11                 | 80      | 195                | 52           |
 | Alimentação e escape                                    | 6          | 15                 | 121     | 403                | 52           |
 | Transmissão e embreagem                                 | 6          | 15                 | 164     | 361                | 33           |
@@ -102,32 +102,21 @@ Os lotes são fatias verticais: cada um fecha um conjunto de sistemas em conteú
 
 **Objetivo:** Fechar o primeiro sistema 100% Nível 1 e validar a fundação de detalhe progressivo (fatos técnicos, kits de fixação/vedação, oficina e prática).
 
-#### 2. Arrefecimento (`cooling`) — 6 peças hoje · +3 fichas N1 + 7 kits N1 · 1 item N2
+#### 2. Arrefecimento (`cooling`) — 9 peças hoje · +0 fichas N1 + 0 kits N1 · 1 item N2
 
 **Meta do sistema:** Sistema de arrefecimento 100% Nível 1: todos os itens de inspeção, troca e vedação com dados de manual e prática.
 
 **Foco de micro-peças e dados:** Abraçadeiras, anéis, tampa do radiador, buchas de suporte, palhetas/tampa/mancal da bomba e conector do eletroventilador.
 
-| Candidato                                         | Forma | Nível | Prioridade | Grupo(s)                     | Por que / observação                                                                         |
-| ------------------------------------------------- | ----- | ----- | ---------- | ---------------------------- | -------------------------------------------------------------------------------------------- |
-| Abraçadeiras e anéis de vedação das mangueiras    | kit   | N1    | P0         | `121-45`, `121-10`           | Abraçadeiras de pressão e anéis; parte do kit de vedação, não vira card por abraçadeira.     |
-| Interruptor térmico da ventoinha (cebolinha)      | ficha | N1    | P0         | `121-45`, `121-61`           | Aciona o eletroventilador; testar com termômetro/multímetro e confirmar rosca/temperatura.   |
-| Sensor de temperatura do líquido de arrefecimento | ficha | N1    | P0         | `121-30`, `103-50`, `133-60` | Leitura no painel e sinal para a central CFI; separar do interruptor térmico da ventoinha.   |
-| Tampa do radiador                                 | ficha | N1    | P0         | `121-45`                     | Vedação do sistema e ponto de inspeção de pressão; confirmar pressão/tipo na unidade.        |
-| Buchas, coxins e fixação do radiador              | kit   | N1    | P1         | `121-45`                     | Buchas inferiores/superiores e suportes; evitam trinca por vibração.                         |
-| Componentes internos e vedação da bomba d'água    | kit   | N1    | P1         | `121-10`                     | Rotor/palhetas (056 121 021), tampa, mancal, anel e parafusos; complementa a ficha da bomba. |
-| Polia/cubo da bomba d'água e fixação              | kit   | N1    | P1         | `121-10`                     | Cubo, polia e parafusos (20 Nm no manual AP); a correia Poly-V fica na ficha de elétrica.    |
-| Resistência e conector do eletroventilador        | kit   | N1    | P1         | `959-50`                     | Resistência (se equipada) e conector; conferir se a unidade usa resistor ou apenas relé.     |
-| Vedação e fixação do reservatório de expansão     | kit   | N1    | P1         | `121-45`                     | Tampa, anel de vedação, suporte e marcas de nível; complementa a ficha do reservatório.      |
-| Defletores e condutores de ar do radiador         | kit   | N1    | P2         | `121-45`                     | Canalização de ar e defletores; confirmar presença na versão 2 portas.                       |
-| Válvula reguladora do circuito de arrefecimento   | ficha | N2    | P2         | `121-30`                     | Existe em variantes; conferir se a 505 base usa e qual função.                               |
+| Candidato                                       | Forma | Nível | Prioridade | Grupo(s) | Por que / observação                                           |
+| ----------------------------------------------- | ----- | ----- | ---------- | -------- | -------------------------------------------------------------- |
+| Válvula reguladora do circuito de arrefecimento | ficha | N2    | P2         | `121-30` | Existe em variantes; conferir se a 505 base usa e qual função. |
 
 **Lacunas de dados e oficina:**
 
-- Capacidade ~6,0 L com aquecedor, mistura 40% aditivo VW N-052.774-A060 (ou G11) + 60% água e termostato 85–89 °C como ficha de insumo/medida do sistema.
-- Torque da bomba d'água (20 Nm), parafusos da polia/cubo, pressão da tampa e temperatura de acionamento da ventoinha, com fonte e pendência explícita.
-- OEMs de radiador, mangueiras, reservatório, ventoinha, interruptor térmico, sensor e abraçadeiras (catálogo 2008/1832, aplicação 505 base).
-- Confirmar na unidade: presença de A/C ou direção hidráulica (muda tampa/bomba e correia) e resistor do eletroventilador.
+- Confirmar na unidade: presença de A/C ou direção hidráulica (muda tampa/bomba e correia), tipo de tampa do radiador, sensor(es) instalados e resistor do eletroventilador.
+- Conferir marca/pressão da tampa do radiador e valores elétricos do sensor de temperatura; não listados nos manuais/catálogo 2008 consultados.
+- Validar OEMs extraídos do catálogo 2008 contra etiqueta/VIN e peças instaladas; conferir variantes de abraçadeiras, defletores e suporte do radiador.
 
 **Prática sugerida:** procedimentos — Trocar o fluido de arrefecimento e fazer a sangria; Trocar termostato e vedação; Testar eletroventilador, interruptor térmico e sensor de temperatura. Diagnósticos — Ampliar 'Motor superaquece' com interruptor térmico, resistência e tampa do radiador; Novo: ventoinha não liga ou liga sempre; Novo: consumo de água ou bolhas no reservatório.
 

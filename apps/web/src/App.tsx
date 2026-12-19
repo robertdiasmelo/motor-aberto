@@ -6,6 +6,7 @@ import { Icon, type IconName } from "./components/Icon";
 import { InfoSheet, type InfoTopic } from "./components/InfoSheet";
 import { OnboardingTutorial } from "./components/OnboardingTutorial";
 import ProgressPanel from "./components/ProgressPanel";
+import SystemMasteryPanel from "./components/SystemMasteryPanel";
 import { useFocusTrap } from "./components/useFocusTrap";
 import { type ActiveVehicleOption, VehicleSheet } from "./components/VehicleSheet";
 import {
@@ -25,6 +26,7 @@ import ProceduresView from "./procedures/ProceduresView";
 import { markPartViewed } from "./progress";
 import QuizView from "./quiz/QuizView";
 import { matchesText } from "./search";
+import type { MasteryStep } from "./systemMastery";
 import {
   buildVehicleSearch,
   resolveVehicleId,
@@ -869,6 +871,16 @@ function VehicleWorkspace({
     setFiltersOpen(false);
   };
 
+  const openMasteryStep = (step: MasteryStep) => {
+    if (step.action === "part") {
+      openCatalogPart(step.targetId);
+    } else if (step.action === "procedure") {
+      openRelatedProcedure(step.targetId);
+    } else {
+      openRelatedDiagnostic(step.targetId);
+    }
+  };
+
   const handleViewerPartSelect = (part: Part) => {
     setSelectedPartId(part.id);
     setDetailLayerRequest(null);
@@ -1114,6 +1126,15 @@ function VehicleWorkspace({
               />
             ))}
           </div>
+
+          <SystemMasteryPanel
+            vehicleId={catalog.vehicle.id}
+            systems={catalog.systems}
+            parts={catalog.parts}
+            procedures={catalog.procedures}
+            diagnostics={catalog.diagnostics}
+            onOpenStep={openMasteryStep}
+          />
 
           <ProgressPanel
             vehicleId={catalog.vehicle.id}

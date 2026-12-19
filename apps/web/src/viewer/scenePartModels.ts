@@ -84,9 +84,30 @@ export const SCENE_PART_MODEL_BY_ID: ReadonlyMap<string, ScenePartModel> = new M
   // Lubrificação + Arrefecimento
   scenePart("part.cooling.coolant-reservoir", "cooling", FACE_CAMERA),
   scenePart("part.cooling.radiator", "cooling", FACE_CAMERA),
+  scenePart(
+    "part.cooling.radiator-cap",
+    "cooling",
+    FACE_CAMERA,
+    GOL_UNDERBODY_MODEL_URL,
+    "part.cooling.radiator",
+  ),
   scenePart("part.cooling.radiator-fan", "cooling", FACE_CAMERA),
   scenePart("part.cooling.radiator-hoses", "cooling"),
   scenePart("part.cooling.thermostat", "cooling", FACE_CAMERA),
+  scenePart(
+    "part.cooling.fan-switch",
+    "cooling",
+    FACE_CAMERA,
+    GOL_UNDERBODY_MODEL_URL,
+    "part.cooling.radiator",
+  ),
+  scenePart(
+    "part.cooling.coolant-temp-sensor",
+    "cooling",
+    FACE_CAMERA,
+    GOL_UNDERBODY_MODEL_URL,
+    "part.cooling.thermostat",
+  ),
   scenePart("part.lubrication.oil-pressure-switch", "lubrication", [0, -0.28, 0]),
 
   // Ignição

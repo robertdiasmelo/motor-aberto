@@ -60,7 +60,7 @@ A unidade de conhecimento. Campos obrigatórios:
 
 Campos opcionais: material, números OEM, ferramentas, avisos, notas de serviço, dificuldade, mídia, tags, `technicalFacts[]` (dados técnicos com fonte, confiança e status `reviewed`/`to-confirm`), `kits[]` (micro-peças agrupadas na peça-mãe, com quantidade, medida, posição, torque, OEM e fontes) e `applicability` (`standard`/`optional`/`to-confirm` para itens condicionais à unidade).
 
-O **sistema** também pode declarar `fluidSpecs[]` (insumos e capacidades, como líquido de arrefecimento e óleo) — eles não viram peça. A ficha da peça é apresentada em três camadas internas (Entender / No carro / Oficina), com densidade Essencial/Oficina persistida por veículo. Ver [ADR 0004](adr/0004-progressive-detail-kits.md).
+O **sistema** também pode declarar `fluidSpecs[]` (insumos e capacidades, como líquido de arrefecimento e óleo) — eles não viram peça. A ficha da peça é apresentada em três camadas internas (Entender / No carro / Oficina), com densidade Essencial/Oficina persistida por veículo; o mapa de domínio por sistema usa os estados explorado/entendido/praticado e o botão “Continuar de onde parei” (armazenados localmente, incluindo `understood-parts` no backup). Ver [ADR 0004](adr/0004-progressive-detail-kits.md).
 
 ### Ocorrência
 

@@ -456,6 +456,52 @@ def m_coolant_reservoir():
     )
 
 
+def m_radiator_cap():
+    return (
+        circle(0, 0, 108, STEEL, INK, 5)
+        + circle(0, 0, 86, STEEL_DARK, INK, 4)
+        + "".join(
+            f'<path d="M{-22} -84 L22 -84 L14 -58 L-14 -58 Z" fill="{STEEL_LIGHT}" stroke="{INK}" stroke-width="3" transform="rotate({i * 45} 0 0)"/>'
+            for i in range(8)
+        )
+        + circle(0, 0, 44, AMBER, INK, 4)
+        + circle(0, 0, 27, AMBER_DARK, INK, 3)
+        + coil_spring(0, 48, 104, 34, 4, BLUE, 5)
+        + path("M-112 -46 Q-132 -76 -104 -100", stroke=BLUE, sw=6)
+        + path("M112 -46 Q132 -76 104 -100", stroke=BLUE, sw=6)
+        + text(0, 132, "mantém o sistema sob pressão", AMBER, 14, weight=700)
+    )
+
+
+def m_fan_switch():
+    return (
+        path("M-58 30 L-58 -38 L58 -38 L58 30 L36 58 L-36 58 Z", STEEL, INK, 5)
+        + rect(-72, -78, 144, 42, 12, STEEL_DARK, INK, 4)
+        + rect(-94, -126, 52, 48, 10, AMBER, INK, 4)
+        + rect(42, -126, 52, 48, 10, STEEL_LIGHT, INK, 4)
+        + line(-68, -102, -32, -102, INK, 6)
+        + coil_spring(0, 58, 128, 44, 5, STEEL_LIGHT, 5)
+        + circle(0, 6, 22, BLUE, INK, 3)
+        + path("M-132 112 Q-104 88 -80 112 Q-56 136 -28 112", stroke=RED, sw=6)
+        + text(0, 148, "liga a ventoinha pelo calor da água", AMBER, 13, weight=600)
+    )
+
+
+def m_coolant_temp_sensor():
+    return (
+        path("M-34 36 L-34 98 Q0 132 34 98 L34 36 Z", COPPER, INK, 5)
+        + path("M-50 36 L-50 -28 L50 -28 L50 36 Z", STEEL, INK, 5)
+        + rect(-34, -98, 68, 74, 14, STEEL_DARK, INK, 4)
+        + rect(-16, -128, 32, 32, 6, AMBER, INK, 3)
+        + line(-34, 8, 34, 8, STEEL_LIGHT, 6)
+        + line(-34, 22, 34, 22, STEEL_LIGHT, 6)
+        + path("M78 -70 Q112 -22 78 28", stroke=BLUE, sw=6)
+        + circle(78, -70, 10, BLUE, INK, 3)
+        + circle(78, 28, 10, BLUE, INK, 3)
+        + text(0, 158, "envia a temperatura para o painel e a injeção", AMBER, 13, weight=600)
+    )
+
+
 def m_water_pump():
     return (
         circle(0, 10, 105, STEEL, INK, 5)
@@ -1457,6 +1503,9 @@ MOTIFS = {
     "part.cooling.thermostat": m_thermostat,
     "part.cooling.radiator-hoses": m_radiator_hoses,
     "part.cooling.coolant-reservoir": m_coolant_reservoir,
+    "part.cooling.radiator-cap": m_radiator_cap,
+    "part.cooling.fan-switch": m_fan_switch,
+    "part.cooling.coolant-temp-sensor": m_coolant_temp_sensor,
     "part.engine.water-pump": m_water_pump,
     "part.ignition.control-unit": m_ecu,
     "part.ignition.distributor": m_distributor,

@@ -83,5 +83,309 @@
       "status": "reviewed",
       "notes": "Passos conferidos contra manual técnico AP 1800 (p. 103), manual de reparação Gol G2 (p. 13) e Haynes em 18/12/2026; conferência física pendente."
     }
+  },
+  {
+    "id": "proc.cooling.coolant-flush",
+    "vehicleId": "gol-1995-cli-16",
+    "systemId": "cooling",
+    "title": "Trocar o fluido de arrefecimento e fazer a sangria",
+    "slug": "trocar-fluido-de-arrefecimento-e-sangria",
+    "difficulty": 2,
+    "estimatedMinutes": 60,
+    "tools": [
+      "bacia para líquido",
+      "chave de fenda",
+      "alicate de abraçadeira",
+      "funil limpo",
+      "recipiente para mistura 40/60",
+      "pano limpo"
+    ],
+    "partIds": [
+      "part.cooling.radiator",
+      "part.cooling.radiator-hoses",
+      "part.cooling.coolant-reservoir",
+      "part.cooling.radiator-cap",
+      "part.cooling.thermostat",
+      "part.engine.water-pump"
+    ],
+    "safety": [
+      "Nunca abra a tampa do sistema com o motor quente: o vapor pressurizado pode causar queimaduras graves.",
+      "Descarte o líquido usado em local autorizado; não despeje na rede de esgoto.",
+      "Use mistura de 40% aditivo VW N-052.774-A060 (ou equivalente G11) e 60% água; nunca água pura."
+    ],
+    "steps": [
+      {
+        "id": "proc.cooling.coolant-flush.step-1",
+        "order": 1,
+        "title": "Prepare o carro frio",
+        "instruction": "Estacione em local plano, desligue o motor e espere o sistema esfriar completamente antes de tocar na tampa ou nas mangueiras.",
+        "partIds": ["part.cooling.radiator-cap"],
+        "tools": ["pano limpo"],
+        "warning": "Sistema quente está pressurizado; abrir a tampa antes de esfriar causa queimaduras."
+      },
+      {
+        "id": "proc.cooling.coolant-flush.step-2",
+        "order": 2,
+        "title": "Abra a tampa e drene o líquido",
+        "instruction": "Com o motor frio, abra a tampa do radiador/reservatório, coloque a bacia embaixo da mangueira inferior e solte a abraçadeira para drenar o líquido usado.",
+        "partIds": ["part.cooling.radiator-cap", "part.cooling.radiator-hoses"],
+        "tools": ["bacia para líquido", "chave de fenda", "alicate de abraçadeira"],
+        "warning": "O líquido pode escorrer pelo bloco e pelo radiador; use bacia com capacidade suficiente."
+      },
+      {
+        "id": "proc.cooling.coolant-flush.step-3",
+        "order": 3,
+        "title": "Inspecione mangueiras e abraçadeiras",
+        "instruction": "Aproveite o sistema vazio para conferir rachaduras, ressecamento e folga nas mangueiras e abraçadeiras; troque o que estiver comprometido.",
+        "partIds": ["part.cooling.radiator-hoses", "part.cooling.radiator"],
+        "tools": ["pano limpo"],
+        "verification": "Mangueiras flexíveis sem trincas e abraçadeiras inteiras."
+      },
+      {
+        "id": "proc.cooling.coolant-flush.step-4",
+        "order": 4,
+        "title": "Reconecte e prepare a mistura",
+        "instruction": "Reconecte a mangueira inferior e a abraçadeira. Prepare a mistura de 40% aditivo VW N-052.774-A060 (ou G11) e 60% água em recipiente limpo.",
+        "partIds": ["part.cooling.radiator-hoses", "part.cooling.radiator"],
+        "tools": ["recipiente para mistura 40/60", "alicate de abraçadeira"]
+      },
+      {
+        "id": "proc.cooling.coolant-flush.step-5",
+        "order": 5,
+        "title": "Complete o circuito e faça a sangria",
+        "instruction": "Complete o reservatório/radiador com a mistura até a marca de máximo. Com o motor em marcha lenta e o aquecimento ligado no quente, observe o nível e complete conforme as bolhas saírem, sem abrir o sistema quente.",
+        "partIds": [
+          "part.cooling.coolant-reservoir",
+          "part.cooling.radiator",
+          "part.cooling.radiator-cap"
+        ],
+        "tools": ["funil limpo", "recipiente para mistura 40/60"],
+        "warning": "Não abra a tampa com o motor quente; mantenha o rosto afastado do bocal."
+      },
+      {
+        "id": "proc.cooling.coolant-flush.step-6",
+        "order": 6,
+        "title": "Aqueça, confira a ventoinha e reconfira o nível",
+        "instruction": "Feche a tampa, deixe o motor aquecer até o eletroventilador acionar e desligue. Espere esfriar e reconfira o nível entre mínimo e máximo.",
+        "partIds": [
+          "part.cooling.radiator-cap",
+          "part.cooling.coolant-reservoir",
+          "part.cooling.radiator-fan"
+        ],
+        "tools": ["pano limpo"],
+        "verification": "Ventoinha aciona na faixa esperada, sem vazamentos, e o nível frio fica entre mínimo e máximo."
+      }
+    ],
+    "sources": [
+      "manual-ap1800-vw-ford",
+      "manual-reparacion-gol-g2",
+      "manual-haynes-golf-jetta-mk2"
+    ],
+    "review": {
+      "status": "reviewed",
+      "notes": "Passos conferidos contra manuais e dados técnicos em 19/12/2026; conferência física e volume drenado na unidade pendentes."
+    }
+  },
+  {
+    "id": "proc.cooling.thermostat-replace",
+    "vehicleId": "gol-1995-cli-16",
+    "systemId": "cooling",
+    "title": "Trocar o termostato e a vedação",
+    "slug": "trocar-termostato-e-vedacao",
+    "difficulty": 2,
+    "estimatedMinutes": 45,
+    "tools": [
+      "chave 10 mm",
+      "bacia para líquido",
+      "funil limpo",
+      "recipiente para mistura 40/60",
+      "pano limpo"
+    ],
+    "partIds": [
+      "part.cooling.thermostat",
+      "part.cooling.radiator-hoses",
+      "part.cooling.radiator-cap",
+      "part.cooling.coolant-reservoir"
+    ],
+    "safety": [
+      "Espere o motor esfriar completamente antes de abrir o circuito; o sistema trabalha pressurizado e quente.",
+      "Use mistura 40% aditivo VW N-052.774-A060 (ou G11) + 60% água e descarte o líquido usado corretamente.",
+      "Não aperte o termostato além do necessário; a carcaça de alumínio pode deformar."
+    ],
+    "steps": [
+      {
+        "id": "proc.cooling.thermostat-replace.step-1",
+        "order": 1,
+        "title": "Prepare o carro frio",
+        "instruction": "Estacione em local plano e espere o motor esfriar completamente. Abra a tampa do radiador/reservatório para aliviar a pressão e coloque uma bacia sob a mangueira superior.",
+        "partIds": ["part.cooling.radiator-cap", "part.cooling.radiator-hoses"],
+        "tools": ["bacia para líquido", "pano limpo"],
+        "warning": "Nunca abra a tampa com o motor quente."
+      },
+      {
+        "id": "proc.cooling.thermostat-replace.step-2",
+        "order": 2,
+        "title": "Drene o líquido e acesse o termostato",
+        "instruction": "Solte a abraçadeira e desconecte a mangueira superior do bocal do termostato. Remova os parafusos/prisioneiros da carcaça com cuidado e guarde-os.",
+        "partIds": ["part.cooling.radiator-hoses", "part.cooling.thermostat"],
+        "tools": ["chave 10 mm", "bacia para líquido", "pano limpo"]
+      },
+      {
+        "id": "proc.cooling.thermostat-replace.step-3",
+        "order": 3,
+        "title": "Remova o termostato antigo e a vedação",
+        "instruction": "Retire o termostato antigo e o anel de vedação. Limpe a superfície da carcaça sem raspar alumínio; não reutilize anel ressecado.",
+        "partIds": ["part.cooling.thermostat"],
+        "tools": ["pano limpo"],
+        "warning": "Não use ferramenta pontiaguda na sede de vedação."
+      },
+      {
+        "id": "proc.cooling.thermostat-replace.step-4",
+        "order": 4,
+        "title": "Instale o termostato novo na posição correta",
+        "instruction": "Encaixe o termostato 056 121 113 D com o anel 026 121 119 novo, respeitando a posição de passagem indicada pela carcaça (mola/sentido do fluxo). Recoloque os parafusos sem forçar a rosca.",
+        "partIds": ["part.cooling.thermostat"],
+        "tools": ["chave 10 mm"],
+        "verification": "Termostato assentado na sede, vedação alinhada e carcaça sem folga."
+      },
+      {
+        "id": "proc.cooling.thermostat-replace.step-5",
+        "order": 5,
+        "title": "Reconecte a mangueira e complete o líquido",
+        "instruction": "Reconecte a mangueira superior e a abraçadeira. Complete o sistema com a mistura 40% aditivo + 60% água e faça a sangria conforme o procedimento de troca de fluido.",
+        "partIds": [
+          "part.cooling.radiator-hoses",
+          "part.cooling.coolant-reservoir",
+          "part.cooling.radiator"
+        ],
+        "tools": ["funil limpo", "recipiente para mistura 40/60"]
+      },
+      {
+        "id": "proc.cooling.thermostat-replace.step-6",
+        "order": 6,
+        "title": "Aqueça e confira a abertura",
+        "instruction": "Feche a tampa e aqueça o motor em marcha lenta. A temperatura deve subir progressivamente e a mangueira superior abrir passagem quando o termostato abrir (início 85–89 °C; totalmente aberto 99–105 °C na referência a gasolina). Confira nível com o motor frio.",
+        "partIds": [
+          "part.cooling.thermostat",
+          "part.cooling.radiator-hoses",
+          "part.cooling.coolant-reservoir"
+        ],
+        "tools": ["pano limpo"],
+        "verification": "Sem vazamento na carcaça, aquecimento progressivo e fluxo pela mangueira superior após a abertura."
+      }
+    ],
+    "sources": [
+      "manual-ap1800-vw-ford",
+      "manual-reparacion-gol-g2",
+      "manual-haynes-golf-jetta-mk2"
+    ],
+    "review": {
+      "status": "reviewed",
+      "notes": "Passos conferidos contra manuais em 19/12/2026; torque específico dos parafusos da carcaça não consta no manual AP 1800 consultado e deve ser confirmado na unidade."
+    }
+  },
+  {
+    "id": "proc.cooling.fan-temp-test",
+    "vehicleId": "gol-1995-cli-16",
+    "systemId": "cooling",
+    "title": "Testar eletroventilador, interruptor térmico e sensor de temperatura",
+    "slug": "testar-eletroventilador-interruptor-e-sensor",
+    "difficulty": 2,
+    "estimatedMinutes": 35,
+    "tools": [
+      "multímetro",
+      "termômetro infravermelho ou bancada de teste",
+      "chave de boca",
+      "pano limpo"
+    ],
+    "partIds": [
+      "part.cooling.radiator-fan",
+      "part.cooling.fan-switch",
+      "part.cooling.coolant-temp-sensor",
+      "part.cooling.radiator-cap",
+      "part.cooling.thermostat"
+    ],
+    "safety": [
+      "O eletroventilador pode acionar sozinho com o motor quente; mantenha mãos e ferramentas afastadas das hélices.",
+      "Não abra o sistema de arrefecimento quente e pressurizado.",
+      "Use apenas chaves e pontas de prova isoladas; não faça ponte improvisada com o motor quente."
+    ],
+    "steps": [
+      {
+        "id": "proc.cooling.fan-temp-test.step-1",
+        "order": 1,
+        "title": "Confira o nível, a tampa e as conexões",
+        "instruction": "Com o motor frio, confira nível e tampa do sistema e inspecione o conector do eletroventilador e o chicote do interruptor térmico.",
+        "partIds": [
+          "part.cooling.radiator-cap",
+          "part.cooling.coolant-reservoir",
+          "part.cooling.radiator-fan",
+          "part.cooling.fan-switch"
+        ],
+        "tools": ["pano limpo", "multímetro"]
+      },
+      {
+        "id": "proc.cooling.fan-temp-test.step-2",
+        "order": 2,
+        "title": "Verifique a hélice e o motor da ventoinha",
+        "instruction": "Com o motor desligado, gire a hélice com a mão para sentir folga ou travamento. Se necessário, teste a alimentação do motor com o conector desconectado usando multímetro/chicote de teste, respeitando a polaridade.",
+        "partIds": ["part.cooling.radiator-fan"],
+        "tools": ["multímetro"],
+        "warning": "Mantenha dedos e ferramentas longe da hélice quando houver energia no circuito."
+      },
+      {
+        "id": "proc.cooling.fan-temp-test.step-3",
+        "order": 3,
+        "title": "Aqueça e observe o acionamento",
+        "instruction": "Com o motor em marcha lenta, acompanhe a temperatura e veja se o eletroventilador aciona antes da faixa vermelha. Referência em versões AP-600: liga entre 90–95 °C e desliga entre 93–97 °C; confirme a calibração instalada na unidade.",
+        "partIds": [
+          "part.cooling.radiator-fan",
+          "part.cooling.fan-switch",
+          "part.cooling.coolant-temp-sensor"
+        ],
+        "tools": ["termômetro infravermelho ou bancada de teste"],
+        "verification": "Ventoinha aciona e desliga dentro da faixa esperada, sem ruído anormal."
+      },
+      {
+        "id": "proc.cooling.fan-temp-test.step-4",
+        "order": 4,
+        "title": "Teste o interruptor térmico",
+        "instruction": "Com o sistema frio, desconecte o conector do interruptor térmico e verifique continuidade conforme a temperatura de trabalho (use termômetro/bancada de teste ou observe a resposta no motor aquecendo). O anel de vedação 377 121 980 deve estar íntegro.",
+        "partIds": ["part.cooling.fan-switch"],
+        "tools": ["multímetro", "termômetro infravermelho ou bancada de teste", "chave de boca"],
+        "warning": "Não teste com o sistema quente e pressurizado; não force o conector."
+      },
+      {
+        "id": "proc.cooling.fan-temp-test.step-5",
+        "order": 5,
+        "title": "Teste o sensor de temperatura e a leitura no painel",
+        "instruction": "Verifique o conector do sensor na flange de saída de água e a leitura do indicador de temperatura no painel com o motor aquecendo. Como os valores elétricos não constam nos manuais consultados, meça na unidade e compare com a leitura do painel.",
+        "partIds": ["part.cooling.coolant-temp-sensor", "part.cooling.thermostat"],
+        "tools": ["multímetro"],
+        "warning": "Não remova o sensor com o motor quente."
+      },
+      {
+        "id": "proc.cooling.fan-temp-test.step-6",
+        "order": 6,
+        "title": "Conclua e registre o resultado",
+        "instruction": "Reconecte os conectores, confira o nível com o motor frio e registre se ventoinha, interruptor e sensor responderam corretamente. Se a ventoinha não ligar, siga o diagnóstico de falha da ventoinha.",
+        "partIds": [
+          "part.cooling.radiator-fan",
+          "part.cooling.fan-switch",
+          "part.cooling.coolant-temp-sensor"
+        ],
+        "tools": ["pano limpo"],
+        "verification": "Conectores travados, sem vazamento e respostas confirmadas nos testes."
+      }
+    ],
+    "sources": [
+      "catalogo-pecas-gol-saveiro-2008",
+      "ficha-hpdopassat-ap600",
+      "manual-reparacion-gol-g2"
+    ],
+    "review": {
+      "status": "reviewed",
+      "notes": "Passos e referências conferidos contra catálogo e ficha AP-600 em 19/12/2026; temperaturas e valores elétricos do interruptor/sensor instalado a confirmar na unidade."
+    }
   }
 ]
