@@ -819,7 +819,8 @@ function renderPlanDoc(inventory: Inventory, stats: readonly SystemStats[]): str
       `### Lote ${batch.order} — ${batch.title}`,
       "",
       ...batch.exitCriteria.map(
-        (criterion) => `- [${batch.id === "lote-0" ? "x" : " "}] ${criterion}`,
+        (criterion) =>
+          `- [${batch.id === "lote-0" || batch.id === "lote-1" ? "x" : " "}] ${criterion}`,
       ),
       "",
     ]),
@@ -844,8 +845,8 @@ function renderPlanDoc(inventory: Inventory, stats: readonly SystemStats[]): str
     "",
     "## 5. Próxima sessão — retomar",
     "",
-    "1. Abrir o Lote 1 — Motor AP-1600 e lubrificação — dados de oficina: lacunas Nível 1 (filtro de ar, retentores, anéis, polia), kits de fixação e tabela de torques/folgas ligada a cada peça.",
-    "2. Manter o item Nível 2 de Arrefecimento (válvula reguladora) em conferência na unidade antes de cadastrar.",
+    "1. Abrir o Lote 2 — Ignição/injeção CFI e alimentação/escape: módulo TFI, tampa/rotor, injetor monoponto, atuadores, kit de vedação do CFI e escape completo.",
+    "2. Manter os itens Nível 2 (válvulas/internos de bomba, bronzinas e válvula reguladora de arrefecimento) em conferência na unidade antes de cadastrar.",
     "3. Ao final de cada bloco: `pnpm content:coverage --write`, rodar os gates, commitar com Conventional Commits e publicar.",
     "",
     "## 6. Riscos e decisões em aberto",

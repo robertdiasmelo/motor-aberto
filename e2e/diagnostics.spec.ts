@@ -10,7 +10,7 @@ test.describe("diagnóstico rápido", () => {
       .catch(() => {});
     await page.getByRole("tab", { name: "Diagnóstico" }).click();
 
-    await expect(page.getByTestId("diagnostic-card")).toHaveCount(21);
+    await expect(page.getByTestId("diagnostic-card")).toHaveCount(22);
     const detail = page.getByTestId("diagnostic-detail");
     await expect(detail.getByRole("heading", { name: "Motor superaquece" })).toBeVisible();
     await expect(detail.getByTestId("diagnostic-check")).toHaveCount(7);
@@ -31,7 +31,7 @@ test.describe("diagnóstico rápido", () => {
     await expect(
       detail.getByRole("heading", { name: "Luz de pressão de óleo acesa" }),
     ).toBeVisible();
-    await expect(detail.getByTestId("diagnostic-check")).toHaveCount(4);
+    await expect(detail.getByTestId("diagnostic-check")).toHaveCount(5);
     await expect(detail).toContainText("2,0 bar a 2000 rpm");
   });
 

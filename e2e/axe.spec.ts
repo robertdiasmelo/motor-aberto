@@ -25,7 +25,7 @@ test.describe("axe — acessibilidade automatizada", () => {
   test("catálogo, 3D, procedimentos, quiz e diálogos sem violações graves", async ({ page }) => {
     test.slow();
     await page.goto("/");
-    await expect(page.getByTestId("part-card")).toHaveCount(106);
+    await expect(page.getByTestId("part-card")).toHaveCount(112);
 
     const states: Array<[string, () => Promise<void>]> = [
       ["catálogo", async () => {}],
@@ -170,7 +170,7 @@ test.describe("axe — acessibilidade automatizada", () => {
   test("catálogo e navegação mobile sem violações graves", async ({ page }) => {
     await page.setViewportSize({ width: 390, height: 844 });
     await page.goto("/");
-    await expect(page.getByTestId("part-card")).toHaveCount(106);
+    await expect(page.getByTestId("part-card")).toHaveCount(112);
 
     const failures: Record<string, unknown> = {};
     let violations = await seriousViolations(page);

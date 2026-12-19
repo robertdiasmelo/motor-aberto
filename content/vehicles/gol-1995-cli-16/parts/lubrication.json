@@ -45,6 +45,62 @@
         "credit": "Ilustração própria Motor Aberto",
         "license": "CC BY-SA 4.0"
       }
+    ],
+    "oemNumbers": ["027 919 081 1"],
+    "kits": [
+      {
+        "id": "kit.lubrication.oil-pressure-switch-wiring",
+        "name": "Conector e terminal do interruptor de pressão de óleo",
+        "type": "electrical",
+        "description": "Terminal, capa protetora e ligação elétrica do interruptor no bloco; conferir aperto e vedação.",
+        "status": "to-confirm",
+        "sources": ["catalogo-pecas-gol-saveiro-2008"],
+        "items": [
+          {
+            "id": "item.lubrication.oil-pressure-switch.interruptor",
+            "name": "Interruptor de pressão de óleo",
+            "quantity": 1,
+            "specification": "Conferir rosca/versão na unidade",
+            "position": "Galeria de óleo no bloco do motor",
+            "torque": "25 Nm (referência do manual)",
+            "oemNumbers": ["027 919 081 1"],
+            "sources": ["catalogo-pecas-gol-saveiro-2008", "manual-reparacion-gol-g2"],
+            "status": "reviewed",
+            "note": "Catálogo 2008 (103-50) lista 027 919 081 1 para 505/529; torque de referência 25 Nm (Rep. Gol p. 68/AP1800 p. 104)."
+          },
+          {
+            "id": "item.lubrication.oil-pressure-switch.terminal",
+            "name": "Terminal elétrico e capa do conector",
+            "quantity": 1,
+            "specification": "Conferir terminal e capa instalados",
+            "position": "Conector do interruptor de pressão",
+            "status": "to-confirm",
+            "note": "OEM não listado no catálogo 2008 consultado; inspecionar o conector/chicote na unidade."
+          }
+        ]
+      }
+    ],
+    "technicalFacts": [
+      {
+        "id": "fact.lubrication.oil-pressure-switch.torque",
+        "label": "Torque de instalação",
+        "value": "25",
+        "unit": "Nm",
+        "sources": ["manual-reparacion-gol-g2", "manual-ap1800-vw-ford"],
+        "confidence": "medium",
+        "status": "reviewed",
+        "note": "Referência do suporte/interruptor de pressão; conferir no manual da unidade."
+      },
+      {
+        "id": "fact.lubrication.oil-pressure-switch.pressure",
+        "label": "Pressão mínima de óleo",
+        "value": "2,0",
+        "unit": "bar",
+        "sources": ["manual-haynes-golf-jetta-mk2"],
+        "confidence": "medium",
+        "status": "reviewed",
+        "note": "A 2000 rpm e 80 °C (Haynes 2C•4)."
+      }
     ]
   },
   {
@@ -93,6 +149,45 @@
         "alt": "Ilustração esquemática de Cárter",
         "credit": "Ilustração própria Motor Aberto",
         "license": "CC BY-SA 4.0"
+      }
+    ],
+    "kits": [
+      {
+        "id": "kit.lubrication.crankcase-fasteners",
+        "name": "Parafusos, juntas e fixação do cárter",
+        "type": "fastener",
+        "description": "Parafusos M6 e sequência de aperto do cárter com junta seca (sem adesivo).",
+        "status": "reviewed",
+        "sources": [
+          "catalogo-pecas-gol-saveiro-2008",
+          "manual-ap1800-vw-ford",
+          "manual-reparacion-gol-g2"
+        ],
+        "items": [
+          {
+            "id": "item.lubrication.crankcase-fasteners.bolt",
+            "name": "Parafuso sextavado M6×18",
+            "quantity": 8,
+            "specification": "M6×18",
+            "position": "Cárter × bloco",
+            "torque": "20 Nm (em cruz, duas etapas)",
+            "oemNumbers": ["N 010 216 8"],
+            "sources": ["catalogo-pecas-gol-saveiro-2008", "manual-ap1800-vw-ford"],
+            "status": "reviewed",
+            "note": "Catálogo 2008 (103-10) lista uso 08 para 505/529; conferir a quantidade total de fixações na unidade. Apertar em cruz e em duas etapas; junta seca, sem adesivo."
+          },
+          {
+            "id": "item.lubrication.crankcase-fasteners.gasket",
+            "name": "Junta do cárter",
+            "quantity": 1,
+            "specification": "Junta seca",
+            "position": "Cárter × bloco",
+            "oemNumbers": ["026 103 609 2", "041 103 609"],
+            "sources": ["catalogo-pecas-gol-saveiro-2008"],
+            "status": "reviewed",
+            "note": "Catálogo 2008 (103-10) lista 026 103 609 2 / 041 103 609; conferir a versão na unidade."
+          }
+        ]
       }
     ]
   },
@@ -143,6 +238,34 @@
         "credit": "Ilustração própria Motor Aberto",
         "license": "CC BY-SA 4.0"
       }
+    ],
+    "kits": [
+      {
+        "id": "kit.lubrication.drain-plug-seal",
+        "name": "Anel de vedação do bujão do cárter",
+        "type": "seal",
+        "description": "Anel de vedação que deve ser trocado junto com o bujão a cada troca de óleo.",
+        "status": "reviewed",
+        "sources": [
+          "manual-ap1800-vw-ford",
+          "manual-reparacion-gol-g2",
+          "manual-haynes-golf-jetta-mk2"
+        ],
+        "items": [
+          {
+            "id": "item.lubrication.drain-plug-seal.ring",
+            "name": "Anel de vedação A14×20",
+            "quantity": 1,
+            "specification": "A14×20 mm",
+            "position": "Bujão do cárter",
+            "torque": "30 Nm (bujão)",
+            "oemNumbers": ["N 013 849 2"],
+            "sources": ["manual-ap1800-vw-ford", "manual-reparacion-gol-g2"],
+            "status": "reviewed",
+            "note": "Trocar o anel a cada troca de óleo; torque do bujão 30 Nm (AP1800 p. 104; Rep. Gol p. 68)."
+          }
+        ]
+      }
     ]
   },
   {
@@ -189,6 +312,30 @@
         "alt": "Ilustração esquemática de Junta do cárter",
         "credit": "Ilustração própria Motor Aberto",
         "license": "CC BY-SA 4.0"
+      }
+    ],
+    "technicalFacts": [
+      {
+        "id": "fact.engine.crankcase-gasket.torque",
+        "label": "Parafusos do cárter",
+        "value": "20",
+        "unit": "Nm",
+        "sources": [
+          "manual-ap1800-vw-ford",
+          "manual-reparacion-gol-g2",
+          "manual-haynes-golf-jetta-mk2"
+        ],
+        "confidence": "high",
+        "status": "reviewed",
+        "note": "Em cruz e em duas etapas; junta seca, sem adesivo."
+      },
+      {
+        "id": "fact.engine.crankcase-gasket.sealant",
+        "label": "Adesivo/selante",
+        "value": "Não usar (junta seca)",
+        "sources": ["manual-reparacion-gol-g2", "manual-haynes-golf-jetta-mk2"],
+        "confidence": "high",
+        "status": "reviewed"
       }
     ]
   },
@@ -238,6 +385,33 @@
         "alt": "Ilustração esquemática de Bomba de óleo",
         "credit": "Ilustração própria Motor Aberto",
         "license": "CC BY-SA 4.0"
+      }
+    ],
+    "technicalFacts": [
+      {
+        "id": "fact.engine.oil-pump.torque",
+        "label": "Fixação da bomba de óleo",
+        "value": "Ao bloco M8 20 Nm; tampa M6 10 Nm; suporte M8 25 Nm",
+        "sources": [
+          "manual-ap1800-vw-ford",
+          "manual-reparacion-gol-g2",
+          "manual-haynes-golf-jetta-mk2"
+        ],
+        "confidence": "medium",
+        "status": "reviewed",
+        "note": "Conferir no manual da unidade."
+      },
+      {
+        "id": "fact.engine.oil-pump.clearance",
+        "label": "Folga entre flancos / jogo axial",
+        "value": "0,05–0,20 mm / máx. 0,15 mm",
+        "sources": [
+          "manual-ap1800-vw-ford",
+          "manual-reparacion-gol-g2",
+          "manual-haynes-golf-jetta-mk2"
+        ],
+        "confidence": "medium",
+        "status": "reviewed"
       }
     ]
   },
@@ -290,6 +464,78 @@
         "credit": "Ilustração própria Motor Aberto",
         "license": "CC BY-SA 4.0"
       }
+    ],
+    "kits": [
+      {
+        "id": "kit.lubrication.oil-filter-mount",
+        "name": "Suporte, anel e vedação do filtro de óleo",
+        "type": "seal",
+        "description": "Suporte do filtro, anel de vedação e fixações; conferir vazamento na base do filtro.",
+        "status": "reviewed",
+        "sources": ["catalogo-pecas-gol-saveiro-2008", "manual-reparacion-gol-g2"],
+        "items": [
+          {
+            "id": "item.lubrication.oil-filter-mount.support",
+            "name": "Suporte do filtro de óleo",
+            "quantity": 1,
+            "specification": "Conferir versão na unidade",
+            "position": "Bloco do motor, abaixo do coletor de admissão",
+            "oemNumbers": ["048 115 405 A", "068 115 405 AN"],
+            "sources": ["catalogo-pecas-gol-saveiro-2008"],
+            "status": "reviewed",
+            "note": "Catálogo 2008 (115-05) lista 048 115 405 A e 068 115 405 AN para 505/529; conferir fixações/versão na unidade."
+          },
+          {
+            "id": "item.lubrication.oil-filter-mount.seal",
+            "name": "Anel de vedação do suporte do filtro",
+            "quantity": 1,
+            "specification": "Anel de vedação",
+            "position": "Entre suporte e bloco",
+            "oemNumbers": ["026 115 441 C"],
+            "sources": ["catalogo-pecas-gol-saveiro-2008"],
+            "status": "reviewed",
+            "note": "Catálogo 2008 (115-05) para 505."
+          },
+          {
+            "id": "item.lubrication.oil-filter-mount.adapter",
+            "name": "Peça intercalada roscada M8×12",
+            "quantity": 1,
+            "specification": "M8×12",
+            "position": "Fixação do suporte do filtro",
+            "oemNumbers": ["311 101 167 A"],
+            "sources": ["catalogo-pecas-gol-saveiro-2008"],
+            "status": "reviewed",
+            "note": "Catálogo 2008 (103-50/115-05) para 505/529."
+          },
+          {
+            "id": "item.lubrication.oil-filter-mount.bolt",
+            "name": "Parafuso cilíndrico",
+            "quantity": 2,
+            "specification": "Conferir medida na unidade",
+            "position": "Fixação do suporte/bomba",
+            "oemNumbers": ["026 103 637", "026 103 637 A"],
+            "sources": ["catalogo-pecas-gol-saveiro-2008"],
+            "status": "reviewed",
+            "note": "Catálogo 2008 lista uso 02 para 505/529; conferir aplicação exata na unidade."
+          }
+        ]
+      }
+    ],
+    "technicalFacts": [
+      {
+        "id": "fact.engine.oil-filter.mount-torque",
+        "label": "Suporte do filtro/interruptor de pressão",
+        "value": "25",
+        "unit": "Nm",
+        "sources": [
+          "manual-reparacion-gol-g2",
+          "manual-ap1800-vw-ford",
+          "manual-haynes-golf-jetta-mk2"
+        ],
+        "confidence": "medium",
+        "status": "reviewed",
+        "note": "Referência do suporte do filtro/interruptor (Rep. Gol p. 68; AP1800 p. 104)."
+      }
     ]
   },
   {
@@ -333,6 +579,75 @@
         "type": "diagram",
         "url": "/part-illustrations/part.engine.dipstick.svg",
         "alt": "Ilustração esquemática de Vareta de óleo",
+        "credit": "Ilustração própria Motor Aberto",
+        "license": "CC BY-SA 4.0"
+      }
+    ]
+  },
+  {
+    "id": "part.lubrication.dipstick-tube",
+    "systemId": "lubrication",
+    "assemblyId": "asm.lubrication.pump",
+    "kind": "pipe",
+    "name": "Tubo da vareta de óleo",
+    "slug": "tubo-da-vareta-de-oleo",
+    "aliases": ["guia da vareta de óleo", "tubo da vareta", "dipstick tube"],
+    "function": "Guia a vareta de óleo até o cárter e mantém a extremidade superior presa e vedada no bloco.",
+    "beginner": {
+      "description": "É o tubo onde a vareta de óleo entra. Ele guia a vareta até o cárter para você conseguir medir o nível do óleo.",
+      "analogy": "Como a bainha de um canudo: mantém a vareta no caminho certo até o reservatório de óleo."
+    },
+    "location": "Lateral do bloco do motor, descendo até o cárter.",
+    "material": "Aço tubo com vedação de borracha",
+    "oemNumbers": ["026 103 634 3"],
+    "serviceNotes": [
+      "Catálogo 2008 (103-10): tubo para vareta do nível de óleo 026 103 634 3 para Gol 2 portas 505/529 (01.09.94–30.09.96). Outras versões usam 026 103 634 8 / 048 103 634 2 — conferir na unidade.",
+      "Verifique se o tubo está firme no bloco, sem trincas/amassados e com a vedação em bom estado; óleo escorrendo pela base pode indicar vedação ressecada ou tubo solto.",
+      "A vareta 026 115 611 4 entra neste tubo; confira a marca de nível com o carro em piso plano e motor desligado."
+    ],
+    "tools": ["pano limpo", "alicate de pressão", "chave adequada ao suporte"],
+    "warnings": [
+      "Não remova o tubo com o motor quente.",
+      "Não deixe sujeira cair no orifício do bloco; limpe a região antes de remover.",
+      "Se o tubo estiver solto, o nível da vareta pode dar leitura falsa."
+    ],
+    "difficulty": 2,
+    "sources": [
+      "catalogo-pecas-gol-saveiro-2008",
+      "manual-reparacion-gol-g2",
+      "manual-haynes-golf-jetta-mk2"
+    ],
+    "review": {
+      "status": "reviewed",
+      "notes": "Conferido contra catálogo 2008 e manuais em 19/12/2026; fixação/vedação exata da unidade a confirmar."
+    },
+    "confidence": "medium",
+    "tags": ["lubrificação", "vareta", "tubo", "óleo"],
+    "technicalFacts": [
+      {
+        "id": "fact.lubrication.dipstick-tube.oem",
+        "label": "OEM do tubo",
+        "value": "026 103 634 3",
+        "sources": ["catalogo-pecas-gol-saveiro-2008"],
+        "confidence": "medium",
+        "status": "reviewed",
+        "note": "Catálogo 2008 (103-10), aplicação 505/529; conferir variação 026 103 634 8 / 048 103 634 2 na unidade."
+      },
+      {
+        "id": "fact.lubrication.dipstick-tube.seal",
+        "label": "Vedação/fixação no bloco",
+        "value": "OEM não listado separadamente no catálogo 2008 consultado; conferir na unidade",
+        "sources": [],
+        "confidence": "low",
+        "status": "to-confirm"
+      }
+    ],
+    "media": [
+      {
+        "id": "media.lubrication.dipstick-tube",
+        "type": "diagram",
+        "url": "/part-illustrations/part.lubrication.dipstick-tube.svg",
+        "alt": "Ilustração esquemática de Tubo da vareta de óleo",
         "credit": "Ilustração própria Motor Aberto",
         "license": "CC BY-SA 4.0"
       }

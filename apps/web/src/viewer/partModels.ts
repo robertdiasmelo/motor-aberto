@@ -31,3 +31,17 @@ export const PART_MODEL_BY_ID = new Map<string, PartModel>(
     },
   ]),
 );
+
+/**
+ * Peças sem malha própria no `ap1600.glb` que reaproveitam um nó existente na
+ * prévia da ficha. Não entram em `viewerProfile.partModelsById` para não
+ * duplicar geometria na cena do motor; apenas a prévia resolve o alias.
+ */
+export const PART_PREVIEW_ALIAS_BY_ID: ReadonlyMap<string, string> = new Map([
+  ["part.engine.air-filter", "part.engine.throttle-body"],
+  ["part.engine.crankshaft-seals", "part.engine.crankshaft"],
+  ["part.engine.valve-stem-seals", "part.engine.valves"],
+  ["part.engine.piston-rings", "part.engine.piston"],
+  ["part.engine.crankshaft-pulley", "part.engine.crankshaft"],
+  ["part.lubrication.dipstick-tube", "part.engine.dipstick"],
+]);

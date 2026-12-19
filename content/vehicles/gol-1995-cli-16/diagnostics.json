@@ -232,6 +232,17 @@
         "ifFailed": "Substitua o interruptor defeituoso ou repare o chicote/resistência de terminal.",
         "partIds": ["part.lubrication.oil-pressure-switch"],
         "tools": ["multímetro", "chave de soquete"]
+      },
+      {
+        "id": "diag.lubrication.oil-pressure.check-5",
+        "order": 5,
+        "title": "Interruptor de pressão e chicote",
+        "test": "Confira o conector/chicote do interruptor 027 919 081 1, o aperto (referência 25 Nm) e a resposta da luz ao ligar/desligar o motor.",
+        "expected": "Conector firme e luz acesa com ignição ligada/motor parado, apagando após a partida.",
+        "ifFailed": "Troque o interruptor ou repare o conector; se a luz continuar acesa com pressão confirmada por manômetro, investigue bomba/folgas.",
+        "partIds": ["part.lubrication.oil-pressure-switch", "part.engine.oil-pump"],
+        "tools": ["multímetro"],
+        "warning": "Não remova o interruptor com o motor quente."
       }
     ],
     "conclusion": "Se a luz acender com pressão medida abaixo do mínimo, pare o motor e procure oficina especializada. Se a pressão estiver correta, corrija o interruptor ou o chicote.",
@@ -297,6 +308,22 @@
         "ifFailed": "Troca de retentor exige remover câmbio/embreagem: procure oficina especializada.",
         "partIds": [],
         "tools": ["lanterna"]
+      },
+      {
+        "id": "diag.lubrication.oil-leak.check-5",
+        "order": 5,
+        "title": "Bujão, filtro, cárter e retentores",
+        "test": "Com o motor frio, inspecione bujão do cárter (anel N 013 849 2), base do filtro/suporte, junta do cárter e as regiões dianteira/traseira do virabrequim.",
+        "expected": "Sem óleo fresco escorrendo pelo bujão, base do filtro, borda do cárter ou traseira do motor.",
+        "ifFailed": "Troque o anel do bujão, vedação do suporte do filtro ou junta do cárter conforme o ponto; retentores do virabrequim exigem serviço de oficina.",
+        "partIds": [
+          "part.engine.crankcase-plug",
+          "part.engine.crankcase-gasket",
+          "part.engine.oil-filter",
+          "part.engine.crankshaft-seals"
+        ],
+        "tools": ["lanterna", "pano limpo"],
+        "warning": "Não confunda vazamento de motor com óleo de câmbio/embreagem; limpe e observe a origem."
       }
     ],
     "conclusion": "Após corrigir a origem, limpe o motor, rode alguns quilômetros e confira novamente o nível e as marcas de óleo antes de considerar o vazamento resolvido.",
@@ -904,6 +931,31 @@
         "ifFailed": "Se a compressão/consumo forem ruins, encaminhe para diagnóstico de anéis, retentores ou guias de válvula em oficina.",
         "partIds": [],
         "tools": []
+      },
+      {
+        "id": "diag.engine.oil-smoke.check-5",
+        "order": 5,
+        "title": "Vedadores de haste de válvula",
+        "test": "Fumaça azul persistente após recuperar o motor em descida (vácuo alto no coletor) sugere óleo passando pelos vedadores de haste/guias.",
+        "expected": "Sem fumaça azul contínua após a desaceleração e sem óleo nas velas.",
+        "ifFailed": "Avaliar troca dos vedadores 027 109 675 C com o cabeçote removido e medir guias/hastes.",
+        "partIds": [
+          "part.engine.valve-stem-seals",
+          "part.engine.valves",
+          "part.engine.cylinder-head"
+        ],
+        "tools": ["lanterna"]
+      },
+      {
+        "id": "diag.engine.oil-smoke.check-6",
+        "order": 6,
+        "title": "Anéis de pistão e compressão",
+        "test": "Consumo alto com fumaça constante, compressão baixa ou diferença entre cilindros pode indicar desgaste de anéis/cilindros.",
+        "expected": "Compressão dentro da faixa e diferença máxima de 3 bar entre cilindros (referência Haynes).",
+        "ifFailed": "Medir cilindros/pistões e avaliar retífica com troca de anéis e pinos.",
+        "partIds": ["part.engine.piston-rings", "part.engine.piston"],
+        "tools": ["compressômetro"],
+        "warning": "Serviço de retífica/oficina; não abrir o motor no carro de uso diário."
       }
     ],
     "conclusion": "Consumo alto com compressão normal pode envolver retentores/guias até 10 Nm; retífica e montagem interna exigem oficina especializada.",
@@ -1438,6 +1490,86 @@
     "review": {
       "status": "reviewed",
       "notes": "Árvore conferida contra manuais e dados técnicos em 19/12/2026; conferência física e teste de gases na unidade pendentes."
+    }
+  },
+  {
+    "id": "diag.engine.oil-leak",
+    "vehicleId": "gol-1995-cli-16",
+    "systemId": "engine",
+    "title": "Vazamento de óleo pelo motor (frente/traseira)",
+    "slug": "vazamento-de-oleo-pelo-motor",
+    "symptom": "Mancha de óleo sob o motor, cheiro de óleo queimado ou nível caindo sem fumaça no escape.",
+    "summary": "Limpe a região e observe a origem: tampa de válvulas, cárter, bujão, filtro/suporte, retentores do virabrequim ou vedadores internos.",
+    "urgency": "medium",
+    "order": 22,
+    "checks": [
+      {
+        "id": "diag.engine.oil-leak.check-1",
+        "order": 1,
+        "title": "Limpe e localize a origem",
+        "test": "Limpe a parte inferior do motor com pano e observe após alguns minutos de motor ligado se o óleo aparece na frente, na traseira ou nas laterais.",
+        "expected": "Ponto de origem definido sem confundir com óleo de câmbio.",
+        "ifFailed": "Siga para a inspeção do ponto indicado (tampa, cárter, filtro ou retentores).",
+        "partIds": ["part.engine.block", "part.engine.crankcase"],
+        "tools": ["lanterna", "pano limpo"]
+      },
+      {
+        "id": "diag.engine.oil-leak.check-2",
+        "order": 2,
+        "title": "Tampa de válvulas, respiro e bujão/cárter",
+        "test": "Confira vazamento na borda da tampa de válvulas (10 Nm), no respiro, no bujão do cárter (anel N 013 849 2, 30 Nm) e na borda do cárter (20 Nm em cruz, junta seca).",
+        "expected": "Bordas secas, respiro desobstruído e parafusos no torque correto.",
+        "ifFailed": "Troque a junta/anel correspondente e reaperte em cruz; troque o anel do bujão a cada troca de óleo.",
+        "partIds": [
+          "part.engine.valve-cover",
+          "part.engine.valve-cover-gasket",
+          "part.engine.crankcase",
+          "part.engine.crankcase-gasket",
+          "part.engine.crankcase-plug"
+        ],
+        "tools": ["torquímetro", "lanterna"]
+      },
+      {
+        "id": "diag.engine.oil-leak.check-3",
+        "order": 3,
+        "title": "Filtro de óleo, suporte e interruptor",
+        "test": "Inspecione a base do filtro, o suporte (25 Nm) e o interruptor de pressão; óleo escorrendo pela lateral perto do filtro costuma vir do anel do suporte ou do interruptor.",
+        "expected": "Sem óleo na base do filtro, no suporte ou ao redor do interruptor.",
+        "ifFailed": "Troque o anel do suporte/filtro ou o interruptor e confira o aperto.",
+        "partIds": ["part.engine.oil-filter", "part.lubrication.oil-pressure-switch"],
+        "tools": ["lanterna", "pano limpo"]
+      },
+      {
+        "id": "diag.engine.oil-leak.check-4",
+        "order": 4,
+        "title": "Retentor dianteiro e traseiro do virabrequim",
+        "test": "Vazamento atrás da polia do virabrequim indica retentor dianteiro; vazamento entre motor e câmbio (óleo escuro) indica retentor traseiro.",
+        "expected": "Sem óleo acumulado atrás da polia ou na junção motor/câmbio.",
+        "ifFailed": "Serviço de oficina: trocar o retentor correto com ferramenta adequada e conferir respiro/ventilação do cárter.",
+        "partIds": ["part.engine.crankshaft-seals", "part.engine.crankshaft-pulley"],
+        "tools": ["espelho", "lanterna"],
+        "warning": "Serviço de desmontagem de polia/volante; não executar sem ferramentas e apoio adequados."
+      },
+      {
+        "id": "diag.engine.oil-leak.check-5",
+        "order": 5,
+        "title": "Vedadores internos e excesso de pressão no cárter",
+        "test": "Confira respiro/ventilação do cárter e, se houver fumaça azul/consumo alto, avalie vedadores de haste e anéis.",
+        "expected": "Respiro livre e consumo de óleo normal.",
+        "ifFailed": "Corrigir ventilação do cárter e investigar vedadores/anéis conforme o diagnóstico de fumaça/consumo de óleo.",
+        "partIds": ["part.engine.valve-stem-seals", "part.engine.piston-rings"],
+        "tools": []
+      }
+    ],
+    "conclusion": "Vazamento externo simples resolve com junta/anel/torque correto. Vazamento pelos retentores do virabrequim ou excesso de pressão no cárter exige oficina e verificação da ventilação.",
+    "sources": [
+      "manual-ap1800-vw-ford",
+      "manual-reparacion-gol-g2",
+      "manual-haynes-golf-jetta-mk2"
+    ],
+    "review": {
+      "status": "reviewed",
+      "notes": "Árvore conferida contra manuais e dados técnicos em 19/12/2026; conferência física na unidade pendente."
     }
   }
 ]

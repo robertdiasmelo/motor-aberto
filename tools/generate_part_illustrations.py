@@ -502,6 +502,91 @@ def m_coolant_temp_sensor():
     )
 
 
+def m_air_filter():
+    return (
+        circle(0, 0, 120, STEEL_DARK, INK, 5)
+        + circle(0, 0, 106, "#c9b48f", INK, 4)
+        + "".join(
+            line(
+                86 * math.cos(i * math.pi / 24),
+                86 * math.sin(i * math.pi / 24),
+                112 * math.cos(i * math.pi / 24),
+                112 * math.sin(i * math.pi / 24),
+                AMBER_DARK if i % 2 else INK,
+                5,
+            )
+            for i in range(48)
+        )
+        + circle(0, 0, 58, STEEL, INK, 4)
+        + circle(0, 0, 26, AMBER, INK, 3)
+        + text(0, 142, "o papel retém a poeira e deixa o ar passar", AMBER, 13, weight=600)
+    )
+
+
+def m_crankshaft_seals():
+    return (
+        circle(-62, -4, 82, RUBBER, INK, 5)
+        + circle(-62, -4, 58, INK, STEEL_DARK, 4)
+        + circle(-62, -4, 38, STEEL, INK, 3)
+        + circle(72, 12, 56, RUBBER, INK, 5)
+        + circle(72, 12, 36, INK, STEEL_DARK, 4)
+        + circle(72, 12, 20, STEEL, INK, 3)
+        + path("M-140 110 Q-90 140 -36 108", stroke=COPPER, sw=7)
+        + text(0, 146, "vedam as duas pontas do virabrequim", AMBER, 13, weight=600)
+    )
+
+
+def m_valve_stem_seals():
+    return (
+        "".join(
+            line(-96 + i * 64, -100, -96 + i * 64, 42, STEEL, 12)
+            + path(
+                f"M{-124 + i * 64} 42 Q{-96 + i * 64} 78 {-68 + i * 64} 42 Z",
+                STEEL_DARK,
+                INK,
+                4,
+            )
+            + rect(-118 + i * 64, -78, 44, 20, 6, RED, INK, 3)
+            for i in range(4)
+        )
+        + text(0, 122, "impedem que o óleo desça pela haste", AMBER, 14, weight=600)
+    )
+
+
+def m_piston_rings():
+    return (
+        rect(-86, -120, 172, 196, 24, STEEL, INK, 5)
+        + "".join(rect(-96, -94 + i * 34, 192, 14, 4, AMBER, INK, 3) for i in range(3))
+        + circle(0, 20, 28, INK, STEEL_LIGHT, 5)
+        + rect(-18, 20, 36, 120, 10, STEEL_DARK, INK, 4)
+        + circle(-18, 94, 14, AMBER, INK, 3)
+        + circle(18, 94, 14, AMBER, INK, 3)
+        + text(0, 160, "vedam a compressão e raspam o óleo", AMBER, 13, weight=600)
+    )
+
+
+def m_crankshaft_pulley():
+    return (
+        circle(0, 0, 112, STEEL_DARK, INK, 5)
+        + "".join(circle(0, 0, 92 - i * 12, "none", STEEL, 3) for i in range(4))
+        + circle(0, 0, 34, STEEL_LIGHT, INK, 4)
+        + bolt(0, 0, 22, AMBER)
+        + path("M-150 72 Q0 156 150 72", stroke=RUBBER, sw=22)
+        + path("M-150 72 Q0 156 150 72", stroke=STEEL, sw=4, extra='stroke-dasharray="3 18"')
+        + text(0, 146, "transmite o giro para as correias", AMBER, 13, weight=600)
+    )
+
+
+def m_dipstick_tube():
+    return (
+        path("M-28 -92 L-28 24 Q-28 96 0 128 Q28 96 28 24 L28 -92", stroke=STEEL, sw=18)
+        + circle(-28, -106, 26, AMBER, INK, 4)
+        + path("M-28 -106 L-28 -36 L10 36", stroke=STEEL_LIGHT, sw=6)
+        + path("M-62 96 Q-36 126 -8 106", stroke=COPPER, sw=8)
+        + text(0, 152, "guia a vareta até o cárter", AMBER, 13, weight=600)
+    )
+
+
 def m_water_pump():
     return (
         circle(0, 10, 105, STEEL, INK, 5)
@@ -1498,6 +1583,12 @@ MOTIFS = {
     "part.engine.exhaust-manifold": m_exhaust_manifold,
     "part.engine.engine-mount": m_engine_mount,
     "part.engine.flywheel": m_flywheel,
+    "part.engine.air-filter": m_air_filter,
+    "part.engine.crankshaft-seals": m_crankshaft_seals,
+    "part.engine.valve-stem-seals": m_valve_stem_seals,
+    "part.engine.piston-rings": m_piston_rings,
+    "part.engine.crankshaft-pulley": m_crankshaft_pulley,
+    "part.lubrication.dipstick-tube": m_dipstick_tube,
     "part.cooling.radiator": m_radiator,
     "part.cooling.radiator-fan": m_radiator_fan,
     "part.cooling.thermostat": m_thermostat,

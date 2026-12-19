@@ -13,7 +13,7 @@
 
 | Sistema                              | Peças hoje | Grupos | Páginas | Entradas extraídas | Citações 505 |
 | ------------------------------------ | ---------- | ------ | ------- | ------------------ | ------------ |
-| Motor AP-1600                        | 18         | 57     | 384     | 1.000              | 108          |
+| Motor AP-1600                        | 23         | 57     | 384     | 1.000              | 108          |
 | Arrefecimento                        | 9          | 13     | 84      | 260                | 17           |
 | Ignição e injeção CFI                | 8          | 11     | 80      | 195                | 52           |
 | Alimentação e escape                 | 6          | 15     | 121     | 403                | 52           |
@@ -22,7 +22,7 @@
 | Suspensão e direção                  | 8          | 9      | 79      | 176                | 17           |
 | Freios                               | 8          | 10     | 99      | 206                | 26           |
 | Carroceria e chassi                  | 4          | 27     | 187     | 456                | 2            |
-| Lubrificação                         | 7          | 2      | 35      | 82                 | 16           |
+| Lubrificação                         | 8          | 2      | 35      | 82                 | 16           |
 | Elétrica, partida e carga            | 5          | 14     | 224     | 340                | 56           |
 | Iluminação e sinalização             | 4          | 3      | 30      | 37                 | 0            |
 | Painel e instrumentação              | 3          | 2      | 31      | 36                 | 13           |

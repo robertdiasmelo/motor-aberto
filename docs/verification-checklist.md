@@ -15,7 +15,7 @@
 
 **Revisor:** (nome/registro) **Data:** dd/mm/aaaa **Evidências:** (links/arquivos)
 
-## 2. Peças (106 do catálogo)
+## 2. Peças (112 do catálogo)
 
 | #   | Peça (`partId`) — sistema — OEM                                                                                                                           | OEM | Local | Função | Evidência | Revisor / data |
 | --- | --------------------------------------------------------------------------------------------------------------------------------------------------------- | --- | ----- | ------ | --------- | -------------- |
@@ -125,8 +125,14 @@
 | 104 | Tampa do radiador (`part.cooling.radiator-cap`) — Arrefecimento — OEM ref.: não listado separadamente; conferir pressão/marcação na unidade               | [ ] | [ ]   | [ ]    | [ ]       |                |
 | 105 | Interruptor térmico da ventoinha (`part.cooling.fan-switch`) — Arrefecimento — OEM ref.: 547 959 481; anel 377 121 980                                    | [ ] | [ ]   | [ ]    | [ ]       |                |
 | 106 | Sensor de temperatura do líquido (`part.cooling.coolant-temp-sensor`) — Arrefecimento — OEM ref.: 027 919 501 1 / 026 906 161 4 (conferir)                | [ ] | [ ]   | [ ]    | [ ]       |                |
+| 107 | Filtro de ar (elemento) (`part.engine.air-filter`) — Motor AP-1600 — OEM ref.: 551 129 620 / SPA 129 620 C                                                | [ ] | [ ]   | [ ]    | [ ]       |                |
+| 108 | Retentores do virabrequim (`part.engine.crankshaft-seals`) — Motor AP-1600 — OEM ref.: 048 103 051 / 026 103 085 E / 041 103 085                          | [ ] | [ ]   | [ ]    | [ ]       |                |
+| 109 | Retentores de haste de válvula (`part.engine.valve-stem-seals`) — Motor AP-1600 — OEM ref.: 027 109 675 C                                                 | [ ] | [ ]   | [ ]    | [ ]       |                |
+| 110 | Anéis de pistão e pinos (`part.engine.piston-rings`) — Motor AP-1600 — OEM ref.: SPA 198 181 / 027 107 411                                                | [ ] | [ ]   | [ ]    | [ ]       |                |
+| 111 | Polia do virabrequim e parafuso central (`part.engine.crankshaft-pulley`) — Motor AP-1600 — OEM ref.: 026 105 255 N / 026 105 229                         | [ ] | [ ]   | [ ]    | [ ]       |                |
+| 112 | Tubo da vareta de óleo (`part.lubrication.dipstick-tube`) — Lubrificação — OEM ref.: 026 103 634 3                                                        | [ ] | [ ]   | [ ]    | [ ]       |                |
 
-## 3. Procedimentos (22)
+## 3. Procedimentos (24)
 
 ### Trocar a junta da tampa de válvulas (`proc.engine.valve-cover-gasket`)
 
@@ -187,6 +193,20 @@
 - Passos: 6 · Ferramentas citadas: 4 · Avisos: 3
 - [ ] Testes de motor da ventoinha, interruptor (547 959 481) e sensor (027 919 501 1 / 026 906 161 4) reproduzíveis.
 - [ ] Faixa de acionamento 90–95 °C / 93–97 °C (referência AP-600) confirmada na unidade.
+- [ ] Evidência registrada sem placa/VIN/nº do motor. Revisor: (nome/registro) — Data: dd/mm/aaaa
+
+### Trocar o filtro de ar (`proc.engine.air-filter`)
+
+- Passos: 5 · Ferramentas citadas: 2 · Avisos: 2
+- [ ] Sequência reproduzível no carro real (motor frio, caixa do filtro sobre TBI).
+- [ ] Elemento 551 129 620 / SPA 129 620 C e vedação da caixa conferidos.
+- [ ] Evidência registrada sem placa/VIN/nº do motor. Revisor: (nome/registro) — Data: dd/mm/aaaa
+
+### Trocar o interruptor de pressão de óleo (`proc.lubrication.oil-pressure-switch`)
+
+- Passos: 4 · Ferramentas citadas: 4 · Avisos: 3
+- [ ] Torque de referência 25 Nm e rosca conferidos no manual da unidade.
+- [ ] Luz de pressão apaga após a partida e não há vazamento.
 - [ ] Evidência registrada sem placa/VIN/nº do motor. Revisor: (nome/registro) — Data: dd/mm/aaaa
 
 ### Trocar as velas de ignição (`proc.ignition.spark-plugs`)

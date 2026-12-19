@@ -13,7 +13,7 @@ O laboratório vai atrás do **quebra-cabeça completo do Gol G2**, mas com **di
 - **Opções da unidade** (A/C, direção hidráulica, vidros/travas elétricas, limpador traseiro, alarme) são condicionais: só cadastrar após confirmação na unidade física; nunca presumir.
 - **Verdade:** sem fonte ou conferência física, fica pendente. `reviewed` é o teto sem revisão humana; `verified` só com revisor, data e evidência.
 
-**Horizonte do plano:** 50 novas fichas Nível 1, 71 kits Nível 1 e 15 itens Nível 2 mapeados em 8 lotes. As contagens diminuem conforme o inventário é concluído.
+**Horizonte do plano:** 44 novas fichas Nível 1, 63 kits Nível 1 e 15 itens Nível 2 mapeados em 8 lotes. As contagens diminuem conforme o inventário é concluído.
 
 ## 2. Antes de conteúdo: fundação do detalhe (Fase A)
 
@@ -37,7 +37,7 @@ Cada lote é uma fatia vertical completa (conteúdo + dados + mídia/3D + práti
 | Lote | Título                                              | Sistemas                                    | N1 (fichas + kits) | N2  | Objetivo                                                                                                                                               |
 | ---- | --------------------------------------------------- | ------------------------------------------- | ------------------ | --- | ------------------------------------------------------------------------------------------------------------------------------------------------------ |
 | 0    | **Piloto — Arrefecimento completo**                 | `cooling`                                   | 0 (0 + 0)          | 1   | Fechar o primeiro sistema 100% Nível 1 e validar a fundação de detalhe progressivo (fatos técnicos, kits de fixação/vedação, oficina e prática).       |
-| 1    | **Motor AP-1600 e lubrificação — dados de oficina** | `engine`, `lubrication`                     | 14 (6 + 8)         | 3   | Completar o motor que já é o sistema mais maduro em 3D: lacunas de serviço (filtro de ar, retentores, anéis, fixação) e dados estruturados de oficina. |
+| 1    | **Motor AP-1600 e lubrificação — dados de oficina** | `engine`, `lubrication`                     | 0 (0 + 0)          | 3   | Completar o motor que já é o sistema mais maduro em 3D: lacunas de serviço (filtro de ar, retentores, anéis, fixação) e dados estruturados de oficina. |
 | 2    | **Ignição/injeção CFI e alimentação/escape**        | `ignition`, `fuel-exhaust`                  | 19 (10 + 9)        | 3   | Cobrir o coração do CFI/TBI e o escape: itens de falha e desgaste com rastreabilidade de OEM e diagnóstico.                                            |
 | 3    | **Freios e suspensão/direção — segurança**          | `brakes`, `suspension`                      | 19 (7 + 12)        | 0   | Fechar os itens de segurança e desgaste mais cobrados: pinças, mangueiras, freio de mão, pivôs, buchas, coxins, molas e direção.                       |
 | 4    | **Transmissão/embreagem e rodas**                   | `transmission`, `wheels`                    | 14 (4 + 10)        | 1   | Completar embreagem, coifas/retentores do câmbio, fixação da caixa, rolamentos de roda, calotas e estepe.                                              |
@@ -56,9 +56,9 @@ Critérios de saída de cada lote:
 
 ### Lote 1 — Motor AP-1600 e lubrificação — dados de oficina
 
-- [ ] Lacunas Nível 1 cobertas; tabela de torques/folgas/variantes ligada a cada peça.
-- [ ] Kits de fixação do cabeçote, coletores, cárter, coxins e tampa estruturados.
-- [ ] Procedimento de filtro de ar e diagnóstico ampliado.
+- [x] Lacunas Nível 1 cobertas; tabela de torques/folgas/variantes ligada a cada peça.
+- [x] Kits de fixação do cabeçote, coletores, cárter, coxins e tampa estruturados.
+- [x] Procedimento de filtro de ar e diagnóstico ampliado.
 
 ### Lote 2 — Ignição/injeção CFI e alimentação/escape
 
@@ -117,8 +117,8 @@ Critérios detalhados de DoD por peça/sistema e a arquitetura de apresentação
 
 ## 5. Próxima sessão — retomar
 
-1. Abrir o Lote 1 — Motor AP-1600 e lubrificação — dados de oficina: lacunas Nível 1 (filtro de ar, retentores, anéis, polia), kits de fixação e tabela de torques/folgas ligada a cada peça.
-2. Manter o item Nível 2 de Arrefecimento (válvula reguladora) em conferência na unidade antes de cadastrar.
+1. Abrir o Lote 2 — Ignição/injeção CFI e alimentação/escape: módulo TFI, tampa/rotor, injetor monoponto, atuadores, kit de vedação do CFI e escape completo.
+2. Manter os itens Nível 2 (válvulas/internos de bomba, bronzinas e válvula reguladora de arrefecimento) em conferência na unidade antes de cadastrar.
 3. Ao final de cada bloco: `pnpm content:coverage --write`, rodar os gates, commitar com Conventional Commits e publicar.
 
 ## 6. Riscos e decisões em aberto

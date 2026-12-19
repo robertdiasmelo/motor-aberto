@@ -7,6 +7,7 @@ import {
   GOL_UNDERBODY_MODEL_URL,
   GOL_WHEEL_CATALOG_MODEL_URL,
 } from "./modelAssets";
+import { PART_PREVIEW_ALIAS_BY_ID } from "./partModels";
 import { PART_VIEWS } from "./partViews";
 import { SCENE_PART_MODEL_BY_ID } from "./scenePartModels";
 
@@ -36,20 +37,32 @@ function modelFileUrl(modelUrl: string): URL {
 }
 
 describe("modelos 3D de prévia do catálogo", () => {
-  it("cobre todas as 106 peças sem modelos procedurais", () => {
+  it("cobre todas as 112 peças sem modelos procedurais", () => {
     const detailedIds = new Set(PART_VIEWS.map((view) => view.partId));
     const sceneIds = new Set(SCENE_PART_MODEL_BY_ID.keys());
+    const aliasIds = new Set(PART_PREVIEW_ALIAS_BY_ID.keys());
 
-    expect(catalog.parts).toHaveLength(106);
+    expect(catalog.parts).toHaveLength(112);
     expect(detailedIds.size).toBe(25);
     expect(sceneIds.size).toBe(81);
+    expect(aliasIds.size).toBe(6);
     for (const part of catalog.parts) {
-      expect(detailedIds.has(part.id) || sceneIds.has(part.id), part.id).toBe(true);
+      const aliasBase = PART_PREVIEW_ALIAS_BY_ID.get(part.id);
+      expect(
+        detailedIds.has(part.id) ||
+          sceneIds.has(part.id) ||
+          (aliasBase !== undefined && detailedIds.has(aliasBase)),
+        part.id,
+      ).toBe(true);
     }
     for (const id of detailedIds) {
       expect(sceneIds.has(id), id).toBe(false);
     }
-    expect(detailedIds.size + sceneIds.size).toBe(catalog.parts.length);
+    for (const [aliasId, baseId] of PART_PREVIEW_ALIAS_BY_ID) {
+      expect(detailedIds.has(baseId), baseId).toBe(true);
+      expect(detailedIds.has(aliasId) || sceneIds.has(aliasId), aliasId).toBe(false);
+    }
+    expect(detailedIds.size + sceneIds.size + aliasIds.size).toBe(catalog.parts.length);
   });
 
   it("exporta nos GLBs de cena os nós/prefixos de cada peça migrada", () => {

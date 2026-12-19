@@ -6,7 +6,7 @@ test.describe("regressão visual", () => {
   test("catálogo inicial", async ({ page }) => {
     test.slow();
     await page.goto("/");
-    await expect(page.getByTestId("part-card")).toHaveCount(106);
+    await expect(page.getByTestId("part-card")).toHaveCount(112);
     await page.getByRole("button", { name: "Pular tour" }).click();
     await expect(page.getByTestId("onboarding-tour")).toBeHidden();
     await page.evaluate(() => document.fonts.ready);

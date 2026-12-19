@@ -11,6 +11,7 @@ import {
 } from "react";
 import { ACESFilmicToneMapping, Box3, type Camera, Spherical, Vector3 } from "three";
 import { prepareEngineModel } from "./engineModel.js";
+import { PART_PREVIEW_ALIAS_BY_ID } from "./partModels.js";
 import { SCENE_PART_MODEL_BY_ID, type ScenePartModel } from "./scenePartModels.js";
 import { prepareUnderbodyPartModel } from "./underbodyModel.js";
 import type { VehicleViewerProfile } from "./vehicleProfiles.js";
@@ -82,7 +83,10 @@ function EnginePartMesh({
   partId: string;
   viewerProfile: VehicleViewerProfile;
 }) {
-  const model = viewerProfile.partModelsById.get(partId);
+  const basePartId = PART_PREVIEW_ALIAS_BY_ID.get(partId);
+  const model =
+    viewerProfile.partModelsById.get(partId) ??
+    (basePartId ? viewerProfile.partModelsById.get(basePartId) : undefined);
   const { scene } = useGLTF(viewerProfile.engineModelUrl);
   const prepared = useMemo(() => {
     if (!model) {
@@ -122,7 +126,11 @@ function EnginePartMesh({
 type PreviewSource = { kind: "engine-part" } | { kind: "underbody-part"; model: ScenePartModel };
 
 function previewSource(partId: string, viewerProfile: VehicleViewerProfile): PreviewSource {
-  if (viewerProfile.partModelsById.has(partId)) {
+  const aliasBase = PART_PREVIEW_ALIAS_BY_ID.get(partId);
+  if (
+    viewerProfile.partModelsById.has(partId) ||
+    (aliasBase !== undefined && viewerProfile.partModelsById.has(aliasBase))
+  ) {
     return { kind: "engine-part" };
   }
   const model = SCENE_PART_MODEL_BY_ID.get(partId);

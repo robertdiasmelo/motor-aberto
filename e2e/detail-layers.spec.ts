@@ -80,6 +80,7 @@ test.describe("ficha em camadas e dados de oficina", () => {
         "027 919 501 1",
       ],
       ["part.cooling.radiator-cap", "Tampa do radiador", "1,20–1,35"],
+      ["part.engine.air-filter", "Filtro de ar (elemento)", "551 129 620"],
     ] as const) {
       await page.locator(`[data-testid="part-card"][data-part-id="${partId}"]`).click();
       const detail = page.getByRole("complementary", { name: `Detalhes de ${name}` });

@@ -3,6 +3,7 @@ import { loadVehicleCatalog } from "../content";
 
 import { explodePosition } from "./explode";
 import { GOL_AUXILIARY_SYSTEM_MESHES } from "./golAuxiliarySystems";
+import { PART_PREVIEW_ALIAS_BY_ID } from "./partModels";
 import { PART_VIEWS } from "./partViews";
 import { GOL_VIEWER_PROFILE } from "./vehicleProfiles";
 
@@ -17,11 +18,16 @@ describe("partViews", () => {
     const viewIds = new Set(PART_VIEWS.map((view) => view.partId));
 
     expect(PART_VIEWS).toHaveLength(25);
-    expect(engineIds.size).toBe(18);
+    expect(engineIds.size).toBe(23);
     expect(viewIds.size).toBe(PART_VIEWS.length);
 
     for (const id of engineIds) {
-      expect(viewIds.has(id)).toBe(true);
+      const alias = PART_PREVIEW_ALIAS_BY_ID.get(id);
+      expect(viewIds.has(id) || (alias !== undefined && viewIds.has(alias)), id).toBe(true);
+    }
+    for (const [partId, baseId] of PART_PREVIEW_ALIAS_BY_ID) {
+      expect(catalogIds.has(partId), partId).toBe(true);
+      expect(viewIds.has(baseId), baseId).toBe(true);
     }
     for (const id of viewIds) {
       expect(catalogIds.has(id)).toBe(true);

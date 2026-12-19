@@ -5,11 +5,11 @@
 
 ## 1. Resumo executivo
 
-- **Base atual:** 106 peças em 17 sistemas, 68 montagens, 106 ocorrências e 97 relações mecânicas.
-- **Didática e mídia:** 106/106 peças com explicação simples, 106/106 com analogia e 106/106 com ilustração SVG própria. A prévia 3D detalhada cobre 103/103 peças e não depende mais de modelos procedurais (validado por `scenePartModels.test.ts`).
-- **Prática:** 22 procedimentos (117 etapas, 10 com torque estruturado), 21 diagnósticos (89 verificações) e 10 etapas na trilha guiada. Todos os sistemas têm ao menos 1 procedimento e 1 diagnóstico.
-- **Oficina (dados duros):** 47/106 peças com OEM (77 referências ao todo, ~1,6 por peça com OEM); 59/106 com material; 106/106 com notas de serviço; 87/106 com ferramentas. **É aqui que está a maior lacuna.**
-- **Lacunas mapeadas:** 136 itens — 121 de Nível 1 (50 novas fichas + 71 kits de fixação/vedação/acabamento) e 15 de Nível 2 (internos/oficina). Se todo o Nível 1 for concluído, o catálogo passa de 106 para ~156 fichas de peça, com mais de uma centena de micro-peças dentro de kits — sem transformar cada parafuso em card.
+- **Base atual:** 112 peças em 17 sistemas, 68 montagens, 112 ocorrências e 103 relações mecânicas.
+- **Didática e mídia:** 112/112 peças com explicação simples, 112/112 com analogia e 112/112 com ilustração SVG própria. A prévia 3D detalhada cobre 103/103 peças e não depende mais de modelos procedurais (validado por `scenePartModels.test.ts`).
+- **Prática:** 24 procedimentos (126 etapas, 10 com torque estruturado), 22 diagnósticos (98 verificações) e 10 etapas na trilha guiada. Todos os sistemas têm ao menos 1 procedimento e 1 diagnóstico.
+- **Oficina (dados duros):** 54/112 peças com OEM (91 referências ao todo, ~1,7 por peça com OEM); 65/112 com material; 112/112 com notas de serviço; 93/112 com ferramentas. **É aqui que está a maior lacuna.**
+- **Lacunas mapeadas:** 122 itens — 107 de Nível 1 (44 novas fichas + 63 kits de fixação/vedação/acabamento) e 15 de Nível 2 (internos/oficina). Se todo o Nível 1 for concluído, o catálogo passa de 112 para ~156 fichas de peça, com mais de uma centena de micro-peças dentro de kits — sem transformar cada parafuso em card.
 - **Universo do catálogo G2 (Edição 06/2008):** 2.124 páginas, 234 grupos e 4.270 entradas extraídas automaticamente; 393 citam literalmente a aplicação 505 (piso aproximado, ver ressalvas). O catálogo cobre todas as versões Gol/Saveiro 1994–2002; o laboratório foca a 505 base (Gol 2 portas 1.6 AP-1600 CFI, 1995).
 - **Estratégia:** níveis 1/2/3 + apresentação em camadas (Entender → No carro → Oficina) + micro-peças agrupadas em kits. O plano em lotes verticais está em [plan-cobertura-gol-g2.md](plan-cobertura-gol-g2.md).
 
@@ -30,37 +30,37 @@
 
 ## 3. Radiografia atual por sistema
 
-| Sistema                                  | Peças   | Mont.  | Ocorr.  | Rel.   | Proc. (torques) | Diag. (checks) | OEM        | Material   | Lacunas N1 (ficha+kit) | Lacunas N2 | Novas fichas N1 |
-| ---------------------------------------- | ------- | ------ | ------- | ------ | --------------- | -------------- | ---------- | ---------- | ---------------------- | ---------- | --------------- |
-| 1. Motor AP-1600                         | 18      | 12     | 18      | 21     | 3 (7)           | 1 (4)          | 18/18      | 17/18      | 9 (5+4)                | 1          | 5               |
-| 2. Arrefecimento                         | 9       | 3      | 9       | 8      | 4 (0)           | 3 (15)         | 8/9        | 9/9        | 0 (0+0)                | 1          | 0               |
-| 3. Ignição e injeção CFI                 | 8       | 3      | 8       | 11     | 1 (1)           | 1 (5)          | 8/8        | 6/8        | 10 (7+3)               | 2          | 7               |
-| 4. Alimentação e escape                  | 6       | 3      | 6       | 6      | 1 (0)           | 1 (4)          | 4/6        | 4/6        | 9 (3+6)                | 1          | 3               |
-| 5. Transmissão e embreagem               | 6       | 5      | 6       | 6      | 1 (0)           | 1 (4)          | 2/6        | 3/6        | 8 (2+6)                | 1          | 2               |
-| 6. Rodas e pneus                         | 3       | 2      | 3       | 2      | 1 (0)           | 1 (4)          | 0/3        | 3/3        | 6 (2+4)                | 0          | 2               |
-| 7. Suspensão e direção                   | 8       | 4      | 8       | 7      | 1 (0)           | 1 (4)          | 0/8        | 4/8        | 10 (4+6)               | 0          | 4               |
-| 8. Freios                                | 8       | 4      | 8       | 8      | 1 (0)           | 1 (4)          | 0/8        | 4/8        | 9 (3+6)                | 0          | 3               |
-| 9. Carroceria e chassi                   | 4       | 4      | 4       | 3      | 1 (0)           | 1 (4)          | 0/4        | 2/4        | 9 (3+6)                | 2          | 3               |
-| 10. Lubrificação                         | 7       | 3      | 7       | 1      | 1 (2)           | 2 (8)          | 6/7        | 6/7        | 5 (1+4)                | 2          | 1               |
-| 11. Elétrica, partida e carga            | 5       | 4      | 5       | 5      | 1 (0)           | 2 (9)          | 1/5        | 1/5        | 8 (3+5)                | 1          | 3               |
-| 12. Iluminação e sinalização             | 4       | 3      | 4       | 4      | 1 (0)           | 1 (4)          | 0/4        | 0/4        | 7 (5+2)                | 0          | 5               |
-| 13. Painel e instrumentação              | 3       | 2      | 3       | 3      | 1 (0)           | 1 (4)          | 0/3        | 0/3        | 5 (1+4)                | 0          | 1               |
-| 14. Ventilação e aquecimento             | 3       | 3      | 3       | 2      | 1 (0)           | 1 (4)          | 0/3        | 0/3        | 6 (2+4)                | 1          | 2               |
-| 15. Limpadores e lavador                 | 4       | 3      | 4       | 3      | 1 (0)           | 1 (4)          | 0/4        | 0/4        | 6 (3+3)                | 0          | 3               |
-| 16. Cabine, segurança e acabamento       | 5       | 5      | 5       | 3      | 1 (0)           | 1 (4)          | 0/5        | 0/5        | 8 (4+4)                | 0          | 4               |
-| 17. Travas, vidros, retrovisores e áudio | 5       | 5      | 5       | 4      | 1 (0)           | 1 (4)          | 0/5        | 0/5        | 6 (2+4)                | 3          | 2               |
-| **Total**                                | **106** | **68** | **106** | **97** | **22 (10)**     | **21 (89)**    | **47/106** | **59/106** | **121 (50+71)**        | **15**     | **50**          |
+| Sistema                                  | Peças   | Mont.  | Ocorr.  | Rel.    | Proc. (torques) | Diag. (checks) | OEM        | Material   | Lacunas N1 (ficha+kit) | Lacunas N2 | Novas fichas N1 |
+| ---------------------------------------- | ------- | ------ | ------- | ------- | --------------- | -------------- | ---------- | ---------- | ---------------------- | ---------- | --------------- |
+| 1. Motor AP-1600                         | 23      | 12     | 23      | 26      | 4 (7)           | 2 (11)         | 23/23      | 22/23      | 0 (0+0)                | 1          | 0               |
+| 2. Arrefecimento                         | 9       | 3      | 9       | 8       | 4 (0)           | 3 (15)         | 8/9        | 9/9        | 0 (0+0)                | 1          | 0               |
+| 3. Ignição e injeção CFI                 | 8       | 3      | 8       | 11      | 1 (1)           | 1 (5)          | 8/8        | 6/8        | 10 (7+3)               | 2          | 7               |
+| 4. Alimentação e escape                  | 6       | 3      | 6       | 6       | 1 (0)           | 1 (4)          | 4/6        | 4/6        | 9 (3+6)                | 1          | 3               |
+| 5. Transmissão e embreagem               | 6       | 5      | 6       | 6       | 1 (0)           | 1 (4)          | 2/6        | 3/6        | 8 (2+6)                | 1          | 2               |
+| 6. Rodas e pneus                         | 3       | 2      | 3       | 2       | 1 (0)           | 1 (4)          | 0/3        | 3/3        | 6 (2+4)                | 0          | 2               |
+| 7. Suspensão e direção                   | 8       | 4      | 8       | 7       | 1 (0)           | 1 (4)          | 0/8        | 4/8        | 10 (4+6)               | 0          | 4               |
+| 8. Freios                                | 8       | 4      | 8       | 8       | 1 (0)           | 1 (4)          | 0/8        | 4/8        | 9 (3+6)                | 0          | 3               |
+| 9. Carroceria e chassi                   | 4       | 4      | 4       | 3       | 1 (0)           | 1 (4)          | 0/4        | 2/4        | 9 (3+6)                | 2          | 3               |
+| 10. Lubrificação                         | 8       | 3      | 8       | 2       | 2 (2)           | 2 (10)         | 8/8        | 7/8        | 0 (0+0)                | 2          | 0               |
+| 11. Elétrica, partida e carga            | 5       | 4      | 5       | 5       | 1 (0)           | 2 (9)          | 1/5        | 1/5        | 8 (3+5)                | 1          | 3               |
+| 12. Iluminação e sinalização             | 4       | 3      | 4       | 4       | 1 (0)           | 1 (4)          | 0/4        | 0/4        | 7 (5+2)                | 0          | 5               |
+| 13. Painel e instrumentação              | 3       | 2      | 3       | 3       | 1 (0)           | 1 (4)          | 0/3        | 0/3        | 5 (1+4)                | 0          | 1               |
+| 14. Ventilação e aquecimento             | 3       | 3      | 3       | 2       | 1 (0)           | 1 (4)          | 0/3        | 0/3        | 6 (2+4)                | 1          | 2               |
+| 15. Limpadores e lavador                 | 4       | 3      | 4       | 3       | 1 (0)           | 1 (4)          | 0/4        | 0/4        | 6 (3+3)                | 0          | 3               |
+| 16. Cabine, segurança e acabamento       | 5       | 5      | 5       | 3       | 1 (0)           | 1 (4)          | 0/5        | 0/5        | 8 (4+4)                | 0          | 4               |
+| 17. Travas, vidros, retrovisores e áudio | 5       | 5      | 5       | 4       | 1 (0)           | 1 (4)          | 0/5        | 0/5        | 6 (2+4)                | 3          | 2               |
+| **Total**                                | **112** | **68** | **112** | **103** | **24 (10)**     | **22 (98)**    | **54/112** | **65/112** | **107 (44+63)**        | **15**     | **44**          |
 
 ### Dimensões de cobertura
 
 | Dimensão                   | O que mede                                              | Estado atual                                      | Leitura                                                                                                    |
 | -------------------------- | ------------------------------------------------------- | ------------------------------------------------- | ---------------------------------------------------------------------------------------------------------- |
-| **Identidade e navegação** | Peça com ocorrência, sistema, montagem e relações       | 106/106 ocorrências · 97 relações                 | Base sólida; relações ainda concentradas em matesWith/elétricas/fluido — ampliar fixação/vedação com kits. |
+| **Identidade e navegação** | Peça com ocorrência, sistema, montagem e relações       | 112/112 ocorrências · 103 relações                | Base sólida; relações ainda concentradas em matesWith/elétricas/fluido — ampliar fixação/vedação com kits. |
 | **Didática**               | Explicação simples, analogia, mídia e localização       | 100,0% descrição · 100,0% analogia · 100,0% SVG   | Cobertura total; manter o mesmo padrão em cada peça nova.                                                  |
 | **3D**                     | Prévia 3D detalhada própria por peça                    | 103/103 peças (25 motor + 78 cena)                | Completo, mas o orçamento de GLBs está apertado (ver riscos no plano).                                     |
-| **Oficina**                | OEM, material, medidas, torques, ferramentas, variantes | 44,3% OEM · 55,7% material · 10 etapas com torque | Prioridade máxima: dados estruturados e kits de fixação/vedação.                                           |
-| **Prática**                | Procedimentos, diagnósticos, quiz e trilha              | 22 proc. · 21 diag. · 10 etapas                   | Todo sistema tem ao menos 1 de cada; faltam procedimentos de troca reais e diagnósticos mais profundos.    |
-| **Lacunas mapeadas**       | Itens candidatos com grupo de catálogo                  | 136 itens em 8 lotes                              | Inventário vivo; diminui conforme os lotes são concluídos.                                                 |
+| **Oficina**                | OEM, material, medidas, torques, ferramentas, variantes | 48,2% OEM · 58,0% material · 10 etapas com torque | Prioridade máxima: dados estruturados e kits de fixação/vedação.                                           |
+| **Prática**                | Procedimentos, diagnósticos, quiz e trilha              | 24 proc. · 22 diag. · 10 etapas                   | Todo sistema tem ao menos 1 de cada; faltam procedimentos de troca reais e diagnósticos mais profundos.    |
+| **Lacunas mapeadas**       | Itens candidatos com grupo de catálogo                  | 122 itens em 8 lotes                              | Inventário vivo; diminui conforme os lotes são concluídos.                                                 |
 
 ## 4. Universo do catálogo G2 × escopo do laboratório
 
@@ -73,7 +73,7 @@ O snapshot de **Catálogo de Peças e Acessórios Gol/Saveiro 1994–2002 — Ed
 
 | Sistema                                                 | Peças hoje | Grupos no catálogo | Páginas | Entradas extraídas | Citações 505 |
 | ------------------------------------------------------- | ---------- | ------------------ | ------- | ------------------ | ------------ |
-| Motor AP-1600                                           | 18         | 57                 | 384     | 1.000              | 108          |
+| Motor AP-1600                                           | 23         | 57                 | 384     | 1.000              | 108          |
 | Arrefecimento                                           | 9          | 13                 | 84      | 260                | 17           |
 | Ignição e injeção CFI                                   | 8          | 11                 | 80      | 195                | 52           |
 | Alimentação e escape                                    | 6          | 15                 | 121     | 403                | 52           |
@@ -82,7 +82,7 @@ O snapshot de **Catálogo de Peças e Acessórios Gol/Saveiro 1994–2002 — Ed
 | Suspensão e direção                                     | 8          | 9                  | 79      | 176                | 17           |
 | Freios                                                  | 8          | 10                 | 99      | 206                | 26           |
 | Carroceria e chassi                                     | 4          | 27                 | 187     | 456                | 2            |
-| Lubrificação                                            | 7          | 2                  | 35      | 82                 | 16           |
+| Lubrificação                                            | 8          | 2                  | 35      | 82                 | 16           |
 | Elétrica, partida e carga                               | 5          | 14                 | 224     | 340                | 56           |
 | Iluminação e sinalização                                | 4          | 3                  | 30      | 37                 | 0            |
 | Painel e instrumentação                                 | 3          | 2                  | 31      | 36                 | 13           |
@@ -124,55 +124,39 @@ Os lotes são fatias verticais: cada um fecha um conjunto de sistemas em conteú
 
 **Objetivo:** Completar o motor que já é o sistema mais maduro em 3D: lacunas de serviço (filtro de ar, retentores, anéis, fixação) e dados estruturados de oficina.
 
-#### 1. Motor AP-1600 (`engine`) — 18 peças hoje · +5 fichas N1 + 4 kits N1 · 1 item N2
+#### 1. Motor AP-1600 (`engine`) — 23 peças hoje · +0 fichas N1 + 0 kits N1 · 1 item N2
 
 **Meta do sistema:** Motor AP-1600 completo em serviço e dados de oficina: ar, vedações, retentores, fixação e internos essenciais.
 
 **Foco de micro-peças e dados:** Kits de fixação do cabeçote, coletores, cárter, coxins e tampa de válvulas; parafusos de uso único e sequências de aperto.
 
-| Candidato                                              | Forma | Nível | Prioridade | Grupo(s)                     | Por que / observação                                                                               |
-| ------------------------------------------------------ | ----- | ----- | ---------- | ---------------------------- | -------------------------------------------------------------------------------------------------- |
-| Filtro de ar (elemento)                                | ficha | N1    | P0         | `133-30`, `133-25`           | Elemento redondo do CFI/TBI; troca simples e hoje sem ficha própria.                               |
-| Anéis de pistão e pinos                                | ficha | N1    | P1         | `107-10`, `107-20`           | Item de desgaste interno; manter avisos de retífica e medição.                                     |
-| Fixação do motor: coxins, batentes e parafusos         | kit   | N1    | P1         | `199-10`                     | Coxim LE/LD (377 199 381 E / 382 E), coxim dianteiro, batente e fixações; amplia a ficha do coxim. |
-| Juntas dos coletores de admissão e escape              | kit   | N1    | P1         | `133-41`, `133-42`, `129-47` | Juntas, prisioneiros, porcas e molas; complementa as fichas dos coletores.                         |
-| Polia do virabrequim e parafuso central                | ficha | N1    | P1         | `105-10`                     | Parafuso de uso único; registrar torque do manual da unidade e divergência AP1800 × Haynes.        |
-| Retentores de haste de válvula (vedadores)             | ficha | N1    | P1         | `109-10`                     | Consumo de óleo e fumaça; serviço exige cabeçote removido.                                         |
-| Retentores dianteiro e traseiro do virabrequim         | ficha | N1    | P1         | `105-10`, `103-50`           | Vazamentos de óleo; conferir diâmetro e aplicação por ano/etiqueta.                                |
-| Tampa de óleo, respiro e vedações da tampa de válvulas | kit   | N1    | P1         | `103-50`                     | Tampão de enchimento, respiro e vedações; complementa a tampa de válvulas.                         |
-| Jogo de juntas do motor (parcial/superior)             | kit   | N1    | P2         | `103-50`, `121-10`, `133-41` | Visão de conjunto para orçamento; cada junta continua detalhada na peça-mãe.                       |
-| Bronzinas de mancal e de biela                         | ficha | N2    | P2         | `105-01`, `105-10`, `105-20` | Interno de retífica; aprofundar em modo oficina com folgas e medidas.                              |
+| Candidato                      | Forma | Nível | Prioridade | Grupo(s)                     | Por que / observação                                                  |
+| ------------------------------ | ----- | ----- | ---------- | ---------------------------- | --------------------------------------------------------------------- |
+| Bronzinas de mancal e de biela | ficha | N2    | P2         | `105-01`, `105-10`, `105-20` | Interno de retífica; aprofundar em modo oficina com folgas e medidas. |
 
 **Lacunas de dados e oficina:**
 
-- Tabela estruturada de torques, folgas e sequências (cabeçote 40 Nm + 60 Nm + 180°, tampa 10 Nm, cárter 20 Nm, bujão 30 Nm, velas 25 Nm, coxins e parafusos de uso único) com fonte por linha.
-- Variantes da 505: base × +MMX/+658 e mudanças por data (juntas, parafusos, coletores) ligadas aos números OEM.
-- OEMs faltantes (filtro de ar, retentores, anéis, polia) extraídos dos catálogos e validados pela etiqueta/VIN antes de compra.
-- Capacidades e fluidos (óleo 3,0/3,5 L, especificação API) como ficha de insumo do sistema, sem virar peça.
+- Variantes da 505 (base × +MMX/+658 e mudanças por data de juntas/parafusos/coletores) ainda dependem da etiqueta/VIN e conferência na unidade.
+- OEMs de filtro de ar, retentores, anéis, polia e tubo da vareta extraídos do catálogo 2008; validar a aplicação exata na unidade (medidas/versões divergentes).
+- Folgas internas de anéis/retífica e torque divergente do parafuso central da polia (AP1800 90 Nm + 1/2 volta × Haynes 200 Mk2 200 Nm) dependem do manual da unidade.
 
 **Prática sugerida:** procedimentos — Trocar o filtro de ar; Trocar retentor dianteiro/traseiro do virabrequim (Nível 2, avisos e ferramentas); Inspecionar vazamentos e fixações do motor. Diagnósticos — Ampliar 'Fumaça no escape ou consumo de óleo' com teste de retentores/vedadores; Novo: vazamento de óleo pelo motor (frente/traseira).
 
-#### 10. Lubrificação (`lubrication`) — 7 peças hoje · +1 fichas N1 + 4 kits N1 · 2 itens N2
+#### 10. Lubrificação (`lubrication`) — 8 peças hoje · +0 fichas N1 + 0 kits N1 · 2 itens N2
 
 **Meta do sistema:** Lubrificação completa com vedação do cárter, filtro/bomba e interruptor bem documentados, sem criar ficha para cada parafuso solto.
 
 **Foco de micro-peças e dados:** Anel do bujão, parafusos/sequência do cárter, suporte/vedação do filtro, tubo da vareta e conexão do interruptor de pressão.
 
-| Candidato                                             | Forma | Nível | Prioridade | Grupo(s)           | Por que / observação                                                                              |
-| ----------------------------------------------------- | ----- | ----- | ---------- | ------------------ | ------------------------------------------------------------------------------------------------- |
-| Anel de vedação do bujão do cárter                    | kit   | N1    | P0         | `103-10`           | Anel N 013 849 2 (A14×20) deve ser trocado junto com o bujão; fica como kit da ficha do bujão.    |
-| Conector e terminal do interruptor de pressão de óleo | kit   | N1    | P1         | `115-05`           | Terminal, capa e aperto; hoje a ficha cobre a peça, mas não a ligação elétrica.                   |
-| Parafusos, juntas e fixação do cárter                 | kit   | N1    | P1         | `103-10`           | Parafusos M6 em cruz (20 Nm) e junta seca; já descrito no procedimento, falta tabela estruturada. |
-| Suporte, anel e vedação do filtro de óleo             | kit   | N1    | P1         | `115-05`           | Suporte, anel de vedação e fixação; conferir vazamento na base do filtro.                         |
-| Tubo da vareta de óleo                                | ficha | N1    | P1         | `115-01`           | Guia da vareta no bloco; anel/vedação e fixação.                                                  |
-| Rotor, engrenagens e tampa da bomba de óleo           | kit   | N2    | P2         | `115-01`, `115-05` | Internos da bomba; usar folgas do manual AP.                                                      |
-| Válvula de alívio/pistão da bomba de óleo             | ficha | N2    | P2         | `115-05`           | Componente interno da bomba; Nível 2/oficina.                                                     |
+| Candidato                                   | Forma | Nível | Prioridade | Grupo(s)           | Por que / observação                          |
+| ------------------------------------------- | ----- | ----- | ---------- | ------------------ | --------------------------------------------- |
+| Rotor, engrenagens e tampa da bomba de óleo | kit   | N2    | P2         | `115-01`, `115-05` | Internos da bomba; usar folgas do manual AP.  |
+| Válvula de alívio/pistão da bomba de óleo   | ficha | N2    | P2         | `115-05`           | Componente interno da bomba; Nível 2/oficina. |
 
 **Lacunas de dados e oficina:**
 
-- Especificação estruturada do óleo (3,0 L sem filtro / 3,5 L com filtro; 15W-40 ou 20W-50; API SL ou superior) como ficha de insumo do sistema.
-- Torque do interruptor de pressão, anel do bujão (N 013 849 2) e parafusos do cárter (20 Nm) com fonte; pressão mínima de óleo 2,0 bar a 2000 rpm/80 °C.
-- OEMs do tubo da vareta, suporte do filtro, interruptor de pressão e retentores relacionados ao virabrequim (ligação com motor).
+- Conferir na unidade o suporte do filtro (048 115 405 A × 068 115 405 AN), a fixação/vedação do tubo da vareta e o conector elétrico do interruptor de pressão.
+- Torque do interruptor de pressão (referência 25 Nm) e quantidade exata de parafusos do cárter (catálogo lista uso 08 para 505) a confirmar no veículo/manual da unidade.
 
 **Prática sugerida:** procedimentos — Trocar o óleo e o filtro de óleo (ampliar dados estruturados); Trocar o interruptor de pressão de óleo; Remover e reinstalar o cárter com torques e sequência. Diagnósticos — Ampliar 'Luz de pressão de óleo acesa' com teste de interruptor e bomba; Ampliar 'Vazamento de óleo' com bujão, cárter, filtro e retentores.
 
@@ -612,7 +596,7 @@ Cada item Nível 1/2 só é dado como concluído quando:
 
 ## 8. Fontes e método
 
-- **Conteúdo:** bundle público `gol-1995-cli-16` (23 fontes catalogadas em `sources.json`, das quais 84 citações únicas por sistema — não somar como fontes distintas).
+- **Conteúdo:** bundle público `gol-1995-cli-16` (23 fontes catalogadas em `sources.json`, das quais 85 citações únicas por sistema — não somar como fontes distintas).
 - **Inventário:** `tools/content-coverage/data/gol-g2-inventory.json` (curadoria de lacunas e lotes; validado pelo script contra os IDs do conteúdo e os códigos do snapshot).
 - **Catálogo:** `tools/content-coverage/data/catalog-gol-g2-2008.json` — snapshot de cabeçalhos/contagens do PDF local `manual/catalogo_pecas_vw_gol_saveiro_1994_2002.pdf (ignorado pelo Git)`, citado como fonte `catalogo-pecas-gol-saveiro-2008`. O PDF, desenhos e pranchas não são redistribuídos.
 - **Regenerar:** `pnpm content:coverage --write`; conferir: `pnpm content:coverage --check`; resumo no terminal: `pnpm content:coverage`.

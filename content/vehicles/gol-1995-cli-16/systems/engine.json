@@ -265,6 +265,36 @@
       "assemblyId": "asm.engine.flywheel",
       "partId": "part.engine.flywheel",
       "quantity": 1
+    },
+    {
+      "id": "occ.engine.air-filter",
+      "assemblyId": "asm.engine.intake",
+      "partId": "part.engine.air-filter",
+      "quantity": 1
+    },
+    {
+      "id": "occ.engine.crankshaft-seals",
+      "assemblyId": "asm.engine.block",
+      "partId": "part.engine.crankshaft-seals",
+      "quantity": 1
+    },
+    {
+      "id": "occ.engine.valve-stem-seals",
+      "assemblyId": "asm.engine.cylinder-head",
+      "partId": "part.engine.valve-stem-seals",
+      "quantity": 1
+    },
+    {
+      "id": "occ.engine.piston-rings",
+      "assemblyId": "asm.engine.block",
+      "partId": "part.engine.piston-rings",
+      "quantity": 1
+    },
+    {
+      "id": "occ.engine.crankshaft-pulley",
+      "assemblyId": "asm.engine.timing",
+      "partId": "part.engine.crankshaft-pulley",
+      "quantity": 1
     }
   ],
   "relations": [
@@ -414,6 +444,52 @@
       "from": "occ.engine.engine-mount",
       "to": ["occ.engine.block"],
       "description": "Fixa o motor à carroceria e absorve vibrações."
+    },
+    {
+      "id": "rel.engine.air-filter.mates",
+      "type": "matesWith",
+      "from": "occ.engine.air-filter",
+      "to": ["occ.engine.throttle-body"],
+      "description": "O elemento fica dentro da caixa de filtro de ar sobre o corpo de borboleta."
+    },
+    {
+      "id": "rel.engine.crankshaft-seals.mates",
+      "type": "matesWith",
+      "from": "occ.engine.crankshaft-seals",
+      "to": ["occ.engine.crankshaft", "occ.engine.block"],
+      "description": "Os retentores vedam as saídas dianteira e traseira do virabrequim no bloco."
+    },
+    {
+      "id": "rel.engine.valve-stem-seals.seals",
+      "type": "sealsBetween",
+      "from": "occ.engine.valve-stem-seals",
+      "to": ["occ.engine.valves", "occ.engine.cylinder-head"],
+      "description": "Os vedadores de haste ficam no cabeçote, ao redor das hastes das válvulas."
+    },
+    {
+      "id": "rel.engine.piston-rings.mates",
+      "type": "matesWith",
+      "from": "occ.engine.piston-rings",
+      "to": ["occ.engine.piston"],
+      "description": "Os anéis ficam nas canaletas dos pistões e os pinos ligam o pistão à biela."
+    },
+    {
+      "id": "rel.engine.crankshaft-pulley.connects",
+      "type": "connectsMechanical",
+      "from": "occ.engine.crankshaft-pulley",
+      "to": ["occ.engine.crankshaft", "occ.engine.timing-belt"],
+      "description": "A polia é presa ao virabrequim e transmite o giro para a correia de acessórios/sincronismo."
+    }
+  ],
+  "fluidSpecs": [
+    {
+      "id": "fluid.engine.oil",
+      "name": "Óleo do motor",
+      "capacity": "3,0 L sem filtro / 3,5 L com filtro",
+      "specification": "15W-40 semissintético/mineral ou 20W-50 mineral, API SL ou superior",
+      "note": "Manual de época cita 20W-40 API SE/SF; Haynes cita 15W/50 ou 20W/50. Troca a cada 10.000 km (plano do manual; uso severo pode exigir 5.000 km). Conferir no manual da unidade.",
+      "sources": ["manual-reparacion-gol-g2", "manual-haynes-golf-jetta-mk2", "manualdooleo-gol"],
+      "status": "reviewed"
     }
   ]
 }

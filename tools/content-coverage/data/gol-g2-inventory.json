@@ -118,78 +118,6 @@
       "microFocus": "Kits de fixação do cabeçote, coletores, cárter, coxins e tampa de válvulas; parafusos de uso único e sequências de aperto.",
       "gaps": [
         {
-          "name": "Filtro de ar (elemento)",
-          "level": 1,
-          "form": "ficha",
-          "priority": "P0",
-          "groups": ["133-30", "133-25"],
-          "note": "Elemento redondo do CFI/TBI; troca simples e hoje sem ficha própria."
-        },
-        {
-          "name": "Retentores dianteiro e traseiro do virabrequim",
-          "level": 1,
-          "form": "ficha",
-          "priority": "P1",
-          "groups": ["105-10", "103-50"],
-          "note": "Vazamentos de óleo; conferir diâmetro e aplicação por ano/etiqueta."
-        },
-        {
-          "name": "Retentores de haste de válvula (vedadores)",
-          "level": 1,
-          "form": "ficha",
-          "priority": "P1",
-          "groups": ["109-10"],
-          "note": "Consumo de óleo e fumaça; serviço exige cabeçote removido."
-        },
-        {
-          "name": "Anéis de pistão e pinos",
-          "level": 1,
-          "form": "ficha",
-          "priority": "P1",
-          "groups": ["107-10", "107-20"],
-          "note": "Item de desgaste interno; manter avisos de retífica e medição."
-        },
-        {
-          "name": "Polia do virabrequim e parafuso central",
-          "level": 1,
-          "form": "ficha",
-          "priority": "P1",
-          "groups": ["105-10"],
-          "note": "Parafuso de uso único; registrar torque do manual da unidade e divergência AP1800 × Haynes."
-        },
-        {
-          "name": "Juntas dos coletores de admissão e escape",
-          "level": 1,
-          "form": "kit",
-          "priority": "P1",
-          "groups": ["133-41", "133-42", "129-47"],
-          "note": "Juntas, prisioneiros, porcas e molas; complementa as fichas dos coletores."
-        },
-        {
-          "name": "Fixação do motor: coxins, batentes e parafusos",
-          "level": 1,
-          "form": "kit",
-          "priority": "P1",
-          "groups": ["199-10"],
-          "note": "Coxim LE/LD (377 199 381 E / 382 E), coxim dianteiro, batente e fixações; amplia a ficha do coxim."
-        },
-        {
-          "name": "Tampa de óleo, respiro e vedações da tampa de válvulas",
-          "level": 1,
-          "form": "kit",
-          "priority": "P1",
-          "groups": ["103-50"],
-          "note": "Tampão de enchimento, respiro e vedações; complementa a tampa de válvulas."
-        },
-        {
-          "name": "Jogo de juntas do motor (parcial/superior)",
-          "level": 1,
-          "form": "kit",
-          "priority": "P2",
-          "groups": ["103-50", "121-10", "133-41"],
-          "note": "Visão de conjunto para orçamento; cada junta continua detalhada na peça-mãe."
-        },
-        {
           "name": "Bronzinas de mancal e de biela",
           "level": 2,
           "form": "ficha",
@@ -199,10 +127,9 @@
         }
       ],
       "dataGaps": [
-        "Tabela estruturada de torques, folgas e sequências (cabeçote 40 Nm + 60 Nm + 180°, tampa 10 Nm, cárter 20 Nm, bujão 30 Nm, velas 25 Nm, coxins e parafusos de uso único) com fonte por linha.",
-        "Variantes da 505: base × +MMX/+658 e mudanças por data (juntas, parafusos, coletores) ligadas aos números OEM.",
-        "OEMs faltantes (filtro de ar, retentores, anéis, polia) extraídos dos catálogos e validados pela etiqueta/VIN antes de compra.",
-        "Capacidades e fluidos (óleo 3,0/3,5 L, especificação API) como ficha de insumo do sistema, sem virar peça."
+        "Variantes da 505 (base × +MMX/+658 e mudanças por data de juntas/parafusos/coletores) ainda dependem da etiqueta/VIN e conferência na unidade.",
+        "OEMs de filtro de ar, retentores, anéis, polia e tubo da vareta extraídos do catálogo 2008; validar a aplicação exata na unidade (medidas/versões divergentes).",
+        "Folgas internas de anéis/retífica e torque divergente do parafuso central da polia (AP1800 90 Nm + 1/2 volta × Haynes 200 Mk2 200 Nm) dependem do manual da unidade."
       ],
       "practice": {
         "procedures": [
@@ -252,46 +179,6 @@
       "microFocus": "Anel do bujão, parafusos/sequência do cárter, suporte/vedação do filtro, tubo da vareta e conexão do interruptor de pressão.",
       "gaps": [
         {
-          "name": "Tubo da vareta de óleo",
-          "level": 1,
-          "form": "ficha",
-          "priority": "P1",
-          "groups": ["115-01"],
-          "note": "Guia da vareta no bloco; anel/vedação e fixação."
-        },
-        {
-          "name": "Anel de vedação do bujão do cárter",
-          "level": 1,
-          "form": "kit",
-          "priority": "P0",
-          "groups": ["103-10"],
-          "note": "Anel N 013 849 2 (A14×20) deve ser trocado junto com o bujão; fica como kit da ficha do bujão."
-        },
-        {
-          "name": "Parafusos, juntas e fixação do cárter",
-          "level": 1,
-          "form": "kit",
-          "priority": "P1",
-          "groups": ["103-10"],
-          "note": "Parafusos M6 em cruz (20 Nm) e junta seca; já descrito no procedimento, falta tabela estruturada."
-        },
-        {
-          "name": "Suporte, anel e vedação do filtro de óleo",
-          "level": 1,
-          "form": "kit",
-          "priority": "P1",
-          "groups": ["115-05"],
-          "note": "Suporte, anel de vedação e fixação; conferir vazamento na base do filtro."
-        },
-        {
-          "name": "Conector e terminal do interruptor de pressão de óleo",
-          "level": 1,
-          "form": "kit",
-          "priority": "P1",
-          "groups": ["115-05"],
-          "note": "Terminal, capa e aperto; hoje a ficha cobre a peça, mas não a ligação elétrica."
-        },
-        {
           "name": "Válvula de alívio/pistão da bomba de óleo",
           "level": 2,
           "form": "ficha",
@@ -309,9 +196,8 @@
         }
       ],
       "dataGaps": [
-        "Especificação estruturada do óleo (3,0 L sem filtro / 3,5 L com filtro; 15W-40 ou 20W-50; API SL ou superior) como ficha de insumo do sistema.",
-        "Torque do interruptor de pressão, anel do bujão (N 013 849 2) e parafusos do cárter (20 Nm) com fonte; pressão mínima de óleo 2,0 bar a 2000 rpm/80 °C.",
-        "OEMs do tubo da vareta, suporte do filtro, interruptor de pressão e retentores relacionados ao virabrequim (ligação com motor)."
+        "Conferir na unidade o suporte do filtro (048 115 405 A × 068 115 405 AN), a fixação/vedação do tubo da vareta e o conector elétrico do interruptor de pressão.",
+        "Torque do interruptor de pressão (referência 25 Nm) e quantidade exata de parafusos do cárter (catálogo lista uso 08 para 505) a confirmar no veículo/manual da unidade."
       ],
       "practice": {
         "procedures": [

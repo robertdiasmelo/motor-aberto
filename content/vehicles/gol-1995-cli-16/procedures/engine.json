@@ -372,5 +372,71 @@
       "status": "reviewed",
       "notes": "Passo a passo e torques conferidos contra o manual técnico AP 1800 (VW/Ford), o manual de reparação Gol G2, o Haynes Golf/Jetta Mk2 1.6/1.8 8V e o manual ContiTech de correias em 15/12/2026; conferência física no veículo pendente."
     }
+  },
+  {
+    "id": "proc.engine.air-filter",
+    "vehicleId": "gol-1995-cli-16",
+    "systemId": "engine",
+    "title": "Trocar o filtro de ar",
+    "slug": "trocar-o-filtro-de-ar",
+    "difficulty": 1,
+    "estimatedMinutes": 15,
+    "tools": ["chave de fenda", "pano limpo"],
+    "partIds": ["part.engine.air-filter", "part.engine.throttle-body"],
+    "safety": [
+      "Motor desligado e frio antes de abrir a caixa do filtro.",
+      "Não lave elemento de papel com solvente; se estiver saturado ou rasgado, substitua."
+    ],
+    "steps": [
+      {
+        "id": "proc.engine.air-filter.step-1",
+        "order": 1,
+        "title": "Prepare e localize a caixa do filtro",
+        "instruction": "Com o motor desligado, localize a caixa do filtro de ar sobre o corpo de borboleta (CFI/TBI) e limpe a parte externa com pano.",
+        "partIds": ["part.engine.air-filter"],
+        "tools": ["pano limpo"]
+      },
+      {
+        "id": "proc.engine.air-filter.step-2",
+        "order": 2,
+        "title": "Abra a caixa e retire o elemento",
+        "instruction": "Solte as presilhas/parafusos da tampa da caixa, levante a tampa com cuidado e retire o elemento de filtro antigo.",
+        "partIds": ["part.engine.air-filter"],
+        "tools": ["chave de fenda"]
+      },
+      {
+        "id": "proc.engine.air-filter.step-3",
+        "order": 3,
+        "title": "Limpe a caixa e confira vedações",
+        "instruction": "Limpe o interior da caixa sem deixar sujeira cair no corpo de borboleta. Confira o anel de vedação e as mangueiras do regulador de temperatura.",
+        "partIds": ["part.engine.air-filter", "part.engine.throttle-body"],
+        "tools": ["pano limpo"],
+        "verification": "Caixa limpa, sem sujeira solta, anel e mangueiras íntegros."
+      },
+      {
+        "id": "proc.engine.air-filter.step-4",
+        "order": 4,
+        "title": "Instale o elemento novo",
+        "instruction": "Encaixe o elemento 551 129 620 (ou SPA 129 620 C) novo na posição correta, sem amassar a moldura; recoloque tampa e presilhas.",
+        "partIds": ["part.engine.air-filter"],
+        "verification": "Elemento assentado e tampa fechada sem folga."
+      },
+      {
+        "id": "proc.engine.air-filter.step-5",
+        "order": 5,
+        "title": "Confira e registre",
+        "instruction": "Ligue o motor em marcha lenta e confira ruído/entrada de ar; registre a troca no diário de manutenção.",
+        "partIds": ["part.engine.air-filter", "part.engine.throttle-body"]
+      }
+    ],
+    "sources": [
+      "catalogo-pecas-gol-saveiro-2008",
+      "manual-reparacion-gol-g2",
+      "manual-proprietario-gol-1995"
+    ],
+    "review": {
+      "status": "reviewed",
+      "notes": "Passos conferidos contra catálogo e manuais em 19/12/2026; intervalo de troca conforme plano do manual da unidade."
+    }
   }
 ]

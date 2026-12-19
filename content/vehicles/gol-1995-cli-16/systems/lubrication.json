@@ -72,6 +72,12 @@
       "assemblyId": "asm.lubrication.pump",
       "partId": "part.engine.dipstick",
       "quantity": 1
+    },
+    {
+      "id": "occ.lubrication.dipstick-tube",
+      "assemblyId": "asm.lubrication.pump",
+      "partId": "part.lubrication.dipstick-tube",
+      "quantity": 1
     }
   ],
   "relations": [
@@ -81,6 +87,24 @@
       "from": "occ.lubrication.oil-pressure-switch",
       "to": ["occ.engine.block"],
       "description": "O interruptor de pressão é rosqueado em uma galeria de óleo do bloco."
+    },
+    {
+      "id": "rel.lubrication.dipstick-tube.mates",
+      "type": "matesWith",
+      "from": "occ.lubrication.dipstick-tube",
+      "to": ["occ.engine.dipstick", "occ.engine.block"],
+      "description": "O tubo guia a vareta até o cárter e fica preso ao bloco."
+    }
+  ],
+  "fluidSpecs": [
+    {
+      "id": "fluid.lubrication.oil",
+      "name": "Óleo do motor",
+      "capacity": "3,0 L sem filtro / 3,5 L com filtro",
+      "specification": "15W-40 semissintético/mineral ou 20W-50 mineral, API SL ou superior",
+      "note": "Troca a cada 10.000 km no plano do manual (uso severo pode exigir 5.000 km). Conferir a especificação no manual da unidade.",
+      "sources": ["manual-reparacion-gol-g2", "manual-haynes-golf-jetta-mk2", "manualdooleo-gol"],
+      "status": "reviewed"
     }
   ]
 }

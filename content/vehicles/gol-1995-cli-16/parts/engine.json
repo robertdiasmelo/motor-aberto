@@ -45,6 +45,72 @@
         "credit": "Ilustração própria Motor Aberto",
         "license": "CC BY-SA 4.0"
       }
+    ],
+    "kits": [
+      {
+        "id": "kit.engine.gasket-set",
+        "name": "Jogo de juntas do motor (parcial/superior)",
+        "type": "gasket",
+        "description": "Conjunto de referência para orçamento das juntas superiores; cada junta continua detalhada na peça-mãe.",
+        "status": "to-confirm",
+        "sources": ["catalogo-pecas-gol-saveiro-2008"],
+        "items": [
+          {
+            "id": "item.engine.gasket-set.head",
+            "name": "Junta do cabeçote",
+            "quantity": 1,
+            "specification": "Metal",
+            "position": "Cabeçote × bloco",
+            "oemNumbers": ["050 103 383 A"],
+            "sources": ["catalogo-pecas-gol-saveiro-2008"],
+            "status": "reviewed",
+            "note": "Catálogo 2008 (103-50) para 505; conferir espessura/marcação na unidade."
+          },
+          {
+            "id": "item.engine.gasket-set.valve-cover",
+            "name": "Junta da tampa de válvulas",
+            "quantity": 1,
+            "specification": "Conferir versão 1 × 2 pela data",
+            "position": "Tampa de válvulas × cabeçote",
+            "oemNumbers": ["026 103 483 1", "026 103 483 2", "051 103 483 A"],
+            "sources": ["catalogo-pecas-gol-saveiro-2008"],
+            "status": "reviewed",
+            "note": "Catálogo 2008 lista 026 103 483 1 até 05.02.96 e 026 103 483 2 depois para 505/522/529; 051 103 483 A para 505+MMX."
+          },
+          {
+            "id": "item.engine.gasket-set.intake",
+            "name": "Junta/vedação do coletor de admissão",
+            "quantity": 1,
+            "specification": "Conferir versão H × G",
+            "position": "Coletor de admissão × cabeçote",
+            "oemNumbers": ["026 129 717 H", "026 129 717 G"],
+            "sources": ["catalogo-pecas-gol-saveiro-2008"],
+            "status": "reviewed",
+            "note": "Ver kit de juntas dos coletores para detalhes."
+          },
+          {
+            "id": "item.engine.gasket-set.exhaust",
+            "name": "Vedação do coletor de escape",
+            "quantity": 4,
+            "specification": "Anel/vedação por passagem",
+            "position": "Coletor de escape × cabeçote",
+            "oemNumbers": ["056 129 589", "056 129 589 D"],
+            "sources": ["catalogo-pecas-gol-saveiro-2008"],
+            "status": "reviewed"
+          },
+          {
+            "id": "item.engine.gasket-set.thermostat-ring",
+            "name": "Anel de vedação do termostato",
+            "quantity": 1,
+            "specification": "Anel redondo 50×4 mm",
+            "position": "Termostato/circuito de arrefecimento",
+            "oemNumbers": ["026 121 119"],
+            "sources": ["catalogo-pecas-gol-saveiro-2008"],
+            "status": "reviewed",
+            "note": "Catálogo 2008 (121-10/103-10) para 505/529."
+          }
+        ]
+      }
     ]
   },
   {
@@ -93,6 +159,61 @@
         "alt": "Ilustração esquemática de Cabeçote",
         "credit": "Ilustração própria Motor Aberto",
         "license": "CC BY-SA 4.0"
+      }
+    ],
+    "technicalFacts": [
+      {
+        "id": "fact.engine.cylinder-head.height",
+        "label": "Altura mínima do cabeçote",
+        "value": "132,6",
+        "unit": "mm",
+        "sources": ["manual-ap1800-vw-ford", "manual-haynes-golf-jetta-mk2"],
+        "confidence": "medium",
+        "status": "reviewed"
+      },
+      {
+        "id": "fact.engine.cylinder-head.warp",
+        "label": "Empenamento máximo",
+        "value": "0,10",
+        "unit": "mm",
+        "sources": ["manual-ap1800-vw-ford", "manual-haynes-golf-jetta-mk2"],
+        "confidence": "medium",
+        "status": "reviewed",
+        "note": "Medir com régua/calibre antes de reutilizar o cabeçote."
+      }
+    ],
+    "kits": [
+      {
+        "id": "kit.engine.head-fasteners",
+        "name": "Kit de fixação do cabeçote",
+        "type": "fastener",
+        "description": "Parafusos de uso único, arruelas e sequência de aperto do cabeçote AP-1600.",
+        "status": "reviewed",
+        "sources": ["catalogo-pecas-gol-saveiro-2008", "manual-ap1800-vw-ford"],
+        "items": [
+          {
+            "id": "item.engine.head-fasteners.bolt",
+            "name": "Parafuso do cabeçote (uso único)",
+            "quantity": 10,
+            "specification": "M11×1,5; conferir versão A × 3 pela data",
+            "position": "Cabeçote × bloco",
+            "torque": "40 Nm → 60 Nm → 180°",
+            "oemNumbers": ["049 103 385 A", "049 103 385 3"],
+            "sources": ["catalogo-pecas-gol-saveiro-2008", "manual-ap1800-vw-ford"],
+            "status": "reviewed",
+            "note": "Catálogo 2008 lista 049 103 385 A até 30.04.95 e 049 103 385 3 a partir de 01.05.95 para 505/522/529; conferir data/etiqueta. Aperto em 3 etapas na sequência do manual; nunca reutilizar."
+          },
+          {
+            "id": "item.engine.head-fasteners.washer",
+            "name": "Arruela 11,5×2",
+            "quantity": 10,
+            "specification": "11,5×2 mm",
+            "position": "Sob os parafusos do cabeçote",
+            "oemNumbers": ["056 103 377"],
+            "sources": ["catalogo-pecas-gol-saveiro-2008"],
+            "status": "reviewed"
+          }
+        ]
       }
     ]
   },
@@ -189,6 +310,29 @@
         "credit": "Ilustração própria Motor Aberto",
         "license": "CC BY-SA 4.0"
       }
+    ],
+    "technicalFacts": [
+      {
+        "id": "fact.engine.head-bolts.torque",
+        "label": "Torque dos parafusos do cabeçote",
+        "value": "40 Nm → 60 Nm → 180° (3 etapas)",
+        "sources": [
+          "manual-ap1800-vw-ford",
+          "manual-reparacion-gol-g2",
+          "manual-haynes-golf-jetta-mk2"
+        ],
+        "confidence": "high",
+        "status": "reviewed",
+        "note": "Parafusos novos de uso único; seguir a sequência do manual (AP1800 p. 88/104; Rep. Gol p. 67)."
+      },
+      {
+        "id": "fact.engine.head-bolts.reuse",
+        "label": "Reutilização",
+        "value": "Não reutilizar",
+        "sources": ["manual-ap1800-vw-ford", "manual-reparacion-gol-g2"],
+        "confidence": "high",
+        "status": "reviewed"
+      }
     ]
   },
   {
@@ -238,6 +382,77 @@
         "alt": "Ilustração esquemática de Tampa de válvulas",
         "credit": "Ilustração própria Motor Aberto",
         "license": "CC BY-SA 4.0"
+      }
+    ],
+    "kits": [
+      {
+        "id": "kit.engine.valve-cover.seals",
+        "name": "Tampa de óleo, respiro e vedações da tampa de válvulas",
+        "type": "seal",
+        "description": "Tampão de enchimento, mangueira de respiro, presilha e vedação semi-redonda associados à tampa de válvulas.",
+        "status": "reviewed",
+        "sources": ["catalogo-pecas-gol-saveiro-2008"],
+        "items": [
+          {
+            "id": "item.engine.valve-cover.oil-cap",
+            "name": "Tampa de enchimento de óleo",
+            "quantity": 1,
+            "specification": "Conferir rosca/formato na unidade",
+            "position": "Tampa de válvulas",
+            "oemNumbers": ["030 103 485 AC"],
+            "sources": ["catalogo-pecas-gol-saveiro-2008"],
+            "status": "reviewed",
+            "note": "Catálogo 2008 (103-50) descreve 030 103 485 AC como tampa de fechamento para 505; conferir formato/rosca na unidade."
+          },
+          {
+            "id": "item.engine.valve-cover.breather-hose",
+            "name": "Mangueira de respiro do motor",
+            "quantity": 1,
+            "specification": "Mangueira de respiro",
+            "position": "Tampa de válvulas → admissão",
+            "oemNumbers": ["377 103 493"],
+            "sources": ["catalogo-pecas-gol-saveiro-2008"],
+            "status": "reviewed",
+            "note": "Catálogo 2008 (103-50) lista 377 103 493 para 505 (30.05.94–30.09.96)."
+          },
+          {
+            "id": "item.engine.valve-cover.breather-clip",
+            "name": "Presilha da mangueira de respiro",
+            "quantity": 1,
+            "specification": "Presilha de fixação",
+            "position": "Mangueira de respiro",
+            "oemNumbers": ["026 103 477 1"],
+            "sources": ["catalogo-pecas-gol-saveiro-2008"],
+            "status": "reviewed"
+          },
+          {
+            "id": "item.engine.valve-cover.half-round-seal",
+            "name": "Vedação semi-redonda da tampa",
+            "quantity": 1,
+            "specification": "Vedação semi-redonda",
+            "position": "Aba da tampa de válvulas/cabeçote",
+            "oemNumbers": ["049 103 491"],
+            "sources": ["catalogo-pecas-gol-saveiro-2008"],
+            "status": "reviewed",
+            "note": "Catálogo 2008 (103-50) lista 049 103 491 para 505/528/529 até 05.02.96; conferir a data da unidade."
+          }
+        ]
+      }
+    ],
+    "technicalFacts": [
+      {
+        "id": "fact.engine.valve-cover.torque",
+        "label": "Parafusos da tampa de válvulas",
+        "value": "10",
+        "unit": "Nm",
+        "sources": [
+          "manual-haynes-golf-jetta-mk2",
+          "manual-ap1800-vw-ford",
+          "manual-reparacion-gol-g2"
+        ],
+        "confidence": "medium",
+        "status": "reviewed",
+        "note": "Aperto em cruz; há tabela brasileira citando 15 Nm — a referência adotada é 10 Nm para não deformar a tampa (divergência registrada)."
       }
     ]
   },
@@ -439,6 +654,29 @@
         "alt": "Ilustração esquemática de Correia dentada",
         "credit": "Ilustração própria Motor Aberto",
         "license": "CC BY-SA 4.0"
+      }
+    ],
+    "technicalFacts": [
+      {
+        "id": "fact.engine.timing-belt.tensioner",
+        "label": "Porca do tensor (M10)",
+        "value": "45",
+        "unit": "Nm",
+        "sources": [
+          "manual-ap1800-vw-ford",
+          "manual-reparacion-gol-g2",
+          "manual-haynes-golf-jetta-mk2"
+        ],
+        "confidence": "medium",
+        "status": "reviewed"
+      },
+      {
+        "id": "fact.engine.timing-belt.interval",
+        "label": "Intervalo preventivo",
+        "value": "Referências de mercado citam 60.000 km; manuais não fixam intervalo único — verificar estado/histórico",
+        "sources": ["manual-reparacion-gol-g2", "manual-haynes-golf-jetta-mk2"],
+        "confidence": "low",
+        "status": "to-confirm"
       }
     ]
   },
@@ -683,6 +921,94 @@
         "credit": "Ilustração própria Motor Aberto",
         "license": "CC BY-SA 4.0"
       }
+    ],
+    "kits": [
+      {
+        "id": "kit.engine.manifold-gaskets",
+        "name": "Juntas dos coletores de admissão e escape",
+        "type": "gasket",
+        "description": "Juntas, prisioneiros e porcas de fixação dos coletores no cabeçote; complementa as fichas dos coletores.",
+        "status": "reviewed",
+        "sources": ["catalogo-pecas-gol-saveiro-2008", "manual-ap1800-vw-ford"],
+        "items": [
+          {
+            "id": "item.engine.manifold-gaskets.intake",
+            "name": "Junta/vedação do coletor de admissão",
+            "quantity": 1,
+            "specification": "Conferir H × G pela aplicação/data",
+            "position": "Coletor de admissão × cabeçote",
+            "oemNumbers": ["026 129 717 H", "026 129 717 G", "049 129 717 A"],
+            "sources": ["catalogo-pecas-gol-saveiro-2008"],
+            "status": "reviewed",
+            "note": "Catálogo 2008 (133-42) lista 026 129 717 H/G para 505/522/529 e 049 129 717 A; conferir versão na unidade."
+          },
+          {
+            "id": "item.engine.manifold-gaskets.exhaust",
+            "name": "Vedação do coletor de escape",
+            "quantity": 4,
+            "specification": "Anel/vedação por passagem",
+            "position": "Coletor de escape × cabeçote",
+            "oemNumbers": ["056 129 589", "056 129 589 D"],
+            "sources": ["catalogo-pecas-gol-saveiro-2008"],
+            "status": "reviewed",
+            "note": "Catálogo 2008 (133-41) lista 056 129 589/D com uso 04 para 505."
+          },
+          {
+            "id": "item.engine.manifold-gaskets.stud",
+            "name": "Prisioneiro M10×28 do coletor de escape",
+            "quantity": 3,
+            "specification": "M10×28",
+            "position": "Coletor de escape × cabeçote",
+            "oemNumbers": ["NFE 804878 KA"],
+            "sources": ["catalogo-pecas-gol-saveiro-2008"],
+            "status": "reviewed",
+            "note": "Catálogo 2008 (133-41) lista uso 03 para 504/505 (15.09.94–29.04.96); conferir a data da unidade."
+          },
+          {
+            "id": "item.engine.manifold-gaskets.nut-m8",
+            "name": "Porca sextavada autotravante M8",
+            "quantity": 8,
+            "specification": "M8",
+            "position": "Fixação do coletor de admissão/escape",
+            "oemNumbers": ["059 129 601"],
+            "sources": ["catalogo-pecas-gol-saveiro-2008"],
+            "status": "reviewed",
+            "note": "Catálogo 2008 (133-41) lista uso 08 para 504/505; conferir fixações na unidade."
+          },
+          {
+            "id": "item.engine.manifold-gaskets.nut-m8-intake",
+            "name": "Porca sextavada M8",
+            "quantity": 3,
+            "specification": "M8",
+            "position": "Fixação do coletor de admissão",
+            "oemNumbers": ["7X0 253 111", "803 253 111"],
+            "sources": ["catalogo-pecas-gol-saveiro-2008"],
+            "status": "reviewed",
+            "note": "Catálogo 2008 (133-41/133-42) lista uso 03 para 505/522."
+          },
+          {
+            "id": "item.engine.manifold-gaskets.spring",
+            "name": "Molas de fixação do coletor de escape (se aplicáveis)",
+            "quantity": 2,
+            "specification": "Conferir presença e formato na unidade",
+            "position": "Fixação do coletor de escape",
+            "status": "to-confirm",
+            "note": "O catálogo 2008 consultado não lista mola específica para a 505 base; conferir no veículo antes de comprar."
+          }
+        ]
+      }
+    ],
+    "technicalFacts": [
+      {
+        "id": "fact.engine.manifold-gaskets.torque",
+        "label": "Porcas/parafusos dos coletores ao cabeçote",
+        "value": "25",
+        "unit": "Nm",
+        "sources": ["manual-ap1800-vw-ford", "manual-haynes-golf-jetta-mk2"],
+        "confidence": "medium",
+        "status": "reviewed",
+        "note": "Tubulação de escape ao coletor: 30 Nm (AP1800 p. 104)."
+      }
     ]
   },
   {
@@ -823,6 +1149,135 @@
         "credit": "Ilustração própria Motor Aberto",
         "license": "CC BY-SA 4.0"
       }
+    ],
+    "kits": [
+      {
+        "id": "kit.engine.mounts",
+        "name": "Fixação do motor: coxins, batentes e parafusos",
+        "type": "mount",
+        "description": "Coxins laterais/dianteiro, suportes e fixações do motor à carroceria.",
+        "status": "reviewed",
+        "sources": ["catalogo-pecas-gol-saveiro-2008", "manual-ap1800-vw-ford"],
+        "items": [
+          {
+            "id": "item.engine.mounts.left",
+            "name": "Coxim do motor LE",
+            "quantity": 1,
+            "specification": "Coxim lateral esquerdo",
+            "position": "Motor × carroceria (lado esquerdo)",
+            "oemNumbers": ["377 199 381 E"],
+            "sources": ["catalogo-pecas-gol-saveiro-2008"],
+            "status": "reviewed",
+            "note": "Catálogo 2008 (199-10), aplicação 505/529."
+          },
+          {
+            "id": "item.engine.mounts.right",
+            "name": "Coxim do motor LD",
+            "quantity": 1,
+            "specification": "Coxim lateral direito",
+            "position": "Motor × carroceria (lado direito)",
+            "oemNumbers": ["377 199 382 E"],
+            "sources": ["catalogo-pecas-gol-saveiro-2008"],
+            "status": "reviewed",
+            "note": "Catálogo 2008 (199-10), aplicação 505/529."
+          },
+          {
+            "id": "item.engine.mounts.front-rubber",
+            "name": "Mancal de borracha dianteiro",
+            "quantity": 2,
+            "specification": "Coxim dianteiro",
+            "position": "Suporte dianteiro do motor",
+            "oemNumbers": ["307 199 415 3"],
+            "sources": ["catalogo-pecas-gol-saveiro-2008"],
+            "status": "reviewed",
+            "note": "Catálogo 2008 (199-10) lista uso 02 para 505."
+          },
+          {
+            "id": "item.engine.mounts.front-support",
+            "name": "Suporte dianteiro do motor",
+            "quantity": 1,
+            "specification": "Suporte metálico dianteiro",
+            "position": "Fixação dianteira do motor",
+            "oemNumbers": ["377 199 341"],
+            "sources": ["catalogo-pecas-gol-saveiro-2008"],
+            "status": "reviewed",
+            "note": "Catálogo 2008 (199-10), aplicação 505/529."
+          },
+          {
+            "id": "item.engine.mounts.nut",
+            "name": "Porca quadrada",
+            "quantity": 6,
+            "specification": "Porca de fixação",
+            "position": "Coxins/suportes",
+            "oemNumbers": ["ZBA 803 171"],
+            "sources": ["catalogo-pecas-gol-saveiro-2008"],
+            "status": "reviewed",
+            "note": "Catálogo 2008 (199-10) lista uso 06 para 505/529."
+          },
+          {
+            "id": "item.engine.mounts.bolt-m12",
+            "name": "Parafuso sextavado M12×80",
+            "quantity": 4,
+            "specification": "M12×80",
+            "position": "Fixação dos coxins/suportes",
+            "oemNumbers": ["377 301 291 B"],
+            "sources": ["catalogo-pecas-gol-saveiro-2008"],
+            "status": "reviewed",
+            "note": "Catálogo 2008 (199-10) lista uso 04 para 505/529; conferir torques no manual da unidade."
+          },
+          {
+            "id": "item.engine.mounts.bolt-m12-short",
+            "name": "Parafuso sextavado M12×68",
+            "quantity": 1,
+            "specification": "M12×68",
+            "position": "Fixação do conjunto motor/câmbio",
+            "oemNumbers": ["377 301 291 A"],
+            "sources": ["catalogo-pecas-gol-saveiro-2008"],
+            "status": "reviewed",
+            "note": "Catálogo 2008 (199-10) lista uso 01 para 505/529."
+          },
+          {
+            "id": "item.engine.mounts.bolt-washer",
+            "name": "Parafuso sextavado com arruela",
+            "quantity": 2,
+            "specification": "Conferir medida na unidade",
+            "position": "Fixação dos suportes do motor",
+            "oemNumbers": ["5X0 199 441"],
+            "sources": ["catalogo-pecas-gol-saveiro-2008"],
+            "status": "reviewed",
+            "note": "Catálogo 2008 (199-10) lista uso 02 para 505/529."
+          }
+        ]
+      }
+    ],
+    "technicalFacts": [
+      {
+        "id": "fact.engine.engine-mount.torque-right",
+        "label": "Coxim lateral direito",
+        "value": "Porcas 33–45 Nm; suporte à saia do para-lama 40–50 Nm; suporte ao bloco 50–60 Nm",
+        "sources": ["manual-ap1800-vw-ford"],
+        "confidence": "medium",
+        "status": "reviewed",
+        "note": "Referência AP 1800 p. 104 para motor do mesmo porte; confirmar no manual da unidade."
+      },
+      {
+        "id": "fact.engine.engine-mount.torque-front",
+        "label": "Coxim dianteiro",
+        "value": "Porcas 33–45 Nm; suporte ao bloco 80–100 Nm; travessa 40–50 Nm; coxim ao bloco 35 Nm",
+        "sources": ["manual-ap1800-vw-ford"],
+        "confidence": "medium",
+        "status": "reviewed",
+        "note": "Referência AP 1800 p. 104."
+      },
+      {
+        "id": "fact.engine.engine-mount.torque-gearbox",
+        "label": "Motor ao câmbio (M12)",
+        "value": "55",
+        "unit": "Nm",
+        "sources": ["manual-ap1800-vw-ford"],
+        "confidence": "medium",
+        "status": "reviewed"
+      }
     ]
   },
   {
@@ -868,6 +1323,409 @@
         "type": "diagram",
         "url": "/part-illustrations/part.engine.flywheel.svg",
         "alt": "Ilustração esquemática de Volante do motor",
+        "credit": "Ilustração própria Motor Aberto",
+        "license": "CC BY-SA 4.0"
+      }
+    ]
+  },
+  {
+    "id": "part.engine.air-filter",
+    "systemId": "engine",
+    "assemblyId": "asm.engine.intake",
+    "kind": "filter",
+    "name": "Filtro de ar (elemento)",
+    "slug": "filtro-de-ar-elemento",
+    "aliases": ["elemento do filtro de ar", "filtro de ar do motor", "air filter element"],
+    "function": "Filtra o ar aspirado antes do corpo de borboleta, retendo poeira e partículas que desgastariam o motor.",
+    "beginner": {
+      "description": "É o elemento de papel que fica dentro da caixa do filtro de ar. Ele limpa o ar que o motor respira, segurando poeira e sujeira.",
+      "analogy": "Como uma máscara de pano para o motor: deixa o ar passar, mas segura a poeira."
+    },
+    "location": "Dentro da caixa do filtro de ar sobre o corpo de borboleta (CFI/TBI).",
+    "material": "Papel filtrante prensado com moldura",
+    "oemNumbers": ["551 129 620", "SPA 129 620 C"],
+    "serviceNotes": [
+      "Catálogo 2008 (133-30, AP CFI): elemento 551 129 620 e alternativa SPA 129 620 C para Gol 2 portas 505 (30.05.94–30.09.96). A caixa é 377 133 607 C; o anel de vedação 377 129 625; o regulador de temperatura ZBC 129 828 e o retentor 377 129 830.",
+      "Confira também a caixa, o anel e as mangueiras de ar; não lave elemento de papel com solvente. Troque conforme o plano de manutenção da unidade ou antes em locais muito poeirentos."
+    ],
+    "tools": ["chave de fenda", "pano limpo"],
+    "warnings": [
+      "Não lave elemento de papel com solvente; se estiver saturado ou rasgado, substitua.",
+      "Cuidado com mangueiras e regulador de temperatura ressecados na caixa do filtro."
+    ],
+    "difficulty": 1,
+    "sources": [
+      "catalogo-pecas-gol-saveiro-2008",
+      "manual-proprietario-gol-1995",
+      "manual-reparacion-gol-g2"
+    ],
+    "review": {
+      "status": "reviewed",
+      "notes": "Conferido contra catálogo 2008 e manuais em 19/12/2026; caixa/regulador e intervalo exato do plano de manutenção a confirmar na unidade."
+    },
+    "confidence": "medium",
+    "tags": ["motor", "admissão", "filtro", "manutenção"],
+    "technicalFacts": [
+      {
+        "id": "fact.engine.air-filter.element",
+        "label": "OEM do elemento",
+        "value": "551 129 620 · alternativa SPA 129 620 C",
+        "sources": ["catalogo-pecas-gol-saveiro-2008"],
+        "confidence": "medium",
+        "status": "reviewed",
+        "note": "Catálogo 2008 (133-30), aplicação 505 (30.05.94–30.09.96)."
+      },
+      {
+        "id": "fact.engine.air-filter.housing",
+        "label": "Caixa e vedações relacionadas",
+        "value": "Caixa 377 133 607 C · anel 377 129 625 · retentor 377 129 830 · regulador ZBC 129 828",
+        "sources": ["catalogo-pecas-gol-saveiro-2008"],
+        "confidence": "medium",
+        "status": "reviewed"
+      },
+      {
+        "id": "fact.engine.air-filter.interval",
+        "label": "Intervalo de troca",
+        "value": "Confirmar no plano de manutenção do manual do proprietário da unidade",
+        "sources": ["manual-proprietario-gol-1995"],
+        "confidence": "low",
+        "status": "to-confirm"
+      }
+    ],
+    "media": [
+      {
+        "id": "media.engine.air-filter",
+        "type": "diagram",
+        "url": "/part-illustrations/part.engine.air-filter.svg",
+        "alt": "Ilustração esquemática de Filtro de ar (elemento)",
+        "credit": "Ilustração própria Motor Aberto",
+        "license": "CC BY-SA 4.0"
+      }
+    ]
+  },
+  {
+    "id": "part.engine.crankshaft-seals",
+    "systemId": "engine",
+    "assemblyId": "asm.engine.block",
+    "kind": "seal",
+    "name": "Retentores do virabrequim (dianteiro e traseiro)",
+    "slug": "retentores-do-virabrequim",
+    "aliases": [
+      "retentor dianteiro do virabrequim",
+      "retentor traseiro do virabrequim",
+      "retentor do crank",
+      "crank seals"
+    ],
+    "function": "Vedam as saídas dianteira e traseira do virabrequim para o óleo não vazar para fora do motor.",
+    "beginner": {
+      "description": "São os retentores que ficam nas duas pontas do virabrequim. Eles deixam o eixo girar sem deixar o óleo escapar.",
+      "analogy": "Como o retentor de uma torneira: acompanha o giro do eixo e segura a água (óleo) dentro do sistema."
+    },
+    "location": "Dianteiro atrás da polia do virabrequim; traseiro entre o bloco e o volante/embreagem.",
+    "material": "Borracha com mola/estrutura metálica",
+    "oemNumbers": ["048 103 051", "026 103 085 E", "041 103 085"],
+    "serviceNotes": [
+      "Catálogo 2008 lista retentores para 505/529: 048 103 051 (103-10) e 026 103 085 E / 041 103 085 (103-50/103-10, descritos como retentor 47×10). Conferir qual é dianteiro e qual é traseiro, além do diâmetro, na unidade e no manual.",
+      "Vazamento traseiro costuma aparecer entre motor e câmbio; vazamento dianteiro aparece atrás da polia do virabrequim. Trocar exige remover polia/volante e usar ferramenta de extração/instalação adequada.",
+      "Serviço de oficina: apoiar o motor, alinhar o retentor e conferir a superfície do eixo antes de instalar."
+    ],
+    "tools": [
+      "extrator de retentor",
+      "torquímetro",
+      "bacia para óleo",
+      "chave adequada ao volante/polia"
+    ],
+    "warnings": [
+      "Não gire o virabrequim com a correia dentada fora e o comando fora de fase.",
+      "Retentor instalado torto vaza; use guia/ferramenta adequada.",
+      "Use óleo limpo na borda do retentor novo, nunca solvente."
+    ],
+    "difficulty": 4,
+    "sources": [
+      "catalogo-pecas-gol-saveiro-2008",
+      "manual-reparacion-gol-g2",
+      "manual-haynes-golf-jetta-mk2"
+    ],
+    "review": {
+      "status": "reviewed",
+      "notes": "Conferido contra catálogo 2008 e manuais em 19/12/2026; posição/diâmetro exatos de cada retentor a confirmar na unidade."
+    },
+    "confidence": "medium",
+    "tags": ["motor", "virabrequim", "retentor", "vazamento de óleo"],
+    "technicalFacts": [
+      {
+        "id": "fact.engine.crankshaft-seals.oems",
+        "label": "Retentores listados para 505/529",
+        "value": "048 103 051 · 026 103 085 E · 041 103 085",
+        "sources": ["catalogo-pecas-gol-saveiro-2008"],
+        "confidence": "low",
+        "status": "to-confirm",
+        "note": "Confirmar qual é dianteiro/traseiro e a medida na unidade antes de comprar."
+      },
+      {
+        "id": "fact.engine.crankshaft-seals.torque",
+        "label": "Torque do parafuso central da polia",
+        "value": "AP1800: 90 Nm + 1/2 volta (não reutilizar); Haynes Mk2: 200 Nm — divergência a confirmar no manual da unidade",
+        "sources": ["manual-ap1800-vw-ford", "manual-haynes-golf-jetta-mk2"],
+        "confidence": "low",
+        "status": "to-confirm",
+        "note": "Valor ligado à remoção da polia para acessar o retentor dianteiro."
+      }
+    ],
+    "media": [
+      {
+        "id": "media.engine.crankshaft-seals",
+        "type": "diagram",
+        "url": "/part-illustrations/part.engine.crankshaft-seals.svg",
+        "alt": "Ilustração esquemática de Retentores do virabrequim",
+        "credit": "Ilustração própria Motor Aberto",
+        "license": "CC BY-SA 4.0"
+      }
+    ]
+  },
+  {
+    "id": "part.engine.valve-stem-seals",
+    "systemId": "engine",
+    "assemblyId": "asm.engine.cylinder-head",
+    "kind": "seal",
+    "name": "Retentores de haste de válvula (vedadores)",
+    "slug": "retentores-de-haste-de-valvula",
+    "aliases": ["vedadores de válvula", "retentor de haste de válvula", "valve stem seals"],
+    "function": "Vedam a haste das válvulas para impedir que o óleo da tampa de válvulas desça pelos guias e seja queimado na combustão.",
+    "beginner": {
+      "description": "São pequenos vedadores de borracha que ficam no alto de cada válvula. Eles deixam o óleo lubrificar a haste, mas não deixam descer óleo demais para dentro da câmara de combustão.",
+      "analogy": "Como um guarda-pó no eixo da válvula: deixa o movimento acontecer sem deixar o óleo escorrer para dentro."
+    },
+    "location": "No cabeçote, sob as molas/pratos de válvula, em cada uma das 8 hastes.",
+    "material": "Borracha resistente a óleo e calor com armação metálica",
+    "oemNumbers": ["027 109 675 C"],
+    "serviceNotes": [
+      "Catálogo 2008 (109-10): 027 109 675 C, vedação de haste de válvula de 7 mm, para Gol 2 portas 505/529 e 505+MMX; conferir a haste e a versão instaladas.",
+      "O jogo tem 8 peças (uma por haste). Em versões com haste de 8 mm o catálogo lista 026 109 675 — confirmar a medida na unidade.",
+      "A troca exige remover o cabeçote, comprimir molas e apoiar as válvulas; verificar também guias de válvula e retentores de haste. Sintomas típicos: fumaça azul ao dar partida e consumo de óleo."
+    ],
+    "tools": [
+      "compressor de molas de válvula",
+      "chave de cabeçote",
+      "torquímetro",
+      "extrator de vedador"
+    ],
+    "warnings": [
+      "Serviço de cabeçote: não é possível trocar com o motor montado sem ferramenta específica.",
+      "Não deixe válvula cair dentro do cilindro; apoie com ar comprimido ou ferramenta adequada.",
+      "Confira a medida da haste (7 mm × 8 mm) antes de comprar."
+    ],
+    "difficulty": 4,
+    "sources": [
+      "catalogo-pecas-gol-saveiro-2008",
+      "manual-reparacion-gol-g2",
+      "manual-haynes-golf-jetta-mk2"
+    ],
+    "review": {
+      "status": "reviewed",
+      "notes": "Conferido contra catálogo 2008 e manuais em 19/12/2026; medida da haste e estado dos guias a confirmar na unidade."
+    },
+    "confidence": "medium",
+    "tags": ["motor", "cabeçote", "válvula", "retentor", "consumo de óleo"],
+    "technicalFacts": [
+      {
+        "id": "fact.engine.valve-stem-seals.oem",
+        "label": "OEM e medida",
+        "value": "027 109 675 C (haste 7 mm) — 8 unidades",
+        "sources": ["catalogo-pecas-gol-saveiro-2008"],
+        "confidence": "medium",
+        "status": "reviewed",
+        "note": "Catálogo 2008 (109-10) para 505/529 e 505+MMX; versões de 8 mm usam 026 109 675 — conferir a unidade."
+      },
+      {
+        "id": "fact.engine.valve-stem-seals.warning",
+        "label": "Se o consumo de óleo continuar após a troca",
+        "value": "Medir folga guia × haste e compressão/escape antes de condenar os vedadores",
+        "sources": ["manual-reparacion-gol-g2", "manual-haynes-golf-jetta-mk2"],
+        "confidence": "medium",
+        "status": "reviewed"
+      }
+    ],
+    "media": [
+      {
+        "id": "media.engine.valve-stem-seals",
+        "type": "diagram",
+        "url": "/part-illustrations/part.engine.valve-stem-seals.svg",
+        "alt": "Ilustração esquemática de Retentores de haste de válvula",
+        "credit": "Ilustração própria Motor Aberto",
+        "license": "CC BY-SA 4.0"
+      }
+    ]
+  },
+  {
+    "id": "part.engine.piston-rings",
+    "systemId": "engine",
+    "assemblyId": "asm.engine.block",
+    "kind": "seal",
+    "name": "Anéis de pistão e pinos",
+    "slug": "aneis-de-pistao-e-pinos",
+    "aliases": ["anéis de segmento", "aneis do pistao", "pino do pistão", "piston rings and pins"],
+    "function": "Os anéis vedam o pistão contra o cilindro e raspam o óleo da parede; os pinos ligam o pistão à biela.",
+    "beginner": {
+      "description": "São os anéis que ficam em volta de cada pistão, vedando a câmara para a compressão não escapar, além do pino que prende o pistão na biela.",
+      "analogy": "Como os anéis de uma seringa: sem eles o ar escapa e a pressão não se forma."
+    },
+    "location": "No interior do bloco, ao redor de cada um dos 4 pistões, e no olhal do pistão ligando à biela.",
+    "material": "Ferro fundido/aço tratado para os anéis; aço para os pinos",
+    "oemNumbers": ["SPA 198 181", "ZBC 198 181/A", "027 107 411"],
+    "serviceNotes": [
+      "Catálogo 2008 (107-10): jogo de anéis de segmento 81,00 mm STD SPA 198 181 / ZBC 198 181/A para Gol 2 portas 505; sob medida 81,50 (SPA 198 185) e 82,00 (SPA 198 187). Pino do pistão 027 107 411 para 505/529.",
+      "Medir cilindro, pistão e folga dos anéis antes de trocar; serviço exige retífica/desmontagem do bloco. Respeitar a posição e o sentido dos anéis (marcação TOP) e a folga de ponta do manual.",
+      "Consumo de óleo também pode vir dos vedadores de haste de válvula e do sistema de respiro; investigar antes de abrir o motor."
+    ],
+    "tools": [
+      "paquímetro interno",
+      "micrômetro",
+      "limitador de anel",
+      "chave de anéis",
+      "torquímetro"
+    ],
+    "warnings": [
+      "Serviço de retífica/oficina: não tentar trocar com o motor no carro.",
+      "Não misturar anéis de medidas ou orientações diferentes.",
+      "Nunca girar virabrequim com comando fora de fase."
+    ],
+    "difficulty": 5,
+    "sources": [
+      "catalogo-pecas-gol-saveiro-2008",
+      "manual-ap1800-vw-ford",
+      "manual-reparacion-gol-g2",
+      "manual-haynes-golf-jetta-mk2"
+    ],
+    "review": {
+      "status": "reviewed",
+      "notes": "Conferido contra catálogo 2008 e manuais em 19/12/2026; folgas e medida real dos cilindros a confirmar na retífica/unidade."
+    },
+    "confidence": "medium",
+    "tags": ["motor", "pistão", "anéis", "pino", "internos"],
+    "technicalFacts": [
+      {
+        "id": "fact.engine.piston-rings.oem",
+        "label": "Jogo de anéis STD e sob medida",
+        "value": "STD 81,00 mm: SPA 198 181 / ZBC 198 181 A · 81,50: SPA 198 185 · 82,00: SPA 198 187",
+        "sources": ["catalogo-pecas-gol-saveiro-2008"],
+        "confidence": "medium",
+        "status": "reviewed",
+        "note": "Catálogo 2008 (107-10), aplicação 505; conferir medida após medir os cilindros."
+      },
+      {
+        "id": "fact.engine.piston-rings.pin",
+        "label": "Pino do pistão",
+        "value": "027 107 411",
+        "sources": ["catalogo-pecas-gol-saveiro-2008"],
+        "confidence": "medium",
+        "status": "reviewed",
+        "note": "Catálogo 2008 (105-10/107-10), aplicação 505/529 (4 unidades)."
+      },
+      {
+        "id": "fact.engine.piston-rings.clearance",
+        "label": "Folga de ponta/medidas dos anéis",
+        "value": "Conferir no manual da unidade antes da montagem",
+        "sources": [
+          "manual-ap1800-vw-ford",
+          "manual-reparacion-gol-g2",
+          "manual-haynes-golf-jetta-mk2"
+        ],
+        "confidence": "low",
+        "status": "to-confirm"
+      }
+    ],
+    "media": [
+      {
+        "id": "media.engine.piston-rings",
+        "type": "diagram",
+        "url": "/part-illustrations/part.engine.piston-rings.svg",
+        "alt": "Ilustração esquemática de Anéis de pistão e pinos",
+        "credit": "Ilustração própria Motor Aberto",
+        "license": "CC BY-SA 4.0"
+      }
+    ]
+  },
+  {
+    "id": "part.engine.crankshaft-pulley",
+    "systemId": "engine",
+    "assemblyId": "asm.engine.timing",
+    "kind": "pulley",
+    "name": "Polia do virabrequim e parafuso central",
+    "slug": "polia-do-virabrequim-e-parafuso-central",
+    "aliases": ["polia do virabrequim", "polia motriz", "parafuso da polia", "crank pulley"],
+    "function": "Transmite o giro do virabrequim para a correia de acessórios/polia dentada e mantém o conjunto alinhado ao eixo.",
+    "beginner": {
+      "description": "É a roda dentada/polia presa na ponta do virabrequim. Ela leva o movimento do motor para as correias e fica presa por um parafuso central forte.",
+      "analogy": "Como a roda grande de uma bicicleta: recebe o movimento do eixo e transmite pelas correias."
+    },
+    "location": "Ponta dianteira do virabrequim, atrás da proteção da correia e atrás da polia de acessórios.",
+    "material": "Ferro fundido/aço com borracha em algumas versões",
+    "oemNumbers": ["026 105 255 N", "026 105 229", "049 105 263 C"],
+    "serviceNotes": [
+      "Catálogo 2008 (105-10): polia trapezoidal 026 105 255 N para 505/529; parafuso de cabeça de doze faces M14×1,5×33 026 105 229; polia dentada 049 105 263 C. Conferir a versão de correia/polia na unidade.",
+      "O parafuso central é de torque crítico e de uso único: AP1800 p. 104 indica 90 Nm + 1/2 volta; Haynes Mk2 indica 200 Nm — divergência a confirmar no manual da unidade. Não reutilizar o parafuso.",
+      "O AP-1600 usa correia de acessórios para a bomba d'água e correia dentada para o comando; ver o procedimento da correia dentada para o sincronismo."
+    ],
+    "tools": [
+      "torquímetro",
+      "soquete de 12 faces M14",
+      "contra-travamento do volante",
+      "extrator de polia"
+    ],
+    "warnings": [
+      "Nunca soltar o parafuso central sem contra-travamento adequado; risco de girar o motor e perder o sincronismo.",
+      "Parafuso de uso único: substituir e aplicar torque conforme o manual da unidade.",
+      "Não girar o virabrequim com comando fora de fase."
+    ],
+    "difficulty": 4,
+    "sources": [
+      "catalogo-pecas-gol-saveiro-2008",
+      "manual-ap1800-vw-ford",
+      "manual-haynes-golf-jetta-mk2",
+      "manual-reparacion-gol-g2"
+    ],
+    "review": {
+      "status": "reviewed",
+      "notes": "Conferido contra catálogo 2008 e manuais em 19/12/2026; torque divergente entre AP1800 e Haynes fica explícito para conferência na unidade."
+    },
+    "confidence": "medium",
+    "tags": ["motor", "virabrequim", "polia", "correia", "sincronismo"],
+    "technicalFacts": [
+      {
+        "id": "fact.engine.crankshaft-pulley.torque-ap1800",
+        "label": "Parafuso central — AP1800",
+        "value": "90 Nm + 1/2 volta (não reutilizar)",
+        "sources": ["manual-ap1800-vw-ford"],
+        "confidence": "medium",
+        "status": "reviewed",
+        "note": "AP1800 p. 104."
+      },
+      {
+        "id": "fact.engine.crankshaft-pulley.torque-haynes",
+        "label": "Parafuso central — Haynes Mk2",
+        "value": "200 Nm",
+        "sources": ["manual-haynes-golf-jetta-mk2"],
+        "confidence": "low",
+        "status": "to-confirm",
+        "note": "Divergência em relação ao AP1800 p. 104; confirmar no manual da unidade antes de aplicar."
+      },
+      {
+        "id": "fact.engine.crankshaft-pulley.oem",
+        "label": "OEM da polia/parafuso",
+        "value": "Polia 026 105 255 N · parafuso 026 105 229 · polia dentada 049 105 263 C",
+        "sources": ["catalogo-pecas-gol-saveiro-2008"],
+        "confidence": "medium",
+        "status": "reviewed",
+        "note": "Catálogo 2008 (105-10), aplicação 505/529."
+      }
+    ],
+    "media": [
+      {
+        "id": "media.engine.crankshaft-pulley",
+        "type": "diagram",
+        "url": "/part-illustrations/part.engine.crankshaft-pulley.svg",
+        "alt": "Ilustração esquemática de Polia do virabrequim e parafuso central",
         "credit": "Ilustração própria Motor Aberto",
         "license": "CC BY-SA 4.0"
       }

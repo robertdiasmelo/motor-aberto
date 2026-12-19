@@ -116,5 +116,67 @@
       "status": "reviewed",
       "notes": "Passos, capacidades, especificação do óleo e torque do bujão conferidos contra manual AP 1800 (p. 103–104), manual Gol G2 (p. 13–14, 68), Haynes (2C•4) e fonte de óleo em 18/12/2026; conferência física pendente."
     }
+  },
+  {
+    "id": "proc.lubrication.oil-pressure-switch",
+    "vehicleId": "gol-1995-cli-16",
+    "systemId": "lubrication",
+    "title": "Trocar o interruptor de pressão de óleo",
+    "slug": "trocar-interruptor-de-pressao-de-oleo",
+    "difficulty": 2,
+    "estimatedMinutes": 25,
+    "tools": ["chave adequada", "bacia para óleo", "pano limpo", "multímetro"],
+    "partIds": ["part.lubrication.oil-pressure-switch", "part.engine.block"],
+    "safety": [
+      "Espere o motor esfriar; óleo quente pode queimar.",
+      "Não solte o interruptor com o motor em funcionamento.",
+      "Confira vazamento após ligar o motor."
+    ],
+    "steps": [
+      {
+        "id": "proc.lubrication.oil-pressure-switch.step-1",
+        "order": 1,
+        "title": "Desligue e acesse o interruptor",
+        "instruction": "Com o motor frio e desligado, localize o interruptor de pressão na lateral do bloco (perto do suporte do filtro de óleo) e desconecte o conector elétrico.",
+        "partIds": ["part.lubrication.oil-pressure-switch"],
+        "tools": ["pano limpo"]
+      },
+      {
+        "id": "proc.lubrication.oil-pressure-switch.step-2",
+        "order": 2,
+        "title": "Remova o interruptor antigo",
+        "instruction": "Coloque uma bacia pequena sob o local e remova o interruptor com a chave adequada; recolha o óleo que escorrer.",
+        "partIds": ["part.lubrication.oil-pressure-switch"],
+        "tools": ["bacia para óleo", "chave adequada"],
+        "warning": "Óleo pode escorrer; use bacia e pano."
+      },
+      {
+        "id": "proc.lubrication.oil-pressure-switch.step-3",
+        "order": 3,
+        "title": "Instale o interruptor novo",
+        "instruction": "Limpe a rosca, confira a vedação e instale o interruptor 027 919 081 1 com torque de referência de 25 Nm (confirmar no manual da unidade).",
+        "partIds": ["part.lubrication.oil-pressure-switch"],
+        "tools": ["chave adequada"],
+        "verification": "Interruptor firme, vedação encostada e conector limpo."
+      },
+      {
+        "id": "proc.lubrication.oil-pressure-switch.step-4",
+        "order": 4,
+        "title": "Reconecte e teste a luz do painel",
+        "instruction": "Reconecte o conector, complete o nível de óleo se necessário, ligue o motor e confira a luz de pressão apagando após a partida.",
+        "partIds": ["part.lubrication.oil-pressure-switch", "part.engine.block"],
+        "tools": ["multímetro"],
+        "verification": "Luz de pressão apaga com o motor em marcha lenta e não há vazamento no interruptor."
+      }
+    ],
+    "sources": [
+      "manual-reparacion-gol-g2",
+      "manual-ap1800-vw-ford",
+      "catalogo-pecas-gol-saveiro-2008"
+    ],
+    "review": {
+      "status": "reviewed",
+      "notes": "Conferido contra manual e catálogo em 19/12/2026; torque/rosca do interruptor instalado a confirmar na unidade."
+    }
   }
 ]
