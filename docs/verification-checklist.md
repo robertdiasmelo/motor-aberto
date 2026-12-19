@@ -15,7 +15,7 @@
 
 **Revisor:** (nome/registro) **Data:** dd/mm/aaaa **Evidências:** (links/arquivos)
 
-## 2. Peças (112 do catálogo)
+## 2. Peças (122 do catálogo)
 
 | #   | Peça (`partId`) — sistema — OEM                                                                                                                           | OEM | Local | Função | Evidência | Revisor / data |
 | --- | --------------------------------------------------------------------------------------------------------------------------------------------------------- | --- | ----- | ------ | --------- | -------------- |
@@ -131,8 +131,18 @@
 | 110 | Anéis de pistão e pinos (`part.engine.piston-rings`) — Motor AP-1600 — OEM ref.: SPA 198 181 / 027 107 411                                                | [ ] | [ ]   | [ ]    | [ ]       |                |
 | 111 | Polia do virabrequim e parafuso central (`part.engine.crankshaft-pulley`) — Motor AP-1600 — OEM ref.: 026 105 255 N / 026 105 229                         | [ ] | [ ]   | [ ]    | [ ]       |                |
 | 112 | Tubo da vareta de óleo (`part.lubrication.dipstick-tube`) — Lubrificação — OEM ref.: 026 103 634 3                                                        | [ ] | [ ]   | [ ]    | [ ]       |                |
+| 113 | Módulo de ignição TFI (`part.ignition.tfi-module`) — Ignição e injeção CFI — OEM ref.: 377 907 401                                                        | [ ] | [ ]   | [ ]    | [ ]       |                |
+| 114 | Tampa do distribuidor (`part.ignition.distributor-cap`) — Ignição e injeção CFI — OEM ref.: 026 905 207 2 / 027 905 207 A                                 | [ ] | [ ]   | [ ]    | [ ]       |                |
+| 115 | Rotor do distribuidor (`part.ignition.distributor-rotor`) — Ignição e injeção CFI — OEM ref.: 026 905 225 1 / 2                                           | [ ] | [ ]   | [ ]    | [ ]       |                |
+| 116 | Unidade injetora monoponto (`part.ignition.cfi-injector`) — Ignição e injeção CFI — OEM ref.: 026 198 065 2 / 026 198 067 1                               | [ ] | [ ]   | [ ]    | [ ]       |                |
+| 117 | Sensor de posição da borboleta TPS (`part.ignition.tps-sensor`) — Ignição e injeção CFI — OEM ref.: confirmar na unidade                                  | [ ] | [ ]   | [ ]    | [ ]       |                |
+| 118 | Atuador de marcha lenta IAC (`part.ignition.iac-actuator`) — Ignição e injeção CFI — OEM ref.: confirmar na unidade                                       | [ ] | [ ]   | [ ]    | [ ]       |                |
+| 119 | Relé da bomba de combustível (`part.ignition.fuel-pump-relay`) — Ignição e injeção CFI — OEM ref.: 377 906 383                                            | [ ] | [ ]   | [ ]    | [ ]       |                |
+| 120 | Silencioso traseiro (`part.fuel-exhaust.rear-muffler`) — Alimentação e escape — OEM ref.: 377 253 609 C                                                   | [ ] | [ ]   | [ ]    | [ ]       |                |
+| 121 | Tubo dianteiro/intermediário (`part.fuel-exhaust.exhaust-pipes`) — Alimentação e escape — OEM ref.: 377 253 101 F / 377 253 139 / APS 253 409             | [ ] | [ ]   | [ ]    | [ ]       |                |
+| 122 | Válvula solenoide de purga (`part.fuel-exhaust.purge-valve`) — Alimentação e escape — OEM ref.: 377 906 281 (conferir)                                    | [ ] | [ ]   | [ ]    | [ ]       |                |
 
-## 3. Procedimentos (24)
+## 3. Procedimentos (27)
 
 ### Trocar a junta da tampa de válvulas (`proc.engine.valve-cover-gasket`)
 
@@ -207,6 +217,27 @@
 - Passos: 4 · Ferramentas citadas: 4 · Avisos: 3
 - [ ] Torque de referência 25 Nm e rosca conferidos no manual da unidade.
 - [ ] Luz de pressão apaga após a partida e não há vazamento.
+- [ ] Evidência registrada sem placa/VIN/nº do motor. Revisor: (nome/registro) — Data: dd/mm/aaaa
+
+### Testar centelha, bobina e módulo de ignição (`proc.ignition.ignition-test`)
+
+- Passos: 5 · Ferramentas citadas: 3 · Avisos: 3
+- [ ] Centelha ordenada 1-3-4-2 conferida com apoio seguro da vela.
+- [ ] Valores de bobina/TFI conferidos no manual da unidade.
+- [ ] Evidência registrada sem placa/VIN/nº do motor. Revisor: (nome/registro) — Data: dd/mm/aaaa
+
+### Limpar ou trocar o injetor monoponto (`proc.ignition.injector-clean`)
+
+- Passos: 5 · Ferramentas citadas: 5 · Avisos: 3
+- [ ] Pressão aliviada antes de abrir e vedação nova instalada.
+- [ ] Sem vazamento após pressurizar e marcha lenta estável.
+- [ ] Evidência registrada sem placa/VIN/nº do motor. Revisor: (nome/registro) — Data: dd/mm/aaaa
+
+### Trocar o filtro de combustível com alívio de pressão (`proc.fuel-exhaust.fuel-filter`)
+
+- Passos: 4 · Ferramentas citadas: 4 · Avisos: 3
+- [ ] Pressão aliviada e filtro 325 133 511 1 instalado no sentido do fluxo.
+- [ ] Sem vazamento após pressurizar; marcha lenta estável.
 - [ ] Evidência registrada sem placa/VIN/nº do motor. Revisor: (nome/registro) — Data: dd/mm/aaaa
 
 ### Trocar as velas de ignição (`proc.ignition.spark-plugs`)

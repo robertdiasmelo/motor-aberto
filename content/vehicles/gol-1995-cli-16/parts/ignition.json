@@ -46,6 +46,86 @@
         "credit": "Ilustração própria Motor Aberto",
         "license": "CC BY-SA 4.0"
       }
+    ],
+    "technicalFacts": [
+      {
+        "id": "fact.ignition.control-unit.pinout",
+        "label": "Pinagem e códigos de falha da EEC-IV",
+        "value": "Não detalhados no catálogo 2008; confirmar no diagrama/manual da unidade",
+        "sources": ["catalogo-pecas-gol-saveiro-2008"],
+        "confidence": "low",
+        "status": "to-confirm"
+      },
+      {
+        "id": "fact.ignition.control-unit.oem",
+        "label": "Central e relé EEC-IV",
+        "value": "Central 377 906 021 BE (cancelada no catálogo 2008) · relé 325 911 261 4",
+        "sources": ["catalogo-pecas-gol-saveiro-2008"],
+        "confidence": "medium",
+        "status": "reviewed"
+      }
+    ],
+    "kits": [
+      {
+        "id": "kit.ignition.ecu-connectors",
+        "name": "Conectores, suportes e fixação da central EEC-IV",
+        "type": "electrical",
+        "description": "Suportes, cavaletes, presilhas e fixações da central; a pinagem elétrica deve ser confirmada na unidade.",
+        "status": "to-confirm",
+        "sources": ["catalogo-pecas-gol-saveiro-2008"],
+        "items": [
+          {
+            "id": "item.ignition.ecu-connectors.cradle",
+            "name": "Cavalete de apoio EEC-IV",
+            "quantity": 1,
+            "specification": "Conferir versão na unidade",
+            "position": "Central EEC-IV",
+            "oemNumbers": ["377 906 317 A", "547 906 339"],
+            "sources": ["catalogo-pecas-gol-saveiro-2008"],
+            "status": "reviewed",
+            "note": "Catálogo 2008 (906-10) lista dois cavaletes; conferir o instalado."
+          },
+          {
+            "id": "item.ignition.ecu-connectors.clip",
+            "name": "Presilha/grampo de fixação",
+            "quantity": 2,
+            "specification": "Conferir fixações",
+            "position": "Chicote/cavalete da central",
+            "oemNumbers": ["325 906 969 3", "377 906 969 A", "171 971 847", "811 971 848 B"],
+            "sources": ["catalogo-pecas-gol-saveiro-2008"],
+            "status": "reviewed"
+          },
+          {
+            "id": "item.ignition.ecu-connectors.nut",
+            "name": "Porca M6 de fixação",
+            "quantity": 2,
+            "specification": "M6",
+            "position": "Suporte/cavalete da central",
+            "oemNumbers": ["NF 620 480 AB"],
+            "sources": ["catalogo-pecas-gol-saveiro-2008"],
+            "status": "reviewed"
+          },
+          {
+            "id": "item.ignition.ecu-connectors.cable-clamp",
+            "name": "Abraçadeira de aperto do chicote",
+            "quantity": 1,
+            "specification": "Conferir fixações",
+            "position": "Chicote da central",
+            "oemNumbers": ["ZBA 201 193 A"],
+            "sources": ["catalogo-pecas-gol-saveiro-2008"],
+            "status": "reviewed"
+          },
+          {
+            "id": "item.ignition.ecu-connectors.pinout",
+            "name": "Pinagem/conectores elétricos da EEC-IV",
+            "quantity": 1,
+            "specification": "Confirmar no diagrama/manual da unidade",
+            "position": "Conectores da central",
+            "status": "to-confirm",
+            "note": "Catálogo 2008 não traz pinagem; não presumir fios/correções."
+          }
+        ]
+      }
     ]
   },
   {
@@ -93,6 +173,25 @@
         "credit": "Ilustração própria Motor Aberto",
         "license": "CC BY-SA 4.0"
       }
+    ],
+    "technicalFacts": [
+      {
+        "id": "fact.ignition.distributor.order",
+        "label": "Ordem de ignição",
+        "value": "1-3-4-2",
+        "sources": ["manual-reparacion-gol-g2", "manual-haynes-golf-jetta-mk2"],
+        "confidence": "high",
+        "status": "reviewed"
+      },
+      {
+        "id": "fact.ignition.distributor.oem",
+        "label": "Distribuidor e componentes",
+        "value": "Distribuidor 026 905 215 32 · tampa 026 905 207 2 / 027 905 207 A · rotor 026 905 225 1/2",
+        "sources": ["catalogo-pecas-gol-saveiro-2008"],
+        "confidence": "medium",
+        "status": "reviewed",
+        "note": "Catálogo 2008 (905-50); conferir versão instalada na unidade."
+      }
     ]
   },
   {
@@ -133,6 +232,25 @@
         "alt": "Ilustração esquemática de Bobina de ignição",
         "credit": "Ilustração própria Motor Aberto",
         "license": "CC BY-SA 4.0"
+      }
+    ],
+    "technicalFacts": [
+      {
+        "id": "fact.ignition.coil.oem",
+        "label": "Bobina de ignição",
+        "value": "547 905 105 B",
+        "sources": ["catalogo-pecas-gol-saveiro-2008"],
+        "confidence": "medium",
+        "status": "reviewed",
+        "note": "Catálogo 2008 (905-10)."
+      },
+      {
+        "id": "fact.ignition.coil.test",
+        "label": "Resistência de primário/secundário",
+        "value": "Medir conforme manual da unidade; valores não consolidados nas fontes consultadas",
+        "sources": [],
+        "confidence": "low",
+        "status": "to-confirm"
       }
     ]
   },
@@ -184,6 +302,25 @@
         "credit": "Ilustração própria Motor Aberto",
         "license": "CC BY-SA 4.0"
       }
+    ],
+    "technicalFacts": [
+      {
+        "id": "fact.ignition.spark-plug.torque",
+        "label": "Torque das velas (M14×1,25)",
+        "value": "25",
+        "unit": "Nm",
+        "sources": ["manual-ap1800-vw-ford", "manual-reparacion-gol-g2"],
+        "confidence": "high",
+        "status": "reviewed"
+      },
+      {
+        "id": "fact.ignition.spark-plug.gap",
+        "label": "Folga dos eletrodos",
+        "value": "Conferir no manual da unidade (não consolidada nas fontes)",
+        "sources": ["manual-ap1800-vw-ford"],
+        "confidence": "low",
+        "status": "to-confirm"
+      }
     ]
   },
   {
@@ -224,6 +361,50 @@
         "alt": "Ilustração esquemática de Cabos de vela",
         "credit": "Ilustração própria Motor Aberto",
         "license": "CC BY-SA 4.0"
+      }
+    ],
+    "kits": [
+      {
+        "id": "kit.ignition.wire-supports",
+        "name": "Suportes e organizadores dos cabos de vela / filtro supressor",
+        "type": "clip",
+        "description": "Presilhas, suportes e filtro supressor que organizam os cabos e evitam encostos/falhas de interferência.",
+        "status": "reviewed",
+        "sources": ["catalogo-pecas-gol-saveiro-2008"],
+        "items": [
+          {
+            "id": "item.ignition.wire-supports.holder",
+            "name": "Suporte/organizador dos cabos de ignição",
+            "quantity": 1,
+            "specification": "Conferir versão 3/7/2 na unidade",
+            "position": "Cabeçote/tampa de válvulas",
+            "oemNumbers": ["027 905 471 3", "027 905 471 7", "048 905 471 2"],
+            "sources": ["catalogo-pecas-gol-saveiro-2008"],
+            "status": "reviewed",
+            "note": "Catálogo 2008 (905-10) lista diferentes suportes para 505; conferir formato/versão na unidade."
+          },
+          {
+            "id": "item.ignition.wire-supports.filter",
+            "name": "Filtro supressor de interferência",
+            "quantity": 1,
+            "specification": "Filtro supressor",
+            "position": "Circuito de alimentação/ignição",
+            "oemNumbers": ["547 035 271"],
+            "sources": ["catalogo-pecas-gol-saveiro-2008"],
+            "status": "reviewed"
+          },
+          {
+            "id": "item.ignition.wire-supports.clip",
+            "name": "Presilha de fixação",
+            "quantity": 2,
+            "specification": "Conferir fixações",
+            "position": "Caminho dos cabos de vela",
+            "oemNumbers": ["377 905 299", "027 905 471 4"],
+            "sources": ["catalogo-pecas-gol-saveiro-2008"],
+            "status": "reviewed",
+            "note": "Conferir quantidade/posição na unidade."
+          }
+        ]
       }
     ]
   },
@@ -274,6 +455,17 @@
         "credit": "Ilustração própria Motor Aberto",
         "license": "CC BY-SA 4.0"
       }
+    ],
+    "technicalFacts": [
+      {
+        "id": "fact.ignition.lambda-sensor.oem",
+        "label": "Sonda lambda",
+        "value": "026 906 265 4",
+        "sources": ["catalogo-pecas-gol-saveiro-2008"],
+        "confidence": "medium",
+        "status": "reviewed",
+        "note": "Confirmar presença física e aquecedor elétrico na unidade."
+      }
     ]
   },
   {
@@ -318,6 +510,24 @@
         "credit": "Ilustração própria Motor Aberto",
         "license": "CC BY-SA 4.0"
       }
+    ],
+    "technicalFacts": [
+      {
+        "id": "fact.ignition.map-sensor.oem",
+        "label": "Sensor MAP",
+        "value": "325 906 311 4",
+        "sources": ["catalogo-pecas-gol-saveiro-2008"],
+        "confidence": "medium",
+        "status": "reviewed"
+      },
+      {
+        "id": "fact.ignition.map-sensor.signal",
+        "label": "Tensão de referência/saída",
+        "value": "Confirmar no manual da unidade (valores não consolidados)",
+        "sources": [],
+        "confidence": "low",
+        "status": "to-confirm"
+      }
     ]
   },
   {
@@ -355,6 +565,524 @@
         "type": "diagram",
         "url": "/part-illustrations/part.ignition.eec-relay.svg",
         "alt": "Ilustração esquemática de Relé EEC-IV CFI",
+        "credit": "Ilustração própria Motor Aberto",
+        "license": "CC BY-SA 4.0"
+      }
+    ]
+  },
+  {
+    "id": "part.ignition.tfi-module",
+    "systemId": "ignition",
+    "assemblyId": "asm.ignition.electronic",
+    "kind": "controller",
+    "name": "Módulo de ignição TFI (Dignition)",
+    "slug": "modulo-de-ignicao-tfi",
+    "aliases": ["módulo TFI", "módulo de ignição", "Dignition", "TFI module"],
+    "function": "Comanda a carga da bobina e dispara a centelha a partir do sinal do distribuidor/central.",
+    "beginner": {
+      "description": "É o módulo eletrônico que decide a hora de soltar a faísca na bobina e mandar a alta tensão para o distribuidor.",
+      "analogy": "Como o disparador de uma câmera: recebe o comando e solta a faísca no instante certo."
+    },
+    "location": "Montado no distribuidor (ou próximo a ele, conforme a versão); confirmar na unidade.",
+    "material": "Módulo eletrônico encapsulado com conector",
+    "oemNumbers": ["377 907 401"],
+    "serviceNotes": [
+      "Catálogo 2008 (905-10) lista 377 907 401 como sistema de ignição (Dignition) TFI, marcado como cancelado; confirmar o módulo instalado no distribuidor da unidade.",
+      "Falhas de centelha/partida fria podem estar no módulo, bobina, distribuidor ou conectores; testar por eliminação e conferir massa/conectores antes de trocar.",
+      "Use pasta térmica compatível ao instalar módulos que a exigem e não force o conector."
+    ],
+    "tools": ["chave de fenda", "multímetro", "pasta térmica adequada"],
+    "warnings": [
+      "Alta tensão na ignição: mantenha mãos afastadas de cabos/bobina com o motor ligado.",
+      "Não desconecte o módulo com a ignição ligada."
+    ],
+    "difficulty": 3,
+    "sources": [
+      "catalogo-pecas-gol-saveiro-2008",
+      "manual-reparacion-gol-g2",
+      "manual-haynes-golf-jetta-mk2"
+    ],
+    "review": {
+      "status": "reviewed",
+      "notes": "Conferido contra catálogo 2008 e manuais em 19/12/2026; módulo instalado e pinagem a confirmar na unidade."
+    },
+    "confidence": "medium",
+    "tags": ["ignição", "módulo", "eletrônica", "faísca"],
+    "technicalFacts": [
+      {
+        "id": "fact.ignition.tfi-module.oem",
+        "label": "OEM de referência",
+        "value": "377 907 401 (cancelado no catálogo 2008)",
+        "sources": ["catalogo-pecas-gol-saveiro-2008"],
+        "confidence": "low",
+        "status": "to-confirm",
+        "note": "Confirmar o módulo montado no distribuidor da unidade."
+      },
+      {
+        "id": "fact.ignition.tfi-module.test",
+        "label": "Valores de teste",
+        "value": "Confirmar no manual da unidade; não há valores consolidados nas fontes",
+        "sources": [],
+        "confidence": "low",
+        "status": "to-confirm"
+      }
+    ],
+    "media": [
+      {
+        "id": "media.ignition.tfi-module",
+        "type": "diagram",
+        "url": "/part-illustrations/part.ignition.tfi-module.svg",
+        "alt": "Ilustração esquemática de Módulo de ignição TFI",
+        "credit": "Ilustração própria Motor Aberto",
+        "license": "CC BY-SA 4.0"
+      }
+    ]
+  },
+  {
+    "id": "part.ignition.distributor-cap",
+    "systemId": "ignition",
+    "assemblyId": "asm.ignition.electronic",
+    "kind": "electrical",
+    "name": "Tampa do distribuidor",
+    "slug": "tampa-do-distribuidor",
+    "aliases": ["tampa do distribuidor de ignição", "distributor cap"],
+    "function": "Isola e distribui a alta tensão para os terminais dos cabos de vela, evitando fugas e curto entre cilindros.",
+    "beginner": {
+      "description": "É a tampa plástica que fica no topo do distribuidor. Por dentro, ela leva a faísca para o cabo de cada vela.",
+      "analogy": "Como uma caixa de distribuição de água: separa os caminhos para a faísca ir para a vela certa."
+    },
+    "location": "Topo do distribuidor, presa por presilhas/parafusos.",
+    "material": "Plástico isolante com terminais metálicos",
+    "oemNumbers": ["026 905 207 2", "027 905 207 A"],
+    "serviceNotes": [
+      "Catálogo 2008 (905-50) lista 026 905 207 2 e 027 905 207 A para tampa do distribuidor; conferir versão/ano na unidade.",
+      "Inspecione rachaduras, oxidação nos terminais e umidade; troque junto com rotor e cabos se houver carbonização.",
+      "Anote a posição dos cabos (ordem 1-3-4-2) antes de remover a tampa."
+    ],
+    "tools": ["chave de fenda", "pano limpo", "limpa-contatos em spray"],
+    "warnings": [
+      "Alta tensão: desligue a ignição antes de remover a tampa.",
+      "Não force os cabos; puxe pelo terminal, não pelo fio."
+    ],
+    "difficulty": 1,
+    "sources": [
+      "catalogo-pecas-gol-saveiro-2008",
+      "manual-reparacion-gol-g2",
+      "manual-haynes-golf-jetta-mk2"
+    ],
+    "review": {
+      "status": "reviewed",
+      "notes": "Conferido contra catálogo 2008 e manuais em 19/12/2026; versão instalada a confirmar na unidade."
+    },
+    "confidence": "medium",
+    "tags": ["ignição", "distribuidor", "tampa", "alta tensão"],
+    "technicalFacts": [
+      {
+        "id": "fact.ignition.distributor-cap.oem",
+        "label": "OEM da tampa",
+        "value": "026 905 207 2 · 027 905 207 A",
+        "sources": ["catalogo-pecas-gol-saveiro-2008"],
+        "confidence": "medium",
+        "status": "reviewed",
+        "note": "Catálogo 2008 (905-50); conferir versão na unidade."
+      },
+      {
+        "id": "fact.ignition.distributor-cap.order",
+        "label": "Ordem dos cabos",
+        "value": "1-3-4-2",
+        "sources": ["manual-reparacion-gol-g2", "manual-haynes-golf-jetta-mk2"],
+        "confidence": "high",
+        "status": "reviewed"
+      }
+    ],
+    "media": [
+      {
+        "id": "media.ignition.distributor-cap",
+        "type": "diagram",
+        "url": "/part-illustrations/part.ignition.distributor-cap.svg",
+        "alt": "Ilustração esquemática de Tampa do distribuidor",
+        "credit": "Ilustração própria Motor Aberto",
+        "license": "CC BY-SA 4.0"
+      }
+    ]
+  },
+  {
+    "id": "part.ignition.distributor-rotor",
+    "systemId": "ignition",
+    "assemblyId": "asm.ignition.electronic",
+    "kind": "electrical",
+    "name": "Rotor do distribuidor",
+    "slug": "rotor-do-distribuidor",
+    "aliases": ["rotor de ignição", "rotor do distribuidor", "distributor rotor"],
+    "function": "Gira no eixo do distribuidor e direciona a alta tensão da bobina para o terminal de cada vela na ordem correta.",
+    "beginner": {
+      "description": "É a peça giratória dentro da tampa do distribuidor. Conforme ela gira, leva a faísca para cada um dos quatro cabos de vela.",
+      "analogy": "Como o braço de um carrossel que toca cada ponto na hora certa."
+    },
+    "location": "Dentro da tampa do distribuidor, no eixo do distribuidor.",
+    "material": "Plástico isolante com contato metálico",
+    "oemNumbers": ["026 905 225 1", "026 905 225 2"],
+    "serviceNotes": [
+      "Catálogo 2008 (905-50) lista 026 905 225 1/2 para rotor do distribuidor; conferir versão na unidade.",
+      "Inspecione o contato de carbono e a ponta metálica: desgaste, queima ou contato solto causam falha de partida/centelha fraca.",
+      "Não gire o rotor com o motor em movimento; troque com a tampa alinhada na posição de referência."
+    ],
+    "tools": ["chave de fenda", "pano limpo"],
+    "warnings": [
+      "Desligue a ignição e mantenha os cabos identificados.",
+      "Não deixe sujeira cair no distribuidor."
+    ],
+    "difficulty": 2,
+    "sources": [
+      "catalogo-pecas-gol-saveiro-2008",
+      "manual-reparacion-gol-g2",
+      "manual-haynes-golf-jetta-mk2"
+    ],
+    "review": {
+      "status": "reviewed",
+      "notes": "Conferido contra catálogo 2008 e manuais em 19/12/2026; versão do rotor a confirmar na unidade."
+    },
+    "confidence": "medium",
+    "tags": ["ignição", "distribuidor", "rotor"],
+    "technicalFacts": [
+      {
+        "id": "fact.ignition.distributor-rotor.oem",
+        "label": "OEM do rotor",
+        "value": "026 905 225 1 · 026 905 225 2",
+        "sources": ["catalogo-pecas-gol-saveiro-2008"],
+        "confidence": "medium",
+        "status": "reviewed",
+        "note": "Catálogo 2008 (905-50); conferir a versão na unidade."
+      }
+    ],
+    "media": [
+      {
+        "id": "media.ignition.distributor-rotor",
+        "type": "diagram",
+        "url": "/part-illustrations/part.ignition.distributor-rotor.svg",
+        "alt": "Ilustração esquemática de Rotor do distribuidor",
+        "credit": "Ilustração própria Motor Aberto",
+        "license": "CC BY-SA 4.0"
+      }
+    ]
+  },
+  {
+    "id": "part.ignition.cfi-injector",
+    "systemId": "ignition",
+    "assemblyId": "asm.ignition.electronic",
+    "kind": "electrical",
+    "name": "Unidade injetora monoponto (injetor CFI)",
+    "slug": "unidade-injetora-monoponto",
+    "aliases": ["injetor monoponto", "injetor CFI", "bico injetor TBI", "single point injector"],
+    "function": "Spray de combustível sobre a borboleta no corpo TBI/CFI, dosado pela central EEC-IV.",
+    "beginner": {
+      "description": "É o único bico injetor do sistema monoponto. Ele borrifa combustível no corpo de borboleta quando a central manda.",
+      "analogy": "Como um borrifador automático no centro do duto de ar: solta um pouquinho de combustível na hora certa."
+    },
+    "location": "No centro do corpo de borboleta (CFI/TBI), alimentado pela linha de combustível.",
+    "material": "Corpo metálico com bico-calota e vedação",
+    "oemNumbers": ["026 198 065 2", "026 198 067 1"],
+    "serviceNotes": [
+      "Catálogo 2008 (133-60) lista unidade injetora superior 026 198 065 2 e inferior 026 198 067 1; conferir a versão completa instalada no CFI.",
+      "Limpeza/troca exige vedação nova (anéis/juntas do kit), aliviar a pressão do combustível e cuidar de vazamentos.",
+      "Junto podem aparecer o posicionador/regulador de pressão e a válvula solenoide de purga; confirmar a arquitetura exata na unidade."
+    ],
+    "tools": ["chave de fenda", "chave de boca", "pano limpo", "recipiente para combustível"],
+    "warnings": [
+      "Combustível inflamável: trabalhe com motor frio, longe de chamas/faíscas e com pano/bacia.",
+      "Alivie a pressão do circuito antes de desconectar; use óculos de proteção."
+    ],
+    "difficulty": 4,
+    "sources": [
+      "catalogo-pecas-gol-saveiro-2008",
+      "manual-reparacion-gol-g2",
+      "manual-haynes-golf-jetta-mk2"
+    ],
+    "review": {
+      "status": "reviewed",
+      "notes": "Conferido contra catálogo 2008 e manuais em 19/12/2026; versão/arquitetura do injetor instalado a confirmar na unidade."
+    },
+    "confidence": "medium",
+    "tags": ["injeção", "CFI", "injetor", "combustível"],
+    "technicalFacts": [
+      {
+        "id": "fact.ignition.cfi-injector.oem",
+        "label": "OEM de referência",
+        "value": "Unidade superior 026 198 065 2 · inferior 026 198 067 1",
+        "sources": ["catalogo-pecas-gol-saveiro-2008"],
+        "confidence": "medium",
+        "status": "reviewed",
+        "note": "Catálogo 2008 (133-60); confirmar a versão instalada."
+      },
+      {
+        "id": "fact.ignition.cfi-injector.test",
+        "label": "Resistência da bobina do injetor / vazão",
+        "value": "Confirmar no manual da unidade; valores não consolidados nas fontes",
+        "sources": [],
+        "confidence": "low",
+        "status": "to-confirm"
+      }
+    ],
+    "media": [
+      {
+        "id": "media.ignition.cfi-injector",
+        "type": "diagram",
+        "url": "/part-illustrations/part.ignition.cfi-injector.svg",
+        "alt": "Ilustração esquemática de Unidade injetora monoponto",
+        "credit": "Ilustração própria Motor Aberto",
+        "license": "CC BY-SA 4.0"
+      }
+    ],
+    "kits": [
+      {
+        "id": "kit.ignition.injector-seals",
+        "name": "Anéis, juntas e fixação do injetor e corpo de borboleta",
+        "type": "seal",
+        "description": "O-rings, juntas universais e flange do corpo CFI; usar vedação nova ao limpar/trocar o injetor.",
+        "status": "to-confirm",
+        "sources": ["catalogo-pecas-gol-saveiro-2008"],
+        "items": [
+          {
+            "id": "item.ignition.injector-seals.oring",
+            "name": "Anel de vedação do corpo/injetor CFI",
+            "quantity": 1,
+            "specification": "Conferir posição e medida na unidade",
+            "position": "Corpo de borboleta CFI/injetor",
+            "oemNumbers": ["026 133 069 1"],
+            "sources": ["catalogo-pecas-gol-saveiro-2008"],
+            "status": "reviewed",
+            "note": "Catálogo 2008 (133-60) lista 026 133 069 1; conferir a posição exata."
+          },
+          {
+            "id": "item.ignition.injector-seals.lower",
+            "name": "Junta universal inferior do CFI",
+            "quantity": 1,
+            "specification": "Conferir formato/medida",
+            "position": "Base do corpo de borboleta/coletor",
+            "oemNumbers": ["026 133 797 1"],
+            "sources": ["catalogo-pecas-gol-saveiro-2008"],
+            "status": "reviewed"
+          },
+          {
+            "id": "item.ignition.injector-seals.upper",
+            "name": "Junta universal superior do CFI",
+            "quantity": 1,
+            "specification": "Conferir formato/medida",
+            "position": "Corpo de borboleta/capa CFI",
+            "oemNumbers": ["026 133 799 2"],
+            "sources": ["catalogo-pecas-gol-saveiro-2008"],
+            "status": "reviewed"
+          },
+          {
+            "id": "item.ignition.injector-seals.flange",
+            "name": "Flange intermediária do CFI",
+            "quantity": 1,
+            "specification": "Flange intermediária",
+            "position": "Corpo de borboleta/coletor",
+            "oemNumbers": ["026 133 760 3"],
+            "sources": ["catalogo-pecas-gol-saveiro-2008"],
+            "status": "reviewed"
+          },
+          {
+            "id": "item.ignition.injector-seals.repair-set",
+            "name": "Jogo de reparo da unidade injetora/corpo",
+            "quantity": 1,
+            "specification": "Conferir composição do jogo na unidade",
+            "position": "Unidade injetora/CFI",
+            "oemNumbers": ["026 998 031 1", "027 998 052 1"],
+            "sources": ["catalogo-pecas-gol-saveiro-2008"],
+            "status": "to-confirm",
+            "note": "O catálogo lista jogos de reparo; confirmar quais peças vêm no conjunto da unidade."
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "part.ignition.tps-sensor",
+    "systemId": "ignition",
+    "assemblyId": "asm.ignition.electronic",
+    "kind": "sensor",
+    "name": "Sensor de posição da borboleta (TPS)",
+    "slug": "sensor-de-posicao-da-borboleta",
+    "aliases": ["sensor TPS", "potenciômetro da borboleta", "throttle position sensor"],
+    "function": "Informa à central a posição da borboleta para calcular a injeção e a marcha lenta.",
+    "beginner": {
+      "description": "É o sensor que diz à central quanto você está pisando no acelerador, ou seja, o quanto a borboleta está aberta.",
+      "analogy": "Como um potenciômetro de volume: a posição do controle vira um sinal para o aparelho saber o que fazer."
+    },
+    "location": "No corpo de borboleta CFI, ligado ao eixo da borboleta por conector elétrico.",
+    "material": "Plástico/tampa com trilha resistiva e conector",
+    "oemNumbers": [],
+    "serviceNotes": [
+      "Confirmar a arquitetura exata do CFI/TBI da unidade e o sensor TPS instalado; o catálogo 2008 (133-60) lista conjuntos e reparos do corpo sem isolar TPS/part number específico.",
+      "Testar com multímetro conforme o manual: sinal deve variar suave de marcha lenta a plena abertura, sem pontos mortos.",
+      "Ao trocar, desconectar a bateria ou seguir o procedimento de aprendizado da central; não forçar o conector."
+    ],
+    "tools": ["multímetro", "chave Torx/fenda", "pano limpo"],
+    "warnings": [
+      "Não ajuste o parafuso de batente da borboleta sem especificação do manual.",
+      "Não force o conector nem puxe pelos fios."
+    ],
+    "difficulty": 3,
+    "sources": ["catalogo-pecas-gol-saveiro-2008", "manual-reparacion-gol-g2"],
+    "review": {
+      "status": "reviewed",
+      "notes": "Conferido contra catálogo 2008 e manual em 19/12/2026; OEM/pinagem e valores elétricos do TPS a confirmar na unidade."
+    },
+    "confidence": "low",
+    "tags": ["injeção", "CFI", "sensor", "TPS", "borboleta"],
+    "technicalFacts": [
+      {
+        "id": "fact.ignition.tps-sensor.oem",
+        "label": "OEM do TPS",
+        "value": "Não isolado no catálogo 2008 consultado; confirmar o sensor instalado no CFI",
+        "sources": ["catalogo-pecas-gol-saveiro-2008"],
+        "confidence": "low",
+        "status": "to-confirm"
+      },
+      {
+        "id": "fact.ignition.tps-sensor.signal",
+        "label": "Tensão/resistência de referência",
+        "value": "Confirmar no manual da unidade (valores não consolidados nas fontes)",
+        "sources": [],
+        "confidence": "low",
+        "status": "to-confirm"
+      }
+    ],
+    "media": [
+      {
+        "id": "media.ignition.tps-sensor",
+        "type": "diagram",
+        "url": "/part-illustrations/part.ignition.tps-sensor.svg",
+        "alt": "Ilustração esquemática de Sensor de posição da borboleta",
+        "credit": "Ilustração própria Motor Aberto",
+        "license": "CC BY-SA 4.0"
+      }
+    ]
+  },
+  {
+    "id": "part.ignition.iac-actuator",
+    "systemId": "ignition",
+    "assemblyId": "asm.ignition.electronic",
+    "kind": "actuator",
+    "name": "Atuador de marcha lenta (IAC)",
+    "slug": "atuador-de-marcha-lenta-iac",
+    "aliases": ["atuador IAC", "válvula de marcha lenta", "marcha lenta CFI", "idle air control"],
+    "function": "Controla a passagem de ar que contorna a borboleta para manter a marcha lenta estável quando o motor está frio ou com carga.",
+    "beginner": {
+      "description": "É o atuador que abre ou fecha um desvio de ar para manter o motor em marcha lenta sem apagar.",
+      "analogy": "Como uma janelinha de ventilação que a central abre um pouco para o motor respirar devagar."
+    },
+    "location": "No corpo de borboleta CFI/TBI, conforme a arquitetura da versão — confirmar presença e tipo na unidade.",
+    "material": "Atuador elétrico/solenoide com vedação",
+    "oemNumbers": [],
+    "serviceNotes": [
+      "Confirmar na unidade se o CFI usa atuador IAC separado, válvula de ar de marcha lenta ou controle integrado; o catálogo 2008 (133-60) lista conjuntos/reparos sem OEM isolado claro para a 505 base.",
+      "Marcha lenta irregular pode vir de sujeira no corpo de borboleta, entradas falsas de ar, TPS ou IAC; limpar e testar antes de trocar.",
+      "Não aplicar solvente agressivo em atuadores plásticos; conferir vedação e conector."
+    ],
+    "tools": ["chave de fenda", "multímetro", "pano limpo"],
+    "warnings": [
+      "Não remova o atuador com o motor quente.",
+      "Não force o conector ou a borboleta."
+    ],
+    "difficulty": 3,
+    "sources": ["catalogo-pecas-gol-saveiro-2008", "manual-reparacion-gol-g2"],
+    "review": {
+      "status": "reviewed",
+      "notes": "Conferido contra catálogo 2008 e manual em 19/12/2026; presença/tipo do atuador na 505 base a confirmar na unidade."
+    },
+    "confidence": "low",
+    "tags": ["injeção", "CFI", "marcha lenta", "IAC", "atuador"],
+    "technicalFacts": [
+      {
+        "id": "fact.ignition.iac-actuator.confirm",
+        "label": "Presença/tipo do atuador",
+        "value": "Confirmar na unidade (IAC separado × controle integrado no CFI)",
+        "sources": ["catalogo-pecas-gol-saveiro-2008"],
+        "confidence": "low",
+        "status": "to-confirm"
+      },
+      {
+        "id": "fact.ignition.iac-actuator.test",
+        "label": "Resistência/acionamento",
+        "value": "Confirmar no manual da unidade",
+        "sources": [],
+        "confidence": "low",
+        "status": "to-confirm"
+      }
+    ],
+    "media": [
+      {
+        "id": "media.ignition.iac-actuator",
+        "type": "diagram",
+        "url": "/part-illustrations/part.ignition.iac-actuator.svg",
+        "alt": "Ilustração esquemática de Atuador de marcha lenta (IAC)",
+        "credit": "Ilustração própria Motor Aberto",
+        "license": "CC BY-SA 4.0"
+      }
+    ]
+  },
+  {
+    "id": "part.ignition.fuel-pump-relay",
+    "systemId": "ignition",
+    "assemblyId": "asm.ignition.electronic",
+    "kind": "electrical",
+    "name": "Relé da bomba de combustível",
+    "slug": "rele-da-bomba-de-combustivel",
+    "aliases": ["relé da bomba", "fuel pump relay"],
+    "function": "Liga e desliga a alimentação elétrica da bomba de combustível comandado pela central/chave.",
+    "beginner": {
+      "description": "É o relé que liga a bomba de combustível na hora certa. Se ele falha, o motor pode não pegar ou morrer.",
+      "analogy": "Como um interruptor automático que só deixa a energia passar para a bomba quando o carro pede."
+    },
+    "location": "Caixa de fusíveis/relés no compartimento do motor — conferir numeração na tampa.",
+    "material": "Relé eletromagnético com enrolamento e contatos",
+    "oemNumbers": ["377 906 383"],
+    "serviceNotes": [
+      "Catálogo 2008 (937-30) lista 377 906 383 como relé da bomba de combustível preto; separar do relé EEC-IV 325 911 261 4.",
+      "Sintomas de falha: motor não pega, bomba não faz pré-acionamento ou motor morre ao ligar; testar alimentação/comando e permutar com relé equivalente para diagnóstico.",
+      "Não confundir posições na caixa de relés; registrar a posição antes de remover."
+    ],
+    "tools": ["chave de fenda", "multímetro"],
+    "warnings": [
+      "Desligue a ignição antes de remover relés/fusíveis.",
+      "Não faça ponte permanente no relé; risco de incêndio/combustível."
+    ],
+    "difficulty": 2,
+    "sources": ["catalogo-pecas-gol-saveiro-2008", "manual-reparacion-gol-g2"],
+    "review": {
+      "status": "reviewed",
+      "notes": "Conferido contra catálogo 2008 e manual em 19/12/2026; posição/versão do relé na caixa a confirmar na unidade."
+    },
+    "confidence": "medium",
+    "tags": ["injeção", "elétrica", "relé", "bomba de combustível"],
+    "technicalFacts": [
+      {
+        "id": "fact.ignition.fuel-pump-relay.oem",
+        "label": "OEM do relé",
+        "value": "377 906 383",
+        "sources": ["catalogo-pecas-gol-saveiro-2008"],
+        "confidence": "medium",
+        "status": "reviewed",
+        "note": "Catálogo 2008 (937-30); conferir posição na caixa de relés."
+      },
+      {
+        "id": "fact.ignition.fuel-pump-relay.distinction",
+        "label": "Não confundir com",
+        "value": "Relé EEC-IV CFI 325 911 261 4",
+        "sources": ["catalogo-pecas-gol-saveiro-2008"],
+        "confidence": "medium",
+        "status": "reviewed"
+      }
+    ],
+    "media": [
+      {
+        "id": "media.ignition.fuel-pump-relay",
+        "type": "diagram",
+        "url": "/part-illustrations/part.ignition.fuel-pump-relay.svg",
+        "alt": "Ilustração esquemática de Relé da bomba de combustível",
         "credit": "Ilustração própria Motor Aberto",
         "license": "CC BY-SA 4.0"
       }

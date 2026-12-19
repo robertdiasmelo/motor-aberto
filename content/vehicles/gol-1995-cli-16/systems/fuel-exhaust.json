@@ -66,6 +66,24 @@
       "assemblyId": "asm.fuel-exhaust.fuel",
       "partId": "part.fuel-exhaust.fuel-lines",
       "quantity": 1
+    },
+    {
+      "id": "occ.fuel-exhaust.rear-muffler",
+      "assemblyId": "asm.fuel-exhaust.exhaust",
+      "partId": "part.fuel-exhaust.rear-muffler",
+      "quantity": 1
+    },
+    {
+      "id": "occ.fuel-exhaust.exhaust-pipes",
+      "assemblyId": "asm.fuel-exhaust.exhaust",
+      "partId": "part.fuel-exhaust.exhaust-pipes",
+      "quantity": 1
+    },
+    {
+      "id": "occ.fuel-exhaust.purge-valve",
+      "assemblyId": "asm.fuel-exhaust.fuel",
+      "partId": "part.fuel-exhaust.purge-valve",
+      "quantity": 1
     }
   ],
   "relations": [
@@ -114,6 +132,31 @@
         "occ.engine.throttle-body"
       ],
       "description": "As linhas ligam o tanque/bomba ao filtro e ao corpo de borboleta CFI."
+    },
+    {
+      "id": "rel.fuel-exhaust.pipes.exhaust",
+      "type": "connectsFluid",
+      "from": "occ.fuel-exhaust.exhaust-pipes",
+      "to": [
+        "occ.engine.exhaust-manifold",
+        "occ.fuel-exhaust.catalyst",
+        "occ.fuel-exhaust.rear-muffler"
+      ],
+      "description": "Os tubos conduzem os gases do coletor/catalisador ao silencioso traseiro."
+    },
+    {
+      "id": "rel.fuel-exhaust.muffler.catalyst",
+      "type": "connectsFluid",
+      "from": "occ.fuel-exhaust.rear-muffler",
+      "to": ["occ.fuel-exhaust.exhaust-pipes", "occ.fuel-exhaust.catalyst"],
+      "description": "O silencioso traseiro recebe os gases já tratados e reduz o ruído antes da saída."
+    },
+    {
+      "id": "rel.fuel-exhaust.purge.canister",
+      "type": "connectsFluid",
+      "from": "occ.fuel-exhaust.purge-valve",
+      "to": ["occ.fuel-exhaust.canister", "occ.engine.intake-manifold"],
+      "description": "A válvula de purga libera vapores do canister para a admissão."
     }
   ]
 }

@@ -5,11 +5,11 @@
 
 ## 1. Resumo executivo
 
-- **Base atual:** 112 peças em 17 sistemas, 68 montagens, 112 ocorrências e 103 relações mecânicas.
-- **Didática e mídia:** 112/112 peças com explicação simples, 112/112 com analogia e 112/112 com ilustração SVG própria. A prévia 3D detalhada cobre 103/103 peças e não depende mais de modelos procedurais (validado por `scenePartModels.test.ts`).
-- **Prática:** 24 procedimentos (126 etapas, 10 com torque estruturado), 22 diagnósticos (98 verificações) e 10 etapas na trilha guiada. Todos os sistemas têm ao menos 1 procedimento e 1 diagnóstico.
-- **Oficina (dados duros):** 54/112 peças com OEM (91 referências ao todo, ~1,7 por peça com OEM); 65/112 com material; 112/112 com notas de serviço; 93/112 com ferramentas. **É aqui que está a maior lacuna.**
-- **Lacunas mapeadas:** 122 itens — 107 de Nível 1 (44 novas fichas + 63 kits de fixação/vedação/acabamento) e 15 de Nível 2 (internos/oficina). Se todo o Nível 1 for concluído, o catálogo passa de 112 para ~156 fichas de peça, com mais de uma centena de micro-peças dentro de kits — sem transformar cada parafuso em card.
+- **Base atual:** 122 peças em 17 sistemas, 68 montagens, 122 ocorrências e 113 relações mecânicas.
+- **Didática e mídia:** 122/122 peças com explicação simples, 122/122 com analogia e 122/122 com ilustração SVG própria. A prévia 3D detalhada cobre 103/103 peças e não depende mais de modelos procedurais (validado por `scenePartModels.test.ts`).
+- **Prática:** 27 procedimentos (140 etapas, 10 com torque estruturado), 23 diagnósticos (106 verificações) e 10 etapas na trilha guiada. Todos os sistemas têm ao menos 1 procedimento e 1 diagnóstico.
+- **Oficina (dados duros):** 62/122 peças com OEM (105 referências ao todo, ~1,7 por peça com OEM); 75/122 com material; 122/122 com notas de serviço; 103/122 com ferramentas. **É aqui que está a maior lacuna.**
+- **Lacunas mapeadas:** 103 itens — 88 de Nível 1 (34 novas fichas + 54 kits de fixação/vedação/acabamento) e 15 de Nível 2 (internos/oficina). Se todo o Nível 1 for concluído, o catálogo passa de 122 para ~156 fichas de peça, com mais de uma centena de micro-peças dentro de kits — sem transformar cada parafuso em card.
 - **Universo do catálogo G2 (Edição 06/2008):** 2.124 páginas, 234 grupos e 4.270 entradas extraídas automaticamente; 393 citam literalmente a aplicação 505 (piso aproximado, ver ressalvas). O catálogo cobre todas as versões Gol/Saveiro 1994–2002; o laboratório foca a 505 base (Gol 2 portas 1.6 AP-1600 CFI, 1995).
 - **Estratégia:** níveis 1/2/3 + apresentação em camadas (Entender → No carro → Oficina) + micro-peças agrupadas em kits. O plano em lotes verticais está em [plan-cobertura-gol-g2.md](plan-cobertura-gol-g2.md).
 
@@ -34,33 +34,33 @@
 | ---------------------------------------- | ------- | ------ | ------- | ------- | --------------- | -------------- | ---------- | ---------- | ---------------------- | ---------- | --------------- |
 | 1. Motor AP-1600                         | 23      | 12     | 23      | 26      | 4 (7)           | 2 (11)         | 23/23      | 22/23      | 0 (0+0)                | 1          | 0               |
 | 2. Arrefecimento                         | 9       | 3      | 9       | 8       | 4 (0)           | 3 (15)         | 8/9        | 9/9        | 0 (0+0)                | 1          | 0               |
-| 3. Ignição e injeção CFI                 | 8       | 3      | 8       | 11      | 1 (1)           | 1 (5)          | 8/8        | 6/8        | 10 (7+3)               | 2          | 7               |
-| 4. Alimentação e escape                  | 6       | 3      | 6       | 6       | 1 (0)           | 1 (4)          | 4/6        | 4/6        | 9 (3+6)                | 1          | 3               |
+| 3. Ignição e injeção CFI                 | 15      | 3      | 15      | 18      | 3 (1)           | 1 (7)          | 13/15      | 13/15      | 0 (0+0)                | 2          | 0               |
+| 4. Alimentação e escape                  | 9       | 3      | 9       | 9       | 2 (0)           | 2 (9)          | 7/9        | 7/9        | 0 (0+0)                | 1          | 0               |
 | 5. Transmissão e embreagem               | 6       | 5      | 6       | 6       | 1 (0)           | 1 (4)          | 2/6        | 3/6        | 8 (2+6)                | 1          | 2               |
 | 6. Rodas e pneus                         | 3       | 2      | 3       | 2       | 1 (0)           | 1 (4)          | 0/3        | 3/3        | 6 (2+4)                | 0          | 2               |
 | 7. Suspensão e direção                   | 8       | 4      | 8       | 7       | 1 (0)           | 1 (4)          | 0/8        | 4/8        | 10 (4+6)               | 0          | 4               |
 | 8. Freios                                | 8       | 4      | 8       | 8       | 1 (0)           | 1 (4)          | 0/8        | 4/8        | 9 (3+6)                | 0          | 3               |
 | 9. Carroceria e chassi                   | 4       | 4      | 4       | 3       | 1 (0)           | 1 (4)          | 0/4        | 2/4        | 9 (3+6)                | 2          | 3               |
 | 10. Lubrificação                         | 8       | 3      | 8       | 2       | 2 (2)           | 2 (10)         | 8/8        | 7/8        | 0 (0+0)                | 2          | 0               |
-| 11. Elétrica, partida e carga            | 5       | 4      | 5       | 5       | 1 (0)           | 2 (9)          | 1/5        | 1/5        | 8 (3+5)                | 1          | 3               |
+| 11. Elétrica, partida e carga            | 5       | 4      | 5       | 5       | 1 (0)           | 2 (10)         | 1/5        | 1/5        | 8 (3+5)                | 1          | 3               |
 | 12. Iluminação e sinalização             | 4       | 3      | 4       | 4       | 1 (0)           | 1 (4)          | 0/4        | 0/4        | 7 (5+2)                | 0          | 5               |
 | 13. Painel e instrumentação              | 3       | 2      | 3       | 3       | 1 (0)           | 1 (4)          | 0/3        | 0/3        | 5 (1+4)                | 0          | 1               |
 | 14. Ventilação e aquecimento             | 3       | 3      | 3       | 2       | 1 (0)           | 1 (4)          | 0/3        | 0/3        | 6 (2+4)                | 1          | 2               |
 | 15. Limpadores e lavador                 | 4       | 3      | 4       | 3       | 1 (0)           | 1 (4)          | 0/4        | 0/4        | 6 (3+3)                | 0          | 3               |
 | 16. Cabine, segurança e acabamento       | 5       | 5      | 5       | 3       | 1 (0)           | 1 (4)          | 0/5        | 0/5        | 8 (4+4)                | 0          | 4               |
 | 17. Travas, vidros, retrovisores e áudio | 5       | 5      | 5       | 4       | 1 (0)           | 1 (4)          | 0/5        | 0/5        | 6 (2+4)                | 3          | 2               |
-| **Total**                                | **112** | **68** | **112** | **103** | **24 (10)**     | **22 (98)**    | **54/112** | **65/112** | **107 (44+63)**        | **15**     | **44**          |
+| **Total**                                | **122** | **68** | **122** | **113** | **27 (10)**     | **23 (106)**   | **62/122** | **75/122** | **88 (34+54)**         | **15**     | **34**          |
 
 ### Dimensões de cobertura
 
 | Dimensão                   | O que mede                                              | Estado atual                                      | Leitura                                                                                                    |
 | -------------------------- | ------------------------------------------------------- | ------------------------------------------------- | ---------------------------------------------------------------------------------------------------------- |
-| **Identidade e navegação** | Peça com ocorrência, sistema, montagem e relações       | 112/112 ocorrências · 103 relações                | Base sólida; relações ainda concentradas em matesWith/elétricas/fluido — ampliar fixação/vedação com kits. |
+| **Identidade e navegação** | Peça com ocorrência, sistema, montagem e relações       | 122/122 ocorrências · 113 relações                | Base sólida; relações ainda concentradas em matesWith/elétricas/fluido — ampliar fixação/vedação com kits. |
 | **Didática**               | Explicação simples, analogia, mídia e localização       | 100,0% descrição · 100,0% analogia · 100,0% SVG   | Cobertura total; manter o mesmo padrão em cada peça nova.                                                  |
 | **3D**                     | Prévia 3D detalhada própria por peça                    | 103/103 peças (25 motor + 78 cena)                | Completo, mas o orçamento de GLBs está apertado (ver riscos no plano).                                     |
-| **Oficina**                | OEM, material, medidas, torques, ferramentas, variantes | 48,2% OEM · 58,0% material · 10 etapas com torque | Prioridade máxima: dados estruturados e kits de fixação/vedação.                                           |
-| **Prática**                | Procedimentos, diagnósticos, quiz e trilha              | 24 proc. · 22 diag. · 10 etapas                   | Todo sistema tem ao menos 1 de cada; faltam procedimentos de troca reais e diagnósticos mais profundos.    |
-| **Lacunas mapeadas**       | Itens candidatos com grupo de catálogo                  | 122 itens em 8 lotes                              | Inventário vivo; diminui conforme os lotes são concluídos.                                                 |
+| **Oficina**                | OEM, material, medidas, torques, ferramentas, variantes | 50,8% OEM · 61,5% material · 10 etapas com torque | Prioridade máxima: dados estruturados e kits de fixação/vedação.                                           |
+| **Prática**                | Procedimentos, diagnósticos, quiz e trilha              | 27 proc. · 23 diag. · 10 etapas                   | Todo sistema tem ao menos 1 de cada; faltam procedimentos de troca reais e diagnósticos mais profundos.    |
+| **Lacunas mapeadas**       | Itens candidatos com grupo de catálogo                  | 103 itens em 8 lotes                              | Inventário vivo; diminui conforme os lotes são concluídos.                                                 |
 
 ## 4. Universo do catálogo G2 × escopo do laboratório
 
@@ -75,8 +75,8 @@ O snapshot de **Catálogo de Peças e Acessórios Gol/Saveiro 1994–2002 — Ed
 | ------------------------------------------------------- | ---------- | ------------------ | ------- | ------------------ | ------------ |
 | Motor AP-1600                                           | 23         | 57                 | 384     | 1.000              | 108          |
 | Arrefecimento                                           | 9          | 13                 | 84      | 260                | 17           |
-| Ignição e injeção CFI                                   | 8          | 11                 | 80      | 195                | 52           |
-| Alimentação e escape                                    | 6          | 15                 | 121     | 403                | 52           |
+| Ignição e injeção CFI                                   | 15         | 11                 | 80      | 195                | 52           |
+| Alimentação e escape                                    | 9          | 15                 | 121     | 403                | 52           |
 | Transmissão e embreagem                                 | 6          | 15                 | 164     | 361                | 33           |
 | Rodas e pneus                                           | 3          | 3                  | 15      | 16                 | 0            |
 | Suspensão e direção                                     | 8          | 9                  | 79      | 176                | 17           |
@@ -164,59 +164,40 @@ Os lotes são fatias verticais: cada um fecha um conjunto de sistemas em conteú
 
 **Objetivo:** Cobrir o coração do CFI/TBI e o escape: itens de falha e desgaste com rastreabilidade de OEM e diagnóstico.
 
-#### 3. Ignição e injeção CFI (`ignition`) — 8 peças hoje · +7 fichas N1 + 3 kits N1 · 2 itens N2
+#### 3. Ignição e injeção CFI (`ignition`) — 15 peças hoje · +0 fichas N1 + 0 kits N1 · 2 itens N2
 
 **Meta do sistema:** Ignição e injeção monoponto CFI com todos os itens de falha/desgaste rastreáveis e diagnóstico guiado.
 
 **Foco de micro-peças e dados:** Anéis/vedações do injetor e corpo de borboleta, conectores da central, suportes de cabos de vela e relés de injeção.
 
-| Candidato                                                     | Forma | Nível | Prioridade | Grupo(s)           | Por que / observação                                                                    |
-| ------------------------------------------------------------- | ----- | ----- | ---------- | ------------------ | --------------------------------------------------------------------------------------- |
-| Anéis, juntas e fixação do injetor e corpo de borboleta       | kit   | N1    | P0         | `133-60`           | O-rings, juntas universais e parafusos do CFI; conferir números do grupo.               |
-| Módulo de ignição TFI/Dignition                               | ficha | N1    | P0         | `905-10`           | OEM 377 907 401 (cancelado no catálogo 2008); confirmar módulo montado no distribuidor. |
-| Rotor do distribuidor                                         | ficha | N1    | P0         | `905-50`           | OEM 026 905 225 1/2; inspecionar carbono e contatos.                                    |
-| Tampa do distribuidor                                         | ficha | N1    | P0         | `905-50`           | OEM 026 905 207 2 / 027 905 207 A; comum trincar e oxidar.                              |
-| Unidade injetora monoponto (injetor CFI)                      | ficha | N1    | P0         | `133-60`           | Injetor único no corpo de borboleta; serviço de limpeza/troca com vedação nova.         |
-| Atuador de marcha lenta (IAC)                                 | ficha | N1    | P1         | `133-60`           | Controle de marcha lenta no CFI; confirmar presença/tipo na unidade.                    |
-| Conectores, suportes e fixação da central EEC-IV              | kit   | N1    | P1         | `906-10`           | Conectores, suportes e parafusos; complementa a ficha da central.                       |
-| Relé da bomba de combustível e relés do sistema de injeção    | ficha | N1    | P1         | `937-30`           | Catálogo 2008 lista relé da bomba 377 906 383; separar do relé EEC-IV já existente.     |
-| Sensor de posição da borboleta (TPS)                          | ficha | N1    | P1         | `133-60`           | Confirmar arquitetura exata do CFI desta central; medir resistência/tensão.             |
-| Suportes e organizadores dos cabos de vela / filtro supressor | kit   | N1    | P1         | `905-10`           | Presilhas, suportes e filtro supressor (547 035 271); evita encostos e falhas.          |
-| Central EEC-IV: conectores e chicote de interface             | kit   | N2    | P2         | `906-10`           | Pinagem por conector para modo oficina; não abrir em cards soltos.                      |
-| Sensor de rotação/pick-up do distribuidor                     | ficha | N2    | P2         | `905-50`, `133-60` | Confirmar se é conjunto com módulo/distribuidor antes de cadastrar.                     |
+| Candidato                                         | Forma | Nível | Prioridade | Grupo(s)           | Por que / observação                                                |
+| ------------------------------------------------- | ----- | ----- | ---------- | ------------------ | ------------------------------------------------------------------- |
+| Central EEC-IV: conectores e chicote de interface | kit   | N2    | P2         | `906-10`           | Pinagem por conector para modo oficina; não abrir em cards soltos.  |
+| Sensor de rotação/pick-up do distribuidor         | ficha | N2    | P2         | `905-50`, `133-60` | Confirmar se é conjunto com módulo/distribuidor antes de cadastrar. |
 
 **Lacunas de dados e oficina:**
 
-- Procedimento de teste de ignição (centelha, bobina, módulo TFI, distribuidor, MAP, lambda) com valores de tensão/resistência e fonte.
-- Pinagem/conectores da central EEC-IV e do módulo TFI; códigos de falha disponíveis para a unidade.
-- OEMs por ano/etiqueta de tampa, rotor, módulo, injetor, TPS/IAC, relé da bomba e conectores.
+- Pinagem/conectores da central EEC-IV e do módulo TFI, valores de tensão/resistência da bobina/TPS/IAC e códigos de falha: confirmar no diagrama/manual da unidade.
+- OEMs por ano/etiqueta de tampa, rotor, injetor, TPS, IAC, relé da bomba e conectores: catálogo 2008 extraído; validar a unidade.
+- Confirmar presença/tipo de TPS, atuador IAC e válvula de purga na arquitetura CFI da 505 base.
 
 **Prática sugerida:** procedimentos — Trocar tampa, rotor e módulo TFI do distribuidor; Testar centelha, bobina e módulo de ignição; Limpar/trocar injetor monoponto com vedação nova. Diagnósticos — Ampliar 'Marcha lenta irregular ou consumo alto' com injetor, TPS/IAC e lambda; Ampliar 'Motor não pega' com teste de centelha e módulo TFI.
 
-#### 4. Alimentação e escape (`fuel-exhaust`) — 6 peças hoje · +3 fichas N1 + 6 kits N1 · 1 item N2
+#### 4. Alimentação e escape (`fuel-exhaust`) — 9 peças hoje · +0 fichas N1 + 0 kits N1 · 1 item N2
 
 **Meta do sistema:** Alimentação e escape completos no que o dono cheira, ouve e troca: tanque, linhas, vapores, silencioso, tubos, juntas e coxins.
 
 **Foco de micro-peças e dados:** Cintas do tanque, mangueiras/respiros, coador da bomba, abraçadeiras/juntas/coxins do escape e defletores térmicos.
 
-| Candidato                                        | Forma | Nível | Prioridade | Grupo(s)           | Por que / observação                                                        |
-| ------------------------------------------------ | ----- | ----- | ---------- | ------------------ | --------------------------------------------------------------------------- |
-| Coxins, batentes e suportes do escape            | kit   | N1    | P0         | `253-60`           | Coxins e suportes de borracha; vibração e trinca de tubos.                  |
-| Juntas, abraçadeiras e anéis do escape           | kit   | N1    | P0         | `253-60`           | Vedações, abraçadeiras 55,5 mm, anéis de retenção e parafusos M8×48.        |
-| Silencioso traseiro                              | ficha | N1    | P0         | `253-60`           | OEM 377 253 609 C no catálogo 2008; conferir ano/versão e fixações.         |
-| Coador/pré-filtro e anel da bomba de combustível | kit   | N1    | P1         | `201-00`           | Tela/coador, anel de vedação e cesto; troca junto com a bomba.              |
-| Defletores térmicos do assoalho e escape         | kit   | N1    | P1         | `253-60`           | Defletores dianteiro/traseiro e fixações; protegem o assoalho do calor.     |
-| Mangueiras, respiros e clipes do tanque          | kit   | N1    | P1         | `201-30`, `201-40` | Alimentação/retorno/respiro; rachaduras causam cheiro de combustível.       |
-| Tubo dianteiro e tubo intermediário/ressonador   | ficha | N1    | P1         | `253-60`           | Tubos do escape e ressonador; OEMs do grupo 253-60 para 505.                |
-| Válvula solenoide de purga do canister           | ficha | N1    | P1         | `133-10`           | Controle de emissões evaporativas; confirmar presença/tipo na 505 base.     |
-| Bocal de enchimento, cintas e suportes do tanque | kit   | N1    | P2         | `201-00`, `201-01` | Cintas, batentes, tubo de enchimento e vedações; conferir com a carroceria. |
-| Regulador de pressão de combustível              | ficha | N2    | P2         | `133-60`           | Verificar se é separado no CFI da unidade antes de criar ficha.             |
+| Candidato                           | Forma | Nível | Prioridade | Grupo(s) | Por que / observação                                            |
+| ----------------------------------- | ----- | ----- | ---------- | -------- | --------------------------------------------------------------- |
+| Regulador de pressão de combustível | ficha | N2    | P2         | `133-60` | Verificar se é separado no CFI da unidade antes de criar ficha. |
 
 **Lacunas de dados e oficina:**
 
-- OEMs de tanque, linhas, silencioso, tubos e coxins por variante/ano; pressão da bomba e resistência da boia.
-- Confirmar na unidade a presença física de catalisador e sonda lambda; registrar se foram removidos/adaptados.
-- Diagrama de fluxo do combustível e rota de mangueiras/respiros; torques de cintas e abraçadeiras.
+- OEMs de tanque, bocal, cintas, linhas/respiros e coxins por variante/ano: confirmar na unidade; pressão da bomba e resistência da boia pendentes de fonte.
+- Confirmar presença física de catalisador, sonda lambda e válvula de purga do canister na unidade.
+- Torques de cintas/abraçadeiras e rota exata de mangueiras/respiros: conferir no manual/veículo.
 
 **Prática sugerida:** procedimentos — Trocar filtro de combustível com alívio de pressão; Inspecionar/reparar coxins e juntas do escape; Trocar bomba/coador de combustível (Nível 2). Diagnósticos — Ampliar 'Cheiro de combustível ou vazamento' com canister/purga e respiros; Novo: ruído ou vazamento no escape.
 

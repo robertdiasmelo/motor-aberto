@@ -105,5 +105,184 @@
       "status": "reviewed",
       "notes": "Passos, ordem 1-3-4-2 e torque de 25 Nm conferidos contra manual AP 1800 (p. 100), manual Gol G2 (p. 15) e Haynes em 18/12/2026; conferência física pendente."
     }
+  },
+  {
+    "id": "proc.ignition.ignition-test",
+    "vehicleId": "gol-1995-cli-16",
+    "systemId": "ignition",
+    "title": "Testar centelha, bobina e módulo de ignição",
+    "slug": "testar-centelha-bobina-e-modulo-de-ignicao",
+    "difficulty": 2,
+    "estimatedMinutes": 35,
+    "tools": ["multímetro", "chave de vela", "pano limpo"],
+    "partIds": [
+      "part.ignition.coil",
+      "part.ignition.tfi-module",
+      "part.ignition.distributor-cap",
+      "part.ignition.distributor-rotor",
+      "part.ignition.spark-plug-wires",
+      "part.ignition.spark-plug",
+      "part.ignition.control-unit"
+    ],
+    "safety": [
+      "Alta tensão na ignição: mantenha mãos e ferramentas afastadas de cabos/bobina com a ignição ligada.",
+      "Trabalhe com o motor frio e em local ventilado.",
+      "Não faça faísca perto de combustível/vapores."
+    ],
+    "steps": [
+      {
+        "id": "proc.ignition.ignition-test.step-1",
+        "order": 1,
+        "title": "Inspecione distribuidor e cabos",
+        "instruction": "Com a ignição desligada, verifique tampa, rotor, terminais dos cabos e conectores do módulo TFI em busca de rachaduras, oxidação ou umidade.",
+        "partIds": [
+          "part.ignition.distributor-cap",
+          "part.ignition.distributor-rotor",
+          "part.ignition.tfi-module",
+          "part.ignition.spark-plug-wires"
+        ],
+        "tools": ["pano limpo"],
+        "warning": "Não desconecte cabos com a ignição ligada."
+      },
+      {
+        "id": "proc.ignition.ignition-test.step-2",
+        "order": 2,
+        "title": "Teste a bobina",
+        "instruction": "Meça a bobina conforme o manual da unidade (primário/secundário) e confira alimentação/terra; valores não consolidados nas fontes devem ser confirmados no manual.",
+        "partIds": ["part.ignition.coil"],
+        "tools": ["multímetro"],
+        "verification": "Resistências dentro do esperado e sem trincas/queimaduras."
+      },
+      {
+        "id": "proc.ignition.ignition-test.step-3",
+        "order": 3,
+        "title": "Teste a centelha nas velas",
+        "instruction": "Retire uma vela, apoie-a na massa em local seguro e observe a centelha durante a partida; confira também o estado/folga das quatro velas.",
+        "partIds": ["part.ignition.spark-plug", "part.ignition.spark-plug-wires"],
+        "tools": ["chave de vela", "pano limpo"],
+        "warning": "Faísca de alta tensão e combustível: use apoio seguro e mantenha o rosto afastado."
+      },
+      {
+        "id": "proc.ignition.ignition-test.step-4",
+        "order": 4,
+        "title": "Avalie o módulo TFI e a central",
+        "instruction": "Confira conectores/massa do módulo TFI e da central EEC-IV; se não houver centelha ordenada em nenhum cilindro, teste por eliminação com componentes sabidamente bons.",
+        "partIds": [
+          "part.ignition.tfi-module",
+          "part.ignition.control-unit",
+          "part.ignition.distributor-rotor"
+        ],
+        "tools": ["multímetro"],
+        "verification": "Centelha presente e ordenada nos quatro cilindros na ordem 1-3-4-2."
+      },
+      {
+        "id": "proc.ignition.ignition-test.step-5",
+        "order": 5,
+        "title": "Reconecte e confira o funcionamento",
+        "instruction": "Reinstale vela/cabos nos lugares corretos, confira a ordem 1-3-4-2 e ligue o motor. Registre o resultado.",
+        "partIds": [
+          "part.ignition.spark-plug",
+          "part.ignition.spark-plug-wires",
+          "part.ignition.distributor-cap"
+        ],
+        "verification": "Motor funciona sem falhas e sem luz de falha acesa indevidamente."
+      }
+    ],
+    "sources": [
+      "catalogo-pecas-gol-saveiro-2008",
+      "manual-reparacion-gol-g2",
+      "manual-haynes-golf-jetta-mk2"
+    ],
+    "review": {
+      "status": "reviewed",
+      "notes": "Passos conferidos contra manuais em 19/12/2026; valores elétricos específicos dependem do manual da unidade."
+    }
+  },
+  {
+    "id": "proc.ignition.injector-clean",
+    "vehicleId": "gol-1995-cli-16",
+    "systemId": "ignition",
+    "title": "Limpar ou trocar o injetor monoponto com vedação nova",
+    "slug": "limpar-ou-trocar-injetor-monoponto",
+    "difficulty": 4,
+    "estimatedMinutes": 50,
+    "tools": [
+      "chave de fenda",
+      "chave de boca",
+      "bacia para combustível",
+      "pano limpo",
+      "lubrificante compatível"
+    ],
+    "partIds": [
+      "part.ignition.cfi-injector",
+      "part.engine.throttle-body",
+      "part.ignition.control-unit",
+      "part.fuel-exhaust.fuel-pump",
+      "part.fuel-exhaust.fuel-filter"
+    ],
+    "safety": [
+      "Combustível inflamável: motor frio, sem cigarros/chamas/faíscas e local ventilado.",
+      "Alivie a pressão do sistema antes de desconectar o injetor/linha e use óculos de proteção.",
+      "Descarte combustível/estopa em local adequado."
+    ],
+    "steps": [
+      {
+        "id": "proc.ignition.injector-clean.step-1",
+        "order": 1,
+        "title": "Alivie a pressão e desconecte a alimentação",
+        "instruction": "Com o motor frio, remova o fusível/relé da bomba ou siga o procedimento do manual para aliviar a pressão; desconecte a alimentação elétrica do injetor.",
+        "partIds": ["part.ignition.cfi-injector", "part.fuel-exhaust.fuel-pump"],
+        "tools": ["chave de fenda"],
+        "warning": "Não solte a linha/combustível com o circuito pressurizado."
+      },
+      {
+        "id": "proc.ignition.injector-clean.step-2",
+        "order": 2,
+        "title": "Remova o injetor e a vedação antiga",
+        "instruction": "Desconecte o conector e remova o injetor/unidade superior com cuidado, recolhendo o combustível em bacia. Descarte os anéis/juntas antigos.",
+        "partIds": ["part.ignition.cfi-injector", "part.engine.throttle-body"],
+        "tools": ["chave de boca", "bacia para combustível", "pano limpo"],
+        "verification": "Injetor removido sem forçar conectores ou corpo de borboleta."
+      },
+      {
+        "id": "proc.ignition.injector-clean.step-3",
+        "order": 3,
+        "title": "Limpe/inspecione injetor e corpo CFI",
+        "instruction": "Limpe o bico e o alojamento com produto/limpeza compatível, sem raspar partes plásticas; inspecione vedação, borboleta e passagens de ar.",
+        "partIds": ["part.ignition.cfi-injector", "part.engine.throttle-body"],
+        "tools": ["pano limpo"]
+      },
+      {
+        "id": "proc.ignition.injector-clean.step-4",
+        "order": 4,
+        "title": "Instale injetor e vedações novas",
+        "instruction": "Monte o injetor com O-rings/juntas universais novas, encaixe no corpo de borboleta sem torcer a vedação e reconecte o conector.",
+        "partIds": ["part.ignition.cfi-injector", "part.engine.throttle-body"],
+        "tools": ["lubrificante compatível"],
+        "verification": "Injetor assentado, conectores travados e vedação sem dobra."
+      },
+      {
+        "id": "proc.ignition.injector-clean.step-5",
+        "order": 5,
+        "title": "Reative o circuito e confira vazamentos",
+        "instruction": "Reinstale o relé/fusível, ligue a ignição para pressurizar e confira visualmente vazamentos antes de dar partida; depois ligue o motor e observe marcha lenta.",
+        "partIds": [
+          "part.ignition.cfi-injector",
+          "part.fuel-exhaust.fuel-filter",
+          "part.ignition.control-unit"
+        ],
+        "tools": ["pano limpo"],
+        "verification": "Sem vazamento, motor pega e mantém marcha lenta estável."
+      }
+    ],
+    "sources": [
+      "catalogo-pecas-gol-saveiro-2008",
+      "manual-reparacion-gol-g2",
+      "manual-haynes-golf-jetta-mk2"
+    ],
+    "review": {
+      "status": "reviewed",
+      "notes": "Passos conferidos contra manuais em 19/12/2026; arquitetura/vedações exatas do CFI da unidade a confirmar."
+    }
   }
 ]

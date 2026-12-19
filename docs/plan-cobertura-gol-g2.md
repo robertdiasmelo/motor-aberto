@@ -13,7 +13,7 @@ O laboratório vai atrás do **quebra-cabeça completo do Gol G2**, mas com **di
 - **Opções da unidade** (A/C, direção hidráulica, vidros/travas elétricas, limpador traseiro, alarme) são condicionais: só cadastrar após confirmação na unidade física; nunca presumir.
 - **Verdade:** sem fonte ou conferência física, fica pendente. `reviewed` é o teto sem revisão humana; `verified` só com revisor, data e evidência.
 
-**Horizonte do plano:** 44 novas fichas Nível 1, 63 kits Nível 1 e 15 itens Nível 2 mapeados em 8 lotes. As contagens diminuem conforme o inventário é concluído.
+**Horizonte do plano:** 34 novas fichas Nível 1, 54 kits Nível 1 e 15 itens Nível 2 mapeados em 8 lotes. As contagens diminuem conforme o inventário é concluído.
 
 ## 2. Antes de conteúdo: fundação do detalhe (Fase A)
 
@@ -38,7 +38,7 @@ Cada lote é uma fatia vertical completa (conteúdo + dados + mídia/3D + práti
 | ---- | --------------------------------------------------- | ------------------------------------------- | ------------------ | --- | ------------------------------------------------------------------------------------------------------------------------------------------------------ |
 | 0    | **Piloto — Arrefecimento completo**                 | `cooling`                                   | 0 (0 + 0)          | 1   | Fechar o primeiro sistema 100% Nível 1 e validar a fundação de detalhe progressivo (fatos técnicos, kits de fixação/vedação, oficina e prática).       |
 | 1    | **Motor AP-1600 e lubrificação — dados de oficina** | `engine`, `lubrication`                     | 0 (0 + 0)          | 3   | Completar o motor que já é o sistema mais maduro em 3D: lacunas de serviço (filtro de ar, retentores, anéis, fixação) e dados estruturados de oficina. |
-| 2    | **Ignição/injeção CFI e alimentação/escape**        | `ignition`, `fuel-exhaust`                  | 19 (10 + 9)        | 3   | Cobrir o coração do CFI/TBI e o escape: itens de falha e desgaste com rastreabilidade de OEM e diagnóstico.                                            |
+| 2    | **Ignição/injeção CFI e alimentação/escape**        | `ignition`, `fuel-exhaust`                  | 0 (0 + 0)          | 3   | Cobrir o coração do CFI/TBI e o escape: itens de falha e desgaste com rastreabilidade de OEM e diagnóstico.                                            |
 | 3    | **Freios e suspensão/direção — segurança**          | `brakes`, `suspension`                      | 19 (7 + 12)        | 0   | Fechar os itens de segurança e desgaste mais cobrados: pinças, mangueiras, freio de mão, pivôs, buchas, coxins, molas e direção.                       |
 | 4    | **Transmissão/embreagem e rodas**                   | `transmission`, `wheels`                    | 14 (4 + 10)        | 1   | Completar embreagem, coifas/retentores do câmbio, fixação da caixa, rolamentos de roda, calotas e estepe.                                              |
 | 5    | **Elétrica, iluminação e instrumentação**           | `electrical`, `lighting`, `instrumentation` | 20 (9 + 11)        | 1   | Detalhar carga/partida, correia Poly-V, fusíveis/relés, lâmpadas, interruptores, boia e painel sem criar um card por lâmpada ou fusível.               |
@@ -62,9 +62,9 @@ Critérios de saída de cada lote:
 
 ### Lote 2 — Ignição/injeção CFI e alimentação/escape
 
-- [ ] Módulo TFI, tampa/rotor, injetor monoponto, atuadores e kit de vedação do CFI cobertos.
-- [ ] Silencioso, tubos, coxins, juntas e vedações de escape cobertos.
-- [ ] Procedimentos de teste de ignição/escape e diagnóstico de falha de marcha lenta atualizados.
+- [x] Módulo TFI, tampa/rotor, injetor monoponto, atuadores e kit de vedação do CFI cobertos.
+- [x] Silencioso, tubos, coxins, juntas e vedações de escape cobertos.
+- [x] Procedimentos de teste de ignição/escape e diagnóstico de falha de marcha lenta atualizados.
 
 ### Lote 3 — Freios e suspensão/direção — segurança
 
@@ -117,8 +117,8 @@ Critérios detalhados de DoD por peça/sistema e a arquitetura de apresentação
 
 ## 5. Próxima sessão — retomar
 
-1. Abrir o Lote 2 — Ignição/injeção CFI e alimentação/escape: módulo TFI, tampa/rotor, injetor monoponto, atuadores, kit de vedação do CFI e escape completo.
-2. Manter os itens Nível 2 (válvulas/internos de bomba, bronzinas e válvula reguladora de arrefecimento) em conferência na unidade antes de cadastrar.
+1. Abrir o Lote 3 — Freios e suspensão/direção (segurança): pinças, mangueiras, freio de mão, pivôs, buchas, coxins, molas e direção.
+2. Manter os itens Nível 2 (válvulas/internos de bomba, bronzinas, válvula reguladora de arrefecimento, pick-up do distribuidor e regulador de pressão) em conferência na unidade.
 3. Ao final de cada bloco: `pnpm content:coverage --write`, rodar os gates, commitar com Conventional Commits e publicar.
 
 ## 6. Riscos e decisões em aberto

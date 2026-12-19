@@ -216,86 +216,6 @@
       "microFocus": "Anéis/vedações do injetor e corpo de borboleta, conectores da central, suportes de cabos de vela e relés de injeção.",
       "gaps": [
         {
-          "name": "Módulo de ignição TFI/Dignition",
-          "level": 1,
-          "form": "ficha",
-          "priority": "P0",
-          "groups": ["905-10"],
-          "note": "OEM 377 907 401 (cancelado no catálogo 2008); confirmar módulo montado no distribuidor."
-        },
-        {
-          "name": "Tampa do distribuidor",
-          "level": 1,
-          "form": "ficha",
-          "priority": "P0",
-          "groups": ["905-50"],
-          "note": "OEM 026 905 207 2 / 027 905 207 A; comum trincar e oxidar."
-        },
-        {
-          "name": "Rotor do distribuidor",
-          "level": 1,
-          "form": "ficha",
-          "priority": "P0",
-          "groups": ["905-50"],
-          "note": "OEM 026 905 225 1/2; inspecionar carbono e contatos."
-        },
-        {
-          "name": "Unidade injetora monoponto (injetor CFI)",
-          "level": 1,
-          "form": "ficha",
-          "priority": "P0",
-          "groups": ["133-60"],
-          "note": "Injetor único no corpo de borboleta; serviço de limpeza/troca com vedação nova."
-        },
-        {
-          "name": "Anéis, juntas e fixação do injetor e corpo de borboleta",
-          "level": 1,
-          "form": "kit",
-          "priority": "P0",
-          "groups": ["133-60"],
-          "note": "O-rings, juntas universais e parafusos do CFI; conferir números do grupo."
-        },
-        {
-          "name": "Sensor de posição da borboleta (TPS)",
-          "level": 1,
-          "form": "ficha",
-          "priority": "P1",
-          "groups": ["133-60"],
-          "note": "Confirmar arquitetura exata do CFI desta central; medir resistência/tensão."
-        },
-        {
-          "name": "Atuador de marcha lenta (IAC)",
-          "level": 1,
-          "form": "ficha",
-          "priority": "P1",
-          "groups": ["133-60"],
-          "note": "Controle de marcha lenta no CFI; confirmar presença/tipo na unidade."
-        },
-        {
-          "name": "Relé da bomba de combustível e relés do sistema de injeção",
-          "level": 1,
-          "form": "ficha",
-          "priority": "P1",
-          "groups": ["937-30"],
-          "note": "Catálogo 2008 lista relé da bomba 377 906 383; separar do relé EEC-IV já existente."
-        },
-        {
-          "name": "Conectores, suportes e fixação da central EEC-IV",
-          "level": 1,
-          "form": "kit",
-          "priority": "P1",
-          "groups": ["906-10"],
-          "note": "Conectores, suportes e parafusos; complementa a ficha da central."
-        },
-        {
-          "name": "Suportes e organizadores dos cabos de vela / filtro supressor",
-          "level": 1,
-          "form": "kit",
-          "priority": "P1",
-          "groups": ["905-10"],
-          "note": "Presilhas, suportes e filtro supressor (547 035 271); evita encostos e falhas."
-        },
-        {
           "name": "Sensor de rotação/pick-up do distribuidor",
           "level": 2,
           "form": "ficha",
@@ -313,9 +233,9 @@
         }
       ],
       "dataGaps": [
-        "Procedimento de teste de ignição (centelha, bobina, módulo TFI, distribuidor, MAP, lambda) com valores de tensão/resistência e fonte.",
-        "Pinagem/conectores da central EEC-IV e do módulo TFI; códigos de falha disponíveis para a unidade.",
-        "OEMs por ano/etiqueta de tampa, rotor, módulo, injetor, TPS/IAC, relé da bomba e conectores."
+        "Pinagem/conectores da central EEC-IV e do módulo TFI, valores de tensão/resistência da bobina/TPS/IAC e códigos de falha: confirmar no diagrama/manual da unidade.",
+        "OEMs por ano/etiqueta de tampa, rotor, injetor, TPS, IAC, relé da bomba e conectores: catálogo 2008 extraído; validar a unidade.",
+        "Confirmar presença/tipo de TPS, atuador IAC e válvula de purga na arquitetura CFI da 505 base."
       ],
       "practice": {
         "procedures": [
@@ -334,78 +254,6 @@
       "microFocus": "Cintas do tanque, mangueiras/respiros, coador da bomba, abraçadeiras/juntas/coxins do escape e defletores térmicos.",
       "gaps": [
         {
-          "name": "Silencioso traseiro",
-          "level": 1,
-          "form": "ficha",
-          "priority": "P0",
-          "groups": ["253-60"],
-          "note": "OEM 377 253 609 C no catálogo 2008; conferir ano/versão e fixações."
-        },
-        {
-          "name": "Tubo dianteiro e tubo intermediário/ressonador",
-          "level": 1,
-          "form": "ficha",
-          "priority": "P1",
-          "groups": ["253-60"],
-          "note": "Tubos do escape e ressonador; OEMs do grupo 253-60 para 505."
-        },
-        {
-          "name": "Juntas, abraçadeiras e anéis do escape",
-          "level": 1,
-          "form": "kit",
-          "priority": "P0",
-          "groups": ["253-60"],
-          "note": "Vedações, abraçadeiras 55,5 mm, anéis de retenção e parafusos M8×48."
-        },
-        {
-          "name": "Coxins, batentes e suportes do escape",
-          "level": 1,
-          "form": "kit",
-          "priority": "P0",
-          "groups": ["253-60"],
-          "note": "Coxins e suportes de borracha; vibração e trinca de tubos."
-        },
-        {
-          "name": "Defletores térmicos do assoalho e escape",
-          "level": 1,
-          "form": "kit",
-          "priority": "P1",
-          "groups": ["253-60"],
-          "note": "Defletores dianteiro/traseiro e fixações; protegem o assoalho do calor."
-        },
-        {
-          "name": "Válvula solenoide de purga do canister",
-          "level": 1,
-          "form": "ficha",
-          "priority": "P1",
-          "groups": ["133-10"],
-          "note": "Controle de emissões evaporativas; confirmar presença/tipo na 505 base."
-        },
-        {
-          "name": "Mangueiras, respiros e clipes do tanque",
-          "level": 1,
-          "form": "kit",
-          "priority": "P1",
-          "groups": ["201-30", "201-40"],
-          "note": "Alimentação/retorno/respiro; rachaduras causam cheiro de combustível."
-        },
-        {
-          "name": "Bocal de enchimento, cintas e suportes do tanque",
-          "level": 1,
-          "form": "kit",
-          "priority": "P2",
-          "groups": ["201-00", "201-01"],
-          "note": "Cintas, batentes, tubo de enchimento e vedações; conferir com a carroceria."
-        },
-        {
-          "name": "Coador/pré-filtro e anel da bomba de combustível",
-          "level": 1,
-          "form": "kit",
-          "priority": "P1",
-          "groups": ["201-00"],
-          "note": "Tela/coador, anel de vedação e cesto; troca junto com a bomba."
-        },
-        {
           "name": "Regulador de pressão de combustível",
           "level": 2,
           "form": "ficha",
@@ -415,9 +263,9 @@
         }
       ],
       "dataGaps": [
-        "OEMs de tanque, linhas, silencioso, tubos e coxins por variante/ano; pressão da bomba e resistência da boia.",
-        "Confirmar na unidade a presença física de catalisador e sonda lambda; registrar se foram removidos/adaptados.",
-        "Diagrama de fluxo do combustível e rota de mangueiras/respiros; torques de cintas e abraçadeiras."
+        "OEMs de tanque, bocal, cintas, linhas/respiros e coxins por variante/ano: confirmar na unidade; pressão da bomba e resistência da boia pendentes de fonte.",
+        "Confirmar presença física de catalisador, sonda lambda e válvula de purga do canister na unidade.",
+        "Torques de cintas/abraçadeiras e rota exata de mangueiras/respiros: conferir no manual/veículo."
       ],
       "practice": {
         "procedures": [

@@ -166,6 +166,31 @@
           "part.ignition.spark-plug-wires"
         ],
         "tools": ["multímetro", "chave de vela"]
+      },
+      {
+        "id": "diag.ignition.rough-idle.check-6",
+        "order": 6,
+        "title": "Injetor monoponto e vedações",
+        "test": "Inspecione o injetor CFI, conectores e vedações; sujeira/vazamento de vedação altera a mistura em marcha lenta.",
+        "expected": "Injetor sem vazamento, vedação íntegra e conector firme.",
+        "ifFailed": "Limpar/trocar o injetor com vedação nova conforme o procedimento.",
+        "partIds": ["part.ignition.cfi-injector", "part.engine.throttle-body"],
+        "tools": ["multímetro", "pano limpo"],
+        "warning": "Alivie a pressão de combustível antes de abrir."
+      },
+      {
+        "id": "diag.ignition.rough-idle.check-7",
+        "order": 7,
+        "title": "TPS, IAC e corpo de borboleta",
+        "test": "Verifique o TPS (sinal suave ao acelerar), o atuador IAC e a sujeira no corpo de borboleta, conforme a arquitetura da unidade.",
+        "expected": "Borboleta livre, TPS sem pontos mortos e marcha lenta estável.",
+        "ifFailed": "Limpar corpo de borboleta e testar/trocar TPS ou IAC conforme o defeito.",
+        "partIds": [
+          "part.ignition.tps-sensor",
+          "part.ignition.iac-actuator",
+          "part.engine.throttle-body"
+        ],
+        "tools": ["multímetro", "pano limpo"]
       }
     ],
     "conclusion": "Se sincronismo, ar, corpo de borboleta, MAP, sonda e velas estiverem corretos, avalie a central EEC-IV e a pressão de combustível com profissional habilitado.",
@@ -410,6 +435,23 @@
         "ifFailed": "Refaça o sincronismo conforme o procedimento da correia dentada antes de tentar novamente.",
         "partIds": ["part.engine.timing-belt", "part.ignition.distributor"],
         "tools": ["chave 10 mm"]
+      },
+      {
+        "id": "diag.ignition.no-start.check-6",
+        "order": 6,
+        "title": "Centelha, bobina, rotor e módulo TFI",
+        "test": "Confira presença/ordem da centelha nas velas (1-3-4-2), estado da tampa/rotor, bobina e conectores/massa do módulo TFI.",
+        "expected": "Centelha forte e ordenada nos quatro cilindros, com tampa/rotor íntegros.",
+        "ifFailed": "Corrigir cabos/velas, bobina, rotor/tampa ou módulo TFI conforme o teste por eliminação.",
+        "partIds": [
+          "part.ignition.coil",
+          "part.ignition.tfi-module",
+          "part.ignition.distributor-cap",
+          "part.ignition.distributor-rotor",
+          "part.ignition.spark-plug-wires"
+        ],
+        "tools": ["multímetro", "chave de vela"],
+        "warning": "Alta tensão e combustível: faça faísca em local seguro."
       }
     ],
     "conclusion": "Se bateria, fusíveis, faísca, combustível e sincronismo estiverem corretos e o motor não pegar, encaminhe para diagnóstico da central EEC-IV e compressão em oficina.",
@@ -1016,6 +1058,21 @@
         "ifFailed": "Não improvise reparo em linha de pressão; encaminhe ao mecânico.",
         "partIds": ["part.fuel-exhaust.fuel-pump", "part.fuel-exhaust.fuel-lines"],
         "tools": []
+      },
+      {
+        "id": "diag.fuel-exhaust.smell.check-5",
+        "order": 5,
+        "title": "Canister, purga, respiros e bocal",
+        "test": "Inspecione o canister, a válvula de purga, as mangueiras de respiro do tanque e o bocal de enchimento/vedação.",
+        "expected": "Conexões firmes, mangueiras sem rachaduras e válvula de purga sem vazamento.",
+        "ifFailed": "Troque mangueiras/abraçadeiras, vede o bocal e teste a válvula de purga/canister.",
+        "partIds": [
+          "part.fuel-exhaust.canister",
+          "part.fuel-exhaust.purge-valve",
+          "part.fuel-exhaust.tank"
+        ],
+        "tools": ["lanterna", "pano limpo"],
+        "warning": "Vapores inflamáveis; não faça faíscas nem teste com chama."
       }
     ],
     "conclusion": "Qualquer vazamento de combustível deve ser corrigido antes de ligar/rodar o carro.",
@@ -1570,6 +1627,68 @@
     "review": {
       "status": "reviewed",
       "notes": "Árvore conferida contra manuais e dados técnicos em 19/12/2026; conferência física na unidade pendente."
+    }
+  },
+  {
+    "id": "diag.fuel-exhaust.exhaust",
+    "vehicleId": "gol-1995-cli-16",
+    "systemId": "fuel-exhaust",
+    "title": "Ruído ou vazamento no escape",
+    "slug": "ruido-ou-vazamento-no-escape",
+    "symptom": "Barulho alto, chiado/sopro sob o carro, cheiro de gases ou fumaça entrando na cabine.",
+    "summary": "Comece pelas junções e pelo silencioso traseiro; verifique coxins e defletores térmicos para não trincar os tubos.",
+    "urgency": "medium",
+    "order": 23,
+    "checks": [
+      {
+        "id": "diag.fuel-exhaust.exhaust.check-1",
+        "order": 1,
+        "title": "Inspeção visual com motor frio",
+        "test": "Com o carro apoiado em cavaletes, inspecione tubos, ressonador, silencioso traseiro, soldas, furos e corrosão.",
+        "expected": "Tubos e silencioso sem furos, trincas ou soldas rompidas.",
+        "ifFailed": "Substitua o trecho furado/trincado (tubo, ressonador ou silencioso traseiro).",
+        "partIds": ["part.fuel-exhaust.exhaust-pipes", "part.fuel-exhaust.rear-muffler"],
+        "tools": ["lanterna", "macaco/cavaletes"],
+        "warning": "Nunca trabalhe embaixo do carro só com o macaco."
+      },
+      {
+        "id": "diag.fuel-exhaust.exhaust.check-2",
+        "order": 2,
+        "title": "Junções, juntas e abraçadeiras",
+        "test": "Confira as junções do coletor/catalisador/tubos, juntas e abraçadeiras 55,5 mm; marcas pretas de fuligem indicam vazamento.",
+        "expected": "Junções vedadas, abraçadeiras firmes e sem fuligem escura ao redor.",
+        "ifFailed": "Troque juntas, anéis e abraçadeiras e reaperte/alinhe o conjunto.",
+        "partIds": ["part.fuel-exhaust.catalyst", "part.fuel-exhaust.exhaust-pipes"],
+        "tools": ["chave de boca"],
+        "warning": "Escape quente: espere esfriar."
+      },
+      {
+        "id": "diag.fuel-exhaust.exhaust.check-3",
+        "order": 3,
+        "title": "Coxins, suportes e batentes",
+        "test": "Verifique coxins/suportes/batentes do escape; coxim rompido deixa o tubo encostar no assoalho e trinca.",
+        "expected": "Escapamento firme, sem encostar na carroceria e com coxins íntegros.",
+        "ifFailed": "Substitua coxins/suportes e alinhe o escapamento.",
+        "partIds": ["part.fuel-exhaust.rear-muffler", "part.fuel-exhaust.exhaust-pipes"],
+        "tools": ["lanterna"]
+      },
+      {
+        "id": "diag.fuel-exhaust.exhaust.check-4",
+        "order": 4,
+        "title": "Defletores térmicos e entrada de gases",
+        "test": "Confira defletores térmicos do assoalho e vedações da tampa traseira; vazamento perto do assoalho pode entrar na cabine.",
+        "expected": "Defletores fixos, sem furos, e sem cheiro de escape na cabine.",
+        "ifFailed": "Recoloque/substitua defletores e corrija o vazamento antes de rodar.",
+        "partIds": ["part.fuel-exhaust.exhaust-pipes"],
+        "tools": ["lanterna"],
+        "warning": "Gases de escape são tóxicos; não deixe o motor ligado em local fechado."
+      }
+    ],
+    "conclusion": "Ruído geralmente é junta/abraçadeira ou coxim; furo/corrosão no silencioso/tubos exige troca do trecho. Corrija vazamentos perto da cabine imediatamente.",
+    "sources": ["catalogo-pecas-gol-saveiro-2008", "manual-reparacion-gol-g2"],
+    "review": {
+      "status": "reviewed",
+      "notes": "Árvore conferida contra catálogo e manual em 19/12/2026; conferência física na unidade pendente."
     }
   }
 ]

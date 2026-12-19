@@ -46,6 +46,69 @@
         "credit": "Ilustração própria Motor Aberto",
         "license": "CC BY-SA 4.0"
       }
+    ],
+    "technicalFacts": [
+      {
+        "id": "fact.fuel-exhaust.fuel-pump.oem",
+        "label": "Bomba elétrica",
+        "value": "377 919 051 AD",
+        "sources": ["catalogo-pecas-gol-saveiro-2008"],
+        "confidence": "medium",
+        "status": "reviewed"
+      },
+      {
+        "id": "fact.fuel-exhaust.fuel-pump.pressure",
+        "label": "Pressão de alimentação",
+        "value": "Conferir no manual da unidade; valor não consolidado nas fontes",
+        "sources": [],
+        "confidence": "low",
+        "status": "to-confirm"
+      }
+    ],
+    "kits": [
+      {
+        "id": "kit.fuel-exhaust.pump-strainer",
+        "name": "Coador/pré-filtro e anel da bomba de combustível",
+        "type": "filter",
+        "description": "Coador/pré-filtro, anel de vedação e conjunto de filtragem da bomba; trocar junto com a bomba.",
+        "status": "to-confirm",
+        "sources": ["catalogo-pecas-gol-saveiro-2008"],
+        "items": [
+          {
+            "id": "item.fuel-exhaust.pump-strainer.strainer",
+            "name": "Coador/pré-filtro da bomba (jogo)",
+            "quantity": 1,
+            "specification": "Conferir versão Marwal/instalada",
+            "position": "Bomba de combustível dentro do tanque",
+            "oemNumbers": ["377 998 053"],
+            "sources": ["catalogo-pecas-gol-saveiro-2008"],
+            "status": "reviewed",
+            "note": "Catálogo 2008 (201-00) lista jogo do filtro de combustível Marwal 377 998 053; conferir a bomba instalada."
+          },
+          {
+            "id": "item.fuel-exhaust.pump-strainer.ring",
+            "name": "Anel de vedação da bomba",
+            "quantity": 1,
+            "specification": "Anel de vedação Marwal",
+            "position": "Bomba/tampa do tanque",
+            "oemNumbers": ["377 919 133"],
+            "sources": ["catalogo-pecas-gol-saveiro-2008"],
+            "status": "reviewed",
+            "note": "Catálogo 2008 (201-00); confirmar versão na unidade."
+          },
+          {
+            "id": "item.fuel-exhaust.pump-strainer.float",
+            "name": "Flutuador e anel de vedação (se aplicável)",
+            "quantity": 1,
+            "specification": "Conferir versão/boia instalada",
+            "position": "Conjunto da bomba no tanque",
+            "oemNumbers": ["377 998 055"],
+            "sources": ["catalogo-pecas-gol-saveiro-2008"],
+            "status": "to-confirm",
+            "note": "O catálogo lista flutuador/anel Marwal; conferir se a unidade usa este conjunto."
+          }
+        ]
+      }
     ]
   },
   {
@@ -87,6 +150,16 @@
         "alt": "Ilustração esquemática de Filtro de combustível",
         "credit": "Ilustração própria Motor Aberto",
         "license": "CC BY-SA 4.0"
+      }
+    ],
+    "technicalFacts": [
+      {
+        "id": "fact.fuel-exhaust.fuel-filter.oem",
+        "label": "Filtro de combustível",
+        "value": "325 133 511 1",
+        "sources": ["catalogo-pecas-gol-saveiro-2008"],
+        "confidence": "medium",
+        "status": "reviewed"
       }
     ]
   },
@@ -136,6 +209,147 @@
         "credit": "Ilustração própria Motor Aberto",
         "license": "CC BY-SA 4.0"
       }
+    ],
+    "kits": [
+      {
+        "id": "kit.fuel-exhaust.tank-hoses",
+        "name": "Mangueiras, respiros e clipes do tanque",
+        "type": "hose",
+        "description": "Mangueiras de alimentação, retorno e respiro, abraçadeiras e clipes do tanque; rachaduras causam cheiro de combustível.",
+        "status": "reviewed",
+        "sources": ["catalogo-pecas-gol-saveiro-2008"],
+        "items": [
+          {
+            "id": "item.fuel-exhaust.tank-hoses.breather",
+            "name": "Mangueira de respiro com mola",
+            "quantity": 1,
+            "specification": "Mangueira de respiro",
+            "position": "Tanque/canister",
+            "oemNumbers": ["377 201 171 D"],
+            "sources": ["catalogo-pecas-gol-saveiro-2008"],
+            "status": "reviewed",
+            "note": "Catálogo 2008 (201-00)."
+          },
+          {
+            "id": "item.fuel-exhaust.tank-hoses.feed",
+            "name": "Mangueira de combustível filtro → tubo",
+            "quantity": 1,
+            "specification": "Mangueira de pressão",
+            "position": "Filtro de combustível → linha",
+            "oemNumbers": ["377 201 231"],
+            "sources": ["catalogo-pecas-gol-saveiro-2008"],
+            "status": "reviewed"
+          },
+          {
+            "id": "item.fuel-exhaust.tank-hoses.tank",
+            "name": "Mangueira de combustível tanque → filtro/linha",
+            "quantity": 1,
+            "specification": "Mangueira de combustível",
+            "position": "Tanque → linha/filtro",
+            "oemNumbers": ["377 201 231 A"],
+            "sources": ["catalogo-pecas-gol-saveiro-2008"],
+            "status": "reviewed"
+          },
+          {
+            "id": "item.fuel-exhaust.tank-hoses.return",
+            "name": "Mangueira de retorno",
+            "quantity": 1,
+            "specification": "Mangueira de retorno",
+            "position": "Linha de retorno → tanque",
+            "oemNumbers": ["377 201 232"],
+            "sources": ["catalogo-pecas-gol-saveiro-2008"],
+            "status": "reviewed"
+          },
+          {
+            "id": "item.fuel-exhaust.tank-hoses.clamp",
+            "name": "Abraçadeira de aperto do combustível",
+            "quantity": 4,
+            "specification": "Conferir diâmetro/junções na unidade",
+            "position": "Mangueiras de alimentação/retorno/respiro",
+            "oemNumbers": ["377 201 511"],
+            "sources": ["catalogo-pecas-gol-saveiro-2008"],
+            "status": "reviewed",
+            "note": "Conferir quantidade de abraçadeiras na unidade."
+          },
+          {
+            "id": "item.fuel-exhaust.tank-hoses.clip",
+            "name": "Clipe de fixação 6,5/9,5",
+            "quantity": 2,
+            "specification": "6,5/9,5",
+            "position": "Mangueiras/linhas do tanque",
+            "oemNumbers": ["477 971 851"],
+            "sources": ["catalogo-pecas-gol-saveiro-2008"],
+            "status": "reviewed",
+            "note": "Conferir quantidade/posição na unidade."
+          }
+        ]
+      },
+      {
+        "id": "kit.fuel-exhaust.tank-mounts",
+        "name": "Bocal de enchimento, cintas e suportes do tanque",
+        "type": "mount",
+        "description": "Cintas, bocal de enchimento, vedações e suportes do tanque; confirmar formato/versão com a carroceria.",
+        "status": "to-confirm",
+        "sources": ["catalogo-pecas-gol-saveiro-2008"],
+        "items": [
+          {
+            "id": "item.fuel-exhaust.tank-mounts.strap",
+            "name": "Cinta de fixação do tanque",
+            "quantity": 2,
+            "specification": "Conferir medida/ferrugem na unidade",
+            "position": "Sob o tanque, prendendo-o à carroceria",
+            "status": "to-confirm",
+            "note": "OEM/medida não consolidados no catálogo 2008 consultado; conferir a cinta instalada."
+          },
+          {
+            "id": "item.fuel-exhaust.tank-mounts.neck",
+            "name": "Bocal de enchimento do tanque",
+            "quantity": 1,
+            "specification": "Conferir formato/versão",
+            "position": "Traseira/lateral, do tanque à tampa de combustível",
+            "status": "to-confirm",
+            "note": "OEM não consolidado no catálogo 2008; conferir com a carroceria e vedação."
+          },
+          {
+            "id": "item.fuel-exhaust.tank-mounts.seal",
+            "name": "Vedação do bocal/tampa de enchimento",
+            "quantity": 1,
+            "specification": "Conferir formato",
+            "position": "Bocal de enchimento",
+            "status": "to-confirm",
+            "note": "Conferir vedação e tampa na unidade."
+          },
+          {
+            "id": "item.fuel-exhaust.tank-mounts.support",
+            "name": "Suporte/batente do tanque",
+            "quantity": 2,
+            "specification": "Conferir formato",
+            "position": "Apoios do tanque na carroceria",
+            "status": "to-confirm",
+            "note": "Confirmar suportes/parafusos na unidade."
+          }
+        ]
+      }
+    ],
+    "technicalFacts": [
+      {
+        "id": "fact.fuel-exhaust.tank.capacity",
+        "label": "Capacidade do tanque",
+        "value": "51",
+        "unit": "L",
+        "sources": ["ficha-carrosnaweb", "ficha-fichacompleta"],
+        "confidence": "medium",
+        "status": "reviewed",
+        "note": "O manual argentino Gol 95 cita 47 L; conferir no manual da unidade."
+      },
+      {
+        "id": "fact.fuel-exhaust.tank.oem",
+        "label": "OEM do tanque/bocal",
+        "value": "Confirmar na unidade; catálogo 2008 não consolida tanque completo para a 505",
+        "sources": ["catalogo-pecas-gol-saveiro-2008"],
+        "confidence": "low",
+        "status": "to-confirm"
+      }
     ]
   },
   {
@@ -177,6 +391,16 @@
         "alt": "Ilustração esquemática de Reservatório de carvão ativado (canister)",
         "credit": "Ilustração própria Motor Aberto",
         "license": "CC BY-SA 4.0"
+      }
+    ],
+    "technicalFacts": [
+      {
+        "id": "fact.fuel-exhaust.canister.oem",
+        "label": "Canister",
+        "value": "377 201 801",
+        "sources": ["catalogo-pecas-gol-saveiro-2008"],
+        "confidence": "medium",
+        "status": "reviewed"
       }
     ]
   },
@@ -267,6 +491,368 @@
         "type": "diagram",
         "url": "/part-illustrations/part.fuel-exhaust.fuel-lines.svg",
         "alt": "Ilustração esquemática de Linhas de combustível",
+        "credit": "Ilustração própria Motor Aberto",
+        "license": "CC BY-SA 4.0"
+      }
+    ]
+  },
+  {
+    "id": "part.fuel-exhaust.rear-muffler",
+    "systemId": "fuel-exhaust",
+    "assemblyId": "asm.fuel-exhaust.exhaust",
+    "kind": "other",
+    "name": "Silencioso traseiro",
+    "slug": "silencioso-traseiro",
+    "aliases": ["silencioso traseiro", "abafador traseiro", "escapamento traseiro", "rear muffler"],
+    "function": "Reduz o ruído dos gases de escape antes de saírem pelo tubo traseiro.",
+    "beginner": {
+      "description": "É a caixa metálica no final do escapamento que abafa o barulho dos gases antes de saírem atrás do carro.",
+      "analogy": "Como um abafador de som no fim de um tubo: o ar passa, mas o barulho sai bem menor."
+    },
+    "location": "Parte traseira inferior do carro, após o tubo/ressorador, sob o para-choque.",
+    "material": "Aço galvanizado/aluminizado com câmaras internas",
+    "oemNumbers": ["377 253 609 C"],
+    "serviceNotes": [
+      "Catálogo 2008 (253-60) lista 377 253 609 C (e alternativa APR 253 609 E) para silencioso traseiro; conferir ano/versão e fixações.",
+      "Inspecione corrosão, furos, soldas e coxins; ruído alto ou vazamento altera consumo/emissões e pode entrar fumaça na cabine.",
+      "Trocar junto com juntas/abraçadeiras e coxins; conferir alinhamento com para-choque e tubo traseiro."
+    ],
+    "tools": ["chave de boca", "alicate de corte", "macaco/cavaletes", "lubrificante penetrante"],
+    "warnings": [
+      "Escape quente causa queimaduras; espere esfriar.",
+      "Trabalhe com o carro apoiado em cavaletes, nunca apenas no macaco.",
+      "Gases de escape são tóxicos; não deixe o motor ligado em local fechado."
+    ],
+    "difficulty": 3,
+    "sources": ["catalogo-pecas-gol-saveiro-2008", "manual-reparacion-gol-g2"],
+    "review": {
+      "status": "reviewed",
+      "notes": "Conferido contra catálogo 2008 em 19/12/2026; versão/fixação e estado do tubo traseiro a confirmar na unidade."
+    },
+    "confidence": "medium",
+    "tags": ["escape", "silencioso", "traseiro", "ruído"],
+    "technicalFacts": [
+      {
+        "id": "fact.fuel-exhaust.rear-muffler.oem",
+        "label": "OEM de referência",
+        "value": "377 253 609 C (alternativa APR 253 609 E)",
+        "sources": ["catalogo-pecas-gol-saveiro-2008"],
+        "confidence": "medium",
+        "status": "reviewed",
+        "note": "Catálogo 2008 (253-60); conferir versão/ano na unidade."
+      },
+      {
+        "id": "fact.fuel-exhaust.rear-muffler.mounts",
+        "label": "Fixações/coxins",
+        "value": "Conferir coxins e suportes do silencioso na unidade",
+        "sources": ["catalogo-pecas-gol-saveiro-2008"],
+        "confidence": "low",
+        "status": "to-confirm"
+      }
+    ],
+    "media": [
+      {
+        "id": "media.fuel-exhaust.rear-muffler",
+        "type": "diagram",
+        "url": "/part-illustrations/part.fuel-exhaust.rear-muffler.svg",
+        "alt": "Ilustração esquemática de Silencioso traseiro",
+        "credit": "Ilustração própria Motor Aberto",
+        "license": "CC BY-SA 4.0"
+      }
+    ],
+    "kits": [
+      {
+        "id": "kit.fuel-exhaust.exhaust-mounts",
+        "name": "Coxins, batentes e suportes do escape",
+        "type": "mount",
+        "description": "Coxins, batentes e parafusos que sustentam o escapamento e absorvem vibração.",
+        "status": "to-confirm",
+        "sources": ["catalogo-pecas-gol-saveiro-2008"],
+        "items": [
+          {
+            "id": "item.fuel-exhaust.exhaust-mounts.stop",
+            "name": "Batente limitador do escape",
+            "quantity": 1,
+            "specification": "Batente de borracha",
+            "position": "Suporte traseiro do silencioso",
+            "oemNumbers": ["377 253 149"],
+            "sources": ["catalogo-pecas-gol-saveiro-2008"],
+            "status": "reviewed"
+          },
+          {
+            "id": "item.fuel-exhaust.exhaust-mounts.bushing",
+            "name": "Bucha de borracha do escape",
+            "quantity": 1,
+            "specification": "Bucha/coxim",
+            "position": "Suportes do escapamento",
+            "oemNumbers": ["823 253 149 A"],
+            "sources": ["catalogo-pecas-gol-saveiro-2008"],
+            "status": "reviewed"
+          },
+          {
+            "id": "item.fuel-exhaust.exhaust-mounts.rubber",
+            "name": "Mancal de borracha/metal do escape",
+            "quantity": 1,
+            "specification": "Coxim de borracha/metal",
+            "position": "Suporte do escapamento",
+            "oemNumbers": ["211 261 325 B"],
+            "sources": ["catalogo-pecas-gol-saveiro-2008"],
+            "status": "reviewed"
+          },
+          {
+            "id": "item.fuel-exhaust.exhaust-mounts.plate",
+            "name": "Placa/reforço de fixação",
+            "quantity": 1,
+            "specification": "Conferir posição",
+            "position": "Suporte do escape",
+            "oemNumbers": ["803 253 209 A"],
+            "sources": ["catalogo-pecas-gol-saveiro-2008"],
+            "status": "reviewed"
+          },
+          {
+            "id": "item.fuel-exhaust.exhaust-mounts.washer",
+            "name": "Arruela de fixação",
+            "quantity": 2,
+            "specification": "Conferir medida",
+            "position": "Suporte do escape",
+            "oemNumbers": ["823 253 211"],
+            "sources": ["catalogo-pecas-gol-saveiro-2008"],
+            "status": "reviewed"
+          },
+          {
+            "id": "item.fuel-exhaust.exhaust-mounts.bolt",
+            "name": "Parafuso sextavado M8×48",
+            "quantity": 2,
+            "specification": "M8×48",
+            "position": "Suporte/fixação do escape",
+            "oemNumbers": ["325 253 203 1"],
+            "sources": ["catalogo-pecas-gol-saveiro-2008"],
+            "status": "reviewed",
+            "note": "Conferir quantidade na unidade."
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "part.fuel-exhaust.exhaust-pipes",
+    "systemId": "fuel-exhaust",
+    "assemblyId": "asm.fuel-exhaust.exhaust",
+    "kind": "pipe",
+    "name": "Tubo dianteiro e tubo intermediário/ressonador",
+    "slug": "tubo-dianteiro-e-intermediario",
+    "aliases": ["tubo de escape dianteiro", "tubo intermediário", "ressorador", "exhaust pipe"],
+    "function": "Conduz os gases do coletor/catalisador até o silencioso traseiro, com o ressonador intermediário ajudando no controle de ruído.",
+    "beginner": {
+      "description": "São os tubos que levam os gases do motor até o silencioso traseiro, passando pelo ressonador no meio do caminho.",
+      "analogy": "Como os canos de esgoto do carro: levam os gases pelo caminho certo até a saída."
+    },
+    "location": "Parte inferior central do carro, entre o coletor/catalisador e o silencioso traseiro.",
+    "material": "Aço galvanizado/aluminizado",
+    "oemNumbers": ["377 253 101 F", "377 253 139", "APS 253 409", "377 253 409 B"],
+    "serviceNotes": [
+      "Catálogo 2008 (253-60) lista tubo dianteiro 377 253 101 F, tubo 377 253 139 e silencioso/ressonador central APS 253 409 / 377 253 409 B; conferir a divisão exata do escapamento da unidade.",
+      "Verifique suportes, coxins, juntas e abraçadeiras; trincas por vibração causam ruído e entrada de gases.",
+      "Use juntas/abraçadeiras novas ao montar e alinhe o conjunto para não encostar no assoalho."
+    ],
+    "tools": ["chave de boca", "alicate de corte", "macaco/cavaletes", "lubrificante penetrante"],
+    "warnings": [
+      "Escape quente causa queimaduras.",
+      "Apoie o carro em cavaletes; nunca trabalhe embaixo só com o macaco.",
+      "Gases de escape são tóxicos."
+    ],
+    "difficulty": 3,
+    "sources": ["catalogo-pecas-gol-saveiro-2008", "manual-reparacion-gol-g2"],
+    "review": {
+      "status": "reviewed",
+      "notes": "Conferido contra catálogo 2008 em 19/12/2026; composição exata (tubo/ressonador) a confirmar na unidade."
+    },
+    "confidence": "medium",
+    "tags": ["escape", "tubo", "ressorador", "juntas"],
+    "technicalFacts": [
+      {
+        "id": "fact.fuel-exhaust.exhaust-pipes.oems",
+        "label": "Tubos/ressonador de referência",
+        "value": "377 253 101 F · 377 253 139 · APS 253 409 · 377 253 409 B",
+        "sources": ["catalogo-pecas-gol-saveiro-2008"],
+        "confidence": "medium",
+        "status": "reviewed",
+        "note": "Catálogo 2008 (253-60); conferir a montagem da unidade."
+      },
+      {
+        "id": "fact.fuel-exhaust.exhaust-pipes.fasteners",
+        "label": "Juntas/abraçadeiras",
+        "value": "Ver kit de juntas, abraçadeiras e anéis do escape",
+        "sources": ["catalogo-pecas-gol-saveiro-2008"],
+        "confidence": "medium",
+        "status": "reviewed"
+      }
+    ],
+    "media": [
+      {
+        "id": "media.fuel-exhaust.exhaust-pipes",
+        "type": "diagram",
+        "url": "/part-illustrations/part.fuel-exhaust.exhaust-pipes.svg",
+        "alt": "Ilustração esquemática de Tubo dianteiro e intermediário",
+        "credit": "Ilustração própria Motor Aberto",
+        "license": "CC BY-SA 4.0"
+      }
+    ],
+    "kits": [
+      {
+        "id": "kit.fuel-exhaust.exhaust-seals",
+        "name": "Juntas, abraçadeiras e anéis do escape",
+        "type": "seal",
+        "description": "Vedações, anéis e abraçadeiras que garantem a estanqueidade das junções do escapamento.",
+        "status": "to-confirm",
+        "sources": ["catalogo-pecas-gol-saveiro-2008"],
+        "items": [
+          {
+            "id": "item.fuel-exhaust.exhaust-seals.seal",
+            "name": "Vedação do tubo de escape",
+            "quantity": 1,
+            "specification": "Conferir formato/diâmetro",
+            "position": "Junção do tubo dianteiro/coletor",
+            "oemNumbers": ["5X9 253 115"],
+            "sources": ["catalogo-pecas-gol-saveiro-2008"],
+            "status": "reviewed",
+            "note": "Catálogo 2008 (253-60); conferir a junção exata na unidade."
+          },
+          {
+            "id": "item.fuel-exhaust.exhaust-seals.ring",
+            "name": "Anel de vedação do escape",
+            "quantity": 1,
+            "specification": "Conferir formato/diâmetro",
+            "position": "Junção do tubo/ressonador",
+            "oemNumbers": ["325 253 137 1"],
+            "sources": ["catalogo-pecas-gol-saveiro-2008"],
+            "status": "reviewed"
+          },
+          {
+            "id": "item.fuel-exhaust.exhaust-seals.clamp",
+            "name": "Abraçadeira 55,5 mm",
+            "quantity": 2,
+            "specification": "55,5 mm",
+            "position": "Junções do escapamento",
+            "oemNumbers": ["431 253 143 A"],
+            "sources": ["catalogo-pecas-gol-saveiro-2008"],
+            "status": "reviewed",
+            "note": "Conferir quantidade de junções na unidade."
+          },
+          {
+            "id": "item.fuel-exhaust.exhaust-seals.retainer",
+            "name": "Anel de retenção",
+            "quantity": 2,
+            "specification": "Conferir posição",
+            "position": "Suportes/junções do escape",
+            "oemNumbers": ["823 253 147 A", "861 253 147"],
+            "sources": ["catalogo-pecas-gol-saveiro-2008"],
+            "status": "reviewed"
+          },
+          {
+            "id": "item.fuel-exhaust.exhaust-seals.bolt",
+            "name": "Parafuso sextavado M8×48",
+            "quantity": 2,
+            "specification": "M8×48",
+            "position": "Junção/flange do escapamento",
+            "oemNumbers": ["325 253 203 1"],
+            "sources": ["catalogo-pecas-gol-saveiro-2008"],
+            "status": "reviewed",
+            "note": "Conferir quantidade/furação na unidade."
+          }
+        ]
+      },
+      {
+        "id": "kit.fuel-exhaust.heat-shields",
+        "name": "Defletores térmicos do assoalho e escape",
+        "type": "other",
+        "description": "Defletores que afastam o calor do escape do assoalho e protegem o carro.",
+        "status": "reviewed",
+        "sources": ["catalogo-pecas-gol-saveiro-2008"],
+        "items": [
+          {
+            "id": "item.fuel-exhaust.heat-shields.front",
+            "name": "Defletor de calor dianteiro",
+            "quantity": 1,
+            "specification": "Conferir formato/posição",
+            "position": "Túnel/assoalho dianteiro, próximo ao escape",
+            "oemNumbers": ["377 253 289 A", "377 253 293 C"],
+            "sources": ["catalogo-pecas-gol-saveiro-2008"],
+            "status": "reviewed",
+            "note": "Catálogo 2008 (253-60) lista dois defletores dianteiros; conferir o instalado."
+          },
+          {
+            "id": "item.fuel-exhaust.heat-shields.rear",
+            "name": "Defletor de calor traseiro",
+            "quantity": 1,
+            "specification": "Conferir formato/posição",
+            "position": "Assoalho traseiro/sobre o silencioso",
+            "oemNumbers": ["377 253 295"],
+            "sources": ["catalogo-pecas-gol-saveiro-2008"],
+            "status": "reviewed"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "part.fuel-exhaust.purge-valve",
+    "systemId": "fuel-exhaust",
+    "assemblyId": "asm.fuel-exhaust.fuel",
+    "kind": "valve",
+    "name": "Válvula solenoide de purga do canister",
+    "slug": "valvula-solenoide-de-purga-do-canister",
+    "aliases": ["válvula de purga", "solenoide do canister", "purge valve"],
+    "function": "Abre e fecha a passagem dos vapores de combustível do canister para o coletor de admissão, comandada pela central.",
+    "beginner": {
+      "description": "É uma válvula elétrica que solta os vapores guardados no canister para serem queimados no motor na hora certa.",
+      "analogy": "Como uma torneirinha automática que libera o vapor só quando o motor está pronto para receber."
+    },
+    "location": "Entre o canister de carvão ativado e o coletor de admissão; confirmar presença/tipo na unidade.",
+    "material": "Válvula solenoide plástica/metálica com mangueiras",
+    "oemNumbers": ["377 906 281"],
+    "serviceNotes": [
+      "Confirmar na 505 base a presença e o tipo da válvula de purga; o catálogo 2008 lista 377 906 281 (grupo 133-10) e 026 906 049 1 (posicionador de válvula de ventilação, 133-60) — conferir a unidade.",
+      "Falha pode gerar cheiro de combustível, marcha lenta irregular ou código de evaporação; testar alimentação/acionamento e mangueiras.",
+      "Não obstrua as mangueiras de respiro; verifique o canister e o retorno do tanque."
+    ],
+    "tools": ["multímetro", "chave de fenda", "pano limpo"],
+    "warnings": [
+      "Combustível/vapores são inflamáveis: motor frio e sem fontes de faísca.",
+      "Não sopre alta pressão no canister/mangueiras."
+    ],
+    "difficulty": 2,
+    "sources": ["catalogo-pecas-gol-saveiro-2008", "manual-reparacion-gol-g2"],
+    "review": {
+      "status": "reviewed",
+      "notes": "Conferido contra catálogo 2008 em 19/12/2026; presença/tipo da válvula na 505 base a confirmar na unidade."
+    },
+    "confidence": "low",
+    "tags": ["combustível", "vapores", "canister", "purga", "emissões"],
+    "technicalFacts": [
+      {
+        "id": "fact.fuel-exhaust.purge-valve.confirm",
+        "label": "Presença/OEM na 505 base",
+        "value": "Confirmar na unidade (377 906 281 × 026 906 049 1)",
+        "sources": ["catalogo-pecas-gol-saveiro-2008"],
+        "confidence": "low",
+        "status": "to-confirm"
+      },
+      {
+        "id": "fact.fuel-exhaust.purge-valve.test",
+        "label": "Resistência/acionamento",
+        "value": "Confirmar no manual da unidade",
+        "sources": [],
+        "confidence": "low",
+        "status": "to-confirm"
+      }
+    ],
+    "media": [
+      {
+        "id": "media.fuel-exhaust.purge-valve",
+        "type": "diagram",
+        "url": "/part-illustrations/part.fuel-exhaust.purge-valve.svg",
+        "alt": "Ilustração esquemática de Válvula solenoide de purga do canister",
         "credit": "Ilustração própria Motor Aberto",
         "license": "CC BY-SA 4.0"
       }

@@ -118,6 +118,34 @@ export const SCENE_PART_MODEL_BY_ID: ReadonlyMap<string, ScenePartModel> = new M
   scenePart("part.ignition.map-sensor", "ignition", [0, -0.36, 0]),
   scenePart("part.ignition.spark-plug", "ignition"),
   scenePart("part.ignition.spark-plug-wires", "ignition"),
+  scenePart(
+    "part.ignition.tfi-module",
+    "ignition",
+    undefined,
+    GOL_UNDERBODY_MODEL_URL,
+    "part.ignition.distributor",
+  ),
+  scenePart(
+    "part.ignition.distributor-cap",
+    "ignition",
+    undefined,
+    GOL_UNDERBODY_MODEL_URL,
+    "part.ignition.distributor",
+  ),
+  scenePart(
+    "part.ignition.distributor-rotor",
+    "ignition",
+    undefined,
+    GOL_UNDERBODY_MODEL_URL,
+    "part.ignition.distributor",
+  ),
+  scenePart(
+    "part.ignition.fuel-pump-relay",
+    "ignition",
+    undefined,
+    GOL_UNDERBODY_MODEL_URL,
+    "part.ignition.eec-relay",
+  ),
   scenePart("part.ignition.lambda-sensor", "exhaust", [0, -0.12, 0]),
 
   // Alimentação + Escape
@@ -127,6 +155,27 @@ export const SCENE_PART_MODEL_BY_ID: ReadonlyMap<string, ScenePartModel> = new M
   scenePart("part.fuel-exhaust.fuel-lines", "fuel"),
   scenePart("part.fuel-exhaust.fuel-pump", "fuel", [0, -0.25, 0]),
   scenePart("part.fuel-exhaust.tank", "fuel", FACE_CAMERA),
+  scenePart(
+    "part.fuel-exhaust.rear-muffler",
+    "exhaust",
+    undefined,
+    GOL_UNDERBODY_MODEL_URL,
+    "part.fuel-exhaust.catalyst",
+  ),
+  scenePart(
+    "part.fuel-exhaust.exhaust-pipes",
+    "exhaust",
+    undefined,
+    GOL_UNDERBODY_MODEL_URL,
+    "part.fuel-exhaust.catalyst",
+  ),
+  scenePart(
+    "part.fuel-exhaust.purge-valve",
+    "fuel",
+    undefined,
+    GOL_UNDERBODY_MODEL_URL,
+    "part.fuel-exhaust.canister",
+  ),
 
   // Transmissão
   scenePart("part.transmission.clutch-disc", "transmission", FACE_CAMERA),

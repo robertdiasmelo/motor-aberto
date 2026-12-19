@@ -66,5 +66,76 @@
       "status": "reviewed",
       "notes": "Inspeção baseada em manuais em 18/12/2026; conferência física pendente."
     }
+  },
+  {
+    "id": "proc.fuel-exhaust.fuel-filter",
+    "vehicleId": "gol-1995-cli-16",
+    "systemId": "fuel-exhaust",
+    "title": "Trocar o filtro de combustível com alívio de pressão",
+    "slug": "trocar-filtro-de-combustivel",
+    "difficulty": 2,
+    "estimatedMinutes": 25,
+    "tools": ["chave de boca", "bacia para combustível", "pano limpo", "óculos de proteção"],
+    "partIds": [
+      "part.fuel-exhaust.fuel-filter",
+      "part.fuel-exhaust.fuel-lines",
+      "part.fuel-exhaust.fuel-pump",
+      "part.fuel-exhaust.tank"
+    ],
+    "safety": [
+      "Combustível é inflamável: motor frio, local ventilado, sem chamas/faíscas.",
+      "Alivie a pressão do sistema antes de soltar as linhas; use óculos e pano/bacia.",
+      "Não fume e descarte combustível/estopa corretamente."
+    ],
+    "steps": [
+      {
+        "id": "proc.fuel-exhaust.fuel-filter.step-1",
+        "order": 1,
+        "title": "Alivie a pressão do sistema",
+        "instruction": "Desligue o motor e remova o fusível/relé da bomba (ou siga o manual) por alguns segundos para aliviar a pressão; depois desligue a ignição.",
+        "partIds": ["part.fuel-exhaust.fuel-pump", "part.ignition.fuel-pump-relay"],
+        "tools": ["chave de fenda"],
+        "warning": "Sempre aliviar a pressão antes de abrir a linha."
+      },
+      {
+        "id": "proc.fuel-exhaust.fuel-filter.step-2",
+        "order": 2,
+        "title": "Desconecte as linhas e remova o filtro antigo",
+        "instruction": "Desconecte as linhas de alimentação/retorno do filtro, recolhendo o combustível em bacia; solte a cinta/suporte e retire o filtro antigo.",
+        "partIds": ["part.fuel-exhaust.fuel-filter", "part.fuel-exhaust.fuel-lines"],
+        "tools": ["chave de boca", "bacia para combustível", "pano limpo"]
+      },
+      {
+        "id": "proc.fuel-exhaust.fuel-filter.step-3",
+        "order": 3,
+        "title": "Instale o filtro novo no sentido do fluxo",
+        "instruction": "Encaixe o filtro 325 133 511 1 novo respeitando a seta do fluxo (bomba → corpo CFI), reconecte as linhas e aperte as abraçadeiras.",
+        "partIds": ["part.fuel-exhaust.fuel-filter", "part.fuel-exhaust.fuel-lines"],
+        "tools": ["chave de boca"],
+        "verification": "Seta de fluxo apontando para o motor e linhas bem encaixadas."
+      },
+      {
+        "id": "proc.fuel-exhaust.fuel-filter.step-4",
+        "order": 4,
+        "title": "Reative e confira vazamentos",
+        "instruction": "Reinstale o relé/fusível, ligue a ignição para pressurizar e confira vazamentos nas conexões; depois ligue o motor e observe marcha lenta.",
+        "partIds": [
+          "part.fuel-exhaust.fuel-filter",
+          "part.fuel-exhaust.fuel-pump",
+          "part.fuel-exhaust.fuel-lines"
+        ],
+        "tools": ["pano limpo"],
+        "verification": "Sem vazamento e motor funcionando normalmente."
+      }
+    ],
+    "sources": [
+      "catalogo-pecas-gol-saveiro-2008",
+      "manual-reparacion-gol-g2",
+      "manual-haynes-golf-jetta-mk2"
+    ],
+    "review": {
+      "status": "reviewed",
+      "notes": "Passos conferidos contra manuais em 19/12/2026; procedimento de alívio conforme a unidade."
+    }
   }
 ]

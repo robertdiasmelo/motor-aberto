@@ -601,6 +601,111 @@ def m_water_pump():
     )
 
 
+def m_tfi_module():
+    return (
+        rect(-120, -80, 240, 150, 22, STEEL_DARK, INK, 5)
+        + rect(-80, -48, 160, 86, 14, STEEL, INK, 4)
+        + "".join(bolt(-70 + i * 70, 42, 12) for i in range(3))
+        + path("M-150 78 H-110 M110 78 H150", stroke=AMBER, sw=8)
+        + path("M-100 -104 H100", stroke=BLUE, sw=6)
+        + text(0, 128, "comanda a hora da faísca", AMBER, 13, weight=600)
+    )
+
+
+def m_distributor_cap():
+    return (
+        path("M-120 30 Q-110 -90 0 -100 Q110 -90 120 30 L90 82 L-90 82 Z", STEEL_DARK, INK, 5)
+        + circle(0, -10, 56, STEEL, INK, 4)
+        + "".join(circle(92 * math.cos(a), -10 + 92 * math.sin(a), 12, AMBER, INK, 3) for a in [i * math.pi / 4 for i in range(8)])
+        + text(0, 118, "distribui a alta tensão aos cabos", AMBER, 13, weight=600)
+    )
+
+
+def m_distributor_rotor():
+    return (
+        circle(0, 0, 76, STEEL_DARK, INK, 5)
+        + circle(0, 0, 26, AMBER, INK, 4)
+        + path("M12 -18 L130 -56 L130 -26 L20 14 Z", STEEL_LIGHT, INK, 4)
+        + circle(126, -42, 12, AMBER, INK, 3)
+        + text(0, 122, "gira levando a faísca a cada cilindro", AMBER, 13, weight=600)
+    )
+
+
+def m_cfi_injector():
+    return (
+        path("M-46 -110 L46 -110 L64 -70 L36 -20 L36 60 L-36 60 L-36 -20 L-64 -70 Z", STEEL, INK, 5)
+        + rect(-28, 60, 56, 42, 10, STEEL_DARK, INK, 4)
+        + circle(0, 122, 18, AMBER, INK, 3)
+        + "".join(path(f"M-70 {86+i*20} Q-96 {80+i*20} -122 {86+i*20}", stroke=BLUE, sw=4) for i in range(3))
+        + text(0, 160, "borrifa combustível no corpo CFI", AMBER, 13, weight=600)
+    )
+
+
+def m_tps_sensor():
+    return (
+        circle(0, 0, 88, STEEL_DARK, INK, 5)
+        + circle(0, 0, 46, STEEL_LIGHT, INK, 4)
+        + circle(0, 0, 18, AMBER, INK, 3)
+        + rect(76, -34, 82, 68, 12, BLUE, INK, 4)
+        + line(107, 0, 146, 0, INK, 5)
+        + path("M-134 -36 A140 140 0 0 1 -70 -122", stroke=AMBER, sw=7)
+        + text(0, 136, "mede o quanto a borboleta abriu", AMBER, 13, weight=600)
+    )
+
+
+def m_iac_actuator():
+    return (
+        rect(-70, -100, 140, 92, 18, STEEL_DARK, INK, 5)
+        + rect(-50, -80, 100, 54, 10, BLUE, INK, 3)
+        + path("M-40 34 Q-36 100 0 126 Q36 100 40 34 Z", STEEL, INK, 5)
+        + circle(0, 34, 30, AMBER, INK, 4)
+        + "".join(line(-16 + i * 16, 12, -16 + i * 16, 56, INK, 4) for i in range(3))
+        + text(0, 154, "controla o ar da marcha lenta", AMBER, 13, weight=600)
+    )
+
+
+def m_fuel_pump_relay():
+    return (
+        rect(-105, -76, 210, 136, 16, AMBER, INK, 5)
+        + rect(-84, -54, 168, 88, 10, STEEL_DARK, INK, 4)
+        + "".join(rect(-62 + i * 42, 66, 18, 34, 5, STEEL_LIGHT, INK, 3) for i in range(4))
+        + coil_spring(0, -40, 22, 66, 4, STEEL_LIGHT, 5)
+        + text(0, 134, "alimenta a bomba quando solicitado", AMBER, 13, weight=600)
+    )
+
+
+def m_rear_muffler():
+    return (
+        rect(-150, -44, 300, 104, 28, STEEL, INK, 5)
+        + rect(-120, -64, 240, 16, 8, STEEL_LIGHT, INK, 4)
+        + "".join(line(-110 + i * 34, -30, -110 + i * 34, 40, STEEL_DARK, 5) for i in range(7))
+        + path("M-150 12 H-210", stroke=STEEL_DARK, sw=24)
+        + path("M150 12 H210", stroke=STEEL_DARK, sw=24)
+        + text(0, 110, "reduz o ruído antes da saída", AMBER, 13, weight=600)
+    )
+
+
+def m_exhaust_pipes():
+    return (
+        path("M-190 36 H-70 Q-20 36 0 4 Q22 -30 74 -30 H186", stroke=STEEL, sw=24)
+        + path("M-190 36 H-70 Q-20 36 0 4 Q22 -30 74 -30 H186", stroke=STEEL_LIGHT, sw=5, extra='stroke-dasharray="6 16"')
+        + rect(-96, -12, 96, 96, 24, STEEL_DARK, INK, 5)
+        + path("M-96 44 H0", stroke=AMBER, sw=4)
+        + text(0, 132, "levam os gases até o silencioso", AMBER, 13, weight=600)
+    )
+
+
+def m_purge_valve():
+    return (
+        rect(-80, -62, 160, 96, 20, BLUE, INK, 5)
+        + rect(-50, -44, 100, 58, 12, STEEL_DARK, INK, 4)
+        + path("M-80 -14 H-146", stroke=STEEL_LIGHT, sw=20)
+        + path("M80 -14 H146", stroke=STEEL_LIGHT, sw=20)
+        + circle(0, 82, 24, AMBER, INK, 4)
+        + text(0, 142, "libera vapores do canister na hora certa", AMBER, 13, weight=600)
+    )
+
+
 def m_ecu():
     return (
         rect(-170, -80, 340, 155, 16, STEEL_DARK, INK, 5)
@@ -1606,6 +1711,16 @@ MOTIFS = {
     "part.ignition.lambda-sensor": m_lambda_sensor,
     "part.ignition.map-sensor": m_map_sensor,
     "part.ignition.eec-relay": m_relay,
+    "part.ignition.tfi-module": m_tfi_module,
+    "part.ignition.distributor-cap": m_distributor_cap,
+    "part.ignition.distributor-rotor": m_distributor_rotor,
+    "part.ignition.cfi-injector": m_cfi_injector,
+    "part.ignition.tps-sensor": m_tps_sensor,
+    "part.ignition.iac-actuator": m_iac_actuator,
+    "part.ignition.fuel-pump-relay": m_fuel_pump_relay,
+    "part.fuel-exhaust.rear-muffler": m_rear_muffler,
+    "part.fuel-exhaust.exhaust-pipes": m_exhaust_pipes,
+    "part.fuel-exhaust.purge-valve": m_purge_valve,
     "part.instrumentation.cluster": m_cluster,
     "part.instrumentation.speedometer-cable": m_speedometer_cable,
     "part.instrumentation.ignition-switch": m_ignition_switch,

@@ -78,6 +78,48 @@
       "assemblyId": "asm.ignition.electronic",
       "partId": "part.ignition.eec-relay",
       "quantity": 1
+    },
+    {
+      "id": "occ.ignition.tfi-module",
+      "assemblyId": "asm.ignition.electronic",
+      "partId": "part.ignition.tfi-module",
+      "quantity": 1
+    },
+    {
+      "id": "occ.ignition.distributor-cap",
+      "assemblyId": "asm.ignition.electronic",
+      "partId": "part.ignition.distributor-cap",
+      "quantity": 1
+    },
+    {
+      "id": "occ.ignition.distributor-rotor",
+      "assemblyId": "asm.ignition.electronic",
+      "partId": "part.ignition.distributor-rotor",
+      "quantity": 1
+    },
+    {
+      "id": "occ.ignition.cfi-injector",
+      "assemblyId": "asm.ignition.electronic",
+      "partId": "part.ignition.cfi-injector",
+      "quantity": 1
+    },
+    {
+      "id": "occ.ignition.tps-sensor",
+      "assemblyId": "asm.ignition.electronic",
+      "partId": "part.ignition.tps-sensor",
+      "quantity": 1
+    },
+    {
+      "id": "occ.ignition.iac-actuator",
+      "assemblyId": "asm.ignition.electronic",
+      "partId": "part.ignition.iac-actuator",
+      "quantity": 1
+    },
+    {
+      "id": "occ.ignition.fuel-pump-relay",
+      "assemblyId": "asm.ignition.electronic",
+      "partId": "part.ignition.fuel-pump-relay",
+      "quantity": 1
     }
   ],
   "relations": [
@@ -157,6 +199,55 @@
       "from": "occ.ignition.map-sensor",
       "to": ["occ.engine.intake-manifold"],
       "description": "O sensor MAP fica ligado ao coletor de admissão por mangueira de vácuo."
+    },
+    {
+      "id": "rel.ignition.tfi-module.distributor",
+      "type": "connectsElectrical",
+      "from": "occ.ignition.tfi-module",
+      "to": ["occ.ignition.distributor", "occ.ignition.coil"],
+      "description": "O módulo TFI comanda a carga da bobina e a centelha no distribuidor."
+    },
+    {
+      "id": "rel.ignition.cap.distributor",
+      "type": "matesWith",
+      "from": "occ.ignition.distributor-cap",
+      "to": ["occ.ignition.distributor"],
+      "description": "A tampa fecha o distribuidor e distribui a alta tensão aos cabos."
+    },
+    {
+      "id": "rel.ignition.rotor.distributor",
+      "type": "matesWith",
+      "from": "occ.ignition.distributor-rotor",
+      "to": ["occ.ignition.distributor", "occ.ignition.distributor-cap"],
+      "description": "O rotor gira dentro da tampa levando a centelha a cada terminal."
+    },
+    {
+      "id": "rel.ignition.injector.throttle",
+      "type": "matesWith",
+      "from": "occ.ignition.cfi-injector",
+      "to": ["occ.engine.throttle-body"],
+      "description": "O injetor monoponto fica no corpo de borboleta CFI/TBI."
+    },
+    {
+      "id": "rel.ignition.tps.throttle",
+      "type": "matesWith",
+      "from": "occ.ignition.tps-sensor",
+      "to": ["occ.engine.throttle-body", "occ.ignition.control-unit"],
+      "description": "O TPS informa à central a posição da borboleta."
+    },
+    {
+      "id": "rel.ignition.iac.throttle",
+      "type": "matesWith",
+      "from": "occ.ignition.iac-actuator",
+      "to": ["occ.engine.throttle-body", "occ.ignition.control-unit"],
+      "description": "O atuador IAC controla o ar de marcha lenta no corpo CFI."
+    },
+    {
+      "id": "rel.ignition.fuel-pump-relay.pump",
+      "type": "connectsElectrical",
+      "from": "occ.ignition.fuel-pump-relay",
+      "to": ["occ.fuel-exhaust.fuel-pump", "occ.ignition.control-unit"],
+      "description": "O relé da bomba alimenta a bomba de combustível sob comando da central/chave."
     }
   ]
 }

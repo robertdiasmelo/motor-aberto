@@ -10,7 +10,7 @@ test.describe("diagnóstico rápido", () => {
       .catch(() => {});
     await page.getByRole("tab", { name: "Diagnóstico" }).click();
 
-    await expect(page.getByTestId("diagnostic-card")).toHaveCount(22);
+    await expect(page.getByTestId("diagnostic-card")).toHaveCount(23);
     const detail = page.getByTestId("diagnostic-detail");
     await expect(detail.getByRole("heading", { name: "Motor superaquece" })).toBeVisible();
     await expect(detail.getByTestId("diagnostic-check")).toHaveCount(7);

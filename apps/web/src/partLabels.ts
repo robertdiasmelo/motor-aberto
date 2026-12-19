@@ -69,6 +69,8 @@ export const KIT_TYPE_LABELS: Record<KitType, string> = {
   bushing: "bucha",
   mount: "coxim/suporte",
   pulley: "polia",
+  hose: "mangueira",
+  filter: "filtro",
   electrical: "elétrico",
   bulb: "lâmpada",
   fuse: "fusível",
