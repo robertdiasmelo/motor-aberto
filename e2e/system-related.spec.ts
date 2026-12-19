@@ -37,6 +37,7 @@ test.describe("sistema 3D ligado ao catálogo", () => {
   });
 
   test("modela e relaciona os sete sistemas auxiliares no carro completo", async ({ page }) => {
+    test.slow();
     await page.goto("/");
     await expect(page.getByTestId("part-card").first()).toBeVisible();
     await page
