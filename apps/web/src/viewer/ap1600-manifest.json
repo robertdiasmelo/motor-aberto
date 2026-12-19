@@ -4,18 +4,18 @@
     "position": [0.0, 0.0, -0.0],
     "explode": [0, 0, 0],
     "labelOffset": [0.0, 0.66, 0.0],
-    "triangles": 141584
+    "triangles": 148552
   },
   {
     "partId": "part.engine.crankcase",
     "position": [0.0, -0.286, 0.0],
     "explode": [0, -1.0, 0],
     "labelOffset": [0.0, -0.26, 0.0],
-    "triangles": 31308
+    "triangles": 33416
   },
   {
     "partId": "part.engine.crankcase-plug",
-    "position": [0.312, -0.468, 0.234],
+    "position": [0.091, -0.4264, 0.1872],
     "explode": [0, -1.0, 0],
     "labelOffset": [0.0, -0.12, 0.0],
     "triangles": 3992
@@ -25,14 +25,14 @@
     "position": [0.0, 0.0026, -0.0],
     "explode": [0, -1.0, 0],
     "labelOffset": [0.0, -0.1, 0.0],
-    "triangles": 1072
+    "triangles": 1544
   },
   {
     "partId": "part.engine.cylinder-head",
     "position": [0.0, 0.7592, -0.0],
     "explode": [0, 0.8, 0],
     "labelOffset": [0.0, 0.3, 0.0],
-    "triangles": 110206
+    "triangles": 119328
   },
   {
     "partId": "part.engine.head-gasket",
@@ -53,14 +53,14 @@
     "position": [0.0, 1.0322, -0.0],
     "explode": [0, 1.4, 0],
     "labelOffset": [0.0, 0.26, 0.0],
-    "triangles": 51084
+    "triangles": 34524
   },
   {
     "partId": "part.engine.valve-cover-gasket",
     "position": [0.0, 0.9178, -0.0],
     "explode": [0, 1.4, 0],
     "labelOffset": [0.0, 0.11, 0.0],
-    "triangles": 208
+    "triangles": 3072
   },
   {
     "partId": "part.engine.camshaft",
@@ -127,10 +127,10 @@
   },
   {
     "partId": "part.engine.dipstick",
-    "position": [0.494, 0.572, 0.364],
+    "position": [-0.4628, 0.572, 0.403],
     "explode": [0.7, 0.5, 0.65],
     "labelOffset": [0.0, 0.42, 0.0],
-    "triangles": 5420
+    "triangles": 3828
   },
   {
     "partId": "part.engine.water-pump",
@@ -144,21 +144,21 @@
     "position": [0.0, 0.858, 0.572],
     "explode": [0, 0.2, 1.1],
     "labelOffset": [0.0, 0.48, 0.18],
-    "triangles": 35456
+    "triangles": 36976
   },
   {
     "partId": "part.engine.throttle-body",
     "position": [0.0, 1.118, 0.65],
     "explode": [0, 0.08, 0.98],
     "labelOffset": [0.0, 0.32, 0.0],
-    "triangles": 43588
+    "triangles": 40380
   },
   {
     "partId": "part.engine.exhaust-manifold",
     "position": [0.0, 0.624, -0.572],
     "explode": [0, 0.2, -1.1],
     "labelOffset": [0.0, 0.48, -0.2],
-    "triangles": 28096
+    "triangles": 27052
   },
   {
     "partId": "part.engine.engine-mount",

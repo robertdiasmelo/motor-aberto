@@ -96,7 +96,28 @@ export function prepareEngineModel(
           partId === "part.engine.exhaust-manifold"
             ? "Ferro fundido — escape"
             : sourceMaterial.name;
-        applySurfaceDetail(standard, scaleSurfaceProfile(surfaceProfileFor(profileMaterial), 1.35));
+        const baseProfile = surfaceProfileFor(profileMaterial);
+        const isCastBody = partId === "part.engine.block" || partId === "part.engine.crankcase";
+        const tunedProfile =
+          partId === "part.engine.exhaust-manifold"
+            ? scaleSurfaceProfile(
+                {
+                  ...baseProfile,
+                  grainFreq: [62, 62, 62],
+                  bump: 0.042,
+                  macroBump: 0.085,
+                  pitAmount: 0.16,
+                  grimeAmount: 0.18,
+                  dustAmount: 0.04,
+                  patinaAmount: 0.12,
+                  patinaColor: [0.16, 0.13, 0.1],
+                  oilAmount: 0.05,
+                  heatTintAmount: 0.24,
+                },
+                0.95,
+              )
+            : scaleSurfaceProfile(baseProfile, isCastBody ? 0.78 : 0.9);
+        applySurfaceDetail(standard, tunedProfile);
         materialClones.set(sourceMaterial, clone);
         materials.push(clone);
       }
