@@ -118,7 +118,7 @@ test.describe("sistema 3D ligado ao catálogo", () => {
 
     const fuelChip = page.locator('[data-testid="vehicle-system-chip"][data-system-id="fuel"]');
     await fuelChip.click();
-    await expect(page.getByTestId("vehicle-system-parts").getByRole("button")).toHaveCount(5);
+    await expect(page.getByTestId("vehicle-system-parts").getByRole("button")).toHaveCount(6);
     await expect(page.getByTestId("vehicle-system-procedures")).toContainText(
       "Inspecionar alimentação e escape",
     );
@@ -131,7 +131,7 @@ test.describe("sistema 3D ligado ao catálogo", () => {
       '[data-testid="vehicle-system-chip"][data-system-id="exhaust"]',
     );
     await exhaustChip.click();
-    await expect(page.getByTestId("vehicle-system-parts").getByRole("button")).toHaveCount(2);
+    await expect(page.getByTestId("vehicle-system-parts").getByRole("button")).toHaveCount(4);
     await expect(page.getByTestId("vehicle-system-diagnostics")).toContainText(
       "Cheiro de combustível ou vazamento",
     );
