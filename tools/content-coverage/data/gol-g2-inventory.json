@@ -448,90 +448,26 @@
       "microFocus": "Pivôs, buchas, batentes, coifas, coxins de torre, braço axial, coifa da caixa e coxins do eixo traseiro.",
       "gaps": [
         {
-          "name": "Pivôs/rótulas da suspensão dianteira",
-          "level": 1,
+          "name": "Amortecedores: válvulas internas e curva de amortecimento",
+          "level": 2,
           "form": "ficha",
-          "priority": "P0",
-          "groups": ["407-10", "411-20"],
-          "note": "Folga/estalo; Volda PI173 é referência de aplicação UNC (confirmar na unidade)."
-        },
-        {
-          "name": "Buchas da bandeja e da barra estabilizadora",
-          "level": 1,
-          "form": "kit",
-          "priority": "P0",
-          "groups": ["411-20"],
-          "note": "Buchas de borracha do braço e da barra; desgaste causa batidas."
-        },
-        {
-          "name": "Batentes e coifas dos amortecedores",
-          "level": 1,
-          "form": "kit",
-          "priority": "P0",
+          "priority": "P2",
           "groups": ["411-20", "511-10"],
-          "note": "Batente limitador e coifa dianteiros/traseiros; evitam dano ao amortecedor."
+          "note": "Explicar o funcionamento interno sem desmontagem para iniciante; troca e fixação já cobertas no Nível 1."
         },
         {
-          "name": "Coxins superiores do amortecedor dianteiro",
-          "level": 1,
-          "form": "kit",
-          "priority": "P0",
-          "groups": ["411-20"],
-          "note": "Suporte/coxim de torre, rolamento e fixação; conferir aperto e estado."
-        },
-        {
-          "name": "Braço axial da direção e coifa da caixa",
-          "level": 1,
-          "form": "kit",
-          "priority": "P0",
-          "groups": ["422-60"],
-          "note": "Axial, coifa e abraçadeira; folga na direção e vazamento de graxa."
-        },
-        {
-          "name": "Molas helicoidais traseiras",
-          "level": 1,
+          "name": "Geometria de suspensão e direção: caster, camber e convergência",
+          "level": 2,
           "form": "ficha",
-          "priority": "P1",
-          "groups": ["511-10"],
-          "note": "O eixo de torção traseiro usa molas helicoidais; conferir variante e part number."
-        },
-        {
-          "name": "Barras estabilizadoras e bieletas",
-          "level": 1,
-          "form": "ficha",
-          "priority": "P1",
-          "groups": ["411-20", "511-10"],
-          "note": "Dianteira/traseira; confirmar presença e diâmetro na versão."
-        },
-        {
-          "name": "Buchas e coxins do eixo traseiro",
-          "level": 1,
-          "form": "kit",
-          "priority": "P1",
-          "groups": ["511-10"],
-          "note": "Buchas/coxins do eixo e limitadores; batidas e instabilidade."
-        },
-        {
-          "name": "Coxins e rolamento da coluna de direção",
-          "level": 1,
-          "form": "kit",
-          "priority": "P1",
-          "groups": ["419-20"],
-          "note": "Apoio/rolamento da coluna; folga e rangido."
-        },
-        {
-          "name": "Bomba, mangueiras e correia da direção hidráulica (se equipada)",
-          "level": 1,
-          "form": "ficha",
-          "priority": "P1",
-          "groups": ["422-60"],
-          "note": "Condicional: a 505 base pode ser mecânica; só cadastrar se confirmado DH na unidade."
+          "priority": "P2",
+          "groups": ["411-20", "419-40"],
+          "note": "Valor de referência e explicação visual no modo Oficina; fonte específica da unidade ainda pendente."
         }
       ],
       "dataGaps": [
-        "Torques de fixação de suspensão/direção, folgas e geometria (camber/caster/toe) com fonte; confirmar direção hidráulica.",
-        "Procedimento de inspeção com veículo elevado/rampa e sequência de substituição de pivôs/coxins.",
-        "OEMs de pivôs, buchas, batentes, coifas, coxins, molas e braço axial; aplicação Volda/equivalências."
+        "Torques de fixação de suspensão/direção, folgas e geometria (camber/caster/toe) com fonte; confirmar no manual da unidade.",
+        "OEMs de pivôs, buchas, batentes, coifas, coxins, molas e braço axial; validar aplicação Volda/equivalências na unidade.",
+        "Confirmar presença, diâmetro e estado das barras estabilizadoras e da direção hidráulica (opcional na 505 base)."
       ],
       "practice": {
         "procedures": [
@@ -550,82 +486,26 @@
       "microFocus": "Kit de reparo da pinça, mangueiras flexíveis, cabos do freio de mão, molas/pinos das lonas e sangradores.",
       "gaps": [
         {
-          "name": "Pinça de freio dianteira",
-          "level": 1,
+          "name": "Funcionamento interno do cilindro mestre e servo de freio",
+          "level": 2,
           "form": "ficha",
-          "priority": "P0",
-          "groups": ["615-10", "615-20"],
-          "note": "Corpo/caliper; conferir se é a mesma para a 505 base e disco 239 mm."
+          "priority": "P2",
+          "groups": ["611-10", "611-20"],
+          "note": "Nível 2 (Oficina): explicar duplo circuito, válvula residual e assistência a vácuo sem desmontagem interna para iniciante."
         },
         {
-          "name": "Kit de reparo da pinça (pistão, retentores e capas)",
-          "level": 1,
-          "form": "kit",
-          "priority": "P0",
-          "groups": ["615-10", "615-20"],
-          "note": "Pistão, anel de vedação, capa e sangrador; vazamento/emperramento."
-        },
-        {
-          "name": "Mangueiras flexíveis de freio",
-          "level": 1,
+          "name": "Montagem interna e regulagem automática das lonas traseiras",
+          "level": 2,
           "form": "ficha",
-          "priority": "P0",
-          "groups": ["611-30"],
-          "note": "Dianteiras/traseira; catálogo 2008 lista 305 611 707 1 e ZBA 611 775; substituir por idade/trinca."
-        },
-        {
-          "name": "Cabo do freio de mão",
-          "level": 1,
-          "form": "ficha",
-          "priority": "P0",
-          "groups": ["711-50"],
-          "note": "Cabos e regulagem do freio de estacionamento; conferir curso e retorno."
-        },
-        {
-          "name": "Molas, travas e fixadores das lonas traseiras",
-          "level": 1,
-          "form": "kit",
-          "priority": "P0",
-          "groups": ["609-20"],
-          "note": "Molas de retorno, esticadores e pinos; trocar junto com as lonas."
-        },
-        {
-          "name": "Fixadores, capas e pinos-guia da pinça",
-          "level": 1,
-          "form": "kit",
-          "priority": "P1",
-          "groups": ["615-10", "615-20"],
-          "note": "Parafusos/pinos-guia, capas e protetores; lubrificação correta."
-        },
-        {
-          "name": "Alavanca e suporte do freio de mão",
-          "level": 1,
-          "form": "kit",
-          "priority": "P1",
-          "groups": ["711-50"],
-          "note": "Alavanca, catraca, suporte e parafusos; complementa o cabo."
-        },
-        {
-          "name": "Sangradores dos cilindros e pinças",
-          "level": 1,
-          "form": "kit",
-          "priority": "P1",
-          "groups": ["615-10", "609-20", "611-10"],
-          "note": "Sangradores e capas; oxidação impede sangria."
-        },
-        {
-          "name": "Kit de reparo do cilindro de roda traseiro",
-          "level": 1,
-          "form": "kit",
-          "priority": "P1",
-          "groups": ["611-10"],
-          "note": "Reparo do cilindro 14,29 mm; amplia a ficha do cilindro traseiro."
+          "priority": "P2",
+          "groups": ["609-20", "611-20"],
+          "note": "Aprofundar o funcionamento interno no modo Oficina; troca de lonas e regulagem do freio de mão já cobertas no Nível 1."
         }
       ],
       "dataGaps": [
-        "Fluido DOT 4 (0,34 L), torques de pinça/rodas, folga da alavanca do freio de mão e espessura mínima de disco/lona com fonte (manual da unidade).",
-        "Procedimentos de sangria, troca de pastilhas/discos e lonas/tambores com ordem, ferramentas e inspeção.",
-        "OEMs de pinça, reparo, mangueiras, cabos, molas e sangradores; confirmar diâmetro/tipo da pinça da 505 base."
+        "Torques de pinça/rodas, espessura mínima de disco/pastilha, folga das lonas e curso da alavanca do freio de mão: confirmar no manual da unidade.",
+        "OEMs de pinça, reparo, mangueiras, cabos, molas e sangradores: catálogo 2008 extraído; validar versão/diâmetro e lados na unidade.",
+        "Procedimentos de troca de pastilhas/discos e lonas/tambores detalhados (o de pastilhas, sangria e freio de mão já está coberto)."
       ],
       "practice": {
         "procedures": [

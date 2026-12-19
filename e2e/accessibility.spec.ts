@@ -15,7 +15,7 @@ test.describe("acessibilidade", () => {
     await brand.click();
 
     await expect(page.getByLabel("Buscar peça")).toHaveValue("");
-    await expect(page.getByTestId("part-card")).toHaveCount(122);
+    await expect(page.getByTestId("part-card")).toHaveCount(129);
     await expect(page).toHaveURL(/\/$/);
     await expect(page.getByRole("tab", { name: "Catálogo" })).toHaveAttribute(
       "aria-selected",
@@ -25,7 +25,7 @@ test.describe("acessibilidade", () => {
 
   test("link de pular leva o foco para o conteúdo principal", async ({ page }) => {
     await page.goto("/");
-    await expect(page.getByTestId("part-card")).toHaveCount(122);
+    await expect(page.getByTestId("part-card")).toHaveCount(129);
 
     await page.keyboard.press("Tab");
     const skip = page.getByRole("link", { name: "Pular para o conteúdo" });
@@ -120,7 +120,7 @@ test.describe("acessibilidade", () => {
   test("diálogo de ajuda prende o foco e devolve ao abrir/fechar", async ({ page }) => {
     await page.goto("/");
 
-    const help = page.getByRole("button", { name: "Ajuda" });
+    const help = page.getByRole("button", { name: "Ajuda", exact: true });
     await help.click();
 
     const dialog = page.getByRole("dialog", { name: "Como usar o Motor Aberto" });

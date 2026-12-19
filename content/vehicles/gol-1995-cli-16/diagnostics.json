@@ -1268,6 +1268,38 @@
         "ifFailed": "Corrija pressão/alinhamento e reaperte porcas conforme manual.",
         "partIds": ["part.wheels.tire", "part.wheels.wheel-nut"],
         "tools": []
+      },
+      {
+        "id": "diag.suspension.noise.check-5",
+        "order": 5,
+        "title": "Pivôs, buchas, coxins e molas",
+        "test": "Com o carro elevado em cavaletes, alavanque bandejas/pivôs e confira buchas da barra estabilizadora, coxins do eixo traseiro, batentes/coifas e molas traseiras.",
+        "expected": "Sem folga/estalo, borrachas íntegras, molas sem quebra e coxins firmes.",
+        "ifFailed": "Troque pivôs/buchas/coxins/molas conforme o ponto e faça alinhamento após a intervenção.",
+        "partIds": [
+          "part.suspension.ball-joints",
+          "part.suspension.front-control-arm",
+          "part.suspension.rear-beam",
+          "part.suspension.rear-springs",
+          "part.suspension.stabilizer-bars"
+        ],
+        "tools": ["pé de cabra", "lanterna"],
+        "warning": "Não trabalhe embaixo do carro só no macaco."
+      },
+      {
+        "id": "diag.suspension.noise.check-6",
+        "order": 6,
+        "title": "Direção hidráulica (se equipada)",
+        "test": "Se a unidade tiver DH, confira nível/vazamento do fluido, correia e mangueiras da bomba de direção; em direção mecânica, confira coxins/terminais/coluna.",
+        "expected": "Fluido no nível, correia/mangueiras íntegras e direção sem folga ou peso excessivo.",
+        "ifFailed": "Corrija vazamento/tensão e revise bomba/caixa; confirmar antes a presença de DH na unidade.",
+        "partIds": [
+          "part.suspension.power-steering",
+          "part.suspension.steering-rack",
+          "part.suspension.steering-column"
+        ],
+        "tools": ["lanterna"],
+        "warning": "Fluido/correia em movimento: mantenha o motor desligado."
       }
     ],
     "conclusion": "Batidas ou folga que persistam após troca de buchas/amortecedores exigem revisão estrutural em oficina.",
@@ -1337,6 +1369,22 @@
         "ifFailed": "Ar no circuito/vazamento exige nova sangria e inspeção; não rode com freio inseguro.",
         "partIds": ["part.brakes.master-cylinder", "part.brakes.brake-lines"],
         "tools": []
+      },
+      {
+        "id": "diag.brakes.performance.check-5",
+        "order": 5,
+        "title": "Pinças, mangueiras e fluido DOT 4",
+        "test": "Confira vazamento/emperramento nas pinças, rachaduras/abaulamento nas mangueiras flexíveis, nível/cor do DOT 4 e sinais de ar no circuito.",
+        "expected": "Sem vazamento, mangueiras íntegras, fluido limpo no nível e pedal firme após sangria.",
+        "ifFailed": "Repare/substitua pinça ou mangueiras, troque/complete DOT 4 e faça sangria; freios são segurança, revise antes de rodar.",
+        "partIds": [
+          "part.brakes.front-caliper",
+          "part.brakes.flexible-hoses",
+          "part.brakes.brake-lines",
+          "part.brakes.master-cylinder"
+        ],
+        "tools": ["lanterna", "pano limpo"],
+        "warning": "Pedal esponjoso ou vazamento ativo: não rode antes de corrigir."
       }
     ],
     "conclusion": "Freio é item de segurança: na dúvida ou com perda de eficiência, pare e procure oficina.",
@@ -1689,6 +1737,138 @@
     "review": {
       "status": "reviewed",
       "notes": "Árvore conferida contra catálogo e manual em 19/12/2026; conferência física na unidade pendente."
+    }
+  },
+  {
+    "id": "diag.brakes.parking-brake",
+    "vehicleId": "gol-1995-cli-16",
+    "systemId": "brakes",
+    "title": "Freio de mão não segura",
+    "slug": "freio-de-mao-nao-segura",
+    "symptom": "A alavanca sobe muito, o carro rola na rampa ou o freio de mão retorna mal.",
+    "summary": "Verifique cabos, curso da alavanca, regulagem das lonas e umidade/graxa nas lonas traseiras.",
+    "urgency": "high",
+    "order": 24,
+    "checks": [
+      {
+        "id": "diag.brakes.parking-brake.check-1",
+        "order": 1,
+        "title": "Curso e retorno da alavanca",
+        "test": "Puxe a alavanca e conte os cliques/curso; verifique se retorna livre e se o cabo não está preso/enferrujado.",
+        "expected": "Curso dentro do manual da unidade e retorno completo ao soltar.",
+        "ifFailed": "Regule o cabo/alavanca; se estiver preso ou com capa rompida, substitua o cabo e revise o mecanismo.",
+        "partIds": ["part.brakes.parking-brake-cable"],
+        "tools": ["lanterna"],
+        "warning": "Não confie só no freio de mão em rampa; use calço."
+      },
+      {
+        "id": "diag.brakes.parking-brake.check-2",
+        "order": 2,
+        "title": "Regulagem das lonas e tambores",
+        "test": "Levante a traseira em cavaletes, remova a roda/tambor se necessário e verifique regulagem das lonas, molas e desgaste do tambor.",
+        "expected": "Lonas próximas ao tambor, molas íntegras e tambor sem sulcos profundos.",
+        "ifFailed": "Regule ou troque lonas/molas/tambor e refaça o ajuste do curso.",
+        "partIds": ["part.brakes.rear-shoe", "part.brakes.rear-drum"],
+        "tools": ["chave de roda", "macaco/cavaletes", "alicate"],
+        "warning": "Carro em cavaletes; pó de lona não deve ser inalado."
+      },
+      {
+        "id": "diag.brakes.parking-brake.check-3",
+        "order": 3,
+        "title": "Cabos e alavanca internos",
+        "test": "Confira o cabo do freio de mão nas rodas traseiras e a fixação/alavanca no console (parafusos, catraca e passagens).",
+        "expected": "Cabos livres, fixações firmes e sem atrito/quebra.",
+        "ifFailed": "Troque cabo/suporte/alavanca conforme o defeito e regule.",
+        "partIds": ["part.brakes.parking-brake-cable"],
+        "tools": ["chave de boca", "lanterna"]
+      },
+      {
+        "id": "diag.brakes.parking-brake.check-4",
+        "order": 4,
+        "title": "Contaminação por óleo/graxa",
+        "test": "Verifique vazamento do cilindro de roda/mangueira que possa contaminar as lonas e reduzir a frenagem.",
+        "expected": "Lonas secas/limpas e sem vazamento no cilindro ou mangueira.",
+        "ifFailed": "Corrija vazamento, troque lonas contaminadas e faça sangria do circuito.",
+        "partIds": [
+          "part.brakes.rear-wheel-cylinder",
+          "part.brakes.flexible-hoses",
+          "part.brakes.rear-shoe"
+        ],
+        "tools": ["lanterna", "pano limpo"],
+        "warning": "Fluido de freio em lona reduz muito a frenagem; troque as lonas."
+      }
+    ],
+    "conclusion": "Curso errado/regulagem resolve na maioria; cabo preso/quebrado, lonas contaminadas ou vazamento no cilindro exigem troca e reteste seguro.",
+    "sources": ["manual-reparacion-gol-g2", "manual-haynes-golf-jetta-mk2"],
+    "review": {
+      "status": "reviewed",
+      "notes": "Árvore conferida contra manuais em 19/12/2026; curso/cliques e torques a confirmar na unidade."
+    }
+  },
+  {
+    "id": "diag.suspension.pull",
+    "vehicleId": "gol-1995-cli-16",
+    "systemId": "suspension",
+    "title": "Direção puxa ou vibra a determinada velocidade",
+    "slug": "direcao-puxa-ou-vibra",
+    "symptom": "O carro puxa para um lado, o volante vibra em certa velocidade ou a direção fica pesada.",
+    "summary": "Comece por pneus/alinhamento e pressão; depois verifique folgas na suspensão/direção e, se equipado, a direção hidráulica.",
+    "urgency": "medium",
+    "order": 25,
+    "checks": [
+      {
+        "id": "diag.suspension.pull.check-1",
+        "order": 1,
+        "title": "Pneus, pressão e balanceamento",
+        "test": "Confira pressão, desgaste irregular, bolhas e balanceamento das quatro rodas.",
+        "expected": "Pressão correta, pneus sem defeito e rodas balanceadas.",
+        "ifFailed": "Calibre, balanceie ou troque pneus; refaça o teste em pista segura.",
+        "partIds": ["part.wheels.tire", "part.wheels.rim"],
+        "tools": ["calibrador", "lanterna"]
+      },
+      {
+        "id": "diag.suspension.pull.check-2",
+        "order": 2,
+        "title": "Alinhamento e geometria",
+        "test": "Verifique camber/caster/toe e o alinhamento da direção após conferir pneus; batidas em buracos podem desalinhar.",
+        "expected": "Geometria dentro da especificação do manual/equipamento de alinhamento.",
+        "ifFailed": "Corrija a geometria em equipamento de alinhamento após eliminar folgas.",
+        "partIds": ["part.suspension.front-control-arm", "part.suspension.tie-rod-ends"],
+        "tools": ["alinhamento"]
+      },
+      {
+        "id": "diag.suspension.pull.check-3",
+        "order": 3,
+        "title": "Folgas em pivôs, buchas e terminais",
+        "test": "Com o carro elevado em cavaletes, alavanque bandejas/pivôs e verifique buchas, coxins, terminais e braço axial da direção.",
+        "expected": "Sem folga/estalo em pivôs, buchas, terminais e caixa de direção.",
+        "ifFailed": "Substitua os componentes com folga e refaça o alinhamento.",
+        "partIds": [
+          "part.suspension.ball-joints",
+          "part.suspension.front-control-arm",
+          "part.suspension.tie-rod-ends",
+          "part.suspension.steering-rack"
+        ],
+        "tools": ["pé de cabra", "lanterna"],
+        "warning": "Carro em cavaletes."
+      },
+      {
+        "id": "diag.suspension.pull.check-4",
+        "order": 4,
+        "title": "Direção hidráulica e freios",
+        "test": "Se equipada com DH, confira fluido, correia, mangueiras e pressão; verifique também pinça/freio arrastando de um lado.",
+        "expected": "Direção assistida normal e freios sem arraste/vazamento desigual.",
+        "ifFailed": "Corrija vazamento/tensão da DH ou pinça/freio arrastando; confirmar DH na unidade.",
+        "partIds": ["part.suspension.power-steering", "part.brakes.front-caliper"],
+        "tools": ["lanterna"],
+        "warning": "Motor desligado ao mexer em correia/mangueira."
+      }
+    ],
+    "conclusion": "Pneus/alinhamento resolvem a maioria das puxadas leves; vibração em velocidade pede balanceamento/folgas, e direção pesada com DH pede fluido/correia/bomba.",
+    "sources": ["manual-reparacion-gol-g2", "manual-haynes-golf-jetta-mk2"],
+    "review": {
+      "status": "reviewed",
+      "notes": "Árvore conferida contra manuais em 19/12/2026; valores de geometria e pressão da DH a confirmar na unidade."
     }
   }
 ]

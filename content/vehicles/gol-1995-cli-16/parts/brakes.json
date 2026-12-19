@@ -45,6 +45,16 @@
         "credit": "Ilustração própria Motor Aberto",
         "license": "CC BY-SA 4.0"
       }
+    ],
+    "technicalFacts": [
+      {
+        "id": "fact.brakes.front-disc.thickness",
+        "label": "Espessura mínima do disco",
+        "value": "Conferir no manual da unidade (não consolidada nas fontes)",
+        "sources": ["manual-reparacion-gol-g2", "manual-haynes-golf-jetta-mk2"],
+        "confidence": "low",
+        "status": "to-confirm"
+      }
     ]
   },
   {
@@ -85,6 +95,16 @@
         "alt": "Ilustração esquemática de Pastilha de freio dianteira",
         "credit": "Ilustração própria Motor Aberto",
         "license": "CC BY-SA 4.0"
+      }
+    ],
+    "technicalFacts": [
+      {
+        "id": "fact.brakes.front-pad.min",
+        "label": "Espessura mínima da pastilha",
+        "value": "Conferir no manual da unidade (não consolidada nas fontes)",
+        "sources": ["manual-reparacion-gol-g2", "manual-haynes-golf-jetta-mk2"],
+        "confidence": "low",
+        "status": "to-confirm"
       }
     ]
   },
@@ -175,6 +195,77 @@
         "credit": "Ilustração própria Motor Aberto",
         "license": "CC BY-SA 4.0"
       }
+    ],
+    "technicalFacts": [
+      {
+        "id": "fact.brakes.rear-shoe.clearance",
+        "label": "Folga/regulagem das lonas",
+        "value": "Conferir no manual da unidade; regular após instalar",
+        "sources": ["manual-reparacion-gol-g2", "manual-haynes-golf-jetta-mk2"],
+        "confidence": "low",
+        "status": "to-confirm"
+      }
+    ],
+    "kits": [
+      {
+        "id": "kit.brakes.rear-shoe-springs",
+        "name": "Molas, travas e fixadores das lonas traseiras",
+        "type": "fastener",
+        "description": "Molas de retorno, superior/inferior, travas e pinos das lonas traseiras; trocar junto com as lonas.",
+        "status": "reviewed",
+        "sources": ["catalogo-pecas-gol-saveiro-2008", "manual-reparacion-gol-g2"],
+        "items": [
+          {
+            "id": "item.brakes.rear-shoe-springs.main",
+            "name": "Mola de tração do freio traseiro",
+            "quantity": 1,
+            "specification": "Conferir tamanho",
+            "position": "Lonas traseiras",
+            "oemNumbers": ["305 609 707 A"],
+            "sources": ["catalogo-pecas-gol-saveiro-2008"],
+            "status": "reviewed",
+            "note": "Catálogo 2008 (609-20); conferir quantidade/lado na unidade."
+          },
+          {
+            "id": "item.brakes.rear-shoe-springs.upper",
+            "name": "Mola de tração superior",
+            "quantity": 1,
+            "specification": "Conferir tamanho",
+            "position": "Lonas traseiras",
+            "oemNumbers": ["305 609 711 A"],
+            "sources": ["catalogo-pecas-gol-saveiro-2008"],
+            "status": "reviewed"
+          },
+          {
+            "id": "item.brakes.rear-shoe-springs.lower",
+            "name": "Mola de tração inferior",
+            "quantity": 1,
+            "specification": "Conferir tamanho",
+            "position": "Lonas traseiras",
+            "oemNumbers": ["305 609 717 B"],
+            "sources": ["catalogo-pecas-gol-saveiro-2008"],
+            "status": "reviewed"
+          },
+          {
+            "id": "item.brakes.rear-shoe-springs.pin",
+            "name": "Pino/trava de fixação das lonas",
+            "quantity": 2,
+            "specification": "Conferir formato",
+            "position": "Lonas/tambor traseiro",
+            "status": "to-confirm",
+            "note": "OEM/quantidade não consolidados no catálogo 2008 consultado."
+          },
+          {
+            "id": "item.brakes.rear-shoe-springs.adjuster",
+            "name": "Esticador/regulador automático (se equipado)",
+            "quantity": 1,
+            "specification": "Conferir presença/tipo na unidade",
+            "position": "Entre as lonas traseiras",
+            "status": "to-confirm",
+            "note": "Confirmar se a 505 base usa esticador; verificar funcionamento."
+          }
+        ]
+      }
     ]
   },
   {
@@ -214,6 +305,16 @@
         "alt": "Ilustração esquemática de Cilindro mestre de freios",
         "credit": "Ilustração própria Motor Aberto",
         "license": "CC BY-SA 4.0"
+      }
+    ],
+    "technicalFacts": [
+      {
+        "id": "fact.brakes.master-cylinder.torque",
+        "label": "Torque de fixação do cilindro mestre",
+        "value": "Conferir no manual da unidade (não consolidado nas fontes)",
+        "sources": ["manual-reparacion-gol-g2"],
+        "confidence": "low",
+        "status": "to-confirm"
       }
     ]
   },
@@ -299,6 +400,62 @@
         "credit": "Ilustração própria Motor Aberto",
         "license": "CC BY-SA 4.0"
       }
+    ],
+    "technicalFacts": [
+      {
+        "id": "fact.brakes.brake-lines.fluid",
+        "label": "Fluido de freio",
+        "value": "DOT 4 — 0,34 L no sistema",
+        "sources": ["manual-reparacion-gol-g2", "manual-haynes-golf-jetta-mk2"],
+        "confidence": "medium",
+        "status": "reviewed",
+        "note": "Não misturar DOT 3/5 ou fluido mineral; descartar corretamente."
+      },
+      {
+        "id": "fact.brakes.brake-lines.replacement",
+        "label": "Troca de mangueiras flexíveis",
+        "value": "Substituir por idade/trinca/abaulamento; conferir também pinças e cilindros",
+        "sources": ["manual-reparacion-gol-g2", "manual-haynes-golf-jetta-mk2"],
+        "confidence": "medium",
+        "status": "reviewed"
+      }
+    ],
+    "kits": [
+      {
+        "id": "kit.brakes.bleeders",
+        "name": "Sangradores dos cilindros e pinças",
+        "type": "other",
+        "description": "Sangradores e capas de proteção dos cilindros de roda e pinças; oxidação/entupimento impede a sangria.",
+        "status": "to-confirm",
+        "sources": ["catalogo-pecas-gol-saveiro-2008", "manual-reparacion-gol-g2"],
+        "items": [
+          {
+            "id": "item.brakes.bleeders.front",
+            "name": "Sangrador da pinça dianteira",
+            "quantity": 2,
+            "specification": "Conferir rosca/medida",
+            "position": "Pinças dianteiras",
+            "status": "to-confirm",
+            "note": "OEM/rosca não consolidados no catálogo 2008 consultado."
+          },
+          {
+            "id": "item.brakes.bleeders.rear",
+            "name": "Sangrador do cilindro de roda traseiro",
+            "quantity": 2,
+            "specification": "Conferir rosca/medida",
+            "position": "Cilindros de roda traseiros",
+            "status": "to-confirm"
+          },
+          {
+            "id": "item.brakes.bleeders.cap",
+            "name": "Capa de proteção do sangrador",
+            "quantity": 4,
+            "specification": "Conferir formato",
+            "position": "Sangradores",
+            "status": "to-confirm"
+          }
+        ]
+      }
     ]
   },
   {
@@ -338,6 +495,400 @@
         "alt": "Ilustração esquemática de Cilindro de roda traseiro",
         "credit": "Ilustração própria Motor Aberto",
         "license": "CC BY-SA 4.0"
+      }
+    ],
+    "technicalFacts": [
+      {
+        "id": "fact.brakes.rear-wheel-cylinder.oem",
+        "label": "Cilindro de roda traseiro",
+        "value": "305 611 051 4 — ø14,29 mm",
+        "sources": ["catalogo-pecas-gol-saveiro-2008"],
+        "confidence": "medium",
+        "status": "reviewed",
+        "note": "Catálogo 2008 (611-10); conferir lado/versão na unidade."
+      }
+    ],
+    "kits": [
+      {
+        "id": "kit.brakes.rear-wheel-cylinder-repair",
+        "name": "Kit de reparo do cilindro de roda traseiro",
+        "type": "seal",
+        "description": "Pistões, borrachas, capas e sangrador do cilindro de roda traseiro de 14,29 mm; usar se houver vazamento ou travamento.",
+        "status": "to-confirm",
+        "sources": ["catalogo-pecas-gol-saveiro-2008", "manual-reparacion-gol-g2"],
+        "items": [
+          {
+            "id": "item.brakes.rear-wheel-cylinder-repair.cylinder",
+            "name": "Cilindro de roda traseiro 14,29 mm (referência)",
+            "quantity": 1,
+            "specification": "ø14,29 mm",
+            "position": "Placa de apoio traseira",
+            "oemNumbers": ["305 611 051 4"],
+            "sources": ["catalogo-pecas-gol-saveiro-2008"],
+            "status": "reviewed",
+            "note": "Catálogo 2008 (611-10); conferir se o reparo é viável ou se troca o cilindro completo."
+          },
+          {
+            "id": "item.brakes.rear-wheel-cylinder-repair.piston",
+            "name": "Pistão do cilindro de roda",
+            "quantity": 2,
+            "specification": "Conferir diâmetro 14,29 mm",
+            "position": "Interior do cilindro",
+            "status": "to-confirm",
+            "note": "OEM do reparo não consolidado no catálogo 2008 consultado."
+          },
+          {
+            "id": "item.brakes.rear-wheel-cylinder-repair.seal",
+            "name": "Borrachas/capas do cilindro de roda",
+            "quantity": 1,
+            "specification": "Conferir formato",
+            "position": "Cilindro de roda traseiro",
+            "status": "to-confirm"
+          },
+          {
+            "id": "item.brakes.rear-wheel-cylinder-repair.bleeder",
+            "name": "Sangrador do cilindro de roda",
+            "quantity": 1,
+            "specification": "Conferir rosca",
+            "position": "Cilindro de roda traseiro",
+            "status": "to-confirm"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "part.brakes.front-caliper",
+    "systemId": "brakes",
+    "assemblyId": "asm.brakes.front",
+    "kind": "other",
+    "name": "Pinça de freio dianteira",
+    "slug": "pinca-de-freio-dianteira",
+    "aliases": ["pinça de freio", "caliper", "cáliper dianteiro"],
+    "function": "Pressiona as pastilhas contra o disco dianteiro quando o pedal envia pressão hidráulica.",
+    "beginner": {
+      "description": "É a peça que abraça o disco dianteiro e aperta as pastilhas contra ele quando você pisa no freio.",
+      "analogy": "Como uma mão que aperta o disco pelos dois lados quando você pede para parar."
+    },
+    "location": "Sobre o disco de freio dianteiro, ligada à manga de eixo.",
+    "material": "Ferro fundido/alumínio com pistão e vedações",
+    "oemNumbers": ["3X0 615 123", "5X0 615 123", "3X0 615 124", "5X0 615 124"],
+    "serviceNotes": [
+      "Catálogo 2008 (615-10) lista caixas de pinça dianteiras 3X0/5X0 615 123 (LE) e 3X0/5X0 615 124 (LD); conferir a versão e o disco de 239 mm da 505 base na unidade.",
+      "Vazamento de fluido pelo pistão, emperramento ou desgaste desigual indicam revisão/substituição; trocar retentores, capa e sangrador ao abrir.",
+      "Purgar o ar após qualquer intervenção na pinça/mangueira e conferir vazamento com pedal pressionado."
+    ],
+    "tools": [
+      "chave de roda",
+      "chave de boca",
+      "macaco/cavaletes",
+      "torquímetro",
+      "bacia para fluido"
+    ],
+    "warnings": [
+      "Freios são item de segurança: apoie em cavaletes e teste antes de rodar.",
+      "Não deixe fluido de freio cair na pintura; use óculos.",
+      "Desaperte pinça/parafusos com a roda travada/estacionamento aplicado."
+    ],
+    "difficulty": 3,
+    "sources": [
+      "catalogo-pecas-gol-saveiro-2008",
+      "manual-reparacion-gol-g2",
+      "manual-haynes-golf-jetta-mk2"
+    ],
+    "review": {
+      "status": "reviewed",
+      "notes": "Conferido contra catálogo/manuais em 19/12/2026; versão/diâmetro da pinça e torques a confirmar na unidade."
+    },
+    "confidence": "medium",
+    "tags": ["freios", "pinça", "dianteiro", "segurança"],
+    "technicalFacts": [
+      {
+        "id": "fact.brakes.front-caliper.oem",
+        "label": "OEM da pinça dianteira",
+        "value": "3X0 615 123 / 5X0 615 123 (LE) · 3X0 615 124 / 5X0 615 124 (LD)",
+        "sources": ["catalogo-pecas-gol-saveiro-2008"],
+        "confidence": "low",
+        "status": "to-confirm",
+        "note": "Catálogo 2008 (615-10) lista versões LE/LD; confirmar a aplicação da 505 base e o disco de 239 mm."
+      },
+      {
+        "id": "fact.brakes.front-caliper.torque",
+        "label": "Torque de fixação da pinça",
+        "value": "Conferir no manual da unidade",
+        "sources": ["manual-reparacion-gol-g2"],
+        "confidence": "low",
+        "status": "to-confirm"
+      }
+    ],
+    "media": [
+      {
+        "id": "media.brakes.front-caliper",
+        "type": "diagram",
+        "url": "/part-illustrations/part.brakes.front-caliper.svg",
+        "alt": "Ilustração esquemática de Pinça de freio dianteira",
+        "credit": "Ilustração própria Motor Aberto",
+        "license": "CC BY-SA 4.0"
+      }
+    ],
+    "kits": [
+      {
+        "id": "kit.brakes.caliper-repair",
+        "name": "Kit de reparo da pinça (pistão, retentores e capas)",
+        "type": "seal",
+        "description": "Pistão, vedações, capa e sangrador para revisar a pinça dianteira; usar quando houver vazamento/emperramento.",
+        "status": "to-confirm",
+        "sources": ["catalogo-pecas-gol-saveiro-2008", "manual-reparacion-gol-g2"],
+        "items": [
+          {
+            "id": "item.brakes.caliper-repair.piston",
+            "name": "Pistão da pinça de freio",
+            "quantity": 1,
+            "specification": "Conferir diâmetro na unidade",
+            "position": "Interior da pinça",
+            "oemNumbers": ["ZBC 615 151 A"],
+            "sources": ["catalogo-pecas-gol-saveiro-2008"],
+            "status": "to-confirm",
+            "note": "Catálogo 2008 (615-10) lista ZBC 615 151 A; confirmar diâmetro/versão da pinça da 505 base."
+          },
+          {
+            "id": "item.brakes.caliper-repair.seal",
+            "name": "Anel de vedação/retentor da pinça",
+            "quantity": 1,
+            "specification": "Conferir medida na unidade",
+            "position": "Cilindro da pinça atrás do pistão",
+            "status": "to-confirm",
+            "note": "OEM específico não consolidado no catálogo 2008 consultado."
+          },
+          {
+            "id": "item.brakes.caliper-repair.boot",
+            "name": "Capa/protetor de poeira do pistão",
+            "quantity": 1,
+            "specification": "Conferir formato",
+            "position": "Boca do cilindro da pinça",
+            "status": "to-confirm"
+          },
+          {
+            "id": "item.brakes.caliper-repair.bleeder",
+            "name": "Sangrador da pinça",
+            "quantity": 1,
+            "specification": "Conferir rosca",
+            "position": "Corpo da pinça",
+            "status": "to-confirm",
+            "note": "Ver também o kit de sangradores do sistema."
+          }
+        ]
+      },
+      {
+        "id": "kit.brakes.caliper-hardware",
+        "name": "Fixadores, capas e pinos-guia da pinça",
+        "type": "fastener",
+        "description": "Pinos-guia, capas/protetores e parafusos da pinça; lubrificação e montagem corretas evitam emperramento.",
+        "status": "to-confirm",
+        "sources": ["catalogo-pecas-gol-saveiro-2008", "manual-reparacion-gol-g2"],
+        "items": [
+          {
+            "id": "item.brakes.caliper-hardware.guide",
+            "name": "Pino-guia da pinça",
+            "quantity": 2,
+            "specification": "Conferir medida/versão",
+            "position": "Suportes da pinça dianteira",
+            "status": "to-confirm",
+            "note": "OEM específico não consolidado no catálogo 2008 consultado."
+          },
+          {
+            "id": "item.brakes.caliper-hardware.boot",
+            "name": "Capa/protetor do pino-guia",
+            "quantity": 2,
+            "specification": "Conferir formato",
+            "position": "Pinos-guia da pinça",
+            "status": "to-confirm"
+          },
+          {
+            "id": "item.brakes.caliper-hardware.bolt",
+            "name": "Parafuso de fixação da pinça",
+            "quantity": 2,
+            "specification": "Conferir rosca/medida e torque no manual da unidade",
+            "position": "Pinça/suporte à manga de eixo",
+            "status": "to-confirm",
+            "note": "Não reutilizar parafuso danificado; conferir torque no manual."
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "part.brakes.flexible-hoses",
+    "systemId": "brakes",
+    "assemblyId": "asm.brakes.hydraulic",
+    "kind": "hose",
+    "name": "Mangueiras flexíveis de freio",
+    "slug": "mangueiras-flexiveis-de-freio",
+    "aliases": ["mangueiras de freio", "mangueiras flexíveis", "brake hoses"],
+    "function": "Levam a pressão hidráulica do cilindro mestre até as pinças dianteiras e os cilindros traseiros, acompanhando o movimento da suspensão.",
+    "beginner": {
+      "description": "São as mangueiras que levam a pressão do freio até as rodas, sem travar o movimento da suspensão.",
+      "analogy": "Como mangueiras flexíveis de um compressor: levam a pressão sem impedir a peça de se mexer."
+    },
+    "location": "Entre a linha rígida e cada pinça/cilindro de roda, junto às suspensões dianteira e traseira.",
+    "material": "Borracha com reforço têxtil e terminais metálicos",
+    "oemNumbers": ["305 611 707 1", "ZBA 611 775"],
+    "serviceNotes": [
+      "O catálogo 2008 e as notas do sistema citam 305 611 707 1 e ZBA 611 775 para mangueiras flexíveis; conferir dianteira/traseira e lados na unidade.",
+      "Substitua por idade, trinca, abaulamento ou porosidade; mangueira velha pode estourar ou obstruir o retorno.",
+      "Após trocar, faça a sangria do circuito e confira vazamentos nos terminais."
+    ],
+    "tools": ["chave de boca", "bacia para fluido", "pano limpo", "chave de roda"],
+    "warnings": [
+      "Fluido de freio é corrosivo/irritante; use óculos e não deixe cair na pintura.",
+      "Não gire os terminais torcendo a mangueira; use chave em ambos os lados.",
+      "Freios são item de segurança: teste o pedal antes de rodar."
+    ],
+    "difficulty": 2,
+    "sources": [
+      "catalogo-pecas-gol-saveiro-2008",
+      "manual-reparacion-gol-g2",
+      "manual-haynes-golf-jetta-mk2"
+    ],
+    "review": {
+      "status": "reviewed",
+      "notes": "Conferido contra catálogo/manuais em 19/12/2026; posição/diâmetro dos terminais a confirmar na unidade."
+    },
+    "confidence": "medium",
+    "tags": ["freios", "mangueira", "hidráulico", "segurança"],
+    "technicalFacts": [
+      {
+        "id": "fact.brakes.flexible-hoses.oem",
+        "label": "OEM de referência",
+        "value": "305 611 707 1 · ZBA 611 775",
+        "sources": ["catalogo-pecas-gol-saveiro-2008"],
+        "confidence": "medium",
+        "status": "reviewed",
+        "note": "Conferir lados/posições e aplicação na unidade."
+      },
+      {
+        "id": "fact.brakes.flexible-hoses.inspect",
+        "label": "Critério de substituição",
+        "value": "Trinca, abaulamento, porosidade, aperto/dano nos terminais ou idade elevada",
+        "sources": ["manual-haynes-golf-jetta-mk2"],
+        "confidence": "medium",
+        "status": "reviewed"
+      }
+    ],
+    "media": [
+      {
+        "id": "media.brakes.flexible-hoses",
+        "type": "diagram",
+        "url": "/part-illustrations/part.brakes.flexible-hoses.svg",
+        "alt": "Ilustração esquemática de Mangueiras flexíveis de freio",
+        "credit": "Ilustração própria Motor Aberto",
+        "license": "CC BY-SA 4.0"
+      }
+    ]
+  },
+  {
+    "id": "part.brakes.parking-brake-cable",
+    "systemId": "brakes",
+    "assemblyId": "asm.brakes.rear",
+    "kind": "other",
+    "name": "Cabo do freio de mão",
+    "slug": "cabo-do-freio-de-mao",
+    "aliases": ["cabo do freio de estacionamento", "cabo do freio de mão", "parking brake cable"],
+    "function": "Transmite o movimento da alavanca do freio de mão até as lonas traseiras para manter o carro parado.",
+    "beginner": {
+      "description": "É o cabo que liga a alavanca do freio de mão às rodas traseiras. Quando você puxa a alavanca, ele puxa as lonas e trava as rodas.",
+      "analogy": "Como o cabo de freio de uma bicicleta: a alavanca puxa o cabo e aperta o freio lá atrás."
+    },
+    "location": "Da alavanca central, por baixo do carro, até as lonas/cilindros das rodas traseiras.",
+    "material": "Cabo de aço com capa e terminais metálicos",
+    "oemNumbers": [],
+    "serviceNotes": [
+      "OEM do cabo não consolidado no catálogo 2008 consultado para a 505 base; conferir comprimento, fixações e lado na unidade.",
+      "Verifique capa rompida, cabo enferrujado, retorno lento e regulagem; o curso da alavanca (número de cliques) deve ser conferido no manual da unidade.",
+      "Trocar junto com molas/travas das lonas quando houver desgaste e regular o freio de mão após a montagem."
+    ],
+    "tools": ["chave de boca", "alicate", "macaco/cavaletes", "pano limpo"],
+    "warnings": [
+      "Apoie o carro em cavaletes antes de trabalhar embaixo.",
+      "Freio de mão é item de segurança: teste em rampa/plano após regular.",
+      "Não deixe o cabo tensionado sem folga especificada."
+    ],
+    "difficulty": 2,
+    "sources": [
+      "catalogo-pecas-gol-saveiro-2008",
+      "manual-reparacion-gol-g2",
+      "manual-haynes-golf-jetta-mk2"
+    ],
+    "review": {
+      "status": "reviewed",
+      "notes": "Conferido contra manuais em 19/12/2026; OEM/comprimento e regulagem exata a confirmar na unidade."
+    },
+    "confidence": "low",
+    "tags": ["freios", "freio de mão", "cabo", "segurança"],
+    "technicalFacts": [
+      {
+        "id": "fact.brakes.parking-brake-cable.oem",
+        "label": "OEM/lado do cabo",
+        "value": "Confirmar na unidade; não consolidado no catálogo 2008",
+        "sources": ["catalogo-pecas-gol-saveiro-2008"],
+        "confidence": "low",
+        "status": "to-confirm"
+      },
+      {
+        "id": "fact.brakes.parking-brake-cable.adjust",
+        "label": "Regulagem/curso da alavanca",
+        "value": "Conferir procedimento e número de cliques no manual da unidade",
+        "sources": ["manual-reparacion-gol-g2", "manual-haynes-golf-jetta-mk2"],
+        "confidence": "low",
+        "status": "to-confirm"
+      }
+    ],
+    "media": [
+      {
+        "id": "media.brakes.parking-brake-cable",
+        "type": "diagram",
+        "url": "/part-illustrations/part.brakes.parking-brake-cable.svg",
+        "alt": "Ilustração esquemática de Cabo do freio de mão",
+        "credit": "Ilustração própria Motor Aberto",
+        "license": "CC BY-SA 4.0"
+      }
+    ],
+    "kits": [
+      {
+        "id": "kit.brakes.parking-brake-lever",
+        "name": "Alavanca e suporte do freio de mão",
+        "type": "mount",
+        "description": "Alavanca, catraca, suporte e parafusos do freio de mão; conferir retorno e regulagem.",
+        "status": "to-confirm",
+        "sources": ["catalogo-pecas-gol-saveiro-2008", "manual-reparacion-gol-g2"],
+        "items": [
+          {
+            "id": "item.brakes.parking-brake-lever.lever",
+            "name": "Alavanca do freio de mão",
+            "quantity": 1,
+            "specification": "Conferir versão/console na unidade",
+            "position": "Console central entre os bancos",
+            "status": "to-confirm",
+            "note": "OEM não consolidado no catálogo 2008 consultado."
+          },
+          {
+            "id": "item.brakes.parking-brake-lever.ratchet",
+            "name": "Catraca/mola de retenção",
+            "quantity": 1,
+            "specification": "Conferir formato",
+            "position": "Mecanismo da alavanca",
+            "status": "to-confirm"
+          },
+          {
+            "id": "item.brakes.parking-brake-lever.bracket",
+            "name": "Suporte e parafusos da alavanca",
+            "quantity": 1,
+            "specification": "Conferir fixações",
+            "position": "Assoalho/túnel central",
+            "status": "to-confirm",
+            "note": "Conferir torque/fixação na unidade."
+          }
+        ]
       }
     ]
   }

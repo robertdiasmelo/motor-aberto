@@ -820,7 +820,7 @@ function renderPlanDoc(inventory: Inventory, stats: readonly SystemStats[]): str
       "",
       ...batch.exitCriteria.map(
         (criterion) =>
-          `- [${batch.id === "lote-0" || batch.id === "lote-1" || batch.id === "lote-2" ? "x" : " "}] ${criterion}`,
+          `- [${batch.id === "lote-0" || batch.id === "lote-1" || batch.id === "lote-2" || batch.id === "lote-3" ? "x" : " "}] ${criterion}`,
       ),
       "",
     ]),
@@ -845,7 +845,7 @@ function renderPlanDoc(inventory: Inventory, stats: readonly SystemStats[]): str
     "",
     "## 5. Próxima sessão — retomar",
     "",
-    "1. Abrir o Lote 3 — Freios e suspensão/direção (segurança): pinças, mangueiras, freio de mão, pivôs, buchas, coxins, molas e direção.",
+    "1. Abrir o Lote 4 — Transmissão/embreagem e rodas: rolamento de desacoplamento, cabo de embreagem, coifas/retentores do câmbio, fixação da caixa, rolamentos/cubos de roda e estepe.",
     "2. Manter os itens Nível 2 (válvulas/internos de bomba, bronzinas, válvula reguladora de arrefecimento, pick-up do distribuidor e regulador de pressão) em conferência na unidade.",
     "3. Ao final de cada bloco: `pnpm content:coverage --write`, rodar os gates, commitar com Conventional Commits e publicar.",
     "",

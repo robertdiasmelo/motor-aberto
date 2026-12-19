@@ -1661,6 +1661,92 @@ def m_control_arm():
     )
 
 
+def m_front_caliper():
+    return (
+        path("M-170 -62 Q0 -118 170 -62 L168 62 Q0 118 -170 62 Q-150 0 -170 -62 Z", STEEL_DARK, INK, 5)
+        + circle(0, 0, 116, STEEL, INK, 5)
+        + circle(0, 0, 82, STEEL_LIGHT, INK, 4)
+        + circle(0, 0, 34, INK, STEEL_DARK, 4)
+        + rect(-188, -28, 48, 56, 10, AMBER, INK, 4)
+        + circle(138, -14, 16, BLUE, INK, 3)
+        + text(0, 132, "aperta as pastilhas contra o disco", AMBER, 13, weight=600)
+    )
+
+
+def m_flexible_hoses():
+    return (
+        path("M-190 -18 C-110 -120 16 80 190 -26", stroke=RUBBER, sw=26)
+        + path("M-176 -38 C-104 -128 18 58 178 -40", stroke=STEEL, sw=5, extra='stroke-dasharray="10 14"')
+        + rect(-212, -64, 58, 46, 12, STEEL_LIGHT, INK, 4)
+        + rect(154, -68, 58, 46, 12, STEEL_LIGHT, INK, 4)
+        + path("M-206 -42 H-172 M172 -46 H206", stroke=STEEL_DARK, sw=10)
+        + circle(0, 118, 82, "none", STEEL_DARK, 4, 'stroke-dasharray="5 16"')
+        + text(0, 144, "levam a pressão até as rodas", AMBER, 13, weight=600)
+    )
+
+
+def m_parking_brake_cable():
+    return (
+        path("M-210 22 H-50 Q0 22 30 -28 Q58 -74 120 -74 H190", stroke=STEEL_LIGHT, sw=8)
+        + path("M-190 16 H-72", stroke=RUBBER, sw=22)
+        + rect(-166, -24, 100, 70, 14, STEEL_DARK, INK, 4)
+        + circle(-116, 12, 16, AMBER, INK, 3)
+        + rect(108, -100, 86, 56, 14, STEEL_DARK, INK, 4)
+        + circle(150, -72, 14, AMBER, INK, 3)
+        + path("M112 -44 L60 4", stroke=STEEL_LIGHT, sw=8)
+        + text(0, 138, "aciona as lonas traseiras", AMBER, 13, weight=600)
+    )
+
+
+def m_ball_joints():
+    return (
+        path("M-150 48 L-74 -36 L74 -36 L150 48", stroke=STEEL_DARK, sw=18)
+        + circle(0, -34, 56, STEEL_LIGHT, INK, 5)
+        + circle(0, -34, 28, STEEL, INK, 4)
+        + path("M-68 -4 Q0 42 68 -4", stroke=RUBBER, sw=22)
+        + path("M-42 20 Q0 58 42 20", stroke=RUBBER, sw=16)
+        + line(0, -92, 0, -140, STEEL_LIGHT, 12)
+        + bolt(0, -148, 16)
+        + text(0, 142, "permite esterçar e absorver o movimento", AMBER, 13, weight=600)
+    )
+
+
+def m_rear_springs():
+    return (
+        coil_spring(0, -92, 84, 104, 7, STEEL_LIGHT, 12)
+        + ellipse(0, -98, 68, 18, STEEL_DARK, INK, 4)
+        + ellipse(0, 92, 68, 18, STEEL_DARK, INK, 4)
+        + rect(-22, -118, 44, 16, 6, AMBER, INK, 3)
+        + text(0, 142, "sustenta o eixo traseiro", AMBER, 13, weight=600)
+    )
+
+
+def m_stabilizer_bars():
+    return (
+        path("M-196 0 H-90 Q0 42 90 0 H196", stroke=STEEL_LIGHT, sw=16)
+        + path("M-90 22 L-108 88 M90 22 L108 88", stroke=STEEL_DARK, sw=10)
+        + circle(-108, 98, 20, RUBBER, INK, 4)
+        + circle(108, 98, 20, RUBBER, INK, 4)
+        + rect(-78, -20, 42, 46, 10, RUBBER, INK, 4)
+        + rect(36, -20, 42, 46, 10, RUBBER, INK, 4)
+        + text(0, 146, "reduz a rolagem nas curvas", AMBER, 13, weight=600)
+    )
+
+
+def m_power_steering():
+    return (
+        circle(0, 0, 76, STEEL_DARK, INK, 5)
+        + circle(0, 0, 44, STEEL_LIGHT, INK, 4)
+        + gear_shape(0, 0, 66, 54, 12, STEEL, INK)
+        + circle(0, 0, 14, AMBER, INK, 3)
+        + path("M76 12 Q146 12 176 -48", stroke=RUBBER, sw=20)
+        + path("M-76 12 Q-142 12 -176 58", stroke=RUBBER, sw=20)
+        + rect(160, -80, 46, 38, 10, STEEL_LIGHT, INK, 4)
+        + rect(-180, 46, 46, 38, 10, STEEL_LIGHT, INK, 4)
+        + text(0, 142, "pressuriza o fluido da direção", AMBER, 13, weight=600)
+    )
+
+
 def fallback(part):
     return (
         gear_shape(0, 0, 82, 62, 12, STEEL_DARK)
@@ -1792,6 +1878,13 @@ MOTIFS = {
     "part.suspension.tie-rod-ends": m_tie_rod_ends,
     "part.suspension.steering-column": m_steering_column,
     "part.suspension.front-control-arm": m_control_arm,
+    "part.brakes.front-caliper": m_front_caliper,
+    "part.brakes.flexible-hoses": m_flexible_hoses,
+    "part.brakes.parking-brake-cable": m_parking_brake_cable,
+    "part.suspension.ball-joints": m_ball_joints,
+    "part.suspension.rear-springs": m_rear_springs,
+    "part.suspension.stabilizer-bars": m_stabilizer_bars,
+    "part.suspension.power-steering": m_power_steering,
 }
 
 

@@ -45,6 +45,91 @@
         "credit": "Ilustração própria Motor Aberto",
         "license": "CC BY-SA 4.0"
       }
+    ],
+    "technicalFacts": [
+      {
+        "id": "fact.suspension.front-strut.oem",
+        "label": "Amortecedor dianteiro",
+        "value": "377 412 503 B (Cofap) / 377 412 503 E (Monroe) — conferir versão",
+        "sources": ["catalogo-pecas-gol-saveiro-2008"],
+        "confidence": "medium",
+        "status": "reviewed"
+      }
+    ],
+    "kits": [
+      {
+        "id": "kit.suspension.shock-bumpers",
+        "name": "Batentes e coifas dos amortecedores",
+        "type": "other",
+        "description": "Batente limitador e coifa de poeira dos amortecedores dianteiros e traseiros; evitam dano ao amortecedor.",
+        "status": "to-confirm",
+        "sources": ["catalogo-pecas-gol-saveiro-2008", "manual-reparacion-gol-g2"],
+        "items": [
+          {
+            "id": "item.suspension.shock-bumpers.front",
+            "name": "Batente limitador dianteiro",
+            "quantity": 2,
+            "specification": "Conferir formato",
+            "position": "Haste do amortecedor dianteiro",
+            "oemNumbers": ["377 412 131"],
+            "sources": ["catalogo-pecas-gol-saveiro-2008"],
+            "status": "to-confirm",
+            "note": "Catálogo 2008 (411-20); conferir aplicação/versão."
+          },
+          {
+            "id": "item.suspension.shock-bumpers.front-boot",
+            "name": "Coifa de poeira dianteira",
+            "quantity": 2,
+            "specification": "Conferir formato",
+            "position": "Amortecedor dianteiro",
+            "status": "to-confirm"
+          },
+          {
+            "id": "item.suspension.shock-bumpers.rear",
+            "name": "Batente/coifa traseiro",
+            "quantity": 2,
+            "specification": "Conferir formato",
+            "position": "Amortecedor traseiro",
+            "status": "to-confirm",
+            "note": "Conferir peça correspondente ao amortecedor instalado."
+          }
+        ]
+      },
+      {
+        "id": "kit.suspension.strut-mounts",
+        "name": "Coxins superiores do amortecedor dianteiro",
+        "type": "mount",
+        "description": "Suporte/coxim de torre, rolamento e fixação do topo do amortecedor dianteiro.",
+        "status": "to-confirm",
+        "sources": ["catalogo-pecas-gol-saveiro-2008", "manual-reparacion-gol-g2"],
+        "items": [
+          {
+            "id": "item.suspension.strut-mounts.mount",
+            "name": "Coxim/suporte superior do amortecedor",
+            "quantity": 2,
+            "specification": "Conferir versão na unidade",
+            "position": "Torre da suspensão dianteira",
+            "status": "to-confirm",
+            "note": "OEM específico não consolidado no catálogo 2008 consultado."
+          },
+          {
+            "id": "item.suspension.strut-mounts.bearing",
+            "name": "Rolamento do coxim superior",
+            "quantity": 2,
+            "specification": "Conferir formato",
+            "position": "Topo do amortecedor dianteiro",
+            "status": "to-confirm"
+          },
+          {
+            "id": "item.suspension.strut-mounts.nut",
+            "name": "Porca/parafusos de fixação do coxim",
+            "quantity": 1,
+            "specification": "Conferir fixações e torque no manual",
+            "position": "Torre do amortecedor",
+            "status": "to-confirm"
+          }
+        ]
+      }
     ]
   },
   {
@@ -126,6 +211,45 @@
         "alt": "Ilustração esquemática de Eixo de torção traseiro",
         "credit": "Ilustração própria Motor Aberto",
         "license": "CC BY-SA 4.0"
+      }
+    ],
+    "technicalFacts": [
+      {
+        "id": "fact.suspension.rear-beam.oem",
+        "label": "Amortecedor traseiro",
+        "value": "377 513 029 B (Cofap) / 377 513 029 G (Monroe) — conferir versão",
+        "sources": ["catalogo-pecas-gol-saveiro-2008"],
+        "confidence": "medium",
+        "status": "reviewed"
+      }
+    ],
+    "kits": [
+      {
+        "id": "kit.suspension.rear-beam-bushes",
+        "name": "Buchas e coxins do eixo traseiro",
+        "type": "bushing",
+        "description": "Buchas/coxins do eixo de torção e limitadores; batidas e instabilidade quando gastos.",
+        "status": "to-confirm",
+        "sources": ["catalogo-pecas-gol-saveiro-2008", "manual-reparacion-gol-g2"],
+        "items": [
+          {
+            "id": "item.suspension.rear-beam-bushes.bush",
+            "name": "Bucha/coxim do eixo traseiro",
+            "quantity": 2,
+            "specification": "Conferir diâmetro/versão",
+            "position": "Eixo de torção × carroceria",
+            "status": "to-confirm",
+            "note": "OEM específico não consolidado no catálogo 2008 consultado."
+          },
+          {
+            "id": "item.suspension.rear-beam-bushes.limiter",
+            "name": "Limitador/batente do eixo traseiro",
+            "quantity": 2,
+            "specification": "Conferir formato",
+            "position": "Apoio do eixo traseiro",
+            "status": "to-confirm"
+          }
+        ]
       }
     ]
   },
@@ -210,6 +334,43 @@
         "credit": "Ilustração própria Motor Aberto",
         "license": "CC BY-SA 4.0"
       }
+    ],
+    "kits": [
+      {
+        "id": "kit.suspension.axial-rod-boot",
+        "name": "Braço axial da direção e coifa da caixa",
+        "type": "seal",
+        "description": "Braço axial (axial), coifa da caixa de direção e abraçadeira; folga na direção e vazamento de graxa.",
+        "status": "to-confirm",
+        "sources": ["catalogo-pecas-gol-saveiro-2008", "manual-reparacion-gol-g2"],
+        "items": [
+          {
+            "id": "item.suspension.axial-rod-boot.rod",
+            "name": "Braço axial da direção",
+            "quantity": 2,
+            "specification": "Conferir lado/comprimento na unidade",
+            "position": "Caixa de direção × terminais",
+            "status": "to-confirm",
+            "note": "OEM específico não consolidado no catálogo 2008 consultado."
+          },
+          {
+            "id": "item.suspension.axial-rod-boot.boot",
+            "name": "Coifa da caixa de direção",
+            "quantity": 2,
+            "specification": "Conferir formato",
+            "position": "Extremidades da caixa de direção",
+            "status": "to-confirm"
+          },
+          {
+            "id": "item.suspension.axial-rod-boot.clamp",
+            "name": "Abraçadeira da coifa",
+            "quantity": 2,
+            "specification": "Conferir medida",
+            "position": "Coifa da caixa de direção",
+            "status": "to-confirm"
+          }
+        ]
+      }
     ]
   },
   {
@@ -289,6 +450,43 @@
         "credit": "Ilustração própria Motor Aberto",
         "license": "CC BY-SA 4.0"
       }
+    ],
+    "kits": [
+      {
+        "id": "kit.suspension.steering-column-mounts",
+        "name": "Coxins e rolamento da coluna de direção",
+        "type": "mount",
+        "description": "Apoio/rolamento da coluna de direção e fixações; folga e rangido ao girar o volante.",
+        "status": "to-confirm",
+        "sources": ["catalogo-pecas-gol-saveiro-2008", "manual-reparacion-gol-g2"],
+        "items": [
+          {
+            "id": "item.suspension.steering-column-mounts.bearing",
+            "name": "Rolamento/apoio da coluna de direção",
+            "quantity": 1,
+            "specification": "Conferir versão na unidade",
+            "position": "Coluna de direção, abaixo do volante",
+            "status": "to-confirm",
+            "note": "OEM específico não consolidado no catálogo 2008 consultado."
+          },
+          {
+            "id": "item.suspension.steering-column-mounts.bush",
+            "name": "Coxim/bucha de fixação da coluna",
+            "quantity": 1,
+            "specification": "Conferir fixação",
+            "position": "Painel/assoalho, fixação da coluna",
+            "status": "to-confirm"
+          },
+          {
+            "id": "item.suspension.steering-column-mounts.bolt",
+            "name": "Parafusos de fixação da coluna",
+            "quantity": 2,
+            "specification": "Conferir torque no manual da unidade",
+            "position": "Suporte da coluna",
+            "status": "to-confirm"
+          }
+        ]
+      }
     ]
   },
   {
@@ -326,6 +524,332 @@
         "type": "diagram",
         "url": "/part-illustrations/part.suspension.front-control-arm.svg",
         "alt": "Ilustração esquemática de Bandeja de suspensão dianteira",
+        "credit": "Ilustração própria Motor Aberto",
+        "license": "CC BY-SA 4.0"
+      }
+    ],
+    "technicalFacts": [
+      {
+        "id": "fact.suspension.front-control-arm.alignment",
+        "label": "Geometria (camber/caster/toe)",
+        "value": "Conferir em alinhamento após troca de bandeja/pivô/coxim",
+        "sources": ["manual-reparacion-gol-g2", "manual-haynes-golf-jetta-mk2"],
+        "confidence": "medium",
+        "status": "reviewed"
+      }
+    ],
+    "kits": [
+      {
+        "id": "kit.suspension.arm-bushes",
+        "name": "Buchas da bandeja e da barra estabilizadora",
+        "type": "bushing",
+        "description": "Buchas de borracha da bandeja dianteira e da barra estabilizadora; desgaste causa batidas e folga.",
+        "status": "to-confirm",
+        "sources": ["catalogo-pecas-gol-saveiro-2008", "manual-reparacion-gol-g2"],
+        "items": [
+          {
+            "id": "item.suspension.arm-bushes.arm",
+            "name": "Bucha da bandeja dianteira",
+            "quantity": 4,
+            "specification": "Conferir diâmetro/posição na unidade",
+            "position": "Bandeja dianteira × subchassi",
+            "status": "to-confirm",
+            "note": "OEM específico não consolidado no catálogo 2008 consultado."
+          },
+          {
+            "id": "item.suspension.arm-bushes.bar",
+            "name": "Bucha da barra estabilizadora",
+            "quantity": 2,
+            "specification": "Conferir diâmetro na unidade",
+            "position": "Barra estabilizadora × carroceria",
+            "status": "to-confirm"
+          },
+          {
+            "id": "item.suspension.arm-bushes.bar-clamp",
+            "name": "Grampo/suporte da bucha da barra",
+            "quantity": 2,
+            "specification": "Conferir fixação",
+            "position": "Barra estabilizadora",
+            "status": "to-confirm"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "part.suspension.ball-joints",
+    "systemId": "suspension",
+    "assemblyId": "asm.suspension.front",
+    "kind": "other",
+    "name": "Pivôs/rótulas da suspensão dianteira",
+    "slug": "pivos-rotulas-da-suspensao-dianteira",
+    "aliases": ["pivô de suspensão", "rótula", "pivôs", "ball joints"],
+    "function": "Ligam a manga de eixo à bandeja/estrutura com articulação esférica, permitindo esterçar e absorver o movimento da suspensão.",
+    "beginner": {
+      "description": "São as juntas esféricas que deixam a roda esterçar e subir/descer ao mesmo tempo, sem folga.",
+      "analogy": "Como o tornozelo de uma pessoa: conecta a perna ao pé e permite girar e inclinar."
+    },
+    "location": "Extremidades da bandeja dianteira/manga de eixo, nas duas rodas dianteiras.",
+    "material": "Aço forjado com esfera, graxa e coifa de borracha",
+    "oemNumbers": [],
+    "serviceNotes": [
+      "Referência de aplicação Volda PI173 para a família UNC/AP (confirmar a peça e o lado na unidade).",
+      "Folga, estalo ao esterçar ou coifa rasgada com perda de graxa indicam troca; verificar bandeja, buchas e amortecedor junto.",
+      "Após trocar, conferir alinhamento (camber/toe) e apertos com o carro apoiado na altura de trabalho."
+    ],
+    "tools": [
+      "extrator de pivô",
+      "chave de boca/Allen",
+      "macaco/cavaletes",
+      "torquímetro",
+      "alinhamento"
+    ],
+    "warnings": [
+      "Suspensão é item de segurança: apoie o carro com segurança e não trabalhe só no macaco.",
+      "Não reutilize porca/parafuso danificado; conferir torque no manual da unidade.",
+      "Substitua a coifa se estiver rasgada e lubrifique com graxa adequada."
+    ],
+    "difficulty": 3,
+    "sources": ["volda-catalogo", "manual-reparacion-gol-g2", "manual-haynes-golf-jetta-mk2"],
+    "review": {
+      "status": "reviewed",
+      "notes": "Conferido contra referência Volda/manuais em 19/12/2026; OEM/torque e lado da aplicação a confirmar na unidade."
+    },
+    "confidence": "low",
+    "tags": ["suspensão", "dianteira", "pivô", "rótula", "segurança"],
+    "technicalFacts": [
+      {
+        "id": "fact.suspension.ball-joints.ref",
+        "label": "Referência de aplicação",
+        "value": "Volda PI173 (confirmar na unidade)",
+        "sources": ["volda-catalogo"],
+        "confidence": "low",
+        "status": "to-confirm"
+      },
+      {
+        "id": "fact.suspension.ball-joints.torque",
+        "label": "Torque/apriete da porca do pivô",
+        "value": "Conferir no manual da unidade",
+        "sources": ["manual-reparacion-gol-g2", "manual-haynes-golf-jetta-mk2"],
+        "confidence": "low",
+        "status": "to-confirm"
+      }
+    ],
+    "media": [
+      {
+        "id": "media.suspension.ball-joints",
+        "type": "diagram",
+        "url": "/part-illustrations/part.suspension.ball-joints.svg",
+        "alt": "Ilustração esquemática de Pivôs/rótulas da suspensão dianteira",
+        "credit": "Ilustração própria Motor Aberto",
+        "license": "CC BY-SA 4.0"
+      }
+    ]
+  },
+  {
+    "id": "part.suspension.rear-springs",
+    "systemId": "suspension",
+    "assemblyId": "asm.suspension.rear",
+    "kind": "spring",
+    "name": "Molas helicoidais traseiras",
+    "slug": "molas-helicoidais-traseiras",
+    "aliases": ["molas traseiras", "mola helicoidal traseira", "rear coil springs"],
+    "function": "Sustentam o peso da traseira do carro e trabalham com o eixo de torção e os amortecedores traseiros.",
+    "beginner": {
+      "description": "São as molas em espiral da traseira que sustentam o peso do carro e deixam a suspensão trabalhar sem bater no fim de curso.",
+      "analogy": "Como molas de uma cama elástica: seguram o peso e devolvem o carro para a altura certa."
+    },
+    "location": "Assentadas no eixo de torção traseiro, uma de cada lado.",
+    "material": "Aço mola galvanizado/pintado",
+    "oemNumbers": ["377 511 105"],
+    "serviceNotes": [
+      "Catálogo 2008 (511-10) lista 377 511 105 como mola helicoidal traseira; conferir variante/versão na unidade.",
+      "Mola quebrada, torta, baixa demais ou com ferrugem compromete a estabilidade; trocar aos pares e verificar batente/coxins.",
+      "A troca exige apoiar o eixo com cuidado e soltar amortecedores; fazer alinhamento/altura de trabalho depois."
+    ],
+    "tools": ["macaco para eixo", "cavaletes", "chave de boca", "torquímetro", "sapata/calço"],
+    "warnings": [
+      "Molas sob compressão podem saltar; use equipamento adequado e nunca solte com o carro só no macaco.",
+      "Troque aos pares e confira batentes/amortecedores.",
+      "Apoie o carro em cavaletes."
+    ],
+    "difficulty": 3,
+    "sources": [
+      "catalogo-pecas-gol-saveiro-2008",
+      "manual-reparacion-gol-g2",
+      "manual-haynes-golf-jetta-mk2"
+    ],
+    "review": {
+      "status": "reviewed",
+      "notes": "Conferido contra catálogo/manuais em 19/12/2026; variante e assentamento na unidade a confirmar."
+    },
+    "confidence": "medium",
+    "tags": ["suspensão", "traseira", "mola", "segurança"],
+    "technicalFacts": [
+      {
+        "id": "fact.suspension.rear-springs.oem",
+        "label": "OEM da mola traseira",
+        "value": "377 511 105",
+        "sources": ["catalogo-pecas-gol-saveiro-2008"],
+        "confidence": "medium",
+        "status": "reviewed",
+        "note": "Catálogo 2008 (511-10); conferir versão/ano na unidade."
+      },
+      {
+        "id": "fact.suspension.rear-springs.torque",
+        "label": "Torques de montagem traseira",
+        "value": "Conferir no manual da unidade",
+        "sources": ["manual-reparacion-gol-g2", "manual-haynes-golf-jetta-mk2"],
+        "confidence": "low",
+        "status": "to-confirm"
+      }
+    ],
+    "media": [
+      {
+        "id": "media.suspension.rear-springs",
+        "type": "diagram",
+        "url": "/part-illustrations/part.suspension.rear-springs.svg",
+        "alt": "Ilustração esquemática de Molas helicoidais traseiras",
+        "credit": "Ilustração própria Motor Aberto",
+        "license": "CC BY-SA 4.0"
+      }
+    ]
+  },
+  {
+    "id": "part.suspension.stabilizer-bars",
+    "systemId": "suspension",
+    "assemblyId": "asm.suspension.front",
+    "kind": "other",
+    "name": "Barras estabilizadoras e bieletas",
+    "slug": "barras-estabilizadoras-e-bieletas",
+    "aliases": ["barra estabilizadora", "bieleta", "barra anti-rolagem", "sway bar"],
+    "function": "Reduzem a rolagem da carroceria nas curvas, ligando as suspensões dos dois lados por meio de buchas e bieletas.",
+    "beginner": {
+      "description": "É uma barra que liga um lado da suspensão ao outro para o carro inclinar menos nas curvas, com buchas e bieletas nas pontas.",
+      "analogy": "Como a barra de equilíbrio de um carrinho de mão: conecta os lados para ficar mais firme."
+    },
+    "location": "Sob o carro, na frente (e na traseira quando equipada), ligada à bandeja/eixo por bieletas.",
+    "material": "Aço mola com buchas de borracha e bieletas metálicas",
+    "oemNumbers": [],
+    "serviceNotes": [
+      "Confirmar na unidade a presença, o diâmetro e o formato das barras estabilizadoras/bieletas da versão 505 base.",
+      "Buchas ressecadas ou bieletas com folga causam estalos/batidas; trocar junto com as buchas do conjunto.",
+      "Ao reinstalar, apertar com o carro na altura de trabalho e conferir alinhamento."
+    ],
+    "tools": ["chave de boca", "macaco/cavaletes", "torquímetro"],
+    "warnings": [
+      "Carro apoiado em cavaletes, não só no macaco.",
+      "Buchas/bieletas gastas comprometem a estabilidade; trocar aos pares."
+    ],
+    "difficulty": 2,
+    "sources": [
+      "catalogo-pecas-gol-saveiro-2008",
+      "manual-reparacion-gol-g2",
+      "manual-haynes-golf-jetta-mk2"
+    ],
+    "review": {
+      "status": "reviewed",
+      "notes": "Conferido contra manuais em 19/12/2026; presença/diâmetro na 505 base a confirmar na unidade."
+    },
+    "confidence": "low",
+    "tags": ["suspensão", "barra estabilizadora", "bieleta", "segurança"],
+    "technicalFacts": [
+      {
+        "id": "fact.suspension.stabilizer-bars.confirm",
+        "label": "Presença/diâmetro na unidade",
+        "value": "Confirmar na 505 base (dianteira/traseira e medida)",
+        "sources": ["manual-reparacion-gol-g2", "manual-haynes-golf-jetta-mk2"],
+        "confidence": "low",
+        "status": "to-confirm"
+      },
+      {
+        "id": "fact.suspension.stabilizer-bars.torque",
+        "label": "Torque das bieletas/suportes",
+        "value": "Conferir no manual da unidade",
+        "sources": ["manual-reparacion-gol-g2"],
+        "confidence": "low",
+        "status": "to-confirm"
+      }
+    ],
+    "media": [
+      {
+        "id": "media.suspension.stabilizer-bars",
+        "type": "diagram",
+        "url": "/part-illustrations/part.suspension.stabilizer-bars.svg",
+        "alt": "Ilustração esquemática de Barras estabilizadoras e bieletas",
+        "credit": "Ilustração própria Motor Aberto",
+        "license": "CC BY-SA 4.0"
+      }
+    ]
+  },
+  {
+    "id": "part.suspension.power-steering",
+    "systemId": "suspension",
+    "assemblyId": "asm.suspension.steering",
+    "kind": "pump",
+    "name": "Bomba, mangueiras e correia da direção hidráulica (se equipada)",
+    "slug": "direcao-hidraulica-condicional",
+    "aliases": ["direção hidráulica", "bomba de direção hidráulica", "power steering"],
+    "function": "A bomba pressuriza o fluido que auxilia a caixa de direção, reduzindo o esforço para esterçar.",
+    "beginner": {
+      "description": "É o conjunto que ajuda a girar o volante com menos força: uma bomba empurra fluido para a caixa de direção por mangueiras, movida por correia.",
+      "analogy": "Como um servomotor que dá uma mãozinha para você girar a direção."
+    },
+    "location": "Compartimento do motor, acionada por correia; mangueiras vão até a caixa de direção.",
+    "material": "Bomba metálica, mangueiras de pressão/retorno e correia",
+    "oemNumbers": ["377 422 155", "377 422 155 B", "377 422 893", "377 422 893 L", "377 422 887 A"],
+    "applicability": {
+      "status": "to-confirm",
+      "note": "Direção hidráulica é opcional/condicional: confirmar se a unidade 505 base possui DH antes de considerar peças ou serviço."
+    },
+    "serviceNotes": [
+      "Confirmar presença de direção hidráulica na unidade; a 505 base pode ser mecânica.",
+      "Catálogo 2008 (422-60) lista bomba 377 422 155/B, mangueira de pressão 377 422 893/L e mangueira de óleo 377 422 887 A; conferir correia/tensão na unidade.",
+      "Vazamento de fluido, ruído de bomba ou direção pesada exigem inspeção de nível, correia, mangueiras e caixa."
+    ],
+    "tools": ["chave de boca", "alicate", "bacia", "pano limpo", "multímetro"],
+    "warnings": [
+      "Confirmar a presença de DH na unidade antes de comprar peças.",
+      "Fluido pressurizado/ quente pode causar queimaduras; espere esfriar.",
+      "Correia/mangueira em movimento: motor desligado."
+    ],
+    "difficulty": 3,
+    "sources": [
+      "catalogo-pecas-gol-saveiro-2008",
+      "manual-reparacion-gol-g2",
+      "manual-haynes-golf-jetta-mk2"
+    ],
+    "review": {
+      "status": "reviewed",
+      "notes": "Conferido contra catálogo/manuais em 19/12/2026; presença de DH na 505 base e fluido/torque a confirmar na unidade."
+    },
+    "confidence": "low",
+    "tags": ["suspensão", "direção hidráulica", "opcional", "condicional"],
+    "technicalFacts": [
+      {
+        "id": "fact.suspension.power-steering.oem",
+        "label": "OEMs de referência",
+        "value": "Bomba 377 422 155/B · mangueira pressão 377 422 893/L · mangueira óleo 377 422 887 A",
+        "sources": ["catalogo-pecas-gol-saveiro-2008"],
+        "confidence": "low",
+        "status": "to-confirm",
+        "note": "Catálogo 2008 (422-60); condicionado à confirmação de DH na unidade."
+      },
+      {
+        "id": "fact.suspension.power-steering.fluid",
+        "label": "Fluido/capacidade da DH",
+        "value": "Confirmar no manual da unidade",
+        "sources": ["manual-reparacion-gol-g2"],
+        "confidence": "low",
+        "status": "to-confirm"
+      }
+    ],
+    "media": [
+      {
+        "id": "media.suspension.power-steering",
+        "type": "diagram",
+        "url": "/part-illustrations/part.suspension.power-steering.svg",
+        "alt": "Ilustração esquemática de Direção hidráulica",
         "credit": "Ilustração própria Motor Aberto",
         "license": "CC BY-SA 4.0"
       }

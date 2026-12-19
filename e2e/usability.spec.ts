@@ -3,7 +3,7 @@ import { expect, test } from "@playwright/test";
 test.describe("ajuda", () => {
   test("abre a ajuda rápida e fecha pelo botão principal", async ({ page }) => {
     await page.goto("/");
-    await page.getByRole("button", { name: "Ajuda" }).click();
+    await page.getByRole("button", { name: "Ajuda", exact: true }).click();
 
     const dialog = page.getByRole("dialog", { name: "Como usar o Motor Aberto" });
     await expect(dialog).toBeVisible();
@@ -17,7 +17,7 @@ test.describe("ajuda", () => {
 
   test("preferências de sons e vibração ficam salvas no aparelho", async ({ page }) => {
     await page.goto("/");
-    await page.getByRole("button", { name: "Ajuda" }).click();
+    await page.getByRole("button", { name: "Ajuda", exact: true }).click();
 
     const dialog = page.getByRole("dialog", { name: "Como usar o Motor Aberto" });
     const sound = dialog.getByRole("checkbox", { name: /Sons de acerto/ });
@@ -32,7 +32,7 @@ test.describe("ajuda", () => {
       .toBe('{"sound":false,"vibration":false}');
 
     await page.reload();
-    await page.getByRole("button", { name: "Ajuda" }).click();
+    await page.getByRole("button", { name: "Ajuda", exact: true }).click();
     await expect(dialog.getByRole("checkbox", { name: /Sons de acerto/ })).not.toBeChecked();
     await expect(dialog.getByRole("checkbox", { name: /Vibração nos acertos/ })).not.toBeChecked();
   });

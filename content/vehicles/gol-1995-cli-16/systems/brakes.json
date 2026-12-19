@@ -86,6 +86,24 @@
       "assemblyId": "asm.brakes.rear",
       "partId": "part.brakes.rear-wheel-cylinder",
       "quantity": 2
+    },
+    {
+      "id": "occ.brakes.front-caliper",
+      "assemblyId": "asm.brakes.front",
+      "partId": "part.brakes.front-caliper",
+      "quantity": 2
+    },
+    {
+      "id": "occ.brakes.flexible-hoses",
+      "assemblyId": "asm.brakes.hydraulic",
+      "partId": "part.brakes.flexible-hoses",
+      "quantity": 1
+    },
+    {
+      "id": "occ.brakes.parking-brake-cable",
+      "assemblyId": "asm.brakes.rear",
+      "partId": "part.brakes.parking-brake-cable",
+      "quantity": 1
     }
   ],
   "relations": [
@@ -144,6 +162,42 @@
       "from": "occ.brakes.brake-lines",
       "to": ["occ.brakes.rear-wheel-cylinder", "occ.brakes.rear-shoe"],
       "description": "As linhas levam pressão aos cilindros de roda traseiros."
+    },
+    {
+      "id": "rel.brakes.caliper.disc",
+      "type": "matesWith",
+      "from": "occ.brakes.front-caliper",
+      "to": ["occ.brakes.front-disc", "occ.brakes.front-pad"],
+      "description": "A pinça abraça o disco e pressiona as pastilhas."
+    },
+    {
+      "id": "rel.brakes.flex-hoses.lines",
+      "type": "connectsFluid",
+      "from": "occ.brakes.flexible-hoses",
+      "to": [
+        "occ.brakes.brake-lines",
+        "occ.brakes.front-caliper",
+        "occ.brakes.rear-wheel-cylinder"
+      ],
+      "description": "As mangueiras flexíveis levam pressão às pinças e aos cilindros traseiros."
+    },
+    {
+      "id": "rel.brakes.parking-cable.shoes",
+      "type": "connectsMechanical",
+      "from": "occ.brakes.parking-brake-cable",
+      "to": ["occ.brakes.rear-shoe", "occ.brakes.rear-drum"],
+      "description": "O cabo do freio de mão aciona as lonas traseiras."
+    }
+  ],
+  "fluidSpecs": [
+    {
+      "id": "fluid.brakes.dot4",
+      "name": "Fluido de freio DOT 4",
+      "capacity": "0,34 L",
+      "specification": "DOT 4",
+      "note": "Não misturar DOT 3/5 ou fluido mineral; trocar conforme o manual da unidade e descartar corretamente.",
+      "sources": ["manual-reparacion-gol-g2", "manual-haynes-golf-jetta-mk2"],
+      "status": "reviewed"
     }
   ]
 }

@@ -68,5 +68,256 @@
       "status": "reviewed",
       "notes": "Passos e capacidade DOT 4 (0,34 L) conferidos contra manuais em 18/12/2026; espessuras mínimas a confirmar no manual da unidade."
     }
+  },
+  {
+    "id": "proc.brakes.pad-replace",
+    "vehicleId": "gol-1995-cli-16",
+    "systemId": "brakes",
+    "title": "Trocar as pastilhas de freio dianteiras",
+    "slug": "trocar-pastilhas-de-freio-dianteiras",
+    "difficulty": 2,
+    "estimatedMinutes": 40,
+    "tools": [
+      "chave de roda",
+      "macaco/cavaletes",
+      "chave de boca/Allen",
+      "torquímetro",
+      "pinca/esticador",
+      "pano limpo"
+    ],
+    "partIds": ["part.brakes.front-pad", "part.brakes.front-disc", "part.brakes.front-caliper"],
+    "safety": [
+      "Apoie o carro em cavaletes; nunca trabalhe só no macaco.",
+      "Freios são item de segurança: troque as pastilhas aos pares e teste antes de rodar.",
+      "Não deixe fluido/pó de freio nos olhos; use pano e proteção."
+    ],
+    "steps": [
+      {
+        "id": "proc.brakes.pad-replace.step-1",
+        "order": 1,
+        "title": "Afrouxe as porcas e levante o carro",
+        "instruction": "Com o carro no chão, afrouxe levemente as porcas da roda dianteira; levante e apoie em cavaletes, remova a roda.",
+        "partIds": ["part.brakes.front-disc", "part.brakes.front-pad"],
+        "tools": ["chave de roda", "macaco/cavaletes"],
+        "warning": "Apoie em cavaletes; não use só o macaco."
+      },
+      {
+        "id": "proc.brakes.pad-replace.step-2",
+        "order": 2,
+        "title": "Remova a pinça e as pastilhas antigas",
+        "instruction": "Solte os parafusos/pinos-guia, levante a pinça e retire as pastilhas gastas; apoie a pinça sem forçar a mangueira.",
+        "partIds": ["part.brakes.front-caliper", "part.brakes.front-pad"],
+        "tools": ["chave de boca/Allen"],
+        "verification": "Pinça apoiada sem tensionar a mangueira e pastilhas removidas."
+      },
+      {
+        "id": "proc.brakes.pad-replace.step-3",
+        "order": 3,
+        "title": "Recolha o pistão e limpe o conjunto",
+        "instruction": "Recolha o pistão da pinça com ferramenta adequada, limpe sujeira/corrosão nos guias e verifique o disco e a mangueira.",
+        "partIds": ["part.brakes.front-caliper", "part.brakes.front-disc"],
+        "tools": ["pinca/esticador", "pano limpo"],
+        "verification": "Pistão sem vazamento e discos sem riscos profundos/trincas."
+      },
+      {
+        "id": "proc.brakes.pad-replace.step-4",
+        "order": 4,
+        "title": "Instale as pastilhas novas e a pinça",
+        "instruction": "Encaixe as pastilhas novas no sentido indicado, lubrifique os pinos/guia com produto adequado, recoloque a pinça e aperte com torque do manual da unidade.",
+        "partIds": ["part.brakes.front-pad", "part.brakes.front-caliper"],
+        "tools": ["torquímetro", "chave de boca/Allen"],
+        "verification": "Pinça firme, pastilhas simétricas e sem folga."
+      },
+      {
+        "id": "proc.brakes.pad-replace.step-5",
+        "order": 5,
+        "title": "Remonte a roda, pise no pedal e teste",
+        "instruction": "Recoloque a roda e aperte as porcas; com o carro no chão, pise no freio algumas vezes para assentar as pastilhas e teste em baixa velocidade.",
+        "partIds": ["part.brakes.front-pad", "part.brakes.front-disc"],
+        "tools": ["chave de roda", "torquímetro"],
+        "verification": "Pedal firme, sem vazamento e sem ruído anormal."
+      }
+    ],
+    "sources": ["manual-reparacion-gol-g2", "manual-haynes-golf-jetta-mk2"],
+    "review": {
+      "status": "reviewed",
+      "notes": "Passos conferidos contra manuais em 19/12/2026; torques de pinça/rodas e espessura mínima a confirmar no manual da unidade."
+    }
+  },
+  {
+    "id": "proc.brakes.bleed",
+    "vehicleId": "gol-1995-cli-16",
+    "systemId": "brakes",
+    "title": "Sangrar o sistema de freios",
+    "slug": "sangrar-o-sistema-de-freios",
+    "difficulty": 3,
+    "estimatedMinutes": 45,
+    "tools": [
+      "chave de boca",
+      "mangueira transparente",
+      "garrafa/bacia",
+      "pano limpo",
+      "segundo operador ou sistema de sangria"
+    ],
+    "partIds": [
+      "part.brakes.brake-lines",
+      "part.brakes.master-cylinder",
+      "part.brakes.front-caliper",
+      "part.brakes.rear-wheel-cylinder",
+      "part.brakes.flexible-hoses"
+    ],
+    "safety": [
+      "Use óculos: fluido de freio é irritante e agressivo à pintura.",
+      "Mantenha o nível do reservatório durante todo o processo; nunca deixe secar.",
+      "Freios são item de segurança: teste o pedal e faça teste seguro antes de rodar."
+    ],
+    "steps": [
+      {
+        "id": "proc.brakes.bleed.step-1",
+        "order": 1,
+        "title": "Prepare o local e o fluido",
+        "instruction": "Com o carro em cavaletes, limpe a área dos sangradores e confira o nível do reservatório; tenha fluido DOT 4 novo e garrafa/mangueira para coleta.",
+        "partIds": ["part.brakes.master-cylinder", "part.brakes.brake-lines"],
+        "tools": ["pano limpo", "garrafa/bacia"],
+        "warning": "Fluido é corrosivo para a pintura; use óculos e pano."
+      },
+      {
+        "id": "proc.brakes.bleed.step-2",
+        "order": 2,
+        "title": "Sangre do cilindro/pinça mais distante",
+        "instruction": "Conecte a mangueira no sangrador, pedindo ao operador para manter o pedal pressionado; abra o sangrador um pouco, observe fluido/saídas de ar e feche antes de aliviar o pedal.",
+        "partIds": [
+          "part.brakes.rear-wheel-cylinder",
+          "part.brakes.front-caliper",
+          "part.brakes.flexible-hoses"
+        ],
+        "tools": ["chave de boca", "mangueira transparente", "garrafa/bacia"],
+        "verification": "Sem bolhas no fluido que sai."
+      },
+      {
+        "id": "proc.brakes.bleed.step-3",
+        "order": 3,
+        "title": "Repita a sequência nos demais sangradores",
+        "instruction": "Repita o processo nos demais cilindros/pinças, mantendo o reservatório abastecido; comece pelo mais distante do cilindro mestre e termine no mais próximo.",
+        "partIds": [
+          "part.brakes.rear-wheel-cylinder",
+          "part.brakes.front-caliper",
+          "part.brakes.brake-lines"
+        ],
+        "tools": ["chave de boca", "mangueira transparente", "garrafa/bacia"],
+        "verification": "Fluido limpo e sem ar em todos os sangradores."
+      },
+      {
+        "id": "proc.brakes.bleed.step-4",
+        "order": 4,
+        "title": "Confira nível e vazamentos",
+        "instruction": "Complete o nível do reservatório com DOT 4 até a marca correta, aperte os sangradores com cuidado e seque o fluido derramado com pano.",
+        "partIds": ["part.brakes.master-cylinder", "part.brakes.brake-lines"],
+        "tools": ["pano limpo"],
+        "verification": "Nível correto e sangradores secos/apoiados."
+      },
+      {
+        "id": "proc.brakes.bleed.step-5",
+        "order": 5,
+        "title": "Teste o pedal e faça teste seguro",
+        "instruction": "Com o carro no chão, pressione o pedal algumas vezes; deve ficar firme, sem afundar e sem vazamento. Faça um teste seguro em baixa velocidade antes de voltar ao trânsito.",
+        "partIds": [
+          "part.brakes.master-cylinder",
+          "part.brakes.front-caliper",
+          "part.brakes.rear-wheel-cylinder"
+        ],
+        "verification": "Pedal firme, sem esponja, sem vazamentos e frenagem reta."
+      }
+    ],
+    "sources": ["manual-reparacion-gol-g2", "manual-haynes-golf-jetta-mk2"],
+    "review": {
+      "status": "reviewed",
+      "notes": "Passos conferidos contra manuais em 19/12/2026; ordem/sangrador e torque de sangradores a confirmar na unidade."
+    }
+  },
+  {
+    "id": "proc.brakes.parking-brake",
+    "vehicleId": "gol-1995-cli-16",
+    "systemId": "brakes",
+    "title": "Trocar lonas e regular o freio de mão",
+    "slug": "trocar-lonas-e-regular-freio-de-mao",
+    "difficulty": 3,
+    "estimatedMinutes": 60,
+    "tools": [
+      "chave de roda",
+      "macaco/cavaletes",
+      "chave de boca",
+      "alicate",
+      "pinca/ferramenta de molas",
+      "torquímetro"
+    ],
+    "partIds": [
+      "part.brakes.rear-shoe",
+      "part.brakes.rear-drum",
+      "part.brakes.parking-brake-cable",
+      "part.brakes.rear-wheel-cylinder",
+      "part.brakes.flexible-hoses"
+    ],
+    "safety": [
+      "Apoie o carro em cavaletes; nunca trabalhe só no macaco.",
+      "Freios são item de segurança: troque aos pares e teste o freio de mão em local seguro.",
+      "Não inale pó de lona; use pano úmido/máscara."
+    ],
+    "steps": [
+      {
+        "id": "proc.brakes.parking-brake.step-1",
+        "order": 1,
+        "title": "Levante a traseira e remova a roda/tambor",
+        "instruction": "Afrouxe as porcas, levante e apoie em cavaletes; remova a roda e o tambor traseiro (se necessário retire a tampa/parafuso).",
+        "partIds": ["part.brakes.rear-drum", "part.brakes.rear-shoe"],
+        "tools": ["chave de roda", "macaco/cavaletes"],
+        "warning": "Apoie em cavaletes; alivie o freio de mão antes de retirar o tambor."
+      },
+      {
+        "id": "proc.brakes.parking-brake.step-2",
+        "order": 2,
+        "title": "Desmonte lonas, molas e cabos",
+        "instruction": "Registre/observe a posição das molas e das lonas, solte as molas e o cabo do freio de mão e retire as lonas; inspecione cilindro/mangueira.",
+        "partIds": [
+          "part.brakes.rear-shoe",
+          "part.brakes.parking-brake-cable",
+          "part.brakes.rear-wheel-cylinder",
+          "part.brakes.flexible-hoses"
+        ],
+        "tools": ["alicate", "pinca/ferramenta de molas"],
+        "verification": "Molas/cabos sem folga e cilindro sem vazamento."
+      },
+      {
+        "id": "proc.brakes.parking-brake.step-3",
+        "order": 3,
+        "title": "Instale lonas novas e acessórios",
+        "instruction": "Monte as lonas novas com molas/travas novas, conecte o cabo do freio de mão e confira que o cilindro está livre; ajuste o regulador conforme manual.",
+        "partIds": ["part.brakes.rear-shoe", "part.brakes.parking-brake-cable"],
+        "tools": ["pinca/ferramenta de molas", "alicate"],
+        "verification": "Lonas assentadas, molas nos furos corretos e cabo conectado."
+      },
+      {
+        "id": "proc.brakes.parking-brake.step-4",
+        "order": 4,
+        "title": "Recoloque o tambor e a roda",
+        "instruction": "Recoloque o tambor até assentar, instale a roda e aperte as porcas com o carro no chão; gire a roda para conferir se não trava.",
+        "partIds": ["part.brakes.rear-drum", "part.brakes.rear-shoe"],
+        "tools": ["chave de roda", "torquímetro"]
+      },
+      {
+        "id": "proc.brakes.parking-brake.step-5",
+        "order": 5,
+        "title": "Regule o curso da alavanca e teste",
+        "instruction": "Ajuste o cabo/alavanca conforme o manual da unidade, confira o número de cliques/curso e teste em local seguro; deve segurar sem arrastar.",
+        "partIds": ["part.brakes.parking-brake-cable", "part.brakes.rear-shoe"],
+        "tools": ["chave de boca"],
+        "verification": "Freio de mão segura o carro e as rodas giram livres quando solto."
+      }
+    ],
+    "sources": ["manual-reparacion-gol-g2", "manual-haynes-golf-jetta-mk2"],
+    "review": {
+      "status": "reviewed",
+      "notes": "Passos conferidos contra manuais em 19/12/2026; curso/ajuste da alavanca e torques a confirmar na unidade."
+    }
   }
 ]

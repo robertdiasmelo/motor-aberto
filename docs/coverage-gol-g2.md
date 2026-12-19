@@ -5,11 +5,11 @@
 
 ## 1. Resumo executivo
 
-- **Base atual:** 122 peças em 17 sistemas, 68 montagens, 122 ocorrências e 113 relações mecânicas.
-- **Didática e mídia:** 122/122 peças com explicação simples, 122/122 com analogia e 122/122 com ilustração SVG própria. A prévia 3D detalhada cobre 103/103 peças e não depende mais de modelos procedurais (validado por `scenePartModels.test.ts`).
-- **Prática:** 27 procedimentos (140 etapas, 10 com torque estruturado), 23 diagnósticos (106 verificações) e 10 etapas na trilha guiada. Todos os sistemas têm ao menos 1 procedimento e 1 diagnóstico.
-- **Oficina (dados duros):** 62/122 peças com OEM (105 referências ao todo, ~1,7 por peça com OEM); 75/122 com material; 122/122 com notas de serviço; 103/122 com ferramentas. **É aqui que está a maior lacuna.**
-- **Lacunas mapeadas:** 103 itens — 88 de Nível 1 (34 novas fichas + 54 kits de fixação/vedação/acabamento) e 15 de Nível 2 (internos/oficina). Se todo o Nível 1 for concluído, o catálogo passa de 122 para ~156 fichas de peça, com mais de uma centena de micro-peças dentro de kits — sem transformar cada parafuso em card.
+- **Base atual:** 129 peças em 17 sistemas, 68 montagens, 129 ocorrências e 120 relações mecânicas.
+- **Didática e mídia:** 129/129 peças com explicação simples, 129/129 com analogia e 129/129 com ilustração SVG própria. A prévia 3D detalhada cobre 103/103 peças e não depende mais de modelos procedurais (validado por `scenePartModels.test.ts`).
+- **Prática:** 31 procedimentos (160 etapas, 10 com torque estruturado), 25 diagnósticos (117 verificações) e 10 etapas na trilha guiada. Todos os sistemas têm ao menos 1 procedimento e 1 diagnóstico.
+- **Oficina (dados duros):** 66/129 peças com OEM (117 referências ao todo, ~1,8 por peça com OEM); 82/129 com material; 129/129 com notas de serviço; 110/129 com ferramentas. **É aqui que está a maior lacuna.**
+- **Lacunas mapeadas:** 88 itens — 69 de Nível 1 (27 novas fichas + 42 kits de fixação/vedação/acabamento) e 19 de Nível 2 (internos/oficina). Se todo o Nível 1 for concluído, o catálogo passa de 129 para ~156 fichas de peça, com mais de uma centena de micro-peças dentro de kits — sem transformar cada parafuso em card.
 - **Universo do catálogo G2 (Edição 06/2008):** 2.124 páginas, 234 grupos e 4.270 entradas extraídas automaticamente; 393 citam literalmente a aplicação 505 (piso aproximado, ver ressalvas). O catálogo cobre todas as versões Gol/Saveiro 1994–2002; o laboratório foca a 505 base (Gol 2 portas 1.6 AP-1600 CFI, 1995).
 - **Estratégia:** níveis 1/2/3 + apresentação em camadas (Entender → No carro → Oficina) + micro-peças agrupadas em kits. O plano em lotes verticais está em [plan-cobertura-gol-g2.md](plan-cobertura-gol-g2.md).
 
@@ -38,8 +38,8 @@
 | 4. Alimentação e escape                  | 9       | 3      | 9       | 9       | 2 (0)           | 2 (9)          | 7/9        | 7/9        | 0 (0+0)                | 1          | 0               |
 | 5. Transmissão e embreagem               | 6       | 5      | 6       | 6       | 1 (0)           | 1 (4)          | 2/6        | 3/6        | 8 (2+6)                | 1          | 2               |
 | 6. Rodas e pneus                         | 3       | 2      | 3       | 2       | 1 (0)           | 1 (4)          | 0/3        | 3/3        | 6 (2+4)                | 0          | 2               |
-| 7. Suspensão e direção                   | 8       | 4      | 8       | 7       | 1 (0)           | 1 (4)          | 0/8        | 4/8        | 10 (4+6)               | 0          | 4               |
-| 8. Freios                                | 8       | 4      | 8       | 8       | 1 (0)           | 1 (4)          | 0/8        | 4/8        | 9 (3+6)                | 0          | 3               |
+| 7. Suspensão e direção                   | 12      | 4      | 12      | 11      | 2 (0)           | 2 (10)         | 2/12       | 8/12       | 0 (0+0)                | 2          | 0               |
+| 8. Freios                                | 11      | 4      | 11      | 11      | 4 (0)           | 2 (9)          | 2/11       | 7/11       | 0 (0+0)                | 2          | 0               |
 | 9. Carroceria e chassi                   | 4       | 4      | 4       | 3       | 1 (0)           | 1 (4)          | 0/4        | 2/4        | 9 (3+6)                | 2          | 3               |
 | 10. Lubrificação                         | 8       | 3      | 8       | 2       | 2 (2)           | 2 (10)         | 8/8        | 7/8        | 0 (0+0)                | 2          | 0               |
 | 11. Elétrica, partida e carga            | 5       | 4      | 5       | 5       | 1 (0)           | 2 (10)         | 1/5        | 1/5        | 8 (3+5)                | 1          | 3               |
@@ -49,18 +49,18 @@
 | 15. Limpadores e lavador                 | 4       | 3      | 4       | 3       | 1 (0)           | 1 (4)          | 0/4        | 0/4        | 6 (3+3)                | 0          | 3               |
 | 16. Cabine, segurança e acabamento       | 5       | 5      | 5       | 3       | 1 (0)           | 1 (4)          | 0/5        | 0/5        | 8 (4+4)                | 0          | 4               |
 | 17. Travas, vidros, retrovisores e áudio | 5       | 5      | 5       | 4       | 1 (0)           | 1 (4)          | 0/5        | 0/5        | 6 (2+4)                | 3          | 2               |
-| **Total**                                | **122** | **68** | **122** | **113** | **27 (10)**     | **23 (106)**   | **62/122** | **75/122** | **88 (34+54)**         | **15**     | **34**          |
+| **Total**                                | **129** | **68** | **129** | **120** | **31 (10)**     | **25 (117)**   | **66/129** | **82/129** | **69 (27+42)**         | **19**     | **27**          |
 
 ### Dimensões de cobertura
 
 | Dimensão                   | O que mede                                              | Estado atual                                      | Leitura                                                                                                    |
 | -------------------------- | ------------------------------------------------------- | ------------------------------------------------- | ---------------------------------------------------------------------------------------------------------- |
-| **Identidade e navegação** | Peça com ocorrência, sistema, montagem e relações       | 122/122 ocorrências · 113 relações                | Base sólida; relações ainda concentradas em matesWith/elétricas/fluido — ampliar fixação/vedação com kits. |
+| **Identidade e navegação** | Peça com ocorrência, sistema, montagem e relações       | 129/129 ocorrências · 120 relações                | Base sólida; relações ainda concentradas em matesWith/elétricas/fluido — ampliar fixação/vedação com kits. |
 | **Didática**               | Explicação simples, analogia, mídia e localização       | 100,0% descrição · 100,0% analogia · 100,0% SVG   | Cobertura total; manter o mesmo padrão em cada peça nova.                                                  |
 | **3D**                     | Prévia 3D detalhada própria por peça                    | 103/103 peças (25 motor + 78 cena)                | Completo, mas o orçamento de GLBs está apertado (ver riscos no plano).                                     |
-| **Oficina**                | OEM, material, medidas, torques, ferramentas, variantes | 50,8% OEM · 61,5% material · 10 etapas com torque | Prioridade máxima: dados estruturados e kits de fixação/vedação.                                           |
-| **Prática**                | Procedimentos, diagnósticos, quiz e trilha              | 27 proc. · 23 diag. · 10 etapas                   | Todo sistema tem ao menos 1 de cada; faltam procedimentos de troca reais e diagnósticos mais profundos.    |
-| **Lacunas mapeadas**       | Itens candidatos com grupo de catálogo                  | 103 itens em 8 lotes                              | Inventário vivo; diminui conforme os lotes são concluídos.                                                 |
+| **Oficina**                | OEM, material, medidas, torques, ferramentas, variantes | 51,2% OEM · 63,6% material · 10 etapas com torque | Prioridade máxima: dados estruturados e kits de fixação/vedação.                                           |
+| **Prática**                | Procedimentos, diagnósticos, quiz e trilha              | 31 proc. · 25 diag. · 10 etapas                   | Todo sistema tem ao menos 1 de cada; faltam procedimentos de troca reais e diagnósticos mais profundos.    |
+| **Lacunas mapeadas**       | Itens candidatos com grupo de catálogo                  | 88 itens em 8 lotes                               | Inventário vivo; diminui conforme os lotes são concluídos.                                                 |
 
 ## 4. Universo do catálogo G2 × escopo do laboratório
 
@@ -79,8 +79,8 @@ O snapshot de **Catálogo de Peças e Acessórios Gol/Saveiro 1994–2002 — Ed
 | Alimentação e escape                                    | 9          | 15                 | 121     | 403                | 52           |
 | Transmissão e embreagem                                 | 6          | 15                 | 164     | 361                | 33           |
 | Rodas e pneus                                           | 3          | 3                  | 15      | 16                 | 0            |
-| Suspensão e direção                                     | 8          | 9                  | 79      | 176                | 17           |
-| Freios                                                  | 8          | 10                 | 99      | 206                | 26           |
+| Suspensão e direção                                     | 12         | 9                  | 79      | 176                | 17           |
+| Freios                                                  | 11         | 10                 | 99      | 206                | 26           |
 | Carroceria e chassi                                     | 4          | 27                 | 187     | 456                | 2            |
 | Lubrificação                                            | 8          | 2                  | 35      | 82                 | 16           |
 | Elétrica, partida e carga                               | 5          | 14                 | 224     | 340                | 56           |
@@ -205,56 +205,41 @@ Os lotes são fatias verticais: cada um fecha um conjunto de sistemas em conteú
 
 **Objetivo:** Fechar os itens de segurança e desgaste mais cobrados: pinças, mangueiras, freio de mão, pivôs, buchas, coxins, molas e direção.
 
-#### 8. Freios (`brakes`) — 8 peças hoje · +3 fichas N1 + 6 kits N1 · 0 itens N2
+#### 8. Freios (`brakes`) — 11 peças hoje · +0 fichas N1 + 0 kits N1 · 2 itens N2
 
 **Meta do sistema:** Freios completos em itens de segurança e desgaste, com procedimentos de troca/sangria e torques documentados.
 
 **Foco de micro-peças e dados:** Kit de reparo da pinça, mangueiras flexíveis, cabos do freio de mão, molas/pinos das lonas e sangradores.
 
-| Candidato                                           | Forma | Nível | Prioridade | Grupo(s)                     | Por que / observação                                                                               |
-| --------------------------------------------------- | ----- | ----- | ---------- | ---------------------------- | -------------------------------------------------------------------------------------------------- |
-| Cabo do freio de mão                                | ficha | N1    | P0         | `711-50`                     | Cabos e regulagem do freio de estacionamento; conferir curso e retorno.                            |
-| Kit de reparo da pinça (pistão, retentores e capas) | kit   | N1    | P0         | `615-10`, `615-20`           | Pistão, anel de vedação, capa e sangrador; vazamento/emperramento.                                 |
-| Mangueiras flexíveis de freio                       | ficha | N1    | P0         | `611-30`                     | Dianteiras/traseira; catálogo 2008 lista 305 611 707 1 e ZBA 611 775; substituir por idade/trinca. |
-| Molas, travas e fixadores das lonas traseiras       | kit   | N1    | P0         | `609-20`                     | Molas de retorno, esticadores e pinos; trocar junto com as lonas.                                  |
-| Pinça de freio dianteira                            | ficha | N1    | P0         | `615-10`, `615-20`           | Corpo/caliper; conferir se é a mesma para a 505 base e disco 239 mm.                               |
-| Alavanca e suporte do freio de mão                  | kit   | N1    | P1         | `711-50`                     | Alavanca, catraca, suporte e parafusos; complementa o cabo.                                        |
-| Fixadores, capas e pinos-guia da pinça              | kit   | N1    | P1         | `615-10`, `615-20`           | Parafusos/pinos-guia, capas e protetores; lubrificação correta.                                    |
-| Kit de reparo do cilindro de roda traseiro          | kit   | N1    | P1         | `611-10`                     | Reparo do cilindro 14,29 mm; amplia a ficha do cilindro traseiro.                                  |
-| Sangradores dos cilindros e pinças                  | kit   | N1    | P1         | `615-10`, `609-20`, `611-10` | Sangradores e capas; oxidação impede sangria.                                                      |
+| Candidato                                                   | Forma | Nível | Prioridade | Grupo(s)           | Por que / observação                                                                                                       |
+| ----------------------------------------------------------- | ----- | ----- | ---------- | ------------------ | -------------------------------------------------------------------------------------------------------------------------- |
+| Funcionamento interno do cilindro mestre e servo de freio   | ficha | N2    | P2         | `611-10`, `611-20` | Nível 2 (Oficina): explicar duplo circuito, válvula residual e assistência a vácuo sem desmontagem interna para iniciante. |
+| Montagem interna e regulagem automática das lonas traseiras | ficha | N2    | P2         | `609-20`, `611-20` | Aprofundar o funcionamento interno no modo Oficina; troca de lonas e regulagem do freio de mão já cobertas no Nível 1.     |
 
 **Lacunas de dados e oficina:**
 
-- Fluido DOT 4 (0,34 L), torques de pinça/rodas, folga da alavanca do freio de mão e espessura mínima de disco/lona com fonte (manual da unidade).
-- Procedimentos de sangria, troca de pastilhas/discos e lonas/tambores com ordem, ferramentas e inspeção.
-- OEMs de pinça, reparo, mangueiras, cabos, molas e sangradores; confirmar diâmetro/tipo da pinça da 505 base.
+- Torques de pinça/rodas, espessura mínima de disco/pastilha, folga das lonas e curso da alavanca do freio de mão: confirmar no manual da unidade.
+- OEMs de pinça, reparo, mangueiras, cabos, molas e sangradores: catálogo 2008 extraído; validar versão/diâmetro e lados na unidade.
+- Procedimentos de troca de pastilhas/discos e lonas/tambores detalhados (o de pastilhas, sangria e freio de mão já está coberto).
 
 **Prática sugerida:** procedimentos — Trocar pastilhas de freio dianteiras; Sangrar o sistema de freios; Trocar lonas e regular freio de mão. Diagnósticos — Ampliar 'Pedal baixo, ruído ou vibração ao frear' com pinça/mangueira/fluido; Novo: freio de mão não segura.
 
-#### 7. Suspensão e direção (`suspension`) — 8 peças hoje · +4 fichas N1 + 6 kits N1 · 0 itens N2
+#### 7. Suspensão e direção (`suspension`) — 12 peças hoje · +0 fichas N1 + 0 kits N1 · 2 itens N2
 
 **Meta do sistema:** Suspensão e direção com todos os itens de folga/segurança Nível 1 e opção de direção hidráulica condicionada à unidade.
 
 **Foco de micro-peças e dados:** Pivôs, buchas, batentes, coifas, coxins de torre, braço axial, coifa da caixa e coxins do eixo traseiro.
 
-| Candidato                                                       | Forma | Nível | Prioridade | Grupo(s)           | Por que / observação                                                                 |
-| --------------------------------------------------------------- | ----- | ----- | ---------- | ------------------ | ------------------------------------------------------------------------------------ |
-| Batentes e coifas dos amortecedores                             | kit   | N1    | P0         | `411-20`, `511-10` | Batente limitador e coifa dianteiros/traseiros; evitam dano ao amortecedor.          |
-| Braço axial da direção e coifa da caixa                         | kit   | N1    | P0         | `422-60`           | Axial, coifa e abraçadeira; folga na direção e vazamento de graxa.                   |
-| Buchas da bandeja e da barra estabilizadora                     | kit   | N1    | P0         | `411-20`           | Buchas de borracha do braço e da barra; desgaste causa batidas.                      |
-| Coxins superiores do amortecedor dianteiro                      | kit   | N1    | P0         | `411-20`           | Suporte/coxim de torre, rolamento e fixação; conferir aperto e estado.               |
-| Pivôs/rótulas da suspensão dianteira                            | ficha | N1    | P0         | `407-10`, `411-20` | Folga/estalo; Volda PI173 é referência de aplicação UNC (confirmar na unidade).      |
-| Barras estabilizadoras e bieletas                               | ficha | N1    | P1         | `411-20`, `511-10` | Dianteira/traseira; confirmar presença e diâmetro na versão.                         |
-| Bomba, mangueiras e correia da direção hidráulica (se equipada) | ficha | N1    | P1         | `422-60`           | Condicional: a 505 base pode ser mecânica; só cadastrar se confirmado DH na unidade. |
-| Buchas e coxins do eixo traseiro                                | kit   | N1    | P1         | `511-10`           | Buchas/coxins do eixo e limitadores; batidas e instabilidade.                        |
-| Coxins e rolamento da coluna de direção                         | kit   | N1    | P1         | `419-20`           | Apoio/rolamento da coluna; folga e rangido.                                          |
-| Molas helicoidais traseiras                                     | ficha | N1    | P1         | `511-10`           | O eixo de torção traseiro usa molas helicoidais; conferir variante e part number.    |
+| Candidato                                                       | Forma | Nível | Prioridade | Grupo(s)           | Por que / observação                                                                                     |
+| --------------------------------------------------------------- | ----- | ----- | ---------- | ------------------ | -------------------------------------------------------------------------------------------------------- |
+| Amortecedores: válvulas internas e curva de amortecimento       | ficha | N2    | P2         | `411-20`, `511-10` | Explicar o funcionamento interno sem desmontagem para iniciante; troca e fixação já cobertas no Nível 1. |
+| Geometria de suspensão e direção: caster, camber e convergência | ficha | N2    | P2         | `411-20`, `419-40` | Valor de referência e explicação visual no modo Oficina; fonte específica da unidade ainda pendente.     |
 
 **Lacunas de dados e oficina:**
 
-- Torques de fixação de suspensão/direção, folgas e geometria (camber/caster/toe) com fonte; confirmar direção hidráulica.
-- Procedimento de inspeção com veículo elevado/rampa e sequência de substituição de pivôs/coxins.
-- OEMs de pivôs, buchas, batentes, coifas, coxins, molas e braço axial; aplicação Volda/equivalências.
+- Torques de fixação de suspensão/direção, folgas e geometria (camber/caster/toe) com fonte; confirmar no manual da unidade.
+- OEMs de pivôs, buchas, batentes, coifas, coxins, molas e braço axial; validar aplicação Volda/equivalências na unidade.
+- Confirmar presença, diâmetro e estado das barras estabilizadoras e da direção hidráulica (opcional na 505 base).
 
 **Prática sugerida:** procedimentos — Inspecionar folgas de suspensão e direção com o carro elevado; Trocar pivô/bandeja e coxim do amortecedor; Conferir geometria/folga do braço axial. Diagnósticos — Ampliar 'Batidas, folga ou direção pesada' com pivôs, buchas, coxins e fluido DH; Novo: direção puxa ou vibra a determinada velocidade.
 

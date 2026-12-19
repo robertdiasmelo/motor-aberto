@@ -5,7 +5,7 @@ test.describe("smoke cross-browser", () => {
 
   test("catálogo, busca, procedimentos e quiz funcionam", async ({ page }) => {
     await page.goto("/");
-    await expect(page.getByTestId("part-card")).toHaveCount(122);
+    await expect(page.getByTestId("part-card")).toHaveCount(129);
     await page.getByRole("button", { name: "Pular tour" }).click();
 
     await page.getByLabel("Buscar peça").fill("carter");
@@ -13,7 +13,7 @@ test.describe("smoke cross-browser", () => {
       '[data-testid="part-card"][data-part-id="part.engine.crankcase"]',
     );
     await expect(crankcaseCard).toBeVisible();
-    await expect(page.getByTestId("part-card")).not.toHaveCount(122);
+    await expect(page.getByTestId("part-card")).not.toHaveCount(129);
     await crankcaseCard.click();
     await expect(page.getByRole("complementary", { name: "Detalhes de Cárter" })).toBeVisible();
 

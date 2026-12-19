@@ -37,14 +37,14 @@ function modelFileUrl(modelUrl: string): URL {
 }
 
 describe("modelos 3D de prévia do catálogo", () => {
-  it("cobre todas as 122 peças sem modelos procedurais", () => {
+  it("cobre todas as 129 peças sem modelos procedurais", () => {
     const detailedIds = new Set(PART_VIEWS.map((view) => view.partId));
     const sceneIds = new Set(SCENE_PART_MODEL_BY_ID.keys());
     const aliasIds = new Set(PART_PREVIEW_ALIAS_BY_ID.keys());
 
-    expect(catalog.parts).toHaveLength(122);
+    expect(catalog.parts).toHaveLength(129);
     expect(detailedIds.size).toBe(25);
-    expect(sceneIds.size).toBe(88);
+    expect(sceneIds.size).toBe(95);
     expect(aliasIds.size).toBe(9);
     for (const part of catalog.parts) {
       const aliasBase = PART_PREVIEW_ALIAS_BY_ID.get(part.id);

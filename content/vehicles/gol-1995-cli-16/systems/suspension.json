@@ -86,6 +86,30 @@
       "assemblyId": "asm.suspension.front",
       "partId": "part.suspension.front-control-arm",
       "quantity": 2
+    },
+    {
+      "id": "occ.suspension.ball-joints",
+      "assemblyId": "asm.suspension.front",
+      "partId": "part.suspension.ball-joints",
+      "quantity": 2
+    },
+    {
+      "id": "occ.suspension.rear-springs",
+      "assemblyId": "asm.suspension.rear",
+      "partId": "part.suspension.rear-springs",
+      "quantity": 2
+    },
+    {
+      "id": "occ.suspension.stabilizer-bars",
+      "assemblyId": "asm.suspension.front",
+      "partId": "part.suspension.stabilizer-bars",
+      "quantity": 1
+    },
+    {
+      "id": "occ.suspension.power-steering",
+      "assemblyId": "asm.suspension.steering",
+      "partId": "part.suspension.power-steering",
+      "quantity": 1
     }
   ],
   "relations": [
@@ -137,6 +161,34 @@
       "from": "occ.suspension.front-control-arm",
       "to": ["occ.suspension.front-strut", "occ.wheels.rim"],
       "description": "A bandeja liga o subchassi à manga de eixo, formando a suspensão McPherson."
+    },
+    {
+      "id": "rel.suspension.ball-joints.arm",
+      "type": "matesWith",
+      "from": "occ.suspension.ball-joints",
+      "to": ["occ.suspension.front-control-arm", "occ.suspension.front-strut"],
+      "description": "Os pivôs ligam a bandeja/manga de eixo com articulação esférica."
+    },
+    {
+      "id": "rel.suspension.rear-springs.beam",
+      "type": "matesWith",
+      "from": "occ.suspension.rear-springs",
+      "to": ["occ.suspension.rear-beam", "occ.suspension.rear-shock"],
+      "description": "As molas traseiras apoiam o eixo de torção e trabalham com os amortecedores."
+    },
+    {
+      "id": "rel.suspension.stabilizer.arm",
+      "type": "connectsMechanical",
+      "from": "occ.suspension.stabilizer-bars",
+      "to": ["occ.suspension.front-control-arm", "occ.suspension.rear-beam"],
+      "description": "As barras estabilizadoras conectam os lados da suspensão para reduzir a rolagem."
+    },
+    {
+      "id": "rel.suspension.power-steering.rack",
+      "type": "connectsMechanical",
+      "from": "occ.suspension.power-steering",
+      "to": ["occ.suspension.steering-rack", "occ.engine.block"],
+      "description": "A bomba de DH pressuriza a caixa de direção (quando equipada)."
     }
   ]
 }

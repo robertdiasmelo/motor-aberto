@@ -73,5 +73,93 @@
       "status": "reviewed",
       "notes": "Passos conferidos contra fichas/manuais em 18/12/2026; conferência física pendente."
     }
+  },
+  {
+    "id": "proc.suspension.play-inspection",
+    "vehicleId": "gol-1995-cli-16",
+    "systemId": "suspension",
+    "title": "Inspecionar folgas de suspensão e direção com o carro elevado",
+    "slug": "inspecionar-folgas-de-suspensao-e-direcao",
+    "difficulty": 2,
+    "estimatedMinutes": 30,
+    "tools": ["macaco/cavaletes ou elevador", "lanterna", "pé de cabra", "pano limpo"],
+    "partIds": [
+      "part.suspension.front-control-arm",
+      "part.suspension.ball-joints",
+      "part.suspension.front-strut",
+      "part.suspension.tie-rod-ends",
+      "part.suspension.steering-rack",
+      "part.suspension.rear-beam",
+      "part.suspension.rear-springs",
+      "part.suspension.stabilizer-bars"
+    ],
+    "safety": [
+      "Carro apoiado em cavaletes/elevador adequado; nunca só no macaco.",
+      "Faça a alavanca de folga com o carro parado e sem ninguém embaixo.",
+      "Suspensão é item de segurança: peça conferência profissional em caso de dúvida."
+    ],
+    "steps": [
+      {
+        "id": "proc.suspension.play-inspection.step-1",
+        "order": 1,
+        "title": "Eleve o carro e apoie com segurança",
+        "instruction": "Estacione em piso plano, calce as rodas traseiras, eleve pelos pontos de apoio e apoie em cavaletes/elevador; limpe a região e ilumine.",
+        "partIds": ["part.suspension.front-control-arm"],
+        "tools": ["macaco/cavaletes ou elevador", "lanterna", "pano limpo"],
+        "warning": "Nunca fique embaixo do carro apoiado só no macaco."
+      },
+      {
+        "id": "proc.suspension.play-inspection.step-2",
+        "order": 2,
+        "title": "Conferir pivôs e buchas da bandeja",
+        "instruction": "Use a alavanca/pé de cabra na bandeja e na manga de eixo para procurar folga em pivôs e buchas; observe coifas rasgadas e borrachas soltas.",
+        "partIds": [
+          "part.suspension.front-control-arm",
+          "part.suspension.ball-joints",
+          "part.suspension.stabilizer-bars"
+        ],
+        "tools": ["pé de cabra"],
+        "verification": "Sem folga perceptível ou estalo ao movimentar."
+      },
+      {
+        "id": "proc.suspension.play-inspection.step-3",
+        "order": 3,
+        "title": "Conferir amortecedores, molas e coxins",
+        "instruction": "Verifique vazamento/fixação dos amortecedores, estado das molas traseiras, batentes/coifas e coxins superiores das torres.",
+        "partIds": [
+          "part.suspension.front-strut",
+          "part.suspension.rear-springs",
+          "part.suspension.rear-beam"
+        ],
+        "tools": ["lanterna"],
+        "verification": "Sem vazamento, mola quebrada ou coxim deteriorado."
+      },
+      {
+        "id": "proc.suspension.play-inspection.step-4",
+        "order": 4,
+        "title": "Conferir direção e eixo traseiro",
+        "instruction": "Balance as rodas para cima/baixo e esquerda/direita e verifique terminais, braço axial, caixa de direção, coxins do eixo traseiro e folga da coluna.",
+        "partIds": [
+          "part.suspension.tie-rod-ends",
+          "part.suspension.steering-rack",
+          "part.suspension.rear-beam"
+        ],
+        "tools": ["pé de cabra", "lanterna"],
+        "verification": "Sem folga/estalo na direção e no eixo traseiro."
+      },
+      {
+        "id": "proc.suspension.play-inspection.step-5",
+        "order": 5,
+        "title": "Registrar e testar em pista segura",
+        "instruction": "Registre as folgas encontradas; abaixe o carro e faça teste lento em local seguro, observando batidas ou puxada. Se confirmar DH, verifique fluido/mangueiras/correia.",
+        "partIds": ["part.suspension.front-strut", "part.suspension.steering-rack"],
+        "verification": "Direção alinhada e sem ruídos anormais em baixa velocidade."
+      }
+    ],
+    "sources": ["manual-reparacion-gol-g2", "manual-haynes-golf-jetta-mk2"],
+    "review": {
+      "status": "reviewed",
+      "notes": "Passos conferidos contra manuais em 19/12/2026; torques e geometria dependem do manual da unidade."
+    }
   }
 ]

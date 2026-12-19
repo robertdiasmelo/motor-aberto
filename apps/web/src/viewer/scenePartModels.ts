@@ -194,6 +194,34 @@ export const SCENE_PART_MODEL_BY_ID: ReadonlyMap<string, ScenePartModel> = new M
   scenePart("part.suspension.steering-column", "suspension", [0, 0.45, 0]),
   scenePart("part.suspension.steering-rack", "suspension", FACE_CAMERA),
   scenePart("part.suspension.tie-rod-ends", "suspension", FACE_CAMERA),
+  scenePart(
+    "part.suspension.ball-joints",
+    "suspension",
+    FACE_CAMERA,
+    GOL_UNDERBODY_MODEL_URL,
+    "part.suspension.front-control-arm",
+  ),
+  scenePart(
+    "part.suspension.rear-springs",
+    "suspension",
+    FACE_CAMERA,
+    GOL_UNDERBODY_MODEL_URL,
+    "part.suspension.front-spring",
+  ),
+  scenePart(
+    "part.suspension.stabilizer-bars",
+    "suspension",
+    FACE_CAMERA,
+    GOL_UNDERBODY_MODEL_URL,
+    "suspension.antiroll",
+  ),
+  scenePart(
+    "part.suspension.power-steering",
+    "suspension",
+    undefined,
+    GOL_UNDERBODY_MODEL_URL,
+    "part.suspension.steering-rack",
+  ),
 
   // Freios
   scenePart("part.brakes.brake-booster", "brakes"),
@@ -204,6 +232,27 @@ export const SCENE_PART_MODEL_BY_ID: ReadonlyMap<string, ScenePartModel> = new M
   scenePart("part.brakes.rear-drum", "brakes", [0, Math.PI + 0.85, 0]),
   scenePart("part.brakes.rear-shoe", "brakes", [0, 0.85, 0]),
   scenePart("part.brakes.rear-wheel-cylinder", "brakes", [0, 0.8, 0]),
+  scenePart(
+    "part.brakes.front-caliper",
+    "brakes",
+    [0, 0.85, 0],
+    GOL_UNDERBODY_MODEL_URL,
+    "part.brakes.front-pad",
+  ),
+  scenePart(
+    "part.brakes.flexible-hoses",
+    "brakes",
+    undefined,
+    GOL_UNDERBODY_MODEL_URL,
+    "part.brakes.brake-lines",
+  ),
+  scenePart(
+    "part.brakes.parking-brake-cable",
+    "brakes",
+    undefined,
+    GOL_UNDERBODY_MODEL_URL,
+    "part.brakes.rear-shoe",
+  ),
 
   // Rodas
   scenePart("part.wheels.rim", "wheels", [0, -0.25, 0], GOL_WHEEL_CATALOG_MODEL_URL),

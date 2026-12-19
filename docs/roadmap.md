@@ -58,7 +58,8 @@
 - [x] Lote 0 — Arrefecimento Nível 1 completo (3 fichas novas, 7 kits, dados/OEMs, 3 SVGs, 3D reaproveitado, 3 procedimentos e 2 diagnósticos novos); item Nível 2 (válvula reguladora) condicionado à conferência na unidade.
 - [x] Lote 1 — Motor AP-1600 e lubrificação Nível 1: 6 fichas novas (filtro de ar, retentores do virabrequim, retentores de haste, anéis/pinos, polia/parafuso central, tubo da vareta), 8 kits estruturados, tabela de torques/folgas, insumo de óleo, procedimentos e diagnósticos ampliados.
 - [x] Lote 2 — Ignição/injeção CFI e alimentação/escape Nível 1: 10 fichas novas, 9 kits, dados/fatos, procedimentos de teste de ignição/injetor/filtro e diagnósticos ampliados/novo de escape.
-- [ ] Executar o Lote 3 — Freios e suspensão/direção (segurança).
+- [x] Lote 3 — Freios e suspensão/direção (segurança): 7 fichas novas (pinça dianteira, mangueiras flexíveis, cabo do freio de mão, pivôs, molas traseiras, barras estabilizadoras e direção hidráulica condicional), 11 kits, dados/OEMs, procedimentos de pastilhas/sangria/freio de mão/inspeção de folgas e diagnósticos ampliados + freio de mão e puxada/vibração.
+- [ ] Executar o Lote 4 — Transmissão/embreagem e rodas.
 - [x] Explicação em português simples + analogia em todas as peças; dados técnicos dos manuais recolhidos em “Detalhes técnicos e do manual”.
 - [x] Trilha guiada em 10 etapas com dificuldade progressiva, atividades integradas ao catálogo/3D/procedimentos/diagnósticos/quiz e progresso local.
 - [x] Testes de schema, conteúdo, unidade e E2E (trilha, ficha amigável, axe e snapshots visuais).

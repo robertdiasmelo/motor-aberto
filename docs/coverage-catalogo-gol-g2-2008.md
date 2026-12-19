@@ -19,8 +19,8 @@
 | Alimentação e escape                 | 9          | 15     | 121     | 403                | 52           |
 | Transmissão e embreagem              | 6          | 15     | 164     | 361                | 33           |
 | Rodas e pneus                        | 3          | 3      | 15      | 16                 | 0            |
-| Suspensão e direção                  | 8          | 9      | 79      | 176                | 17           |
-| Freios                               | 8          | 10     | 99      | 206                | 26           |
+| Suspensão e direção                  | 12         | 9      | 79      | 176                | 17           |
+| Freios                               | 11         | 10     | 99      | 206                | 26           |
 | Carroceria e chassi                  | 4          | 27     | 187     | 456                | 2            |
 | Lubrificação                         | 8          | 2      | 35      | 82                 | 16           |
 | Elétrica, partida e carga            | 5          | 14     | 224     | 340                | 56           |
