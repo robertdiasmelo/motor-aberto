@@ -60,9 +60,9 @@ test.describe("acessibilidade", () => {
 
     const detail = page.getByRole("complementary", { name: "Detalhes de Cárter" });
     const technical = detail.getByTestId("part-technical-details");
-    await expect(technical).not.toHaveAttribute("open", "");
-    await technical.locator("summary").click();
-    await expect(technical).toHaveAttribute("open", "");
+    await expect(technical).toHaveCount(0);
+    await detail.getByRole("tab", { name: "Oficina" }).click();
+    await expect(technical).toBeVisible();
     const sourceLink = detail.getByRole("link", { name: /Catálogo de Peças Volkswagen Gol G2/ });
     await expect(sourceLink).toBeVisible();
     await expect(sourceLink).toHaveAttribute("target", "_blank");
@@ -97,11 +97,10 @@ test.describe("acessibilidade", () => {
     await expect(friendly).toContainText("pedivela de uma bicicleta");
     await expect(friendly).toContainText("Onde fica:");
 
+    await expect(detail.getByTestId("part-technical-details")).toHaveCount(0);
+    await detail.getByRole("tab", { name: "Oficina" }).click();
     const technical = detail.getByTestId("part-technical-details");
-    await expect(technical).not.toHaveAttribute("open", "");
-    await expect(technical.getByText("Notas de serviço e dados de manual")).toBeHidden();
-    await technical.locator("summary").click();
-    await expect(technical).toHaveAttribute("open", "");
+    await expect(technical).toBeVisible();
     await expect(technical.getByText("Notas de serviço e dados de manual")).toBeVisible();
     await expect(technical.getByText("Códigos de referência (OEM)")).toBeVisible();
     await expect(technical.getByRole("heading", { name: "Fontes" })).toBeVisible();

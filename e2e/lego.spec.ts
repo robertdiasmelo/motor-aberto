@@ -8,6 +8,8 @@ test.describe("modelo Lego", () => {
     await expect(page.getByRole("heading", { name: "Parafusos do cabeçote" })).toBeVisible();
     await expect(page.getByText("10 unidades", { exact: true })).toBeVisible();
 
+    const detail = page.getByRole("complementary", { name: "Detalhes de Parafusos do cabeçote" });
+    await detail.getByRole("tab", { name: "No carro" }).click();
     const connections = page.getByTestId("part-connections");
     await expect(connections).toContainText("Fixa");
     await expect(connections).toContainText("Cabeçote");

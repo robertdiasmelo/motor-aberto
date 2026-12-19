@@ -58,7 +58,9 @@ A unidade de conhecimento. Campos obrigatórios:
 - `review`, `confidence`;
 - `sources` (IDs de fonte).
 
-Campos opcionais: material, números OEM, ferramentas, avisos, notas de serviço, dificuldade, mídia, tags.
+Campos opcionais: material, números OEM, ferramentas, avisos, notas de serviço, dificuldade, mídia, tags, `technicalFacts[]` (dados técnicos com fonte, confiança e status `reviewed`/`to-confirm`), `kits[]` (micro-peças agrupadas na peça-mãe, com quantidade, medida, posição, torque, OEM e fontes) e `applicability` (`standard`/`optional`/`to-confirm` para itens condicionais à unidade).
+
+O **sistema** também pode declarar `fluidSpecs[]` (insumos e capacidades, como líquido de arrefecimento e óleo) — eles não viram peça. A ficha da peça é apresentada em três camadas internas (Entender / No carro / Oficina), com densidade Essencial/Oficina persistida por veículo. Ver [ADR 0004](adr/0004-progressive-detail-kits.md).
 
 ### Ocorrência
 
@@ -71,6 +73,17 @@ Aresta mecânica entre ocorrências: `fastens` (fixa), `sealsBetween` (veda), `m
 ### Procedimento
 
 Sequência guiada com ferramentas, peças, segurança e passos. Cada passo referencia peças e pode ter torque, aviso e verificação. Torques desconhecidos ficam com `torque` ausente e uma nota “confirmar no manual”; nunca inventamos valores.
+
+### Detalhe progressivo (fatos, kits e insumos)
+
+Base do [ADR 0004](adr/0004-progressive-detail-kits.md); todos os campos são opcionais/default e mantêm compatibilidade com as fichas antigas:
+
+- `technicalFacts[]`: `id`, `label`, `value`, `unit?`, `note?`, `sources[]`, `confidence` e `status` (`reviewed`/`to-confirm`). `reviewed` exige fonte; divergência entre fontes fica explícita na nota.
+- `kits[]`: `id`, `name`, `type`, `description?`, `items[]`, `sources[]`, `status` e `applicability?`. Cada item tem `id`, `name`, `quantity`, `specification?`, `position?`, `torque?`, `oemNumbers[]`, `note?`, `sources[]` e `status`. `reviewed` exige fonte no item ou no kit.
+- `applicability` (peça, kit): `standard`/`optional`/`to-confirm`, com nota opcional.
+- `fluidSpecs[]` no sistema: `id`, `name`, `capacity?`, `specification`, `note?`, `sources[]` e `status`.
+
+O lint valida IDs únicos, referências de fonte e a regra de fonte para `reviewed`.
 
 ## Revisão
 

@@ -267,6 +267,14 @@ export function validateBundle(bundle: VehicleBundle): ValidationReport {
       errors.push(`${system.id}: vehicleId "${system.vehicleId}" não corresponde ao veículo.`);
     }
     checkAssemblyTree(system.id, system.assemblies, errors, warnings);
+    checkUnique(system.fluidSpecs, `Insumo do sistema ${system.id}`, errors);
+    for (const fluid of system.fluidSpecs) {
+      const label = `insumo ${fluid.id}`;
+      checkSourceRefs(fluid.sources, sourceIds, label, errors);
+      if (fluid.status === "reviewed" && fluid.sources.length === 0) {
+        errors.push(`${label}: status "reviewed" exige pelo menos uma fonte.`);
+      }
+    }
   }
 
   checkOccurrencesAndRelations(bundle.systems, assemblies, bundle.parts, errors);
@@ -284,6 +292,36 @@ export function validateBundle(bundle: VehicleBundle): ValidationReport {
 
     checkSourceRefs(part.sources, sourceIds, label, errors);
     checkReviewRules(label, part, part.confidence, errors, warnings);
+
+    checkUnique(part.technicalFacts, `Fato técnico de ${part.id}`, errors);
+    for (const fact of part.technicalFacts) {
+      const factLabel = `fato técnico ${fact.id}`;
+      checkSourceRefs(fact.sources, sourceIds, factLabel, errors);
+      if (fact.status === "reviewed" && fact.sources.length === 0) {
+        errors.push(`${factLabel}: status "reviewed" exige pelo menos uma fonte.`);
+      }
+    }
+
+    checkUnique(part.kits, `Kit de ${part.id}`, errors);
+    for (const kit of part.kits) {
+      const kitLabel = `kit ${kit.id}`;
+      checkSourceRefs(kit.sources, sourceIds, kitLabel, errors);
+      if (
+        kit.status === "reviewed" &&
+        kit.sources.length === 0 &&
+        !kit.items.some((item) => item.sources.length > 0)
+      ) {
+        errors.push(`${kitLabel}: status "reviewed" exige pelo menos uma fonte.`);
+      }
+      checkUnique(kit.items, `Item do kit ${kit.id}`, errors);
+      for (const item of kit.items) {
+        const itemLabel = `item ${item.id}`;
+        checkSourceRefs(item.sources, sourceIds, itemLabel, errors);
+        if (item.status === "reviewed" && item.sources.length === 0 && kit.sources.length === 0) {
+          errors.push(`${itemLabel}: item revisado exige fonte no item ou no kit.`);
+        }
+      }
+    }
   }
 
   for (const procedure of bundle.procedures) {

@@ -23,6 +23,7 @@ test.describe("axe — acessibilidade automatizada", () => {
   test.use({ serviceWorkers: "block" });
 
   test("catálogo, 3D, procedimentos, quiz e diálogos sem violações graves", async ({ page }) => {
+    test.slow();
     await page.goto("/");
     await expect(page.getByTestId("part-card")).toHaveCount(103);
 
@@ -136,6 +137,20 @@ test.describe("axe — acessibilidade automatizada", () => {
             .locator('[data-testid="part-card"][data-part-id="part.engine.crankshaft"]')
             .click();
           await expect(page.getByTestId("part-preview-3d")).toBeVisible({ timeout: 20_000 });
+        },
+      ],
+      [
+        "peça na camada No carro",
+        async () => {
+          await page.locator("aside.detail--part").getByRole("tab", { name: "No carro" }).click();
+          await expect(page.getByTestId("part-connections")).toBeVisible();
+        },
+      ],
+      [
+        "peça na camada Oficina",
+        async () => {
+          await page.locator("aside.detail--part").getByRole("tab", { name: "Oficina" }).click();
+          await expect(page.getByTestId("part-technical-details")).toBeVisible();
         },
       ],
     ];

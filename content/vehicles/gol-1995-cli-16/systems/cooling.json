@@ -97,5 +97,21 @@
       "to": ["occ.cooling.radiator-hoses"],
       "description": "O reservatório se comunica com o circuito para compensar a dilatação do líquido."
     }
+  ],
+  "fluidSpecs": [
+    {
+      "id": "fluid.cooling.coolant",
+      "name": "Líquido de arrefecimento",
+      "capacity": "~6,0 L com aquecedor",
+      "specification": "40% aditivo VW N-052.774-A060 (ou equivalente G11) + 60% água",
+      "note": "Outras fontes citam 6,2 L (Gol 95 argentino), 6,3 L (Golf Mk2) e 5,4/6,1 L (AP-600). Confira o nível no reservatório após a troca; não use água pura.",
+      "sources": [
+        "manual-ap1800-vw-ford",
+        "manual-reparacion-gol-g2",
+        "manual-haynes-golf-jetta-mk2",
+        "ficha-hpdopassat-ap600"
+      ],
+      "status": "reviewed"
+    }
   ]
 }

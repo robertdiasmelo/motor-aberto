@@ -8,6 +8,7 @@ import {
   ProcedureSchema,
   RelationSchema,
   SourceSchema,
+  SystemSchema,
   VehicleCatalogManifestSchema,
   VehicleSchema,
 } from "./index.js";
@@ -75,6 +76,113 @@ describe("PartSchema", () => {
     expect(PartSchema.safeParse({ ...validPart, beginner: { description: "" } }).success).toBe(
       false,
     );
+  });
+});
+
+describe("detalhe progressivo: fatos, kits e insumos", () => {
+  it("aceita fatos técnicos, kits com micro-peças e aplicabilidade", () => {
+    const result = PartSchema.safeParse({
+      ...validPart,
+      technicalFacts: [
+        {
+          id: "fact.test.torque",
+          label: "Torque de fixação",
+          value: "10",
+          unit: "Nm",
+          sources: ["manual.teste"],
+          confidence: "medium",
+          status: "reviewed",
+        },
+      ],
+      kits: [
+        {
+          id: "kit.test.fixacao",
+          name: "Kit de fixação",
+          type: "fastener",
+          status: "to-confirm",
+          applicability: { status: "to-confirm", note: "Confirmar na unidade." },
+          items: [
+            {
+              id: "item.test.parafuso",
+              name: "Parafuso",
+              quantity: 2,
+              specification: "M6",
+              position: "Suporte",
+              status: "to-confirm",
+            },
+          ],
+        },
+      ],
+      applicability: { status: "optional" },
+    });
+    expect(result.success).toBe(true);
+    if (result.success) {
+      expect(result.data.kits[0]?.items[0]?.quantity).toBe(2);
+      expect(result.data.technicalFacts[0]?.unit).toBe("Nm");
+    }
+  });
+
+  it("rejeita kit sem itens, quantidade inválida e status desconhecido", () => {
+    expect(
+      PartSchema.safeParse({
+        ...validPart,
+        kits: [{ id: "kit.vazio", name: "Vazio", type: "fastener", status: "reviewed", items: [] }],
+      }).success,
+    ).toBe(false);
+    expect(
+      PartSchema.safeParse({
+        ...validPart,
+        kits: [
+          {
+            id: "kit.qtd",
+            name: "Kit",
+            type: "seal",
+            status: "reviewed",
+            items: [{ id: "item.a", name: "Anel", quantity: 0, status: "reviewed" }],
+          },
+        ],
+      }).success,
+    ).toBe(false);
+    expect(
+      PartSchema.safeParse({
+        ...validPart,
+        technicalFacts: [
+          {
+            id: "fact.a",
+            label: "Folga",
+            value: "0,1",
+            confidence: "high",
+            status: "inventado",
+          },
+        ],
+      }).success,
+    ).toBe(false);
+  });
+
+  it("aceita insumos e capacidades no sistema", () => {
+    const result = SystemSchema.safeParse({
+      id: "cooling",
+      vehicleId: "gol-1995-cli-16",
+      name: "Arrefecimento",
+      slug: "arrefecimento",
+      description: "Circuito de arrefecimento.",
+      order: 1,
+      assemblies: [{ id: "asm.a", name: "Conjunto", slug: "conjunto", description: "A", order: 1 }],
+      fluidSpecs: [
+        {
+          id: "fluid.cooling.coolant",
+          name: "Líquido de arrefecimento",
+          capacity: "~6,0 L",
+          specification: "40% aditivo + 60% água",
+          sources: ["manual.teste"],
+          status: "reviewed",
+        },
+      ],
+    });
+    expect(result.success).toBe(true);
+    if (result.success) {
+      expect(result.data.fluidSpecs[0]?.capacity).toBe("~6,0 L");
+    }
   });
 });
 

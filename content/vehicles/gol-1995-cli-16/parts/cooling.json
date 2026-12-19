@@ -46,6 +46,86 @@
         "credit": "Ilustração própria Motor Aberto",
         "license": "CC BY-SA 4.0"
       }
+    ],
+    "technicalFacts": [
+      {
+        "id": "fact.cooling.radiator.capacity",
+        "label": "Capacidade do sistema (com aquecedor)",
+        "value": "~6,0",
+        "unit": "L",
+        "note": "Divergência entre fontes: 6,2 L no Gol 95 argentino, 6,3 L no Golf Mk2 e 5,4/6,1 L no AP-600. Confira o nível no reservatório após a troca.",
+        "sources": [
+          "manual-ap1800-vw-ford",
+          "manual-reparacion-gol-g2",
+          "manual-haynes-golf-jetta-mk2"
+        ],
+        "confidence": "medium",
+        "status": "reviewed"
+      },
+      {
+        "id": "fact.cooling.radiator.mix",
+        "label": "Mistura do líquido",
+        "value": "40% aditivo VW N-052.774-A060 (ou equivalente G11) + 60% água",
+        "sources": ["manual-ap1800-vw-ford"],
+        "confidence": "medium",
+        "status": "reviewed"
+      },
+      {
+        "id": "fact.cooling.radiator.mount-torque",
+        "label": "Parafusos de fixação do radiador",
+        "value": "10",
+        "unit": "Nm",
+        "sources": ["manual-ap1800-vw-ford"],
+        "confidence": "medium",
+        "status": "reviewed"
+      },
+      {
+        "id": "fact.cooling.radiator.cap-pressure",
+        "label": "Pressão de abertura da tampa do radiador",
+        "value": "Não listado no catálogo 2008; confirmar na unidade",
+        "note": "A válvula de pressão do sistema aparece como 1,20–1,35 kgf/cm² na ficha do termostato; não assumir que a tampa instalada tem o mesmo valor.",
+        "sources": [],
+        "confidence": "low",
+        "status": "to-confirm"
+      }
+    ],
+    "kits": [
+      {
+        "id": "kit.cooling.radiator.mounts",
+        "name": "Buchas, coxins e fixação do radiador",
+        "type": "fastener",
+        "description": "Apoios que isolam o radiador da vibração e os parafusos que o prendem à carroceria.",
+        "status": "to-confirm",
+        "sources": ["manual-ap1800-vw-ford"],
+        "items": [
+          {
+            "id": "item.cooling.radiator.mounts.upper-bush",
+            "name": "Bucha/coxim superior do radiador",
+            "quantity": 2,
+            "position": "Apoios superiores do radiador",
+            "note": "Medida e OEM não listados no catálogo 2008 consultado; confirmar na unidade.",
+            "status": "to-confirm"
+          },
+          {
+            "id": "item.cooling.radiator.mounts.lower-bush",
+            "name": "Bucha/coxim inferior do radiador",
+            "quantity": 2,
+            "position": "Apoios inferiores do radiador",
+            "note": "Medida e OEM não listados no catálogo 2008 consultado; confirmar na unidade.",
+            "status": "to-confirm"
+          },
+          {
+            "id": "item.cooling.radiator.mounts.bolt",
+            "name": "Parafuso de fixação do radiador",
+            "quantity": 2,
+            "specification": "Rosca não listada no catálogo 2008; confirmar na unidade",
+            "position": "Suportes superiores do radiador",
+            "torque": "10 Nm",
+            "sources": ["manual-ap1800-vw-ford"],
+            "status": "reviewed"
+          }
+        ]
+      }
     ]
   },
   {
@@ -93,7 +173,11 @@
         "credit": "Ilustração própria Motor Aberto",
         "license": "CC BY-SA 4.0"
       }
-    ]
+    ],
+    "applicability": {
+      "status": "to-confirm",
+      "note": "Confirmar na unidade se o eletroventilador usa resistor ou apenas relé, e a temperatura de acionamento do interruptor térmico."
+    }
   },
   {
     "id": "part.cooling.thermostat",
@@ -181,6 +265,39 @@
         "alt": "Ilustração esquemática de Mangueiras do radiador",
         "credit": "Ilustração própria Motor Aberto",
         "license": "CC BY-SA 4.0"
+      }
+    ],
+    "kits": [
+      {
+        "id": "kit.cooling.hoses.clamps",
+        "name": "Abraçadeiras e anéis de vedação das mangueiras",
+        "type": "clamp",
+        "description": "Abraçadeiras que mantêm as mangueiras firmes nos bocais e evitam vazamento.",
+        "status": "to-confirm",
+        "applicability": {
+          "status": "to-confirm",
+          "note": "Confirmar o tipo (abraçadeira de pressão ou arame) e o diâmetro instalados na unidade."
+        },
+        "items": [
+          {
+            "id": "item.cooling.hoses.clamps.upper",
+            "name": "Abraçadeira da mangueira superior",
+            "quantity": 2,
+            "specification": "Diâmetro conforme a mangueira; medir na unidade",
+            "position": "Extremidades da mangueira superior (radiador e cabeçote/termostato)",
+            "note": "Catálogo 2008 lista abraçadeiras no grupo 121-45; OEM específico não confirmado para a 505 base.",
+            "status": "to-confirm"
+          },
+          {
+            "id": "item.cooling.hoses.clamps.lower",
+            "name": "Abraçadeira da mangueira inferior",
+            "quantity": 2,
+            "specification": "Diâmetro conforme a mangueira; medir na unidade",
+            "position": "Extremidades da mangueira inferior (radiador e bomba d'água)",
+            "note": "Catálogo 2008 lista abraçadeiras no grupo 121-45; OEM específico não confirmado para a 505 base.",
+            "status": "to-confirm"
+          }
+        ]
       }
     ]
   },

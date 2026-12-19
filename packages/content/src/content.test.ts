@@ -151,6 +151,89 @@ describe("conteúdo do Gol 1995", () => {
     expect(report.errors.join("\n")).toContain('peça inexistente "part.nao.existe"');
   });
 
+  it("valida fontes e duplicidade em fatos técnicos, kits e insumos", async () => {
+    const bundle = await loadBundle("gol-1995-cli-16");
+    const broken = structuredClone(bundle);
+    const radiator = broken.parts.find((part) => part.id === "part.cooling.radiator");
+    if (!radiator) {
+      throw new Error("Radiador de teste não encontrado.");
+    }
+    radiator.technicalFacts.push({
+      id: "fact.cooling.radiator.sem-fonte",
+      label: "Sem fonte",
+      value: "1",
+      confidence: "low",
+      status: "reviewed",
+      sources: [],
+    });
+    radiator.kits.push({
+      id: "kit.cooling.radiator.teste",
+      name: "Kit com fonte inexistente",
+      type: "seal",
+      status: "reviewed",
+      sources: ["fonte-que-nao-existe"],
+      items: [
+        {
+          id: "item.cooling.radiator.teste",
+          name: "Anel",
+          quantity: 1,
+          oemNumbers: [],
+          status: "reviewed",
+          sources: [],
+        },
+      ],
+    });
+    radiator.kits.push({
+      id: "kit.cooling.radiator.sem-fonte",
+      name: "Kit sem fonte",
+      type: "seal",
+      status: "to-confirm",
+      sources: [],
+      items: [
+        {
+          id: "item.cooling.radiator.sem-fonte",
+          name: "Anel sem fonte",
+          quantity: 1,
+          oemNumbers: [],
+          status: "reviewed",
+          sources: [],
+        },
+      ],
+    });
+    broken.systems[1]?.fluidSpecs.push({
+      id: "fluid.cooling.sem-fonte",
+      name: "Insumo sem fonte",
+      specification: "Especificação",
+      sources: [],
+      status: "reviewed",
+    });
+
+    const report = validateBundle(broken);
+    const errors = report.errors.join("\n");
+    expect(errors).toContain('fato técnico fact.cooling.radiator.sem-fonte: status "reviewed"');
+    expect(errors).toContain('fonte inexistente "fonte-que-nao-existe"');
+    expect(errors).toContain("item revisado exige fonte");
+    expect(errors).toContain('insumo fluid.cooling.sem-fonte: status "reviewed"');
+  });
+
+  it("rejeita fatos técnicos ou itens de kit duplicados", async () => {
+    const bundle = await loadBundle("gol-1995-cli-16");
+    const broken = structuredClone(bundle);
+    const radiator = broken.parts.find((part) => part.id === "part.cooling.radiator");
+    const fact = radiator?.technicalFacts[0];
+    const kit = radiator?.kits[0];
+    const firstItem = kit?.items[0];
+    if (!radiator || !fact || !kit || !firstItem) {
+      throw new Error("Dados de teste do radiador não encontrados.");
+    }
+    radiator.technicalFacts.push({ ...fact });
+    kit.items.push({ ...firstItem });
+    const report = validateBundle(broken);
+    const errors = report.errors.join("\n");
+    expect(errors).toContain(`Fato técnico de ${radiator.id} duplicado`);
+    expect(errors).toContain(`Item do kit ${kit.id} duplicado`);
+  });
+
   it("não tem erros de validação", async () => {
     const bundle = await loadBundle("gol-1995-cli-16");
     const report = validateBundle(bundle);

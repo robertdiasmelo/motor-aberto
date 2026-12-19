@@ -47,6 +47,7 @@ test.describe("diagnóstico rápido", () => {
       .click();
     const detail = page.locator("aside.detail--part");
     await expect(detail.getByRole("heading", { name: "Reservatório de expansão" })).toBeVisible();
+    await detail.getByRole("tab", { name: "No carro" }).click();
     await detail.getByRole("button", { name: "Motor superaquece" }).click();
     await expect(
       page.getByTestId("diagnostic-detail").getByRole("heading", { name: "Motor superaquece" }),
@@ -57,6 +58,7 @@ test.describe("diagnóstico rápido", () => {
       .getByRole("button", { name: "Reservatório de expansão" })
       .click();
     await expect(detail.getByRole("heading", { name: "Reservatório de expansão" })).toBeVisible();
+    await detail.getByRole("tab", { name: "No carro" }).click();
     await detail
       .getByRole("button", { name: "Verificar e completar o fluido de arrefecimento" })
       .click();

@@ -1,43 +1,30 @@
-import type {
-  Assembly,
-  Confidence,
-  Diagnostic,
-  Part,
-  PartKind,
-  Procedure,
-  Source,
-} from "@motor-aberto/schema";
-import type {
-  KeyboardEvent as ReactKeyboardEvent,
-  MouseEvent as ReactMouseEvent,
-  ReactNode,
-} from "react";
+import type { Assembly, Confidence, Diagnostic, Part, Procedure } from "@motor-aberto/schema";
+import type { KeyboardEvent as ReactKeyboardEvent, MouseEvent as ReactMouseEvent } from "react";
 import { lazy, Suspense, useEffect, useMemo, useRef, useState } from "react";
 import { FeedbackPreferences } from "./components/FeedbackPreferences";
 import { Icon, type IconName } from "./components/Icon";
 import { InfoSheet, type InfoTopic } from "./components/InfoSheet";
 import { OnboardingTutorial } from "./components/OnboardingTutorial";
-import PartPreview from "./components/PartPreview";
 import ProgressPanel from "./components/ProgressPanel";
 import { useFocusTrap } from "./components/useFocusTrap";
 import { type ActiveVehicleOption, VehicleSheet } from "./components/VehicleSheet";
 import {
   collectDescendantIds,
   getCachedVehicleCatalog,
-  getPartConnections,
   getVehiclePreview,
   loadVehicleCatalog,
-  type PartConnection,
   type VehicleCatalogModel,
   vehicleCatalogManifest,
 } from "./content";
 import { recordDiagnostic } from "./diagnostics";
 import DiagnosticsView from "./diagnostics/DiagnosticsView";
 import MaintenanceLogDialog from "./maintenance/MaintenanceLogDialog";
+import { type DetailLayer, partSearchFields, searchPartDetails } from "./partDetail";
+import { CONFIDENCE_LABELS, REVIEW_LABELS, type ReviewStatus } from "./partLabels";
 import ProceduresView from "./procedures/ProceduresView";
 import { markPartViewed } from "./progress";
 import QuizView from "./quiz/QuizView";
-import { matchesText, normalizeSearch } from "./search";
+import { matchesText } from "./search";
 import {
   buildVehicleSearch,
   resolveVehicleId,
@@ -53,67 +40,8 @@ import { ViewerControls } from "./viewer/ViewerControls";
 import { getVehicleViewerProfile, type VehicleViewerProfile } from "./viewer/vehicleProfiles";
 
 type ViewMode = "catalog" | "path" | "3d" | "procedures" | "diagnostics" | "quiz";
-type ReviewStatus = Part["review"]["status"];
-
-const REVIEW_LABELS: Record<ReviewStatus, string> = {
-  draft: "em revisão",
-  reviewed: "revisado",
-  verified: "verificado",
-};
-
-const CONFIDENCE_LABELS: Record<Confidence, string> = {
-  low: "confiança baixa",
-  medium: "confiança média",
-  high: "confiança alta",
-};
-
-const KIND_LABELS: Record<PartKind, string> = {
-  structural: "estrutural",
-  fastener: "fixador",
-  seal: "vedação",
-  gasket: "junta",
-  bearing: "rolamento",
-  bushing: "bucha",
-  rotating: "móvel",
-  valve: "válvula",
-  spring: "mola",
-  belt: "correia",
-  pulley: "polia",
-  pump: "bomba",
-  filter: "filtro",
-  hose: "mangueira",
-  pipe: "tubulação",
-  electrical: "elétrico",
-  battery: "bateria",
-  electric_motor: "motor elétrico",
-  inverter: "inversor",
-  controller: "controlador",
-  sensor: "sensor",
-  actuator: "atuador",
-  bracket: "suporte",
-  mount: "coxim",
-  other: "outro",
-};
-
-const RELATION_SOURCE_LABELS: Record<PartConnection["type"], string> = {
-  fastens: "Fixa",
-  sealsBetween: "Veda",
-  matesWith: "Encaixa em",
-  connectsFluid: "Conduz fluido para",
-  connectsElectrical: "Conecta eletricamente",
-  connectsMechanical: "Transmite movimento para",
-};
-
-const RELATION_TARGET_LABELS: Record<PartConnection["type"], string> = {
-  fastens: "Fixado por",
-  sealsBetween: "Vedado por",
-  matesWith: "Encaixa com",
-  connectsFluid: "Recebe fluido de",
-  connectsElectrical: "Conectado a",
-  connectsMechanical: "Recebe movimento de",
-};
-
 const GuidedPathView = lazy(() => import("./guided/GuidedPathView"));
+const PartDetail = lazy(() => import("./components/PartDetail"));
 
 const VIEW_TABS: Array<{
   id: ViewMode;
@@ -174,306 +102,6 @@ function ReviewBadge({ status }: { status: ReviewStatus }) {
 
 function ConfidenceBadge({ confidence }: { confidence: Confidence }) {
   return <span className={`badge badge--${confidence}`}>{CONFIDENCE_LABELS[confidence]}</span>;
-}
-
-function DetailSection({ title, children }: { title: string; children: ReactNode }) {
-  return (
-    <section className="detail__section">
-      <h3>{title}</h3>
-      {children}
-    </section>
-  );
-}
-
-function PartDetail({
-  catalog,
-  viewerProfile,
-  part,
-  mode,
-  sheetOpen,
-  onOpen3D,
-  onOpenProcedure,
-  onOpenDiagnostic,
-  onClose,
-}: {
-  catalog: VehicleCatalogModel;
-  viewerProfile?: VehicleViewerProfile;
-  part: Part;
-  mode: ViewMode;
-  sheetOpen: boolean;
-  onOpen3D: () => void;
-  onOpenProcedure?: (procedureId: string) => void;
-  onOpenDiagnostic?: (diagnosticId: string) => void;
-  onClose: () => void;
-}) {
-  const assembly = catalog.assemblyById.get(part.assemblyId);
-  const view = viewerProfile?.partViewsById.get(part.id);
-  const systemFocusId = viewerProfile?.partSystemFocusById.get(part.id);
-  const hasDetailed3D = view !== undefined;
-  const hasSystem3D = systemFocusId !== undefined;
-  const has3D = hasDetailed3D || hasSystem3D;
-  const ctaLabel = hasDetailed3D
-    ? "Ver no 3D"
-    : hasSystem3D
-      ? "Ver sistema no 3D"
-      : "Sem 3D disponível";
-  const occurrences = catalog.occurrencesByPartId.get(part.id) ?? [];
-  const occurrence = occurrences[0];
-  const connections = getPartConnections(catalog, part.id);
-  const relatedProcedures = catalog.procedures.filter((procedure) =>
-    procedure.partIds.includes(part.id),
-  );
-  const relatedDiagnostics = catalog.diagnostics.filter((diagnostic) =>
-    diagnostic.checks.some((check) => check.partIds.includes(part.id)),
-  );
-  const partSources = part.sources
-    .map((sourceId) => catalog.sourceById.get(sourceId))
-    .filter((source): source is Source => source !== undefined);
-  const friendlyDescription = part.beginner?.description ?? part.function;
-  const analogy = part.beginner?.analogy;
-
-  return (
-    <aside
-      className={`detail detail--part${sheetOpen ? " is-sheet-open" : ""}`}
-      aria-label={`Detalhes de ${part.name}`}
-    >
-      <div className="detail__top">
-        <span className="detail__eyebrow">{assembly?.name ?? "Peça"}</span>
-        <button
-          type="button"
-          className="icon-button detail__close"
-          aria-label="Fechar detalhes"
-          onClick={onClose}
-        >
-          <Icon name="close" />
-        </button>
-      </div>
-      <h2>{part.name}</h2>
-
-      {occurrence && occurrence.quantity > 1 ? (
-        <div className="badges">
-          <span className="badge badge--info">{occurrence.quantity} unidades</span>
-        </div>
-      ) : null}
-
-      {viewerProfile ? <PartPreview part={part} viewerProfile={viewerProfile} /> : null}
-
-      <section
-        className="part-friendly"
-        aria-label="Explicação simples da peça"
-        data-testid="part-friendly"
-      >
-        <span className="part-friendly__eyebrow">Entenda de um jeito simples</span>
-        <p className="part-friendly__description">{friendlyDescription}</p>
-        {analogy ? (
-          <div className="part-friendly__analogy">
-            <span className="part-friendly__analogy-label">Pense assim</span>
-            <p>{analogy}</p>
-          </div>
-        ) : null}
-        <p className="detail__location">
-          <strong>Onde fica:</strong> {part.location}
-        </p>
-      </section>
-
-      {mode === "catalog" ? (
-        <button type="button" className="detail__cta" disabled={!has3D} onClick={onOpen3D}>
-          <Icon name="cube" />
-          {ctaLabel}
-        </button>
-      ) : null}
-
-      {connections.length > 0 ? (
-        <DetailSection title="O que se conecta a esta peça">
-          <ul className="detail__connections" data-testid="part-connections">
-            {connections.map((connection) => (
-              <li key={connection.id}>
-                <span className="detail__relation-label">
-                  {connection.direction === "from"
-                    ? RELATION_SOURCE_LABELS[connection.type]
-                    : RELATION_TARGET_LABELS[connection.type]}
-                </span>
-                <span>
-                  {connection.otherNames.length > 0
-                    ? connection.otherNames.join(" · ")
-                    : "Peça ainda não identificada"}
-                </span>
-                {connection.description ? <small>{connection.description}</small> : null}
-              </li>
-            ))}
-          </ul>
-        </DetailSection>
-      ) : null}
-
-      {relatedProcedures.length > 0 && onOpenProcedure ? (
-        <DetailSection title="Procedimentos relacionados">
-          <div className="detail__link-list">
-            {relatedProcedures.map((procedure) => (
-              <button
-                key={procedure.id}
-                type="button"
-                className="detail__link"
-                onClick={() => onOpenProcedure(procedure.id)}
-              >
-                <Icon name="listChecks" size={14} />
-                {procedure.title}
-              </button>
-            ))}
-          </div>
-        </DetailSection>
-      ) : null}
-
-      {relatedDiagnostics.length > 0 && onOpenDiagnostic ? (
-        <DetailSection title="Diagnósticos relacionados">
-          <div className="detail__link-list">
-            {relatedDiagnostics.map((diagnostic) => (
-              <button
-                key={diagnostic.id}
-                type="button"
-                className="detail__link"
-                onClick={() => onOpenDiagnostic(diagnostic.id)}
-              >
-                <Icon name="diagnostics" size={14} />
-                {diagnostic.title}
-              </button>
-            ))}
-          </div>
-        </DetailSection>
-      ) : null}
-
-      {part.warnings.length > 0 ? (
-        <section className="part-caution" aria-label="Cuidados importantes">
-          <strong>Cuidado antes de mexer</strong>
-          <ul>
-            {part.warnings.map((warning) => (
-              <li key={warning}>{warning}</li>
-            ))}
-          </ul>
-        </section>
-      ) : null}
-
-      <details className="part-technical" data-testid="part-technical-details">
-        <summary>
-          <span className="part-technical__title">
-            <Icon name="wrench" size={14} />
-            Detalhes técnicos e do manual
-          </span>
-          <small>
-            Abra só se quiser aprofundar: notas de serviço, ferramentas, códigos e fontes.
-          </small>
-        </summary>
-        <div className="part-technical__body">
-          <DetailSection title="Para que serve (resumo técnico)">
-            <p>{part.function}</p>
-          </DetailSection>
-
-          {part.material ? (
-            <DetailSection title="Material">
-              <p>{part.material}</p>
-            </DetailSection>
-          ) : null}
-
-          {part.aliases.length > 0 ? (
-            <DetailSection title="Também conhecida como">
-              <p>{part.aliases.join(" · ")}</p>
-            </DetailSection>
-          ) : null}
-
-          {part.oemNumbers.length > 0 ? (
-            <DetailSection title="Códigos de referência (OEM)">
-              <ul>
-                {part.oemNumbers.map((number) => (
-                  <li key={number}>{number}</li>
-                ))}
-              </ul>
-            </DetailSection>
-          ) : null}
-
-          {part.serviceNotes.length > 0 ? (
-            <DetailSection title="Notas de serviço e dados de manual">
-              <ul>
-                {part.serviceNotes.map((note) => (
-                  <li key={note}>{note}</li>
-                ))}
-              </ul>
-            </DetailSection>
-          ) : null}
-
-          {part.tools.length > 0 ? (
-            <DetailSection title="Ferramentas">
-              <ul>
-                {part.tools.map((tool) => (
-                  <li key={tool}>{tool}</li>
-                ))}
-              </ul>
-            </DetailSection>
-          ) : null}
-
-          <DetailSection title="Revisão e confiança">
-            <div className="badges">
-              <ReviewBadge status={part.review.status} />
-              <ConfidenceBadge confidence={part.confidence} />
-              {part.difficulty ? <span className="badge">nível {part.difficulty}/5</span> : null}
-              {part.kind !== "other" ? (
-                <span className="badge badge--kind">{KIND_LABELS[part.kind]}</span>
-              ) : null}
-              {has3D ? <span className="badge badge--info">3D ilustrativo</span> : null}
-            </div>
-            <p>{part.review.notes ?? "Aguardando revisão técnica."}</p>
-          </DetailSection>
-
-          <DetailSection title="Fontes">
-            {partSources.length > 0 ? (
-              <ul className="source-list">
-                {partSources.map((source) => (
-                  <li key={source.id}>
-                    {source.url ? (
-                      <a
-                        className="source-link"
-                        href={source.url}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                      >
-                        <span>{source.title}</span>
-                        <Icon name="externalLink" size={13} />
-                        <span className="sr-only"> (abre em nova aba)</span>
-                      </a>
-                    ) : (
-                      <span>{source.title}</span>
-                    )}
-                    {source.license ? <small>{source.license}</small> : null}
-                  </li>
-                ))}
-              </ul>
-            ) : (
-              <p>Fonte ainda não cadastrada.</p>
-            )}
-          </DetailSection>
-
-          <DetailSection title="No 3D">
-            <p>
-              {!viewerProfile
-                ? "O modelo 3D deste veículo ainda está em preparação."
-                : !has3D
-                  ? "Esta peça ainda não tem modelo em 3D."
-                  : view?.internal
-                    ? "Peça interna: ative “Ver internos” no 3D para enxergá-la."
-                    : hasDetailed3D
-                      ? "Modelo ilustrativo disponível na vista 3D do veículo."
-                      : "O sistema desta peça está disponível no carro completo em 3D."}
-            </p>
-          </DetailSection>
-
-          {mode !== "catalog" ? (
-            <p className="detail__viewer-note">
-              O modelo 3D é ilustrativo: ajuda a localizar as peças, mas não serve para medidas.
-            </p>
-          ) : null}
-          <p className="detail__id">{part.id}</p>
-        </div>
-      </details>
-    </aside>
-  );
 }
 
 function ViewerParts({
@@ -843,6 +471,7 @@ function VehicleWorkspace({
   const [helpOpen, setHelpOpen] = useState(false);
   const [procedurePlayerActive, setProcedurePlayerActive] = useState(false);
   const [detailSheetOpen, setDetailSheetOpen] = useState(false);
+  const [detailLayerRequest, setDetailLayerRequest] = useState<DetailLayer | null>(null);
   const [viewerScene, setViewerScene] = useState<ViewerScene>(() =>
     initialQueryParam("sistema") ? "vehicle" : "system",
   );
@@ -898,6 +527,7 @@ function VehicleWorkspace({
     setSelectedPartId(null);
     setQuery("");
     setDetailSheetOpen(false);
+    setDetailLayerRequest(null);
     setFiltersOpen(false);
     setHelpOpen(false);
     setVehicleSheetOpen(false);
@@ -948,6 +578,7 @@ function VehicleWorkspace({
   const closeDetails = () => {
     setSelectedPartId(null);
     setDetailSheetOpen(false);
+    setDetailLayerRequest(null);
   };
 
   useEffect(() => {
@@ -969,6 +600,7 @@ function VehicleWorkspace({
       } else if (detailSheetOpen) {
         setSelectedPartId(null);
         setDetailSheetOpen(false);
+        setDetailLayerRequest(null);
       }
     };
 
@@ -984,19 +616,16 @@ function VehicleWorkspace({
   }, [catalog, selectedAssemblyId]);
 
   const filteredParts = useMemo(() => {
-    const normalized = normalizeSearch(query);
+    const trimmed = query.trim();
 
     return catalog.parts.filter((part) => {
       if (activeAssemblyIds && !activeAssemblyIds.has(part.assemblyId)) {
         return false;
       }
-      if (!normalized) {
+      if (!trimmed) {
         return true;
       }
-      const haystack = normalizeSearch(
-        [part.name, ...part.aliases, ...part.tags, part.function, part.location].join(" "),
-      );
-      return haystack.includes(normalized);
+      return matchesText(trimmed, [partSearchFields(part).join(" ")]);
     });
   }, [activeAssemblyIds, query, catalog]);
 
@@ -1035,6 +664,11 @@ function VehicleWorkspace({
     );
     return { procedures, diagnostics };
   }, [catalog, query]);
+
+  const detailSearchMatches = useMemo(
+    () => searchPartDetails(catalog.parts, query),
+    [catalog.parts, query],
+  );
 
   const viewerParts = useMemo(
     () =>
@@ -1222,13 +856,22 @@ function VehicleWorkspace({
     setSelectedAssemblyId(null);
     setQuery("");
     setSelectedPartId(partId);
+    setDetailLayerRequest(null);
     setDetailSheetOpen(true);
     setFiltersOpen(false);
     changeViewMode("catalog");
   };
 
+  const openPartAtLayer = (partId: string, layer: DetailLayer) => {
+    setSelectedPartId(partId);
+    setDetailLayerRequest(layer);
+    setDetailSheetOpen(true);
+    setFiltersOpen(false);
+  };
+
   const handleViewerPartSelect = (part: Part) => {
     setSelectedPartId(part.id);
+    setDetailLayerRequest(null);
     setDetailSheetOpen(true);
     if (viewerProfile?.partViewsById.get(part.id)?.internal) {
       setTransparent(true);
@@ -1237,6 +880,7 @@ function VehicleWorkspace({
 
   const handleViewerSelectPart = (partId: string | null) => {
     setSelectedPartId(partId);
+    setDetailLayerRequest(null);
     setDetailSheetOpen(partId !== null);
   };
 
@@ -1632,6 +1276,7 @@ function VehicleWorkspace({
                 initialDiagnosticId={diagnosticRequest?.id ?? null}
                 onSelectPart={(partId) => {
                   setSelectedPartId(partId);
+                  setDetailLayerRequest(null);
                   setDetailSheetOpen(true);
                 }}
               />
@@ -1819,6 +1464,7 @@ function VehicleWorkspace({
                       catalog.partById.get("part.engine.crankcase") ?? catalog.parts[0];
                     if (sample) {
                       setSelectedPartId(sample.id);
+                      setDetailLayerRequest(null);
                       setDetailSheetOpen(true);
                     }
                   }}
@@ -1826,13 +1472,54 @@ function VehicleWorkspace({
               ) : null}
 
               {query.trim() &&
-              (relatedSearchMatches.procedures.length > 0 ||
+              (detailSearchMatches.kits.length > 0 ||
+                detailSearchMatches.facts.length > 0 ||
+                relatedSearchMatches.procedures.length > 0 ||
                 relatedSearchMatches.diagnostics.length > 0) ? (
                 <section
                   className="search-related"
                   data-testid="search-related"
-                  aria-label="Resultados em procedimentos e diagnósticos"
+                  aria-label="Resultados agrupados da busca"
                 >
+                  {detailSearchMatches.kits.length > 0 ? (
+                    <div className="search-related__group">
+                      <h2>Kits e micro-peças</h2>
+                      <div className="detail__link-list">
+                        {detailSearchMatches.kits.map(({ part, kit }) => (
+                          <button
+                            key={`${part.id}:${kit.id}`}
+                            type="button"
+                            className="detail__link"
+                            onClick={() => openPartAtLayer(part.id, "workshop")}
+                          >
+                            <Icon name="wrench" size={14} />
+                            {kit.name}
+                            <small>faz parte de {part.name}</small>
+                          </button>
+                        ))}
+                      </div>
+                    </div>
+                  ) : null}
+                  {detailSearchMatches.facts.length > 0 ? (
+                    <div className="search-related__group">
+                      <h2>Medidas e torques</h2>
+                      <div className="detail__link-list">
+                        {detailSearchMatches.facts.map(({ part, fact }) => (
+                          <button
+                            key={`${part.id}:${fact.id}`}
+                            type="button"
+                            className="detail__link"
+                            onClick={() => openPartAtLayer(part.id, "workshop")}
+                          >
+                            <Icon name="wrench" size={14} />
+                            {fact.label}: {fact.value}
+                            {fact.unit ? ` ${fact.unit}` : ""}
+                            <small>faz parte de {part.name}</small>
+                          </button>
+                        ))}
+                      </div>
+                    </div>
+                  ) : null}
                   {relatedSearchMatches.diagnostics.length > 0 ? (
                     <div className="search-related__group">
                       <h2>Diagnósticos</h2>
@@ -1895,6 +1582,7 @@ function VehicleWorkspace({
                         aria-pressed={isSelected}
                         onClick={() => {
                           setSelectedPartId(part.id);
+                          setDetailLayerRequest(null);
                           setDetailSheetOpen(true);
                         }}
                       >
@@ -1941,17 +1629,27 @@ function VehicleWorkspace({
         ) : null}
 
         {selectedPart ? (
-          <PartDetail
-            catalog={catalog}
-            viewerProfile={viewerProfile}
-            part={selectedPart}
-            mode={viewMode}
-            sheetOpen={detailSheetOpen}
-            onOpen3D={() => openPartIn3D(selectedPart)}
-            onOpenProcedure={openRelatedProcedure}
-            onOpenDiagnostic={openRelatedDiagnostic}
-            onClose={closeDetails}
-          />
+          <Suspense
+            fallback={
+              <aside className="detail" aria-label={`Carregando detalhes de ${selectedPart.name}`}>
+                <p className="detail__loading">Carregando ficha da peça…</p>
+              </aside>
+            }
+          >
+            <PartDetail
+              key={selectedPart.id}
+              catalog={catalog}
+              viewerProfile={viewerProfile}
+              part={selectedPart}
+              mode={viewMode}
+              sheetOpen={detailSheetOpen}
+              initialLayer={detailLayerRequest}
+              onOpen3D={() => openPartIn3D(selectedPart)}
+              onOpenProcedure={openRelatedProcedure}
+              onOpenDiagnostic={openRelatedDiagnostic}
+              onClose={closeDetails}
+            />
+          </Suspense>
         ) : (
           <aside className="detail detail--placeholder" aria-label="Nenhuma peça selecionada">
             <div className="placeholder">

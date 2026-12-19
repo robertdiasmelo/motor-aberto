@@ -1,5 +1,5 @@
 import { z } from "zod";
-import { IdSchema } from "./common.js";
+import { DataStatusSchema, IdSchema, SlugSchema, SourceSchema } from "./common.js";
 
 export const ExplodeVectorSchema = z
   .object({
@@ -60,17 +60,31 @@ export const RelationSchema = z
   })
   .strict();
 
+/** Insumo/capacidade do sistema (fluido, óleo, aditivo) — não é uma peça. */
+export const FluidSpecSchema = z
+  .object({
+    id: IdSchema,
+    name: z.string().min(1),
+    capacity: z.string().min(1).optional(),
+    specification: z.string().min(1),
+    note: z.string().min(1).optional(),
+    sources: z.array(SourceSchema.shape.id).default([]),
+    status: DataStatusSchema,
+  })
+  .strict();
+
 export const SystemSchema = z
   .object({
     id: IdSchema,
     vehicleId: IdSchema,
     name: z.string().min(1),
-    slug: z.string().min(1),
+    slug: SlugSchema,
     description: z.string().min(1),
     order: z.number().int().nonnegative(),
     assemblies: z.array(AssemblySchema).min(1),
     occurrences: z.array(OccurrenceSchema).default([]),
     relations: z.array(RelationSchema).default([]),
+    fluidSpecs: z.array(FluidSpecSchema).default([]),
   })
   .strict();
 
@@ -82,3 +96,4 @@ export type ExplodeVector = z.infer<typeof ExplodeVectorSchema>;
 export type Occurrence = z.infer<typeof OccurrenceSchema>;
 export type Relation = z.infer<typeof RelationSchema>;
 export type RelationType = z.infer<typeof RelationTypeSchema>;
+export type FluidSpec = z.infer<typeof FluidSpecSchema>;

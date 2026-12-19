@@ -1,6 +1,8 @@
 import { z } from "zod";
 import {
+  ApplicabilitySchema,
   ConfidenceSchema,
+  DataStatusSchema,
   IdSchema,
   MediaSchema,
   ReviewSchema,
@@ -43,6 +45,65 @@ export const PartBeginnerSchema = z
   })
   .strict();
 
+/** Dado técnico estruturado (torque, folga, medida, capacidade) com fonte e status. */
+export const TechnicalFactSchema = z
+  .object({
+    id: IdSchema,
+    label: z.string().min(1),
+    value: z.string().min(1),
+    unit: z.string().min(1).optional(),
+    note: z.string().min(1).optional(),
+    sources: z.array(SourceSchema.shape.id).default([]),
+    confidence: ConfidenceSchema,
+    status: DataStatusSchema,
+  })
+  .strict();
+
+export const KitTypeSchema = z.enum([
+  "fastener",
+  "seal",
+  "gasket",
+  "clamp",
+  "clip",
+  "bushing",
+  "mount",
+  "electrical",
+  "bulb",
+  "fuse",
+  "consumable",
+  "other",
+]);
+
+/** Micro-peça dentro de um kit (parafuso, abraçadeira, anel, presilha...). */
+export const KitItemSchema = z
+  .object({
+    id: IdSchema,
+    name: z.string().min(1),
+    quantity: z.number().int().positive().default(1),
+    specification: z.string().min(1).optional(),
+    position: z.string().min(1).optional(),
+    torque: z.string().min(1).optional(),
+    oemNumbers: z.array(z.string().min(1)).default([]),
+    note: z.string().min(1).optional(),
+    sources: z.array(SourceSchema.shape.id).default([]),
+    status: DataStatusSchema,
+  })
+  .strict();
+
+/** Kit de fixação/vedação/micro-peças vinculado à peça-mãe. */
+export const KitSchema = z
+  .object({
+    id: IdSchema,
+    name: z.string().min(1),
+    type: KitTypeSchema,
+    description: z.string().min(1).optional(),
+    items: z.array(KitItemSchema).min(1),
+    sources: z.array(SourceSchema.shape.id).default([]),
+    status: DataStatusSchema,
+    applicability: ApplicabilitySchema.optional(),
+  })
+  .strict();
+
 export const PartSchema = z
   .object({
     id: IdSchema,
@@ -63,6 +124,9 @@ export const PartSchema = z
     difficulty: z.number().int().min(1).max(5).optional(),
     media: z.array(MediaSchema).default([]),
     sources: z.array(SourceSchema.shape.id).default([]),
+    technicalFacts: z.array(TechnicalFactSchema).default([]),
+    kits: z.array(KitSchema).default([]),
+    applicability: ApplicabilitySchema.optional(),
     review: ReviewSchema,
     confidence: ConfidenceSchema,
     tags: z.array(z.string().min(1)).default([]),
@@ -74,3 +138,7 @@ export const PartListSchema = z.array(PartSchema).min(1);
 export type Part = z.infer<typeof PartSchema>;
 export type PartBeginner = z.infer<typeof PartBeginnerSchema>;
 export type PartKind = z.infer<typeof PartKindSchema>;
+export type TechnicalFact = z.infer<typeof TechnicalFactSchema>;
+export type KitType = z.infer<typeof KitTypeSchema>;
+export type KitItem = z.infer<typeof KitItemSchema>;
+export type Kit = z.infer<typeof KitSchema>;

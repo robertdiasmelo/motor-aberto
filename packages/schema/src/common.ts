@@ -62,6 +62,17 @@ export const ReviewSchema = z
 
 export const ConfidenceSchema = z.enum(["low", "medium", "high"]);
 
+/** Status de um dado técnico ou kit: conferido em fonte ou pendente de conferência. */
+export const DataStatusSchema = z.enum(["reviewed", "to-confirm"]);
+
+/** Aplicação da peça/kit à unidade: padrão, opcional ou confirmar no veículo. */
+export const ApplicabilitySchema = z
+  .object({
+    status: z.enum(["standard", "optional", "to-confirm"]),
+    note: z.string().min(1).optional(),
+  })
+  .strict();
+
 export const MeasurementSchema = z
   .object({
     value: z.number(),
@@ -121,3 +132,5 @@ export type Review = z.infer<typeof ReviewSchema>;
 export type Measurement = z.infer<typeof MeasurementSchema>;
 export type Media = z.infer<typeof MediaSchema>;
 export type Confidence = z.infer<typeof ConfidenceSchema>;
+export type DataStatus = z.infer<typeof DataStatusSchema>;
+export type Applicability = z.infer<typeof ApplicabilitySchema>;
