@@ -1,8 +1,13 @@
 import type { Vec3 } from "./explode.js";
-import { GOL_UNDERBODY_MODEL_URL, GOL_WHEEL_CATALOG_MODEL_URL } from "./modelAssets.js";
+import {
+  GOL_CATALOG_PARTS_MODEL_URL,
+  GOL_UNDERBODY_MODEL_URL,
+  GOL_WHEEL_CATALOG_MODEL_URL,
+} from "./modelAssets.js";
 import type { UnderbodySystemId } from "./underbodyModel.js";
 
-export type ScenePartSystemId = UnderbodySystemId | "wheels";
+export type ScenePartSystemId =
+  UnderbodySystemId | "wheels" | "electrical" | "lighting" | "instrumentation" | "hvac" | "wipers";
 
 export type ScenePartModel = {
   url: string;
@@ -35,11 +40,13 @@ function scenePart(
 
 /**
  * Peças do catálogo cuja malha detalhada é exportada em nós `part.*` de GLBs
- * de cena (`underbody.glb` ou `wheel-catalog.glb`). A prévia da ficha isola o
- * nó; no carro completo, as peças do underbody reutilizam a mesma geometria.
+ * de cena (`underbody.glb`, `wheel-catalog.glb` ou `catalog-parts.glb`). A
+ * prévia da ficha isola o nó; no carro completo, as peças do underbody
+ * reutilizam a mesma geometria.
  *
  * Ondas migradas: Lubrificação + Arrefecimento; Ignição + Alimentação/Escape;
- * Transmissão + Suspensão + Freios + Rodas.
+ * Transmissão + Suspensão + Freios + Rodas; Elétrica + Iluminação + Painel +
+ * HVAC + Limpadores.
  */
 export const SCENE_PART_MODEL_BY_ID: ReadonlyMap<string, ScenePartModel> = new Map([
   // Lubrificação + Arrefecimento
@@ -100,4 +107,63 @@ export const SCENE_PART_MODEL_BY_ID: ReadonlyMap<string, ScenePartModel> = new M
   scenePart("part.wheels.rim", "wheels", [0, -0.25, 0], GOL_WHEEL_CATALOG_MODEL_URL),
   scenePart("part.wheels.tire", "wheels", [0, -0.78, 0], GOL_WHEEL_CATALOG_MODEL_URL),
   scenePart("part.wheels.wheel-nut", "wheels", [0, -0.6, 0.2], GOL_WHEEL_CATALOG_MODEL_URL),
+
+  // Elétrica (bateria, caixa de fusíveis e cabos no underbody; alternador e partida no catálogo)
+  scenePart("part.electrical.battery", "ignition", [0, -0.35, 0]),
+  scenePart("part.electrical.fuse-box", "ignition", [0, -0.4, 0]),
+  scenePart("part.electrical.ground-cables", "ignition", [0, 0.25, 0]),
+  scenePart("part.ignition.alternator", "electrical", [0, -0.4, 0], GOL_CATALOG_PARTS_MODEL_URL),
+  scenePart(
+    "part.electrical.starter-motor",
+    "electrical",
+    [0, -0.4, 0],
+    GOL_CATALOG_PARTS_MODEL_URL,
+  ),
+
+  // Iluminação
+  scenePart("part.lighting.headlights", "lighting", [0, -0.18, 0], GOL_CATALOG_PARTS_MODEL_URL),
+  scenePart("part.lighting.taillights", "lighting", [0, -0.15, 0], GOL_CATALOG_PARTS_MODEL_URL),
+  scenePart(
+    "part.lighting.license-plate-light",
+    "lighting",
+    [0, -0.35, 0],
+    GOL_CATALOG_PARTS_MODEL_URL,
+  ),
+  scenePart(
+    "part.lighting.brake-light-switch",
+    "lighting",
+    [0, 0.4, 0.15],
+    GOL_CATALOG_PARTS_MODEL_URL,
+  ),
+
+  // Painel e instrumentação
+  scenePart(
+    "part.instrumentation.cluster",
+    "instrumentation",
+    [0, -0.28, 0],
+    GOL_CATALOG_PARTS_MODEL_URL,
+  ),
+  scenePart(
+    "part.instrumentation.ignition-switch",
+    "instrumentation",
+    [0, -0.35, 0.1],
+    GOL_CATALOG_PARTS_MODEL_URL,
+  ),
+  scenePart(
+    "part.instrumentation.speedometer-cable",
+    "instrumentation",
+    [0.35, -0.3, 0],
+    GOL_CATALOG_PARTS_MODEL_URL,
+  ),
+
+  // Ventilação e aquecimento
+  scenePart("part.hvac.heater-core", "hvac", [0, -0.32, 0], GOL_CATALOG_PARTS_MODEL_URL),
+  scenePart("part.hvac.blower-motor", "hvac", [0, -0.35, 0], GOL_CATALOG_PARTS_MODEL_URL),
+  scenePart("part.hvac.controls", "hvac", [0, -0.28, 0], GOL_CATALOG_PARTS_MODEL_URL),
+
+  // Limpadores e lavador
+  scenePart("part.wipers.washer-reservoir", "cooling", [0, -0.35, 0]),
+  scenePart("part.wipers.wiper-blades", "wipers", [0.1, -0.2, 0.95], GOL_CATALOG_PARTS_MODEL_URL),
+  scenePart("part.wipers.wiper-motor", "wipers", [0, -0.35, 0], GOL_CATALOG_PARTS_MODEL_URL),
+  scenePart("part.wipers.washer-pump", "wipers", [0, -0.35, 0], GOL_CATALOG_PARTS_MODEL_URL),
 ]);

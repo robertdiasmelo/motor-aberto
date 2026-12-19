@@ -2,7 +2,11 @@ import { readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
 import { loadVehicleCatalog } from "../content";
 import { buildPartGeometry } from "./meshGeometry";
-import { GOL_UNDERBODY_MODEL_URL, GOL_WHEEL_CATALOG_MODEL_URL } from "./modelAssets";
+import {
+  GOL_CATALOG_PARTS_MODEL_URL,
+  GOL_UNDERBODY_MODEL_URL,
+  GOL_WHEEL_CATALOG_MODEL_URL,
+} from "./modelAssets";
 import { PART_PREVIEW_MODELS } from "./partPreviewModels";
 import { PART_VIEWS } from "./partViews";
 import { SCENE_PART_MODEL_BY_ID } from "./scenePartModels";
@@ -28,6 +32,12 @@ function modelFileUrl(modelUrl: string): URL {
       import.meta.url,
     );
   }
+  if (modelUrl === GOL_CATALOG_PARTS_MODEL_URL) {
+    return new URL(
+      "../../public/models/vehicles/gol-1995-cli-16/catalog-parts.glb",
+      import.meta.url,
+    );
+  }
   throw new Error(`GLB de cena sem caminho de teste: ${modelUrl}`);
 }
 
@@ -40,8 +50,8 @@ describe("modelos 3D de prévia do catálogo", () => {
       .filter((part) => !detailedIds.has(part.id) && !sceneIds.has(part.id))
       .map((part) => part.id);
 
-    expect(expected).toHaveLength(33);
-    expect(sceneIds.size).toBe(45);
+    expect(expected).toHaveLength(14);
+    expect(sceneIds.size).toBe(64);
     expect([...modelIds].sort()).toEqual([...expected].sort());
     for (const id of detailedIds) {
       expect(modelIds.has(id)).toBe(false);
@@ -59,7 +69,11 @@ describe("modelos 3D de prévia do catálogo", () => {
 
   it("exporta nos GLBs de cena um nó part.* para cada peça migrada", () => {
     const nodeSets = new Map<string, Set<string>>();
-    for (const url of [GOL_UNDERBODY_MODEL_URL, GOL_WHEEL_CATALOG_MODEL_URL]) {
+    for (const url of [
+      GOL_UNDERBODY_MODEL_URL,
+      GOL_WHEEL_CATALOG_MODEL_URL,
+      GOL_CATALOG_PARTS_MODEL_URL,
+    ]) {
       nodeSets.set(url, glbNodeNames(modelFileUrl(url)));
     }
     for (const [partId, model] of SCENE_PART_MODEL_BY_ID) {

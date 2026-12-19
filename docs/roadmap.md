@@ -43,15 +43,15 @@
 
 ## Fase 1.75 — Catálogo amigável e trilha guiada (concluída)
 
-- [x] Prévia 3D interativa na ficha da peça: mesmo modelo do motor AP-1600 para as 25 peças com malha própria, nós `part.*` de `underbody.glb` / `wheel-catalog.glb` para as 45 peças de Lubrificação, Arrefecimento, Ignição, Alimentação/Escape, Transmissão, Suspensão, Freios e Rodas e modelos 3D procedurais próprios para as demais 33; giro/zoom por mouse, toque e teclado; ilustrações SVG próprias como fallback.
+- [x] Prévia 3D interativa na ficha da peça: mesmo modelo do motor AP-1600 para as 25 peças com malha própria, nós `part.*` de `underbody.glb` / `wheel-catalog.glb` / `catalog-parts.glb` para as 64 peças de Lubrificação, Arrefecimento, Ignição, Alimentação/Escape, Transmissão, Suspensão, Freios, Rodas, Elétrica, Iluminação, Painel, HVAC e Limpadores e modelos 3D procedurais próprios para as demais 14; giro/zoom por mouse, toque e teclado; ilustrações SVG próprias como fallback.
 
 ## Fase 1.8 — Padronização 3D por peça (em andamento)
 
 - [x] Pipeline de nós `part.*` no `underbody.glb` reaproveitando a geometria já modelada no carro completo.
 - [x] Piloto Lubrificação + Arrefecimento: 6 peças migradas.
 - [x] Ignição + Alimentação/Escape: 14 peças migradas.
-- [x] Transmissão + Suspensão + Freios + Rodas: 25 peças migradas (70/103 com malha detalhada; 33 procedurais restantes).
-- [ ] Elétrica + Iluminação + Painel + HVAC + Limpadores.
+- [x] Transmissão + Suspensão + Freios + Rodas: 25 peças migradas.
+- [x] Elétrica + Iluminação + Painel + HVAC + Limpadores: 19 peças migradas (89/103 com malha detalhada; 14 procedurais restantes).
 - [ ] Cabine + Conforto + Carroceria.
 - [ ] Mapa de cobertura do catálogo G2 (Nível 1 — núcleo de serviço) e expansão por vertical slice.
 - [x] Explicação em português simples + analogia em todas as peças; dados técnicos dos manuais recolhidos em “Detalhes técnicos e do manual”.

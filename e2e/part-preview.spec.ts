@@ -46,13 +46,13 @@ test.describe("prévia 3D interativa da peça", () => {
   test("gera modelo 3D próprio para peça de outro sistema", async ({ page }) => {
     await page.setViewportSize({ width: 1280, height: 900 });
     await page.goto("/");
-    await page.locator('[data-testid="part-card"][data-part-id="part.electrical.battery"]').click();
+    await page.locator('[data-testid="part-card"][data-part-id="part.comfort.radio"]').click();
 
     const preview = page.getByTestId("part-preview-3d");
     await expect(preview).toBeVisible({ timeout: 20_000 });
     await expect(preview).toHaveAttribute("data-preview-kind", "part-model");
     await expect(preview.locator("canvas")).toBeVisible();
-    await expect(preview).toHaveAttribute("aria-label", /Modelo 3D interativo de Bateria/);
+    await expect(preview).toHaveAttribute("aria-label", /Modelo 3D interativo de Rádio automotivo/);
   });
 
   test("reutiliza a malha detalhada do underbody nas peças do piloto de arrefecimento e lubrificação", async ({
@@ -165,6 +165,46 @@ test.describe("prévia 3D interativa da peça", () => {
     await page.locator('[data-testid="part-card"][data-part-id="part.wheels.rim"]').click();
     await expect(preview).toHaveAttribute("data-preview-kind", "underbody-part");
     await expect(preview).toHaveAttribute("aria-label", /Modelo 3D interativo de Roda de aço/);
+    await expect(preview.locator("canvas")).toBeVisible();
+  });
+
+  test("reutiliza malhas detalhadas de iluminação, painel, HVAC e limpadores", async ({ page }) => {
+    await page.setViewportSize({ width: 1280, height: 900 });
+    await page.goto("/");
+
+    const preview = page.getByTestId("part-preview-3d");
+    await page
+      .locator('[data-testid="part-card"][data-part-id="part.lighting.headlights"]')
+      .click();
+    await expect(preview).toBeVisible({ timeout: 20_000 });
+    await expect(preview).toHaveAttribute("data-preview-kind", "underbody-part");
+    await expect(preview).toHaveAttribute(
+      "aria-label",
+      /Modelo 3D interativo de Faróis dianteiros/,
+    );
+    await expect(preview.locator("canvas")).toBeVisible();
+
+    await page
+      .locator('[data-testid="part-card"][data-part-id="part.instrumentation.cluster"]')
+      .click();
+    await expect(preview).toHaveAttribute("data-preview-kind", "underbody-part");
+    await expect(preview).toHaveAttribute(
+      "aria-label",
+      /Modelo 3D interativo de Painel de instrumentos/,
+    );
+
+    await page.locator('[data-testid="part-card"][data-part-id="part.wipers.wiper-motor"]').click();
+    await expect(preview).toHaveAttribute("data-preview-kind", "underbody-part");
+    await expect(preview).toHaveAttribute(
+      "aria-label",
+      /Modelo 3D interativo de Motor do limpador/,
+    );
+
+    await page
+      .locator('[data-testid="part-card"][data-part-id="part.ignition.alternator"]')
+      .click();
+    await expect(preview).toHaveAttribute("data-preview-kind", "underbody-part");
+    await expect(preview).toHaveAttribute("aria-label", /Modelo 3D interativo de Alternador/);
     await expect(preview.locator("canvas")).toBeVisible();
   });
 });

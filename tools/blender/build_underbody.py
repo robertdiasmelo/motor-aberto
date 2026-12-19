@@ -1367,13 +1367,20 @@ def build_cooling():
 
     # lavador (fica em system.cooling.rest; pertence ao catálogo de limpadores)
     box("arrefecimento-lavador-reservatorio", (-1.36, 0.82, 0.56), (0.13, 0.15, 0.11), M["label_white"], 0.025)
+    box("arrefecimento-lavador-cinta", (-1.36, 0.82, 0.56), (0.136, 0.012, 0.116), M["label_white"], 0.005)
+    for idx, dx in enumerate((-0.038, 0.0, 0.038)):
+        box(f"arrefecimento-lavador-nervura-{idx}", (-1.36 + dx, 0.82, 0.626), (0.012, 0.095, 0.004), M["label_white"], 0.002)
+    for idx, y in enumerate((0.862, 0.845, 0.828, 0.811)):
+        box(f"arrefecimento-lavador-marca-{idx}", (-1.315, y, 0.627), (0.022, 0.004, 0.002), M["steel_dark"], 0.0005)
     box("arrefecimento-lavador-tampa", (-1.36, 0.902, 0.56), (0.095, 0.022, 0.085), M["plastic_satin"], 0.009)
+    for idx, dx in enumerate((-0.03, 0.0, 0.03)):
+        box(f"arrefecimento-lavador-tampa-grip-{idx}", (-1.36 + dx, 0.918, 0.56), (0.008, 0.008, 0.064), M["plastic_satin"], 0.002)
     cyl("arrefecimento-lavador-bocal", (-1.36, 0.924, 0.56), 0.019, 0.024, M["plastic_satin"], "Y", 24, 0.004)
     box("arrefecimento-lavador-suporte", (-1.36, 0.742, 0.56), (0.15, 0.014, 0.065), M["steel_dark"], 0.004)
     for dx in (-0.055, 0.055):
         bolt("arrefecimento-lavador-parafuso", (-1.36 + dx, 0.742, 0.56), 0.0045, 0.02, M["zinc"], "Y")
     tube(
-        "arrefecimento-lavador-mangueira",
+        "lavador-mangueira",
         [(-1.36, 0.79, 0.61), (-1.25, 0.77, 0.63), (-1.12, 0.78, 0.58), (-1.0, 0.84, 0.5)],
         0.006,
         M["rubber"],
@@ -1472,6 +1479,7 @@ def build_ignition():
     box("ignicao-bateria-etiqueta", (-1.42, 0.712, -0.456), (0.11, 0.075, 0.004), M["label_white"], 0.002)
     for z, cable in ((-0.595, "cable_red"), (-0.485, "cable_black")):
         cyl("ignicao-bateria-terminal", (-1.42, 0.822, z), 0.013, 0.022, M["zinc"], "Y", 24, 0.003)
+        cyl("ignicao-bateria-terminal-porca", (-1.42, 0.837, z), 0.0065, 0.008, M["zinc"], "Y", 6, 0.001)
         cyl("ignicao-bateria-conector", (-1.42, 0.806, z), 0.017, 0.012, M["copper"], "Y", 24, 0.003)
         box("ignicao-bateria-abracadeira", (-1.42, 0.806, z + (0.02 if z < -0.54 else -0.02)), (0.036, 0.024, 0.045), M["steel_dark"], 0.004)
         tube(
@@ -1480,6 +1488,22 @@ def build_ignition():
             0.008,
             M[cable],
         )
+    for col, cx in enumerate((-1.49, -1.42, -1.35)):
+        for row, cz in enumerate((-0.565, -0.515)):
+            cyl(
+                f"ignicao-bateria-celula-{col}-{row}",
+                (cx, 0.812, cz),
+                0.011,
+                0.006,
+                M["plastic_satin"],
+                "Y",
+                18,
+                0.0015,
+            )
+    box("ignicao-bateria-cinta", (-1.42, 0.655, -0.54), (0.242, 0.016, 0.176), M["steel_dark"], 0.004)
+    for idx, (cable, dz) in enumerate((("cable_red", 0.012), ("cable_black", -0.012))):
+        box(f"ignicao-cabo-{cable}-olhal", (-1.112, 0.58, -0.33 + dz), (0.032, 0.024, 0.018), M["copper"], 0.004)
+        cyl(f"ignicao-cabo-{cable}-olhal-furo", (-1.095, 0.58, -0.33 + dz), 0.006, 0.02, M["steel_dark"], "X", 12, 0.001)
     box("ignicao-bateria-fixador", (-1.42, 0.82, -0.65), (0.21, 0.015, 0.025), M["steel"], 0.003)
     for z in (-0.645, -0.51):
         bolt("ignicao-bateria-fixador-parafuso", (-1.42, 0.83, z), 0.005, 0.02, M["zinc"], "Y")
@@ -1665,6 +1689,23 @@ def build_ignition():
     # ------------------------------------------------------------ caixa de fusíveis e terra (ficam em rest)
     box("ignicao-caixa-fusiveis", (-0.72, 0.79, -0.52), (0.13, 0.085, 0.11), M["plastic_satin"], 0.014)
     box("ignicao-caixa-fusiveis-tampa", (-0.72, 0.838, -0.52), (0.125, 0.012, 0.105), M["plastic"], 0.008)
+    for idx, z in enumerate((-0.56, -0.49)):
+        box(f"ignicao-caixa-fusiveis-nervura-{idx}", (-0.72, 0.846, z), (0.095, 0.004, 0.012), M["plastic_satin"], 0.001)
+    box("ignicao-caixa-fusiveis-etiqueta", (-0.70, 0.8465, -0.525), (0.062, 0.002, 0.018), M["label_white"], 0.0005)
+    for idx, x in enumerate((-0.79, -0.65)):
+        box(f"ignicao-caixa-fusiveis-trava-{idx}", (x, 0.815, -0.52), (0.014, 0.03, 0.045), M["plastic"], 0.004)
+    box("ignicao-caixa-fusiveis-conector", (-0.642, 0.785, -0.505), (0.022, 0.032, 0.045), M["plastic_satin"], 0.005)
+    for idx, dz in enumerate((-0.014, 0.0, 0.014)):
+        cyl(
+            f"ignicao-caixa-fusiveis-conector-pino-{idx}",
+            (-0.628, 0.785, -0.505 + dz),
+            0.0035,
+            0.02,
+            M["copper"],
+            "X",
+            10,
+            0.0008,
+        )
     for x in (-0.762, -0.678):
         for z in (-0.56, -0.48):
             bolt("ignicao-caixa-fusiveis-parafuso", (x, 0.846, z), 0.004, 0.014, M["zinc"], "Y")
@@ -1675,6 +1716,18 @@ def build_ignition():
         M["cable_black"],
     )
     box("ignicao-malha-terra", (-0.92, 0.72, -0.3), (0.014, 0.018, 0.19), M["steel_dark"], 0.002)
+    tube(
+        "ignicao-malha-terra-trancado",
+        [(-0.92, 0.72, -0.38), (-0.922, 0.728, -0.30), (-0.92, 0.72, -0.22)],
+        0.006,
+        M["copper"],
+    )
+    tube(
+        "ignicao-malha-terra-motor",
+        [(-0.80, 0.55, -0.25), (-0.85, 0.60, -0.27), (-0.92, 0.68, -0.29)],
+        0.006,
+        M["copper"],
+    )
     for z in (-0.39, -0.21):
         bolt("ignicao-malha-terra-parafuso", (-0.92, 0.72, z), 0.0045, 0.018, M["zinc"], "Z")
 
@@ -1761,6 +1814,7 @@ PART_PREFIXES: dict[str, list[tuple[str, tuple[str, ...]]]] = {
         ),
         ("part.cooling.coolant-reservoir", ("arrefecimento-reservatorio",)),
         ("part.cooling.thermostat", ("arrefecimento-termostato",)),
+        ("part.wipers.washer-reservoir", ("arrefecimento-lavador-",)),
     ],
     "lubrication": [
         (
@@ -1769,6 +1823,17 @@ PART_PREFIXES: dict[str, list[tuple[str, tuple[str, ...]]]] = {
         ),
     ],
     "ignition": [
+        ("part.electrical.battery", ("ignicao-bateria-",)),
+        ("part.electrical.fuse-box", ("ignicao-caixa-fusiveis",)),
+        (
+            "part.electrical.ground-cables",
+            (
+                "ignicao-cabo-cable_",
+                "ignicao-malha-terra",
+                "ignicao-cabo-alternador",
+                "ignicao-cabo-partida",
+            ),
+        ),
         ("part.ignition.control-unit", ("ignicao-central-",)),
         ("part.ignition.distributor", ("ignicao-distribuidor-",)),
         ("part.ignition.coil", ("ignicao-bobina",)),
