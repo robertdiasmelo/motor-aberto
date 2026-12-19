@@ -547,13 +547,14 @@ def build_fuel():
             bolt("tanque-cinta-parafuso", (x, 0.36, side * 0.465), 0.006, 0.018, M["zinc"], "Y")
     tube(
         "tanque-pescoco",
-        [(1.22, 0.30, -0.42), (1.32, 0.40, -0.58), (1.24, 0.56, -0.74), (1.08, 0.70, -0.79)],
+        [(1.22, 0.30, -0.42), (1.32, 0.40, -0.58), (1.24, 0.56, -0.68), (1.08, 0.70, -0.72)],
         0.024,
         M["rubber"],
     )
-    torus("tanque-pescoco-abracadeira", (1.265, 0.47, -0.67), 0.031, 0.006, M["steel"], "X", 24, 8)
-    cyl("tanque-bocal", (1.05, 0.72, -0.795), 0.045, 0.055, M["steel"], "X", 32, 0.004)
-    cyl("tanque-tampa", (1.02, 0.72, -0.795), 0.052, 0.02, M["plastic"], "X", 32, 0.003)
+    torus("tanque-pescoco-abracadeira", (1.265, 0.47, -0.64), 0.031, 0.006, M["steel"], "X", 24, 8)
+    # bocal e tampa ficam rentes à lataria (superfície em z ≈ -0,753)
+    cyl("tanque-bocal", (1.05, 0.72, -0.725), 0.040, 0.04, M["steel"], "Z", 32, 0.004)
+    cyl("tanque-tampa", (1.02, 0.72, -0.744), 0.044, 0.014, M["plastic"], "Z", 32, 0.003)
 
     # ------------------------------------------------------------ bomba de combustível (módulo no tanque)
     cyl("combustivel-bomba-corpo", (0.98, 0.265, 0.02), 0.052, 0.16, M["alu"], "Y", 36, 0.012)

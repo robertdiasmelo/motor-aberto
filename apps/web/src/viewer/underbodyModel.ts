@@ -2,6 +2,7 @@ import { Group, type Mesh, type MeshStandardMaterial, type Object3D } from "thre
 import { golDetailFinishFor, underbodyFinishFor } from "./carFinish.js";
 import type { Vec3 } from "./explode.js";
 import { GOL_UNDERBODY_MODEL_URL } from "./modelAssets.js";
+import { repairCatalogBodyCap, repairUnderbodyFuelFiller } from "./modelRepairs.js";
 import { applySurfaceDetail, scaleSurfaceProfile, surfaceProfileFor } from "./surfaceDetail.js";
 
 export const UNDERBODY_MODEL_URL = GOL_UNDERBODY_MODEL_URL;
@@ -198,6 +199,10 @@ export function prepareUnderbodyPartModel(
     }
   });
 
+  object.updateMatrixWorld(true);
+  repairUnderbodyFuelFiller(object);
+  repairCatalogBodyCap(object);
+
   const materialClones = new Map<MeshStandardMaterial, MeshStandardMaterial>();
   const materials: MeshStandardMaterial[] = [];
   object.traverse((child) => {
@@ -238,6 +243,8 @@ export function prepareUnderbodyModel(source: Object3D): Map<UnderbodySystemId, 
     }
 
     const object = node.clone(true);
+    object.updateMatrixWorld(true);
+    repairUnderbodyFuelFiller(object);
     const materialClones = new Map<MeshStandardMaterial, MeshStandardMaterial>();
     const materials: MeshStandardMaterial[] = [];
     const subParts: UnderbodySubPart[] = [];

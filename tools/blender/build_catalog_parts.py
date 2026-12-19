@@ -1039,9 +1039,9 @@ def build_body_shell():
     box("carroceria-grade", (-1.896, 0.57, 0.0), (0.014, 0.060, 0.44), M["plastic"], 0.004)
     for i in range(3):
         box(f"carroceria-grade-lamina-{i}", (-1.904, 0.55 + i * 0.020, 0.0), (0.010, 0.008, 0.42), M["plastic_gray"], 0.002)
-    # tampa de combustível
-    cyl("carroceria-tampa-combustivel", (1.50, 0.72, 0.792), 0.045, 0.010, M["paint_red"], "Z", 28, 0.003)
-    torus("carroceria-tampa-combustivel-aro", (1.50, 0.72, 0.792), 0.045, 0.004, M["steel_dark"], "Z", 28, 6)
+    # tampa de combustível rente à lateral (z = 0,78)
+    cyl("carroceria-tampa-combustivel", (1.50, 0.72, 0.776), 0.045, 0.010, M["paint_red"], "Z", 28, 0.003)
+    torus("carroceria-tampa-combustivel-aro", (1.50, 0.72, 0.776), 0.045, 0.004, M["steel_dark"], "Z", 28, 6)
 
 
 def build_bumpers():
