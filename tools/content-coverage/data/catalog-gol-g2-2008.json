@@ -1,0 +1,2005 @@
+{
+  "schemaVersion": 1,
+  "sourceId": "catalogo-pecas-gol-saveiro-2008",
+  "sourceTitle": "Catálogo de Peças e Acessórios Gol/Saveiro 1994–2002 — Edição 06/2008",
+  "localFile": "manual/catalogo_pecas_vw_gol_saveiro_1994_2002.pdf (ignorado pelo Git)",
+  "extraction": {
+    "date": "2026-12-18",
+    "tool": "pdftotext -layout + parser determinístico",
+    "note": "Snapshot de fatos (cabeçalhos, códigos de grupo e contagens) para planejamento; não contém desenhos nem pranchas. Contagens de entradas e de menções a \"505\" são aproximadas (variações de layout do PDF e aplicações por data/variante). O catálogo cobre todas as versões Gol/Saveiro 1994–2002; o alvo do laboratório é a 505 base (Gol 2 portas 1.6 AP-1600 CFI, 1995)."
+  },
+  "totals": {
+    "pdfPages": 2124,
+    "mappedPages": 2123,
+    "groups": 234,
+    "distinctSectionTitles": 210,
+    "parsedEntries": 4270,
+    "distinctParsedOemRefs": 3406,
+    "entriesMentioning505": 393,
+    "distinctOemRefsMentioning505": 382
+  },
+  "systemTotals": {
+    "insumos": {
+      "groups": 3,
+      "pages": 17,
+      "entries": 18,
+      "hits505": 0
+    },
+    "comfort": {
+      "groups": 13,
+      "pages": 112,
+      "entries": 177,
+      "hits505": 1
+    },
+    "hvac": {
+      "groups": 12,
+      "pages": 100,
+      "entries": 210,
+      "hits505": 0
+    },
+    "engine": {
+      "groups": 57,
+      "pages": 384,
+      "entries": 1000,
+      "hits505": 108
+    },
+    "lubrication": {
+      "groups": 2,
+      "pages": 35,
+      "entries": 82,
+      "hits505": 16
+    },
+    "cooling": {
+      "groups": 13,
+      "pages": 84,
+      "entries": 260,
+      "hits505": 17
+    },
+    "fuel-exhaust": {
+      "groups": 15,
+      "pages": 121,
+      "entries": 403,
+      "hits505": 52
+    },
+    "ignition": {
+      "groups": 11,
+      "pages": 80,
+      "entries": 195,
+      "hits505": 52
+    },
+    "transmission": {
+      "groups": 15,
+      "pages": 164,
+      "entries": 361,
+      "hits505": 33
+    },
+    "suspension": {
+      "groups": 9,
+      "pages": 79,
+      "entries": 176,
+      "hits505": 17
+    },
+    "wheels": {
+      "groups": 3,
+      "pages": 15,
+      "entries": 16,
+      "hits505": 0
+    },
+    "brakes": {
+      "groups": 10,
+      "pages": 99,
+      "entries": 206,
+      "hits505": 26
+    },
+    "body": {
+      "groups": 27,
+      "pages": 187,
+      "entries": 456,
+      "hits505": 2
+    },
+    "cabin": {
+      "groups": 22,
+      "pages": 344,
+      "entries": 243,
+      "hits505": 0
+    },
+    "electrical": {
+      "groups": 14,
+      "pages": 224,
+      "entries": 340,
+      "hits505": 56
+    },
+    "instrumentation": {
+      "groups": 2,
+      "pages": 31,
+      "entries": 36,
+      "hits505": 13
+    },
+    "lighting": {
+      "groups": 3,
+      "pages": 30,
+      "entries": 37,
+      "hits505": 0
+    },
+    "wipers": {
+      "groups": 3,
+      "pages": 17,
+      "entries": 54,
+      "hits505": 0
+    }
+  },
+  "groups": [
+    {
+      "code": "011-00",
+      "systemId": "insumos",
+      "header": "FERRAMENTAS, EXTINTOR DE",
+      "pages": 11,
+      "entries": 14,
+      "hits505": 0
+    },
+    {
+      "code": "035-10",
+      "systemId": "comfort",
+      "header": "RADIO,TOCA-FITAS, CD,",
+      "pages": 4,
+      "entries": 6,
+      "hits505": 0
+    },
+    {
+      "code": "035-20",
+      "systemId": "comfort",
+      "header": "AMPLIFICADOR DO RADIO E",
+      "pages": 2,
+      "entries": 3,
+      "hits505": 0
+    },
+    {
+      "code": "035-30",
+      "systemId": "comfort",
+      "header": "ALTO-FALANTES",
+      "pages": 6,
+      "entries": 6,
+      "hits505": 0
+    },
+    {
+      "code": "035-40",
+      "systemId": "comfort",
+      "header": "ANTENA",
+      "pages": 5,
+      "entries": 12,
+      "hits505": 1
+    },
+    {
+      "code": "097-10",
+      "systemId": "hvac",
+      "header": "AR CONDICIONADO",
+      "pages": 8,
+      "entries": 17,
+      "hits505": 0
+    },
+    {
+      "code": "097-30",
+      "systemId": "insumos",
+      "header": "JOGO P/ MONTAGEM POSTERIOR",
+      "pages": 3,
+      "entries": 2,
+      "hits505": 0
+    },
+    {
+      "code": "099-00",
+      "systemId": "insumos",
+      "header": "TINTAS, CONSERVANTES, FLUIDOS,",
+      "pages": 3,
+      "entries": 2,
+      "hits505": 0
+    },
+    {
+      "code": "100-05",
+      "systemId": "engine",
+      "header": "MOTOR - AT 8V",
+      "pages": 3,
+      "entries": 5,
+      "hits505": 0
+    },
+    {
+      "code": "100-07",
+      "systemId": "engine",
+      "header": "MOTOR - AT 16V",
+      "pages": 3,
+      "entries": 2,
+      "hits505": 0
+    },
+    {
+      "code": "100-10",
+      "systemId": "engine",
+      "header": "MOTOR - AP",
+      "pages": 13,
+      "entries": 3,
+      "hits505": 1
+    },
+    {
+      "code": "100-20",
+      "systemId": "engine",
+      "header": "MOTOR - DIESEL 1.6L",
+      "pages": 2,
+      "entries": 2,
+      "hits505": 0
+    },
+    {
+      "code": "100-21",
+      "systemId": "engine",
+      "header": "MOTOR - DIESEL 1.9L",
+      "pages": 2,
+      "entries": 2,
+      "hits505": 0
+    },
+    {
+      "code": "103-00",
+      "systemId": "engine",
+      "header": "BLOCO DOS CILINDROS E CARTER",
+      "pages": 4,
+      "entries": 26,
+      "hits505": 0
+    },
+    {
+      "code": "103-05",
+      "systemId": "engine",
+      "header": "BLOCO DOS CILINDROS E CARTER",
+      "pages": 9,
+      "entries": 16,
+      "hits505": 0
+    },
+    {
+      "code": "103-10",
+      "systemId": "engine",
+      "header": "BLOCO DOS CILINDROS E CARTER",
+      "pages": 15,
+      "entries": 17,
+      "hits505": 9
+    },
+    {
+      "code": "103-20",
+      "systemId": "engine",
+      "header": "BLOCO DOS CILINDROS E CARTER",
+      "pages": 5,
+      "entries": 16,
+      "hits505": 0
+    },
+    {
+      "code": "103-21",
+      "systemId": "engine",
+      "header": "BLOCO DOS CILINDROS E CARTER",
+      "pages": 6,
+      "entries": 22,
+      "hits505": 0
+    },
+    {
+      "code": "103-35",
+      "systemId": "engine",
+      "header": "CABECOTE - AE",
+      "pages": 3,
+      "entries": 26,
+      "hits505": 0
+    },
+    {
+      "code": "103-36",
+      "systemId": "engine",
+      "header": "CABECOTE - AT 8V",
+      "pages": 7,
+      "entries": 22,
+      "hits505": 0
+    },
+    {
+      "code": "103-40",
+      "systemId": "engine",
+      "header": "CABECOTE - AT 16V",
+      "pages": 5,
+      "entries": 13,
+      "hits505": 0
+    },
+    {
+      "code": "103-41",
+      "systemId": "engine",
+      "header": "CABECOTE - AT 16V 76 CV",
+      "pages": 4,
+      "entries": 14,
+      "hits505": 0
+    },
+    {
+      "code": "103-50",
+      "systemId": "engine",
+      "header": "CABECOTE - AP 8V",
+      "pages": 14,
+      "entries": 33,
+      "hits505": 26
+    },
+    {
+      "code": "103-55",
+      "systemId": "engine",
+      "header": "CABECOTE - AP 16V",
+      "pages": 4,
+      "entries": 19,
+      "hits505": 0
+    },
+    {
+      "code": "103-65",
+      "systemId": "engine",
+      "header": "CABECOTE - DIESEL 1.6L",
+      "pages": 5,
+      "entries": 17,
+      "hits505": 0
+    },
+    {
+      "code": "103-66",
+      "systemId": "engine",
+      "header": "CABECOTE - DIESEL 1.9L",
+      "pages": 4,
+      "entries": 17,
+      "hits505": 0
+    },
+    {
+      "code": "103-85",
+      "systemId": "engine",
+      "header": "SISTEMA DE EXAUSTAO DO CARTER",
+      "pages": 2,
+      "entries": 5,
+      "hits505": 0
+    },
+    {
+      "code": "103-90",
+      "systemId": "engine",
+      "header": "DEFLETOR DE OLEO - AT",
+      "pages": 4,
+      "entries": 10,
+      "hits505": 0
+    },
+    {
+      "code": "105-01",
+      "systemId": "engine",
+      "header": "ARVORE DE MANIVELAS, VOLANTE",
+      "pages": 4,
+      "entries": 18,
+      "hits505": 0
+    },
+    {
+      "code": "105-05",
+      "systemId": "engine",
+      "header": "ARVORE DE MANIVELAS, VOLANTE",
+      "pages": 9,
+      "entries": 14,
+      "hits505": 0
+    },
+    {
+      "code": "105-10",
+      "systemId": "engine",
+      "header": "ARVORE DE MANIVELAS, VOLANTE",
+      "pages": 14,
+      "entries": 15,
+      "hits505": 10
+    },
+    {
+      "code": "105-20",
+      "systemId": "engine",
+      "header": "ARVORE DE MANIVELAS, VOLANTE",
+      "pages": 7,
+      "entries": 15,
+      "hits505": 0
+    },
+    {
+      "code": "107-01",
+      "systemId": "engine",
+      "header": "CILINDROS, PISTOES, ANEIS E",
+      "pages": 2,
+      "entries": 4,
+      "hits505": 0
+    },
+    {
+      "code": "107-05",
+      "systemId": "engine",
+      "header": "PISTOES, ANEIS, PINOS E",
+      "pages": 10,
+      "entries": 1,
+      "hits505": 0
+    },
+    {
+      "code": "107-10",
+      "systemId": "engine",
+      "header": "PISTOES, ANEIS, PINOS E",
+      "pages": 12,
+      "entries": 3,
+      "hits505": 3
+    },
+    {
+      "code": "107-20",
+      "systemId": "engine",
+      "header": "PISTOES, ANEIS, PINOS E",
+      "pages": 26,
+      "entries": 127,
+      "hits505": 0
+    },
+    {
+      "code": "109-10",
+      "systemId": "engine",
+      "header": "ARVORE DE COMANDO DAS VALVULAS",
+      "pages": 31,
+      "entries": 55,
+      "hits505": 16
+    },
+    {
+      "code": "115-01",
+      "systemId": "lubrication",
+      "header": "BOMBA, FILTRO DE OLEO E VARETA",
+      "pages": 3,
+      "entries": 15,
+      "hits505": 0
+    },
+    {
+      "code": "115-05",
+      "systemId": "lubrication",
+      "header": "BOMBA DE OLEO, FILTRO DE OLEO",
+      "pages": 32,
+      "entries": 67,
+      "hits505": 16
+    },
+    {
+      "code": "121-01",
+      "systemId": "cooling",
+      "header": "BOMBA D'AGUA - AE",
+      "pages": 3,
+      "entries": 18,
+      "hits505": 0
+    },
+    {
+      "code": "121-05",
+      "systemId": "cooling",
+      "header": "BOMBA D'AGUA - AT",
+      "pages": 4,
+      "entries": 6,
+      "hits505": 0
+    },
+    {
+      "code": "121-10",
+      "systemId": "cooling",
+      "header": "BOMBA D'AGUA - AP",
+      "pages": 8,
+      "entries": 15,
+      "hits505": 8
+    },
+    {
+      "code": "121-20",
+      "systemId": "cooling",
+      "header": "BOMBA D'AGUA - DIESEL",
+      "pages": 6,
+      "entries": 14,
+      "hits505": 0
+    },
+    {
+      "code": "121-30",
+      "systemId": "cooling",
+      "header": "REGULADOR DO ARREFECIMENTO -",
+      "pages": 5,
+      "entries": 8,
+      "hits505": 0
+    },
+    {
+      "code": "121-35",
+      "systemId": "cooling",
+      "header": "SISTEMA DE ARREFECIMENTO - AE",
+      "pages": 4,
+      "entries": 23,
+      "hits505": 0
+    },
+    {
+      "code": "121-40",
+      "systemId": "cooling",
+      "header": "SISTEMA DE ARREFECIMENTO - AT",
+      "pages": 7,
+      "entries": 16,
+      "hits505": 0
+    },
+    {
+      "code": "121-43",
+      "systemId": "cooling",
+      "header": "SISTEMA DE ARREFECIMENTO - AT",
+      "pages": 5,
+      "entries": 25,
+      "hits505": 0
+    },
+    {
+      "code": "121-45",
+      "systemId": "cooling",
+      "header": "SISTEMA DE ARREFECIMENTO - AP",
+      "pages": 15,
+      "entries": 37,
+      "hits505": 9
+    },
+    {
+      "code": "121-60",
+      "systemId": "cooling",
+      "header": "SISTEMA DE ARREFECIMENTO -",
+      "pages": 5,
+      "entries": 21,
+      "hits505": 0
+    },
+    {
+      "code": "121-61",
+      "systemId": "cooling",
+      "header": "SISTEMA DE ARREFECIMENTO - >>05.99 GOL",
+      "pages": 8,
+      "entries": 31,
+      "hits505": 0
+    },
+    {
+      "code": "121-62",
+      "systemId": "cooling",
+      "header": "SISTEMA DE ARREFECIMENTO - 06.99>> GOL",
+      "pages": 10,
+      "entries": 39,
+      "hits505": 0
+    },
+    {
+      "code": "121-70",
+      "systemId": "hvac",
+      "header": "CONDUTORES DE AR DO SISTEMA DE",
+      "pages": 3,
+      "entries": 6,
+      "hits505": 0
+    },
+    {
+      "code": "121-75",
+      "systemId": "hvac",
+      "header": "CONDUTORES DE AR DO SISTEMA DE",
+      "pages": 16,
+      "entries": 14,
+      "hits505": 0
+    },
+    {
+      "code": "121-80",
+      "systemId": "hvac",
+      "header": "CONDUTORES DE AR DO SISTEMA DE",
+      "pages": 7,
+      "entries": 10,
+      "hits505": 0
+    },
+    {
+      "code": "121-90",
+      "systemId": "hvac",
+      "header": "CONDUTORES DE AR DO SISTEMA DE",
+      "pages": 5,
+      "entries": 10,
+      "hits505": 0
+    },
+    {
+      "code": "127-30",
+      "systemId": "fuel-exhaust",
+      "header": "FILTRO DE OLEO COMBUSTIVEL -",
+      "pages": 5,
+      "entries": 11,
+      "hits505": 0
+    },
+    {
+      "code": "129-22",
+      "systemId": "engine",
+      "header": "FILTRO DE AR - AE",
+      "pages": 7,
+      "entries": 26,
+      "hits505": 0
+    },
+    {
+      "code": "129-42",
+      "systemId": "engine",
+      "header": "COLETOR DE ADMISSAO E ESCAPE -",
+      "pages": 5,
+      "entries": 8,
+      "hits505": 0
+    },
+    {
+      "code": "129-45",
+      "systemId": "engine",
+      "header": "COLETOR DE ADMISSAO E ESCAPE -",
+      "pages": 6,
+      "entries": 13,
+      "hits505": 0
+    },
+    {
+      "code": "129-47",
+      "systemId": "engine",
+      "header": "COLETORES DE ADMISSAO E ESCAPE",
+      "pages": 4,
+      "entries": 12,
+      "hits505": 0
+    },
+    {
+      "code": "129-60",
+      "systemId": "engine",
+      "header": "TUBULACAO DE VACUO - DIESEL",
+      "pages": 3,
+      "entries": 8,
+      "hits505": 0
+    },
+    {
+      "code": "130-10",
+      "systemId": "engine",
+      "header": "BOMBA INJETORA - DIESEL 1.6L",
+      "pages": 5,
+      "entries": 20,
+      "hits505": 0
+    },
+    {
+      "code": "130-15",
+      "systemId": "engine",
+      "header": "BOMBA INJETORA - DIESEL 1.9L",
+      "pages": 7,
+      "entries": 30,
+      "hits505": 0
+    },
+    {
+      "code": "130-40",
+      "systemId": "fuel-exhaust",
+      "header": "INJETOR DE COMBUSTIVEL -",
+      "pages": 9,
+      "entries": 17,
+      "hits505": 0
+    },
+    {
+      "code": "133-00",
+      "systemId": "fuel-exhaust",
+      "header": "SISTEMA DE CONTROLE DE",
+      "pages": 3,
+      "entries": 16,
+      "hits505": 0
+    },
+    {
+      "code": "133-05",
+      "systemId": "fuel-exhaust",
+      "header": "SISTEMA DE CONTROLE DE",
+      "pages": 7,
+      "entries": 32,
+      "hits505": 0
+    },
+    {
+      "code": "133-10",
+      "systemId": "fuel-exhaust",
+      "header": "SISTEMA DE CONTROLE EMISSOES",
+      "pages": 7,
+      "entries": 28,
+      "hits505": 13
+    },
+    {
+      "code": "133-20",
+      "systemId": "engine",
+      "header": "FILTRO DE AR - AT 8V",
+      "pages": 3,
+      "entries": 6,
+      "hits505": 0
+    },
+    {
+      "code": "133-25",
+      "systemId": "engine",
+      "header": "FILTRO DE AR, CAPTADOR DE AR",
+      "pages": 4,
+      "entries": 11,
+      "hits505": 0
+    },
+    {
+      "code": "133-30",
+      "systemId": "engine",
+      "header": "FILTRO DE AR - AP CFI",
+      "pages": 3,
+      "entries": 13,
+      "hits505": 12
+    },
+    {
+      "code": "133-31",
+      "systemId": "engine",
+      "header": "FILTRO DE AR - AP EFI",
+      "pages": 7,
+      "entries": 19,
+      "hits505": 0
+    },
+    {
+      "code": "133-35",
+      "systemId": "engine",
+      "header": "FILTRO DE AR - DIESEL 1.9L",
+      "pages": 3,
+      "entries": 9,
+      "hits505": 0
+    },
+    {
+      "code": "133-38",
+      "systemId": "engine",
+      "header": "DUTOS DE LIGACAO DO FILTRO DE",
+      "pages": 3,
+      "entries": 12,
+      "hits505": 0
+    },
+    {
+      "code": "133-40",
+      "systemId": "engine",
+      "header": "COLETORES DE ADMISSAO E ESCAPE",
+      "pages": 4,
+      "entries": 15,
+      "hits505": 0
+    },
+    {
+      "code": "133-41",
+      "systemId": "engine",
+      "header": "COLETORES DE ADMISSAO E ESCAPE",
+      "pages": 7,
+      "entries": 22,
+      "hits505": 18
+    },
+    {
+      "code": "133-42",
+      "systemId": "engine",
+      "header": "COLETORES DE ADMISSAO E ESCAPE",
+      "pages": 9,
+      "entries": 28,
+      "hits505": 3
+    },
+    {
+      "code": "133-47",
+      "systemId": "engine",
+      "header": "COLETORES DE ADMISSAO E ESCAPE",
+      "pages": 6,
+      "entries": 26,
+      "hits505": 0
+    },
+    {
+      "code": "133-50",
+      "systemId": "ignition",
+      "header": "SISTEMA DE INJECAO ELETRONICA",
+      "pages": 3,
+      "entries": 16,
+      "hits505": 0
+    },
+    {
+      "code": "133-51",
+      "systemId": "ignition",
+      "header": "SISTEMA DE INJECAO ELETRONICA",
+      "pages": 4,
+      "entries": 10,
+      "hits505": 0
+    },
+    {
+      "code": "133-55",
+      "systemId": "ignition",
+      "header": "SISTEMA DE INJECAO ELETRONICA",
+      "pages": 2,
+      "entries": 6,
+      "hits505": 0
+    },
+    {
+      "code": "133-58",
+      "systemId": "ignition",
+      "header": "SISTEMA DE INJECAO ELETRONICA",
+      "pages": 2,
+      "entries": 7,
+      "hits505": 0
+    },
+    {
+      "code": "133-60",
+      "systemId": "ignition",
+      "header": "SISTEMA DE INJECAO ELETRONICA",
+      "pages": 4,
+      "entries": 19,
+      "hits505": 14
+    },
+    {
+      "code": "133-65",
+      "systemId": "ignition",
+      "header": "SISTEMA DE INJECAO ELETRONICA",
+      "pages": 9,
+      "entries": 28,
+      "hits505": 0
+    },
+    {
+      "code": "133-75",
+      "systemId": "engine",
+      "header": "CORPO BORBOLETA - AT",
+      "pages": 3,
+      "entries": 1,
+      "hits505": 0
+    },
+    {
+      "code": "133-80",
+      "systemId": "engine",
+      "header": "CORPO BORBOLETA - AP EFI",
+      "pages": 7,
+      "entries": 28,
+      "hits505": 0
+    },
+    {
+      "code": "133-90",
+      "systemId": "engine",
+      "header": "COBERTURA DO MOTOR - AT 16V",
+      "pages": 3,
+      "entries": 10,
+      "hits505": 0
+    },
+    {
+      "code": "133-95",
+      "systemId": "engine",
+      "header": "COBERTURA DO MOTOR - AP",
+      "pages": 2,
+      "entries": 4,
+      "hits505": 0
+    },
+    {
+      "code": "141-01",
+      "systemId": "transmission",
+      "header": "EMBREAGEM - AE",
+      "pages": 3,
+      "entries": 10,
+      "hits505": 0
+    },
+    {
+      "code": "141-05",
+      "systemId": "transmission",
+      "header": "EMBREAGEM - AT",
+      "pages": 6,
+      "entries": 13,
+      "hits505": 0
+    },
+    {
+      "code": "141-10",
+      "systemId": "transmission",
+      "header": "EMBREAGEM - AP",
+      "pages": 10,
+      "entries": 15,
+      "hits505": 7
+    },
+    {
+      "code": "141-20",
+      "systemId": "transmission",
+      "header": "EMBREAGEM - DIESEL",
+      "pages": 26,
+      "entries": 47,
+      "hits505": 0
+    },
+    {
+      "code": "145-40",
+      "systemId": "engine",
+      "header": "BOMBA DE VACUO - DIESEL",
+      "pages": 9,
+      "entries": 33,
+      "hits505": 0
+    },
+    {
+      "code": "199-01",
+      "systemId": "engine",
+      "header": "SUPORTES DO MOTOR, COXINS E",
+      "pages": 4,
+      "entries": 21,
+      "hits505": 0
+    },
+    {
+      "code": "199-05",
+      "systemId": "engine",
+      "header": "SUPORTE DO MOTOR, COXINS E",
+      "pages": 8,
+      "entries": 15,
+      "hits505": 0
+    },
+    {
+      "code": "199-10",
+      "systemId": "engine",
+      "header": "SUPORTES DO MOTOR, COXINS E",
+      "pages": 11,
+      "entries": 19,
+      "hits505": 9
+    },
+    {
+      "code": "199-15",
+      "systemId": "engine",
+      "header": "SUPORTES DO MOTOR, COXINS E",
+      "pages": 5,
+      "entries": 15,
+      "hits505": 0
+    },
+    {
+      "code": "199-20",
+      "systemId": "engine",
+      "header": "SUPORTES DO MOTOR, COXINS E",
+      "pages": 11,
+      "entries": 20,
+      "hits505": 0
+    },
+    {
+      "code": "201-00",
+      "systemId": "fuel-exhaust",
+      "header": "RESERVATORIO DE COMBUSTIVEL -",
+      "pages": 7,
+      "entries": 43,
+      "hits505": 16
+    },
+    {
+      "code": "201-01",
+      "systemId": "fuel-exhaust",
+      "header": "RESERVATORIO DE COMBUSTIVEL -",
+      "pages": 7,
+      "entries": 48,
+      "hits505": 0
+    },
+    {
+      "code": "201-02",
+      "systemId": "fuel-exhaust",
+      "header": "RESERVATORIO DE COMBUSTIVEL -",
+      "pages": 23,
+      "entries": 63,
+      "hits505": 0
+    },
+    {
+      "code": "201-30",
+      "systemId": "fuel-exhaust",
+      "header": "MANGUEIRAS DE ALIMENTACAO E",
+      "pages": 7,
+      "entries": 24,
+      "hits505": 5
+    },
+    {
+      "code": "201-40",
+      "systemId": "fuel-exhaust",
+      "header": "TUBULACAO DE COMBUSTIVEL",
+      "pages": 4,
+      "entries": 6,
+      "hits505": 2
+    },
+    {
+      "code": "201-70",
+      "systemId": "fuel-exhaust",
+      "header": "SISTEMA DE PARTIDA A FRIO -",
+      "pages": 3,
+      "entries": 16,
+      "hits505": 0
+    },
+    {
+      "code": "201-75",
+      "systemId": "fuel-exhaust",
+      "header": "SISTEMA DE PARTIDA A FRIO -",
+      "pages": 6,
+      "entries": 22,
+      "hits505": 0
+    },
+    {
+      "code": "253-50",
+      "systemId": "fuel-exhaust",
+      "header": "SISTEMA DE ESCAPAMENTO - (CFI",
+      "pages": 3,
+      "entries": 16,
+      "hits505": 0
+    },
+    {
+      "code": "253-51",
+      "systemId": "fuel-exhaust",
+      "header": "SISTEMA DE ESCAPAMENTO - (EFI",
+      "pages": 10,
+      "entries": 23,
+      "hits505": 0
+    },
+    {
+      "code": "253-60",
+      "systemId": "fuel-exhaust",
+      "header": "SISTEMA DE ESCAPAMENTO - (1.6",
+      "pages": 20,
+      "entries": 38,
+      "hits505": 16
+    },
+    {
+      "code": "300-10",
+      "systemId": "transmission",
+      "header": "CAIXA DE MUDANCAS E CARCACA",
+      "pages": 14,
+      "entries": 25,
+      "hits505": 4
+    },
+    {
+      "code": "300-20",
+      "systemId": "transmission",
+      "header": "CAIXA DE MUDANCAS E CARCACA",
+      "pages": 4,
+      "entries": 18,
+      "hits505": 0
+    },
+    {
+      "code": "311-30",
+      "systemId": "transmission",
+      "header": "ENGRENAGENS E EIXOS",
+      "pages": 18,
+      "entries": 43,
+      "hits505": 6
+    },
+    {
+      "code": "311-40",
+      "systemId": "transmission",
+      "header": "ENGRENAGENS E EIXOS (2.0 16",
+      "pages": 11,
+      "entries": 37,
+      "hits505": 0
+    },
+    {
+      "code": "311-85",
+      "systemId": "transmission",
+      "header": "MECANISMO DE MUDANCAS DE",
+      "pages": 8,
+      "entries": 30,
+      "hits505": 0
+    },
+    {
+      "code": "399-20",
+      "systemId": "transmission",
+      "header": "SUPORTES DA CAIXA DE MUDANCAS,",
+      "pages": 10,
+      "entries": 15,
+      "hits505": 3
+    },
+    {
+      "code": "407-10",
+      "systemId": "suspension",
+      "header": "BRACO TRANSVERSAL, ARTICULADOR",
+      "pages": 4,
+      "entries": 7,
+      "hits505": 0
+    },
+    {
+      "code": "407-20",
+      "systemId": "transmission",
+      "header": "SEMI-ARVORE COM ARTICULACAO",
+      "pages": 9,
+      "entries": 19,
+      "hits505": 7
+    },
+    {
+      "code": "407-25",
+      "systemId": "transmission",
+      "header": "SEMI-ARVORE COM ARTICULACAO",
+      "pages": 15,
+      "entries": 12,
+      "hits505": 1
+    },
+    {
+      "code": "409-20",
+      "systemId": "transmission",
+      "header": "DIFERENCIAL",
+      "pages": 11,
+      "entries": 16,
+      "hits505": 4
+    },
+    {
+      "code": "409-30",
+      "systemId": "transmission",
+      "header": "DIFERENCIAL - (2.0 16 VALVULAS",
+      "pages": 4,
+      "entries": 13,
+      "hits505": 0
+    },
+    {
+      "code": "411-20",
+      "systemId": "suspension",
+      "header": "SUSPENSAO DIANTEIRA",
+      "pages": 14,
+      "entries": 18,
+      "hits505": 5
+    },
+    {
+      "code": "419-20",
+      "systemId": "suspension",
+      "header": "VOLANTE E COLUNA DE DIRECAO",
+      "pages": 11,
+      "entries": 26,
+      "hits505": 0
+    },
+    {
+      "code": "419-40",
+      "systemId": "suspension",
+      "header": "CAIXA DE DIRECAO - (MECANICA)",
+      "pages": 7,
+      "entries": 23,
+      "hits505": 0
+    },
+    {
+      "code": "419-60",
+      "systemId": "suspension",
+      "header": "BARRAS DE LIGACAO DA DIRECAO -",
+      "pages": 5,
+      "entries": 7,
+      "hits505": 0
+    },
+    {
+      "code": "422-40",
+      "systemId": "suspension",
+      "header": "CAIXA DE DIRECAO -",
+      "pages": 3,
+      "entries": 5,
+      "hits505": 0
+    },
+    {
+      "code": "422-60",
+      "systemId": "suspension",
+      "header": "BARRAS DE LIGACAO DA DIRECAO -",
+      "pages": 22,
+      "entries": 59,
+      "hits505": 9
+    },
+    {
+      "code": "500-10",
+      "systemId": "suspension",
+      "header": "EIXO TRASEIRO, PONTA DE EIXO E",
+      "pages": 7,
+      "entries": 16,
+      "hits505": 1
+    },
+    {
+      "code": "511-10",
+      "systemId": "suspension",
+      "header": "SUSPENSAO TRASEIRA",
+      "pages": 6,
+      "entries": 15,
+      "hits505": 2
+    },
+    {
+      "code": "601-10",
+      "systemId": "wheels",
+      "header": "RODAS DE ACO E CALOTAS",
+      "pages": 6,
+      "entries": 5,
+      "hits505": 0
+    },
+    {
+      "code": "601-50",
+      "systemId": "wheels",
+      "header": "RODAS DE LIGA LEVE E CALOTAS",
+      "pages": 7,
+      "entries": 6,
+      "hits505": 0
+    },
+    {
+      "code": "601-80",
+      "systemId": "wheels",
+      "header": "FIXACAO DA RODA SOBRESSALENTE",
+      "pages": 2,
+      "entries": 5,
+      "hits505": 0
+    },
+    {
+      "code": "609-20",
+      "systemId": "brakes",
+      "header": "FREIO TRASEIRO",
+      "pages": 18,
+      "entries": 29,
+      "hits505": 8
+    },
+    {
+      "code": "611-10",
+      "systemId": "brakes",
+      "header": "CILINDRO DO FREIO DAS RODAS",
+      "pages": 3,
+      "entries": 4,
+      "hits505": 1
+    },
+    {
+      "code": "611-20",
+      "systemId": "brakes",
+      "header": "CILINDRO MESTRE E SERVO-FREIO",
+      "pages": 11,
+      "entries": 17,
+      "hits505": 5
+    },
+    {
+      "code": "611-30",
+      "systemId": "brakes",
+      "header": "TUBULACAO DE FREIO",
+      "pages": 9,
+      "entries": 36,
+      "hits505": 2
+    },
+    {
+      "code": "611-40",
+      "systemId": "brakes",
+      "header": "TUBULACAO DE FREIO - (ABS)",
+      "pages": 5,
+      "entries": 16,
+      "hits505": 0
+    },
+    {
+      "code": "615-10",
+      "systemId": "brakes",
+      "header": "FREIO DIANTEIRO - (MOTOR 1.0 /",
+      "pages": 13,
+      "entries": 14,
+      "hits505": 9
+    },
+    {
+      "code": "615-20",
+      "systemId": "brakes",
+      "header": "FREIO DIANTEIRO",
+      "pages": 15,
+      "entries": 18,
+      "hits505": 0
+    },
+    {
+      "code": "711-20",
+      "systemId": "transmission",
+      "header": "MECANISMO DE MUDANCAS DE",
+      "pages": 15,
+      "entries": 48,
+      "hits505": 1
+    },
+    {
+      "code": "711-50",
+      "systemId": "brakes",
+      "header": "ALAVANCA E CABO DO FREIO DE",
+      "pages": 7,
+      "entries": 20,
+      "hits505": 0
+    },
+    {
+      "code": "721-20",
+      "systemId": "brakes",
+      "header": "PEDAIS DE COMANDO E CABO DA",
+      "pages": 13,
+      "entries": 34,
+      "hits505": 1
+    },
+    {
+      "code": "721-60",
+      "systemId": "engine",
+      "header": "PEDAL E CABO DO ACELERADOR",
+      "pages": 6,
+      "entries": 17,
+      "hits505": 1
+    },
+    {
+      "code": "800-10",
+      "systemId": "body",
+      "header": "CARROCARIA",
+      "pages": 3,
+      "entries": 3,
+      "hits505": 0
+    },
+    {
+      "code": "803-10",
+      "systemId": "body",
+      "header": "ASSOALHO DIANTEIRO",
+      "pages": 6,
+      "entries": 18,
+      "hits505": 0
+    },
+    {
+      "code": "803-30",
+      "systemId": "body",
+      "header": "LONGARINA E CAIXA DE RODA",
+      "pages": 6,
+      "entries": 16,
+      "hits505": 0
+    },
+    {
+      "code": "803-50",
+      "systemId": "body",
+      "header": "ASSOALHO TRASEIRO, LONGARINA E",
+      "pages": 9,
+      "entries": 24,
+      "hits505": 1
+    },
+    {
+      "code": "803-55",
+      "systemId": "body",
+      "header": "ASSOALHO TRASEIRO, LONGARINA E",
+      "pages": 5,
+      "entries": 10,
+      "hits505": 0
+    },
+    {
+      "code": "805-00",
+      "systemId": "body",
+      "header": "CARROCARIA - PARTE DIANTEIRA",
+      "pages": 9,
+      "entries": 25,
+      "hits505": 0
+    },
+    {
+      "code": "805-30",
+      "systemId": "body",
+      "header": "PAINEL TRANSVERSAL TRASEIRO -",
+      "pages": 2,
+      "entries": 3,
+      "hits505": 0
+    },
+    {
+      "code": "807-00",
+      "systemId": "body",
+      "header": "PARA-CHOQUES - (GERACAO II)",
+      "pages": 8,
+      "entries": 21,
+      "hits505": 0
+    },
+    {
+      "code": "807-10",
+      "systemId": "body",
+      "header": "PARA-CHOQUE DIANTEIRO -",
+      "pages": 5,
+      "entries": 13,
+      "hits505": 0
+    },
+    {
+      "code": "807-50",
+      "systemId": "body",
+      "header": "PARA-CHOQUE TRASEIRO - GOL -",
+      "pages": 4,
+      "entries": 13,
+      "hits505": 0
+    },
+    {
+      "code": "807-60",
+      "systemId": "body",
+      "header": "PARA-CHOQUE TRASEIRO - SAVEIRO",
+      "pages": 4,
+      "entries": 9,
+      "hits505": 0
+    },
+    {
+      "code": "809-00",
+      "systemId": "body",
+      "header": "PAINEIS LATERAIS - (GOL)",
+      "pages": 9,
+      "entries": 20,
+      "hits505": 0
+    },
+    {
+      "code": "809-30",
+      "systemId": "body",
+      "header": "PAINEIS LATERAIS - (SAVEIRO)",
+      "pages": 4,
+      "entries": 9,
+      "hits505": 0
+    },
+    {
+      "code": "813-00",
+      "systemId": "body",
+      "header": "CARROCARIA - PARTE TRASEIRA",
+      "pages": 3,
+      "entries": 4,
+      "hits505": 0
+    },
+    {
+      "code": "817-10",
+      "systemId": "body",
+      "header": "TETO E TRAVESSAS",
+      "pages": 3,
+      "entries": 4,
+      "hits505": 0
+    },
+    {
+      "code": "819-00",
+      "systemId": "hvac",
+      "header": "SISTEMA DE VENTILACAO -",
+      "pages": 8,
+      "entries": 24,
+      "hits505": 0
+    },
+    {
+      "code": "819-05",
+      "systemId": "hvac",
+      "header": "SISTEMA DE VENTILACAO -",
+      "pages": 3,
+      "entries": 11,
+      "hits505": 0
+    },
+    {
+      "code": "819-20",
+      "systemId": "hvac",
+      "header": "CAIXA DE VENTILACAO - (GERACAO",
+      "pages": 13,
+      "entries": 28,
+      "hits505": 0
+    },
+    {
+      "code": "819-25",
+      "systemId": "hvac",
+      "header": "CAIXA DE VENTILACAO - FORCADA",
+      "pages": 3,
+      "entries": 10,
+      "hits505": 0
+    },
+    {
+      "code": "819-40",
+      "systemId": "hvac",
+      "header": "SISTEMA DE CONTROLE DA",
+      "pages": 9,
+      "entries": 20,
+      "hits505": 0
+    },
+    {
+      "code": "820-00",
+      "systemId": "hvac",
+      "header": "EVAPORADOR DO AR CONDICIONADO",
+      "pages": 10,
+      "entries": 29,
+      "hits505": 0
+    },
+    {
+      "code": "820-50",
+      "systemId": "hvac",
+      "header": "COMPRESSOR, CONDENSADOR,",
+      "pages": 15,
+      "entries": 31,
+      "hits505": 0
+    },
+    {
+      "code": "821-10",
+      "systemId": "body",
+      "header": "PARA-LAMAS",
+      "pages": 3,
+      "entries": 7,
+      "hits505": 0
+    },
+    {
+      "code": "823-10",
+      "systemId": "body",
+      "header": "TAMPA DIANTEIRA",
+      "pages": 6,
+      "entries": 17,
+      "hits505": 0
+    },
+    {
+      "code": "827-10",
+      "systemId": "body",
+      "header": "TAMPA DO PORTA-MALAS - (GOL)",
+      "pages": 13,
+      "entries": 31,
+      "hits505": 0
+    },
+    {
+      "code": "827-20",
+      "systemId": "body",
+      "header": "TAMPA TRASEIRA - (SAVEIRO)",
+      "pages": 5,
+      "entries": 20,
+      "hits505": 0
+    },
+    {
+      "code": "829-10",
+      "systemId": "body",
+      "header": "PROTETOR DA CACAMBA E ARCO",
+      "pages": 17,
+      "entries": 26,
+      "hits505": 0
+    },
+    {
+      "code": "837-00",
+      "systemId": "comfort",
+      "header": "MACANETAS E FECHADURAS DAS ATE 30/04/99",
+      "pages": 17,
+      "entries": 24,
+      "hits505": 0
+    },
+    {
+      "code": "837-05",
+      "systemId": "comfort",
+      "header": "MACANETAS E FECHADURAS DAS A PARTIR",
+      "pages": 21,
+      "entries": 21,
+      "hits505": 0
+    },
+    {
+      "code": "837-60",
+      "systemId": "comfort",
+      "header": "MECANISMO DOS VIDROS,TRILHOS E",
+      "pages": 11,
+      "entries": 33,
+      "hits505": 0
+    },
+    {
+      "code": "839-00",
+      "systemId": "comfort",
+      "header": "MACANETAS E FECHADURAS DAS",
+      "pages": 6,
+      "entries": 19,
+      "hits505": 0
+    },
+    {
+      "code": "839-60",
+      "systemId": "comfort",
+      "header": "MECANISMO DOS VIDROS,TRILHOS E",
+      "pages": 5,
+      "entries": 17,
+      "hits505": 0
+    },
+    {
+      "code": "845-00",
+      "systemId": "body",
+      "header": "VIDROS E GUARNICOES",
+      "pages": 14,
+      "entries": 22,
+      "hits505": 0
+    },
+    {
+      "code": "845-10",
+      "systemId": "body",
+      "header": "VIDRO TRASEIRO E GUARNICAO -",
+      "pages": 2,
+      "entries": 6,
+      "hits505": 0
+    },
+    {
+      "code": "847-10",
+      "systemId": "body",
+      "header": "JANELA LATERAL BASCULANTE",
+      "pages": 4,
+      "entries": 13,
+      "hits505": 0
+    },
+    {
+      "code": "853-00",
+      "systemId": "body",
+      "header": "GRADE DO RADIADOR, FRISOS,",
+      "pages": 30,
+      "entries": 57,
+      "hits505": 0
+    },
+    {
+      "code": "853-30",
+      "systemId": "body",
+      "header": "LETREIROS DA TAMPA TRASEIRA E",
+      "pages": 7,
+      "entries": 34,
+      "hits505": 1
+    },
+    {
+      "code": "853-40",
+      "systemId": "body",
+      "header": "LETREIROS DA TAMPA TRASEIRA -",
+      "pages": 3,
+      "entries": 17,
+      "hits505": 0
+    },
+    {
+      "code": "857-00",
+      "systemId": "cabin",
+      "header": "PAINEL DE INSTRUMENTOS -",
+      "pages": 17,
+      "entries": 27,
+      "hits505": 0
+    },
+    {
+      "code": "857-10",
+      "systemId": "cabin",
+      "header": "PAINEL DE INSTRUMENTOS -",
+      "pages": 19,
+      "entries": 14,
+      "hits505": 0
+    },
+    {
+      "code": "857-40",
+      "systemId": "comfort",
+      "header": "ESPELHOS RETROVISORES EXTERNOS",
+      "pages": 8,
+      "entries": 13,
+      "hits505": 0
+    },
+    {
+      "code": "857-45",
+      "systemId": "comfort",
+      "header": "ESPELHOS RETROVISORES EXTERNOS",
+      "pages": 17,
+      "entries": 7,
+      "hits505": 0
+    },
+    {
+      "code": "857-50",
+      "systemId": "cabin",
+      "header": "PARA-SOL, ESPELHO RETROVISOR,",
+      "pages": 12,
+      "entries": 0,
+      "hits505": 0
+    },
+    {
+      "code": "857-60",
+      "systemId": "cabin",
+      "header": "CINTOS DE SEGURANCA",
+      "pages": 28,
+      "entries": 15,
+      "hits505": 0
+    },
+    {
+      "code": "857-70",
+      "systemId": "cabin",
+      "header": "CINTO DE SEGURANCA TRASEIRO",
+      "pages": 13,
+      "entries": 8,
+      "hits505": 0
+    },
+    {
+      "code": "863-00",
+      "systemId": "cabin",
+      "header": "TAPETES E ISOLADORES ACUSTICOS",
+      "pages": 15,
+      "entries": 7,
+      "hits505": 0
+    },
+    {
+      "code": "863-20",
+      "systemId": "cabin",
+      "header": "ANTI-RUIDOS E ENCHIMENTOS",
+      "pages": 11,
+      "entries": 33,
+      "hits505": 0
+    },
+    {
+      "code": "863-30",
+      "systemId": "cabin",
+      "header": "ANTI-RUIDOS E ISOLADORES",
+      "pages": 5,
+      "entries": 6,
+      "hits505": 0
+    },
+    {
+      "code": "863-40",
+      "systemId": "cabin",
+      "header": "ANTI-RUIDOS E ENCHIMENTOS DA",
+      "pages": 2,
+      "entries": 6,
+      "hits505": 0
+    },
+    {
+      "code": "863-50",
+      "systemId": "cabin",
+      "header": "CONSOLE",
+      "pages": 7,
+      "entries": 6,
+      "hits505": 0
+    },
+    {
+      "code": "864-70",
+      "systemId": "body",
+      "header": "CAPOTA MARITIMA",
+      "pages": 3,
+      "entries": 14,
+      "hits505": 0
+    },
+    {
+      "code": "867-00",
+      "systemId": "cabin",
+      "header": "REVESTIMENTOS INTERNOS - (GOL-",
+      "pages": 43,
+      "entries": 15,
+      "hits505": 0
+    },
+    {
+      "code": "867-40",
+      "systemId": "cabin",
+      "header": "REVESTIMENTOS INTERNOS - (GOL",
+      "pages": 49,
+      "entries": 10,
+      "hits505": 0
+    },
+    {
+      "code": "867-50",
+      "systemId": "cabin",
+      "header": "REVESTIMENTOS INTERNOS -",
+      "pages": 19,
+      "entries": 10,
+      "hits505": 0
+    },
+    {
+      "code": "880-10",
+      "systemId": "cabin",
+      "header": "SISTEMA DE AIR-BAG",
+      "pages": 3,
+      "entries": 5,
+      "hits505": 0
+    },
+    {
+      "code": "881-00",
+      "systemId": "cabin",
+      "header": "ASSENTO DO BANCO DIANTEIRO",
+      "pages": 13,
+      "entries": 12,
+      "hits505": 0
+    },
+    {
+      "code": "881-10",
+      "systemId": "cabin",
+      "header": "ASSENTO DO BANCO DIANTEIRO -",
+      "pages": 8,
+      "entries": 4,
+      "hits505": 0
+    },
+    {
+      "code": "881-50",
+      "systemId": "cabin",
+      "header": "ENCOSTO DO BANCO DIANTEIRO",
+      "pages": 26,
+      "entries": 12,
+      "hits505": 0
+    },
+    {
+      "code": "881-60",
+      "systemId": "cabin",
+      "header": "ASSENTO DO BANCO DIANTEIRO",
+      "pages": 5,
+      "entries": 10,
+      "hits505": 0
+    },
+    {
+      "code": "881-70",
+      "systemId": "cabin",
+      "header": "ENCOSTO DO BANCO DIANTEIRO",
+      "pages": 6,
+      "entries": 7,
+      "hits505": 0
+    },
+    {
+      "code": "885-20",
+      "systemId": "cabin",
+      "header": "BANCO TRASEIRO",
+      "pages": 22,
+      "entries": 14,
+      "hits505": 0
+    },
+    {
+      "code": "885-40",
+      "systemId": "cabin",
+      "header": "BANCO TRASEIRO BI-PARTIDO",
+      "pages": 18,
+      "entries": 19,
+      "hits505": 0
+    },
+    {
+      "code": "903-00",
+      "systemId": "electrical",
+      "header": "ALTERNADOR, CORREIA E FIXACAO BOSCH",
+      "pages": 5,
+      "entries": 37,
+      "hits505": 0
+    },
+    {
+      "code": "903-05",
+      "systemId": "electrical",
+      "header": "COMPONENTES DO ALTERNADOR LUCAS INDIEL",
+      "pages": 2,
+      "entries": 16,
+      "hits505": 16
+    },
+    {
+      "code": "903-10",
+      "systemId": "electrical",
+      "header": "ALTERNADOR, CORREIA E FIXACAO BOSCH",
+      "pages": 17,
+      "entries": 45,
+      "hits505": 17
+    },
+    {
+      "code": "903-15",
+      "systemId": "electrical",
+      "header": "ALTERNADOR, CORREIA E FIXACAO BOSCH",
+      "pages": 29,
+      "entries": 45,
+      "hits505": 3
+    },
+    {
+      "code": "903-20",
+      "systemId": "electrical",
+      "header": "ALTERNADOR PRESTOLITE",
+      "pages": 6,
+      "entries": 14,
+      "hits505": 1
+    },
+    {
+      "code": "905-10",
+      "systemId": "ignition",
+      "header": "SISTEMA DE IGNICAO",
+      "pages": 19,
+      "entries": 32,
+      "hits505": 11
+    },
+    {
+      "code": "905-40",
+      "systemId": "ignition",
+      "header": "DISTRIBUIDOR - MOTOR AT",
+      "pages": 3,
+      "entries": 9,
+      "hits505": 0
+    },
+    {
+      "code": "905-50",
+      "systemId": "ignition",
+      "header": "DISTRIBUIDOR - MOTOR AE / AP",
+      "pages": 7,
+      "entries": 20,
+      "hits505": 12
+    },
+    {
+      "code": "906-10",
+      "systemId": "ignition",
+      "header": "UNIDADES DE CONTROLE DO",
+      "pages": 22,
+      "entries": 42,
+      "hits505": 11
+    },
+    {
+      "code": "911-20",
+      "systemId": "electrical",
+      "header": "MOTOR DE PARTIDA - MOTOR AT",
+      "pages": 7,
+      "entries": 21,
+      "hits505": 0
+    },
+    {
+      "code": "911-30",
+      "systemId": "electrical",
+      "header": "MOTOR DE PARTIDA - MOTOR AE /",
+      "pages": 20,
+      "entries": 36,
+      "hits505": 13
+    },
+    {
+      "code": "911-40",
+      "systemId": "electrical",
+      "header": "MOTOR DE PARTIDA - MOTOR AP",
+      "pages": 4,
+      "entries": 20,
+      "hits505": 0
+    },
+    {
+      "code": "915-00",
+      "systemId": "electrical",
+      "header": "BATERIA E FIXACOES",
+      "pages": 3,
+      "entries": 4,
+      "hits505": 0
+    },
+    {
+      "code": "919-00",
+      "systemId": "instrumentation",
+      "header": "INSTRUMENTOS COMBINADOS E DE",
+      "pages": 27,
+      "entries": 27,
+      "hits505": 9
+    },
+    {
+      "code": "927-00",
+      "systemId": "brakes",
+      "header": "SISTEMA DE FREIO \"ABS\"",
+      "pages": 5,
+      "entries": 18,
+      "hits505": 0
+    },
+    {
+      "code": "937-00",
+      "systemId": "electrical",
+      "header": "CENTRAL ELETRICA E RELES",
+      "pages": 9,
+      "entries": 20,
+      "hits505": 1
+    },
+    {
+      "code": "937-30",
+      "systemId": "ignition",
+      "header": "RELES DO SISTEMA DE INJECAO",
+      "pages": 5,
+      "entries": 6,
+      "hits505": 4
+    },
+    {
+      "code": "941-00",
+      "systemId": "lighting",
+      "header": "FAROIS DIANTEIROS - (GERACAO",
+      "pages": 8,
+      "entries": 7,
+      "hits505": 0
+    },
+    {
+      "code": "941-10",
+      "systemId": "lighting",
+      "header": "FAROIS DIANTEIROS - (GERACAO",
+      "pages": 17,
+      "entries": 21,
+      "hits505": 0
+    },
+    {
+      "code": "947-00",
+      "systemId": "lighting",
+      "header": "ILUMINACAO INTERNA",
+      "pages": 5,
+      "entries": 9,
+      "hits505": 0
+    },
+    {
+      "code": "951-00",
+      "systemId": "electrical",
+      "header": "BUZINA",
+      "pages": 10,
+      "entries": 11,
+      "hits505": 0
+    },
+    {
+      "code": "953-70",
+      "systemId": "comfort",
+      "header": "SISTEMA DE ALARME",
+      "pages": 6,
+      "entries": 11,
+      "hits505": 0
+    },
+    {
+      "code": "955-00",
+      "systemId": "wipers",
+      "header": "LIMPADOR DO PARA-BRISA",
+      "pages": 7,
+      "entries": 16,
+      "hits505": 0
+    },
+    {
+      "code": "955-10",
+      "systemId": "wipers",
+      "header": "LAVADOR DO PARA-BRISA",
+      "pages": 5,
+      "entries": 18,
+      "hits505": 0
+    },
+    {
+      "code": "955-20",
+      "systemId": "wipers",
+      "header": "LIMPADOR E LAVADOR DO VIDRO",
+      "pages": 5,
+      "entries": 20,
+      "hits505": 0
+    },
+    {
+      "code": "957-00",
+      "systemId": "instrumentation",
+      "header": "CABO DO VELOCIMETRO E SENSOR",
+      "pages": 4,
+      "entries": 9,
+      "hits505": 4
+    },
+    {
+      "code": "959-00",
+      "systemId": "comfort",
+      "header": "ACIONADORES DO TRAVAMENTO",
+      "pages": 4,
+      "entries": 5,
+      "hits505": 0
+    },
+    {
+      "code": "959-50",
+      "systemId": "cooling",
+      "header": "VENTILADOR DO RADIADOR D'AGUA",
+      "pages": 4,
+      "entries": 7,
+      "hits505": 0
+    },
+    {
+      "code": "959-70",
+      "systemId": "cabin",
+      "header": "UNIDADE DE COMANDO DO AIR-BAG,",
+      "pages": 3,
+      "entries": 3,
+      "hits505": 0
+    },
+    {
+      "code": "971-00",
+      "systemId": "electrical",
+      "header": "CHICOTES E CABOS",
+      "pages": 82,
+      "entries": 15,
+      "hits505": 3
+    },
+    {
+      "code": "971-70",
+      "systemId": "electrical",
+      "header": "FIXACAO DOS CHICOTES",
+      "pages": 13,
+      "entries": 53,
+      "hits505": 2
+    },
+    {
+      "code": "979-00",
+      "systemId": "electrical",
+      "header": "COMPONENTES PARA REPARO DE",
+      "pages": 17,
+      "entries": 3,
+      "hits505": 0
+    }
+  ]
+}

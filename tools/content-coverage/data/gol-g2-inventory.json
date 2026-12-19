@@ -1,0 +1,1662 @@
+{
+  "schemaVersion": 1,
+  "vehicleId": "gol-1995-cli-16",
+  "dataAsOf": "2026-12-18",
+  "levels": {
+    "1": "Núcleo de serviço — peças que o dono vê, toca, inspeciona ou troca, além de kits de fixação/vedação essenciais.",
+    "2": "Funcionamento interno — subconjuntos que explicam o sistema e apoiam procedimentos/diagnósticos, sem virar card solto para iniciante.",
+    "3": "Catálogo completo G2 — todos os SKUs, fixadores, acabamentos e variantes; entra sob demanda de busca/oficina, nunca como catálogo plano."
+  },
+  "principles": [
+    "Micro-peças (parafusos, arruelas, anéis, presilhas, abraçadeiras) entram como kits vinculados à peça-mãe, com quantidade, medida, posição, torque e OEM quando houver fonte — não como fichas soltas.",
+    "Nenhum dado é inventado: sem fonte ou conferência na unidade, o campo fica marcado como pendente.",
+    "Toda peça nova só entra completa: ficha amigável, analogia, ocorrência, relações, ilustração SVG, prévia 3D detalhada, fontes e testes.",
+    "Opções que a 505 base pode não ter (A/C, direção hidráulica, vidros/travas elétricas, limpador traseiro, alarme) ficam condicionadas a confirmação na unidade."
+  ],
+  "batches": [
+    {
+      "id": "lote-0",
+      "order": 0,
+      "title": "Piloto — Arrefecimento completo",
+      "systems": ["cooling"],
+      "objective": "Fechar o primeiro sistema 100% Nível 1 e validar a fundação de detalhe progressivo (fatos técnicos, kits de fixação/vedação, oficina e prática).",
+      "exitCriteria": [
+        "Todas as lacunas Nível 1 do sistema com ficha ou kit completo.",
+        "Dados de fluido, capacidade, torques e OEMs com fonte; pendências explícitas.",
+        "Uma ficha reformulada com camadas Entender / No carro / Oficina e micro-peças.",
+        "Procedimentos e diagnósticos revisados; testes, axe, snapshots e budgets verdes."
+      ]
+    },
+    {
+      "id": "lote-1",
+      "order": 1,
+      "title": "Motor AP-1600 e lubrificação — dados de oficina",
+      "systems": ["engine", "lubrication"],
+      "objective": "Completar o motor que já é o sistema mais maduro em 3D: lacunas de serviço (filtro de ar, retentores, anéis, fixação) e dados estruturados de oficina.",
+      "exitCriteria": [
+        "Lacunas Nível 1 cobertas; tabela de torques/folgas/variantes ligada a cada peça.",
+        "Kits de fixação do cabeçote, coletores, cárter, coxins e tampa estruturados.",
+        "Procedimento de filtro de ar e diagnóstico ampliado."
+      ]
+    },
+    {
+      "id": "lote-2",
+      "order": 2,
+      "title": "Ignição/injeção CFI e alimentação/escape",
+      "systems": ["ignition", "fuel-exhaust"],
+      "objective": "Cobrir o coração do CFI/TBI e o escape: itens de falha e desgaste com rastreabilidade de OEM e diagnóstico.",
+      "exitCriteria": [
+        "Módulo TFI, tampa/rotor, injetor monoponto, atuadores e kit de vedação do CFI cobertos.",
+        "Silencioso, tubos, coxins, juntas e vedações de escape cobertos.",
+        "Procedimentos de teste de ignição/escape e diagnóstico de falha de marcha lenta atualizados."
+      ]
+    },
+    {
+      "id": "lote-3",
+      "order": 3,
+      "title": "Freios e suspensão/direção — segurança",
+      "systems": ["brakes", "suspension"],
+      "objective": "Fechar os itens de segurança e desgaste mais cobrados: pinças, mangueiras, freio de mão, pivôs, buchas, coxins, molas e direção.",
+      "exitCriteria": [
+        "Todos os itens Nível 1 de freios e suspensão com ficha/kit e avisos de segurança.",
+        "Procedimentos de troca de pastilhas, sangria e inspeção de folgas com torques documentados.",
+        "Opção de direção hidráulica tratada como condicional à unidade."
+      ]
+    },
+    {
+      "id": "lote-4",
+      "order": 4,
+      "title": "Transmissão/embreagem e rodas",
+      "systems": ["transmission", "wheels"],
+      "objective": "Completar embreagem, coifas/retentores do câmbio, fixação da caixa, rolamentos de roda, calotas e estepe.",
+      "exitCriteria": [
+        "Rolamento de desacoplamento, cabo de embreagem, coifas e retentores com ficha/kit.",
+        "Rolamentos/cubos de roda e fixação do estepe cobertos; divergência de embreagem 190/210 mm registrada.",
+        "Procedimento de inspeção de coifas/cabo e diagnóstico de ruído/vibração ampliados."
+      ]
+    },
+    {
+      "id": "lote-5",
+      "order": 5,
+      "title": "Elétrica, iluminação e instrumentação",
+      "systems": ["electrical", "lighting", "instrumentation"],
+      "objective": "Detalhar carga/partida, correia Poly-V, fusíveis/relés, lâmpadas, interruptores, boia e painel sem criar um card por lâmpada ou fusível.",
+      "exitCriteria": [
+        "Correia Poly-V, solenoide, terminais, escovas e buzina cobertos.",
+        "Tabela de lâmpadas/fusíveis e kits de painel estruturados; boia e sensores ligados ao painel.",
+        "Procedimentos de teste de carga/partida e iluminação com valores de referência."
+      ]
+    },
+    {
+      "id": "lote-6",
+      "order": 6,
+      "title": "HVAC, limpadores e conforto",
+      "systems": ["hvac", "wipers", "comfort"],
+      "objective": "Cobrir resistência do ventilador, válvula do aquecedor, dutos, braços/bicos do limpador, antena, maçanetas, canaletas e retrovisores.",
+      "exitCriteria": [
+        "Lacunas Nível 1 de HVAC, limpadores e conforto cobertas ou condicionadas à unidade.",
+        "Opções (A/C, vidros/travas elétricas, limpador traseiro) tratadas como condicionais.",
+        "Procedimentos de resistência do ventilador e regulagem de vidro manual."
+      ]
+    },
+    {
+      "id": "lote-7",
+      "order": 7,
+      "title": "Carroceria e cabine/acabamento",
+      "systems": ["body", "cabin"],
+      "objective": "Finalizar o mapa visual e de acabamento: capô, grade/frisos, para-lamas, vedações, vidros, para-sóis, forro, tapetes, forros de porta e console.",
+      "exitCriteria": [
+        "Lacunas Nível 1 de carroceria e cabine cobertas; estrutura fica em Nível 2.",
+        "Kits de vedação, vidros e fixação de acabamento estruturados.",
+        "Diagnóstico de água/ferrugem e ruídos de acabamento ampliado."
+      ]
+    }
+  ],
+  "systems": {
+    "engine": {
+      "goal": "Motor AP-1600 completo em serviço e dados de oficina: ar, vedações, retentores, fixação e internos essenciais.",
+      "microFocus": "Kits de fixação do cabeçote, coletores, cárter, coxins e tampa de válvulas; parafusos de uso único e sequências de aperto.",
+      "gaps": [
+        {
+          "name": "Filtro de ar (elemento)",
+          "level": 1,
+          "form": "ficha",
+          "priority": "P0",
+          "groups": ["133-30", "133-25"],
+          "note": "Elemento redondo do CFI/TBI; troca simples e hoje sem ficha própria."
+        },
+        {
+          "name": "Retentores dianteiro e traseiro do virabrequim",
+          "level": 1,
+          "form": "ficha",
+          "priority": "P1",
+          "groups": ["105-10", "103-50"],
+          "note": "Vazamentos de óleo; conferir diâmetro e aplicação por ano/etiqueta."
+        },
+        {
+          "name": "Retentores de haste de válvula (vedadores)",
+          "level": 1,
+          "form": "ficha",
+          "priority": "P1",
+          "groups": ["109-10"],
+          "note": "Consumo de óleo e fumaça; serviço exige cabeçote removido."
+        },
+        {
+          "name": "Anéis de pistão e pinos",
+          "level": 1,
+          "form": "ficha",
+          "priority": "P1",
+          "groups": ["107-10", "107-20"],
+          "note": "Item de desgaste interno; manter avisos de retífica e medição."
+        },
+        {
+          "name": "Polia do virabrequim e parafuso central",
+          "level": 1,
+          "form": "ficha",
+          "priority": "P1",
+          "groups": ["105-10"],
+          "note": "Parafuso de uso único; registrar torque do manual da unidade e divergência AP1800 × Haynes."
+        },
+        {
+          "name": "Juntas dos coletores de admissão e escape",
+          "level": 1,
+          "form": "kit",
+          "priority": "P1",
+          "groups": ["133-41", "133-42", "129-47"],
+          "note": "Juntas, prisioneiros, porcas e molas; complementa as fichas dos coletores."
+        },
+        {
+          "name": "Fixação do motor: coxins, batentes e parafusos",
+          "level": 1,
+          "form": "kit",
+          "priority": "P1",
+          "groups": ["199-10"],
+          "note": "Coxim LE/LD (377 199 381 E / 382 E), coxim dianteiro, batente e fixações; amplia a ficha do coxim."
+        },
+        {
+          "name": "Tampa de óleo, respiro e vedações da tampa de válvulas",
+          "level": 1,
+          "form": "kit",
+          "priority": "P1",
+          "groups": ["103-50"],
+          "note": "Tampão de enchimento, respiro e vedações; complementa a tampa de válvulas."
+        },
+        {
+          "name": "Jogo de juntas do motor (parcial/superior)",
+          "level": 1,
+          "form": "kit",
+          "priority": "P2",
+          "groups": ["103-50", "121-10", "133-41"],
+          "note": "Visão de conjunto para orçamento; cada junta continua detalhada na peça-mãe."
+        },
+        {
+          "name": "Bronzinas de mancal e de biela",
+          "level": 2,
+          "form": "ficha",
+          "priority": "P2",
+          "groups": ["105-01", "105-10", "105-20"],
+          "note": "Interno de retífica; aprofundar em modo oficina com folgas e medidas."
+        }
+      ],
+      "dataGaps": [
+        "Tabela estruturada de torques, folgas e sequências (cabeçote 40 Nm + 60 Nm + 180°, tampa 10 Nm, cárter 20 Nm, bujão 30 Nm, velas 25 Nm, coxins e parafusos de uso único) com fonte por linha.",
+        "Variantes da 505: base × +MMX/+658 e mudanças por data (juntas, parafusos, coletores) ligadas aos números OEM.",
+        "OEMs faltantes (filtro de ar, retentores, anéis, polia) extraídos dos catálogos e validados pela etiqueta/VIN antes de compra.",
+        "Capacidades e fluidos (óleo 3,0/3,5 L, especificação API) como ficha de insumo do sistema, sem virar peça."
+      ],
+      "practice": {
+        "procedures": [
+          "Trocar o filtro de ar",
+          "Trocar retentor dianteiro/traseiro do virabrequim (Nível 2, avisos e ferramentas)",
+          "Inspecionar vazamentos e fixações do motor"
+        ],
+        "diagnostics": [
+          "Ampliar 'Fumaça no escape ou consumo de óleo' com teste de retentores/vedadores",
+          "Novo: vazamento de óleo pelo motor (frente/traseira)"
+        ]
+      }
+    },
+    "cooling": {
+      "goal": "Sistema de arrefecimento 100% Nível 1: todos os itens de inspeção, troca e vedação com dados de manual e prática.",
+      "microFocus": "Abraçadeiras, anéis, tampa do radiador, buchas de suporte, palhetas/tampa/mancal da bomba e conector do eletroventilador.",
+      "gaps": [
+        {
+          "name": "Tampa do radiador",
+          "level": 1,
+          "form": "ficha",
+          "priority": "P0",
+          "groups": ["121-45"],
+          "note": "Vedação do sistema e ponto de inspeção de pressão; confirmar pressão/tipo na unidade."
+        },
+        {
+          "name": "Interruptor térmico da ventoinha (cebolinha)",
+          "level": 1,
+          "form": "ficha",
+          "priority": "P0",
+          "groups": ["121-45", "121-61"],
+          "note": "Aciona o eletroventilador; testar com termômetro/multímetro e confirmar rosca/temperatura."
+        },
+        {
+          "name": "Sensor de temperatura do líquido de arrefecimento",
+          "level": 1,
+          "form": "ficha",
+          "priority": "P0",
+          "groups": ["121-30", "103-50", "133-60"],
+          "note": "Leitura no painel e sinal para a central CFI; separar do interruptor térmico da ventoinha."
+        },
+        {
+          "name": "Abraçadeiras e anéis de vedação das mangueiras",
+          "level": 1,
+          "form": "kit",
+          "priority": "P0",
+          "groups": ["121-45", "121-10"],
+          "note": "Abraçadeiras de pressão e anéis; parte do kit de vedação, não vira card por abraçadeira."
+        },
+        {
+          "name": "Componentes internos e vedação da bomba d'água",
+          "level": 1,
+          "form": "kit",
+          "priority": "P1",
+          "groups": ["121-10"],
+          "note": "Rotor/palhetas (056 121 021), tampa, mancal, anel e parafusos; complementa a ficha da bomba."
+        },
+        {
+          "name": "Polia/cubo da bomba d'água e fixação",
+          "level": 1,
+          "form": "kit",
+          "priority": "P1",
+          "groups": ["121-10"],
+          "note": "Cubo, polia e parafusos (20 Nm no manual AP); a correia Poly-V fica na ficha de elétrica."
+        },
+        {
+          "name": "Buchas, coxins e fixação do radiador",
+          "level": 1,
+          "form": "kit",
+          "priority": "P1",
+          "groups": ["121-45"],
+          "note": "Buchas inferiores/superiores e suportes; evitam trinca por vibração."
+        },
+        {
+          "name": "Vedação e fixação do reservatório de expansão",
+          "level": 1,
+          "form": "kit",
+          "priority": "P1",
+          "groups": ["121-45"],
+          "note": "Tampa, anel de vedação, suporte e marcas de nível; complementa a ficha do reservatório."
+        },
+        {
+          "name": "Resistência e conector do eletroventilador",
+          "level": 1,
+          "form": "kit",
+          "priority": "P1",
+          "groups": ["959-50"],
+          "note": "Resistência (se equipada) e conector; conferir se a unidade usa resistor ou apenas relé."
+        },
+        {
+          "name": "Defletores e condutores de ar do radiador",
+          "level": 1,
+          "form": "kit",
+          "priority": "P2",
+          "groups": ["121-45"],
+          "note": "Canalização de ar e defletores; confirmar presença na versão 2 portas."
+        },
+        {
+          "name": "Válvula reguladora do circuito de arrefecimento",
+          "level": 2,
+          "form": "ficha",
+          "priority": "P2",
+          "groups": ["121-30"],
+          "note": "Existe em variantes; conferir se a 505 base usa e qual função."
+        }
+      ],
+      "dataGaps": [
+        "Capacidade ~6,0 L com aquecedor, mistura 40% aditivo VW N-052.774-A060 (ou G11) + 60% água e termostato 85–89 °C como ficha de insumo/medida do sistema.",
+        "Torque da bomba d'água (20 Nm), parafusos da polia/cubo, pressão da tampa e temperatura de acionamento da ventoinha, com fonte e pendência explícita.",
+        "OEMs de radiador, mangueiras, reservatório, ventoinha, interruptor térmico, sensor e abraçadeiras (catálogo 2008/1832, aplicação 505 base).",
+        "Confirmar na unidade: presença de A/C ou direção hidráulica (muda tampa/bomba e correia) e resistor do eletroventilador."
+      ],
+      "practice": {
+        "procedures": [
+          "Trocar o fluido de arrefecimento e fazer a sangria",
+          "Trocar termostato e vedação",
+          "Testar eletroventilador, interruptor térmico e sensor de temperatura"
+        ],
+        "diagnostics": [
+          "Ampliar 'Motor superaquece' com interruptor térmico, resistência e tampa do radiador",
+          "Novo: ventoinha não liga ou liga sempre",
+          "Novo: consumo de água ou bolhas no reservatório"
+        ]
+      }
+    },
+    "lubrication": {
+      "goal": "Lubrificação completa com vedação do cárter, filtro/bomba e interruptor bem documentados, sem criar ficha para cada parafuso solto.",
+      "microFocus": "Anel do bujão, parafusos/sequência do cárter, suporte/vedação do filtro, tubo da vareta e conexão do interruptor de pressão.",
+      "gaps": [
+        {
+          "name": "Tubo da vareta de óleo",
+          "level": 1,
+          "form": "ficha",
+          "priority": "P1",
+          "groups": ["115-01"],
+          "note": "Guia da vareta no bloco; anel/vedação e fixação."
+        },
+        {
+          "name": "Anel de vedação do bujão do cárter",
+          "level": 1,
+          "form": "kit",
+          "priority": "P0",
+          "groups": ["103-10"],
+          "note": "Anel N 013 849 2 (A14×20) deve ser trocado junto com o bujão; fica como kit da ficha do bujão."
+        },
+        {
+          "name": "Parafusos, juntas e fixação do cárter",
+          "level": 1,
+          "form": "kit",
+          "priority": "P1",
+          "groups": ["103-10"],
+          "note": "Parafusos M6 em cruz (20 Nm) e junta seca; já descrito no procedimento, falta tabela estruturada."
+        },
+        {
+          "name": "Suporte, anel e vedação do filtro de óleo",
+          "level": 1,
+          "form": "kit",
+          "priority": "P1",
+          "groups": ["115-05"],
+          "note": "Suporte, anel de vedação e fixação; conferir vazamento na base do filtro."
+        },
+        {
+          "name": "Conector e terminal do interruptor de pressão de óleo",
+          "level": 1,
+          "form": "kit",
+          "priority": "P1",
+          "groups": ["115-05"],
+          "note": "Terminal, capa e aperto; hoje a ficha cobre a peça, mas não a ligação elétrica."
+        },
+        {
+          "name": "Válvula de alívio/pistão da bomba de óleo",
+          "level": 2,
+          "form": "ficha",
+          "priority": "P2",
+          "groups": ["115-05"],
+          "note": "Componente interno da bomba; Nível 2/oficina."
+        },
+        {
+          "name": "Rotor, engrenagens e tampa da bomba de óleo",
+          "level": 2,
+          "form": "kit",
+          "priority": "P2",
+          "groups": ["115-01", "115-05"],
+          "note": "Internos da bomba; usar folgas do manual AP."
+        }
+      ],
+      "dataGaps": [
+        "Especificação estruturada do óleo (3,0 L sem filtro / 3,5 L com filtro; 15W-40 ou 20W-50; API SL ou superior) como ficha de insumo do sistema.",
+        "Torque do interruptor de pressão, anel do bujão (N 013 849 2) e parafusos do cárter (20 Nm) com fonte; pressão mínima de óleo 2,0 bar a 2000 rpm/80 °C.",
+        "OEMs do tubo da vareta, suporte do filtro, interruptor de pressão e retentores relacionados ao virabrequim (ligação com motor)."
+      ],
+      "practice": {
+        "procedures": [
+          "Trocar o óleo e o filtro de óleo (ampliar dados estruturados)",
+          "Trocar o interruptor de pressão de óleo",
+          "Remover e reinstalar o cárter com torques e sequência"
+        ],
+        "diagnostics": [
+          "Ampliar 'Luz de pressão de óleo acesa' com teste de interruptor e bomba",
+          "Ampliar 'Vazamento de óleo' com bujão, cárter, filtro e retentores"
+        ]
+      }
+    },
+    "ignition": {
+      "goal": "Ignição e injeção monoponto CFI com todos os itens de falha/desgaste rastreáveis e diagnóstico guiado.",
+      "microFocus": "Anéis/vedações do injetor e corpo de borboleta, conectores da central, suportes de cabos de vela e relés de injeção.",
+      "gaps": [
+        {
+          "name": "Módulo de ignição TFI/Dignition",
+          "level": 1,
+          "form": "ficha",
+          "priority": "P0",
+          "groups": ["905-10"],
+          "note": "OEM 377 907 401 (cancelado no catálogo 2008); confirmar módulo montado no distribuidor."
+        },
+        {
+          "name": "Tampa do distribuidor",
+          "level": 1,
+          "form": "ficha",
+          "priority": "P0",
+          "groups": ["905-50"],
+          "note": "OEM 026 905 207 2 / 027 905 207 A; comum trincar e oxidar."
+        },
+        {
+          "name": "Rotor do distribuidor",
+          "level": 1,
+          "form": "ficha",
+          "priority": "P0",
+          "groups": ["905-50"],
+          "note": "OEM 026 905 225 1/2; inspecionar carbono e contatos."
+        },
+        {
+          "name": "Unidade injetora monoponto (injetor CFI)",
+          "level": 1,
+          "form": "ficha",
+          "priority": "P0",
+          "groups": ["133-60"],
+          "note": "Injetor único no corpo de borboleta; serviço de limpeza/troca com vedação nova."
+        },
+        {
+          "name": "Anéis, juntas e fixação do injetor e corpo de borboleta",
+          "level": 1,
+          "form": "kit",
+          "priority": "P0",
+          "groups": ["133-60"],
+          "note": "O-rings, juntas universais e parafusos do CFI; conferir números do grupo."
+        },
+        {
+          "name": "Sensor de posição da borboleta (TPS)",
+          "level": 1,
+          "form": "ficha",
+          "priority": "P1",
+          "groups": ["133-60"],
+          "note": "Confirmar arquitetura exata do CFI desta central; medir resistência/tensão."
+        },
+        {
+          "name": "Atuador de marcha lenta (IAC)",
+          "level": 1,
+          "form": "ficha",
+          "priority": "P1",
+          "groups": ["133-60"],
+          "note": "Controle de marcha lenta no CFI; confirmar presença/tipo na unidade."
+        },
+        {
+          "name": "Relé da bomba de combustível e relés do sistema de injeção",
+          "level": 1,
+          "form": "ficha",
+          "priority": "P1",
+          "groups": ["937-30"],
+          "note": "Catálogo 2008 lista relé da bomba 377 906 383; separar do relé EEC-IV já existente."
+        },
+        {
+          "name": "Conectores, suportes e fixação da central EEC-IV",
+          "level": 1,
+          "form": "kit",
+          "priority": "P1",
+          "groups": ["906-10"],
+          "note": "Conectores, suportes e parafusos; complementa a ficha da central."
+        },
+        {
+          "name": "Suportes e organizadores dos cabos de vela / filtro supressor",
+          "level": 1,
+          "form": "kit",
+          "priority": "P1",
+          "groups": ["905-10"],
+          "note": "Presilhas, suportes e filtro supressor (547 035 271); evita encostos e falhas."
+        },
+        {
+          "name": "Sensor de rotação/pick-up do distribuidor",
+          "level": 2,
+          "form": "ficha",
+          "priority": "P2",
+          "groups": ["905-50", "133-60"],
+          "note": "Confirmar se é conjunto com módulo/distribuidor antes de cadastrar."
+        },
+        {
+          "name": "Central EEC-IV: conectores e chicote de interface",
+          "level": 2,
+          "form": "kit",
+          "priority": "P2",
+          "groups": ["906-10"],
+          "note": "Pinagem por conector para modo oficina; não abrir em cards soltos."
+        }
+      ],
+      "dataGaps": [
+        "Procedimento de teste de ignição (centelha, bobina, módulo TFI, distribuidor, MAP, lambda) com valores de tensão/resistência e fonte.",
+        "Pinagem/conectores da central EEC-IV e do módulo TFI; códigos de falha disponíveis para a unidade.",
+        "OEMs por ano/etiqueta de tampa, rotor, módulo, injetor, TPS/IAC, relé da bomba e conectores."
+      ],
+      "practice": {
+        "procedures": [
+          "Trocar tampa, rotor e módulo TFI do distribuidor",
+          "Testar centelha, bobina e módulo de ignição",
+          "Limpar/trocar injetor monoponto com vedação nova"
+        ],
+        "diagnostics": [
+          "Ampliar 'Marcha lenta irregular ou consumo alto' com injetor, TPS/IAC e lambda",
+          "Ampliar 'Motor não pega' com teste de centelha e módulo TFI"
+        ]
+      }
+    },
+    "fuel-exhaust": {
+      "goal": "Alimentação e escape completos no que o dono cheira, ouve e troca: tanque, linhas, vapores, silencioso, tubos, juntas e coxins.",
+      "microFocus": "Cintas do tanque, mangueiras/respiros, coador da bomba, abraçadeiras/juntas/coxins do escape e defletores térmicos.",
+      "gaps": [
+        {
+          "name": "Silencioso traseiro",
+          "level": 1,
+          "form": "ficha",
+          "priority": "P0",
+          "groups": ["253-60"],
+          "note": "OEM 377 253 609 C no catálogo 2008; conferir ano/versão e fixações."
+        },
+        {
+          "name": "Tubo dianteiro e tubo intermediário/ressonador",
+          "level": 1,
+          "form": "ficha",
+          "priority": "P1",
+          "groups": ["253-60"],
+          "note": "Tubos do escape e ressonador; OEMs do grupo 253-60 para 505."
+        },
+        {
+          "name": "Juntas, abraçadeiras e anéis do escape",
+          "level": 1,
+          "form": "kit",
+          "priority": "P0",
+          "groups": ["253-60"],
+          "note": "Vedações, abraçadeiras 55,5 mm, anéis de retenção e parafusos M8×48."
+        },
+        {
+          "name": "Coxins, batentes e suportes do escape",
+          "level": 1,
+          "form": "kit",
+          "priority": "P0",
+          "groups": ["253-60"],
+          "note": "Coxins e suportes de borracha; vibração e trinca de tubos."
+        },
+        {
+          "name": "Defletores térmicos do assoalho e escape",
+          "level": 1,
+          "form": "kit",
+          "priority": "P1",
+          "groups": ["253-60"],
+          "note": "Defletores dianteiro/traseiro e fixações; protegem o assoalho do calor."
+        },
+        {
+          "name": "Válvula solenoide de purga do canister",
+          "level": 1,
+          "form": "ficha",
+          "priority": "P1",
+          "groups": ["133-10"],
+          "note": "Controle de emissões evaporativas; confirmar presença/tipo na 505 base."
+        },
+        {
+          "name": "Mangueiras, respiros e clipes do tanque",
+          "level": 1,
+          "form": "kit",
+          "priority": "P1",
+          "groups": ["201-30", "201-40"],
+          "note": "Alimentação/retorno/respiro; rachaduras causam cheiro de combustível."
+        },
+        {
+          "name": "Bocal de enchimento, cintas e suportes do tanque",
+          "level": 1,
+          "form": "kit",
+          "priority": "P2",
+          "groups": ["201-00", "201-01"],
+          "note": "Cintas, batentes, tubo de enchimento e vedações; conferir com a carroceria."
+        },
+        {
+          "name": "Coador/pré-filtro e anel da bomba de combustível",
+          "level": 1,
+          "form": "kit",
+          "priority": "P1",
+          "groups": ["201-00"],
+          "note": "Tela/coador, anel de vedação e cesto; troca junto com a bomba."
+        },
+        {
+          "name": "Regulador de pressão de combustível",
+          "level": 2,
+          "form": "ficha",
+          "priority": "P2",
+          "groups": ["133-60"],
+          "note": "Verificar se é separado no CFI da unidade antes de criar ficha."
+        }
+      ],
+      "dataGaps": [
+        "OEMs de tanque, linhas, silencioso, tubos e coxins por variante/ano; pressão da bomba e resistência da boia.",
+        "Confirmar na unidade a presença física de catalisador e sonda lambda; registrar se foram removidos/adaptados.",
+        "Diagrama de fluxo do combustível e rota de mangueiras/respiros; torques de cintas e abraçadeiras."
+      ],
+      "practice": {
+        "procedures": [
+          "Trocar filtro de combustível com alívio de pressão",
+          "Inspecionar/reparar coxins e juntas do escape",
+          "Trocar bomba/coador de combustível (Nível 2)"
+        ],
+        "diagnostics": [
+          "Ampliar 'Cheiro de combustível ou vazamento' com canister/purga e respiros",
+          "Novo: ruído ou vazamento no escape"
+        ]
+      }
+    },
+    "transmission": {
+      "goal": "Embreagem e câmbio cobertos no que dá para inspecionar, regular e trocar sem abrir a caixa; internos ficam em Nível 2.",
+      "microFocus": "Garfo/buchas de embreagem, coifas e abraçadeiras das homocinéticas, retentores do câmbio/diferencial e fixação da caixa.",
+      "gaps": [
+        {
+          "name": "Rolamento de desacoplamento da embreagem",
+          "level": 1,
+          "form": "ficha",
+          "priority": "P0",
+          "groups": ["141-10"],
+          "note": "OEM 012 141 165 E (505); ruído ao pisar o pedal."
+        },
+        {
+          "name": "Cabo de acionamento da embreagem",
+          "level": 1,
+          "form": "ficha",
+          "priority": "P0",
+          "groups": ["721-20"],
+          "note": "Confirmar se a unidade usa cabo (não hidráulica); folga, regulagem e fixação."
+        },
+        {
+          "name": "Garfo, alavanca e buchas de desengate",
+          "level": 1,
+          "form": "kit",
+          "priority": "P1",
+          "groups": ["141-10"],
+          "note": "Eixo de desengate 013 141 701, buchas e alavanca; conferir desgaste."
+        },
+        {
+          "name": "Coxins e suportes da caixa de câmbio",
+          "level": 1,
+          "form": "kit",
+          "priority": "P1",
+          "groups": ["399-20"],
+          "note": "Coxins, batentes e suportes; vibração/alavanca de marchas."
+        },
+        {
+          "name": "Coifas, abraçadeiras e graxa das juntas homocinéticas",
+          "level": 1,
+          "form": "kit",
+          "priority": "P0",
+          "groups": ["407-25"],
+          "note": "Coifa 337 498 203/kit de montagem; rasgou, perde graxa e quebra a junta."
+        },
+        {
+          "name": "Retentores e vedações do câmbio e diferencial",
+          "level": 1,
+          "form": "kit",
+          "priority": "P1",
+          "groups": ["300-10", "409-20"],
+          "note": "Retentores de semi-eixo, tampa e bujões; conferir vazamentos."
+        },
+        {
+          "name": "Alavanca, buchas e coifa do comando de marchas",
+          "level": 1,
+          "form": "kit",
+          "priority": "P1",
+          "groups": ["711-20"],
+          "note": "Buchas, coifa 377 863 293 e hastes; folga de engate."
+        },
+        {
+          "name": "Engrenagem e retentor do velocímetro no câmbio",
+          "level": 1,
+          "form": "kit",
+          "priority": "P1",
+          "groups": ["311-30", "957-00"],
+          "note": "Liga ao cabo do velocímetro; conferir dentes e vedação."
+        },
+        {
+          "name": "Rolamentos internos e engrenagens do câmbio",
+          "level": 2,
+          "form": "ficha",
+          "priority": "P2",
+          "groups": ["311-30", "311-40"],
+          "note": "Abrir caixa é serviço de oficina especializada; manter em modo oficina."
+        }
+      ],
+      "dataGaps": [
+        "Divergência de embreagem: referências atuais citam disco 190 mm, enquanto o catálogo 2008 lista disco 210 mm para a 505 no grupo 141-10 — conferir ano/motor/etiqueta antes de corrigir a ficha.",
+        "Óleo de câmbio 2,0 L SAE 80/80W-90 API GL-5; torques de tampas/bujões, passo do cabo de embreagem e relação de marchas.",
+        "OEMs de rolamento de desacoplamento, cabo, coifas, retentores, coxins e engrenagem do velocímetro."
+      ],
+      "practice": {
+        "procedures": [
+          "Inspecionar e regular o cabo de embreagem",
+          "Inspecionar coifas das homocinéticas e retentores do câmbio",
+          "Trocar óleo do câmbio (ampliar procedimento existente)"
+        ],
+        "diagnostics": [
+          "Ampliar 'Dificuldade de engatar marchas ou ruído no câmbio' com cabo/coifas/coxins",
+          "Novo: ruído ao pisar a embreagem"
+        ]
+      }
+    },
+    "wheels": {
+      "goal": "Rodas e pneus com itens de desgaste, fixação e estepe bem resolvidos, sem expandir para rodas de liga que não são da versão.",
+      "microFocus": "Rolamentos/cubos/retentores de roda, calotas, válvulas de pneu, fixação do estepe e porcas.",
+      "gaps": [
+        {
+          "name": "Rolamentos de roda dianteiros e traseiros com retentores",
+          "level": 1,
+          "form": "ficha",
+          "priority": "P0",
+          "groups": ["407-10", "500-10"],
+          "note": "Confirmar part numbers por lado/ano; ruído e folga; cubos listados no catálogo."
+        },
+        {
+          "name": "Cubos de roda dianteiro e traseiro",
+          "level": 1,
+          "form": "kit",
+          "priority": "P1",
+          "groups": ["407-10", "500-10"],
+          "note": "Cubo dianteiro ZBA 407 615 e traseiro 377 501 613; complementa o rolamento."
+        },
+        {
+          "name": "Calotas das rodas de aço",
+          "level": 1,
+          "form": "ficha",
+          "priority": "P1",
+          "groups": ["601-10"],
+          "note": "Acabamento/cobertura das porcas; confirmar desenho da 505 base."
+        },
+        {
+          "name": "Válvulas de pneu, tampas e contrapesos",
+          "level": 1,
+          "form": "kit",
+          "priority": "P1",
+          "groups": ["601-10"],
+          "note": "Consumíveis de pneus e balanceamento; não criar card por válvula."
+        },
+        {
+          "name": "Fixação do estepe",
+          "level": 1,
+          "form": "kit",
+          "priority": "P1",
+          "groups": ["601-80"],
+          "note": "Parafuso/porca, suporte e borracha; evitar estepe solto."
+        },
+        {
+          "name": "Conjunto de fixação das porcas de roda (arruelas e estepe)",
+          "level": 1,
+          "form": "kit",
+          "priority": "P1",
+          "groups": ["601-10"],
+          "note": "Porca, arruela e estepe; a ficha da porca já existe — aqui entram dados de rosca/torque e itens associados."
+        }
+      ],
+      "dataGaps": [
+        "Torque das porcas de roda, pressão dos pneus e índice de carga/velocidade (confirmar manual da unidade).",
+        "Furação 4×100, cubo 57,1 mm, rosca M12×1,5 e offset ET38 (já em references) ligados à ficha; conferir no veículo.",
+        "Procedimento de rodízio/calibragem e critério de folga/ruído de rolamento; OEMs de rolamentos, cubos e calotas."
+      ],
+      "practice": {
+        "procedures": [
+          "Calibrar pneus e inspecionar desgaste irregular",
+          "Trocar/inspecionar rolamento de roda",
+          "Fazer rodízio de pneus com torque correto"
+        ],
+        "diagnostics": [
+          "Ampliar 'Vibração ou desgaste irregular de pneus' com rolamento/cubo e calibragem",
+          "Novo: ruído de rolamento varia com a velocidade"
+        ]
+      }
+    },
+    "suspension": {
+      "goal": "Suspensão e direção com todos os itens de folga/segurança Nível 1 e opção de direção hidráulica condicionada à unidade.",
+      "microFocus": "Pivôs, buchas, batentes, coifas, coxins de torre, braço axial, coifa da caixa e coxins do eixo traseiro.",
+      "gaps": [
+        {
+          "name": "Pivôs/rótulas da suspensão dianteira",
+          "level": 1,
+          "form": "ficha",
+          "priority": "P0",
+          "groups": ["407-10", "411-20"],
+          "note": "Folga/estalo; Volda PI173 é referência de aplicação UNC (confirmar na unidade)."
+        },
+        {
+          "name": "Buchas da bandeja e da barra estabilizadora",
+          "level": 1,
+          "form": "kit",
+          "priority": "P0",
+          "groups": ["411-20"],
+          "note": "Buchas de borracha do braço e da barra; desgaste causa batidas."
+        },
+        {
+          "name": "Batentes e coifas dos amortecedores",
+          "level": 1,
+          "form": "kit",
+          "priority": "P0",
+          "groups": ["411-20", "511-10"],
+          "note": "Batente limitador e coifa dianteiros/traseiros; evitam dano ao amortecedor."
+        },
+        {
+          "name": "Coxins superiores do amortecedor dianteiro",
+          "level": 1,
+          "form": "kit",
+          "priority": "P0",
+          "groups": ["411-20"],
+          "note": "Suporte/coxim de torre, rolamento e fixação; conferir aperto e estado."
+        },
+        {
+          "name": "Braço axial da direção e coifa da caixa",
+          "level": 1,
+          "form": "kit",
+          "priority": "P0",
+          "groups": ["422-60"],
+          "note": "Axial, coifa e abraçadeira; folga na direção e vazamento de graxa."
+        },
+        {
+          "name": "Molas helicoidais traseiras",
+          "level": 1,
+          "form": "ficha",
+          "priority": "P1",
+          "groups": ["511-10"],
+          "note": "O eixo de torção traseiro usa molas helicoidais; conferir variante e part number."
+        },
+        {
+          "name": "Barras estabilizadoras e bieletas",
+          "level": 1,
+          "form": "ficha",
+          "priority": "P1",
+          "groups": ["411-20", "511-10"],
+          "note": "Dianteira/traseira; confirmar presença e diâmetro na versão."
+        },
+        {
+          "name": "Buchas e coxins do eixo traseiro",
+          "level": 1,
+          "form": "kit",
+          "priority": "P1",
+          "groups": ["511-10"],
+          "note": "Buchas/coxins do eixo e limitadores; batidas e instabilidade."
+        },
+        {
+          "name": "Coxins e rolamento da coluna de direção",
+          "level": 1,
+          "form": "kit",
+          "priority": "P1",
+          "groups": ["419-20"],
+          "note": "Apoio/rolamento da coluna; folga e rangido."
+        },
+        {
+          "name": "Bomba, mangueiras e correia da direção hidráulica (se equipada)",
+          "level": 1,
+          "form": "ficha",
+          "priority": "P1",
+          "groups": ["422-60"],
+          "note": "Condicional: a 505 base pode ser mecânica; só cadastrar se confirmado DH na unidade."
+        }
+      ],
+      "dataGaps": [
+        "Torques de fixação de suspensão/direção, folgas e geometria (camber/caster/toe) com fonte; confirmar direção hidráulica.",
+        "Procedimento de inspeção com veículo elevado/rampa e sequência de substituição de pivôs/coxins.",
+        "OEMs de pivôs, buchas, batentes, coifas, coxins, molas e braço axial; aplicação Volda/equivalências."
+      ],
+      "practice": {
+        "procedures": [
+          "Inspecionar folgas de suspensão e direção com o carro elevado",
+          "Trocar pivô/bandeja e coxim do amortecedor",
+          "Conferir geometria/folga do braço axial"
+        ],
+        "diagnostics": [
+          "Ampliar 'Batidas, folga ou direção pesada' com pivôs, buchas, coxins e fluido DH",
+          "Novo: direção puxa ou vibra a determinada velocidade"
+        ]
+      }
+    },
+    "brakes": {
+      "goal": "Freios completos em itens de segurança e desgaste, com procedimentos de troca/sangria e torques documentados.",
+      "microFocus": "Kit de reparo da pinça, mangueiras flexíveis, cabos do freio de mão, molas/pinos das lonas e sangradores.",
+      "gaps": [
+        {
+          "name": "Pinça de freio dianteira",
+          "level": 1,
+          "form": "ficha",
+          "priority": "P0",
+          "groups": ["615-10", "615-20"],
+          "note": "Corpo/caliper; conferir se é a mesma para a 505 base e disco 239 mm."
+        },
+        {
+          "name": "Kit de reparo da pinça (pistão, retentores e capas)",
+          "level": 1,
+          "form": "kit",
+          "priority": "P0",
+          "groups": ["615-10", "615-20"],
+          "note": "Pistão, anel de vedação, capa e sangrador; vazamento/emperramento."
+        },
+        {
+          "name": "Mangueiras flexíveis de freio",
+          "level": 1,
+          "form": "ficha",
+          "priority": "P0",
+          "groups": ["611-30"],
+          "note": "Dianteiras/traseira; catálogo 2008 lista 305 611 707 1 e ZBA 611 775; substituir por idade/trinca."
+        },
+        {
+          "name": "Cabo do freio de mão",
+          "level": 1,
+          "form": "ficha",
+          "priority": "P0",
+          "groups": ["711-50"],
+          "note": "Cabos e regulagem do freio de estacionamento; conferir curso e retorno."
+        },
+        {
+          "name": "Molas, travas e fixadores das lonas traseiras",
+          "level": 1,
+          "form": "kit",
+          "priority": "P0",
+          "groups": ["609-20"],
+          "note": "Molas de retorno, esticadores e pinos; trocar junto com as lonas."
+        },
+        {
+          "name": "Fixadores, capas e pinos-guia da pinça",
+          "level": 1,
+          "form": "kit",
+          "priority": "P1",
+          "groups": ["615-10", "615-20"],
+          "note": "Parafusos/pinos-guia, capas e protetores; lubrificação correta."
+        },
+        {
+          "name": "Alavanca e suporte do freio de mão",
+          "level": 1,
+          "form": "kit",
+          "priority": "P1",
+          "groups": ["711-50"],
+          "note": "Alavanca, catraca, suporte e parafusos; complementa o cabo."
+        },
+        {
+          "name": "Sangradores dos cilindros e pinças",
+          "level": 1,
+          "form": "kit",
+          "priority": "P1",
+          "groups": ["615-10", "609-20", "611-10"],
+          "note": "Sangradores e capas; oxidação impede sangria."
+        },
+        {
+          "name": "Kit de reparo do cilindro de roda traseiro",
+          "level": 1,
+          "form": "kit",
+          "priority": "P1",
+          "groups": ["611-10"],
+          "note": "Reparo do cilindro 14,29 mm; amplia a ficha do cilindro traseiro."
+        }
+      ],
+      "dataGaps": [
+        "Fluido DOT 4 (0,34 L), torques de pinça/rodas, folga da alavanca do freio de mão e espessura mínima de disco/lona com fonte (manual da unidade).",
+        "Procedimentos de sangria, troca de pastilhas/discos e lonas/tambores com ordem, ferramentas e inspeção.",
+        "OEMs de pinça, reparo, mangueiras, cabos, molas e sangradores; confirmar diâmetro/tipo da pinça da 505 base."
+      ],
+      "practice": {
+        "procedures": [
+          "Trocar pastilhas de freio dianteiras",
+          "Sangrar o sistema de freios",
+          "Trocar lonas e regular freio de mão"
+        ],
+        "diagnostics": [
+          "Ampliar 'Pedal baixo, ruído ou vibração ao frear' com pinça/mangueira/fluido",
+          "Novo: freio de mão não segura"
+        ]
+      }
+    },
+    "electrical": {
+      "goal": "Elétrica de carga/partida e proteção detalhada sem inflar o catálogo com fusíveis ou terminais soltos.",
+      "microFocus": "Tabela de fusíveis/relés, terminais/grampos de bateria, escovas/regulador/rolamentos de alternador, reparos de fio e correia Poly-V.",
+      "gaps": [
+        {
+          "name": "Correia de acessórios Poly-V",
+          "level": 1,
+          "form": "ficha",
+          "priority": "P0",
+          "groups": ["903-00", "903-10"],
+          "note": "Aciona alternador e bomba d'água (não é a correia dentada); conferir nº de canais/comprimento."
+        },
+        {
+          "name": "Solenoide do motor de partida (automático)",
+          "level": 1,
+          "form": "ficha",
+          "priority": "P0",
+          "groups": ["911-30"],
+          "note": "Relé/solenoide de partida; clique sem girar; OEMs do grupo 911-30."
+        },
+        {
+          "name": "Terminais, grampos e caixa da bateria",
+          "level": 1,
+          "form": "kit",
+          "priority": "P0",
+          "groups": ["915-00"],
+          "note": "Terminais, conectores, fixação e proteção; limpeza e aperto."
+        },
+        {
+          "name": "Fusíveis e relés por circuito (tabela da caixa)",
+          "level": 1,
+          "form": "kit",
+          "priority": "P0",
+          "groups": ["937-00"],
+          "note": "Lista de fusíveis/relés, posição, função e amperagem; amplia a ficha existente sem card por fusível."
+        },
+        {
+          "name": "Escovas, regulador e rolamentos do alternador",
+          "level": 1,
+          "form": "kit",
+          "priority": "P1",
+          "groups": ["903-10", "903-05"],
+          "note": "Componentes de reparo do alternador (026 903 015 45 / 048 903 017)."
+        },
+        {
+          "name": "Escovas, buchas e alavanca do motor de partida",
+          "level": 1,
+          "form": "kit",
+          "priority": "P1",
+          "groups": ["911-30"],
+          "note": "Kit de reparo do motor de arranque; serviço de oficina."
+        },
+        {
+          "name": "Buzina",
+          "level": 1,
+          "form": "ficha",
+          "priority": "P1",
+          "groups": ["951-00"],
+          "note": "Buzina e conector; conferir funcionamento e aterramento."
+        },
+        {
+          "name": "Terminais e fios de reparo elétrico",
+          "level": 1,
+          "form": "kit",
+          "priority": "P1",
+          "groups": ["979-00"],
+          "note": "Fios, terminais, vedantes e emendas; reparos sem gambiarra."
+        },
+        {
+          "name": "Chicote principal, conectores e fixação",
+          "level": 2,
+          "form": "kit",
+          "priority": "P2",
+          "groups": ["971-00", "971-70"],
+          "note": "Chicotes e abraçadeiras em modo oficina; não abrir em dezenas de cards."
+        }
+      ],
+      "dataGaps": [
+        "Diagrama elétrico, lista de fusíveis/relés e bitolas; capacidade do alternador/bateria por versão.",
+        "Torques de terminais e fixações, queda de tensão admissível e procedimentos de teste de carga/partida.",
+        "OEMs de correia Poly-V, solenoide, escovas/regulador, buzina, terminais e chicotes."
+      ],
+      "practice": {
+        "procedures": [
+          "Testar sistema de carga e partida com multímetro",
+          "Trocar correia Poly-V",
+          "Trocar terminais/limpar bateria com segurança"
+        ],
+        "diagnostics": [
+          "Ampliar 'Motor não pega' com solenoide/partida",
+          "Ampliar 'Bateria não carrega' com correia, escovas e regulador"
+        ]
+      }
+    },
+    "lighting": {
+      "goal": "Iluminação com tabela de lâmpadas/fusíveis, conjuntos e interruptores; sem criar ficha para cada lâmpada.",
+      "microFocus": "Tabela de lâmpadas por função, soquetes, lentes/vedações, interruptor combinado e luz interna.",
+      "gaps": [
+        {
+          "name": "Tabela de lâmpadas e soquetes por função",
+          "level": 1,
+          "form": "kit",
+          "priority": "P0",
+          "groups": ["941-10", "947-00"],
+          "note": "Faróis, lanternas, setas, ré, placa e luz interna: tipo/tensão/potência com fonte e confirmação na unidade."
+        },
+        {
+          "name": "Sinalizadores/setas laterais",
+          "level": 1,
+          "form": "ficha",
+          "priority": "P1",
+          "groups": ["941-00"],
+          "note": "Luz indicadora de direção lateral; confirmar versão e posição."
+        },
+        {
+          "name": "Luz interna, interruptores de porta e luz de cortesia",
+          "level": 1,
+          "form": "ficha",
+          "priority": "P1",
+          "groups": ["947-00"],
+          "note": "Luz de teto/leitura e interruptores; conferir versão."
+        },
+        {
+          "name": "Interruptor combinado de seta/farol (chave de seta)",
+          "level": 1,
+          "form": "ficha",
+          "priority": "P1",
+          "groups": ["941-00"],
+          "note": "Comando de setas/farol; confirmar part number/grupo exato no catálogo da unidade."
+        },
+        {
+          "name": "Lentes, molduras, soquetes e vedações das lanternas",
+          "level": 1,
+          "form": "kit",
+          "priority": "P1",
+          "groups": ["941-10"],
+          "note": "Lentes, molduras, soquetes e borrachas; complementa a ficha das lanternas."
+        },
+        {
+          "name": "Faróis de neblina (se equipados)",
+          "level": 1,
+          "form": "ficha",
+          "priority": "P2",
+          "groups": ["941-10"],
+          "note": "Opcional; confirmar presença na unidade e interruptor correspondente."
+        },
+        {
+          "name": "Luz adicional de freio (se equipada)",
+          "level": 1,
+          "form": "ficha",
+          "priority": "P2",
+          "groups": ["941-10", "853-30"],
+          "note": "Não presumir terceira luz na 1995; confirmar na unidade."
+        }
+      ],
+      "dataGaps": [
+        "Tabela de lâmpadas (tipo/tensão/potência) com fonte e diagrama de fusíveis; alinhamento de faróis.",
+        "OEMs de lentes, soquetes, interruptor combinado e luz interna; confirmar neblina e terceira luz.",
+        "Procedimento de troca de lâmpadas e diagnóstico de falhas por circuito."
+      ],
+      "practice": {
+        "procedures": [
+          "Trocar lâmpadas de farol/lanterna/placa sem danificar soquete",
+          "Alinhar faróis (verificar critério)",
+          "Testar interruptor combinado e luz de freio"
+        ],
+        "diagnostics": [
+          "Ampliar 'Farol ou lanterna não acende' com tabela de lâmpadas/fusíveis",
+          "Novo: luz interna ou seta lateral não funciona"
+        ]
+      }
+    },
+    "instrumentation": {
+      "goal": "Painel e instrumentação explicados e diagnosticáveis, com sensores ligados aos sistemas de origem e sem duplicar fichas.",
+      "microFocus": "Boia, lâmpadas/soquetes/circuito flexível, interruptores do painel, pinagem dos sensores e engrenagem do velocímetro.",
+      "gaps": [
+        {
+          "name": "Sensor de nível de combustível (boia)",
+          "level": 1,
+          "form": "ficha",
+          "priority": "P0",
+          "groups": ["919-00", "201-00"],
+          "note": "Boia/indicador de nível e vedação no tanque; conferir resistência e número OEM."
+        },
+        {
+          "name": "Lâmpadas, soquetes e circuito flexível do painel",
+          "level": 1,
+          "form": "kit",
+          "priority": "P0",
+          "groups": ["919-00"],
+          "note": "Iluminação do painel, soquetes e placa flexível; não criar card por lâmpada."
+        },
+        {
+          "name": "Interruptores do painel (pisca-alerta, desembaçador, luz de aviso)",
+          "level": 1,
+          "form": "kit",
+          "priority": "P1",
+          "groups": ["919-00", "947-00"],
+          "note": "Interruptores, soquetes e fixação; conferir presença na unidade."
+        },
+        {
+          "name": "Engrenagem/pinhão e retentor do velocímetro no câmbio",
+          "level": 1,
+          "form": "kit",
+          "priority": "P1",
+          "groups": ["957-00", "311-30"],
+          "note": "Junto ao cabo do velocímetro; conferir dentes e vedação."
+        },
+        {
+          "name": "Sensores de temperatura e pressão de óleo: pinagem e leitura no painel",
+          "level": 1,
+          "form": "kit",
+          "priority": "P1",
+          "groups": ["919-00", "103-50", "115-05"],
+          "note": "As fichas ficam em arrefecimento/lubrificação; aqui entram ligação elétrica, cor do fio e teste no painel."
+        }
+      ],
+      "dataGaps": [
+        "Pinagem/valores dos sensores (temperatura, óleo, nível, velocidade), código de cores dos fios e tensão de referência.",
+        "OEMs de boia, interruptores, engrenagem do velocímetro e lâmpadas; códigos de falha do painel se existirem.",
+        "Procedimento de remoção do painel e cuidado com conectores plásticos antigos."
+      ],
+      "practice": {
+        "procedures": [
+          "Trocar lâmpada do painel",
+          "Testar boia e sensor de temperatura",
+          "Remover/reinstalar painel de instrumentos com segurança"
+        ],
+        "diagnostics": [
+          "Ampliar 'Painel apagado ou mostradores falhando' com boia, sensores e circuito flexível",
+          "Novo: marcador de combustível errado"
+        ]
+      }
+    },
+    "hvac": {
+      "goal": "Ventilação e aquecimento completos no que existe na 505 base; A/C como aprofundamento condicional.",
+      "microFocus": "Resistência do ventilador, cabos/alavancas, válvula de água quente, dutos/difusores e fixação do soprador.",
+      "gaps": [
+        {
+          "name": "Resistência do ventilador (pré-resistor)",
+          "level": 1,
+          "form": "ficha",
+          "priority": "P0",
+          "groups": ["819-20", "819-25"],
+          "note": "Só funciona na velocidade máxima = resistência queimada; OEMs 377 820 261 / 377 819 022."
+        },
+        {
+          "name": "Válvula de água quente / torneira do aquecedor",
+          "level": 1,
+          "form": "ficha",
+          "priority": "P0",
+          "groups": ["819-20", "819-25"],
+          "note": "Controle de passagem de água quente; confirmar comando por cabo na unidade."
+        },
+        {
+          "name": "Cabos, alavancas e presilhas dos comandos de ar/aquecimento",
+          "level": 1,
+          "form": "kit",
+          "priority": "P1",
+          "groups": ["819-40"],
+          "note": "Cabos e travas dos comandos; soltam e deixam de mudar a posição."
+        },
+        {
+          "name": "Dutos, difusores, saídas de ar e vedações",
+          "level": 1,
+          "form": "kit",
+          "priority": "P1",
+          "groups": ["819-00", "819-05", "121-75", "121-80"],
+          "note": "Dutos do painel/desembaçador, difusores e vedação; ar vazado e ruído."
+        },
+        {
+          "name": "Vedações, alavancas e fixação da caixa do aquecedor",
+          "level": 1,
+          "form": "kit",
+          "priority": "P1",
+          "groups": ["819-20"],
+          "note": "Borrachas, travas e parafusos; complementa a ficha do núcleo do aquecedor."
+        },
+        {
+          "name": "Soprador: pás, eixo e fixação",
+          "level": 1,
+          "form": "kit",
+          "priority": "P1",
+          "groups": ["819-20", "819-25"],
+          "note": "Pás/ventoinha, eixo e fixação; complementa a ficha do soprador."
+        },
+        {
+          "name": "Ar-condicionado: compressor, condensador, evaporador, filtro secador e válvula",
+          "level": 2,
+          "form": "kit",
+          "priority": "P2",
+          "groups": ["097-10", "820-00", "820-50"],
+          "note": "Condicional: só se a unidade tiver A/C; se sim, abrir lote próprio com gás/óleo e procedimentos."
+        }
+      ],
+      "dataGaps": [
+        "Confirmar presença de A/C na unidade; se houver, registrar carga de gás, óleo e capacidades com fonte.",
+        "Tensão/ligação da resistência do ventilador, curso dos cabos e procedimento de sangria do aquecedor.",
+        "OEMs de resistência, válvula de água, cabos, dutos e difusores."
+      ],
+      "practice": {
+        "procedures": [
+          "Trocar a resistência do ventilador",
+          "Inspecionar cabos e alavancas dos comandos de ar",
+          "Limpar/sangrar o circuito do aquecedor"
+        ],
+        "diagnostics": [
+          "Ampliar 'Sem ventilação, ar frio ou aquecimento fraco' com resistência, cabos e válvula de água quente",
+          "Novo: soprador só funciona na velocidade máxima"
+        ]
+      }
+    },
+    "wipers": {
+      "goal": "Limpadores e lavador completos, com traseiro apenas se confirmado na unidade.",
+      "microFocus": "Braços, bicos, mangueiras, articulação/pivôs, relé/temporizador, tampa/coador do reservatório.",
+      "gaps": [
+        {
+          "name": "Braços do limpador do para-brisa",
+          "level": 1,
+          "form": "ficha",
+          "priority": "P1",
+          "groups": ["955-00"],
+          "note": "Braços esquerdo/direito, mola e fixação; conferir comprimento/adaptador."
+        },
+        {
+          "name": "Bicos lavadores, mangueiras e válvula de retenção",
+          "level": 1,
+          "form": "kit",
+          "priority": "P1",
+          "groups": ["955-10"],
+          "note": "Bicos, tubos e válvula; entupimento e vazamento."
+        },
+        {
+          "name": "Articulação, alavanca e pivôs do limpador",
+          "level": 1,
+          "form": "kit",
+          "priority": "P1",
+          "groups": ["955-00"],
+          "note": "Hastes/alavanca, buchas e pivôs; folga e travamento."
+        },
+        {
+          "name": "Temporizador/relé e interruptor do limpador",
+          "level": 1,
+          "form": "ficha",
+          "priority": "P2",
+          "groups": ["955-00", "937-00"],
+          "note": "Intermitente e comando; conferir versão e part number."
+        },
+        {
+          "name": "Tampa, coador e fixação do reservatório do lavador",
+          "level": 1,
+          "form": "kit",
+          "priority": "P1",
+          "groups": ["955-10"],
+          "note": "Tampa, coador e suporte; complementa a ficha do reservatório."
+        },
+        {
+          "name": "Limpador/lavador do vidro traseiro (se equipado)",
+          "level": 1,
+          "form": "ficha",
+          "priority": "P2",
+          "groups": ["955-20"],
+          "note": "Condicional: o Gol hatch 1995 pode não ter — confirmar antes de cadastrar."
+        }
+      ],
+      "dataGaps": [
+        "Comprimento das palhetas, pressão/fusível do sistema, tensão do motor e ligação do temporizador.",
+        "OEMs de braços, bicos, mangueiras, articulação e reservatório; confirmar limpador traseiro.",
+        "Procedimento de troca de palhetas e limpeza de bicos/entupimentos."
+      ],
+      "practice": {
+        "procedures": [
+          "Trocar palhetas e braços do limpador",
+          "Desentupir bicos e mangueiras do lavador",
+          "Trocar motor do limpador"
+        ],
+        "diagnostics": [
+          "Ampliar 'Limpador ou lavador não funciona' com articulação, relé e bicos",
+          "Novo: limpador trava ou volta na posição errada"
+        ]
+      }
+    },
+    "comfort": {
+      "goal": "Conforto com maçanetas, fechaduras, canaletas, retrovisores e antena; elétricos/alarme só se a unidade tiver.",
+      "microFocus": "Maçanetas/cilindros, buchas/travas de fechadura, canaletas e manivelas, vidro/base de retrovisor, grades de alto-falante e antena.",
+      "gaps": [
+        {
+          "name": "Maçanetas externas internas e cilindros de fechadura",
+          "level": 1,
+          "form": "kit",
+          "priority": "P1",
+          "groups": ["837-00", "837-05"],
+          "note": "Maçaneta, bucha, cilindro e reparo; separar anos até 30/04/99 e a partir."
+        },
+        {
+          "name": "Canaletas, trilhos, buchas e manivelas dos vidros manuais",
+          "level": 1,
+          "form": "kit",
+          "priority": "P0",
+          "groups": ["837-60"],
+          "note": "Canaleta, coxim, manivela e buchas; vidro manual trava/desalinha."
+        },
+        {
+          "name": "Fechadura e cilindro da tampa traseira",
+          "level": 1,
+          "form": "ficha",
+          "priority": "P1",
+          "groups": ["827-10"],
+          "note": "Fechadura mecânica e cilindro; conferir se compartilha chave da porta."
+        },
+        {
+          "name": "Vidro, base e fixação do retrovisor externo",
+          "level": 1,
+          "form": "kit",
+          "priority": "P1",
+          "groups": ["857-40", "857-45"],
+          "note": "Lente/vidro de espelho, base e fixação; complementa os retrovisores."
+        },
+        {
+          "name": "Antena e cabo",
+          "level": 1,
+          "form": "ficha",
+          "priority": "P1",
+          "groups": ["035-40"],
+          "note": "Antena (teto/para-brisa conforme versão), base, cabo e amplificador se houver."
+        },
+        {
+          "name": "Grade/cobertura de alto-falante e fixação",
+          "level": 1,
+          "form": "kit",
+          "priority": "P1",
+          "groups": ["035-30"],
+          "note": "Cobertura, parafusos e encaixe; complementa a ficha dos alto-falantes."
+        },
+        {
+          "name": "Alto-falantes traseiros/tweeters (se equipados)",
+          "level": 2,
+          "form": "ficha",
+          "priority": "P2",
+          "groups": ["035-30"],
+          "note": "Condicional: conferir recorte/fiação na unidade."
+        },
+        {
+          "name": "Vidros elétricos: motor, máquina e chicote (se equipados)",
+          "level": 2,
+          "form": "kit",
+          "priority": "P2",
+          "groups": ["839-60", "837-60"],
+          "note": "Condicional: a 1995 CLi pode ser manual; só cadastrar com confirmação."
+        },
+        {
+          "name": "Travas elétricas: atuadores e chicote (se equipadas)",
+          "level": 2,
+          "form": "kit",
+          "priority": "P2",
+          "groups": ["959-00"],
+          "note": "Condicional; não presumir em versão manual."
+        }
+      ],
+      "dataGaps": [
+        "OEMs de maçanetas, fechaduras, canaletas, retrovisores, antena e grades; variantes por ano (837-00 vs 837-05).",
+        "Confirmar na unidade vidros/travas elétricas, alarme, tweeters e recortes de porta; registrar como opcionais.",
+        "Diagramas de ligação de vidro/trava elétrica e procedimento de regulagem de vidro manual."
+      ],
+      "practice": {
+        "procedures": [
+          "Regular vidro manual e trocar canaleta",
+          "Trocar cilindro/fechadura de porta",
+          "Trocar vidro/base de retrovisor externo"
+        ],
+        "diagnostics": [
+          "Ampliar 'Porta, vidro, retrovisor ou rádio com problema' com canaleta/maçaneta/antena",
+          "Novo: vidro manual desalinha ou trava"
+        ]
+      }
+    },
+    "body": {
+      "goal": "Carroceria com todos os painéis e acabamentos de serviço Nível 1 e vedações; estrutura entra em Nível 2.",
+      "microFocus": "Dobradiças/limitadores, vedações de capô/porta/tampa, frisos/emblemas, protetores de caixa de roda, fixação de vidros.",
+      "gaps": [
+        {
+          "name": "Capô, dobradiças e trava",
+          "level": 1,
+          "form": "ficha",
+          "priority": "P0",
+          "groups": ["823-10"],
+          "note": "Capô, dobradiça 377 823 301, fechadura/trava e pontos de ferrugem."
+        },
+        {
+          "name": "Grade do radiador, emblema e frisos",
+          "level": 1,
+          "form": "ficha",
+          "priority": "P0",
+          "groups": ["853-00"],
+          "note": "Acabamento frontal; conferir versão CLi/ano e fixações."
+        },
+        {
+          "name": "Borrachas e vedações de capô, portas e tampa traseira",
+          "level": 1,
+          "form": "kit",
+          "priority": "P0",
+          "groups": ["845-00"],
+          "note": "Guarnições/borrachas; infiltração, ruído e ferrugem."
+        },
+        {
+          "name": "Para-lamas dianteiros",
+          "level": 1,
+          "form": "ficha",
+          "priority": "P1",
+          "groups": ["821-10"],
+          "note": "Par esquerdo/direito; conferir fixação e para-barros."
+        },
+        {
+          "name": "Painel frontal/travessa e suportes do radiador",
+          "level": 1,
+          "form": "kit",
+          "priority": "P1",
+          "groups": ["805-00"],
+          "note": "Estrutura dianteira/travessa; verificar empenamento e ferrugem."
+        },
+        {
+          "name": "Vidros, canaletas e guarnições (para-brisa, laterais, traseiro)",
+          "level": 1,
+          "form": "kit",
+          "priority": "P1",
+          "groups": ["845-00", "845-10", "847-10"],
+          "note": "Vidros, canaletas e colagem; janela lateral basculante (847-10) se equipada."
+        },
+        {
+          "name": "Dobradiças e limitadores das portas",
+          "level": 1,
+          "form": "kit",
+          "priority": "P1",
+          "groups": ["829-10"],
+          "note": "Dobradiça/limitador; a fechadura fica no sistema conforto."
+        },
+        {
+          "name": "Frisos, letreiros e emblema traseiro",
+          "level": 1,
+          "form": "kit",
+          "priority": "P1",
+          "groups": ["853-30"],
+          "note": "Letreiro/modelo/emblema VW e fixações; variantes por versão."
+        },
+        {
+          "name": "Protetores de caixa de roda/para-barros e fixações",
+          "level": 1,
+          "form": "kit",
+          "priority": "P1",
+          "groups": ["829-10", "821-10"],
+          "note": "Proteção contra água/pedra; pontos de ferrugem."
+        },
+        {
+          "name": "Painéis laterais, traseiros e caixas de roda",
+          "level": 2,
+          "form": "ficha",
+          "priority": "P2",
+          "groups": ["809-00", "813-00", "803-30"],
+          "note": "Estrutura/carroceria; serviço de funilaria, não item de desgaste."
+        },
+        {
+          "name": "Teto e travessas",
+          "level": 2,
+          "form": "ficha",
+          "priority": "P2",
+          "groups": ["817-10"],
+          "note": "Estrutura do teto; aprofundar apenas em modo oficina."
+        }
+      ],
+      "dataGaps": [
+        "Pontos típicos de ferrugem, vedantes/colas de vidro, torques de dobradiças/limitadores e alinhamento de painéis.",
+        "OEMs de capô, grade, frisos, emblemas, para-lamas, dobradiças e vedações por ano/versão 2 portas.",
+        "Método de inspeção de infiltração/ferrugem sem desmontar o carro de uso diário."
+      ],
+      "practice": {
+        "procedures": [
+          "Inspecionar vedações e infiltrações na carroceria",
+          "Ajustar capô/dobradiças e trava",
+          "Trocar frisos/emblemas e protetores de caixa de roda"
+        ],
+        "diagnostics": [
+          "Ampliar 'Água na cabine, ruído ou ferrugem' com vedações, vidros e drenos",
+          "Novo: capô ou tampa não fecha alinhado"
+        ]
+      }
+    },
+    "cabin": {
+      "goal": "Cabine e acabamento interno completos no que é visual/tátil, sem fichas desnecessárias; airbag só se existir.",
+      "microFocus": "Fixação de para-sóis/espelho, forro/tapetes, forros de porta, console, trilhos de banco, cintos traseiros e maçanetas internas.",
+      "gaps": [
+        {
+          "name": "Para-sóis e espelho retrovisor interno",
+          "level": 1,
+          "form": "ficha",
+          "priority": "P0",
+          "groups": ["857-50"],
+          "note": "Para-sóis, espelho interno, suportes e fixações; conferir versão."
+        },
+        {
+          "name": "Forro do teto",
+          "level": 1,
+          "form": "ficha",
+          "priority": "P1",
+          "groups": ["867-00"],
+          "note": "Forro/tecido e cola; descolamento comum; conferir subgrupo no catálogo."
+        },
+        {
+          "name": "Tapetes e isoladores acústicos",
+          "level": 1,
+          "form": "kit",
+          "priority": "P1",
+          "groups": ["863-00", "863-20"],
+          "note": "Tapetes, anti-ruídos e enchimentos; conferir peças do Gol 2 portas."
+        },
+        {
+          "name": "Forros de porta e painéis internos",
+          "level": 1,
+          "form": "ficha",
+          "priority": "P1",
+          "groups": ["867-00", "867-40"],
+          "note": "Forro de porta, bolso, maçaneta interna e fixações; coordena com conforto."
+        },
+        {
+          "name": "Console central e suporte",
+          "level": 1,
+          "form": "ficha",
+          "priority": "P1",
+          "groups": ["863-50"],
+          "note": "Console entre bancos, suporte e fixações; conferir versão."
+        },
+        {
+          "name": "Cintos traseiros, guias e fixações",
+          "level": 1,
+          "form": "kit",
+          "priority": "P1",
+          "groups": ["857-70", "857-60"],
+          "note": "Cinto traseiro, guia e parafusos; amplia a ficha única de cintos."
+        },
+        {
+          "name": "Trilhos, corrediças e coxins dos bancos",
+          "level": 1,
+          "form": "kit",
+          "priority": "P1",
+          "groups": ["881-00", "885-20"],
+          "note": "Trilhos, parafusos e capas; banco solto é risco."
+        },
+        {
+          "name": "Maçanetas internas, buchas e varões de comando",
+          "level": 1,
+          "form": "kit",
+          "priority": "P1",
+          "groups": ["867-00", "837-00"],
+          "note": "Maçaneta interna, bucha e haste; coordena com a fechadura no conforto."
+        }
+      ],
+      "dataGaps": [
+        "Tecidos/estofamento e cores por versão; torques de fixação de cinto e banco; airbag não é padrão nesta versão (só registrar se existir).",
+        "OEMs de para-sóis, espelho interno, forros, tapetes, console e cintos traseiros.",
+        "Cuidados ao remover forros/plásticos antigos e método de limpeza/colagem."
+      ],
+      "practice": {
+        "procedures": [
+          "Inspecionar fixação de bancos e cintos",
+          "Trocar/colar forro do teto (Nível 2)",
+          "Remover forro de porta com cuidado"
+        ],
+        "diagnostics": [
+          "Ampliar 'Cinto travado ou banco solto' com trilhos e fixações",
+          "Novo: ruído de acabamento/forro solto"
+        ]
+      }
+    }
+  }
+}

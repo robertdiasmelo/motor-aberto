@@ -39,6 +39,10 @@ O Motor Aberto é pensado para quem nunca usou um catálogo técnico e pode aces
 - `prefers-reduced-motion` desativa animações/transições.
 - A seleção e os testes automatizados continuam usando atributos estáveis (`data-testid`, `aria-label`), sem depender de pixel.
 
+## Próxima evolução planejada — detalhe sem sobrecarga
+
+O mapa de cobertura e a arquitetura de apresentação estão em [coverage-gol-g2.md](coverage-gol-g2.md) (seção 6), ainda **não implementados**: ficha em três camadas internas (Entender / No carro / Oficina), modos de densidade Essencial (padrão) e Oficina persistidos localmente, micro-peças em kits ligados à peça-mãe, busca agrupada por tipo (peças, kits/micro-peças, medidas, procedimentos, diagnósticos) e mapa de domínio por sistema (explorado/entendido/praticado). As abas globais e os padrões mobile-first/acessibilidade atuais são preservados.
+
 ## Testes
 
 - `pnpm test:e2e` cobre os fluxos existentes e novos cenários em `e2e/usability.spec.ts`, `e2e/accessibility.spec.ts` e `e2e/vehicles.spec.ts`: ajuda rápida, painéis de filtro/ficha no celular, ordem etapa → 3D, ausência de rolagem horizontal, link do logo, skip link, abas por teclado, fontes com links, limpar busca e foco em diálogos.

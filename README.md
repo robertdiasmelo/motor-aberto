@@ -68,6 +68,8 @@ pnpm install
 
 pnpm content:lint    # valida o conteúdo
 pnpm content:tree    # imprime a árvore do motor
+pnpm content:coverage        # valida inventário de cobertura e imprime o resumo
+pnpm content:coverage --write # regenera os relatórios de cobertura e o plano
 pnpm test            # testes de schema, conteúdo, lógica e mapeamento 3D
 pnpm test:coverage   # testes + gate de cobertura
 pnpm typecheck       # TypeScript estrito
@@ -118,6 +120,7 @@ motor-aberto/
 ├─ e2e/                              # Playwright (fluxos, axe, PWA, resiliência, onboarding)
 ├─ tools/content-lint/               # CLI de validação
 ├─ tools/content-tree/               # CLI de visualização da árvore
+├─ tools/content-coverage/            # relatório reproduzível de cobertura + snapshot do catálogo G2 + inventário de lacunas
 ├─ tools/check-budgets.ts            # gate de artefatos e tamanhos do build
 ├─ tools/blender/                    # geração procedural dos GLBs
 ├─ tools/generate_part_illustrations.py # gera as ilustrações SVG do catálogo
@@ -133,6 +136,9 @@ motor-aberto/
 ## Referências
 
 - [docs/audit.md](docs/audit.md) — auditoria geral do projeto e acompanhamento das melhorias.
+- [docs/coverage-gol-g2.md](docs/coverage-gol-g2.md) — diagnóstico de cobertura do catálogo Gol G2 (103 peças, lacunas por sistema, arquitetura de apresentação em camadas e critérios de pronto).
+- [docs/plan-cobertura-gol-g2.md](docs/plan-cobertura-gol-g2.md) — plano de continuidade em 8 lotes verticais, fundação do detalhe progressivo e checklist do próximo lote (Arrefecimento).
+- [docs/coverage-catalogo-gol-g2-2008.md](docs/coverage-catalogo-gol-g2-2008.md) — apêndice com o mapa dos 234 grupos do catálogo Gol/Saveiro G2 (Edição 06/2008) por sistema.
 - [docs/verification-checklist.md](docs/verification-checklist.md) — checklist para a conferência física/humana do Gol e promoção de `reviewed` para `verified`.
 - [docs/architecture.md](docs/architecture.md) — arquitetura, PWA, testes, privacidade, segurança e orçamento de performance.
 - [docs/deploy.md](docs/deploy.md) — Cloudflare Pages, segredos, headers/CSP, cache, rollback e checklist de release.
@@ -182,4 +188,4 @@ O app não tem cadastro, login, backend, cookies de rastreamento ou analytics de
 
 ## Próximo passo
 
-O foco continua no **Gol G2**: elevar o esquema dele até 100% (modelos, sistemas auxiliares, procedimentos, revisão e conferência física) antes de começar os laboratórios planejados. Em paralelo, o próximo ciclo de engenharia ataca o que ficou aberto na auditoria: LOD/KTX2 e medição de FPS em dispositivo real, i18n e a conferência física do conteúdo (checklist em [docs/verification-checklist.md](docs/verification-checklist.md)). Veja [docs/audit.md](docs/audit.md), [docs/vehicles.md](docs/vehicles.md), [docs/viewer.md](docs/viewer.md), [docs/procedures.md](docs/procedures.md), [docs/quiz.md](docs/quiz.md) e [docs/roadmap.md](docs/roadmap.md).
+O foco continua no **Gol G2**: elevar o esquema dele até 100% (modelos, sistemas auxiliares, procedimentos, revisão e conferência física) antes de começar os laboratórios planejados. O mapa de cobertura e o plano de continuidade em 8 lotes estão em [docs/coverage-gol-g2.md](docs/coverage-gol-g2.md) e [docs/plan-cobertura-gol-g2.md](docs/plan-cobertura-gol-g2.md); o próximo bloco é a fundação do detalhe progressivo (fatos técnicos + kits de micro-peças + modos Essencial/Oficina) e o Lote 0 (Arrefecimento 100% Nível 1). Em paralelo, o próximo ciclo de engenharia ataca o que ficou aberto na auditoria: LOD/KTX2 e medição de FPS em dispositivo real, i18n e a conferência física do conteúdo (checklist em [docs/verification-checklist.md](docs/verification-checklist.md)). Veja [docs/audit.md](docs/audit.md), [docs/vehicles.md](docs/vehicles.md), [docs/viewer.md](docs/viewer.md), [docs/procedures.md](docs/procedures.md), [docs/quiz.md](docs/quiz.md) e [docs/roadmap.md](docs/roadmap.md).

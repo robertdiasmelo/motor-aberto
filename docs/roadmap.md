@@ -53,7 +53,8 @@
 - [x] Transmissão + Suspensão + Freios + Rodas: 25 peças migradas.
 - [x] Elétrica + Iluminação + Painel + HVAC + Limpadores: 19 peças migradas.
 - [x] Cabine + Conforto + Carroceria: 14 peças migradas (103/103 com malha detalhada; 0 procedurais).
-- [ ] Mapa de cobertura do catálogo G2 (Nível 1 — núcleo de serviço) e expansão por vertical slice.
+- [x] Mapa de cobertura do catálogo G2, níveis 1/2/3 e plano de continuidade em 8 lotes ([coverage-gol-g2.md](coverage-gol-g2.md), [plan-cobertura-gol-g2.md](plan-cobertura-gol-g2.md), `pnpm content:coverage`).
+- [ ] Executar os lotes de expansão do plano — próximo: fundação do detalhe progressivo (fatos + kits) e Lote 0 (Arrefecimento 100% Nível 1).
 - [x] Explicação em português simples + analogia em todas as peças; dados técnicos dos manuais recolhidos em “Detalhes técnicos e do manual”.
 - [x] Trilha guiada em 10 etapas com dificuldade progressiva, atividades integradas ao catálogo/3D/procedimentos/diagnósticos/quiz e progresso local.
 - [x] Testes de schema, conteúdo, unidade e E2E (trilha, ficha amigável, axe e snapshots visuais).

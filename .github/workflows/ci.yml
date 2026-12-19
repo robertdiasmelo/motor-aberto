@@ -32,6 +32,7 @@ jobs:
       - run: pnpm lint
       - run: pnpm typecheck
       - run: pnpm content:lint
+      - run: pnpm content:coverage --check
       - run: pnpm test:coverage
       - run: pnpm build
       - run: pnpm check:budgets

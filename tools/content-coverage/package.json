@@ -1,0 +1,10 @@
+{
+  "name": "@motor-aberto/content-coverage",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Relatório reproduzível de cobertura do catálogo e plano de lacunas do Motor Aberto.",
+  "dependencies": {
+    "@motor-aberto/content": "workspace:*"
+  }
+}

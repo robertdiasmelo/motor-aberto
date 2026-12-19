@@ -1,0 +1,144 @@
+# Plano de continuidade — cobertura detalhada do Gol G2
+
+> Plano vivo gerado por `pnpm content:coverage --write` em 2026-12-18. Diagnóstico e inventário completo: [coverage-gol-g2.md](coverage-gol-g2.md).
+
+## 1. Decisão de produto
+
+O laboratório vai atrás do **quebra-cabeça completo do Gol G2**, mas com **divulgação progressiva**:
+
+- **Nível 1 (núcleo de serviço)** entra como ficha + kit vinculado, com 3D/SVG, texto simples, dados de fonte e prática.
+- **Nível 2 (interno/oficina)** entra em fichas/kits marcados como modo Oficina, sem poluir a primeira leitura.
+- **Nível 3 (catálogo industrial completo)** fica para consulta/busca futura; nunca é a navegação padrão.
+- **Micro-peças** (parafusos, anéis, abraçadeiras, lâmpadas, fusíveis) viram linhas de kit com quantidade, medida, posição e torque — não cards soltos.
+- **Opções da unidade** (A/C, direção hidráulica, vidros/travas elétricas, limpador traseiro, alarme) são condicionais: só cadastrar após confirmação na unidade física; nunca presumir.
+- **Verdade:** sem fonte ou conferência física, fica pendente. `reviewed` é o teto sem revisão humana; `verified` só com revisor, data e evidência.
+
+**Horizonte do plano:** 53 novas fichas Nível 1, 78 kits Nível 1 e 15 itens Nível 2 mapeados em 8 lotes. As contagens diminuem conforme o inventário é concluído.
+
+## 2. Antes de conteúdo: fundação do detalhe (Fase A)
+
+Hoje a ficha já separa o texto amigável do bloco recolhido “Detalhes técnicos e do manual”. Para suportar o volume de dados sem bagunçar, o primeiro passo é estruturar o modelo e a apresentação:
+
+- [ ] **ADR 0004 — camadas de detalhe e micro-peças**: registrar níveis 1/2/3, modos Essencial/Oficina, kits de fixação/vedação e busca agrupada.
+- [ ] **Schema (campos opcionais/default, sem quebrar as 103 fichas atuais):**
+  - `technicalFacts[]` por peça: rótulo, valor/rótulo de faixa/unidade, fonte(s), confiança, status (`reviewed` ou `to-confirm`), observação. Cobre torques, folgas, dimensões, capacidades e medidas sem inventar precisão.
+  - `kits[]` / micro-peças vinculadas à peça-mãe ou montagem: id, tipo (fixador, vedação, presilha, lâmpada, fusível, insumo etc.), nome, quantidade, especificação (rosca/medida), posição, torque, OEMs, fontes, status.
+  - `optionalEquipment`/`applicability` simples para marcar “confirmar na unidade / opcional” sem esconder a peça.
+  - `fluidSpecs` ou bloco de insumos por sistema (óleo, arrefecimento, DOT 4, câmbio, A/C).
+- [ ] **Loader, lint e testes:** validar IDs/quantidades/fontes dos kits e fatos, impedir duplicação de peça-mãe, manter privacidade e retrocompatibilidade; `content:lint`, `test` e `content:coverage --check` no CI.
+- [ ] **UI progressiva:** ficha em três camadas internas (Entender / No carro / Oficina), preferência de densidade Essencial/Oficina persistida localmente e buscável, busca agrupada por tipo; manter abas globais atuais, acessibilidade e snapshots.
+- [ ] **Mapa de domínio por sistema:** estados explorado/entendido/praticado no mapa/lista de sistemas e “continuar de onde parei”.
+- [ ] **Mídia e 3D:** política para novos nós sem estourar o orçamento de GLBs (reaproveitar geometria, comprimir mais, dividir por sistema ou elevar teto com decisão explícita registrada).
+
+## 3. Lotes verticais
+
+Cada lote é uma fatia vertical completa (conteúdo + dados + mídia/3D + prática + testes). Não avançar para o próximo antes de fechar o critério de saída do anterior — a regra de ouro do projeto continua valendo.
+
+| Lote | Título                                              | Sistemas                                    | N1 (fichas + kits) | N2  | Objetivo                                                                                                                                               |
+| ---- | --------------------------------------------------- | ------------------------------------------- | ------------------ | --- | ------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| 0    | **Piloto — Arrefecimento completo**                 | `cooling`                                   | 10 (3 + 7)         | 1   | Fechar o primeiro sistema 100% Nível 1 e validar a fundação de detalhe progressivo (fatos técnicos, kits de fixação/vedação, oficina e prática).       |
+| 1    | **Motor AP-1600 e lubrificação — dados de oficina** | `engine`, `lubrication`                     | 14 (6 + 8)         | 3   | Completar o motor que já é o sistema mais maduro em 3D: lacunas de serviço (filtro de ar, retentores, anéis, fixação) e dados estruturados de oficina. |
+| 2    | **Ignição/injeção CFI e alimentação/escape**        | `ignition`, `fuel-exhaust`                  | 19 (10 + 9)        | 3   | Cobrir o coração do CFI/TBI e o escape: itens de falha e desgaste com rastreabilidade de OEM e diagnóstico.                                            |
+| 3    | **Freios e suspensão/direção — segurança**          | `brakes`, `suspension`                      | 19 (7 + 12)        | 0   | Fechar os itens de segurança e desgaste mais cobrados: pinças, mangueiras, freio de mão, pivôs, buchas, coxins, molas e direção.                       |
+| 4    | **Transmissão/embreagem e rodas**                   | `transmission`, `wheels`                    | 14 (4 + 10)        | 1   | Completar embreagem, coifas/retentores do câmbio, fixação da caixa, rolamentos de roda, calotas e estepe.                                              |
+| 5    | **Elétrica, iluminação e instrumentação**           | `electrical`, `lighting`, `instrumentation` | 20 (9 + 11)        | 1   | Detalhar carga/partida, correia Poly-V, fusíveis/relés, lâmpadas, interruptores, boia e painel sem criar um card por lâmpada ou fusível.               |
+| 6    | **HVAC, limpadores e conforto**                     | `hvac`, `wipers`, `comfort`                 | 18 (7 + 11)        | 4   | Cobrir resistência do ventilador, válvula do aquecedor, dutos, braços/bicos do limpador, antena, maçanetas, canaletas e retrovisores.                  |
+| 7    | **Carroceria e cabine/acabamento**                  | `body`, `cabin`                             | 17 (7 + 10)        | 2   | Finalizar o mapa visual e de acabamento: capô, grade/frisos, para-lamas, vedações, vidros, para-sóis, forro, tapetes, forros de porta e console.       |
+
+Critérios de saída de cada lote:
+
+### Lote 0 — Piloto — Arrefecimento completo
+
+- [ ] Todas as lacunas Nível 1 do sistema com ficha ou kit completo.
+- [ ] Dados de fluido, capacidade, torques e OEMs com fonte; pendências explícitas.
+- [ ] Uma ficha reformulada com camadas Entender / No carro / Oficina e micro-peças.
+- [ ] Procedimentos e diagnósticos revisados; testes, axe, snapshots e budgets verdes.
+
+### Lote 1 — Motor AP-1600 e lubrificação — dados de oficina
+
+- [ ] Lacunas Nível 1 cobertas; tabela de torques/folgas/variantes ligada a cada peça.
+- [ ] Kits de fixação do cabeçote, coletores, cárter, coxins e tampa estruturados.
+- [ ] Procedimento de filtro de ar e diagnóstico ampliado.
+
+### Lote 2 — Ignição/injeção CFI e alimentação/escape
+
+- [ ] Módulo TFI, tampa/rotor, injetor monoponto, atuadores e kit de vedação do CFI cobertos.
+- [ ] Silencioso, tubos, coxins, juntas e vedações de escape cobertos.
+- [ ] Procedimentos de teste de ignição/escape e diagnóstico de falha de marcha lenta atualizados.
+
+### Lote 3 — Freios e suspensão/direção — segurança
+
+- [ ] Todos os itens Nível 1 de freios e suspensão com ficha/kit e avisos de segurança.
+- [ ] Procedimentos de troca de pastilhas, sangria e inspeção de folgas com torques documentados.
+- [ ] Opção de direção hidráulica tratada como condicional à unidade.
+
+### Lote 4 — Transmissão/embreagem e rodas
+
+- [ ] Rolamento de desacoplamento, cabo de embreagem, coifas e retentores com ficha/kit.
+- [ ] Rolamentos/cubos de roda e fixação do estepe cobertos; divergência de embreagem 190/210 mm registrada.
+- [ ] Procedimento de inspeção de coifas/cabo e diagnóstico de ruído/vibração ampliados.
+
+### Lote 5 — Elétrica, iluminação e instrumentação
+
+- [ ] Correia Poly-V, solenoide, terminais, escovas e buzina cobertos.
+- [ ] Tabela de lâmpadas/fusíveis e kits de painel estruturados; boia e sensores ligados ao painel.
+- [ ] Procedimentos de teste de carga/partida e iluminação com valores de referência.
+
+### Lote 6 — HVAC, limpadores e conforto
+
+- [ ] Lacunas Nível 1 de HVAC, limpadores e conforto cobertas ou condicionadas à unidade.
+- [ ] Opções (A/C, vidros/travas elétricas, limpador traseiro) tratadas como condicionais.
+- [ ] Procedimentos de resistência do ventilador e regulagem de vidro manual.
+
+### Lote 7 — Carroceria e cabine/acabamento
+
+- [ ] Lacunas Nível 1 de carroceria e cabine cobertas; estrutura fica em Nível 2.
+- [ ] Kits de vedação, vidros e fixação de acabamento estruturados.
+- [ ] Diagnóstico de água/ferrugem e ruídos de acabamento ampliado.
+
+Critérios detalhados de DoD por peça/sistema e a arquitetura de apresentação estão em [coverage-gol-g2.md](coverage-gol-g2.md) seções 6 e 7.
+
+## 4. Lote 0 em detalhe — próximo trabalho
+
+**Piloto escolhido:** Arrefecimento (6 peças hoje, 1 procedimento, 1 diagnóstico, ~6,0 L de capacidade e dados já levantados em [technical-data.md](technical-data.md)). É pequeno o bastante para fechar de ponta a ponta e validar a fundação de detalhe sem retrabalho.
+
+### Checklist executável
+
+- [ ] **Fase A (fundação):** schema de fatos/kits + lint/testes + ficha em camadas + densidade + busca agrupada + mapa de domínio.
+- [ ] **Conteúdo Nível 1 (3 fichas novas):** Tampa do radiador; Interruptor térmico da ventoinha; Sensor de temperatura do líquido.
+- [ ] **Conteúdo Nível 1 (7 kits):** abraçadeiras/anéis; componentes internos e vedação da bomba d'água; polia/cubo da bomba; buchas/coxins do radiador; vedação/fixação do reservatório; resistência/conector do eletroventilador; defletores/condutores de ar do radiador (P2).
+- [ ] **Nível 2:** válvula reguladora do circuito de arrefecimento (conferir se a 505 base usa).
+- [ ] **Dados e insumos:** capacidade ~6,0 L com aquecedor, mistura 40% aditivo VW N-052.774-A060/G11 + 60% água, termostato 85–89 °C, torque da bomba 20 Nm, pressão da tampa e temperatura do interruptor — cada linha com fonte/status.
+- [ ] **OEMs:** extrair dos catálogos 1832/2008 para 505 base e validar etiqueta/VIN; registrar “confirmar na unidade” onde faltar.
+- [ ] **Mídia/3D:** ilustrações SVG das 3 novas peças + nós 3D detalhados em `catalog-parts.glb` (ou reaproveitamento justificado), respeitando o orçamento de GLBs; teste do manifesto 3D.
+- [ ] **Prática:** ampliar “Motor superaquece”; criar “Ventoinha não liga ou liga sempre” e “Consumo de água ou bolhas no reservatório”; procedimentos de troca do fluido/sangria, termostato e teste do eletroventilador/interruptor/sensor.
+- [ ] **Validação:** `lint`, `typecheck`, `test`, `content:lint`, `content:coverage --write` + `--check`, `build`, `check:budgets`, E2E/axe/snapshots; commit e deploy.
+- [ ] **Fechamento:** remover as lacunas concluídas do inventário e regenerar os documentos.
+
+## 5. Sessão de amanhã — primeira lista
+
+1. Revisar este plano e confirmar (ou ajustar) o piloto Arrefecimento e os modos Essencial/Oficina.
+2. Implementar a Fase A com um primeiro corte vertical: schema de `technicalFacts`/kits + loader/lint + ficha em camadas na peça piloto.
+3. Rodar os gates e abrir o Lote 0 com o conteúdo de Arrefecimento.
+4. Ao final de cada bloco: `pnpm content:coverage --write`, commitar com Conventional Commits e publicar.
+
+## 6. Riscos e decisões em aberto
+
+- **Orçamento de GLBs:** o total está em 4,46 MB para um teto de 5,00 MB (7 arquivos). Os próximos lotes exigem política explícita: reaproveitar nós/geometrias, comprimir mais, separar GLBs por sistema ou elevar o teto com justificativa e medição — não esconder o estouro.
+- **Direitos autorais:** catálogos são fonte de fatos (OEM, nome, grupo, aplicação). Não copiar desenhos, pranchas ou tabelas inteiras; textos/3D/ilustrações do app são próprios. Manter citações e nenhum PDF no Git.
+- **Explosão de entidades:** segurar Nível 3 fora da navegação, micro-peças em kits e Nível 2 no modo Oficina. Se uma peça nova não tem uso didático claro, ela é Nível 3.
+- **Variantes/ano:** 1995 é 505 base, mas o catálogo tem mudanças por data e opcionais. Registrar aplicação por linha; não corrigir ficha existente sem evidência (ex.: divergência de embreagem 190 mm no texto atual × 210 mm no grupo 141-10 da 505 no catálogo 2008).
+- **Conferência física:** o checklist [verification-checklist.md](verification-checklist.md) continua pendente; sem ele nada vira `verified`.
+- **Tamanho da ficha:** se uma ficha passar de ~2 telas no modo Essencial, algo está no nível errado — mover detalhe para Oficina/kit.
+
+## 7. Como manter a cobertura viva
+
+```bash
+pnpm content:coverage             # valida inventário/snapshot e imprime o resumo
+pnpm content:coverage --write     # regenera os 3 documentos de cobertura
+pnpm content:coverage --check     # falha se os documentos estiverem desatualizados
+```
+
+- Ao **concluir** uma lacuna: remover o item correspondente de `tools/content-coverage/data/gol-g2-inventory.json` e regenerar os docs.
+- Ao **descobrir** uma lacuna: adicionar com nível, forma (ficha/kit), prioridade, grupo(s) de catálogo e observação; validar com `content:coverage`.
+- Ao alterar conteúdo (peças, procedimentos, diagnósticos, fontes): regenerar os docs; o CI confere `--check`.
