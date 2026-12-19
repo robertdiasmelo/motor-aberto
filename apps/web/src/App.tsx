@@ -4,6 +4,7 @@ import { lazy, Suspense, useEffect, useMemo, useRef, useState } from "react";
 import { FeedbackPreferences } from "./components/FeedbackPreferences";
 import { Icon, type IconName } from "./components/Icon";
 import { InfoSheet, type InfoTopic } from "./components/InfoSheet";
+import OemCatalogDialog from "./components/OemCatalogDialog";
 import { OnboardingTutorial } from "./components/OnboardingTutorial";
 import ProgressPanel from "./components/ProgressPanel";
 import SystemMasteryPanel from "./components/SystemMasteryPanel";
@@ -478,6 +479,7 @@ function VehicleWorkspace({
   const [cameraPreset, setCameraPreset] = useState<CameraPreset>("threeQuarter");
   const [filtersOpen, setFiltersOpen] = useState(false);
   const [helpOpen, setHelpOpen] = useState(false);
+  const [oemCatalogOpen, setOemCatalogOpen] = useState(false);
   const [procedurePlayerActive, setProcedurePlayerActive] = useState(false);
   const [detailSheetOpen, setDetailSheetOpen] = useState(false);
   const [detailLayerRequest, setDetailLayerRequest] = useState<DetailLayer | null>(null);
@@ -1127,6 +1129,20 @@ function VehicleWorkspace({
             </div>
           </div>
 
+          {detailDensity === "workshop" ? (
+            <button
+              type="button"
+              className="oem-catalog-trigger"
+              data-testid="oem-catalog-open"
+              onClick={() => {
+                setOemCatalogOpen(true);
+                setFiltersOpen(false);
+              }}
+            >
+              Consultar catálogo OEM · Nível 3
+            </button>
+          ) : null}
+
           <div className="sidebar__section">
             <div className="sidebar__eyebrow">
               {catalog.systems.length > 1 ? "Sistemas e peças" : "Partes do motor"}
@@ -1769,6 +1785,7 @@ function VehicleWorkspace({
         />
       ) : null}
       {helpOpen ? <HelpSheet onClose={() => setHelpOpen(false)} /> : null}
+      {oemCatalogOpen ? <OemCatalogDialog onClose={() => setOemCatalogOpen(false)} /> : null}
       {infoTopic ? <InfoSheet topic={infoTopic} onClose={() => setInfoTopic(null)} /> : null}
       {maintenanceRequest ? (
         <MaintenanceLogDialog

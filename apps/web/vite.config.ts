@@ -104,7 +104,7 @@ self.addEventListener("fetch", (event) => {
     return;
   }
 
-  if (url.pathname.startsWith("/models/")) {
+  if (url.pathname.startsWith("/models/") || url.pathname.startsWith("/catalog/")) {
     event.respondWith(modelResponse(request));
     return;
   }
@@ -127,6 +127,7 @@ function serviceWorkerPlugin(): Plugin {
       const precacheFiles = allFiles
         .filter((file) => file !== "sw.js" && file !== "_headers")
         .filter((file) => !file.startsWith("models/"))
+        .filter((file) => !file.startsWith("catalog/"))
         .filter((file) => !file.endsWith(".map"))
         .filter((file) => !file.endsWith(".txt"))
         .sort((a, b) => a.localeCompare(b));

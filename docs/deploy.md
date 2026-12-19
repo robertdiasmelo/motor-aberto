@@ -32,7 +32,7 @@ Sem os segredos configurados o job de deploy falha e não afeta o CI de qualidad
 
 ## PWA e service worker
 
-- `dist/sw.js` é gerado no build pelo plugin em `apps/web/vite.config.ts`: precache versionado de HTML, JS, CSS, fontes e ícones; cache em runtime dos GLBs em `/models/`.
+- `dist/sw.js` é gerado no build pelo plugin em `apps/web/vite.config.ts`: precache versionado de HTML, JS, CSS, fontes e ícones; cache em runtime dos GLBs em `/models/` e do índice OEM Nível 3 em `/catalog/` (carregado só ao abrir a consulta no modo Oficina).
 - O registro ocorre só em produção (`import.meta.env.PROD`) em `apps/web/src/pwa.ts`.
 - Testes E2E rodam contra o build de preview (não o dev server) para validar o service worker de verdade, incluindo recarga offline.
 - Se o app mudar de estratégia de cache, incremente a lógica do plugin — o nome dos caches inclui o hash do build e limpa versões antigas no `activate`.

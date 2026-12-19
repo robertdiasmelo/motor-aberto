@@ -59,6 +59,9 @@ for (const artifact of requiredArtifacts) {
     errors.push(`Artefato de build ausente: ${DIST_DIR}/${artifact}`);
   }
 }
+if (!existsSync(join(DIST_DIR, "catalog", "gol-g2-2008-oem.json"))) {
+  errors.push("Índice OEM Nível 3 ausente: apps/web/dist/catalog/gol-g2-2008-oem.json");
+}
 
 // O GLTFLoader converte texturas embutidas dos GLBs em URLs blob: e as busca
 // via fetch; sem `blob:` em connect-src a CSP bloqueia as texturas (pneus e
@@ -125,6 +128,15 @@ const checks: BudgetCheck[] = [
     actual: cssFiles.reduce((total, file) => total + gzipSize(join(ASSETS_DIR, file)), 0),
     limit: 17.5 * KB,
     format: "kb",
+  },
+  {
+    label: "Índice OEM Nível 3 (JSON)",
+    actual: (() => {
+      const file = join(DIST_DIR, "catalog", "gol-g2-2008-oem.json");
+      return existsSync(file) ? rawSize(file) : 0;
+    })(),
+    limit: 3.5 * MB,
+    format: "mb",
   },
   {
     label: "Total de GLBs",
