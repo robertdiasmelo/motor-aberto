@@ -39,10 +39,10 @@ export const UNDERBODY_FINISH: Record<string, CarFinish> = {
     envMapIntensity: 1.02,
   },
   "Aço forjado escuro": {
-    color: "#30373c",
-    metalness: 0.62,
-    roughness: 0.48,
-    envMapIntensity: 0.82,
+    color: "#3d464e",
+    metalness: 0.64,
+    roughness: 0.46,
+    envMapIntensity: 0.9,
   },
   "Aço usinado": {
     color: "#afb4b7",
@@ -97,6 +97,66 @@ export const UNDERBODY_FINISH: Record<string, CarFinish> = {
     metalness: 0.06,
     roughness: 0.5,
     envMapIntensity: 0.82,
+  },
+  "Pastilha de freio": {
+    color: "#45423d",
+    metalness: 0.05,
+    roughness: 0.82,
+    envMapIntensity: 0.55,
+  },
+  "Lona de freio": {
+    color: "#70573c",
+    metalness: 0.04,
+    roughness: 0.86,
+    envMapIntensity: 0.52,
+  },
+  "Banda de rodagem": {
+    color: "#191c20",
+    metalness: 0.02,
+    roughness: 0.9,
+    envMapIntensity: 0.45,
+  },
+  "Flanco do pneu": {
+    color: "#24282d",
+    metalness: 0.02,
+    roughness: 0.84,
+    envMapIntensity: 0.5,
+  },
+  "Aro usinado": {
+    color: "#9aa5af",
+    metalness: 0.78,
+    roughness: 0.32,
+    envMapIntensity: 1.06,
+  },
+  "Porca de roda": {
+    color: "#c3c8cc",
+    metalness: 0.9,
+    roughness: 0.22,
+    envMapIntensity: 1.2,
+  },
+  "Cubo central": {
+    color: "#5b6670",
+    metalness: 0.78,
+    roughness: 0.34,
+    envMapIntensity: 1.04,
+  },
+  "Sede da porca": {
+    color: "#14171a",
+    metalness: 0.3,
+    roughness: 0.58,
+    envMapIntensity: 0.5,
+  },
+  "Válvula do pneu": {
+    color: "#141517",
+    metalness: 0.06,
+    roughness: 0.8,
+    envMapIntensity: 0.42,
+  },
+  "Peso de balanceamento": {
+    color: "#7c848b",
+    metalness: 0.84,
+    roughness: 0.34,
+    envMapIntensity: 1.0,
   },
   "Plástico semibrilho": {
     color: "#1a1d20",
@@ -189,10 +249,10 @@ export const UNDERBODY_FINISH: Record<string, CarFinish> = {
     envMapIntensity: 0.78,
   },
   "Amortecedor preto": {
-    color: "#1c1f22",
-    metalness: 0.5,
-    roughness: 0.42,
-    envMapIntensity: 0.84,
+    color: "#2b3137",
+    metalness: 0.52,
+    roughness: 0.4,
+    envMapIntensity: 0.92,
   },
   "Mola de aço": {
     color: "#7a8186",
@@ -201,10 +261,10 @@ export const UNDERBODY_FINISH: Record<string, CarFinish> = {
     envMapIntensity: 0.98,
   },
   "Disco de freio usinado": {
-    color: "#a4a9ac",
-    metalness: 0.9,
-    roughness: 0.26,
-    envMapIntensity: 1.14,
+    color: "#b9bfc3",
+    metalness: 0.86,
+    roughness: 0.32,
+    envMapIntensity: 1.1,
   },
   "Pinça pintada": {
     color: "#9d2a21",
@@ -213,10 +273,10 @@ export const UNDERBODY_FINISH: Record<string, CarFinish> = {
     envMapIntensity: 0.88,
   },
   "Tambor de freio fundido": {
-    color: "#444a4e",
-    metalness: 0.58,
-    roughness: 0.6,
-    envMapIntensity: 0.76,
+    color: "#5d666d",
+    metalness: 0.66,
+    roughness: 0.54,
+    envMapIntensity: 0.88,
   },
 };
 

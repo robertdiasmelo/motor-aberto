@@ -102,6 +102,8 @@ M = {
     "cable_red": material("Cabo vermelho", "#9c2b23", 0.04, 0.5),
     "cable_black": material("Cabo preto", "#141619", 0.04, 0.55),
     "ceramic": material("Cerâmica de vela", "#d7d3c6", 0.04, 0.34),
+    "friction": material("Pastilha de freio", "#45423d", 0.04, 0.78),
+    "lining": material("Lona de freio", "#6b523a", 0.04, 0.82),
 }
 
 
@@ -166,7 +168,7 @@ def rod(name, a, b, radius, mat, vertices=24, bevel=0.001):
     a, b = Vector(a), Vector(b)
     d = b - a
     obj = cyl(name, (a + b) / 2, radius, d.length, mat, "Y", vertices, bevel)
-    obj.rotation_euler = Vector((0, 1, 0)).rotation_difference(d.normalized()).to_euler()
+    obj.rotation_euler = Vector((0, 0, 1)).rotation_difference(d.normalized()).to_euler()
     return obj
 
 
@@ -285,7 +287,7 @@ def cv_boot(name, a, b, r1, r2, mat=None):
         r = r1 + (r2 - r1) * t
         center = a + d * t
         obj = torus(f"{name}-bellows-{i}", tuple(center), r, r * 0.34, mat, "Y")
-        obj.rotation_euler = Vector((0, 1, 0)).rotation_difference(direction).to_euler()
+        obj.rotation_euler = Vector((0, 0, 1)).rotation_difference(direction).to_euler()
     # soft cone core
     obj = cyl(
         name + "-core",
@@ -298,11 +300,85 @@ def cv_boot(name, a, b, r1, r2, mat=None):
         0.001,
         radius2=min(r1, r2) * 0.56,
     )
-    obj.rotation_euler = Vector((0, 1, 0)).rotation_difference(direction).to_euler()
+    obj.rotation_euler = Vector((0, 0, 1)).rotation_difference(direction).to_euler()
     # clamps
     for p, r in ((a, r1), (b, r2)):
         clamp = torus(name + "-clamp", tuple(p), r * 0.82, 0.0025, M["steel"], "Y")
-        clamp.rotation_euler = Vector((0, 1, 0)).rotation_difference(direction).to_euler()
+        clamp.rotation_euler = Vector((0, 0, 1)).rotation_difference(direction).to_euler()
+
+
+def _finish_mesh(name, verts, faces, mat, bevel=0.002, smooth=True):
+    mesh = bpy.data.meshes.new(name)
+    mesh.from_pydata(verts, [], faces)
+    mesh.validate()
+    mesh.update()
+    obj = bpy.data.objects.new(name, mesh)
+    bpy.context.collection.objects.link(obj)
+    bpy.context.view_layer.objects.active = obj
+    bpy.ops.object.select_all(action="DESELECT")
+    obj.select_set(True)
+    bpy.ops.object.mode_set(mode="EDIT")
+    bpy.ops.mesh.select_all(action="SELECT")
+    bpy.ops.mesh.normals_make_consistent(inside=False)
+    bpy.ops.object.mode_set(mode="OBJECT")
+    obj.select_set(False)
+    return finish(obj, mat, bevel, smooth=smooth)
+
+
+def hollow_disc(name, center, r_outer, r_inner, depth, mat, axis="X", segments=48, bevel=0.002):
+    verts = []
+    faces = []
+    n = segments
+    half = depth / 2.0
+    for sign in (-1, 1):
+        for r in (r_outer, r_inner):
+            for i in range(n):
+                a = math.tau * i / n
+                lx, ly, lz = math.cos(a) * r, math.sin(a) * r, sign * half
+                if axis == "X":
+                    verts.append((center[0] + lz, center[1] + lx, center[2] + ly))
+                elif axis == "Y":
+                    verts.append((center[0] + lx, center[1] + lz, center[2] + ly))
+                else:
+                    verts.append((center[0] + lx, center[1] + ly, center[2] + lz))
+
+    def idx(sign_idx, ring, i):
+        return sign_idx * (2 * n) + ring * n + (i % n)
+
+    for i in range(n):
+        j = (i + 1) % n
+        faces.append((idx(0, 0, i), idx(0, 0, j), idx(0, 1, j), idx(0, 1, i)))
+        faces.append((idx(1, 0, i), idx(1, 1, i), idx(1, 1, j), idx(1, 0, j)))
+        faces.append((idx(0, 0, i), idx(1, 0, i), idx(1, 0, j), idx(0, 0, j)))
+        faces.append((idx(0, 1, i), idx(0, 1, j), idx(1, 1, j), idx(1, 1, i)))
+    return _finish_mesh(name, verts, faces, mat, bevel)
+
+
+def arc_prism(name, center, r_inner, r_outer, depth, start, end, mat, segments=14, bevel=0.002):
+    verts = []
+    faces = []
+    half = depth / 2.0
+    m = segments
+    for sign in (-1, 1):
+        for i in range(m + 1):
+            a = start + (end - start) * i / m
+            verts.append((center[0] + math.cos(a) * r_outer, center[1] + math.sin(a) * r_outer, center[2] + sign * half))
+        for i in range(m + 1):
+            a = start + (end - start) * i / m
+            verts.append((center[0] + math.cos(a) * r_inner, center[1] + math.sin(a) * r_inner, center[2] + sign * half))
+    stride = 2 * (m + 1)
+
+    def idx(sign_idx, ring, i):
+        return sign_idx * stride + ring * (m + 1) + i
+
+    for i in range(m):
+        faces.append((idx(0, 0, i), idx(0, 0, i + 1), idx(0, 1, i + 1), idx(0, 1, i)))
+        faces.append((idx(1, 0, i), idx(1, 1, i), idx(1, 1, i + 1), idx(1, 0, i + 1)))
+        faces.append((idx(0, 0, i), idx(1, 0, i), idx(1, 0, i + 1), idx(0, 0, i + 1)))
+        faces.append((idx(0, 1, i), idx(0, 1, i + 1), idx(1, 1, i + 1), idx(1, 1, i)))
+    for i in (0, m):
+        faces.append((idx(0, 0, i), idx(0, 1, i), idx(1, 1, i), idx(1, 0, i)))
+    return _finish_mesh(name, verts, faces, mat, bevel)
 
 
 # ---------------------------------------------------------------- BODY / FLOOR PAN
@@ -579,13 +655,15 @@ def build_transmission():
     bolt_circle("cambio-campanula-parafusos", (-0.532, 0.41, 0.0), 0.185, 10, 0.007, 0.018, "X")
     # ribbed gearbox main case
     box("cambio-carcaca", (-0.32, 0.405, 0.0), (0.44, 0.30, 0.36), M["alu"], 0.045)
-    for z in (-0.155, 0.155):
+    for z in (-0.184, 0.184):
         for x in (-0.48, -0.36, -0.24, -0.12):
-            box("cambio-nervura-vertical", (x, 0.41, z), (0.018, 0.24, 0.016), M["alu_light"], 0.004)
-        box("cambio-nervura-long", (-0.32, 0.53, z), (0.36, 0.018, 0.016), M["alu_light"], 0.004)
+            box("cambio-nervura-vertical", (x, 0.41, z), (0.018, 0.24, 0.014), M["alu_light"], 0.004)
+        box("cambio-nervura-long", (-0.32, 0.495, z), (0.36, 0.016, 0.014), M["alu_light"], 0.004)
+    for z in (-0.105, 0.0, 0.105):
+        box("cambio-nervura-topo", (-0.32, 0.557, z), (0.34, 0.014, 0.022), M["alu_light"], 0.004)
     for x in (-0.50, -0.14):
         for z in (-0.14, 0.14):
-            bolt("cambio-parafuso", (x, 0.55, z), 0.0065, 0.024, M["zinc"], "Y")
+            bolt("cambio-parafuso", (x, 0.56, z), 0.0065, 0.024, M["zinc"], "Y")
     # differential side covers / output flanges
     for side in (-1, 1):
         cyl("cambio-diferencial-tampa", (-0.42, 0.36, side * 0.18), 0.11, 0.075, M["alu"], "Z", 40, 0.005)
@@ -610,6 +688,99 @@ def build_transmission():
     box("embreagem-garfo", (-0.59, 0.36, 0.215), (0.12, 0.025, 0.035), M["steel_dark"], 0.006, (0, 0, 0.25))
     tube("embreagem-cabo", [(-0.58, 0.36, 0.24), (-0.45, 0.48, 0.32), (-0.12, 0.66, 0.34), (0.4, 0.66, 0.28)], 0.0055, M["plastic"])
     tube("velocimetro-cabo", [(-0.02, 0.39, -0.11), (0.1, 0.3, -0.16), (0.35, 0.2, -0.22)], 0.0045, M["plastic"])
+
+    # ------------------------------------------------------------ embreagem: disco + platô
+    hollow_disc("embreagem-disco-pista", (-0.635, 0.41, 0.0), 0.098, 0.064, 0.011, M["friction"], "X", 48, 0.002)
+    hollow_disc("embreagem-disco-alma", (-0.635, 0.41, 0.0), 0.066, 0.033, 0.009, M["steel"], "X", 40, 0.0015)
+    cyl("embreagem-disco-cubo", (-0.635, 0.41, 0.0), 0.032, 0.022, M["steel_dark"], "X", 32, 0.003)
+    cyl("embreagem-disco-furo", (-0.635, 0.41, 0.0), 0.019, 0.024, M["undercoat"], "X", 24, 0)
+    for idx in range(4):
+        a = idx * math.pi / 2 + 0.35
+        cyl(
+            f"embreagem-disco-mola-{idx}",
+            (-0.635, 0.41 + math.cos(a) * 0.047, math.sin(a) * 0.047),
+            0.009,
+            0.019,
+            M["copper"],
+            "X",
+            16,
+            0.0015,
+        )
+    for idx in range(6):
+        a = idx * math.tau / 6
+        cyl(
+            f"embreagem-disco-rebite-{idx}",
+            (-0.635, 0.41 + math.cos(a) * 0.058, math.sin(a) * 0.058),
+            0.0035,
+            0.014,
+            M["zinc"],
+            "X",
+            12,
+            0.0008,
+        )
+    for idx in range(4):
+        a = idx * math.pi / 2 + 0.78
+        box(
+            f"embreagem-disco-ranhura-{idx}",
+            (-0.635, 0.41 + math.cos(a) * 0.081, math.sin(a) * 0.081),
+            (0.0125, 0.032, 0.004),
+            M["undercoat"],
+            0.001,
+            (a, 0, 0),
+        )
+    hollow_disc("embreagem-plato-tampa", (-0.585, 0.41, 0.0), 0.105, 0.054, 0.016, M["steel_dark"], "X", 48, 0.002)
+    hollow_disc("embreagem-plato-anel", (-0.594, 0.41, 0.0), 0.094, 0.074, 0.008, M["steel"], "X", 48, 0.0015)
+    hollow_disc("embreagem-plato-diafragma", (-0.571, 0.41, 0.0), 0.074, 0.033, 0.004, M["steel"], "X", 48, 0.001)
+    for idx in range(14):
+        a = idx * math.tau / 14
+        box(
+            f"embreagem-plato-dedo-{idx}",
+            (-0.566, 0.41 + math.cos(a) * 0.048, math.sin(a) * 0.048),
+            (0.005, 0.036, 0.010),
+            M["steel"],
+            0.0015,
+            (a, 0, 0),
+        )
+    torus("embreagem-plato-diafragma-aro", (-0.566, 0.41, 0.0), 0.031, 0.0045, M["steel"], "X", 48, 8)
+    bolt_circle("embreagem-plato-parafuso", (-0.577, 0.41, 0.0), 0.100, 6, 0.005, 0.022, "X")
+
+    # ------------------------------------------------------------ diferencial: carcaça, coroa e flanges
+    cyl("cambio-diferencial-carcaca", (-0.42, 0.36, 0.0), 0.072, 0.26, M["alu"], "Z", 40, 0.008)
+    hollow_disc("cambio-diferencial-coroa", (-0.42, 0.36, 0.0), 0.108, 0.075, 0.022, M["steel"], "X", 56, 0.002)
+    for idx in range(40):
+        a = idx * math.tau / 40
+        box(
+            f"cambio-diferencial-dente-{idx}",
+            (-0.42, 0.36 + math.cos(a) * 0.117, math.sin(a) * 0.117),
+            (0.022, 0.016, 0.014),
+            M["steel"],
+            0.0015,
+            (a, 0, 0),
+        )
+    bolt_circle("cambio-diferencial-coroa-parafuso", (-0.433, 0.36, 0.0), 0.078, 10, 0.005, 0.024, "X")
+
+    # ------------------------------------------------------------ alavanca e cabos de seleção
+    tube(
+        "cambio-marcha-cabo-selecao",
+        [(-0.18, 0.66, 0.12), (-0.10, 0.57, 0.13), (-0.01, 0.47, 0.12), (0.09, 0.42, 0.10)],
+        0.0085,
+        M["plastic_gray"],
+    )
+    tube(
+        "cambio-marcha-cabo-engate",
+        [(-0.20, 0.64, 0.07), (-0.11, 0.54, 0.04), (-0.01, 0.45, 0.02), (0.09, 0.40, 0.0)],
+        0.0085,
+        M["plastic_gray"],
+    )
+    for label, cy, cz in (("selecao", 0.42, 0.10), ("engate", 0.40, 0.0)):
+        cyl(f"cambio-marcha-cabo-{label}-ponta", (0.09, cy, cz), 0.012, 0.045, M["zinc"], "X", 16, 0.003)
+        cyl(f"cambio-marcha-cabo-{label}-coifa", (0.052, cy + 0.005, cz), 0.011, 0.026, M["rubber"], "X", 16, 0.002)
+    box("cambio-marcha-suporte", (0.02, 0.42, 0.05), (0.06, 0.05, 0.16), M["steel_dark"], 0.008)
+    for dz in (-0.04, 0.04):
+        bolt("cambio-marcha-suporte-parafuso", (0.02, 0.45, 0.05 + dz), 0.0045, 0.02, M["zinc"], "Y")
+    box("cambio-marcha-guia", (-0.28, 0.505, 0.05), (0.07, 0.07, 0.09), M["steel_dark"], 0.008)
+    bolt("cambio-marcha-guia-parafuso", (-0.28, 0.49, 0.05), 0.0045, 0.02, M["zinc"], "Y")
+    sphere("cambio-marcha-alavanca-pomo", (-0.18, 0.66, 0.12), 0.022, M["plastic_satin"])
     # rear mount on tunnel crossmember
     box("cambio-suporte-traseiro", (0.02, 0.34, 0.0), (0.10, 0.09, 0.28), M["steel_dark"], 0.012)
     cyl("cambio-coxim", (0.02, 0.325, 0.0), 0.048, 0.065, M["bush"], "Z", 32, 0.006)
@@ -662,9 +833,10 @@ def build_suspension():
     # steering rack & pinion, tie rods, column
     cyl("direcao-carcaca", (-1.0, 0.285, 0.0), 0.036, 0.72, M["alu"], "Z", 40, 0.004)
     for side in (-1, 1):
-        cv_boot("direcao-fole", (-1.0, 0.285, side * 0.37), (-1.0, 0.28, side * 0.49), 0.028, 0.025)
-        rod("direcao-tirante", (-1.0, 0.28, side * 0.49), (FRONT_AXLE + 0.085, 0.285, side * 0.515), 0.011, M["steel"], 16)
-        sphere("direcao-rotula", (FRONT_AXLE + 0.085, 0.285, side * 0.515), 0.022, M["steel"])
+        lado = "esq" if side < 0 else "dir"
+        cv_boot(f"direcao-fole-{lado}", (-1.0, 0.285, side * 0.37), (-1.0, 0.28, side * 0.49), 0.028, 0.025)
+        rod(f"direcao-tirante-{lado}", (-1.0, 0.28, side * 0.49), (FRONT_AXLE + 0.085, 0.285, side * 0.515), 0.011, M["steel"], 16)
+        sphere(f"direcao-rotula-{lado}", (FRONT_AXLE + 0.085, 0.285, side * 0.515), 0.022, M["steel"])
         box("direcao-suporte", (-1.0, 0.235, side * 0.28), (0.06, 0.10, 0.045), M["steel_dark"], 0.008)
     cyl("direcao-pinhao", (-1.0, 0.32, -0.20), 0.042, 0.12, M["alu_light"], "Y", 32, 0.005)
     tube("direcao-coluna", [(-1.0, 0.36, -0.20), (-0.88, 0.48, -0.18), (-0.62, 0.68, 0.18)], 0.017, M["steel"],)
@@ -704,6 +876,27 @@ def build_suspension():
         box("traseira-clipe-linha", (1.28, 0.335, z), (0.04, 0.02, 0.03), M["plastic"], 0.004)
 
 
+    # detalhes da caixa de direção, terminais e coluna
+    for z in (-0.27, 0.27):
+        torus("direcao-carcaca-bucha", (-1.0, 0.285, z), 0.039, 0.009, M["rubber"], "Z", 32, 8)
+    cyl("direcao-carcaca-tampa", (-1.0, 0.36, -0.20), 0.032, 0.012, M["steel"], "Y", 24, 0.003)
+    bolt_circle("direcao-pinhao-parafuso", (-1.0, 0.375, -0.20), 0.024, 3, 0.0035, 0.012, "Y")
+    rod("direcao-coluna-camisa", (-0.84, 0.51, -0.10), (-0.64, 0.66, 0.12), 0.028, M["steel_dark"], 24)
+    rod("direcao-coluna-camisa-aba", (-0.842, 0.508, -0.103), (-0.826, 0.520, -0.083), 0.033, M["steel"], 24)
+    rod("direcao-coluna-camisa-aba-superior", (-0.654, 0.650, 0.107), (-0.638, 0.663, 0.127), 0.033, M["steel"], 24)
+    box("direcao-coluna-suporte", (-0.76, 0.56, 0.0), (0.05, 0.055, 0.06), M["steel_dark"], 0.008)
+    bolt("direcao-coluna-suporte-parafuso", (-0.76, 0.59, 0.0), 0.0045, 0.02, M["zinc"], "Y")
+    sphere("direcao-junta-inferior", (-0.88, 0.48, -0.18), 0.024, M["steel"])
+    for idx, (dy, dz) in enumerate(((0.026, 0.0), (-0.026, 0.0), (0.0, 0.026), (0.0, -0.026))):
+        box(
+            f"direcao-junta-cruz-{idx}",
+            (-0.88, 0.48 + dy, -0.18 + dz),
+            (0.020, 0.020 if dy else 0.009, 0.009 if dy else 0.020),
+            M["steel_dark"],
+            0.002,
+        )
+
+
 # ---------------------------------------------------------------- BRAKES
 def build_brakes():
     set_group("brakes")
@@ -717,23 +910,67 @@ def build_brakes():
     for dz in (-0.03, 0.03):
         cyl("freio-reservatorio-bocal", (-0.48, 0.735, 0.42 + dz), 0.018, 0.045, M["label_white"], "Y", 20, 0.004)
     bolt_circle("freio-booster-parafusos", (-0.56, 0.69, 0.42), 0.10, 4, 0.006, 0.018, "X")
+    # detalhes do cilindro mestre, reservatório e servo
+    for x in (-0.525, -0.465, -0.405):
+        torus("freio-cilindro-mestre-cinta", (x, 0.69, 0.42), 0.046, 0.0035, M["steel"], "X", 36, 8)
+    for idx, dz in enumerate((-0.055, 0.055)):
+        cyl(f"freio-cilindro-mestre-saida-{idx}", (-0.43, 0.69, 0.42 + dz), 0.010, 0.032, M["zinc"], "Z", 16, 0.002)
+    rod("freio-cilindro-mestre-haste", (-0.57, 0.69, 0.42), (-0.535, 0.69, 0.42), 0.010, M["steel"], 16)
+    torus("freio-cilindro-mestre-coifa", (-0.538, 0.69, 0.42), 0.018, 0.007, M["rubber"], "X", 24, 8)
+    box("freio-reservatorio-cinta", (-0.48, 0.775, 0.42), (0.126, 0.014, 0.096), M["label_white"], 0.005)
+    for idx, y in enumerate((0.797, 0.781)):
+        box(
+            f"freio-reservatorio-marca-{idx}",
+            (-0.455, y, 0.466),
+            (0.038, 0.004, 0.002),
+            M["plastic_satin"],
+            0.0005,
+        )
+    cyl("freio-booster-valvula", (-0.62, 0.82, 0.42), 0.019, 0.045, M["plastic_satin"], "Y", 24, 0.004)
+    torus("freio-booster-valvula-anel", (-0.62, 0.843, 0.42), 0.018, 0.004, M["steel"], "Y", 24, 6)
+    tube(
+        "freio-booster-mangueira",
+        [(-0.62, 0.833, 0.42), (-0.58, 0.86, 0.39), (-0.52, 0.90, 0.32), (-0.46, 0.92, 0.26)],
+        0.007,
+        M["rubber"],
+    )
     # front brake discs + calipers + shields
     for side in (-1, 1):
+        lado = "esq" if side < 0 else "dir"
         z = side * (FRONT_TRACK_HALF - 0.115)
-        cyl("freio-disco-dianteiro", (FRONT_AXLE, WHEEL_Y, z), 0.137, 0.022, M["brake"], "Z", 56, 0.003)
-        cyl("freio-disco-dianteiro-pista", (FRONT_AXLE, WHEEL_Y, z + side * 0.012), 0.121, 0.004, M["steel"], "Z", 56, 0.001)
+        cyl(f"freio-disco-{lado}-dianteiro", (FRONT_AXLE, WHEEL_Y, z), 0.137, 0.022, M["brake"], "Z", 56, 0.003)
+        cyl(f"freio-disco-{lado}-pista", (FRONT_AXLE, WHEEL_Y, z + side * 0.012), 0.121, 0.004, M["steel"], "Z", 56, 0.001)
         for k in range(24):
             a = k * math.pi / 12
-            cyl("freio-disco-ventilacao", (FRONT_AXLE + 0.102 * math.cos(a), WHEEL_Y + 0.102 * math.sin(a), z + side * 0.014), 0.0055, 0.002, M["undercoat"], "Z", 12, 0)
-        cyl("freio-disco-chapeu", (FRONT_AXLE, WHEEL_Y, z - side * 0.025), 0.066, 0.055, M["steel_dark"], "Z", 40, 0.005)
-        cyl("freio-disco-aba", (FRONT_AXLE, WHEEL_Y, z - side * 0.05), 0.082, 0.008, M["steel"], "Z", 40, 0.003)
-        bolt_circle("freio-disco-cubo-parafusos", (FRONT_AXLE, WHEEL_Y, z - side * 0.052), 0.055, 4, 0.006, 0.012, "Z")
+            cyl(f"freio-disco-{lado}-ventilacao-{k}", (FRONT_AXLE + 0.102 * math.cos(a), WHEEL_Y + 0.102 * math.sin(a), z + side * 0.014), 0.0055, 0.002, M["undercoat"], "Z", 12, 0)
+        cyl(f"freio-disco-{lado}-chapeu", (FRONT_AXLE, WHEEL_Y, z - side * 0.025), 0.066, 0.055, M["steel_dark"], "Z", 40, 0.005)
+        cyl(f"freio-disco-{lado}-aba", (FRONT_AXLE, WHEEL_Y, z - side * 0.05), 0.082, 0.008, M["steel"], "Z", 40, 0.003)
+        bolt_circle(f"freio-disco-{lado}-cubo-parafusos", (FRONT_AXLE, WHEEL_Y, z - side * 0.052), 0.055, 4, 0.006, 0.012, "Z")
         # caliper floating around disc edge
         cal_angle = -0.55 + (0.55 if side < 0 else -0.55)
         cx = FRONT_AXLE + 0.112 * math.cos(cal_angle)
         cy = WHEEL_Y + 0.112 * math.sin(cal_angle)
         box("freio-pinca", (cx, cy, z), (0.085, 0.15, 0.07), M["caliper_red"], 0.018, (0, 0, cal_angle))
-        box("freio-pinca-pastilha", (cx - 0.02 * math.cos(cal_angle), cy - 0.02 * math.sin(cal_angle), z), (0.045, 0.09, 0.082), M["steel_dark"], 0.004, (0, 0, cal_angle))
+        lado = "esq" if side < 0 else "dir"
+        for pad_face in (-1, 1):
+            pad_x = cx - 0.008 * math.cos(cal_angle)
+            pad_y = cy - 0.008 * math.sin(cal_angle)
+            box(
+                f"freio-pastilha-{lado}-{pad_face}-base",
+                (pad_x, pad_y, z + pad_face * 0.0215),
+                (0.052, 0.072, 0.006),
+                M["steel"],
+                0.003,
+                (0, 0, cal_angle),
+            )
+            box(
+                f"freio-pastilha-{lado}-{pad_face}-lonas",
+                (pad_x, pad_y, z + pad_face * 0.0155),
+                (0.048, 0.068, 0.007),
+                M["friction"],
+                0.002,
+                (0, 0, cal_angle),
+            )
         cyl("freio-pinca-pistao", (cx, cy, z + side * 0.04), 0.028, 0.022, M["alu"], "Z", 28, 0.004)
         cyl("freio-sangria", (cx + 0.035 * math.cos(cal_angle), cy + 0.035 * math.sin(cal_angle), z + side * 0.02), 0.007, 0.026, M["zinc"], "Y", 12, 0.001)
         tube("freio-mangueira-dianteira", [(cx, cy + 0.04, z + side * 0.035), (cx + 0.07, cy + 0.16, side * 0.44), (FRONT_AXLE + 0.22, 0.52, side * 0.40)], 0.006, M["rubber"])
@@ -741,13 +978,67 @@ def build_brakes():
         cyl("freio-escudo-dianteiro", (FRONT_AXLE, WHEEL_Y, z - side * 0.055), 0.155, 0.006, M["steel_dark"], "Z", 48, 0.003)
     # rear drum brakes
     for side in (-1, 1):
+        lado = "esq" if side < 0 else "dir"
         z = side * (REAR_TRACK_HALF - 0.105)
-        cyl("freio-tambor-traseiro", (REAR_AXLE, WHEEL_Y, z), 0.139, 0.068, M["drum"], "Z", 48, 0.006)
-        cyl("freio-tambor-face", (REAR_AXLE, WHEEL_Y, z + side * 0.035), 0.133, 0.006, M["steel_dark"], "Z", 48, 0.003)
-        cyl("freio-tambor-centro", (REAR_AXLE, WHEEL_Y, z + side * 0.04), 0.064, 0.012, M["steel"], "Z", 36, 0.003)
-        bolt_circle("freio-tambor-parafusos", (REAR_AXLE, WHEEL_Y, z + side * 0.045), 0.048, 4, 0.005, 0.012, "Z")
+        cyl(f"freio-tambor-{lado}-traseiro", (REAR_AXLE, WHEEL_Y, z), 0.139, 0.068, M["drum"], "Z", 48, 0.006)
+        cyl(f"freio-tambor-{lado}-face", (REAR_AXLE, WHEEL_Y, z + side * 0.035), 0.133, 0.006, M["steel_dark"], "Z", 48, 0.003)
+        cyl(f"freio-tambor-{lado}-centro", (REAR_AXLE, WHEEL_Y, z + side * 0.04), 0.064, 0.012, M["steel"], "Z", 36, 0.003)
+        bolt_circle(f"freio-tambor-{lado}-parafusos", (REAR_AXLE, WHEEL_Y, z + side * 0.045), 0.048, 4, 0.005, 0.012, "Z")
         cyl("freio-espelho-traseiro", (REAR_AXLE, WHEEL_Y, z - side * 0.044), 0.151, 0.008, M["steel_dark"], "Z", 48, 0.004)
-        box("freio-cilindro-roda", (REAR_AXLE + 0.06, WHEEL_Y + 0.05, z + side * 0.005), (0.055, 0.038, 0.03), M["alu"], 0.007)
+        shoe_z = z - side * 0.006
+        for shoe_idx, center_angle in enumerate((0.0, math.pi)):
+            start_angle = center_angle - 1.08
+            end_angle = center_angle + 1.08
+            arc_prism(
+                f"freio-lona-{lado}-{shoe_idx}-base",
+                (REAR_AXLE, WHEEL_Y, shoe_z),
+                0.098,
+                0.113,
+                0.040,
+                start_angle,
+                end_angle,
+                M["steel_dark"],
+                14,
+                0.002,
+            )
+            arc_prism(
+                f"freio-lona-{lado}-{shoe_idx}-revestimento",
+                (REAR_AXLE, WHEEL_Y, shoe_z),
+                0.112,
+                0.121,
+                0.034,
+                start_angle + 0.06,
+                end_angle - 0.06,
+                M["lining"],
+                14,
+                0.001,
+            )
+        wc_y = WHEEL_Y + 0.092
+        wc_z = z - side * 0.004
+        cyl(f"freio-cilindro-roda-{lado}-corpo", (REAR_AXLE, wc_y, wc_z), 0.018, 0.068, M["alu"], "X", 28, 0.004)
+        for end_sign in (-1, 1):
+            cyl(
+                f"freio-cilindro-roda-{lado}-pistao-{end_sign}",
+                (REAR_AXLE + end_sign * 0.043, wc_y, wc_z),
+                0.013,
+                0.018,
+                M["steel"],
+                "X",
+                20,
+                0.002,
+            )
+            cyl(
+                f"freio-cilindro-roda-{lado}-coifa-{end_sign}",
+                (REAR_AXLE + end_sign * 0.055, wc_y, wc_z),
+                0.015,
+                0.016,
+                M["rubber"],
+                "X",
+                20,
+                0.003,
+            )
+        cyl(f"freio-cilindro-roda-{lado}-sangria", (REAR_AXLE, wc_y + 0.024, wc_z), 0.005, 0.022, M["zinc"], "Y", 12, 0.001)
+        cyl(f"freio-cilindro-roda-{lado}-entrada", (REAR_AXLE, wc_y - 0.024, wc_z), 0.007, 0.03, M["steel"], "Y", 12, 0.0015)
         box("freio-alavanca-freio-mao", (REAR_AXLE - 0.02, WHEEL_Y - 0.07, z + side * 0.035), (0.035, 0.09, 0.018), M["steel_dark"], 0.004)
         tube("freio-mangueira-traseira", [(REAR_AXLE + 0.01, WHEEL_Y + 0.06, side * 0.49), (REAR_AXLE - 0.08, 0.38, side * 0.42), (1.15, 0.36, side * 0.32)], 0.006, M["rubber"])
     # brake lines from master to rear along tunnel and to front calipers
@@ -1429,8 +1720,8 @@ SUBGROUP_PREFIXES = {
             "brakes.front",
             (
                 "freio-disco",
+                "freio-pastilha",
                 "freio-pinca",
-                "freio-mangueira-dianteira",
                 "freio-escudo-dianteiro",
                 "freio-sangria",
             ),
@@ -1439,13 +1730,22 @@ SUBGROUP_PREFIXES = {
             "brakes.rear",
             (
                 "freio-tambor",
+                "freio-lona",
                 "freio-espelho",
                 "freio-cilindro-roda",
                 "freio-alavanca",
-                "freio-mangueira-traseira",
             ),
         ),
-        ("brakes.lines", ("freio-linha", "freio-cabo-mao", "freio-valvula")),
+        (
+            "brakes.lines",
+            (
+                "freio-linha",
+                "freio-mangueira-dianteira",
+                "freio-mangueira-traseira",
+                "freio-cabo-mao",
+                "freio-valvula",
+            ),
+        ),
     ],
 }
 
@@ -1495,7 +1795,84 @@ PART_PREFIXES: dict[str, list[tuple[str, tuple[str, ...]]]] = {
         ("part.fuel-exhaust.catalyst", ("catalisador-",)),
         ("part.ignition.lambda-sensor", ("ignicao-sonda-lambda-",)),
     ],
+    "transmission": [
+        ("part.transmission.clutch-disc", ("embreagem-disco-",)),
+        ("part.transmission.clutch-pressure-plate", ("embreagem-plato-",)),
+        (
+            "part.transmission.differential",
+            ("cambio-diferencial-", "cambio-saida-flange", "cambio-flange-parafusos"),
+        ),
+        ("part.transmission.half-shafts", ("homocinetica-", "semi-eixo")),
+        (
+            "part.transmission.gearbox",
+            (
+                "cambio-campanula",
+                "cambio-carcaca",
+                "cambio-nervura-",
+                "cambio-parafuso",
+                "cambio-cauda",
+                "cambio-bujao-",
+                "cambio-suporte-traseiro",
+                "cambio-coxim",
+            ),
+        ),
+        (
+            "part.transmission.shift-linkage",
+            ("cambio-torre-seletora", "cambio-alavanca", "cambio-marcha-"),
+        ),
+    ],
+    "suspension": [
+        ("part.suspension.front-spring", ("mcpherson-mola",)),
+        ("part.suspension.front-strut", ("mcpherson-",)),
+        ("part.suspension.front-control-arm", ("bandeja-",)),
+        ("part.suspension.rear-shock", ("traseira-amortecedor",)),
+        ("part.suspension.rear-beam", ("traseira-",)),
+        (
+            "part.suspension.tie-rod-ends",
+            (
+                "direcao-tirante-esq",
+                "direcao-rotula-esq",
+                "direcao-fole-esq",
+            ),
+        ),
+        (
+            "part.suspension.steering-rack",
+            ("direcao-carcaca", "direcao-pinhao", "direcao-suporte"),
+        ),
+        ("part.suspension.steering-column", ("direcao-coluna", "direcao-junta")),
+    ],
+    "brakes": [
+        ("part.brakes.front-disc", ("freio-disco-esq-",)),
+        ("part.brakes.front-pad", ("freio-pastilha-esq-",)),
+        ("part.brakes.rear-drum", ("freio-tambor-esq-",)),
+        ("part.brakes.rear-shoe", ("freio-lona-esq-",)),
+        (
+            "part.brakes.master-cylinder",
+            ("freio-cilindro-mestre", "freio-cilindro-tampa", "freio-reservatorio"),
+        ),
+        ("part.brakes.brake-booster", ("freio-booster",)),
+        (
+            "part.brakes.brake-lines",
+            ("freio-linha-", "freio-mangueira-", "freio-valvula-"),
+        ),
+        ("part.brakes.rear-wheel-cylinder", ("freio-cilindro-roda-esq-",)),
+    ],
 }
+
+
+# Peças com instâncias simétricas nos dois lados: a prévia usa só uma
+# instância representativa (lado esquerdo) e o carro mantém o restante em rest.
+PART_SIDE_FILTER = {
+    "part.suspension.front-strut": -1,
+    "part.suspension.front-spring": -1,
+    "part.suspension.front-control-arm": -1,
+    "part.suspension.rear-shock": -1,
+}
+
+
+def world_center_z(obj):
+    corners = [obj.matrix_world @ Vector(corner) for corner in obj.bound_box]
+    return sum(corner.z for corner in corners) / 8.0
 
 # join each system (or subconjunto), bake coordinates to Blender Z-up (glTF export goes back to Y-up)
 TO_BLENDER = Matrix.Rotation(math.pi / 2, 4, "X")
@@ -1520,24 +1897,56 @@ for sys_id, objects in GROUPS.items():
     if not objects:
         continue
     part_prefixes = PART_PREFIXES.get(sys_id)
+    subparts = SUBGROUP_PREFIXES.get(sys_id)
     if part_prefixes:
         parent = bpy.data.objects.new(f"system.{sys_id}", None)
         bpy.context.collection.objects.link(parent)
         exported.append(parent)
-        buckets: dict[str, list[bpy.types.Object]] = {}
-        for obj in objects:
-            match = next(
-                (part_id for part_id, prefixes in part_prefixes if obj.name.startswith(prefixes)),
-                None,
-            )
-            bucket = match or f"system.{sys_id}.rest"
-            buckets.setdefault(bucket, []).append(obj)
-        for bucket_name, bucket_objects in buckets.items():
-            mesh = join_bucket(bucket_objects, bucket_name)
-            mesh.parent = parent
-            exported.append(mesh)
+        bpy.context.view_layer.update()
+
+        def match_part(obj):
+            for part_id, prefixes in part_prefixes:
+                if not obj.name.startswith(prefixes):
+                    continue
+                required_side = PART_SIDE_FILTER.get(part_id)
+                if required_side is not None and world_center_z(obj) * required_side <= 0:
+                    return None
+                return part_id
+            return None
+
+        if subparts:
+            subpart_nodes = {}
+            for sub_id, _ in subparts:
+                node = bpy.data.objects.new(sub_id, None)
+                bpy.context.collection.objects.link(node)
+                node.parent = parent
+                exported.append(node)
+                subpart_nodes[sub_id] = node
+            buckets = {}
+            for obj in objects:
+                sub_match = next(
+                    (sub_id for sub_id, prefixes in subparts if obj.name.startswith(prefixes)),
+                    None,
+                )
+                if sub_match is None:
+                    raise RuntimeError(f"Objeto sem subconjunto em {sys_id}: {obj.name}")
+                part_match = match_part(obj)
+                bucket_name = part_match or f"{sub_match}.rest"
+                buckets.setdefault((sub_match, bucket_name), []).append(obj)
+            for (sub_id, bucket_name), bucket_objects in buckets.items():
+                mesh = join_bucket(bucket_objects, bucket_name)
+                mesh.parent = subpart_nodes[sub_id]
+                exported.append(mesh)
+        else:
+            buckets: dict[str, list[bpy.types.Object]] = {}
+            for obj in objects:
+                bucket = match_part(obj) or f"system.{sys_id}.rest"
+                buckets.setdefault(bucket, []).append(obj)
+            for bucket_name, bucket_objects in buckets.items():
+                mesh = join_bucket(bucket_objects, bucket_name)
+                mesh.parent = parent
+                exported.append(mesh)
         continue
-    subparts = SUBGROUP_PREFIXES.get(sys_id)
     if not subparts:
         exported.append(join_bucket(objects, f"system.{sys_id}"))
         continue

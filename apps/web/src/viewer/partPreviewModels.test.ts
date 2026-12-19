@@ -2,9 +2,10 @@ import { readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
 import { loadVehicleCatalog } from "../content";
 import { buildPartGeometry } from "./meshGeometry";
+import { GOL_UNDERBODY_MODEL_URL, GOL_WHEEL_CATALOG_MODEL_URL } from "./modelAssets";
 import { PART_PREVIEW_MODELS } from "./partPreviewModels";
 import { PART_VIEWS } from "./partViews";
-import { UNDERBODY_PART_MODEL_BY_ID } from "./underbodyPartModels";
+import { SCENE_PART_MODEL_BY_ID } from "./scenePartModels";
 
 const catalog = await loadVehicleCatalog("gol-1995-cli-16");
 
@@ -17,39 +18,57 @@ function glbNodeNames(url: URL): Set<string> {
   return new Set((json.nodes ?? []).map((node) => node.name ?? ""));
 }
 
+function modelFileUrl(modelUrl: string): URL {
+  if (modelUrl === GOL_UNDERBODY_MODEL_URL) {
+    return new URL("../../public/models/vehicles/gol-1995-cli-16/underbody.glb", import.meta.url);
+  }
+  if (modelUrl === GOL_WHEEL_CATALOG_MODEL_URL) {
+    return new URL(
+      "../../public/models/vehicles/gol-1995-cli-16/wheel-catalog.glb",
+      import.meta.url,
+    );
+  }
+  throw new Error(`GLB de cena sem caminho de teste: ${modelUrl}`);
+}
+
 describe("modelos 3D de prévia do catálogo", () => {
-  it("cobre exatamente as peças sem malha no motor nem nó próprio no underbody", () => {
+  it("cobre exatamente as peças sem malha no motor nem nó próprio de cena", () => {
     const detailedIds = new Set(PART_VIEWS.map((view) => view.partId));
-    const underbodyIds = new Set(UNDERBODY_PART_MODEL_BY_ID.keys());
+    const sceneIds = new Set(SCENE_PART_MODEL_BY_ID.keys());
     const modelIds = new Set(Object.keys(PART_PREVIEW_MODELS));
     const expected = catalog.parts
-      .filter((part) => !detailedIds.has(part.id) && !underbodyIds.has(part.id))
+      .filter((part) => !detailedIds.has(part.id) && !sceneIds.has(part.id))
       .map((part) => part.id);
 
-    expect(expected).toHaveLength(58);
-    expect(underbodyIds.size).toBe(20);
+    expect(expected).toHaveLength(33);
+    expect(sceneIds.size).toBe(45);
     expect([...modelIds].sort()).toEqual([...expected].sort());
     for (const id of detailedIds) {
       expect(modelIds.has(id)).toBe(false);
-      expect(underbodyIds.has(id)).toBe(false);
+      expect(sceneIds.has(id)).toBe(false);
     }
-    for (const id of underbodyIds) {
+    for (const id of sceneIds) {
       expect(
         catalog.parts.some((part) => part.id === id),
         id,
       ).toBe(true);
       expect(detailedIds.has(id), id).toBe(false);
     }
-    expect(detailedIds.size + underbodyIds.size + modelIds.size).toBe(catalog.parts.length);
+    expect(detailedIds.size + sceneIds.size + modelIds.size).toBe(catalog.parts.length);
   });
 
-  it("exporta no underbody.glb um nó part.* para cada peça migrada", () => {
-    const nodes = glbNodeNames(
-      new URL("../../public/models/vehicles/gol-1995-cli-16/underbody.glb", import.meta.url),
-    );
-    for (const [partId, model] of UNDERBODY_PART_MODEL_BY_ID) {
-      expect(nodes.has(model.nodeName), partId).toBe(true);
-      expect(nodes.has(`system.${model.systemId}`), `${partId} (sistema)`).toBe(true);
+  it("exporta nos GLBs de cena um nó part.* para cada peça migrada", () => {
+    const nodeSets = new Map<string, Set<string>>();
+    for (const url of [GOL_UNDERBODY_MODEL_URL, GOL_WHEEL_CATALOG_MODEL_URL]) {
+      nodeSets.set(url, glbNodeNames(modelFileUrl(url)));
+    }
+    for (const [partId, model] of SCENE_PART_MODEL_BY_ID) {
+      const nodes = nodeSets.get(model.url);
+      expect(nodes, `${partId} (${model.url})`).toBeDefined();
+      expect(nodes?.has(model.nodeName), partId).toBe(true);
+      if (model.url === GOL_UNDERBODY_MODEL_URL) {
+        expect(nodes?.has(`system.${model.systemId}`), `${partId} (sistema)`).toBe(true);
+      }
     }
   });
 

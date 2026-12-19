@@ -14,8 +14,8 @@ import { prepareEngineModel } from "./engineModel.js";
 import { buildPartGeometry, type PartGeometry } from "./meshGeometry.js";
 import { PART_PREVIEW_MODELS } from "./partPreviewModels.js";
 import type { PartView } from "./partViews.js";
+import { SCENE_PART_MODEL_BY_ID, type ScenePartModel } from "./scenePartModels.js";
 import { prepareUnderbodyPartModel } from "./underbodyModel.js";
-import { UNDERBODY_PART_MODEL_BY_ID, type UnderbodyPartModel } from "./underbodyPartModels.js";
 import type { VehicleViewerProfile } from "./vehicleProfiles.js";
 
 type OrbitControlsImpl = ComponentRef<typeof OrbitControls>;
@@ -140,21 +140,21 @@ function EnginePartMesh({
 
 type PreviewSource =
   | { kind: "engine-part" }
-  | { kind: "underbody-part"; model: UnderbodyPartModel }
+  | { kind: "underbody-part"; model: ScenePartModel }
   | { kind: "part-model" };
 
 function previewSource(partId: string, viewerProfile: VehicleViewerProfile): PreviewSource {
   if (viewerProfile.partModelsById.has(partId)) {
     return { kind: "engine-part" };
   }
-  const model = UNDERBODY_PART_MODEL_BY_ID.get(partId);
+  const model = SCENE_PART_MODEL_BY_ID.get(partId);
   if (model) {
     return { kind: "underbody-part", model };
   }
   return { kind: "part-model" };
 }
 
-function UnderbodyPartMesh({ model }: { model: UnderbodyPartModel }) {
+function ScenePartMesh({ model }: { model: ScenePartModel }) {
   const { scene } = useGLTF(model.url);
   const prepared = useMemo(() => {
     const entry = prepareUnderbodyPartModel(scene, model.nodeName);
@@ -162,7 +162,7 @@ function UnderbodyPartMesh({ model }: { model: UnderbodyPartModel }) {
       return null;
     }
     if (model.rotation) {
-      entry.object.rotation.set(...model.rotation);
+      entry.object.rotation.set(model.rotation[0], model.rotation[1], model.rotation[2]);
     }
     return { object: entry.object, materials: entry.materials, fit: fitObject(entry.object) };
   }, [scene, model]);
@@ -285,7 +285,7 @@ function PreviewScene({
       {source.kind === "engine-part" ? (
         <EnginePartMesh partId={part.id} viewerProfile={viewerProfile} />
       ) : source.kind === "underbody-part" ? (
-        <UnderbodyPartMesh model={source.model} />
+        <ScenePartMesh model={source.model} />
       ) : (
         <ProceduralPartMesh partId={part.id} />
       )}

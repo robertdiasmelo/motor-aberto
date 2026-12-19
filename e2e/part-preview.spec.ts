@@ -120,4 +120,51 @@ test.describe("prévia 3D interativa da peça", () => {
     );
     await expect(preview.locator("canvas")).toBeVisible();
   });
+
+  test("reutiliza malhas detalhadas de transmissão, freios e rodas", async ({ page }) => {
+    await page.setViewportSize({ width: 1280, height: 900 });
+    await page.goto("/");
+
+    const preview = page.getByTestId("part-preview-3d");
+    await page
+      .locator('[data-testid="part-card"][data-part-id="part.transmission.clutch-disc"]')
+      .click();
+    await expect(preview).toBeVisible({ timeout: 20_000 });
+    await expect(preview).toHaveAttribute("data-preview-kind", "underbody-part");
+    await expect(preview).toHaveAttribute(
+      "aria-label",
+      /Modelo 3D interativo de Disco de embreagem/,
+    );
+    await expect(preview.locator("canvas")).toBeVisible();
+
+    await page.locator('[data-testid="part-card"][data-part-id="part.brakes.front-disc"]').click();
+    await expect(preview).toHaveAttribute("data-preview-kind", "underbody-part");
+    await expect(preview).toHaveAttribute(
+      "aria-label",
+      /Modelo 3D interativo de Disco de freio dianteiro/,
+    );
+
+    await page.locator('[data-testid="part-card"][data-part-id="part.wheels.tire"]').click();
+    await expect(preview).toHaveAttribute("data-preview-kind", "underbody-part");
+    await expect(preview).toHaveAttribute("aria-label", /Modelo 3D interativo de Pneu 175\/70 R13/);
+    await page.waitForTimeout(350);
+    const initial = await preview.screenshot();
+
+    const box = await preview.boundingBox();
+    expect(box).not.toBeNull();
+    if (!box) {
+      return;
+    }
+    await page.mouse.move(box.x + box.width * 0.62, box.y + box.height * 0.42);
+    await page.mouse.down();
+    await page.mouse.move(box.x + box.width * 0.34, box.y + box.height * 0.64, { steps: 8 });
+    await page.mouse.up();
+    await page.waitForTimeout(250);
+    expect((await preview.screenshot()).equals(initial)).toBe(false);
+
+    await page.locator('[data-testid="part-card"][data-part-id="part.wheels.rim"]').click();
+    await expect(preview).toHaveAttribute("data-preview-kind", "underbody-part");
+    await expect(preview).toHaveAttribute("aria-label", /Modelo 3D interativo de Roda de aço/);
+    await expect(preview.locator("canvas")).toBeVisible();
+  });
 });

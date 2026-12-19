@@ -8,3 +8,4 @@ export const GOL_DETAILS_MODEL_URL = "/models/vehicles/gol-1995-cli-16/gol-detai
 export const GOL_WHEELS_MODEL_URL = "/models/vehicles/gol-1995-cli-16/gol-wheels.glb";
 export const GOL_UNDERBODY_MODEL_URL = "/models/vehicles/gol-1995-cli-16/underbody.glb";
 export const GOL_ENGINE_MODEL_URL = "/models/vehicles/gol-1995-cli-16/ap1600.glb";
+export const GOL_WHEEL_CATALOG_MODEL_URL = "/models/vehicles/gol-1995-cli-16/wheel-catalog.glb";
