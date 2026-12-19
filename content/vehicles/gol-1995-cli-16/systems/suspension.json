@@ -110,6 +110,18 @@
       "assemblyId": "asm.suspension.steering",
       "partId": "part.suspension.power-steering",
       "quantity": 1
+    },
+    {
+      "id": "occ.suspension.shock-internals",
+      "assemblyId": "asm.suspension.front",
+      "partId": "part.suspension.shock-internals",
+      "quantity": 1
+    },
+    {
+      "id": "occ.suspension.geometry",
+      "assemblyId": "asm.suspension.steering",
+      "partId": "part.suspension.geometry",
+      "quantity": 1
     }
   ],
   "relations": [
@@ -189,6 +201,20 @@
       "from": "occ.suspension.power-steering",
       "to": ["occ.suspension.steering-rack", "occ.engine.block"],
       "description": "A bomba de DH pressuriza a caixa de direção (quando equipada)."
+    },
+    {
+      "id": "rel.suspension.shock-internals.struts",
+      "type": "matesWith",
+      "from": "occ.suspension.shock-internals",
+      "to": ["occ.suspension.front-strut", "occ.suspension.rear-shock"],
+      "description": "As válvulas internas estão dentro dos amortecedores dianteiros e traseiros e controlam a curva de amortecimento."
+    },
+    {
+      "id": "rel.suspension.geometry.steering",
+      "type": "matesWith",
+      "from": "occ.suspension.geometry",
+      "to": ["occ.suspension.front-control-arm", "occ.suspension.steering-rack"],
+      "description": "Caster, camber e convergência resultam dos pontos de articulação da suspensão e da direção."
     }
   ]
 }

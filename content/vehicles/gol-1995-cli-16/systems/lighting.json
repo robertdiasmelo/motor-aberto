@@ -92,6 +92,12 @@
       "assemblyId": "asm.lighting.external",
       "partId": "part.lighting.third-brake-light",
       "quantity": 1
+    },
+    {
+      "id": "occ.lighting.headlight-reflector",
+      "assemblyId": "asm.lighting.external",
+      "partId": "part.lighting.headlight-reflector",
+      "quantity": 1
     }
   ],
   "relations": [
@@ -157,6 +163,13 @@
       "from": "occ.lighting.third-brake-light",
       "to": ["occ.lighting.brake-light-switch", "occ.lighting.taillights"],
       "description": "A luz adicional de freio acende junto com as lanternas traseiras pelo interruptor do pedal."
+    },
+    {
+      "id": "rel.lighting.headlight-reflector.headlights",
+      "type": "matesWith",
+      "from": "occ.lighting.headlight-reflector",
+      "to": ["occ.lighting.headlights"],
+      "description": "Refletor, regulagem interna e lente fazem parte do conjunto do farol dianteiro."
     }
   ]
 }

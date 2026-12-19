@@ -116,16 +116,7 @@
     "engine": {
       "goal": "Motor AP-1600 completo em serviço e dados de oficina: ar, vedações, retentores, fixação e internos essenciais.",
       "microFocus": "Kits de fixação do cabeçote, coletores, cárter, coxins e tampa de válvulas; parafusos de uso único e sequências de aperto.",
-      "gaps": [
-        {
-          "name": "Bronzinas de mancal e de biela",
-          "level": 2,
-          "form": "ficha",
-          "priority": "P2",
-          "groups": ["105-01", "105-10", "105-20"],
-          "note": "Interno de retífica; aprofundar em modo oficina com folgas e medidas."
-        }
-      ],
+      "gaps": [],
       "dataGaps": [
         "Variantes da 505 (base × +MMX/+658 e mudanças por data de juntas/parafusos/coletores) ainda dependem da etiqueta/VIN e conferência na unidade.",
         "OEMs de filtro de ar, retentores, anéis, polia e tubo da vareta extraídos do catálogo 2008; validar a aplicação exata na unidade (medidas/versões divergentes).",
@@ -177,24 +168,7 @@
     "lubrication": {
       "goal": "Lubrificação completa com vedação do cárter, filtro/bomba e interruptor bem documentados, sem criar ficha para cada parafuso solto.",
       "microFocus": "Anel do bujão, parafusos/sequência do cárter, suporte/vedação do filtro, tubo da vareta e conexão do interruptor de pressão.",
-      "gaps": [
-        {
-          "name": "Válvula de alívio/pistão da bomba de óleo",
-          "level": 2,
-          "form": "ficha",
-          "priority": "P2",
-          "groups": ["115-05"],
-          "note": "Componente interno da bomba; Nível 2/oficina."
-        },
-        {
-          "name": "Rotor, engrenagens e tampa da bomba de óleo",
-          "level": 2,
-          "form": "kit",
-          "priority": "P2",
-          "groups": ["115-01", "115-05"],
-          "note": "Internos da bomba; usar folgas do manual AP."
-        }
-      ],
+      "gaps": [],
       "dataGaps": [
         "Conferir na unidade o suporte do filtro (048 115 405 A × 068 115 405 AN), a fixação/vedação do tubo da vareta e o conector elétrico do interruptor de pressão.",
         "Torque do interruptor de pressão (referência 25 Nm) e quantidade exata de parafusos do cárter (catálogo lista uso 08 para 505) a confirmar no veículo/manual da unidade."
@@ -222,14 +196,6 @@
           "priority": "P2",
           "groups": ["905-50", "133-60"],
           "note": "Confirmar se é conjunto com módulo/distribuidor antes de cadastrar."
-        },
-        {
-          "name": "Central EEC-IV: conectores e chicote de interface",
-          "level": 2,
-          "form": "kit",
-          "priority": "P2",
-          "groups": ["906-10"],
-          "note": "Pinagem por conector para modo oficina; não abrir em cards soltos."
         }
       ],
       "dataGaps": [
@@ -282,16 +248,7 @@
     "transmission": {
       "goal": "Embreagem e câmbio cobertos no que dá para inspecionar, regular e trocar sem abrir a caixa; internos ficam em Nível 2.",
       "microFocus": "Garfo/buchas de embreagem, coifas e abraçadeiras das homocinéticas, retentores do câmbio/diferencial e fixação da caixa.",
-      "gaps": [
-        {
-          "name": "Rolamentos internos e engrenagens do câmbio",
-          "level": 2,
-          "form": "ficha",
-          "priority": "P2",
-          "groups": ["311-30", "311-40"],
-          "note": "Abrir caixa é serviço de oficina especializada; manter em modo oficina."
-        }
-      ],
+      "gaps": [],
       "dataGaps": [
         "Divergência de embreagem 190 mm × 210 mm (505 no catálogo 2008) permanece condicionada à etiqueta/ano e conferência da unidade.",
         "Torques de fixação da embreagem, porca do cubo, bujões do câmbio e folga/regulagem do cabo: confirmar no manual da unidade.",
@@ -312,16 +269,7 @@
     "wheels": {
       "goal": "Rodas e pneus com itens de desgaste, fixação e estepe bem resolvidos, sem expandir para rodas de liga que não são da versão.",
       "microFocus": "Rolamentos/cubos/retentores de roda, calotas, válvulas de pneu, fixação do estepe e porcas.",
-      "gaps": [
-        {
-          "name": "Balanceamento dinâmico e geometria de rodas (Nível 2)",
-          "level": 2,
-          "form": "ficha",
-          "priority": "P2",
-          "groups": ["601-10"],
-          "note": "Aprofundar no modo Oficina; calibragem, rodízio, rolamentos e fixação já foram cobertos no Nível 1."
-        }
-      ],
+      "gaps": [],
       "dataGaps": [
         "Torque das porcas/parafusos de roda, pressão dos pneus e índice de carga/velocidade: confirmar no manual/etiqueta da unidade.",
         "OEMs/aplicação de rolamentos, cubos, calotas, válvulas, contrapesos e fixação do estepe por versão/ano: validar na unidade.",
@@ -342,24 +290,7 @@
     "suspension": {
       "goal": "Suspensão e direção com todos os itens de folga/segurança Nível 1 e opção de direção hidráulica condicionada à unidade.",
       "microFocus": "Pivôs, buchas, batentes, coifas, coxins de torre, braço axial, coifa da caixa e coxins do eixo traseiro.",
-      "gaps": [
-        {
-          "name": "Amortecedores: válvulas internas e curva de amortecimento",
-          "level": 2,
-          "form": "ficha",
-          "priority": "P2",
-          "groups": ["411-20", "511-10"],
-          "note": "Explicar o funcionamento interno sem desmontagem para iniciante; troca e fixação já cobertas no Nível 1."
-        },
-        {
-          "name": "Geometria de suspensão e direção: caster, camber e convergência",
-          "level": 2,
-          "form": "ficha",
-          "priority": "P2",
-          "groups": ["411-20", "419-40"],
-          "note": "Valor de referência e explicação visual no modo Oficina; fonte específica da unidade ainda pendente."
-        }
-      ],
+      "gaps": [],
       "dataGaps": [
         "Torques de fixação de suspensão/direção, folgas e geometria (camber/caster/toe) com fonte; confirmar no manual da unidade.",
         "OEMs de pivôs, buchas, batentes, coifas, coxins, molas e braço axial; validar aplicação Volda/equivalências na unidade.",
@@ -380,24 +311,7 @@
     "brakes": {
       "goal": "Freios completos em itens de segurança e desgaste, com procedimentos de troca/sangria e torques documentados.",
       "microFocus": "Kit de reparo da pinça, mangueiras flexíveis, cabos do freio de mão, molas/pinos das lonas e sangradores.",
-      "gaps": [
-        {
-          "name": "Funcionamento interno do cilindro mestre e servo de freio",
-          "level": 2,
-          "form": "ficha",
-          "priority": "P2",
-          "groups": ["611-10", "611-20"],
-          "note": "Nível 2 (Oficina): explicar duplo circuito, válvula residual e assistência a vácuo sem desmontagem interna para iniciante."
-        },
-        {
-          "name": "Montagem interna e regulagem automática das lonas traseiras",
-          "level": 2,
-          "form": "ficha",
-          "priority": "P2",
-          "groups": ["609-20", "611-20"],
-          "note": "Aprofundar o funcionamento interno no modo Oficina; troca de lonas e regulagem do freio de mão já cobertas no Nível 1."
-        }
-      ],
+      "gaps": [],
       "dataGaps": [
         "Torques de pinça/rodas, espessura mínima de disco/pastilha, folga das lonas e curso da alavanca do freio de mão: confirmar no manual da unidade.",
         "OEMs de pinça, reparo, mangueiras, cabos, molas e sangradores: catálogo 2008 extraído; validar versão/diâmetro e lados na unidade.",
@@ -418,16 +332,7 @@
     "electrical": {
       "goal": "Elétrica de carga/partida e proteção detalhada sem inflar o catálogo com fusíveis ou terminais soltos.",
       "microFocus": "Tabela de fusíveis/relés, terminais/grampos de bateria, escovas/regulador/rolamentos de alternador, reparos de fio e correia Poly-V.",
-      "gaps": [
-        {
-          "name": "Chicote principal, conectores e fixação",
-          "level": 2,
-          "form": "kit",
-          "priority": "P2",
-          "groups": ["971-00", "971-70"],
-          "note": "Chicotes e abraçadeiras em modo oficina; não abrir em dezenas de cards."
-        }
-      ],
+      "gaps": [],
       "dataGaps": [
         "Pinagem do chicote principal, conectores e fixação (Nível 2) e bitolas/cores por circuito: conferir no diagrama da unidade.",
         "Torques de terminais/fixações, capacidade exata do alternador/bateria por versão e tensão de carga de referência: validar no manual/etiqueta da unidade.",
@@ -448,16 +353,7 @@
     "lighting": {
       "goal": "Iluminação com tabela de lâmpadas/fusíveis, conjuntos e interruptores; sem criar ficha para cada lâmpada.",
       "microFocus": "Tabela de lâmpadas por função, soquetes, lentes/vedações, interruptor combinado e luz interna.",
-      "gaps": [
-        {
-          "name": "Refletor, regulagem interna e vedação da lente dos faróis (Nível 2)",
-          "level": 2,
-          "form": "ficha",
-          "priority": "P2",
-          "groups": ["941-00", "941-10"],
-          "note": "Funcionamento interno do conjunto óptico; fica em modo Oficina após o Nível 1 de lâmpadas, interruptores e sinalizadores."
-        }
-      ],
+      "gaps": [],
       "dataGaps": [
         "Tipos/tensões/potências exatos das lâmpadas e amperagens dos fusíveis por circuito: confirmar na tabela/etiqueta da unidade e no manual.",
         "Critério numérico de alinhamento dos faróis e separate de faróis de neblina/luz adicional de freio: confirmar presença e manual da unidade.",
@@ -478,16 +374,7 @@
     "instrumentation": {
       "goal": "Painel e instrumentação explicados e diagnosticáveis, com sensores ligados aos sistemas de origem e sem duplicar fichas.",
       "microFocus": "Boia, lâmpadas/soquetes/circuito flexível, interruptores do painel, pinagem dos sensores e engrenagem do velocímetro.",
-      "gaps": [
-        {
-          "name": "Odômetro, engrenagens internas e mecanismo dos mostradores (Nível 2)",
-          "level": 2,
-          "form": "ficha",
-          "priority": "P2",
-          "groups": ["919-00", "957-00"],
-          "note": "Mecanismo interno do painel/velocímetro; fica em modo Oficina. Engrenagem/retentor do velocímetro no câmbio já foram cobertos no kit do câmbio (Lote 4)."
-        }
-      ],
+      "gaps": [],
       "dataGaps": [
         "Valores de resistência/tensão da boia, sensor de temperatura e pressão de óleo e pinagem/cor dos fios: confirmar no manual/diagrama da unidade.",
         "Tipos/potências das lâmpadas do painel, OEMs de boia/interruptores e part number do circuito flexível: validar na unidade.",
@@ -538,16 +425,7 @@
     "wipers": {
       "goal": "Limpadores e lavador completos, com traseiro apenas se confirmado na unidade.",
       "microFocus": "Braços, bicos, mangueiras, articulação/pivôs, relé/temporizador, tampa/coador do reservatório.",
-      "gaps": [
-        {
-          "name": "Escovas/buchas internas e mecanismo do motor do limpador (Nível 2)",
-          "level": 2,
-          "form": "ficha",
-          "priority": "P2",
-          "groups": ["955-00"],
-          "note": "Serviço interno de oficina no motor do limpador; braços, articulação, relé/interruptor e lavador já cobrem o Nível 1."
-        }
-      ],
+      "gaps": [],
       "dataGaps": [
         "Comprimento das palhetas/braços, pressão do jato, fusível e tensão/corrente do motor: conferir no manual e na unidade.",
         "OEMs/versões de braços, bicos, mangueiras, articulação, relé/temporizador e reservatório: validar na unidade.",
@@ -614,24 +492,7 @@
     "body": {
       "goal": "Carroceria com todos os painéis e acabamentos de serviço Nível 1 e vedações; estrutura entra em Nível 2.",
       "microFocus": "Dobradiças/limitadores, vedações de capô/porta/tampa, frisos/emblemas, protetores de caixa de roda, fixação de vidros.",
-      "gaps": [
-        {
-          "name": "Painéis laterais, traseiros e caixas de roda",
-          "level": 2,
-          "form": "ficha",
-          "priority": "P2",
-          "groups": ["809-00", "813-00", "803-30"],
-          "note": "Estrutura/carroceria; serviço de funilaria, não item de desgaste."
-        },
-        {
-          "name": "Teto e travessas",
-          "level": 2,
-          "form": "ficha",
-          "priority": "P2",
-          "groups": ["817-10"],
-          "note": "Estrutura do teto; aprofundar apenas em modo oficina."
-        }
-      ],
+      "gaps": [],
       "dataGaps": [
         "Pontos típicos de ferrugem, vedantes/colas de vidro, torques de dobradiças/limitadores/linguete e alinhamento de painéis: confirmar no manual/unidade.",
         "OEMs/versões de capô, grade, frisos, emblemas, para-lamas, dobradiças, vedações e vidros por ano/versão 2 portas: validar na unidade.",
@@ -652,16 +513,7 @@
     "cabin": {
       "goal": "Cabine e acabamento interno completos no que é visual/tátil, sem fichas desnecessárias; airbag só se existir.",
       "microFocus": "Fixação de para-sóis/espelho, forro/tapetes, forros de porta, console, trilhos de banco, cintos traseiros e maçanetas internas.",
-      "gaps": [
-        {
-          "name": "Estrutura, espumas e molas internas dos bancos (Nível 2)",
-          "level": 2,
-          "form": "ficha",
-          "priority": "P2",
-          "groups": ["881-00", "885-20"],
-          "note": "Serviço de estofaria/oficina; fixações, trilhos, cintos, forros e acabamentos já foram cobertos no Nível 1."
-        }
-      ],
+      "gaps": [],
       "dataGaps": [
         "Tecidos/estofamento e cores por versão; torques de fixação de cinto e banco/trilhos: confirmar no manual e na unidade.",
         "OEMs de para-sóis, espelho interno, forro do teto, forros de porta, tapetes, console e cintos traseiros: validar na unidade.",

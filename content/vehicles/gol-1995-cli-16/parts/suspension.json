@@ -854,5 +854,142 @@
         "license": "CC BY-SA 4.0"
       }
     ]
+  },
+  {
+    "id": "part.suspension.shock-internals",
+    "systemId": "suspension",
+    "assemblyId": "asm.suspension.front",
+    "kind": "other",
+    "name": "Amortecedores: válvulas internas e curva de amortecimento",
+    "slug": "amortecedores-valvulas-internas-e-curva-de-amortecimento",
+    "aliases": [
+      "funcionamento do amortecedor",
+      "válvula do amortecedor",
+      "amortecimento",
+      "shock internals"
+    ],
+    "function": "Explica como as válvulas internas do amortecedor restringem o fluxo de óleo para controlar o movimento da mola e manter o pneu no chão.",
+    "location": "Dentro dos amortecedores dianteiros (cartucho no McPherson) e traseiros (amortecedor telescópico).",
+    "material": "Cilindro, haste, pistão com válvulas, óleo/gás e vedações internas",
+    "oemNumbers": [],
+    "serviceNotes": [
+      "Amortecedor vazando, pulando ou com carro balançando após lombada indica desgaste; troca é feita em pares por eixo.",
+      "Válvulas internas controlam compressão/extensão; não há regulagem externa na unidade de série (conferir versão).",
+      "Vazamento de óleo e fixações (coxins/suportes) devem ser conferidos junto com a troca."
+    ],
+    "tools": ["chave de soquete", "macaco e cavaletes", "lanterna", "pano limpo"],
+    "warnings": [
+      "Amortecedor/mola sob carga: use compressor de mola adequado e nunca solte porcas com a mola tensionada.",
+      "Sustente o carro em cavaletes antes de trabalhar embaixo."
+    ],
+    "difficulty": 4,
+    "sources": ["manual-reparacion-gol-g2", "manual-haynes-golf-jetta-mk2", "volda-catalogo"],
+    "review": {
+      "status": "reviewed",
+      "notes": "Conteúdo Nível 2/oficina conferido contra fontes em 19/12/2026; medidas/OEM e conferência física pendentes."
+    },
+    "confidence": "low",
+    "tags": ["suspensão", "amortecedor", "oficina", "funcionamento interno", "nivel-2", "oficina"],
+    "workshopOnly": true,
+    "beginner": {
+      "description": "Por dentro do amortecedor há um pistão com válvulas que faz o óleo passar por bicos apertados; isso freia o movimento da mola e evita o carro quicar.",
+      "analogy": "Como um êmbolo de seringa com um furo pequeno: quanto mais apertado o furo, mais controlado o movimento."
+    },
+    "technicalFacts": [
+      {
+        "id": "fact.suspension.shock-internals.function",
+        "label": "Funcionamento interno",
+        "value": "Pistão/válvulas restringem o fluxo de óleo/gás para amortecer compressão e extensão da suspensão",
+        "sources": ["manual-haynes-golf-jetta-mk2", "manual-reparacion-gol-g2"],
+        "confidence": "medium",
+        "status": "reviewed"
+      },
+      {
+        "id": "fact.suspension.shock-internals.torque",
+        "label": "Fixações/suportes",
+        "value": "Torques de fixação do amortecedor e coxins conforme manual da unidade; conferir versão dianteira/traseira",
+        "sources": ["manual-reparacion-gol-g2", "manual-haynes-golf-jetta-mk2"],
+        "confidence": "low",
+        "status": "to-confirm"
+      }
+    ],
+    "media": [
+      {
+        "id": "media.part.suspension.shock-internals",
+        "type": "diagram",
+        "url": "/part-illustrations/part.suspension.shock-internals.svg",
+        "alt": "Ilustração esquemática de Amortecedores: válvulas internas e curva de amortecimento",
+        "credit": "Ilustração própria Motor Aberto",
+        "license": "CC BY-SA 4.0"
+      }
+    ]
+  },
+  {
+    "id": "part.suspension.geometry",
+    "systemId": "suspension",
+    "assemblyId": "asm.suspension.steering",
+    "kind": "other",
+    "name": "Geometria de suspensão e direção: caster, camber e convergência",
+    "slug": "geometria-de-suspensao-e-direcao-caster-camber-e-convergencia",
+    "aliases": ["caster", "camber", "convergência", "geometria de direção", "alignment geometry"],
+    "function": "Define os ângulos das rodas/suspensão que fazem o carro andar reto, retornar a direção e gastar os pneus de forma uniforme: caster, camber e convergência.",
+    "location": "Geometria medida nas rodas dianteiras/traseiras em relação à suspensão e ao eixo de direção, em equipamento de alinhamento.",
+    "material": "Conjunto de pontos de articulação/ajuste da suspensão e direção (não é peça única)",
+    "oemNumbers": [],
+    "serviceNotes": [
+      "Valores de referência de caster/camber/convergência dependem da versão e devem ser conferidos em manual/equipamento de oficina.",
+      "Carro puxando, volante torto ou pneu gastando de um lado pode ser geometria, pressão, folga em pivôs/buchas ou freio.",
+      "Antes de alinhar, conferir folgas em suspensão/direção, pressão dos pneus e rodas empenadas."
+    ],
+    "tools": ["equipamento de alinhamento", "chave de soquete", "calibrador de pneus"],
+    "warnings": [
+      "Não ajustar geometria por conta própria sem equipamento/referência: risco de instabilidade e desgaste de pneus.",
+      "Corrija folgas antes do alinhamento; alinhar com peça gasta esconde o defeito."
+    ],
+    "difficulty": 3,
+    "sources": [
+      "manual-reparacion-gol-g2",
+      "manual-haynes-golf-jetta-mk2",
+      "guia-tecnico-rodas-gol-g2"
+    ],
+    "review": {
+      "status": "reviewed",
+      "notes": "Conteúdo Nível 2/oficina conferido contra fontes em 19/12/2026; medidas/OEM e conferência física pendentes."
+    },
+    "confidence": "low",
+    "tags": ["suspensão", "direção", "geometria", "alinhamento", "oficina", "nivel-2", "oficina"],
+    "workshopOnly": true,
+    "beginner": {
+      "description": "São três ângulos que dizem como as rodas apontam e inclinam: caster ajuda o volante a voltar, camber controla a inclinação vertical e convergência aponta as rodas para frente.",
+      "analogy": "Como ajustar as rodinhas de um carrinho de supermercado para todas apontarem juntas na mesma direção."
+    },
+    "technicalFacts": [
+      {
+        "id": "fact.suspension.geometry.values",
+        "label": "Valores de referência",
+        "value": "Caster, camber e convergência conforme manual/equipamento da unidade — não consolidados nas fontes",
+        "sources": ["manual-reparacion-gol-g2", "manual-haynes-golf-jetta-mk2"],
+        "confidence": "low",
+        "status": "to-confirm"
+      },
+      {
+        "id": "fact.suspension.geometry.check-first",
+        "label": "Checagem prévia",
+        "value": "Conferir folgas de pivôs/buchas/terminais, calibragem e empenamento das rodas antes do alinhamento",
+        "sources": ["manual-reparacion-gol-g2", "guia-tecnico-rodas-gol-g2"],
+        "confidence": "medium",
+        "status": "reviewed"
+      }
+    ],
+    "media": [
+      {
+        "id": "media.part.suspension.geometry",
+        "type": "diagram",
+        "url": "/part-illustrations/part.suspension.geometry.svg",
+        "alt": "Ilustração esquemática de Geometria de suspensão e direção: caster, camber e convergência",
+        "credit": "Ilustração própria Motor Aberto",
+        "license": "CC BY-SA 4.0"
+      }
+    ]
   }
 ]

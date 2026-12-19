@@ -13,7 +13,7 @@ O laboratório vai atrás do **quebra-cabeça completo do Gol G2**, mas com **di
 - **Opções da unidade** (A/C, direção hidráulica, vidros/travas elétricas, limpador traseiro, alarme) são condicionais: só cadastrar após confirmação na unidade física; nunca presumir.
 - **Verdade:** sem fonte ou conferência física, fica pendente. `reviewed` é o teto sem revisão humana; `verified` só com revisor, data e evidência.
 
-**Horizonte do plano:** 0 novas fichas Nível 1, 0 kits Nível 1 e 24 itens Nível 2 mapeados em 8 lotes. As contagens diminuem conforme o inventário é concluído.
+**Horizonte do plano:** 0 novas fichas Nível 1, 0 kits Nível 1 e 7 itens Nível 2 mapeados em 8 lotes. As contagens diminuem conforme o inventário é concluído.
 
 ## 2. Antes de conteúdo: fundação do detalhe (Fase A)
 
@@ -37,13 +37,13 @@ Cada lote é uma fatia vertical completa (conteúdo + dados + mídia/3D + práti
 | Lote | Título                                              | Sistemas                                    | N1 (fichas + kits) | N2  | Objetivo                                                                                                                                               |
 | ---- | --------------------------------------------------- | ------------------------------------------- | ------------------ | --- | ------------------------------------------------------------------------------------------------------------------------------------------------------ |
 | 0    | **Piloto — Arrefecimento completo**                 | `cooling`                                   | 0 (0 + 0)          | 1   | Fechar o primeiro sistema 100% Nível 1 e validar a fundação de detalhe progressivo (fatos técnicos, kits de fixação/vedação, oficina e prática).       |
-| 1    | **Motor AP-1600 e lubrificação — dados de oficina** | `engine`, `lubrication`                     | 0 (0 + 0)          | 3   | Completar o motor que já é o sistema mais maduro em 3D: lacunas de serviço (filtro de ar, retentores, anéis, fixação) e dados estruturados de oficina. |
-| 2    | **Ignição/injeção CFI e alimentação/escape**        | `ignition`, `fuel-exhaust`                  | 0 (0 + 0)          | 3   | Cobrir o coração do CFI/TBI e o escape: itens de falha e desgaste com rastreabilidade de OEM e diagnóstico.                                            |
-| 3    | **Freios e suspensão/direção — segurança**          | `brakes`, `suspension`                      | 0 (0 + 0)          | 4   | Fechar os itens de segurança e desgaste mais cobrados: pinças, mangueiras, freio de mão, pivôs, buchas, coxins, molas e direção.                       |
-| 4    | **Transmissão/embreagem e rodas**                   | `transmission`, `wheels`                    | 0 (0 + 0)          | 2   | Completar embreagem, coifas/retentores do câmbio, fixação da caixa, rolamentos de roda, calotas e estepe.                                              |
-| 5    | **Elétrica, iluminação e instrumentação**           | `electrical`, `lighting`, `instrumentation` | 0 (0 + 0)          | 3   | Detalhar carga/partida, correia Poly-V, fusíveis/relés, lâmpadas, interruptores, boia e painel sem criar um card por lâmpada ou fusível.               |
-| 6    | **HVAC, limpadores e conforto**                     | `hvac`, `wipers`, `comfort`                 | 0 (0 + 0)          | 5   | Cobrir resistência do ventilador, válvula do aquecedor, dutos, braços/bicos do limpador, antena, maçanetas, canaletas e retrovisores.                  |
-| 7    | **Carroceria e cabine/acabamento**                  | `body`, `cabin`                             | 0 (0 + 0)          | 3   | Finalizar o mapa visual e de acabamento: capô, grade/frisos, para-lamas, vedações, vidros, para-sóis, forro, tapetes, forros de porta e console.       |
+| 1    | **Motor AP-1600 e lubrificação — dados de oficina** | `engine`, `lubrication`                     | 0 (0 + 0)          | 0   | Completar o motor que já é o sistema mais maduro em 3D: lacunas de serviço (filtro de ar, retentores, anéis, fixação) e dados estruturados de oficina. |
+| 2    | **Ignição/injeção CFI e alimentação/escape**        | `ignition`, `fuel-exhaust`                  | 0 (0 + 0)          | 2   | Cobrir o coração do CFI/TBI e o escape: itens de falha e desgaste com rastreabilidade de OEM e diagnóstico.                                            |
+| 3    | **Freios e suspensão/direção — segurança**          | `brakes`, `suspension`                      | 0 (0 + 0)          | 0   | Fechar os itens de segurança e desgaste mais cobrados: pinças, mangueiras, freio de mão, pivôs, buchas, coxins, molas e direção.                       |
+| 4    | **Transmissão/embreagem e rodas**                   | `transmission`, `wheels`                    | 0 (0 + 0)          | 0   | Completar embreagem, coifas/retentores do câmbio, fixação da caixa, rolamentos de roda, calotas e estepe.                                              |
+| 5    | **Elétrica, iluminação e instrumentação**           | `electrical`, `lighting`, `instrumentation` | 0 (0 + 0)          | 0   | Detalhar carga/partida, correia Poly-V, fusíveis/relés, lâmpadas, interruptores, boia e painel sem criar um card por lâmpada ou fusível.               |
+| 6    | **HVAC, limpadores e conforto**                     | `hvac`, `wipers`, `comfort`                 | 0 (0 + 0)          | 4   | Cobrir resistência do ventilador, válvula do aquecedor, dutos, braços/bicos do limpador, antena, maçanetas, canaletas e retrovisores.                  |
+| 7    | **Carroceria e cabine/acabamento**                  | `body`, `cabin`                             | 0 (0 + 0)          | 0   | Finalizar o mapa visual e de acabamento: capô, grade/frisos, para-lamas, vedações, vidros, para-sóis, forro, tapetes, forros de porta e console.       |
 
 Critérios de saída de cada lote:
 
@@ -117,13 +117,13 @@ Critérios detalhados de DoD por peça/sistema e a arquitetura de apresentação
 
 ## 5. Próxima sessão — retomar
 
-1. Nível 1 do plano concluído em todos os sistemas (Lotes 0–7): próximos passos são aprofundar os itens Nível 2, concluir a conferência física do checklist e revisar os dados pendentes de cada lote.
-2. Manter os itens Nível 2 (válvulas/internos de bomba, bronzinas, válvula reguladora de arrefecimento, pick-up do distribuidor, regulador de pressão, rolamentos internos do câmbio, balanceamento/geometria de rodas, refletor/regulagem de faróis, mecanismo/odômetro do painel, A/C condicional, alto-falantes traseiros/tweeters, vidros/travas elétricas, escovas/buchas internas do motor do limpador, painéis estruturais/caixas de roda, teto/travessas e espumas/estrutura dos bancos) em conferência na unidade.
+1. Nível 1 (Lotes 0–7) e os 17 itens Nível 2 não condicionais (oficina) concluídos: restam 7 itens Nível 2 condicionais/confirmar na unidade, a conferência física do checklist e a revisão de dados pendentes de cada lote.
+2. Manter em conferência na unidade os 7 itens condicionais: válvula reguladora de arrefecimento, pick-up do distribuidor, regulador de pressão de combustível, kit de A/C, alto-falantes traseiros/tweeters, vidros elétricos e travas elétricas.
 3. Ao final de cada bloco: `pnpm content:coverage --write`, rodar os gates, commitar com Conventional Commits e publicar.
 
 ## 6. Riscos e decisões em aberto
 
-- **Orçamento de GLBs:** o total está em 4,59 MB para um teto de 5,00 MB (7 arquivos). Os Lotes 5–7 reaproveitaram nós existentes sem adicionar GLB; manter a mesma política em novos itens (reaproveitar geometria, comprimir mais, separar por sistema ou elevar o teto com justificativa e medição — não esconder o estouro).
+- **Orçamento de GLBs:** o total está em 4,59 MB para um teto de 5,00 MB (7 arquivos). Os Lotes 5–8 (incluindo os 17 itens Nível 2 de oficina) reaproveitaram nós existentes sem adicionar GLB; manter a mesma política em novos itens (reaproveitar geometria, comprimir mais, separar por sistema ou elevar o teto com justificativa e medição — não esconder o estouro).
 - **Direitos autorais:** catálogos são fonte de fatos (OEM, nome, grupo, aplicação). Não copiar desenhos, pranchas ou tabelas inteiras; textos/3D/ilustrações do app são próprios. Manter citações e nenhum PDF no Git.
 - **Explosão de entidades:** segurar Nível 3 fora da navegação, micro-peças em kits e Nível 2 no modo Oficina. Se uma peça nova não tem uso didático claro, ela é Nível 3.
 - **Variantes/ano:** 1995 é 505 base, mas o catálogo tem mudanças por data e opcionais. Registrar aplicação por linha; não corrigir ficha existente sem evidência (ex.: divergência de embreagem 190 mm no texto atual × 210 mm no grupo 141-10 da 505 no catálogo 2008).

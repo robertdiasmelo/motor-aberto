@@ -113,6 +113,8 @@ export const PartSchema = z
     systemId: IdSchema,
     assemblyId: IdSchema,
     kind: PartKindSchema.default("other"),
+    /** Conteúdo Nível 2/oficina: só aparece no catálogo quando a densidade Oficina está ativa. */
+    workshopOnly: z.boolean().optional(),
     name: z.string().min(1),
     slug: SlugSchema,
     aliases: z.array(z.string().min(1)).default([]),

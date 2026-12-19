@@ -78,6 +78,12 @@
       "assemblyId": "asm.lubrication.pump",
       "partId": "part.lubrication.dipstick-tube",
       "quantity": 1
+    },
+    {
+      "id": "occ.lubrication.oil-relief-valve",
+      "assemblyId": "asm.lubrication.pump",
+      "partId": "part.lubrication.oil-relief-valve",
+      "quantity": 1
     }
   ],
   "relations": [
@@ -94,6 +100,13 @@
       "from": "occ.lubrication.dipstick-tube",
       "to": ["occ.engine.dipstick", "occ.engine.block"],
       "description": "O tubo guia a vareta até o cárter e fica preso ao bloco."
+    },
+    {
+      "id": "rel.lubrication.oil-relief-valve.pump",
+      "type": "matesWith",
+      "from": "occ.lubrication.oil-relief-valve",
+      "to": ["occ.engine.oil-pump"],
+      "description": "A válvula de alívio fica integrada ao corpo da bomba de óleo e controla a pressão do circuito."
     }
   ],
   "fluidSpecs": [

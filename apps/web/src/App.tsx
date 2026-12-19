@@ -20,7 +20,14 @@ import {
 import { recordDiagnostic } from "./diagnostics";
 import DiagnosticsView from "./diagnostics/DiagnosticsView";
 import MaintenanceLogDialog from "./maintenance/MaintenanceLogDialog";
-import { type DetailLayer, partSearchFields, searchPartDetails } from "./partDetail";
+import {
+  type DetailDensity,
+  type DetailLayer,
+  filterVisibleParts,
+  partSearchFields,
+  readDetailDensity,
+  searchPartDetails,
+} from "./partDetail";
 import { CONFIDENCE_LABELS, REVIEW_LABELS, type ReviewStatus } from "./partLabels";
 import ProceduresView from "./procedures/ProceduresView";
 import { markPartViewed } from "./progress";
@@ -492,6 +499,24 @@ function VehicleWorkspace({
   } | null>(null);
 
   const viewerProfile = getVehicleViewerProfile(catalog.vehicle.id);
+  const [detailDensity, setDetailDensity] = useState<DetailDensity>(() =>
+    readDetailDensity(catalog.vehicle.id),
+  );
+
+  useEffect(() => {
+    if (typeof window === "undefined") {
+      return;
+    }
+    const syncDensity = () => setDetailDensity(readDetailDensity(catalog.vehicle.id));
+    window.addEventListener("motor-aberto:progress", syncDensity);
+    syncDensity();
+    return () => window.removeEventListener("motor-aberto:progress", syncDensity);
+  }, [catalog.vehicle.id]);
+
+  const visibleParts = useMemo(
+    () => filterVisibleParts(catalog.parts, detailDensity),
+    [catalog.parts, detailDensity],
+  );
   const homeSearch = buildVehicleSearch("", catalog.vehicle.id, DEFAULT_VEHICLE_ID);
   const homeHref = homeSearch ? `/${homeSearch}` : "/";
 
@@ -620,7 +645,7 @@ function VehicleWorkspace({
   const filteredParts = useMemo(() => {
     const trimmed = query.trim();
 
-    return catalog.parts.filter((part) => {
+    return visibleParts.filter((part) => {
       if (activeAssemblyIds && !activeAssemblyIds.has(part.assemblyId)) {
         return false;
       }
@@ -629,7 +654,7 @@ function VehicleWorkspace({
       }
       return matchesText(trimmed, [partSearchFields(part).join(" ")]);
     });
-  }, [activeAssemblyIds, query, catalog]);
+  }, [activeAssemblyIds, query, visibleParts]);
 
   const relatedSearchMatches = useMemo(() => {
     const trimmed = query.trim();
@@ -668,18 +693,18 @@ function VehicleWorkspace({
   }, [catalog, query]);
 
   const detailSearchMatches = useMemo(
-    () => searchPartDetails(catalog.parts, query),
-    [catalog.parts, query],
+    () => searchPartDetails(visibleParts, query),
+    [visibleParts, query],
   );
 
   const viewerParts = useMemo(
     () =>
-      catalog.parts.filter(
+      visibleParts.filter(
         (part) =>
           (viewerProfile?.partViewsById.has(part.id) ?? false) &&
           (!activeAssemblyIds || activeAssemblyIds.has(part.assemblyId)),
       ),
-    [activeAssemblyIds, catalog, viewerProfile],
+    [activeAssemblyIds, visibleParts, viewerProfile],
   );
 
   const focusPartIds = useMemo(() => {
@@ -687,9 +712,9 @@ function VehicleWorkspace({
       return null;
     }
     return new Set(
-      catalog.parts.filter((part) => activeAssemblyIds.has(part.assemblyId)).map((part) => part.id),
+      visibleParts.filter((part) => activeAssemblyIds.has(part.assemblyId)).map((part) => part.id),
     );
-  }, [activeAssemblyIds, catalog]);
+  }, [activeAssemblyIds, visibleParts]);
 
   const selectedPart = selectedPartId
     ? catalog.parts.find((part) => part.id === selectedPartId)
@@ -706,7 +731,7 @@ function VehicleWorkspace({
 
   const progressTargets = useMemo(
     () => ({
-      partIds: catalog.parts.map((part) => part.id),
+      partIds: visibleParts.map((part) => part.id),
       procedureIds: catalog.procedures.map((procedure) => procedure.id),
       diagnosticIds: catalog.diagnostics.map((diagnostic) => diagnostic.id),
       diagnosticCheckIds: Object.fromEntries(
@@ -716,7 +741,7 @@ function VehicleWorkspace({
         ]),
       ),
     }),
-    [catalog],
+    [catalog, visibleParts],
   );
 
   const relatedBySystem = useMemo(() => {
@@ -730,7 +755,7 @@ function VehicleWorkspace({
     };
     const partsBySystem = new Map<string, Part[]>();
     const systemByPartId = new Map<string, string>();
-    for (const part of catalog.parts) {
+    for (const part of visibleParts) {
       const systemId = partSystemId(part);
       if (!systemId) {
         continue;
@@ -766,7 +791,7 @@ function VehicleWorkspace({
       }
     }
     return { partsBySystem, proceduresBySystem, diagnosticsBySystem };
-  }, [catalog, viewerProfile]);
+  }, [catalog, visibleParts, viewerProfile]);
 
   const changeViewMode = (mode: ViewMode) => {
     setViewMode(mode);
@@ -1018,7 +1043,7 @@ function VehicleWorkspace({
           </button>
           <div className="header__stats">
             <span>
-              <strong>{catalog.parts.length}</strong> peças
+              <strong>{visibleParts.length}</strong> peças
             </span>
             <span>
               <strong>{catalog.procedures.length}</strong> guias
@@ -1113,7 +1138,7 @@ function VehicleWorkspace({
               onClick={handleAllParts}
             >
               <span className="tree__label">Todas as peças</span>
-              <span className="tree__count">{catalog.parts.length}</span>
+              <span className="tree__count">{visibleParts.length}</span>
             </button>
             {catalog.roots.map((assembly) => (
               <AssemblyNode
@@ -1130,7 +1155,7 @@ function VehicleWorkspace({
           <SystemMasteryPanel
             vehicleId={catalog.vehicle.id}
             systems={catalog.systems}
-            parts={catalog.parts}
+            parts={visibleParts}
             procedures={catalog.procedures}
             diagnostics={catalog.diagnostics}
             onOpenStep={openMasteryStep}
@@ -1261,7 +1286,7 @@ function VehicleWorkspace({
               <QuizView
                 key={catalog.vehicle.id}
                 vehicleId={catalog.vehicle.id}
-                parts={catalog.parts}
+                parts={visibleParts}
                 assemblies={catalog.assemblies}
                 systems={catalog.systems}
               />
@@ -1271,7 +1296,7 @@ function VehicleWorkspace({
               <ProceduresView
                 key={`${catalog.vehicle.id}:${procedureRequest?.token ?? 0}`}
                 vehicleId={catalog.vehicle.id}
-                parts={catalog.parts}
+                parts={visibleParts}
                 procedures={catalog.procedures}
                 assemblies={catalog.assemblies}
                 systems={catalog.systems}
@@ -1291,7 +1316,7 @@ function VehicleWorkspace({
                 key={`${catalog.vehicle.id}:${diagnosticRequest?.token ?? 0}`}
                 vehicleId={catalog.vehicle.id}
                 diagnostics={catalog.diagnostics}
-                parts={catalog.parts}
+                parts={visibleParts}
                 systems={catalog.systems}
                 sources={catalog.sources}
                 initialDiagnosticId={diagnosticRequest?.id ?? null}
@@ -1325,7 +1350,7 @@ function VehicleWorkspace({
                   </span>
                   <h2>Modelo 3D em preparação</h2>
                   <p>
-                    O {catalog.vehicle.model} já tem {catalog.parts.length} peças no catálogo,{" "}
+                    O {catalog.vehicle.model} já tem {visibleParts.length} peças no catálogo,{" "}
                     {catalog.procedures.length} procedimento
                     {catalog.procedures.length === 1 ? "" : "s"} e quiz. O modelo 3D entra quando
                     este veículo for modelado.
@@ -1364,7 +1389,7 @@ function VehicleWorkspace({
                   </div>
 
                   <LazyEngineViewer
-                    parts={catalog.parts}
+                    parts={visibleParts}
                     viewerProfile={viewerProfile}
                     selectedPartId={selectedPartId}
                     onSelectPart={handleViewerSelectPart}

@@ -64,6 +64,12 @@ describe("PartSchema", () => {
     expect(result.success).toBe(false);
   });
 
+  it("aceita marcação de conteúdo Nível 2/oficina", () => {
+    const result = PartSchema.safeParse({ ...validPart, workshopOnly: true });
+    expect(result.success).toBe(true);
+    if (result.success) expect(result.data.workshopOnly).toBe(true);
+  });
+
   it("aceita descrição amigável e analogia opcional", () => {
     const result = PartSchema.safeParse({
       ...validPart,

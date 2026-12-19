@@ -80,6 +80,18 @@
       "assemblyId": "asm.body.shell",
       "partId": "part.body.front-fenders",
       "quantity": 2
+    },
+    {
+      "id": "occ.body.side-rear-panels",
+      "assemblyId": "asm.body.shell",
+      "partId": "part.body.side-rear-panels",
+      "quantity": 1
+    },
+    {
+      "id": "occ.body.roof",
+      "assemblyId": "asm.body.shell",
+      "partId": "part.body.roof",
+      "quantity": 1
     }
   ],
   "relations": [
@@ -124,6 +136,20 @@
       "from": "occ.body.front-fenders",
       "to": ["occ.body.shell", "occ.body.doors-hatch"],
       "description": "Os para-lamas dianteiros fixam-se à carroceria ao redor das caixas de roda, junto ao capô e às portas."
+    },
+    {
+      "id": "rel.body.side-rear-panels.shell",
+      "type": "matesWith",
+      "from": "occ.body.side-rear-panels",
+      "to": ["occ.body.shell", "occ.body.floor-pan"],
+      "description": "Painéis laterais/traseiros e caixas de roda são soldados ao monobloco formando a estrutura."
+    },
+    {
+      "id": "rel.body.roof.shell",
+      "type": "matesWith",
+      "from": "occ.body.roof",
+      "to": ["occ.body.shell"],
+      "description": "A chapa do teto e as travessas fecham a parte superior da carroceria."
     }
   ]
 }

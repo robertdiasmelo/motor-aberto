@@ -3,6 +3,7 @@ import { describe, expect, it } from "vitest";
 import {
   DETAIL_DENSITY_KEY,
   defaultLayerForDensity,
+  filterVisibleParts,
   parseDetailDensity,
   partSearchFields,
   readDetailDensity,
@@ -83,6 +84,17 @@ describe("densidade da ficha", () => {
     expect(parseDetailDensity("qualquer")).toBe("essential");
     expect(defaultLayerForDensity("essential")).toBe("understand");
     expect(defaultLayerForDensity("workshop")).toBe("workshop");
+  });
+
+  it("mostra fichas Nível 2/oficina somente na densidade Oficina", () => {
+    const workshopPart = { ...part, id: "part.engine.bearings", workshopOnly: true };
+    expect(filterVisibleParts([part, workshopPart], "essential").map((item) => item.id)).toEqual([
+      "part.cooling.radiator",
+    ]);
+    expect(filterVisibleParts([part, workshopPart], "workshop").map((item) => item.id)).toEqual([
+      "part.cooling.radiator",
+      "part.engine.bearings",
+    ]);
   });
 
   it("persiste a preferência por veículo", () => {

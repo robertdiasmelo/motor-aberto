@@ -47,4 +47,5 @@ export const PART_PREVIEW_ALIAS_BY_ID: ReadonlyMap<string, string> = new Map([
   ["part.ignition.cfi-injector", "part.engine.throttle-body"],
   ["part.ignition.tps-sensor", "part.engine.throttle-body"],
   ["part.ignition.iac-actuator", "part.engine.throttle-body"],
+  ["part.engine.bearings", "part.engine.crankshaft"],
 ]);

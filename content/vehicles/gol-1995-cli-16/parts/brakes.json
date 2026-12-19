@@ -891,5 +891,138 @@
         ]
       }
     ]
+  },
+  {
+    "id": "part.brakes.master-servo-internals",
+    "systemId": "brakes",
+    "assemblyId": "asm.brakes.hydraulic",
+    "kind": "other",
+    "name": "Funcionamento interno do cilindro mestre e servo de freio",
+    "slug": "funcionamento-interno-do-cilindro-mestre-e-servo-de-freio",
+    "aliases": ["duplo circuito", "servo de vácuo", "hidrovan", "master cylinder internals"],
+    "function": "Explica como o cilindro mestre gera pressão em dois circuitos independentes e como o servo a vácuo multiplica a força do pedal para frear o carro.",
+    "location": "No compartimento do motor, atrás/junto ao reservatório de fluido: cilindro mestre ligado ao pedal pelo servo de freio.",
+    "material": "Cilindro mestre com pistões/vedações e dois circuitos; servo com câmara de vácuo, diafragma e válvula",
+    "oemNumbers": [],
+    "serviceNotes": [
+      "O cilindro mestre tem dois circuitos para manter frenagem parcial se um circuito falhar; fluido DOT 4 e nível corretos são essenciais.",
+      "Pedal baixo/espongoso pode ser ar no circuito, vazamento ou cilindro mestre gasto; peça com vazamento interno não deve ser ignorada.",
+      "Servo com vazamento de vácuo/mangueira deixa o pedal duro e aumenta a distância de parada; conferir mangueira/retentor."
+    ],
+    "tools": ["chave de soquete", "chave de biela", "pano limpo", "lanterna"],
+    "warnings": [
+      "Sistema de freios é segurança: não desmonte cilindro/servo sem treinamento e ferramentas adequadas.",
+      "Não deixe fluido de freio na pintura; é corrosivo e irritante."
+    ],
+    "difficulty": 4,
+    "sources": ["manual-reparacion-gol-g2", "manual-haynes-golf-jetta-mk2"],
+    "review": {
+      "status": "reviewed",
+      "notes": "Conteúdo Nível 2/oficina conferido contra fontes em 19/12/2026; medidas/OEM e conferência física pendentes."
+    },
+    "confidence": "low",
+    "tags": ["freios", "cilindro mestre", "servo", "oficina", "segurança", "nivel-2", "oficina"],
+    "workshopOnly": true,
+    "beginner": {
+      "description": "O cilindro mestre é uma bomba de dois canais que empurra fluido para as rodas quando você pisa no pedal; o servo usa vácuo do motor para ajudar a empurrar com menos força.",
+      "analogy": "Como uma bomba de água com dois canais e um amplificador que multiplica a força da sua mão na alavanca."
+    },
+    "technicalFacts": [
+      {
+        "id": "fact.brakes.master-servo-internals.circuits",
+        "label": "Duplo circuito e fluido",
+        "value": "Dois circuitos hidráulicos independentes; fluido DOT 4, capacidade 0,34 L (manual de reparação) — conferir manual da unidade",
+        "sources": ["manual-reparacion-gol-g2"],
+        "confidence": "medium",
+        "status": "reviewed"
+      },
+      {
+        "id": "fact.brakes.master-servo-internals.diagnosis",
+        "label": "Sintomas de referência",
+        "value": "Pedal espongoso/baixo: ar/vazamento/cilindro; pedal duro: servo/mangueira de vácuo; não dirigir com freio comprometido",
+        "sources": ["manual-reparacion-gol-g2", "manual-haynes-golf-jetta-mk2"],
+        "confidence": "medium",
+        "status": "reviewed"
+      }
+    ],
+    "media": [
+      {
+        "id": "media.part.brakes.master-servo-internals",
+        "type": "diagram",
+        "url": "/part-illustrations/part.brakes.master-servo-internals.svg",
+        "alt": "Ilustração esquemática de Funcionamento interno do cilindro mestre e servo de freio",
+        "credit": "Ilustração própria Motor Aberto",
+        "license": "CC BY-SA 4.0"
+      }
+    ]
+  },
+  {
+    "id": "part.brakes.rear-shoe-adjust",
+    "systemId": "brakes",
+    "assemblyId": "asm.brakes.rear",
+    "kind": "other",
+    "name": "Montagem interna e regulagem automática das lonas traseiras",
+    "slug": "montagem-interna-e-regulagem-automatica-das-lonas-traseiras",
+    "aliases": [
+      "regulagem automática",
+      "lonas traseiras",
+      "freio a tambor",
+      "drum brake self adjuster"
+    ],
+    "function": "Explica como as lonas traseiras se apoiam no tambor e como o mecanismo de alavanca/catraca mantém a folga ajustada durante o uso.",
+    "location": "Dentro dos tambores de freio traseiros, entre o cilindro de roda, as sapatas/lonas e o prisioneiro de regulagem.",
+    "material": "Sapatas com lonas de atrito, molas, alavanca/catraca de regulagem e cilindro de roda",
+    "oemNumbers": [],
+    "serviceNotes": [
+      "O mecanismo de regulagem automática ajusta a folga conforme as lonas desgastam; peças gastas/travadas causam curso excessivo ou freio arrastando.",
+      "Montagem incorreta de molas/alavanca trava a roda ou deixa o freio fraco; conferir posição em desenho/manual antes de montar.",
+      "Troca/regulagem manual do freio de mão e sangria já foram cobertas no Nível 1; aqui o foco é o funcionamento interno."
+    ],
+    "tools": ["chave de fenda", "alicate", "pano limpo", "lanterna"],
+    "warnings": [
+      "Lonas e molas sob tensão: use ferramentas adequadas para não machucar as mãos.",
+      "Não teste o carro em via pública com tambor desmontado; monte/ajuste e confira pedal antes."
+    ],
+    "difficulty": 4,
+    "sources": ["manual-reparacion-gol-g2", "manual-haynes-golf-jetta-mk2"],
+    "review": {
+      "status": "reviewed",
+      "notes": "Conteúdo Nível 2/oficina conferido contra fontes em 19/12/2026; medidas/OEM e conferência física pendentes."
+    },
+    "confidence": "low",
+    "tags": ["freios", "tambor", "lonas", "regulagem automática", "oficina", "nivel-2", "oficina"],
+    "workshopOnly": true,
+    "beginner": {
+      "description": "As lonas são sapatas que encostam por dentro do tambor; uma catraca/alavanca mantém a folga pequena e constante para o freio responder sem arrastar.",
+      "analogy": "Como o ajuste automático de uma pinça de bicicleta que aproxima as sapatas conforme o desgaste."
+    },
+    "technicalFacts": [
+      {
+        "id": "fact.brakes.rear-shoe-adjust.operation",
+        "label": "Funcionamento",
+        "value": "Alavanca/catraca aproxima as sapatas conforme desgaste mantendo folga de regulagem; conferir funcionamento/limpeza ao desmontar",
+        "sources": ["manual-reparacion-gol-g2", "manual-haynes-golf-jetta-mk2"],
+        "confidence": "medium",
+        "status": "reviewed"
+      },
+      {
+        "id": "fact.brakes.rear-shoe-adjust.torque",
+        "label": "Torques/medidas internas",
+        "value": "Conferir torques de cilindro de roda/placa e medidas do tambor no manual da unidade (não consolidados nas fontes)",
+        "sources": ["manual-reparacion-gol-g2", "manual-haynes-golf-jetta-mk2"],
+        "confidence": "low",
+        "status": "to-confirm"
+      }
+    ],
+    "media": [
+      {
+        "id": "media.part.brakes.rear-shoe-adjust",
+        "type": "diagram",
+        "url": "/part-illustrations/part.brakes.rear-shoe-adjust.svg",
+        "alt": "Ilustração esquemática de Montagem interna e regulagem automática das lonas traseiras",
+        "credit": "Ilustração própria Motor Aberto",
+        "license": "CC BY-SA 4.0"
+      }
+    ]
   }
 ]

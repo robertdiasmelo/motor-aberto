@@ -125,6 +125,47 @@
             "note": "Catálogo 2008 não traz pinagem; não presumir fios/correções."
           }
         ]
+      },
+      {
+        "id": "kit.ignition.eec-connectors.harness",
+        "name": "Central EEC-IV: conectores e chicote de interface",
+        "type": "electrical",
+        "description": "Conectores, terminais e chicote de interface da central EEC-IV para serviço em modo oficina; usar diagrama/pinagem da unidade e não abrir em cards soltos.",
+        "status": "to-confirm",
+        "sources": [
+          "catalogo-pecas-gol-saveiro-2008",
+          "manual-reparacion-gol-g2",
+          "manual-haynes-golf-jetta-mk2"
+        ],
+        "items": [
+          {
+            "id": "item.ignition.eec-connectors.harness.connectors",
+            "name": "Conectores da central EEC-IV",
+            "quantity": 1,
+            "specification": "Conferir quantidade/pinagem e travas",
+            "position": "Chicote da central EEC-IV",
+            "status": "to-confirm",
+            "note": "Confirmar número de pinos/conector no diagrama da unidade; não forçar travas."
+          },
+          {
+            "id": "item.ignition.eec-connectors.harness.terminals",
+            "name": "Terminais/reparos do chicote de interface",
+            "quantity": 1,
+            "specification": "Conferir bitola/tipo",
+            "position": "Conectores da central",
+            "status": "to-confirm",
+            "note": "Bitolas/cores e pinagem conforme diagrama da unidade (não consolidados nas fontes)."
+          },
+          {
+            "id": "item.ignition.eec-connectors.harness.fixings",
+            "name": "Presilhas/fixação do chicote",
+            "quantity": 1,
+            "specification": "Conferir quantidade/estado",
+            "position": "Rota do chicote até a central",
+            "status": "to-confirm",
+            "note": "Chicote solto vibra e pode causar mau contato."
+          }
+        ]
       }
     ]
   },

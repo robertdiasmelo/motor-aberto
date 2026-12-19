@@ -94,6 +94,12 @@
       "assemblyId": "asm.transmission.clutch",
       "partId": "part.transmission.clutch-cable",
       "quantity": 1
+    },
+    {
+      "id": "occ.transmission.internal-gears",
+      "assemblyId": "asm.transmission.gearbox",
+      "partId": "part.transmission.internal-gears",
+      "quantity": 1
     }
   ],
   "relations": [
@@ -152,6 +158,13 @@
       "from": "occ.transmission.clutch-cable",
       "to": ["occ.transmission.clutch-release-bearing", "occ.transmission.gearbox"],
       "description": "O cabo transmite o movimento do pedal ao garfo/rolamento de desengate na caixa."
+    },
+    {
+      "id": "rel.transmission.internal-gears.gearbox",
+      "type": "matesWith",
+      "from": "occ.transmission.internal-gears",
+      "to": ["occ.transmission.gearbox"],
+      "description": "Rolamentos e engrenagens internos ficam dentro da carcaça da caixa de câmbio e apoiam/transmitem o torque entre os eixos."
     }
   ],
   "fluidSpecs": [

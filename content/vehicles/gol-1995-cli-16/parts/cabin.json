@@ -745,5 +745,79 @@
         "license": "CC BY-SA 4.0"
       }
     ]
+  },
+  {
+    "id": "part.cabin.seat-internals",
+    "systemId": "cabin",
+    "assemblyId": "asm.cabin.seats",
+    "kind": "other",
+    "name": "Estrutura, espumas e molas internas dos bancos",
+    "slug": "estrutura-espumas-e-molas-internas-dos-bancos",
+    "aliases": ["espuma do banco", "molas do banco", "estrutura do banco", "seat internals"],
+    "function": "Sob o tecido, o banco tem uma armação metálica, molas/elásticos e espumas que sustentam o ocupante, distribuem o peso e absorvem vibração.",
+    "location": "Dentro dos bancos dianteiros e do banco traseiro, sob o tecido/revestimento.",
+    "material": "Armação de aço, molas/elásticos, espumas moldadas, revestimento/tecido e fixações",
+    "oemNumbers": [],
+    "serviceNotes": [
+      "Afundamento, rangido ou espuma esfarelada indicam desgaste interno; serviço de estofaria troca espuma/molas/revestimento.",
+      "Molas soltas/armação trincada comprometem conforto e segurança; conferir também trilhos/fixações no assoalho (Nível 1).",
+      "Costuras/tecidos variam por versão/cor; reutilizar capa ou trocar por tecido compatível conforme acabamento."
+    ],
+    "tools": [
+      "chave de soquete",
+      "chave de fenda",
+      "pano limpo",
+      "lanterna",
+      "grampeador/fixação de estofaria"
+    ],
+    "warnings": [
+      "Não solde/altere a armação do banco de forma que comprometa a resistência em colisão.",
+      "Ao remover capas/grampos, cuidado com hastes de arame/grampos expostos e use luvas."
+    ],
+    "difficulty": 3,
+    "sources": [
+      "manual-reparacion-gol-g2",
+      "manual-proprietario-gol-1995",
+      "catalogo-pecas-gol-saveiro-2008"
+    ],
+    "review": {
+      "status": "reviewed",
+      "notes": "Conteúdo Nível 2/oficina conferido contra fontes em 19/12/2026; medidas/OEM e conferência física pendentes."
+    },
+    "confidence": "low",
+    "tags": ["cabine", "bancos", "espuma", "molas", "estofaria", "oficina", "nivel-2", "oficina"],
+    "workshopOnly": true,
+    "beginner": {
+      "description": "Por dentro do banco há uma estrutura de metal com molas e espuma que segura o corpo e amortece o movimento; o tecido só cobre essa estrutura.",
+      "analogy": "Como o estofado de um colchão: a capa esconde molas e espuma que fazem a sustentação."
+    },
+    "technicalFacts": [
+      {
+        "id": "fact.cabin.seat-internals.materials",
+        "label": "Componentes internos",
+        "value": "Armação metálica, molas/elásticos, espumas moldadas e revestimento; conferir estado ao remover capa/forro",
+        "sources": ["manual-reparacion-gol-g2", "manual-proprietario-gol-1995"],
+        "confidence": "medium",
+        "status": "reviewed"
+      },
+      {
+        "id": "fact.cabin.seat-internals.fabric",
+        "label": "Tecido/cor/OEM",
+        "value": "Tecido, cor e peças de estofaria variam por versão/ano; OEM/tecido de referência não consolidado nas fontes",
+        "sources": ["catalogo-pecas-gol-saveiro-2008", "manual-proprietario-gol-1995"],
+        "confidence": "low",
+        "status": "to-confirm"
+      }
+    ],
+    "media": [
+      {
+        "id": "media.part.cabin.seat-internals",
+        "type": "diagram",
+        "url": "/part-illustrations/part.cabin.seat-internals.svg",
+        "alt": "Ilustração esquemática de Estrutura, espumas e molas internas dos bancos",
+        "credit": "Ilustração própria Motor Aberto",
+        "license": "CC BY-SA 4.0"
+      }
+    ]
   }
 ]

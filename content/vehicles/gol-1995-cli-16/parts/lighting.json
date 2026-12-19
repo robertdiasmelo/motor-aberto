@@ -745,5 +745,78 @@
         "license": "CC BY-SA 4.0"
       }
     ]
+  },
+  {
+    "id": "part.lighting.headlight-reflector",
+    "systemId": "lighting",
+    "assemblyId": "asm.lighting.external",
+    "kind": "other",
+    "name": "Refletor, regulagem interna e vedação da lente dos faróis",
+    "slug": "refletor-regulagem-interna-e-vedacao-da-lente-dos-faroes",
+    "aliases": [
+      "refletor do farol",
+      "parábola do farol",
+      "regulagem do farol",
+      "headlight reflector"
+    ],
+    "function": "Explica como o refletor parabólico distribui a luz da lâmpada e como os parafusos internos movem a parábola para regular o feixe vertical/horizontal.",
+    "location": "Dentro do conjunto do farol dianteiro, atrás da lente e ao redor da lâmpada.",
+    "material": "Refletor metalizado/plástico, lente transparente, vedações/respiro e parafusos de regulagem",
+    "oemNumbers": [],
+    "serviceNotes": [
+      "Refletor escurecido/descascado ou lente amarelada reduz muito o alcance mesmo com lâmpada nova; avaliar conjunto/lente.",
+      "Regulagem interna move a parábola do refletor; parafusos travados/quebrados exigem cuidado para não soltar o refletor.",
+      "Vedação/respiro íntegros evitam condensação; não usar jato de alta pressão nas juntas e não furar a lente."
+    ],
+    "tools": ["chave de fenda", "chave de soquete", "pano limpo", "lanterna"],
+    "warnings": [
+      "Não toque no refletor/bulbo com os dedos; gordura mancha e reduz a luz.",
+      "Ajuste de altura deve evitar ofuscar outros motoristas; use parede/regulador conforme manual."
+    ],
+    "difficulty": 2,
+    "sources": [
+      "manual-proprietario-gol-1995",
+      "manual-reparacion-gol-g2",
+      "catalogo-pecas-gol-saveiro-2008"
+    ],
+    "review": {
+      "status": "reviewed",
+      "notes": "Conteúdo Nível 2/oficina conferido contra fontes em 19/12/2026; medidas/OEM e conferência física pendentes."
+    },
+    "confidence": "low",
+    "tags": ["iluminação", "farol", "refletor", "regulagem", "oficina", "nivel-2", "oficina"],
+    "workshopOnly": true,
+    "beginner": {
+      "description": "Por dentro do farol há uma parábola espelhada que joga a luz da lâmpada para frente; parafusos internos inclinam essa parábola para o feixe mirar na altura certa.",
+      "analogy": "Como uma lanterna com um espelho de formato de tigela: a lâmpada vai no foco e o espelho espalha a luz para frente."
+    },
+    "technicalFacts": [
+      {
+        "id": "fact.lighting.headlight-reflector.function",
+        "label": "Funcionamento",
+        "value": "Refletor parabólico direciona a luz; parafusos internos regulam o feixe vertical/horizontal atrás da lente",
+        "sources": ["manual-reparacion-gol-g2", "manual-haynes-golf-jetta-mk2"],
+        "confidence": "medium",
+        "status": "reviewed"
+      },
+      {
+        "id": "fact.lighting.headlight-reflector.condition",
+        "label": "Inspeção/vedação",
+        "value": "Inspecionar lente, refletor, vedação/respiro e parafusos de regulagem; condensação persistente indica vedação comprometida",
+        "sources": ["manual-proprietario-gol-1995", "manual-reparacion-gol-g2"],
+        "confidence": "medium",
+        "status": "reviewed"
+      }
+    ],
+    "media": [
+      {
+        "id": "media.part.lighting.headlight-reflector",
+        "type": "diagram",
+        "url": "/part-illustrations/part.lighting.headlight-reflector.svg",
+        "alt": "Ilustração esquemática de Refletor, regulagem interna e vedação da lente dos faróis",
+        "credit": "Ilustração própria Motor Aberto",
+        "license": "CC BY-SA 4.0"
+      }
+    ]
   }
 ]

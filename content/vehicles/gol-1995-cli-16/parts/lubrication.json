@@ -413,6 +413,50 @@
         "confidence": "medium",
         "status": "reviewed"
       }
+    ],
+    "kits": [
+      {
+        "id": "kit.lubrication.oil-pump.rotor",
+        "name": "Rotor, engrenagens e tampa da bomba de óleo",
+        "type": "other",
+        "description": "Internos da bomba de óleo: rotor/engrenagens, tampa e fixações; conferir folgas no manual AP e substituir vedação ao remontar.",
+        "status": "to-confirm",
+        "sources": [
+          "catalogo-pecas-gol-saveiro-2008",
+          "manual-ap1800-vw-ford",
+          "manual-reparacion-gol-g2",
+          "manual-haynes-golf-jetta-mk2"
+        ],
+        "items": [
+          {
+            "id": "item.lubrication.oil-pump.rotor.rotor",
+            "name": "Rotor/engrenagens da bomba de óleo",
+            "quantity": 1,
+            "specification": "Conferir folga entre flancos e versão",
+            "position": "Interno da bomba de óleo",
+            "status": "to-confirm",
+            "note": "Folga entre flancos 0,05–0,20 mm (AP1800/Haynes); conferir manual."
+          },
+          {
+            "id": "item.lubrication.oil-pump.rotor.cover",
+            "name": "Tampa da bomba de óleo",
+            "quantity": 1,
+            "specification": "Conferir desgaste/assento",
+            "position": "Fundo da bomba de óleo",
+            "status": "to-confirm",
+            "note": "Parafusos da tampa M6 ~10 Nm; conferir manual da unidade."
+          },
+          {
+            "id": "item.lubrication.oil-pump.rotor.seal",
+            "name": "Juntas/vedações da bomba de óleo",
+            "quantity": 1,
+            "specification": "Conferir versão",
+            "position": "Montagem da bomba",
+            "status": "to-confirm",
+            "note": "Substituir vedação/junta removida para evitar vazamento."
+          }
+        ]
+      }
     ]
   },
   {
@@ -648,6 +692,74 @@
         "type": "diagram",
         "url": "/part-illustrations/part.lubrication.dipstick-tube.svg",
         "alt": "Ilustração esquemática de Tubo da vareta de óleo",
+        "credit": "Ilustração própria Motor Aberto",
+        "license": "CC BY-SA 4.0"
+      }
+    ]
+  },
+  {
+    "id": "part.lubrication.oil-relief-valve",
+    "systemId": "lubrication",
+    "assemblyId": "asm.lubrication.pump",
+    "kind": "valve",
+    "name": "Válvula de alívio/pistão da bomba de óleo",
+    "slug": "valvula-de-alivio-pistao-da-bomba-de-oleo",
+    "aliases": ["válvula de alívio", "pistão da bomba de óleo", "pressure relief valve"],
+    "function": "Limita a pressão do óleo dentro do sistema: quando a pressão sobe demais, a mola cede e o pistão desvia parte do óleo de volta, protegendo vedações e componentes.",
+    "location": "Internamente na bomba de óleo, no corpo/coletor da bomba.",
+    "material": "Pistão/êmbolo de aço coalescido com mola de compressão e alojamento",
+    "oemNumbers": [],
+    "serviceNotes": [
+      "Peça interna da bomba: se a pressão de óleo estiver baixa/alta, medir pressão com manômetro antes de abrir a bomba.",
+      "Mola fraca, pistão preso ou sujeira podem causar pressão irregular; conferir folgas no manual do motor AP.",
+      "Troca normalmente exige remover a bomba/cárter; seguir procedimento de remoção da bomba e vedação nova."
+    ],
+    "tools": ["torquímetro", "manômetro de óleo", "chave de soquete", "pano limpo"],
+    "warnings": [
+      "Não abra a bomba sem confirmar pressão e diagnóstico: risco de vazamento/baixa pressão após montagem.",
+      "Use óleo/motor limpos e não deixe sujeira entrar no circuito."
+    ],
+    "difficulty": 4,
+    "sources": [
+      "manual-ap1800-vw-ford",
+      "manual-reparacion-gol-g2",
+      "manual-haynes-golf-jetta-mk2"
+    ],
+    "review": {
+      "status": "reviewed",
+      "notes": "Conteúdo Nível 2/oficina conferido contra fontes em 19/12/2026; medidas/OEM e conferência física pendentes."
+    },
+    "confidence": "low",
+    "tags": ["lubrificação", "bomba de óleo", "válvula de alívio", "pressão", "nivel-2", "oficina"],
+    "workshopOnly": true,
+    "beginner": {
+      "description": "É uma válvula com mola dentro da bomba que abre quando a pressão do óleo fica alta demais, deixando o excesso voltar e evitando danos.",
+      "analogy": "Como a válvula de segurança de uma panela de pressão: quando a pressão sobe demais, alivia para proteger o sistema."
+    },
+    "technicalFacts": [
+      {
+        "id": "fact.lubrication.oil-relief-valve.function",
+        "label": "Função",
+        "value": "Aliviar pressão excessiva do circuito de óleo desviando fluxo de volta para o lado de baixa pressão",
+        "sources": ["manual-ap1800-vw-ford", "manual-haynes-golf-jetta-mk2"],
+        "confidence": "medium",
+        "status": "reviewed"
+      },
+      {
+        "id": "fact.lubrication.oil-relief-valve.pressure",
+        "label": "Pressão de referência",
+        "value": "Pressão mínima de 2,0 bar a 2000 rpm/80 °C (referência Haynes); válvula/mola sem valor de abertura consolidado nas fontes",
+        "sources": ["manual-haynes-golf-jetta-mk2"],
+        "confidence": "low",
+        "status": "to-confirm"
+      }
+    ],
+    "media": [
+      {
+        "id": "media.part.lubrication.oil-relief-valve",
+        "type": "diagram",
+        "url": "/part-illustrations/part.lubrication.oil-relief-valve.svg",
+        "alt": "Ilustração esquemática de Válvula de alívio/pistão da bomba de óleo",
         "credit": "Ilustração própria Motor Aberto",
         "license": "CC BY-SA 4.0"
       }

@@ -578,5 +578,84 @@
         "license": "CC BY-SA 4.0"
       }
     ]
+  },
+  {
+    "id": "part.wipers.motor-internals",
+    "systemId": "wipers",
+    "assemblyId": "asm.wipers.wipers",
+    "kind": "other",
+    "name": "Escovas/buchas internas e mecanismo do motor do limpador",
+    "slug": "escovas-buchas-internas-e-mecanismo-do-motor-do-limpador",
+    "aliases": [
+      "escovas do limpador",
+      "motor do limpador interno",
+      "redução do limpador",
+      "wiper motor internals"
+    ],
+    "function": "Explica o que há dentro do motor do limpador: escovas e comutador alimentam o induzido, e uma caixa de redução transforma rotação alta em movimento forte e lento do braço.",
+    "location": "Dentro da carcaça do motor do limpador, sob a grade/cowling do para-brisa.",
+    "material": "Carcaça metálica, ímãs, induzido com escovas, buchas, comutador e engrenagem de redução",
+    "oemNumbers": [],
+    "serviceNotes": [
+      "Motor travando/sem força pode ter escovas gastas, buchas secas ou engrenagem de redução danificada; conferir alimentação/fusível antes.",
+      "A posição de retorno depende do contato/comutação interna e da montagem da engrenagem na posição inicial; conferir marcas ao abrir.",
+      "Reparo interno é serviço de oficina; comparar custo/versão do motor completo antes de recondicionar."
+    ],
+    "tools": [
+      "chave de soquete",
+      "chave de fenda",
+      "multímetro",
+      "pano limpo",
+      "lubrificante adequado"
+    ],
+    "warnings": [
+      "Desligue a chave e desconecte a bateria antes de remover o motor; articulação pode acionar.",
+      "Peças pequenas (escovas, molas, arruelas) saltam; trabalhe em bancada organizada e não force a carcaça."
+    ],
+    "difficulty": 4,
+    "sources": [
+      "catalogo-pecas-gol-saveiro-2008",
+      "manual-reparacion-gol-g2",
+      "manual-haynes-golf-jetta-mk2"
+    ],
+    "review": {
+      "status": "reviewed",
+      "notes": "Conteúdo Nível 2/oficina conferido contra fontes em 19/12/2026; medidas/OEM e conferência física pendentes."
+    },
+    "confidence": "low",
+    "tags": ["limpadores", "motor do limpador", "escovas", "oficina", "nivel-2", "oficina"],
+    "workshopOnly": true,
+    "beginner": {
+      "description": "Dentro do motor do limpador, escovas conduzem eletricidade ao rotor que gira rápido; uma engrenagem reduz a velocidade e aumenta a força para mover os braços.",
+      "analogy": "Como o motorzinho de um brinquedo ligado a uma engrenagem grande: gira rápido e sai devagar, mas com força para empurrar o limpador."
+    },
+    "technicalFacts": [
+      {
+        "id": "fact.wipers.motor-internals.function",
+        "label": "Componentes internos",
+        "value": "Escovas/comutador alimentam o induzido; buchas apoiam o eixo e a caixa de redução converte rotação em movimento lento/forte com posição de retorno",
+        "sources": ["manual-reparacion-gol-g2", "manual-haynes-golf-jetta-mk2"],
+        "confidence": "medium",
+        "status": "reviewed"
+      },
+      {
+        "id": "fact.wipers.motor-internals.service",
+        "label": "Serviço/reparo",
+        "value": "Conferir desgaste de escovas, folga de buchas e engrenagem; reparo é de oficina e OEM/versão do motor a confirmar na unidade",
+        "sources": ["catalogo-pecas-gol-saveiro-2008", "manual-reparacion-gol-g2"],
+        "confidence": "low",
+        "status": "to-confirm"
+      }
+    ],
+    "media": [
+      {
+        "id": "media.part.wipers.motor-internals",
+        "type": "diagram",
+        "url": "/part-illustrations/part.wipers.motor-internals.svg",
+        "alt": "Ilustração esquemática de Escovas/buchas internas e mecanismo do motor do limpador",
+        "credit": "Ilustração própria Motor Aberto",
+        "license": "CC BY-SA 4.0"
+      }
+    ]
   }
 ]

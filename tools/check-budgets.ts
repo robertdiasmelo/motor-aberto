@@ -99,16 +99,17 @@ const largestGlb = glbSizes.reduce((largest, entry) => Math.max(largest, entry.s
 const checks: BudgetCheck[] = [
   {
     label: "JS inicial do shell (gzip)",
+    // 145 → 150 KB: filtro de fichas Nível 2/Oficina (workshopOnly) e sincronização de densidade.
     actual: catalogJs.reduce((total, file) => total + gzipSize(join(ASSETS_DIR, file)), 0),
-    limit: 145 * KB,
+    limit: 150 * KB,
     format: "kb",
   },
   {
     label: "Chunks de conteúdo sob demanda (gzip)",
-    // 150 → 160 → 180 → 205 → 230 KB (Lotes 3–7): 34 fichas, 52 kits, 32 procedimentos
+    // 150 → 160 → 180 → 205 → 230 → 255 KB (Lotes 3–8): 48 fichas, 55 kits, 32 procedimentos
     // e 11 diagnósticos acumulados; os chunks continuam sob demanda por sistema.
     actual: contentJs.reduce((total, file) => total + gzipSize(join(ASSETS_DIR, file)), 0),
-    limit: 230 * KB,
+    limit: 255 * KB,
     format: "kb",
   },
   {

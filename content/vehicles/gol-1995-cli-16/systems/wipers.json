@@ -80,6 +80,12 @@
       "assemblyId": "asm.wipers.rear",
       "partId": "part.wipers.rear-wiper",
       "quantity": 1
+    },
+    {
+      "id": "occ.wipers.motor-internals",
+      "assemblyId": "asm.wipers.wipers",
+      "partId": "part.wipers.motor-internals",
+      "quantity": 1
     }
   ],
   "relations": [
@@ -124,6 +130,13 @@
       "from": "occ.wipers.rear-wiper",
       "to": ["occ.body.doors-hatch"],
       "description": "Opcional: o conjunto do limpador/lavador traseiro fica montado na tampa traseira (hatch), se equipado."
+    },
+    {
+      "id": "rel.wipers.motor-internals.motor",
+      "type": "matesWith",
+      "from": "occ.wipers.motor-internals",
+      "to": ["occ.wipers.wiper-motor"],
+      "description": "Escovas, buchas e redução ficam dentro da carcaça do motor do limpador."
     }
   ]
 }

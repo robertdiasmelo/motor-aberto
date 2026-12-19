@@ -563,6 +563,56 @@
             "note": "Evitar fita solta perto de calor/umidade; vedar a emenda e fixar o chicote."
           }
         ]
+      },
+      {
+        "id": "kit.electrical.main-harness.connectors",
+        "name": "Chicote principal, conectores e fixação",
+        "type": "electrical",
+        "description": "Chicote principal, conectores, terminais e abraçadeiras/presilhas; organização e fixação em modo oficina, sem criar um card por conector.",
+        "status": "to-confirm",
+        "sources": [
+          "catalogo-pecas-gol-saveiro-2008",
+          "manual-reparacion-gol-g2",
+          "manual-haynes-golf-jetta-mk2"
+        ],
+        "items": [
+          {
+            "id": "item.electrical.main-harness.connectors.harness",
+            "name": "Chicote principal e ramais",
+            "quantity": 1,
+            "specification": "Conferir versão/rota e bitolas no diagrama",
+            "position": "Assoalho/carroceria e cofre do motor",
+            "status": "to-confirm",
+            "note": "Grupos 971-00/971-70; bitolas/cores por circuito a confirmar no diagrama da unidade."
+          },
+          {
+            "id": "item.electrical.main-harness.connectors.connectors",
+            "name": "Conectores/terminais do chicote",
+            "quantity": 1,
+            "specification": "Conferir tipo/quantidade",
+            "position": "Pontos de conexão e central",
+            "status": "to-confirm",
+            "note": "Usar terminais/vedação compatíveis; evitar emendas soltas."
+          },
+          {
+            "id": "item.electrical.main-harness.connectors.clips",
+            "name": "Abraçadeiras/presilhas de fixação do chicote",
+            "quantity": 1,
+            "specification": "Conferir quantidade/estado",
+            "position": "Rota do chicote sob painel/assoalho",
+            "status": "to-confirm",
+            "note": "Falta de fixação causa atrito, curto e ruído."
+          },
+          {
+            "id": "item.electrical.main-harness.connectors.conduit",
+            "name": "Protetores/conduítes e fita do chicote",
+            "quantity": 1,
+            "specification": "Conferir compatibilidade",
+            "position": "Trechos expostos do chicote",
+            "status": "to-confirm",
+            "note": "Proteger contra calor/atrito/umidade."
+          }
+        ]
       }
     ]
   },

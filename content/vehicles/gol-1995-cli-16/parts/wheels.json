@@ -534,5 +534,69 @@
         "license": "CC BY-SA 4.0"
       }
     ]
+  },
+  {
+    "id": "part.wheels.balance-geometry",
+    "systemId": "wheels",
+    "assemblyId": "asm.wheels.set",
+    "kind": "other",
+    "name": "Balanceamento dinâmico e geometria de rodas",
+    "slug": "balanceamento-dinamico-e-geometria-de-rodas",
+    "aliases": ["balanceamento", "geometria de rodas", "alinhamento de rodas", "wheel balance"],
+    "function": "O balanceamento distribui a massa da roda/pneu para evitar vibração no giro; a geometria (alinhamento) acerta ângulos das rodas para o carro andar reto e com desgaste uniforme.",
+    "location": "Nas quatro rodas/pneus (balanceamento em máquina) e nos pontos de fixação da suspensão/direção (alinhamento em oficina).",
+    "material": "Contrapesos de balanceamento na roda e ajustes de suspensão/direção (não é peça única)",
+    "oemNumbers": [],
+    "serviceNotes": [
+      "Vibração que varia com a velocidade pode ser balanceamento, roda empenada ou pneu deformado; conferir também rolamento de roda.",
+      "Alinhamento/geometria depende de equipamento e valores da versão; conferir convergência/camber/caster em oficina com valores do manual da unidade.",
+      "Pneus 175/70 R13: calibrar com pneus frios e conferir desgaste irregular antes/depois do alinhamento."
+    ],
+    "tools": ["balanceadora", "alinhador/equipamento de oficina", "calibrador de pneus"],
+    "warnings": [
+      "Não substitua alinhamento por inspeção visual: só equipamento mede ângulos corretamente.",
+      "Sustente/aperte rodas com torques corretos; rodas soltas são risco de acidente."
+    ],
+    "difficulty": 2,
+    "sources": ["guia-tecnico-rodas-gol-g2", "ficha-fichacompleta", "manual-reparacion-gol-g2"],
+    "review": {
+      "status": "reviewed",
+      "notes": "Conteúdo Nível 2/oficina conferido contra fontes em 19/12/2026; medidas/OEM e conferência física pendentes."
+    },
+    "confidence": "low",
+    "tags": ["rodas", "pneus", "balanceamento", "alinhamento", "oficina", "nivel-2", "oficina"],
+    "workshopOnly": true,
+    "beginner": {
+      "description": "Balanceamento é acertar o peso em volta da roda para ela girar sem tremer; geometria é ajustar os ângulos das rodas para andarem alinhadas.",
+      "analogy": "Como equilibrar uma bicicleta com um peso preso só de um lado do aro: ela treme; com pesos certos, gira lisa."
+    },
+    "technicalFacts": [
+      {
+        "id": "fact.wheels.balance-geometry.specs",
+        "label": "Roda/pneu de referência",
+        "value": "Aro 13\" 4×100, pneu 175/70 R13, cubo 57,1 mm, rosca M12×1,5, offset ET38 (conferir na roda/unidade)",
+        "sources": ["guia-tecnico-rodas-gol-g2", "ficha-fichacompleta"],
+        "confidence": "medium",
+        "status": "reviewed"
+      },
+      {
+        "id": "fact.wheels.balance-geometry.alignment",
+        "label": "Valores de alinhamento/geometria",
+        "value": "Convergação, camber e caster conforme manual/equipamento de oficina — valores específicos da unidade não consolidados nas fontes",
+        "sources": ["manual-reparacion-gol-g2", "manual-haynes-golf-jetta-mk2"],
+        "confidence": "low",
+        "status": "to-confirm"
+      }
+    ],
+    "media": [
+      {
+        "id": "media.part.wheels.balance-geometry",
+        "type": "diagram",
+        "url": "/part-illustrations/part.wheels.balance-geometry.svg",
+        "alt": "Ilustração esquemática de Balanceamento dinâmico e geometria de rodas",
+        "credit": "Ilustração própria Motor Aberto",
+        "license": "CC BY-SA 4.0"
+      }
+    ]
   }
 ]

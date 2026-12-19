@@ -28,6 +28,14 @@ export function defaultLayerForDensity(density: DetailDensity): DetailLayer {
   return density === "workshop" ? "workshop" : "understand";
 }
 
+/**
+ * Fichas Nível 2/oficina ficam fora do catálogo padrão (Essencial) e só
+ * aparecem quando a densidade Oficina está ativa no aparelho.
+ */
+export function filterVisibleParts(parts: readonly Part[], density: DetailDensity): Part[] {
+  return parts.filter((part) => !part.workshopOnly || density === "workshop");
+}
+
 /** Campos pesquisáveis da peça, incluindo fatos técnicos e micro-peças dos kits. */
 export function partSearchFields(part: Part): string[] {
   const fields: string[] = [

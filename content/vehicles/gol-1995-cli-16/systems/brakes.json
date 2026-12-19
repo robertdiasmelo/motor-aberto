@@ -104,6 +104,18 @@
       "assemblyId": "asm.brakes.rear",
       "partId": "part.brakes.parking-brake-cable",
       "quantity": 1
+    },
+    {
+      "id": "occ.brakes.master-servo-internals",
+      "assemblyId": "asm.brakes.hydraulic",
+      "partId": "part.brakes.master-servo-internals",
+      "quantity": 1
+    },
+    {
+      "id": "occ.brakes.rear-shoe-adjust",
+      "assemblyId": "asm.brakes.rear",
+      "partId": "part.brakes.rear-shoe-adjust",
+      "quantity": 1
     }
   ],
   "relations": [
@@ -187,6 +199,20 @@
       "from": "occ.brakes.parking-brake-cable",
       "to": ["occ.brakes.rear-shoe", "occ.brakes.rear-drum"],
       "description": "O cabo do freio de mão aciona as lonas traseiras."
+    },
+    {
+      "id": "rel.brakes.master-servo-internals.hydraulic",
+      "type": "matesWith",
+      "from": "occ.brakes.master-servo-internals",
+      "to": ["occ.brakes.master-cylinder", "occ.brakes.brake-booster"],
+      "description": "O funcionamento de duplo circuito e assistência a vácuo ocorre dentro do cilindro mestre e do servo de freio."
+    },
+    {
+      "id": "rel.brakes.rear-shoe-adjust.drum",
+      "type": "matesWith",
+      "from": "occ.brakes.rear-shoe-adjust",
+      "to": ["occ.brakes.rear-shoe", "occ.brakes.rear-drum"],
+      "description": "A regulagem automática atua entre as sapatas/lonas e o tambor de freio traseiro."
     }
   ],
   "fluidSpecs": [

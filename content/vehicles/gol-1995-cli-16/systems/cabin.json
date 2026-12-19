@@ -100,6 +100,12 @@
       "assemblyId": "asm.cabin.trim",
       "partId": "part.cabin.center-console",
       "quantity": 1
+    },
+    {
+      "id": "occ.cabin.seat-internals",
+      "assemblyId": "asm.cabin.seats",
+      "partId": "part.cabin.seat-internals",
+      "quantity": 1
     }
   ],
   "relations": [
@@ -151,6 +157,13 @@
       "from": "occ.cabin.center-console",
       "to": ["occ.body.floor-pan", "occ.cabin.front-seats"],
       "description": "O console central encaixa-se no túnel/assoalho entre os bancos dianteiros."
+    },
+    {
+      "id": "rel.cabin.seat-internals.seats",
+      "type": "matesWith",
+      "from": "occ.cabin.seat-internals",
+      "to": ["occ.cabin.front-seats", "occ.cabin.rear-seat"],
+      "description": "Estrutura, espumas e molas ficam dentro dos bancos dianteiros e do banco traseiro."
     }
   ]
 }

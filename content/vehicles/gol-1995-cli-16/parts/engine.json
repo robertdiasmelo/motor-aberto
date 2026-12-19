@@ -1730,5 +1730,79 @@
         "license": "CC BY-SA 4.0"
       }
     ]
+  },
+  {
+    "id": "part.engine.bearings",
+    "systemId": "engine",
+    "assemblyId": "asm.engine.block",
+    "kind": "bearing",
+    "name": "Bronzinas de mancal e de biela",
+    "slug": "bronzinas-de-mancal-e-de-biela",
+    "aliases": ["bronzinas", "casquilhos", "mancal de biela", "main bearings"],
+    "function": "São as casquilhas de metal antifricção que apoiam o virabrequim nos mancais do bloco e nas bielas, formando uma película de óleo que reduz atrito e desgaste.",
+    "location": "Internamente no bloco (mancais do virabrequim) e entre bielas e virabrequim (bronzinas de biela).",
+    "material": "Liga metálica antifricção (aço com camadas de alumínio/cobre/estanho conforme fabricante)",
+    "oemNumbers": [],
+    "serviceNotes": [
+      "Serviço de retífica/montagem interna: requer medir folgas com plastigauge/paquímetro e conferir medidas do virabrequim.",
+      "Folga ou riscos nas bronzinas reduzem pressão de óleo e podem causar batida/emperramento; confirmar valores no manual do motor AP.",
+      "Seguir sequência e torques dos mancais/bielas; peças de uso único quando indicado devem ser substituídas."
+    ],
+    "tools": ["torquímetro", "plastigauge", "paquímetro/micrômetro", "pano limpo"],
+    "warnings": [
+      "Não monte bronzinas sem medir folga limpa e torque correto: risco de fundir/emperrar o motor.",
+      "Trabalhe com peças limpas; sujeira risca as superfícies e compromete a película de óleo."
+    ],
+    "difficulty": 5,
+    "sources": [
+      "manual-ap1800-vw-ford",
+      "manual-reparacion-gol-g2",
+      "manual-haynes-golf-jetta-mk2"
+    ],
+    "review": {
+      "status": "reviewed",
+      "notes": "Conteúdo Nível 2/oficina conferido contra fontes em 19/12/2026; medidas/OEM e conferência física pendentes."
+    },
+    "confidence": "low",
+    "tags": ["motor", "bronzina", "virabrequim", "biela", "retífica", "nivel-2", "oficina"],
+    "workshopOnly": true,
+    "beginner": {
+      "description": "São as casquilhas que ficam entre o virabrequim e o bloco/bielas, sustentando o giro com uma camada de óleo para não raspar metal com metal.",
+      "analogy": "Como um rolamento liso de bronze: deixa o eixo girar deslizando sobre óleo sem desgastar o metal."
+    },
+    "technicalFacts": [
+      {
+        "id": "fact.engine.bearings.clearance",
+        "label": "Folgas de montagem",
+        "value": "Conferir folgas de mancais e bielas no manual do motor AP/manual da unidade (valores não consolidados nas fontes)",
+        "sources": [
+          "manual-ap1800-vw-ford",
+          "manual-reparacion-gol-g2",
+          "manual-haynes-golf-jetta-mk2"
+        ],
+        "confidence": "low",
+        "status": "to-confirm",
+        "note": "Medir com plastigauge e conferir medida do virabrequim antes de montar."
+      },
+      {
+        "id": "fact.engine.bearings.torque",
+        "label": "Torques de mancais e bielas",
+        "value": "Mancais do virabrequim 58–72 Nm; porcas de biela 43–51 Nm (AP1800) × 30 Nm + 90° (Haynes) — confirmar tipo instalado",
+        "sources": ["manual-ap1800-vw-ford", "manual-haynes-golf-jetta-mk2"],
+        "confidence": "medium",
+        "status": "reviewed",
+        "note": "Divergência de parafuso de biela registrada em technical-data.md."
+      }
+    ],
+    "media": [
+      {
+        "id": "media.part.engine.bearings",
+        "type": "diagram",
+        "url": "/part-illustrations/part.engine.bearings.svg",
+        "alt": "Ilustração esquemática de Bronzinas de mancal e de biela",
+        "credit": "Ilustração própria Motor Aberto",
+        "license": "CC BY-SA 4.0"
+      }
+    ]
   }
 ]

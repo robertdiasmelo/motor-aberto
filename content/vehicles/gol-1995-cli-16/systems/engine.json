@@ -295,6 +295,12 @@
       "assemblyId": "asm.engine.timing",
       "partId": "part.engine.crankshaft-pulley",
       "quantity": 1
+    },
+    {
+      "id": "occ.engine.bearings",
+      "assemblyId": "asm.engine.block",
+      "partId": "part.engine.bearings",
+      "quantity": 1
     }
   ],
   "relations": [
@@ -479,6 +485,13 @@
       "from": "occ.engine.crankshaft-pulley",
       "to": ["occ.engine.crankshaft", "occ.engine.timing-belt"],
       "description": "A polia é presa ao virabrequim e transmite o giro para a correia de acessórios/sincronismo."
+    },
+    {
+      "id": "rel.engine.bearings.crankshaft",
+      "type": "matesWith",
+      "from": "occ.engine.bearings",
+      "to": ["occ.engine.crankshaft", "occ.engine.connecting-rod"],
+      "description": "As bronzinas de mancal apoiam o virabrequim no bloco e as de biela ficam entre biela e virabrequim."
     }
   ],
   "fluidSpecs": [

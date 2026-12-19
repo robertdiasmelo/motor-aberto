@@ -5,11 +5,11 @@
 
 ## 1. Resumo executivo
 
-- **Base atual:** 156 peças em 17 sistemas, 73 montagens, 156 ocorrências e 148 relações mecânicas.
-- **Didática e mídia:** 156/156 peças com explicação simples, 156/156 com analogia e 156/156 com ilustração SVG própria. A prévia 3D detalhada cobre todas as 156 peças (25 no motor, 122 em nós de cena e 9 por reuso de nó) e não depende mais de modelos procedurais (validado por `scenePartModels.test.ts`).
+- **Base atual:** 170 peças em 17 sistemas, 73 montagens, 170 ocorrências e 162 relações mecânicas.
+- **Didática e mídia:** 170/170 peças com explicação simples, 170/170 com analogia e 170/170 com ilustração SVG própria. A prévia 3D detalhada cobre todas as 170 peças (25 no motor, 135 em nós de cena e 10 por reuso de nó) e não depende mais de modelos procedurais (validado por `scenePartModels.test.ts`).
 - **Prática:** 59 procedimentos (309 etapas, 10 com torque estruturado), 34 diagnósticos (165 verificações) e 10 etapas na trilha guiada. Todos os sistemas têm ao menos 1 procedimento e 1 diagnóstico.
-- **Oficina (dados duros):** 72/156 peças com OEM (129 referências ao todo, ~1,8 por peça com OEM); 109/156 com material; 156/156 com notas de serviço; 137/156 com ferramentas. **É aqui que está a maior lacuna.**
-- **Lacunas mapeadas:** 24 itens — 0 de Nível 1 (0 novas fichas + 0 kits de fixação/vedação/acabamento) e 24 de Nível 2 (internos/oficina). Se todo o Nível 1 for concluído, o catálogo passa de 156 para ~156 fichas de peça, com mais de uma centena de micro-peças dentro de kits — sem transformar cada parafuso em card.
+- **Oficina (dados duros):** 72/170 peças com OEM (129 referências ao todo, ~1,8 por peça com OEM); 123/170 com material; 170/170 com notas de serviço; 151/170 com ferramentas. **É aqui que está a maior lacuna.**
+- **Lacunas mapeadas:** 7 itens — 0 de Nível 1 (0 novas fichas + 0 kits de fixação/vedação/acabamento) e 7 de Nível 2 (internos/oficina). Se todo o Nível 1 for concluído, o catálogo passa de 170 para ~170 fichas de peça, com mais de uma centena de micro-peças dentro de kits — sem transformar cada parafuso em card.
 - **Universo do catálogo G2 (Edição 06/2008):** 2.124 páginas, 234 grupos e 4.270 entradas extraídas automaticamente; 393 citam literalmente a aplicação 505 (piso aproximado, ver ressalvas). O catálogo cobre todas as versões Gol/Saveiro 1994–2002; o laboratório foca a 505 base (Gol 2 portas 1.6 AP-1600 CFI, 1995).
 - **Estratégia:** níveis 1/2/3 + apresentação em camadas (Entender → No carro → Oficina) + micro-peças agrupadas em kits. O plano em lotes verticais está em [plan-cobertura-gol-g2.md](plan-cobertura-gol-g2.md).
 
@@ -32,35 +32,35 @@
 
 | Sistema                                  | Peças   | Mont.  | Ocorr.  | Rel.    | Proc. (torques) | Diag. (checks) | OEM        | Material    | Lacunas N1 (ficha+kit) | Lacunas N2 | Novas fichas N1 |
 | ---------------------------------------- | ------- | ------ | ------- | ------- | --------------- | -------------- | ---------- | ----------- | ---------------------- | ---------- | --------------- |
-| 1. Motor AP-1600                         | 23      | 12     | 23      | 26      | 4 (7)           | 2 (11)         | 23/23      | 22/23       | 0 (0+0)                | 1          | 0               |
+| 1. Motor AP-1600                         | 24      | 12     | 24      | 27      | 4 (7)           | 2 (11)         | 23/24      | 23/24       | 0 (0+0)                | 0          | 0               |
 | 2. Arrefecimento                         | 9       | 3      | 9       | 8       | 4 (0)           | 3 (15)         | 8/9        | 9/9         | 0 (0+0)                | 1          | 0               |
-| 3. Ignição e injeção CFI                 | 15      | 3      | 15      | 18      | 3 (1)           | 1 (7)          | 13/15      | 13/15       | 0 (0+0)                | 2          | 0               |
+| 3. Ignição e injeção CFI                 | 15      | 3      | 15      | 18      | 3 (1)           | 1 (7)          | 13/15      | 13/15       | 0 (0+0)                | 1          | 0               |
 | 4. Alimentação e escape                  | 9       | 3      | 9       | 9       | 2 (0)           | 2 (9)          | 7/9        | 7/9         | 0 (0+0)                | 1          | 0               |
-| 5. Transmissão e embreagem               | 8       | 5      | 8       | 8       | 3 (0)           | 2 (9)          | 4/8        | 5/8         | 0 (0+0)                | 1          | 0               |
-| 6. Rodas e pneus                         | 5       | 2      | 5       | 4       | 3 (0)           | 2 (9)          | 2/5        | 5/5         | 0 (0+0)                | 1          | 0               |
-| 7. Suspensão e direção                   | 12      | 4      | 12      | 11      | 2 (0)           | 2 (10)         | 2/12       | 8/12        | 0 (0+0)                | 2          | 0               |
-| 8. Freios                                | 11      | 4      | 11      | 11      | 4 (0)           | 2 (9)          | 2/11       | 7/11        | 0 (0+0)                | 2          | 0               |
-| 9. Carroceria e chassi                   | 7       | 4      | 7       | 6       | 4 (0)           | 2 (9)          | 1/7        | 5/7         | 0 (0+0)                | 2          | 0               |
-| 10. Lubrificação                         | 8       | 3      | 8       | 2       | 2 (2)           | 2 (10)         | 8/8        | 7/8         | 0 (0+0)                | 2          | 0               |
-| 11. Elétrica, partida e carga            | 8       | 5      | 8       | 8       | 4 (0)           | 2 (12)         | 1/8        | 4/8         | 0 (0+0)                | 1          | 0               |
-| 12. Iluminação e sinalização             | 9       | 4      | 9       | 9       | 4 (0)           | 2 (9)          | 0/9        | 5/9         | 0 (0+0)                | 1          | 0               |
-| 13. Painel e instrumentação              | 4       | 3      | 4       | 5       | 4 (0)           | 2 (10)         | 0/4        | 1/4         | 0 (0+0)                | 1          | 0               |
+| 5. Transmissão e embreagem               | 9       | 5      | 9       | 9       | 3 (0)           | 2 (9)          | 4/9        | 6/9         | 0 (0+0)                | 0          | 0               |
+| 6. Rodas e pneus                         | 6       | 2      | 6       | 5       | 3 (0)           | 2 (9)          | 2/6        | 6/6         | 0 (0+0)                | 0          | 0               |
+| 7. Suspensão e direção                   | 14      | 4      | 14      | 13      | 2 (0)           | 2 (10)         | 2/14       | 10/14       | 0 (0+0)                | 0          | 0               |
+| 8. Freios                                | 13      | 4      | 13      | 13      | 4 (0)           | 2 (9)          | 2/13       | 9/13        | 0 (0+0)                | 0          | 0               |
+| 9. Carroceria e chassi                   | 9       | 4      | 9       | 8       | 4 (0)           | 2 (9)          | 1/9        | 7/9         | 0 (0+0)                | 0          | 0               |
+| 10. Lubrificação                         | 9       | 3      | 9       | 3       | 2 (2)           | 2 (10)         | 8/9        | 8/9         | 0 (0+0)                | 0          | 0               |
+| 11. Elétrica, partida e carga            | 8       | 5      | 8       | 8       | 4 (0)           | 2 (12)         | 1/8        | 4/8         | 0 (0+0)                | 0          | 0               |
+| 12. Iluminação e sinalização             | 10      | 4      | 10      | 10      | 4 (0)           | 2 (9)          | 0/10       | 6/10        | 0 (0+0)                | 0          | 0               |
+| 13. Painel e instrumentação              | 5       | 3      | 5       | 6       | 4 (0)           | 2 (10)         | 0/5        | 2/5         | 0 (0+0)                | 0          | 0               |
 | 14. Ventilação e aquecimento             | 5       | 3      | 5       | 4       | 4 (0)           | 2 (9)          | 1/5        | 2/5         | 0 (0+0)                | 1          | 0               |
-| 15. Limpadores e lavador                 | 7       | 4      | 7       | 6       | 4 (0)           | 2 (9)          | 0/7        | 3/7         | 0 (0+0)                | 1          | 0               |
-| 16. Cabine, segurança e acabamento       | 9       | 5      | 9       | 7       | 4 (0)           | 2 (9)          | 0/9        | 4/9         | 0 (0+0)                | 1          | 0               |
+| 15. Limpadores e lavador                 | 8       | 4      | 8       | 7       | 4 (0)           | 2 (9)          | 0/8        | 4/8         | 0 (0+0)                | 0          | 0               |
+| 16. Cabine, segurança e acabamento       | 10      | 5      | 10      | 8       | 4 (0)           | 2 (9)          | 0/10       | 5/10        | 0 (0+0)                | 0          | 0               |
 | 17. Travas, vidros, retrovisores e áudio | 7       | 6      | 7       | 6       | 4 (0)           | 2 (9)          | 0/7        | 2/7         | 0 (0+0)                | 3          | 0               |
-| **Total**                                | **156** | **73** | **156** | **148** | **59 (10)**     | **34 (165)**   | **72/156** | **109/156** | **0 (0+0)**            | **24**     | **0**           |
+| **Total**                                | **170** | **73** | **170** | **162** | **59 (10)**     | **34 (165)**   | **72/170** | **123/170** | **0 (0+0)**            | **7**      | **0**           |
 
 ### Dimensões de cobertura
 
 | Dimensão                   | O que mede                                              | Estado atual                                      | Leitura                                                                                                    |
 | -------------------------- | ------------------------------------------------------- | ------------------------------------------------- | ---------------------------------------------------------------------------------------------------------- |
-| **Identidade e navegação** | Peça com ocorrência, sistema, montagem e relações       | 156/156 ocorrências · 148 relações                | Base sólida; relações ainda concentradas em matesWith/elétricas/fluido — ampliar fixação/vedação com kits. |
+| **Identidade e navegação** | Peça com ocorrência, sistema, montagem e relações       | 170/170 ocorrências · 162 relações                | Base sólida; relações ainda concentradas em matesWith/elétricas/fluido — ampliar fixação/vedação com kits. |
 | **Didática**               | Explicação simples, analogia, mídia e localização       | 100,0% descrição · 100,0% analogia · 100,0% SVG   | Cobertura total; manter o mesmo padrão em cada peça nova.                                                  |
-| **3D**                     | Prévia 3D detalhada própria por peça                    | Todas as peças (25 motor + 122 cena + 9 reuso)    | Completo, mas o orçamento de GLBs está apertado (ver riscos no plano).                                     |
-| **Oficina**                | OEM, material, medidas, torques, ferramentas, variantes | 46,2% OEM · 69,9% material · 10 etapas com torque | Prioridade máxima: dados estruturados e kits de fixação/vedação.                                           |
+| **3D**                     | Prévia 3D detalhada própria por peça                    | Todas as peças (25 motor + 135 cena + 10 reuso)   | Completo, mas o orçamento de GLBs está apertado (ver riscos no plano).                                     |
+| **Oficina**                | OEM, material, medidas, torques, ferramentas, variantes | 42,4% OEM · 72,4% material · 10 etapas com torque | Prioridade máxima: dados estruturados e kits de fixação/vedação.                                           |
 | **Prática**                | Procedimentos, diagnósticos, quiz e trilha              | 59 proc. · 34 diag. · 10 etapas                   | Todo sistema tem ao menos 1 de cada; faltam procedimentos de troca reais e diagnósticos mais profundos.    |
-| **Lacunas mapeadas**       | Itens candidatos com grupo de catálogo                  | 24 itens em 8 lotes                               | Inventário vivo; diminui conforme os lotes são concluídos.                                                 |
+| **Lacunas mapeadas**       | Itens candidatos com grupo de catálogo                  | 7 itens em 8 lotes                                | Inventário vivo; diminui conforme os lotes são concluídos.                                                 |
 
 ## 4. Universo do catálogo G2 × escopo do laboratório
 
@@ -73,22 +73,22 @@ O snapshot de **Catálogo de Peças e Acessórios Gol/Saveiro 1994–2002 — Ed
 
 | Sistema                                                 | Peças hoje | Grupos no catálogo | Páginas | Entradas extraídas | Citações 505 |
 | ------------------------------------------------------- | ---------- | ------------------ | ------- | ------------------ | ------------ |
-| Motor AP-1600                                           | 23         | 57                 | 384     | 1.000              | 108          |
+| Motor AP-1600                                           | 24         | 57                 | 384     | 1.000              | 108          |
 | Arrefecimento                                           | 9          | 13                 | 84      | 260                | 17           |
 | Ignição e injeção CFI                                   | 15         | 11                 | 80      | 195                | 52           |
 | Alimentação e escape                                    | 9          | 15                 | 121     | 403                | 52           |
-| Transmissão e embreagem                                 | 8          | 15                 | 164     | 361                | 33           |
-| Rodas e pneus                                           | 5          | 3                  | 15      | 16                 | 0            |
-| Suspensão e direção                                     | 12         | 9                  | 79      | 176                | 17           |
-| Freios                                                  | 11         | 10                 | 99      | 206                | 26           |
-| Carroceria e chassi                                     | 7          | 27                 | 187     | 456                | 2            |
-| Lubrificação                                            | 8          | 2                  | 35      | 82                 | 16           |
+| Transmissão e embreagem                                 | 9          | 15                 | 164     | 361                | 33           |
+| Rodas e pneus                                           | 6          | 3                  | 15      | 16                 | 0            |
+| Suspensão e direção                                     | 14         | 9                  | 79      | 176                | 17           |
+| Freios                                                  | 13         | 10                 | 99      | 206                | 26           |
+| Carroceria e chassi                                     | 9          | 27                 | 187     | 456                | 2            |
+| Lubrificação                                            | 9          | 2                  | 35      | 82                 | 16           |
 | Elétrica, partida e carga                               | 8          | 14                 | 224     | 340                | 56           |
-| Iluminação e sinalização                                | 9          | 3                  | 30      | 37                 | 0            |
-| Painel e instrumentação                                 | 4          | 2                  | 31      | 36                 | 13           |
+| Iluminação e sinalização                                | 10         | 3                  | 30      | 37                 | 0            |
+| Painel e instrumentação                                 | 5          | 2                  | 31      | 36                 | 13           |
 | Ventilação e aquecimento                                | 5          | 12                 | 100     | 210                | 0            |
-| Limpadores e lavador                                    | 7          | 3                  | 17      | 54                 | 0            |
-| Cabine, segurança e acabamento                          | 9          | 22                 | 344     | 243                | 0            |
+| Limpadores e lavador                                    | 8          | 3                  | 17      | 54                 | 0            |
+| Cabine, segurança e acabamento                          | 10         | 22                 | 344     | 243                | 0            |
 | Travas, vidros, retrovisores e áudio                    | 7          | 13                 | 112     | 177                | 1            |
 | Insumos/ferramentas/fluidos (fora do catálogo didático) | —          | 3                  | 17      | 18                 | 0            |
 
@@ -124,15 +124,14 @@ Os lotes são fatias verticais: cada um fecha um conjunto de sistemas em conteú
 
 **Objetivo:** Completar o motor que já é o sistema mais maduro em 3D: lacunas de serviço (filtro de ar, retentores, anéis, fixação) e dados estruturados de oficina.
 
-#### 1. Motor AP-1600 (`engine`) — 23 peças hoje · +0 fichas N1 + 0 kits N1 · 1 item N2
+#### 1. Motor AP-1600 (`engine`) — 24 peças hoje · +0 fichas N1 + 0 kits N1 · 0 itens N2
 
 **Meta do sistema:** Motor AP-1600 completo em serviço e dados de oficina: ar, vedações, retentores, fixação e internos essenciais.
 
 **Foco de micro-peças e dados:** Kits de fixação do cabeçote, coletores, cárter, coxins e tampa de válvulas; parafusos de uso único e sequências de aperto.
 
-| Candidato                      | Forma | Nível | Prioridade | Grupo(s)                     | Por que / observação                                                  |
-| ------------------------------ | ----- | ----- | ---------- | ---------------------------- | --------------------------------------------------------------------- |
-| Bronzinas de mancal e de biela | ficha | N2    | P2         | `105-01`, `105-10`, `105-20` | Interno de retífica; aprofundar em modo oficina com folgas e medidas. |
+| Candidato | Forma | Nível | Prioridade | Grupo(s) | Por que / observação |
+| --------- | ----- | ----- | ---------- | -------- | -------------------- |
 
 **Lacunas de dados e oficina:**
 
@@ -142,16 +141,14 @@ Os lotes são fatias verticais: cada um fecha um conjunto de sistemas em conteú
 
 **Prática sugerida:** procedimentos — Trocar o filtro de ar; Trocar retentor dianteiro/traseiro do virabrequim (Nível 2, avisos e ferramentas); Inspecionar vazamentos e fixações do motor. Diagnósticos — Ampliar 'Fumaça no escape ou consumo de óleo' com teste de retentores/vedadores; Novo: vazamento de óleo pelo motor (frente/traseira).
 
-#### 10. Lubrificação (`lubrication`) — 8 peças hoje · +0 fichas N1 + 0 kits N1 · 2 itens N2
+#### 10. Lubrificação (`lubrication`) — 9 peças hoje · +0 fichas N1 + 0 kits N1 · 0 itens N2
 
 **Meta do sistema:** Lubrificação completa com vedação do cárter, filtro/bomba e interruptor bem documentados, sem criar ficha para cada parafuso solto.
 
 **Foco de micro-peças e dados:** Anel do bujão, parafusos/sequência do cárter, suporte/vedação do filtro, tubo da vareta e conexão do interruptor de pressão.
 
-| Candidato                                   | Forma | Nível | Prioridade | Grupo(s)           | Por que / observação                          |
-| ------------------------------------------- | ----- | ----- | ---------- | ------------------ | --------------------------------------------- |
-| Rotor, engrenagens e tampa da bomba de óleo | kit   | N2    | P2         | `115-01`, `115-05` | Internos da bomba; usar folgas do manual AP.  |
-| Válvula de alívio/pistão da bomba de óleo   | ficha | N2    | P2         | `115-05`           | Componente interno da bomba; Nível 2/oficina. |
+| Candidato | Forma | Nível | Prioridade | Grupo(s) | Por que / observação |
+| --------- | ----- | ----- | ---------- | -------- | -------------------- |
 
 **Lacunas de dados e oficina:**
 
@@ -164,16 +161,15 @@ Os lotes são fatias verticais: cada um fecha um conjunto de sistemas em conteú
 
 **Objetivo:** Cobrir o coração do CFI/TBI e o escape: itens de falha e desgaste com rastreabilidade de OEM e diagnóstico.
 
-#### 3. Ignição e injeção CFI (`ignition`) — 15 peças hoje · +0 fichas N1 + 0 kits N1 · 2 itens N2
+#### 3. Ignição e injeção CFI (`ignition`) — 15 peças hoje · +0 fichas N1 + 0 kits N1 · 1 item N2
 
 **Meta do sistema:** Ignição e injeção monoponto CFI com todos os itens de falha/desgaste rastreáveis e diagnóstico guiado.
 
 **Foco de micro-peças e dados:** Anéis/vedações do injetor e corpo de borboleta, conectores da central, suportes de cabos de vela e relés de injeção.
 
-| Candidato                                         | Forma | Nível | Prioridade | Grupo(s)           | Por que / observação                                                |
-| ------------------------------------------------- | ----- | ----- | ---------- | ------------------ | ------------------------------------------------------------------- |
-| Central EEC-IV: conectores e chicote de interface | kit   | N2    | P2         | `906-10`           | Pinagem por conector para modo oficina; não abrir em cards soltos.  |
-| Sensor de rotação/pick-up do distribuidor         | ficha | N2    | P2         | `905-50`, `133-60` | Confirmar se é conjunto com módulo/distribuidor antes de cadastrar. |
+| Candidato                                 | Forma | Nível | Prioridade | Grupo(s)           | Por que / observação                                                |
+| ----------------------------------------- | ----- | ----- | ---------- | ------------------ | ------------------------------------------------------------------- |
+| Sensor de rotação/pick-up do distribuidor | ficha | N2    | P2         | `905-50`, `133-60` | Confirmar se é conjunto com módulo/distribuidor antes de cadastrar. |
 
 **Lacunas de dados e oficina:**
 
@@ -205,16 +201,14 @@ Os lotes são fatias verticais: cada um fecha um conjunto de sistemas em conteú
 
 **Objetivo:** Fechar os itens de segurança e desgaste mais cobrados: pinças, mangueiras, freio de mão, pivôs, buchas, coxins, molas e direção.
 
-#### 8. Freios (`brakes`) — 11 peças hoje · +0 fichas N1 + 0 kits N1 · 2 itens N2
+#### 8. Freios (`brakes`) — 13 peças hoje · +0 fichas N1 + 0 kits N1 · 0 itens N2
 
 **Meta do sistema:** Freios completos em itens de segurança e desgaste, com procedimentos de troca/sangria e torques documentados.
 
 **Foco de micro-peças e dados:** Kit de reparo da pinça, mangueiras flexíveis, cabos do freio de mão, molas/pinos das lonas e sangradores.
 
-| Candidato                                                   | Forma | Nível | Prioridade | Grupo(s)           | Por que / observação                                                                                                       |
-| ----------------------------------------------------------- | ----- | ----- | ---------- | ------------------ | -------------------------------------------------------------------------------------------------------------------------- |
-| Funcionamento interno do cilindro mestre e servo de freio   | ficha | N2    | P2         | `611-10`, `611-20` | Nível 2 (Oficina): explicar duplo circuito, válvula residual e assistência a vácuo sem desmontagem interna para iniciante. |
-| Montagem interna e regulagem automática das lonas traseiras | ficha | N2    | P2         | `609-20`, `611-20` | Aprofundar o funcionamento interno no modo Oficina; troca de lonas e regulagem do freio de mão já cobertas no Nível 1.     |
+| Candidato | Forma | Nível | Prioridade | Grupo(s) | Por que / observação |
+| --------- | ----- | ----- | ---------- | -------- | -------------------- |
 
 **Lacunas de dados e oficina:**
 
@@ -224,16 +218,14 @@ Os lotes são fatias verticais: cada um fecha um conjunto de sistemas em conteú
 
 **Prática sugerida:** procedimentos — Trocar pastilhas de freio dianteiras; Sangrar o sistema de freios; Trocar lonas e regular freio de mão. Diagnósticos — Ampliar 'Pedal baixo, ruído ou vibração ao frear' com pinça/mangueira/fluido; Novo: freio de mão não segura.
 
-#### 7. Suspensão e direção (`suspension`) — 12 peças hoje · +0 fichas N1 + 0 kits N1 · 2 itens N2
+#### 7. Suspensão e direção (`suspension`) — 14 peças hoje · +0 fichas N1 + 0 kits N1 · 0 itens N2
 
 **Meta do sistema:** Suspensão e direção com todos os itens de folga/segurança Nível 1 e opção de direção hidráulica condicionada à unidade.
 
 **Foco de micro-peças e dados:** Pivôs, buchas, batentes, coifas, coxins de torre, braço axial, coifa da caixa e coxins do eixo traseiro.
 
-| Candidato                                                       | Forma | Nível | Prioridade | Grupo(s)           | Por que / observação                                                                                     |
-| --------------------------------------------------------------- | ----- | ----- | ---------- | ------------------ | -------------------------------------------------------------------------------------------------------- |
-| Amortecedores: válvulas internas e curva de amortecimento       | ficha | N2    | P2         | `411-20`, `511-10` | Explicar o funcionamento interno sem desmontagem para iniciante; troca e fixação já cobertas no Nível 1. |
-| Geometria de suspensão e direção: caster, camber e convergência | ficha | N2    | P2         | `411-20`, `419-40` | Valor de referência e explicação visual no modo Oficina; fonte específica da unidade ainda pendente.     |
+| Candidato | Forma | Nível | Prioridade | Grupo(s) | Por que / observação |
+| --------- | ----- | ----- | ---------- | -------- | -------------------- |
 
 **Lacunas de dados e oficina:**
 
@@ -247,15 +239,14 @@ Os lotes são fatias verticais: cada um fecha um conjunto de sistemas em conteú
 
 **Objetivo:** Completar embreagem, coifas/retentores do câmbio, fixação da caixa, rolamentos de roda, calotas e estepe.
 
-#### 5. Transmissão e embreagem (`transmission`) — 8 peças hoje · +0 fichas N1 + 0 kits N1 · 1 item N2
+#### 5. Transmissão e embreagem (`transmission`) — 9 peças hoje · +0 fichas N1 + 0 kits N1 · 0 itens N2
 
 **Meta do sistema:** Embreagem e câmbio cobertos no que dá para inspecionar, regular e trocar sem abrir a caixa; internos ficam em Nível 2.
 
 **Foco de micro-peças e dados:** Garfo/buchas de embreagem, coifas e abraçadeiras das homocinéticas, retentores do câmbio/diferencial e fixação da caixa.
 
-| Candidato                                   | Forma | Nível | Prioridade | Grupo(s)           | Por que / observação                                                    |
-| ------------------------------------------- | ----- | ----- | ---------- | ------------------ | ----------------------------------------------------------------------- |
-| Rolamentos internos e engrenagens do câmbio | ficha | N2    | P2         | `311-30`, `311-40` | Abrir caixa é serviço de oficina especializada; manter em modo oficina. |
+| Candidato | Forma | Nível | Prioridade | Grupo(s) | Por que / observação |
+| --------- | ----- | ----- | ---------- | -------- | -------------------- |
 
 **Lacunas de dados e oficina:**
 
@@ -265,15 +256,14 @@ Os lotes são fatias verticais: cada um fecha um conjunto de sistemas em conteú
 
 **Prática sugerida:** procedimentos — Inspecionar e regular o cabo de embreagem; Inspecionar coifas das homocinéticas e retentores do câmbio; Trocar óleo do câmbio (ampliar procedimento existente). Diagnósticos — Ampliar 'Dificuldade de engatar marchas ou ruído no câmbio' com cabo/coifas/coxins; Novo: ruído ao pisar a embreagem.
 
-#### 6. Rodas e pneus (`wheels`) — 5 peças hoje · +0 fichas N1 + 0 kits N1 · 1 item N2
+#### 6. Rodas e pneus (`wheels`) — 6 peças hoje · +0 fichas N1 + 0 kits N1 · 0 itens N2
 
 **Meta do sistema:** Rodas e pneus com itens de desgaste, fixação e estepe bem resolvidos, sem expandir para rodas de liga que não são da versão.
 
 **Foco de micro-peças e dados:** Rolamentos/cubos/retentores de roda, calotas, válvulas de pneu, fixação do estepe e porcas.
 
-| Candidato                                             | Forma | Nível | Prioridade | Grupo(s) | Por que / observação                                                                                |
-| ----------------------------------------------------- | ----- | ----- | ---------- | -------- | --------------------------------------------------------------------------------------------------- |
-| Balanceamento dinâmico e geometria de rodas (Nível 2) | ficha | N2    | P2         | `601-10` | Aprofundar no modo Oficina; calibragem, rodízio, rolamentos e fixação já foram cobertos no Nível 1. |
+| Candidato | Forma | Nível | Prioridade | Grupo(s) | Por que / observação |
+| --------- | ----- | ----- | ---------- | -------- | -------------------- |
 
 **Lacunas de dados e oficina:**
 
@@ -287,15 +277,14 @@ Os lotes são fatias verticais: cada um fecha um conjunto de sistemas em conteú
 
 **Objetivo:** Detalhar carga/partida, correia Poly-V, fusíveis/relés, lâmpadas, interruptores, boia e painel sem criar um card por lâmpada ou fusível.
 
-#### 11. Elétrica, partida e carga (`electrical`) — 8 peças hoje · +0 fichas N1 + 0 kits N1 · 1 item N2
+#### 11. Elétrica, partida e carga (`electrical`) — 8 peças hoje · +0 fichas N1 + 0 kits N1 · 0 itens N2
 
 **Meta do sistema:** Elétrica de carga/partida e proteção detalhada sem inflar o catálogo com fusíveis ou terminais soltos.
 
 **Foco de micro-peças e dados:** Tabela de fusíveis/relés, terminais/grampos de bateria, escovas/regulador/rolamentos de alternador, reparos de fio e correia Poly-V.
 
-| Candidato                               | Forma | Nível | Prioridade | Grupo(s)           | Por que / observação                                                    |
-| --------------------------------------- | ----- | ----- | ---------- | ------------------ | ----------------------------------------------------------------------- |
-| Chicote principal, conectores e fixação | kit   | N2    | P2         | `971-00`, `971-70` | Chicotes e abraçadeiras em modo oficina; não abrir em dezenas de cards. |
+| Candidato | Forma | Nível | Prioridade | Grupo(s) | Por que / observação |
+| --------- | ----- | ----- | ---------- | -------- | -------------------- |
 
 **Lacunas de dados e oficina:**
 
@@ -305,15 +294,14 @@ Os lotes são fatias verticais: cada um fecha um conjunto de sistemas em conteú
 
 **Prática sugerida:** procedimentos — Testar sistema de carga e partida com multímetro; Trocar a correia de acessórios Poly-V; Trocar terminais/limpar a bateria com segurança. Diagnósticos — Ampliar 'Motor não pega' com solenoide/partida; Ampliar 'Bateria não carrega' com correia Poly-V, escovas e regulador.
 
-#### 12. Iluminação e sinalização (`lighting`) — 9 peças hoje · +0 fichas N1 + 0 kits N1 · 1 item N2
+#### 12. Iluminação e sinalização (`lighting`) — 10 peças hoje · +0 fichas N1 + 0 kits N1 · 0 itens N2
 
 **Meta do sistema:** Iluminação com tabela de lâmpadas/fusíveis, conjuntos e interruptores; sem criar ficha para cada lâmpada.
 
 **Foco de micro-peças e dados:** Tabela de lâmpadas por função, soquetes, lentes/vedações, interruptor combinado e luz interna.
 
-| Candidato                                                           | Forma | Nível | Prioridade | Grupo(s)           | Por que / observação                                                                                                      |
-| ------------------------------------------------------------------- | ----- | ----- | ---------- | ------------------ | ------------------------------------------------------------------------------------------------------------------------- |
-| Refletor, regulagem interna e vedação da lente dos faróis (Nível 2) | ficha | N2    | P2         | `941-00`, `941-10` | Funcionamento interno do conjunto óptico; fica em modo Oficina após o Nível 1 de lâmpadas, interruptores e sinalizadores. |
+| Candidato | Forma | Nível | Prioridade | Grupo(s) | Por que / observação |
+| --------- | ----- | ----- | ---------- | -------- | -------------------- |
 
 **Lacunas de dados e oficina:**
 
@@ -323,15 +311,14 @@ Os lotes são fatias verticais: cada um fecha um conjunto de sistemas em conteú
 
 **Prática sugerida:** procedimentos — Trocar lâmpadas de farol/lanterna/placa sem danificar soquete; Alinhar faróis (critério do manual da unidade); Testar interruptor combinado e luz de freio. Diagnósticos — Ampliar 'Farol ou lanterna não acende' com tabela de lâmpadas/fusíveis e chave de seta; Novo: luz interna ou seta lateral não funciona.
 
-#### 13. Painel e instrumentação (`instrumentation`) — 4 peças hoje · +0 fichas N1 + 0 kits N1 · 1 item N2
+#### 13. Painel e instrumentação (`instrumentation`) — 5 peças hoje · +0 fichas N1 + 0 kits N1 · 0 itens N2
 
 **Meta do sistema:** Painel e instrumentação explicados e diagnosticáveis, com sensores ligados aos sistemas de origem e sem duplicar fichas.
 
 **Foco de micro-peças e dados:** Boia, lâmpadas/soquetes/circuito flexível, interruptores do painel, pinagem dos sensores e engrenagem do velocímetro.
 
-| Candidato                                                            | Forma | Nível | Prioridade | Grupo(s)           | Por que / observação                                                                                                                                     |
-| -------------------------------------------------------------------- | ----- | ----- | ---------- | ------------------ | -------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Odômetro, engrenagens internas e mecanismo dos mostradores (Nível 2) | ficha | N2    | P2         | `919-00`, `957-00` | Mecanismo interno do painel/velocímetro; fica em modo Oficina. Engrenagem/retentor do velocímetro no câmbio já foram cobertos no kit do câmbio (Lote 4). |
+| Candidato | Forma | Nível | Prioridade | Grupo(s) | Por que / observação |
+| --------- | ----- | ----- | ---------- | -------- | -------------------- |
 
 **Lacunas de dados e oficina:**
 
@@ -363,15 +350,14 @@ Os lotes são fatias verticais: cada um fecha um conjunto de sistemas em conteú
 
 **Prática sugerida:** procedimentos — Trocar a resistência do ventilador; Inspecionar cabos e alavancas dos comandos de ar; Limpar/sangrar o circuito do aquecedor. Diagnósticos — Ampliar 'Sem ventilação, ar frio ou aquecimento fraco' com resistência, cabos e válvula de água quente; Novo: soprador só funciona na velocidade máxima.
 
-#### 15. Limpadores e lavador (`wipers`) — 7 peças hoje · +0 fichas N1 + 0 kits N1 · 1 item N2
+#### 15. Limpadores e lavador (`wipers`) — 8 peças hoje · +0 fichas N1 + 0 kits N1 · 0 itens N2
 
 **Meta do sistema:** Limpadores e lavador completos, com traseiro apenas se confirmado na unidade.
 
 **Foco de micro-peças e dados:** Braços, bicos, mangueiras, articulação/pivôs, relé/temporizador, tampa/coador do reservatório.
 
-| Candidato                                                          | Forma | Nível | Prioridade | Grupo(s) | Por que / observação                                                                                                  |
-| ------------------------------------------------------------------ | ----- | ----- | ---------- | -------- | --------------------------------------------------------------------------------------------------------------------- |
-| Escovas/buchas internas e mecanismo do motor do limpador (Nível 2) | ficha | N2    | P2         | `955-00` | Serviço interno de oficina no motor do limpador; braços, articulação, relé/interruptor e lavador já cobrem o Nível 1. |
+| Candidato | Forma | Nível | Prioridade | Grupo(s) | Por que / observação |
+| --------- | ----- | ----- | ---------- | -------- | -------------------- |
 
 **Lacunas de dados e oficina:**
 
@@ -405,16 +391,14 @@ Os lotes são fatias verticais: cada um fecha um conjunto de sistemas em conteú
 
 **Objetivo:** Finalizar o mapa visual e de acabamento: capô, grade/frisos, para-lamas, vedações, vidros, para-sóis, forro, tapetes, forros de porta e console.
 
-#### 9. Carroceria e chassi (`body`) — 7 peças hoje · +0 fichas N1 + 0 kits N1 · 2 itens N2
+#### 9. Carroceria e chassi (`body`) — 9 peças hoje · +0 fichas N1 + 0 kits N1 · 0 itens N2
 
 **Meta do sistema:** Carroceria com todos os painéis e acabamentos de serviço Nível 1 e vedações; estrutura entra em Nível 2.
 
 **Foco de micro-peças e dados:** Dobradiças/limitadores, vedações de capô/porta/tampa, frisos/emblemas, protetores de caixa de roda, fixação de vidros.
 
-| Candidato                                    | Forma | Nível | Prioridade | Grupo(s)                     | Por que / observação                                              |
-| -------------------------------------------- | ----- | ----- | ---------- | ---------------------------- | ----------------------------------------------------------------- |
-| Painéis laterais, traseiros e caixas de roda | ficha | N2    | P2         | `809-00`, `813-00`, `803-30` | Estrutura/carroceria; serviço de funilaria, não item de desgaste. |
-| Teto e travessas                             | ficha | N2    | P2         | `817-10`                     | Estrutura do teto; aprofundar apenas em modo oficina.             |
+| Candidato | Forma | Nível | Prioridade | Grupo(s) | Por que / observação |
+| --------- | ----- | ----- | ---------- | -------- | -------------------- |
 
 **Lacunas de dados e oficina:**
 
@@ -424,15 +408,14 @@ Os lotes são fatias verticais: cada um fecha um conjunto de sistemas em conteú
 
 **Prática sugerida:** procedimentos — Inspecionar vedações e infiltrações na carroceria; Ajustar capô/dobradiças e trava; Trocar frisos/emblemas e protetores de caixa de roda. Diagnósticos — Ampliar 'Água na cabine, ruído ou ferrugem' com vedações, vidros e drenos; Novo: capô ou tampa não fecha alinhado.
 
-#### 16. Cabine, segurança e acabamento (`cabin`) — 9 peças hoje · +0 fichas N1 + 0 kits N1 · 1 item N2
+#### 16. Cabine, segurança e acabamento (`cabin`) — 10 peças hoje · +0 fichas N1 + 0 kits N1 · 0 itens N2
 
 **Meta do sistema:** Cabine e acabamento interno completos no que é visual/tátil, sem fichas desnecessárias; airbag só se existir.
 
 **Foco de micro-peças e dados:** Fixação de para-sóis/espelho, forro/tapetes, forros de porta, console, trilhos de banco, cintos traseiros e maçanetas internas.
 
-| Candidato                                                | Forma | Nível | Prioridade | Grupo(s)           | Por que / observação                                                                                        |
-| -------------------------------------------------------- | ----- | ----- | ---------- | ------------------ | ----------------------------------------------------------------------------------------------------------- |
-| Estrutura, espumas e molas internas dos bancos (Nível 2) | ficha | N2    | P2         | `881-00`, `885-20` | Serviço de estofaria/oficina; fixações, trilhos, cintos, forros e acabamentos já foram cobertos no Nível 1. |
+| Candidato | Forma | Nível | Prioridade | Grupo(s) | Por que / observação |
+| --------- | ----- | ----- | ---------- | -------- | -------------------- |
 
 **Lacunas de dados e oficina:**
 
@@ -498,7 +481,7 @@ Cada item Nível 1/2 só é dado como concluído quando:
 
 ## 8. Fontes e método
 
-- **Conteúdo:** bundle público `gol-1995-cli-16` (23 fontes catalogadas em `sources.json`, das quais 101 citações únicas por sistema — não somar como fontes distintas).
+- **Conteúdo:** bundle público `gol-1995-cli-16` (23 fontes catalogadas em `sources.json`, das quais 102 citações únicas por sistema — não somar como fontes distintas).
 - **Inventário:** `tools/content-coverage/data/gol-g2-inventory.json` (curadoria de lacunas e lotes; validado pelo script contra os IDs do conteúdo e os códigos do snapshot).
 - **Catálogo:** `tools/content-coverage/data/catalog-gol-g2-2008.json` — snapshot de cabeçalhos/contagens do PDF local `manual/catalogo_pecas_vw_gol_saveiro_1994_2002.pdf (ignorado pelo Git)`, citado como fonte `catalogo-pecas-gol-saveiro-2008`. O PDF, desenhos e pranchas não são redistribuídos.
 - **Regenerar:** `pnpm content:coverage --write`; conferir: `pnpm content:coverage --check`; resumo no terminal: `pnpm content:coverage`.

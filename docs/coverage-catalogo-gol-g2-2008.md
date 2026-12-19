@@ -13,22 +13,22 @@
 
 | Sistema                              | Peças hoje | Grupos | Páginas | Entradas extraídas | Citações 505 |
 | ------------------------------------ | ---------- | ------ | ------- | ------------------ | ------------ |
-| Motor AP-1600                        | 23         | 57     | 384     | 1.000              | 108          |
+| Motor AP-1600                        | 24         | 57     | 384     | 1.000              | 108          |
 | Arrefecimento                        | 9          | 13     | 84      | 260                | 17           |
 | Ignição e injeção CFI                | 15         | 11     | 80      | 195                | 52           |
 | Alimentação e escape                 | 9          | 15     | 121     | 403                | 52           |
-| Transmissão e embreagem              | 8          | 15     | 164     | 361                | 33           |
-| Rodas e pneus                        | 5          | 3      | 15      | 16                 | 0            |
-| Suspensão e direção                  | 12         | 9      | 79      | 176                | 17           |
-| Freios                               | 11         | 10     | 99      | 206                | 26           |
-| Carroceria e chassi                  | 7          | 27     | 187     | 456                | 2            |
-| Lubrificação                         | 8          | 2      | 35      | 82                 | 16           |
+| Transmissão e embreagem              | 9          | 15     | 164     | 361                | 33           |
+| Rodas e pneus                        | 6          | 3      | 15      | 16                 | 0            |
+| Suspensão e direção                  | 14         | 9      | 79      | 176                | 17           |
+| Freios                               | 13         | 10     | 99      | 206                | 26           |
+| Carroceria e chassi                  | 9          | 27     | 187     | 456                | 2            |
+| Lubrificação                         | 9          | 2      | 35      | 82                 | 16           |
 | Elétrica, partida e carga            | 8          | 14     | 224     | 340                | 56           |
-| Iluminação e sinalização             | 9          | 3      | 30      | 37                 | 0            |
-| Painel e instrumentação              | 4          | 2      | 31      | 36                 | 13           |
+| Iluminação e sinalização             | 10         | 3      | 30      | 37                 | 0            |
+| Painel e instrumentação              | 5          | 2      | 31      | 36                 | 13           |
 | Ventilação e aquecimento             | 5          | 12     | 100     | 210                | 0            |
-| Limpadores e lavador                 | 7          | 3      | 17      | 54                 | 0            |
-| Cabine, segurança e acabamento       | 9          | 22     | 344     | 243                | 0            |
+| Limpadores e lavador                 | 8          | 3      | 17      | 54                 | 0            |
+| Cabine, segurança e acabamento       | 10         | 22     | 344     | 243                | 0            |
 | Travas, vidros, retrovisores e áudio | 7          | 13     | 112     | 177                | 1            |
 | Insumos/ferramentas/fluidos          | —          | 3      | 17      | 18                 | 0            |
 

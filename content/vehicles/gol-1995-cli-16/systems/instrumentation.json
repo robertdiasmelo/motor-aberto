@@ -54,6 +54,12 @@
       "assemblyId": "asm.instrumentation.sensors",
       "partId": "part.instrumentation.fuel-sender",
       "quantity": 1
+    },
+    {
+      "id": "occ.instrumentation.odometer",
+      "assemblyId": "asm.instrumentation.panel",
+      "partId": "part.instrumentation.odometer",
+      "quantity": 1
     }
   ],
   "relations": [
@@ -91,6 +97,13 @@
       "from": "occ.instrumentation.fuel-sender",
       "to": ["occ.instrumentation.cluster", "occ.electrical.fuse-box"],
       "description": "O sensor envia o sinal de nível ao marcador no painel; alimentação/instrumentos passam pela proteção elétrica."
+    },
+    {
+      "id": "rel.instrumentation.odometer.cluster",
+      "type": "matesWith",
+      "from": "occ.instrumentation.odometer",
+      "to": ["occ.instrumentation.cluster", "occ.instrumentation.speedometer-cable"],
+      "description": "O mecanismo do odômetro/velocímetro fica dentro do painel e é acionado pelo cabo do velocímetro."
     }
   ]
 }

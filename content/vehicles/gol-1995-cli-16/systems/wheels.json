@@ -52,6 +52,12 @@
       "assemblyId": "asm.wheels.set",
       "partId": "part.wheels.wheel-caps",
       "quantity": 4
+    },
+    {
+      "id": "occ.wheels.balance-geometry",
+      "assemblyId": "asm.wheels.set",
+      "partId": "part.wheels.balance-geometry",
+      "quantity": 1
     }
   ],
   "relations": [
@@ -82,6 +88,13 @@
       "from": "occ.wheels.wheel-caps",
       "to": ["occ.wheels.rim"],
       "description": "As calotas encaixam nas rodas de aço cobrindo as porcas."
+    },
+    {
+      "id": "rel.wheels.balance-geometry.set",
+      "type": "matesWith",
+      "from": "occ.wheels.balance-geometry",
+      "to": ["occ.wheels.tire", "occ.wheels.rim"],
+      "description": "Balanceamento atua no conjunto roda/pneu e a geometria nos ângulos das rodas em relação à suspensão."
     }
   ]
 }

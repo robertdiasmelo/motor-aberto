@@ -815,5 +815,79 @@
         "license": "CC BY-SA 4.0"
       }
     ]
+  },
+  {
+    "id": "part.transmission.internal-gears",
+    "systemId": "transmission",
+    "assemblyId": "asm.transmission.gearbox",
+    "kind": "bearing",
+    "name": "Rolamentos internos e engrenagens do câmbio",
+    "slug": "rolamentos-internos-e-engrenagens-do-cambio",
+    "aliases": [
+      "rolamentos do câmbio",
+      "engrenagens internas",
+      "trem de engrenagens",
+      "gearbox bearings"
+    ],
+    "function": "Os rolamentos internos apoiam os eixos do câmbio e as engrenagens transmitem o torque entre os eixos conforme a marcha selecionada.",
+    "location": "Dentro da carcaça da caixa de câmbio manual de 5 marchas, nos eixos de entrada, saída e intermediário.",
+    "material": "Rolamentos de rolos/esferas de aço e engrenagens helicoidais temperadas",
+    "oemNumbers": [],
+    "serviceNotes": [
+      "Abertura da caixa é serviço de oficina especializada; exige limpeza, medição de folgas/endplay e ferramentas adequadas.",
+      "Ruído/rastaste que muda com a marcha ou endurece ao engatar pode indicar rolamentos/engrenagens; compare com diagnóstico de câmbio.",
+      "Conferir relação de marchas/versão da caixa (AP 1.6) e óleo SAE 80/80W-90 API GL-5 conforme manual."
+    ],
+    "tools": ["prensa/saca rolamento", "torquímetro", "paquímetro", "bandeja", "pano limpo"],
+    "warnings": [
+      "Não abra a caixa de câmbio sem suporte/ferramentas adequadas; risco de danos internos e perda de segurança.",
+      "Mantenha as peças organizadas e limpas; não reutilize retentores/vedações removidos sem avaliar."
+    ],
+    "difficulty": 5,
+    "sources": [
+      "catalogo-pecas-gol-saveiro-2008",
+      "manual-reparacion-gol-g2",
+      "manual-haynes-golf-jetta-mk2"
+    ],
+    "review": {
+      "status": "reviewed",
+      "notes": "Conteúdo Nível 2/oficina conferido contra fontes em 19/12/2026; medidas/OEM e conferência física pendentes."
+    },
+    "confidence": "low",
+    "tags": ["transmissão", "câmbio", "rolamentos", "engrenagens", "oficina", "nivel-2", "oficina"],
+    "workshopOnly": true,
+    "beginner": {
+      "description": "São as engrenagens e rolamentos escondidos dentro da caixa de câmbio que fazem o motor girar as rodas na força e velocidade certas para cada marcha.",
+      "analogy": "Como as engrenagens de uma bicicleta com várias coroas: diferentes combinações mudam a força e a velocidade."
+    },
+    "technicalFacts": [
+      {
+        "id": "fact.transmission.internal-gears.oil",
+        "label": "Óleo do câmbio",
+        "value": "2,0 L · SAE 80 ou 80W-90 API GL-5 (referências de oficina citam GL-4/GL-5) — conferir manual da unidade",
+        "sources": ["manual-reparacion-gol-g2"],
+        "confidence": "medium",
+        "status": "reviewed"
+      },
+      {
+        "id": "fact.transmission.internal-gears.specs",
+        "label": "Rolamentos/engrenagens internas",
+        "value": "Medidas, endplay e relação de marchas conforme versão da caixa/manual — não consolidados nas fontes",
+        "sources": ["manual-reparacion-gol-g2", "manual-haynes-golf-jetta-mk2"],
+        "confidence": "low",
+        "status": "to-confirm",
+        "note": "Catálogo 2008 grupos 311-30/311-40 orientam a consulta."
+      }
+    ],
+    "media": [
+      {
+        "id": "media.part.transmission.internal-gears",
+        "type": "diagram",
+        "url": "/part-illustrations/part.transmission.internal-gears.svg",
+        "alt": "Ilustração esquemática de Rolamentos internos e engrenagens do câmbio",
+        "credit": "Ilustração própria Motor Aberto",
+        "license": "CC BY-SA 4.0"
+      }
+    ]
   }
 ]

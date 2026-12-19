@@ -18,7 +18,7 @@ describe("partViews", () => {
     const viewIds = new Set(PART_VIEWS.map((view) => view.partId));
 
     expect(PART_VIEWS).toHaveLength(25);
-    expect(engineIds.size).toBe(23);
+    expect(engineIds.size).toBe(24);
     expect(viewIds.size).toBe(PART_VIEWS.length);
 
     for (const id of engineIds) {
