@@ -857,5 +857,87 @@
         "license": "CC BY-SA 4.0"
       }
     ]
+  },
+  {
+    "id": "part.fuel-exhaust.fuel-pressure-regulator",
+    "systemId": "fuel-exhaust",
+    "assemblyId": "asm.fuel-exhaust.fuel",
+    "kind": "valve",
+    "name": "Regulador de pressão de combustível",
+    "slug": "regulador-de-pressao-de-combustivel",
+    "aliases": ["regulador de pressão", "regulador de combustível", "fuel pressure regulator"],
+    "function": "Mantém a pressão de combustível estável no corpo de borboleta/injetor, aliviando o excesso de volta para o tanque conforme a depressão do coletor.",
+    "location": "Junto ao corpo de borboleta CFI/injetor ou na linha de combustível, conforme a arquitetura da versão (verificar se é separado).",
+    "material": "Corpo metálico com diafragma/mola, conexões de combustível e retorno/vácuo (conforme versão)",
+    "oemNumbers": [],
+    "serviceNotes": [
+      "Verificar se o regulador é separado ou integrado ao corpo de borboleta CFI na unidade (catálogo grupo 133-60).",
+      "Pressão baixa/alta pode causar marcha irregular, consumo ou cheiro de combustível; medir pressão e conferir retorno/mangueiras antes de trocar.",
+      "Combustível é inflamável: aliviar pressão, trabalhar em local ventilado e não fazer faíscas."
+    ],
+    "tools": ["multímetro", "chave de fenda", "pano limpo", "lanterna"],
+    "warnings": [
+      "Combustível é inflamável: não faça faíscas, desligue a ignição e use óculos/luvas.",
+      "Não cadastrar/comprar peça antes de confirmar se o regulador é separado no CFI da unidade."
+    ],
+    "difficulty": 3,
+    "sources": [
+      "catalogo-pecas-gol-saveiro-2008",
+      "manual-reparacion-gol-g2",
+      "manual-haynes-golf-jetta-mk2"
+    ],
+    "review": {
+      "status": "reviewed",
+      "notes": "Conteúdo Nível 2/oficina condicional conferido contra fontes em 19/12/2026; presença/versão na unidade e conferência física pendentes."
+    },
+    "confidence": "low",
+    "tags": [
+      "alimentação",
+      "combustível",
+      "regulador de pressão",
+      "cfi",
+      "oficina",
+      "condicional",
+      "nivel-2",
+      "oficina",
+      "condicional"
+    ],
+    "workshopOnly": true,
+    "applicability": {
+      "status": "to-confirm",
+      "note": "Confirmar se a unidade possui regulador de pressão separado do corpo de borboleta antes de considerar peça/serviço."
+    },
+    "beginner": {
+      "description": "É uma válvula com mola que segura a pressão do combustível constante antes do injetor, deixando o excesso voltar ao tanque.",
+      "analogy": "Como um redutor de pressão de uma mangueira de jardim que mantém a pressão certa mesmo quando a torneira varia."
+    },
+    "technicalFacts": [
+      {
+        "id": "fact.fuel-exhaust.fuel-pressure-regulator.presence",
+        "label": "Separado/integrado ao CFI",
+        "value": "Verificar se é separado ou integrado ao corpo de borboleta/injetor na unidade antes de considerar peça/serviço (grupo 133-60)",
+        "sources": ["catalogo-pecas-gol-saveiro-2008", "manual-reparacion-gol-g2"],
+        "confidence": "low",
+        "status": "to-confirm"
+      },
+      {
+        "id": "fact.fuel-exhaust.fuel-pressure-regulator.pressure",
+        "label": "Pressão de combustível",
+        "value": "Pressão de referência e retorno conforme manual/diagrama da unidade — não consolidadas nas fontes",
+        "sources": ["manual-reparacion-gol-g2", "manual-haynes-golf-jetta-mk2"],
+        "confidence": "low",
+        "status": "to-confirm"
+      }
+    ],
+    "media": [
+      {
+        "id": "media.part.fuel-exhaust.fuel-pressure-regulator",
+        "type": "diagram",
+        "url": "/part-illustrations/part.fuel-exhaust.fuel-pressure-regulator.svg",
+        "alt": "Ilustração esquemática de Regulador de pressão de combustível",
+        "credit": "Ilustração própria Motor Aberto",
+        "license": "CC BY-SA 4.0"
+      }
+    ]
   }
 ]

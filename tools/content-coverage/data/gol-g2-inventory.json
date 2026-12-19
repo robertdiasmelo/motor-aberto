@@ -137,16 +137,7 @@
     "cooling": {
       "goal": "Sistema de arrefecimento 100% Nível 1: todos os itens de inspeção, troca e vedação com dados de manual e prática.",
       "microFocus": "Abraçadeiras, anéis, tampa do radiador, buchas de suporte, palhetas/tampa/mancal da bomba e conector do eletroventilador.",
-      "gaps": [
-        {
-          "name": "Válvula reguladora do circuito de arrefecimento",
-          "level": 2,
-          "form": "ficha",
-          "priority": "P2",
-          "groups": ["121-30"],
-          "note": "Existe em variantes; conferir se a 505 base usa e qual função."
-        }
-      ],
+      "gaps": [],
       "dataGaps": [
         "Confirmar na unidade: presença de A/C ou direção hidráulica (muda tampa/bomba e correia), tipo de tampa do radiador, sensor(es) instalados e resistor do eletroventilador.",
         "Conferir marca/pressão da tampa do radiador e valores elétricos do sensor de temperatura; não listados nos manuais/catálogo 2008 consultados.",
@@ -188,16 +179,7 @@
     "ignition": {
       "goal": "Ignição e injeção monoponto CFI com todos os itens de falha/desgaste rastreáveis e diagnóstico guiado.",
       "microFocus": "Anéis/vedações do injetor e corpo de borboleta, conectores da central, suportes de cabos de vela e relés de injeção.",
-      "gaps": [
-        {
-          "name": "Sensor de rotação/pick-up do distribuidor",
-          "level": 2,
-          "form": "ficha",
-          "priority": "P2",
-          "groups": ["905-50", "133-60"],
-          "note": "Confirmar se é conjunto com módulo/distribuidor antes de cadastrar."
-        }
-      ],
+      "gaps": [],
       "dataGaps": [
         "Pinagem/conectores da central EEC-IV e do módulo TFI, valores de tensão/resistência da bobina/TPS/IAC e códigos de falha: confirmar no diagrama/manual da unidade.",
         "OEMs por ano/etiqueta de tampa, rotor, injetor, TPS, IAC, relé da bomba e conectores: catálogo 2008 extraído; validar a unidade.",
@@ -218,16 +200,7 @@
     "fuel-exhaust": {
       "goal": "Alimentação e escape completos no que o dono cheira, ouve e troca: tanque, linhas, vapores, silencioso, tubos, juntas e coxins.",
       "microFocus": "Cintas do tanque, mangueiras/respiros, coador da bomba, abraçadeiras/juntas/coxins do escape e defletores térmicos.",
-      "gaps": [
-        {
-          "name": "Regulador de pressão de combustível",
-          "level": 2,
-          "form": "ficha",
-          "priority": "P2",
-          "groups": ["133-60"],
-          "note": "Verificar se é separado no CFI da unidade antes de criar ficha."
-        }
-      ],
+      "gaps": [],
       "dataGaps": [
         "OEMs de tanque, bocal, cintas, linhas/respiros e coxins por variante/ano: confirmar na unidade; pressão da bomba e resistência da boia pendentes de fonte.",
         "Confirmar presença física de catalisador, sonda lambda e válvula de purga do canister na unidade.",
@@ -395,16 +368,7 @@
     "hvac": {
       "goal": "Ventilação e aquecimento completos no que existe na 505 base; A/C como aprofundamento condicional.",
       "microFocus": "Resistência do ventilador, cabos/alavancas, válvula de água quente, dutos/difusores e fixação do soprador.",
-      "gaps": [
-        {
-          "name": "Ar-condicionado: compressor, condensador, evaporador, filtro secador e válvula",
-          "level": 2,
-          "form": "kit",
-          "priority": "P2",
-          "groups": ["097-10", "820-00", "820-50"],
-          "note": "Condicional: só se a unidade tiver A/C; se sim, abrir lote próprio com gás/óleo e procedimentos."
-        }
-      ],
+      "gaps": [],
       "dataGaps": [
         "Confirmar presença de A/C na unidade; se houver, registrar carga de gás, óleo e capacidades com fonte.",
         "Valores elétricos/ligação da resistência do soprador, curso dos cabos e torque de fixação das caixas: validar no manual/diagrama da unidade.",
@@ -446,32 +410,7 @@
     "comfort": {
       "goal": "Conforto com maçanetas, fechaduras, canaletas, retrovisores e antena; elétricos/alarme só se a unidade tiver.",
       "microFocus": "Maçanetas/cilindros, buchas/travas de fechadura, canaletas e manivelas, vidro/base de retrovisor, grades de alto-falante e antena.",
-      "gaps": [
-        {
-          "name": "Alto-falantes traseiros/tweeters (se equipados)",
-          "level": 2,
-          "form": "ficha",
-          "priority": "P2",
-          "groups": ["035-30"],
-          "note": "Condicional: conferir recorte/fiação na unidade."
-        },
-        {
-          "name": "Vidros elétricos: motor, máquina e chicote (se equipados)",
-          "level": 2,
-          "form": "kit",
-          "priority": "P2",
-          "groups": ["839-60", "837-60"],
-          "note": "Condicional: a 1995 CLi pode ser manual; só cadastrar com confirmação."
-        },
-        {
-          "name": "Travas elétricas: atuadores e chicote (se equipadas)",
-          "level": 2,
-          "form": "kit",
-          "priority": "P2",
-          "groups": ["959-00"],
-          "note": "Condicional; não presumir em versão manual."
-        }
-      ],
+      "gaps": [],
       "dataGaps": [
         "OEMs/versões de maçanetas, cilindros, fechadura da tampa, canaletas, retrovisores, grades e antena: validar na unidade.",
         "Confirmar presença de vidros/travas elétricas, alarme, tweeters e recortes de porta (opcionais condicionais).",

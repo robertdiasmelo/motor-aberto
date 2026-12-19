@@ -84,6 +84,12 @@
       "assemblyId": "asm.fuel-exhaust.fuel",
       "partId": "part.fuel-exhaust.purge-valve",
       "quantity": 1
+    },
+    {
+      "id": "occ.fuel-exhaust.fuel-pressure-regulator",
+      "assemblyId": "asm.fuel-exhaust.fuel",
+      "partId": "part.fuel-exhaust.fuel-pressure-regulator",
+      "quantity": 1
     }
   ],
   "relations": [
@@ -157,6 +163,13 @@
       "from": "occ.fuel-exhaust.purge-valve",
       "to": ["occ.fuel-exhaust.canister", "occ.engine.intake-manifold"],
       "description": "A válvula de purga libera vapores do canister para a admissão."
+    },
+    {
+      "id": "rel.fuel-exhaust.fuel-pressure-regulator.cfi",
+      "type": "matesWith",
+      "from": "occ.fuel-exhaust.fuel-pressure-regulator",
+      "to": ["occ.engine.throttle-body", "occ.fuel-exhaust.fuel-pump"],
+      "description": "O regulador de pressão, quando separado, mantém a pressão de combustível estável entre a bomba/linha e o corpo de borboleta/injetor."
     }
   ]
 }

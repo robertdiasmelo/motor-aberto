@@ -640,4 +640,33 @@ export const SCENE_PART_MODEL_BY_ID: ReadonlyMap<string, ScenePartModel> = new M
   scenePartGroup("part.cabin.seat-internals", "cabin", GOL_DETAILS_MODEL_URL, ["interior-banco-"], {
     rotation: [0, Math.PI - 0.45, 0],
   }),
+  // Nível 2 condicional/confirmar na unidade
+  scenePart(
+    "part.cooling.regulating-valve",
+    "cooling",
+    FACE_CAMERA,
+    GOL_UNDERBODY_MODEL_URL,
+    "part.cooling.thermostat",
+  ),
+  scenePart(
+    "part.ignition.distributor-pickup",
+    "ignition",
+    undefined,
+    GOL_UNDERBODY_MODEL_URL,
+    "part.ignition.distributor",
+  ),
+  scenePart(
+    "part.fuel-exhaust.fuel-pressure-regulator",
+    "fuel",
+    [0, -0.25, 0],
+    GOL_UNDERBODY_MODEL_URL,
+    "part.fuel-exhaust.fuel-pump",
+  ),
+  scenePart(
+    "part.comfort.rear-speakers",
+    "comfort",
+    [0, -0.3, 0.05],
+    GOL_CATALOG_PARTS_MODEL_URL,
+    "part.comfort.speakers",
+  ),
 ]);

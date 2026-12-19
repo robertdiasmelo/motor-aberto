@@ -84,6 +84,12 @@
       "assemblyId": "asm.cooling.circuit",
       "partId": "part.cooling.coolant-temp-sensor",
       "quantity": 1
+    },
+    {
+      "id": "occ.cooling.regulating-valve",
+      "assemblyId": "asm.cooling.circuit",
+      "partId": "part.cooling.regulating-valve",
+      "quantity": 1
     }
   ],
   "relations": [
@@ -142,6 +148,13 @@
       "from": "occ.cooling.coolant-temp-sensor",
       "to": ["occ.cooling.thermostat"],
       "description": "O sensor de temperatura fica na flange de saída de água do cabeçote, junto ao termostato."
+    },
+    {
+      "id": "rel.cooling.regulating-valve.circuit",
+      "type": "matesWith",
+      "from": "occ.cooling.regulating-valve",
+      "to": ["occ.cooling.thermostat", "occ.engine.water-pump"],
+      "description": "A válvula reguladora, se presente na versão, atua no circuito de arrefecimento junto ao termostato/bomba para controlar o fluxo."
     }
   ],
   "fluidSpecs": [

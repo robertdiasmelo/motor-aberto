@@ -120,6 +120,12 @@
       "assemblyId": "asm.ignition.electronic",
       "partId": "part.ignition.fuel-pump-relay",
       "quantity": 1
+    },
+    {
+      "id": "occ.ignition.distributor-pickup",
+      "assemblyId": "asm.ignition.electronic",
+      "partId": "part.ignition.distributor-pickup",
+      "quantity": 1
     }
   ],
   "relations": [
@@ -248,6 +254,13 @@
       "from": "occ.ignition.fuel-pump-relay",
       "to": ["occ.fuel-exhaust.fuel-pump", "occ.ignition.control-unit"],
       "description": "O relé da bomba alimenta a bomba de combustível sob comando da central/chave."
+    },
+    {
+      "id": "rel.ignition.distributor-pickup.distributor",
+      "type": "matesWith",
+      "from": "occ.ignition.distributor-pickup",
+      "to": ["occ.ignition.distributor", "occ.ignition.tfi-module"],
+      "description": "O pick-up de rotação fica no distribuidor e envia o sinal de rotação ao módulo/central de ignição."
     }
   ]
 }

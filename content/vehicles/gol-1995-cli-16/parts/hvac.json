@@ -341,6 +341,78 @@
             "note": "Catálogo 2008 grupos 121-75/121-80 citam fixações/vedações associadas; confirmar aplicação."
           }
         ]
+      },
+      {
+        "id": "kit.hvac.air-conditioning",
+        "name": "Ar-condicionado: compressor, condensador, evaporador, filtro secador e válvula",
+        "type": "other",
+        "description": "Conjunto opcional do ar-condicionado; confirmar presença na unidade antes de considerar peças/serviço. Gás, óleo, capacidades e procedimentos de A/C exigem fonte/manual específico.",
+        "status": "to-confirm",
+        "applicability": {
+          "status": "optional",
+          "note": "Condicional: só se a unidade tiver A/C; se sim, registrar carga de gás/óleo e abrir lote próprio com procedimentos."
+        },
+        "sources": [
+          "catalogo-pecas-gol-saveiro-2008",
+          "manual-proprietario-gol-1995",
+          "manual-reparacion-gol-g2"
+        ],
+        "items": [
+          {
+            "id": "item.hvac.air-conditioning.compressor",
+            "name": "Compressor do ar-condicionado",
+            "quantity": 1,
+            "specification": "Conferir versão/embreagem e suporte",
+            "position": "Compartimento do motor, acionado por correia",
+            "status": "to-confirm",
+            "note": "Grupo 820-00/097-10; confirmar presença na unidade."
+          },
+          {
+            "id": "item.hvac.air-conditioning.condenser",
+            "name": "Condensador do ar-condicionado",
+            "quantity": 1,
+            "specification": "Conferir formato/fixação",
+            "position": "Frente do radiador",
+            "status": "to-confirm",
+            "note": "Pode ficar à frente do radiador; confirmar versão."
+          },
+          {
+            "id": "item.hvac.air-conditioning.evaporator",
+            "name": "Evaporador do ar-condicionado",
+            "quantity": 1,
+            "specification": "Conferir versão/fixação",
+            "position": "Caixa de ventilação dentro do painel",
+            "status": "to-confirm",
+            "note": "Serviço de painel; confirmar compatibilidade com caixa/aquecedor."
+          },
+          {
+            "id": "item.hvac.air-conditioning.dryer",
+            "name": "Filtro secador",
+            "quantity": 1,
+            "specification": "Conferir versão/rosca",
+            "position": "Linha de alta pressão",
+            "status": "to-confirm",
+            "note": "Trocar quando abrir o circuito; OEM a confirmar na unidade."
+          },
+          {
+            "id": "item.hvac.air-conditioning.expansion-valve",
+            "name": "Válvula de expansão/orifício",
+            "quantity": 1,
+            "specification": "Conferir tipo/versão",
+            "position": "Circuito entre condensador e evaporador",
+            "status": "to-confirm",
+            "note": "Confirmar tipo (válvula/orifício) na unidade/manual."
+          },
+          {
+            "id": "item.hvac.air-conditioning.hoses-seals",
+            "name": "Mangueiras, linhas e vedações do A/C",
+            "quantity": 1,
+            "specification": "Conferir quantidade/estado",
+            "position": "Conexões entre compressor/condensador/evaporador",
+            "status": "to-confirm",
+            "note": "Vazamentos de gás/óleo exigem teste com equipamento específico."
+          }
+        ]
       }
     ]
   },

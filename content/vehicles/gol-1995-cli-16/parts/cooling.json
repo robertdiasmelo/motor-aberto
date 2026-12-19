@@ -1135,5 +1135,86 @@
         "license": "CC BY-SA 4.0"
       }
     ]
+  },
+  {
+    "id": "part.cooling.regulating-valve",
+    "systemId": "cooling",
+    "assemblyId": "asm.cooling.circuit",
+    "kind": "valve",
+    "name": "Válvula reguladora do circuito de arrefecimento",
+    "slug": "valvula-reguladora-do-circuito-de-arrefecimento",
+    "aliases": ["válvula reguladora", "válvula de derivação", "bypass de arrefecimento"],
+    "function": "Explica a válvula que, em algumas variantes, controla/desvia o fluxo de líquido entre trechos do circuito (aquecedor/bloco/radiador) para ajudar no aquecimento e na circulação.",
+    "location": "No circuito de arrefecimento, junto a mangueiras/carcaça do termostato ou circuito do aquecedor (conferir se existe e onde na unidade).",
+    "material": "Corpo de válvula plástico/metal com passagens internas, mola/diafragma e conexões de mangueira (conforme versão)",
+    "oemNumbers": [],
+    "serviceNotes": [
+      "Existe em variantes do Gol/AP; conferir se a 505 base 1995 possui a válvula e qual função (derivação/bypass) no manual/diagrama.",
+      "Se presente, entupimento/travamento pode causar aquecimento lento ou circulação irregular; diagnosticar com o sistema frio e nível correto.",
+      "Catálogo 2008 grupo 121-30 orienta a consulta; OEM/versão a confirmar na unidade."
+    ],
+    "tools": ["chave de fenda", "alicate", "pano limpo", "lanterna"],
+    "warnings": [
+      "Motor frio e sistema sem pressão antes de abrir mangueiras/conexões; líquido quente causa queimaduras.",
+      "Não cadastrar/comprar peça antes de confirmar a presença e versão na unidade."
+    ],
+    "difficulty": 2,
+    "sources": [
+      "catalogo-pecas-gol-saveiro-2008",
+      "manual-reparacion-gol-g2",
+      "manual-haynes-golf-jetta-mk2"
+    ],
+    "review": {
+      "status": "reviewed",
+      "notes": "Conteúdo Nível 2/oficina condicional conferido contra fontes em 19/12/2026; presença/versão na unidade e conferência física pendentes."
+    },
+    "confidence": "low",
+    "tags": [
+      "arrefecimento",
+      "válvula reguladora",
+      "oficina",
+      "condicional",
+      "nivel-2",
+      "oficina",
+      "condicional"
+    ],
+    "workshopOnly": true,
+    "applicability": {
+      "status": "to-confirm",
+      "note": "Confirmar presença e função da válvula reguladora no circuito de arrefecimento da unidade."
+    },
+    "beginner": {
+      "description": "É uma válvula que decide por onde a água do motor passa; em certas versões ela desvia o fluxo para o motor esquentar mais rápido ou para o aquecedor funcionar melhor.",
+      "analogy": "Como uma chave de desvio num encanamento que manda a água por um caminho ou por outro conforme a temperatura."
+    },
+    "technicalFacts": [
+      {
+        "id": "fact.cooling.regulating-valve.presence",
+        "label": "Presença/função na unidade",
+        "value": "Existe em variantes; confirmar se a 505 base 1995 possui e qual função no circuito/manual antes de considerar peça/serviço",
+        "sources": ["catalogo-pecas-gol-saveiro-2008", "manual-reparacion-gol-g2"],
+        "confidence": "low",
+        "status": "to-confirm",
+        "note": "Catálogo 2008 grupo 121-30 orienta a consulta."
+      },
+      {
+        "id": "fact.cooling.regulating-valve.coolant",
+        "label": "Fluido/mistura",
+        "value": "Mistura 40% aditivo VW N-052.774-A060 (ou G11) + 60% água; capacidade ~6,0 L com aquecedor",
+        "sources": ["manual-ap1800-vw-ford", "manual-reparacion-gol-g2"],
+        "confidence": "medium",
+        "status": "reviewed"
+      }
+    ],
+    "media": [
+      {
+        "id": "media.part.cooling.regulating-valve",
+        "type": "diagram",
+        "url": "/part-illustrations/part.cooling.regulating-valve.svg",
+        "alt": "Ilustração esquemática de Válvula reguladora do circuito de arrefecimento",
+        "credit": "Ilustração própria Motor Aberto",
+        "license": "CC BY-SA 4.0"
+      }
+    ]
   }
 ]

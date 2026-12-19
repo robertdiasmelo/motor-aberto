@@ -16,7 +16,7 @@ describe("conteúdo do Gol 1995", () => {
     expect(bundle.vehicle.powertrain).toBe("combustion");
     expect(bundle.systems).toHaveLength(17);
     expect(bundle.systems[0]?.assemblies).toHaveLength(12);
-    expect(bundle.parts).toHaveLength(170);
+    expect(bundle.parts).toHaveLength(174);
     expect(bundle.procedures).toHaveLength(59);
     expect(bundle.diagnostics).toHaveLength(34);
     expect(bundle.diagnostics.map((d) => d.id)).toEqual([
@@ -58,14 +58,14 @@ describe("conteúdo do Gol 1995", () => {
     expect(bundle.systems[0]?.occurrences).toHaveLength(24);
     expect(bundle.systems[0]?.relations).toHaveLength(27);
     expect(bundle.systems[1]?.id).toBe("cooling");
-    expect(bundle.systems[1]?.occurrences).toHaveLength(9);
-    expect(bundle.systems[1]?.relations).toHaveLength(8);
+    expect(bundle.systems[1]?.occurrences).toHaveLength(10);
+    expect(bundle.systems[1]?.relations).toHaveLength(9);
     expect(bundle.systems[2]?.id).toBe("ignition");
-    expect(bundle.systems[2]?.occurrences).toHaveLength(15);
-    expect(bundle.systems[2]?.relations).toHaveLength(18);
+    expect(bundle.systems[2]?.occurrences).toHaveLength(16);
+    expect(bundle.systems[2]?.relations).toHaveLength(19);
     expect(bundle.systems[3]?.id).toBe("fuel-exhaust");
-    expect(bundle.systems[3]?.occurrences).toHaveLength(9);
-    expect(bundle.systems[3]?.relations).toHaveLength(9);
+    expect(bundle.systems[3]?.occurrences).toHaveLength(10);
+    expect(bundle.systems[3]?.relations).toHaveLength(10);
     expect(bundle.systems[4]?.id).toBe("transmission");
     expect(bundle.systems[4]?.occurrences).toHaveLength(9);
     expect(bundle.systems[4]?.relations).toHaveLength(9);
@@ -103,8 +103,8 @@ describe("conteúdo do Gol 1995", () => {
     expect(bundle.systems[15]?.occurrences).toHaveLength(10);
     expect(bundle.systems[15]?.relations).toHaveLength(8);
     expect(bundle.systems[16]?.id).toBe("comfort");
-    expect(bundle.systems[16]?.occurrences).toHaveLength(7);
-    expect(bundle.systems[16]?.relations).toHaveLength(6);
+    expect(bundle.systems[16]?.occurrences).toHaveLength(8);
+    expect(bundle.systems[16]?.relations).toHaveLength(7);
     expect(bundle.parts.every((part) => part.kind !== undefined)).toBe(true);
     expect(bundle.parts.every((part) => part.beginner?.description)).toBe(true);
     expect(bundle.parts.every((part) => part.beginner?.analogy)).toBe(true);

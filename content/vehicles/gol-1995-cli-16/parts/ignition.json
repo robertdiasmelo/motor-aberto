@@ -1128,5 +1128,93 @@
         "license": "CC BY-SA 4.0"
       }
     ]
+  },
+  {
+    "id": "part.ignition.distributor-pickup",
+    "systemId": "ignition",
+    "assemblyId": "asm.ignition.electronic",
+    "kind": "sensor",
+    "name": "Sensor de rotação/pick-up do distribuidor",
+    "slug": "sensor-de-rotacao-pick-up-do-distribuidor",
+    "aliases": [
+      "pick-up do distribuidor",
+      "sensor de rotação",
+      "sensor Hall",
+      "distributor pickup"
+    ],
+    "function": "Converte a passagem do rotor/relutância do distribuidor em sinal elétrico de rotação para o módulo de ignição/central saber quando gerar faísca e controlar injeção.",
+    "location": "Dentro/junto ao corpo do distribuidor eletrônico, próximo ao rotor/roda fônica.",
+    "material": "Sensor de efeito Hall/indutivo com bobina ou elemento semicondutor, ímã/relutância e conector",
+    "oemNumbers": [],
+    "serviceNotes": [
+      "Confirmar se o sensor é parte integrante do distribuidor ou peça separada na unidade (catálogo grupos 905-50/133-60).",
+      "Falha pode causar motor não pega, corte de faísca ou marcha irregular; testar faísca/alimentação/conector antes de trocar.",
+      "Distribuidor/modelo depende da versão CFI; conferir conector, entreferro e OEM no diagrama/manual."
+    ],
+    "tools": ["multímetro", "chave de fenda", "chave de soquete", "lanterna"],
+    "warnings": [
+      "Alta tensão na ignição: não segure cabos/bobina com motor girando.",
+      "Não cadastrar/comprar peça antes de confirmar se é conjunto com distribuidor/módulo na unidade."
+    ],
+    "difficulty": 3,
+    "sources": [
+      "catalogo-pecas-gol-saveiro-2008",
+      "manual-reparacion-gol-g2",
+      "manual-haynes-golf-jetta-mk2"
+    ],
+    "review": {
+      "status": "reviewed",
+      "notes": "Conteúdo Nível 2/oficina condicional conferido contra fontes em 19/12/2026; presença/versão na unidade e conferência física pendentes."
+    },
+    "confidence": "low",
+    "tags": [
+      "ignição",
+      "distribuidor",
+      "sensor hall",
+      "pick-up",
+      "oficina",
+      "condicional",
+      "nivel-2",
+      "oficina",
+      "condicional"
+    ],
+    "workshopOnly": true,
+    "applicability": {
+      "status": "to-confirm",
+      "note": "Confirmar se a unidade usa pick-up separado ou integrado ao distribuidor/módulo antes de considerar peça/serviço."
+    },
+    "beginner": {
+      "description": "É o sensor que avisa o módulo de ignição em que momento o rotor passou por cada cilindro, para a faísca sair na hora certa.",
+      "analogy": "Como um sensor de bicicleta que conta a passagem dos ímãs da roda para saber a velocidade e o momento exato."
+    },
+    "technicalFacts": [
+      {
+        "id": "fact.ignition.distributor-pickup.presence",
+        "label": "Conjunto/versão",
+        "value": "Confirmar se é conjunto com módulo/distribuidor ou peça separada na unidade; OEM/part number a validar (grupos 905-50/133-60)",
+        "sources": ["catalogo-pecas-gol-saveiro-2008", "manual-reparacion-gol-g2"],
+        "confidence": "low",
+        "status": "to-confirm"
+      },
+      {
+        "id": "fact.ignition.distributor-pickup.signal",
+        "label": "Sinal/entreferro",
+        "value": "Tensão/resistência e entreferro conforme manual/diagrama da unidade — valores não consolidados nas fontes",
+        "sources": ["manual-reparacion-gol-g2", "manual-haynes-golf-jetta-mk2"],
+        "confidence": "low",
+        "status": "to-confirm",
+        "note": "Medir com multímetro e conferir conector/massa antes de condenar o sensor."
+      }
+    ],
+    "media": [
+      {
+        "id": "media.part.ignition.distributor-pickup",
+        "type": "diagram",
+        "url": "/part-illustrations/part.ignition.distributor-pickup.svg",
+        "alt": "Ilustração esquemática de Sensor de rotação/pick-up do distribuidor",
+        "credit": "Ilustração própria Motor Aberto",
+        "license": "CC BY-SA 4.0"
+      }
+    ]
   }
 ]
