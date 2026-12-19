@@ -1797,6 +1797,130 @@ def m_wheel_caps():
     )
 
 
+def m_poly_v_belt():
+    return (
+        path("M-188 -54 Q0 -114 188 -54 L188 42 Q0 102 -188 42 Z", stroke=RUBBER, sw=18)
+        + path("M-188 -54 Q0 -114 188 -54 L188 42 Q0 102 -188 42 Z", stroke=STEEL, sw=4, extra='stroke-dasharray="8 14"')
+        + circle(-188, -6, 58, STEEL_DARK, INK, 5)
+        + circle(-188, -6, 20, STEEL_LIGHT, INK, 4)
+        + circle(0, -28, 76, STEEL_DARK, INK, 5)
+        + circle(0, -28, 26, STEEL_LIGHT, INK, 4)
+        + circle(172, -18, 50, STEEL_DARK, INK, 5)
+        + circle(172, -18, 17, STEEL_LIGHT, INK, 4)
+        + text(-188, 80, "virabrequim", STEEL_LIGHT, 12, weight=600)
+        + text(0, 84, "alternador", AMBER, 12, weight=600)
+        + text(172, 62, "bomba d'água", BLUE, 12, weight=600)
+        + text(0, 132, "leva o giro do motor aos acessórios", AMBER, 13, weight=600)
+    )
+
+
+def m_starter_solenoid():
+    return (
+        rect(-170, -46, 190, 112, 24, STEEL, INK, 5)
+        + rect(-188, 14, 44, 28, 8, STEEL_DARK, INK, 4)
+        + circle(-30, 10, 46, STEEL_DARK, INK, 5)
+        + circle(-30, 10, 18, STEEL_LIGHT, INK, 3)
+        + rect(20, -92, 62, 46, 12, COPPER, INK, 5)
+        + bolt(28, -69, 10)
+        + bolt(74, -69, 10)
+        + line(28, -46, 28, -18, AMBER, 6)
+        + line(74, -46, 74, -18, RED, 6)
+        + path("M82 -18 Q132 -18 132 28", stroke=STEEL_LIGHT, sw=8)
+        + circle(132, 34, 16, STEEL_DARK, INK, 4)
+        + text(84, 112, "relé forte que empurra o pinhão e liga o arranque", STEEL_LIGHT, 13, weight=600)
+    )
+
+
+def m_horn():
+    return (
+        ellipse(-18, 4, 96, 96, STEEL_DARK, INK, 6)
+        + circle(-18, 4, 62, STEEL, INK, 5)
+        + circle(-18, 4, 26, STEEL_DARK, INK, 4)
+        + path("M78 -82 Q166 -30 78 92 Z", STEEL_LIGHT, INK, 5)
+        + path("M92 -44 Q132 0 92 52", stroke=AMBER, sw=5, extra='stroke-dasharray="6 10"')
+        + rect(-152, -24, 34, 34, 8, COPPER, INK, 4)
+        + line(-152, -7, -132, -7, STEEL_LIGHT, 6)
+        + text(-72, 130, "aviso sonoro acionado pelo volante", AMBER, 13, weight=600)
+    )
+
+
+def m_side_markers():
+    return (
+        ellipse(0, 0, 118, 66, AMBER, INK, 6)
+        + ellipse(0, 0, 78, 40, "#ffd58a", INK, 4)
+        + ellipse(-14, -10, 28, 15, "#fff4d0", INK, 2)
+        + rect(-150, -26, 34, 52, 10, STEEL_DARK, INK, 4)
+        + line(-150, 0, -128, 0, STEEL_LIGHT, 6)
+        + "".join(arrow(72 + i * 22, -58 + i * 22, 118 + i * 22, -86 + i * 22, AMBER, 4) for i in range(3))
+        + text(0, 126, "repete a seta na lateral do carro", STEEL_LIGHT, 13, weight=600)
+    )
+
+
+def m_interior_light():
+    return (
+        rect(-136, -42, 250, 84, 16, STEEL_DARK, INK, 5)
+        + rect(-112, -26, 202, 52, 10, "#f4e3b0", INK, 4)
+        + ellipse(40, 0, 64, 24, "#fff6d6", INK, 3)
+        + rect(-190, 22, 34, 54, 8, STEEL, INK, 4)
+        + circle(-173, 48, 9, AMBER, INK, 2)
+        + path("M24 62 v42", stroke=STEEL_LIGHT, sw=6)
+        + circle(24, 112, 15, STEEL_DARK, INK, 4)
+        + text(44, 146, "acende ao abrir a porta ou pelo comando manual", AMBER, 13, weight=600)
+    )
+
+
+def m_combination_switch():
+    return (
+        circle(-124, 0, 92, STEEL_DARK, INK, 6)
+        + circle(-124, 0, 58, STEEL, INK, 4)
+        + rect(-90, -16, 240, 32, 14, STEEL_DARK, INK, 5)
+        + rect(126, -42, 38, 84, 10, STEEL_LIGHT, INK, 4)
+        + arrow(-122, -108, -122, -152, AMBER, 5)
+        + arrow(-60, -78, -20, -118, AMBER, 5)
+        + circle(42, -58, 17, BLUE, INK, 3)
+        + text(-120, 116, "seta", AMBER, 12, weight=600)
+        + text(44, -92, "farol", BLUE, 12, weight=600)
+        + text(86, 116, "lampejo/buzina", STEEL_LIGHT, 12, weight=600)
+    )
+
+
+def m_fog_lights():
+    return (
+        circle(-70, 6, 82, STEEL_DARK, INK, 6)
+        + circle(-70, 6, 58, STEEL, INK, 5)
+        + circle(-70, 6, 30, "#fff2b0", INK, 4)
+        + path("M10 -24 L196 42 L196 102 L10 36 Z", "#ffe08a", AMBER, 3, extra='opacity="0.35"')
+        + "".join(line(28 + i * 42, -66 - (i % 2) * 18, 128 + i * 44, -58 - (i % 2) * 12, STEEL_LIGHT, 5) for i in range(3))
+        + text(18, 142, "feixe baixo para neblina/chuva forte (se equipado)", AMBER, 13, weight=600)
+    )
+
+
+def m_third_brake_light():
+    return (
+        rect(-166, -36, 332, 72, 18, "#5d1512", INK, 5)
+        + rect(-142, -20, 284, 40, 12, RED, INK, 4)
+        + "".join(rect(-126 + i * 42, -8, 24, 16, 4, "#ff8a6e", INK, 2) for i in range(6))
+        + text(0, 92, "STOP", RED, 30, weight=800, extra='letter-spacing="4"')
+        + text(0, 132, "luz extra de freio em posição elevada (se equipada)", STEEL_LIGHT, 13, weight=600)
+    )
+
+
+def m_fuel_sender():
+    return (
+        path("M-176 8 Q-176 98 -60 98 L118 98 Q188 90 188 8 Z", STEEL_DARK, INK, 5)
+        + path("M-118 78 Q-10 78 140 78", stroke=BLUE, sw=10)
+        + rect(-34, -102, 120, 34, 10, STEEL, INK, 5)
+        + line(26, -68, 26, 38, STEEL_LIGHT, 8)
+        + circle(26, 48, 22, AMBER, INK, 4)
+        + path("M26 48 Q92 30 128 64", stroke=STEEL_LIGHT, sw=8)
+        + circle(138, 74, 34, STEEL_LIGHT, INK, 5)
+        + circle(138, 74, 12, STEEL, INK, 3)
+        + line(62, -68, 96, -28, COPPER, 5)
+        + rect(84, -38, 34, 24, 6, COPPER, INK, 3)
+        + text(0, 142, "flutuador que mede o nível de combustível no tanque", AMBER, 13, weight=600)
+    )
+
+
 def fallback(part):
     return (
         gear_shape(0, 0, 82, 62, 12, STEEL_DARK)
@@ -1939,6 +2063,15 @@ MOTIFS = {
     "part.suspension.rear-springs": m_rear_springs,
     "part.suspension.stabilizer-bars": m_stabilizer_bars,
     "part.suspension.power-steering": m_power_steering,
+    "part.electrical.poly-v-belt": m_poly_v_belt,
+    "part.electrical.starter-solenoid": m_starter_solenoid,
+    "part.electrical.horn": m_horn,
+    "part.lighting.side-markers": m_side_markers,
+    "part.lighting.interior-light": m_interior_light,
+    "part.lighting.combination-switch": m_combination_switch,
+    "part.lighting.fog-lights": m_fog_lights,
+    "part.lighting.third-brake-light": m_third_brake_light,
+    "part.instrumentation.fuel-sender": m_fuel_sender,
 }
 
 

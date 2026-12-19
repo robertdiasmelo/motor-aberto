@@ -298,6 +298,27 @@ export const SCENE_PART_MODEL_BY_ID: ReadonlyMap<string, ScenePartModel> = new M
     [0, -0.4, 0],
     GOL_CATALOG_PARTS_MODEL_URL,
   ),
+  scenePart(
+    "part.electrical.poly-v-belt",
+    "electrical",
+    [0, -0.4, 0],
+    GOL_CATALOG_PARTS_MODEL_URL,
+    "part.ignition.alternator",
+  ),
+  scenePart(
+    "part.electrical.starter-solenoid",
+    "electrical",
+    [0, -0.4, 0],
+    GOL_CATALOG_PARTS_MODEL_URL,
+    "part.electrical.starter-motor",
+  ),
+  scenePart(
+    "part.electrical.horn",
+    "ignition",
+    [0, 0.25, 0],
+    GOL_UNDERBODY_MODEL_URL,
+    "part.electrical.ground-cables",
+  ),
 
   // Iluminação
   scenePart("part.lighting.headlights", "lighting", [0, -0.18, 0], GOL_CATALOG_PARTS_MODEL_URL),
@@ -313,6 +334,41 @@ export const SCENE_PART_MODEL_BY_ID: ReadonlyMap<string, ScenePartModel> = new M
     "lighting",
     [0, 0.4, 0.15],
     GOL_CATALOG_PARTS_MODEL_URL,
+  ),
+  scenePart(
+    "part.lighting.side-markers",
+    "lighting",
+    [0, -0.18, 0],
+    GOL_CATALOG_PARTS_MODEL_URL,
+    "part.lighting.headlights",
+  ),
+  scenePart(
+    "part.lighting.interior-light",
+    "lighting",
+    [0, -0.35, 0],
+    GOL_CATALOG_PARTS_MODEL_URL,
+    "part.lighting.license-plate-light",
+  ),
+  scenePart(
+    "part.lighting.combination-switch",
+    "lighting",
+    [0, -0.35, 0.1],
+    GOL_CATALOG_PARTS_MODEL_URL,
+    "part.instrumentation.ignition-switch",
+  ),
+  scenePart(
+    "part.lighting.fog-lights",
+    "lighting",
+    [0, -0.18, 0],
+    GOL_CATALOG_PARTS_MODEL_URL,
+    "part.lighting.headlights",
+  ),
+  scenePart(
+    "part.lighting.third-brake-light",
+    "lighting",
+    [0, -0.15, 0],
+    GOL_CATALOG_PARTS_MODEL_URL,
+    "part.lighting.taillights",
   ),
 
   // Painel e instrumentação
@@ -333,6 +389,13 @@ export const SCENE_PART_MODEL_BY_ID: ReadonlyMap<string, ScenePartModel> = new M
     "instrumentation",
     [0.35, -0.3, 0],
     GOL_CATALOG_PARTS_MODEL_URL,
+  ),
+  scenePart(
+    "part.instrumentation.fuel-sender",
+    "fuel",
+    [0, -0.25, 0],
+    GOL_UNDERBODY_MODEL_URL,
+    "part.fuel-exhaust.fuel-pump",
   ),
 
   // Ventilação e aquecimento

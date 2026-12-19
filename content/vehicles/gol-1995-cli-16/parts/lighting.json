@@ -41,6 +41,105 @@
         "credit": "Ilustração própria Motor Aberto",
         "license": "CC BY-SA 4.0"
       }
+    ],
+    "technicalFacts": [
+      {
+        "id": "fact.lighting.headlights.bulb",
+        "label": "Lâmpada de farol",
+        "value": "Referência usual H4 12 V 60/55 W — confirmar tipo/soquete na unidade",
+        "sources": ["manual-proprietario-gol-1995", "manual-reparacion-gol-g2"],
+        "confidence": "low",
+        "status": "to-confirm",
+        "note": "Conferir a marcação da lâmpada/soquete instalados."
+      },
+      {
+        "id": "fact.lighting.headlights.aim",
+        "label": "Alinhamento de faróis",
+        "value": "Critério numérico de altura/linha não consolidado nas fontes; conferir no manual da unidade/oficina",
+        "sources": [
+          "manual-proprietario-gol-1995",
+          "manual-reparacion-gol-g2",
+          "manual-haynes-golf-jetta-mk2"
+        ],
+        "confidence": "low",
+        "status": "to-confirm"
+      }
+    ],
+    "kits": [
+      {
+        "id": "kit.lighting.headlights.bulbs-sockets",
+        "name": "Tabela de lâmpadas e soquetes por função",
+        "type": "bulb",
+        "description": "Tabela de lâmpadas e soquetes por função (faróis, lanternas, setas, ré, placa e luz interna) com referências usuais e confirmação na unidade.",
+        "status": "to-confirm",
+        "sources": [
+          "catalogo-pecas-gol-saveiro-2008",
+          "manual-proprietario-gol-1995",
+          "manual-reparacion-gol-g2",
+          "manual-haynes-golf-jetta-mk2"
+        ],
+        "items": [
+          {
+            "id": "item.lighting.headlights.bulbs-sockets.headlight",
+            "name": "Lâmpada de farol (baixo/alto)",
+            "quantity": 2,
+            "specification": "Referência usual H4 12 V 60/55 W — confirmar tipo/soquete na unidade",
+            "position": "Faróis dianteiros",
+            "status": "to-confirm",
+            "note": "Conferir a lâmpada instalada e a marcação do soquete."
+          },
+          {
+            "id": "item.lighting.headlights.bulbs-sockets.taillight",
+            "name": "Lâmpada de lanterna/luz de freio",
+            "quantity": 2,
+            "specification": "Referência usual P21/5W 12 V — confirmar na unidade",
+            "position": "Lanternas traseiras",
+            "status": "to-confirm"
+          },
+          {
+            "id": "item.lighting.headlights.bulbs-sockets.turn",
+            "name": "Lâmpada de seta",
+            "quantity": 4,
+            "specification": "Referência usual P21W 12 V — confirmar na unidade",
+            "position": "Setas dianteiras, traseiras e laterais",
+            "status": "to-confirm",
+            "note": "Conferir quantidade por função/versão."
+          },
+          {
+            "id": "item.lighting.headlights.bulbs-sockets.reverse",
+            "name": "Lâmpada de marcha a ré",
+            "quantity": 1,
+            "specification": "Referência usual P21W 12 V — confirmar quantidade/versão",
+            "position": "Lanternas traseiras",
+            "status": "to-confirm"
+          },
+          {
+            "id": "item.lighting.headlights.bulbs-sockets.plate",
+            "name": "Lâmpada de luz de placa",
+            "quantity": 1,
+            "specification": "Referência usual W5W 12 V 5 W — confirmar na unidade",
+            "position": "Luz da placa traseira",
+            "status": "to-confirm"
+          },
+          {
+            "id": "item.lighting.headlights.bulbs-sockets.interior",
+            "name": "Lâmpada de luz interna/cortesia",
+            "quantity": 1,
+            "specification": "Referência usual C5W 12 V — confirmar versão/soquete na unidade",
+            "position": "Luz de teto/cortesia",
+            "status": "to-confirm"
+          },
+          {
+            "id": "item.lighting.headlights.bulbs-sockets.sockets",
+            "name": "Soquetes e vedantes de lâmpadas (conjunto)",
+            "quantity": 1,
+            "specification": "Conferir soquete/borracha por função",
+            "position": "Faróis, lanternas e placa",
+            "status": "to-confirm",
+            "note": "Plásticos/borrachas antigos ficam quebradiços; não forçar."
+          }
+        ]
+      }
     ]
   },
   {
@@ -85,6 +184,84 @@
         "credit": "Ilustração própria Motor Aberto",
         "license": "CC BY-SA 4.0"
       }
+    ],
+    "technicalFacts": [
+      {
+        "id": "fact.lighting.taillights.bulbs",
+        "label": "Lâmpadas das lanternas",
+        "value": "Lanterna/freio: P21/5W 12 V (referência usual) · seta/ré: P21W 12 V — confirmar na unidade",
+        "sources": ["manual-proprietario-gol-1995", "manual-reparacion-gol-g2"],
+        "confidence": "low",
+        "status": "to-confirm"
+      },
+      {
+        "id": "fact.lighting.taillights.lenses",
+        "label": "Lentes, molduras e vedações",
+        "value": "Conferir OEM/versão das lentes, soquetes e borrachas no catálogo 2008 grupo 941-10",
+        "sources": ["catalogo-pecas-gol-saveiro-2008", "manual-reparacion-gol-g2"],
+        "confidence": "low",
+        "status": "to-confirm"
+      }
+    ],
+    "kits": [
+      {
+        "id": "kit.lighting.taillights.lenses",
+        "name": "Lentes, molduras, soquetes e vedações das lanternas",
+        "type": "seal",
+        "description": "Lentes, molduras, soquetes e borrachas de vedação das lanternas traseiras; complementa a ficha das lanternas e evita água no conjunto.",
+        "status": "to-confirm",
+        "sources": [
+          "catalogo-pecas-gol-saveiro-2008",
+          "manual-proprietario-gol-1995",
+          "manual-reparacion-gol-g2",
+          "manual-haynes-golf-jetta-mk2"
+        ],
+        "items": [
+          {
+            "id": "item.lighting.taillights.lenses.lens-left",
+            "name": "Lente da lanterna traseira esquerda",
+            "quantity": 1,
+            "specification": "Conferir versão/cor (vermelha/âmbar/translúcida)",
+            "position": "Lanterna traseira esquerda",
+            "status": "to-confirm",
+            "note": "Catálogo 2008 grupo 941-10 cobre iluminação; confirmar OEM/versão da lanterna."
+          },
+          {
+            "id": "item.lighting.taillights.lenses.lens-right",
+            "name": "Lente da lanterna traseira direita",
+            "quantity": 1,
+            "specification": "Conferir versão/cor (vermelha/âmbar/translúcida)",
+            "position": "Lanterna traseira direita",
+            "status": "to-confirm"
+          },
+          {
+            "id": "item.lighting.taillights.lenses.moldings",
+            "name": "Moldura/guarnição de acabamento",
+            "quantity": 2,
+            "specification": "Conferir versão/lado",
+            "position": "Laterais/traseira das lanternas",
+            "status": "to-confirm"
+          },
+          {
+            "id": "item.lighting.taillights.lenses.sockets",
+            "name": "Soquetes e lâmpadas com vedação",
+            "quantity": 1,
+            "specification": "Conferir quantidade por função (lanterna/freio/seta/ré)",
+            "position": "Cavidades das lanternas",
+            "status": "to-confirm",
+            "note": "Conferir oxidação e encaixe firme do soquete."
+          },
+          {
+            "id": "item.lighting.taillights.lenses.seals",
+            "name": "Borrachas/vedações da lanterna",
+            "quantity": 2,
+            "specification": "Conferir formato/posição",
+            "position": "Encaixe da lanterna na carroceria",
+            "status": "to-confirm",
+            "note": "Evitam entrada de água no porta-malas e na lanterna."
+          }
+        ]
+      }
     ]
   },
   {
@@ -124,6 +301,16 @@
         "credit": "Ilustração própria Motor Aberto",
         "license": "CC BY-SA 4.0"
       }
+    ],
+    "technicalFacts": [
+      {
+        "id": "fact.lighting.license-plate-light.bulb",
+        "label": "Lâmpada da luz de placa",
+        "value": "Referência usual W5W 12 V 5 W — confirmar na unidade",
+        "sources": ["manual-proprietario-gol-1995", "manual-reparacion-gol-g2"],
+        "confidence": "low",
+        "status": "to-confirm"
+      }
     ]
   },
   {
@@ -160,6 +347,400 @@
         "type": "diagram",
         "url": "/part-illustrations/part.lighting.brake-light-switch.svg",
         "alt": "Ilustração esquemática de Interruptor da luz de freio",
+        "credit": "Ilustração própria Motor Aberto",
+        "license": "CC BY-SA 4.0"
+      }
+    ],
+    "technicalFacts": [
+      {
+        "id": "fact.lighting.brake-light-switch.adjust",
+        "label": "Regulagem/curso do interruptor",
+        "value": "Conferir posição/curso junto ao pedal e regulagem no manual da unidade (não consolidada nas fontes)",
+        "sources": [
+          "manual-proprietario-gol-1995",
+          "manual-reparacion-gol-g2",
+          "manual-haynes-golf-jetta-mk2"
+        ],
+        "confidence": "low",
+        "status": "to-confirm"
+      }
+    ]
+  },
+  {
+    "id": "part.lighting.side-markers",
+    "systemId": "lighting",
+    "assemblyId": "asm.lighting.external",
+    "kind": "electrical",
+    "name": "Sinalizadores/setas laterais",
+    "slug": "sinalizadores-setas-laterais",
+    "aliases": ["seta lateral", "sinalizador lateral", "repetidor de seta", "side marker"],
+    "function": "Repete a indicação de seta/direção na lateral do carro para que motoristas ao lado vejam a intenção de mudar de faixa.",
+    "location": "Lateral dianteira dos para-lamas, atrás da roda dianteira (conferir posição/versão na unidade).",
+    "material": "Lente plástica translúcida âmbar com soquete e lâmpada",
+    "oemNumbers": [],
+    "applicability": {
+      "status": "to-confirm",
+      "note": "Confirmar posição/tipo e conector dos sinalizadores laterais na unidade 505 base."
+    },
+    "serviceNotes": [
+      "Confirmar posição/versão e conector na unidade; o catálogo 2008 grupo 941-00 cobre iluminação dianteira.",
+      "Luz lateral apagada costuma ser lâmpada, soquete oxidado ou massa; confira o fusível/circuito de setas.",
+      "Não force a lente plástica ressecada: solte o conector/soquete conforme o conjunto."
+    ],
+    "tools": ["chave de fenda", "pano limpo", "multímetro"],
+    "warnings": [
+      "Desligue a ignição ao remover a lente/soquete.",
+      "Use ferramenta isolada e não encoste pontas metálicas na carroceria/bateria."
+    ],
+    "difficulty": 1,
+    "sources": [
+      "catalogo-pecas-gol-saveiro-2008",
+      "manual-proprietario-gol-1995",
+      "manual-reparacion-gol-g2",
+      "manual-haynes-golf-jetta-mk2"
+    ],
+    "review": {
+      "status": "reviewed",
+      "notes": "Conferido contra catálogo 2008 e manuais em 19/12/2026; posição/tipo a confirmar na unidade."
+    },
+    "confidence": "low",
+    "tags": ["iluminação", "setas", "sinalização", "lateral"],
+    "beginner": {
+      "description": "É a luzinha âmbar na lateral do carro que pisca junto com a seta, avisando quem está ao lado que você vai mudar de direção.",
+      "analogy": "Como um repetidor de sinal ao lado do caminho: quem está do lado vê o mesmo aviso que quem está atrás."
+    },
+    "technicalFacts": [
+      {
+        "id": "fact.lighting.side-markers.bulb",
+        "label": "Lâmpada do sinalizador lateral",
+        "value": "Referência usual W5W/WY5W 12 V 5 W — confirmar tipo/soquete na unidade",
+        "sources": ["manual-proprietario-gol-1995", "manual-reparacion-gol-g2"],
+        "confidence": "low",
+        "status": "to-confirm",
+        "note": "Conferir a lâmpada instalada e o estado do soquete."
+      },
+      {
+        "id": "fact.lighting.side-markers.position",
+        "label": "Posição e conector",
+        "value": "Conferir lado/posição, fixação e conector na unidade",
+        "sources": ["manual-proprietario-gol-1995", "manual-reparacion-gol-g2"],
+        "confidence": "low",
+        "status": "to-confirm"
+      }
+    ],
+    "media": [
+      {
+        "id": "media.lighting.side-markers",
+        "type": "diagram",
+        "url": "/part-illustrations/lighting.side-markers.svg",
+        "alt": "Ilustração esquemática de Sinalizadores/setas laterais",
+        "credit": "Ilustração própria Motor Aberto",
+        "license": "CC BY-SA 4.0"
+      }
+    ]
+  },
+  {
+    "id": "part.lighting.interior-light",
+    "systemId": "lighting",
+    "assemblyId": "asm.lighting.interior",
+    "kind": "electrical",
+    "name": "Luz interna, interruptores de porta e luz de cortesia",
+    "slug": "luz-interna-interruptores-de-porta",
+    "aliases": ["luz de teto", "luz interna", "luz de cortesia", "plafonier", "dome light"],
+    "function": "Ilumina a cabine ao abrir as portas ou por comando manual, e integra os interruptores de porta que acionam a luz.",
+    "location": "Teto/cabine, com interruptores nas colunas/portas (conferir versão e posição na unidade).",
+    "material": "Lente plástica translúcida, soquete, lâmpada e interruptores de porta",
+    "oemNumbers": [],
+    "serviceNotes": [
+      "O catálogo 2008 grupo 947-00 cobre iluminação interna; confirmar versão (luz de teto/leitura) e interruptores na unidade.",
+      "Se a luz não apaga, verifique interruptor de porta e a posição do comando manual/porta.",
+      "Se não acende em nenhuma porta, confira lâmpada, fusível e massa do conjunto."
+    ],
+    "tools": ["chave de fenda", "pano limpo", "multímetro"],
+    "warnings": [
+      "Bateria/ignição desligadas ao remover a lente; não force plásticos ressecados.",
+      "Lâmpada quente pode queimar os dedos; espere esfriar."
+    ],
+    "difficulty": 1,
+    "sources": [
+      "catalogo-pecas-gol-saveiro-2008",
+      "manual-proprietario-gol-1995",
+      "manual-reparacion-gol-g2",
+      "manual-haynes-golf-jetta-mk2"
+    ],
+    "review": {
+      "status": "reviewed",
+      "notes": "Conferido contra catálogo 2008 e manuais em 19/12/2026; versão e interruptores a confirmar na unidade."
+    },
+    "confidence": "low",
+    "tags": ["iluminação", "luz interna", "cabine", "interruptor de porta"],
+    "beginner": {
+      "description": "É a luz do teto que acende quando você abre a porta (ou pelo comando manual), ajudando a entrar e sair do carro à noite.",
+      "analogy": "Como a luz da geladeira: o interruptor da porta percebe que ela abriu e acende; ao fechar, apaga."
+    },
+    "technicalFacts": [
+      {
+        "id": "fact.lighting.interior-light.bulb",
+        "label": "Lâmpada da luz interna",
+        "value": "Referência usual C5W 12 V — confirmar versão/soquete na unidade",
+        "sources": ["manual-proprietario-gol-1995", "manual-reparacion-gol-g2"],
+        "confidence": "low",
+        "status": "to-confirm"
+      },
+      {
+        "id": "fact.lighting.interior-light.switches",
+        "label": "Interruptores de porta e comando",
+        "value": "Conferir continuidade e posição do comando manual/porta conforme a versão da unidade",
+        "sources": [
+          "manual-proprietario-gol-1995",
+          "manual-reparacion-gol-g2",
+          "manual-haynes-golf-jetta-mk2"
+        ],
+        "confidence": "low",
+        "status": "to-confirm",
+        "note": "Luz que não apaga ou não acende em nenhuma porta costuma ser interruptor, massa ou fusível."
+      }
+    ],
+    "media": [
+      {
+        "id": "media.lighting.interior-light",
+        "type": "diagram",
+        "url": "/part-illustrations/lighting.interior-light.svg",
+        "alt": "Ilustração esquemática de Luz interna e interruptores de porta",
+        "credit": "Ilustração própria Motor Aberto",
+        "license": "CC BY-SA 4.0"
+      }
+    ]
+  },
+  {
+    "id": "part.lighting.combination-switch",
+    "systemId": "lighting",
+    "assemblyId": "asm.lighting.control",
+    "kind": "electrical",
+    "name": "Interruptor combinado de seta/farol (chave de seta)",
+    "slug": "interruptor-combinado-de-seta-farol",
+    "aliases": [
+      "chave de seta",
+      "interruptor combinado",
+      "alavanca de setas e farol",
+      "combination switch"
+    ],
+    "function": "Reúne os comandos de setas, faróis (baixo/alto) e lampejo/buzina na alavanca atrás do volante.",
+    "location": "Coluna de direção, atrás do volante, com conector/chicote para os circuitos de iluminação e setas.",
+    "material": "Corpo plástico com contatos elétricos, alavanca e conectores",
+    "oemNumbers": [],
+    "applicability": {
+      "status": "to-confirm",
+      "note": "Confirmar part number/versão da chave de seta e funções acumuladas na unidade."
+    },
+    "serviceNotes": [
+      "Confirmar part number/grupo exato no catálogo da unidade (grupo 941-00 cobre iluminação dianteira).",
+      "Falha em setas, farol ou lampejo pode ser contato interno, conector solto ou fusível; teste com multímetro antes de trocar.",
+      "Desconecte a bateria antes de remover a alavanca/coluna para evitar curto e acionamento acidental."
+    ],
+    "tools": ["chave de fenda", "multímetro", "chave de soquete"],
+    "warnings": [
+      "Desconecte o polo negativo da bateria antes de manusear conectores da coluna.",
+      "Não force a alavanca plástica ressecada: risco de quebrar o mecanismo."
+    ],
+    "difficulty": 2,
+    "sources": [
+      "catalogo-pecas-gol-saveiro-2008",
+      "manual-proprietario-gol-1995",
+      "manual-reparacion-gol-g2",
+      "manual-haynes-golf-jetta-mk2"
+    ],
+    "review": {
+      "status": "reviewed",
+      "notes": "Conferido contra catálogo 2008 e manuais em 19/12/2026; part number/funções a confirmar na unidade."
+    },
+    "confidence": "low",
+    "tags": ["iluminação", "setas", "farol", "interruptor", "coluna"],
+    "beginner": {
+      "description": "É a alavanca atrás do volante que concentra as setas, o farol baixo/alto e o lampejo; você empurra ou gira para escolher a função.",
+      "analogy": "Como um controle remoto preso à coluna de direção: uma alavanca só comanda várias luzes diferentes."
+    },
+    "technicalFacts": [
+      {
+        "id": "fact.lighting.combination-switch.functions",
+        "label": "Funções combinadas",
+        "value": "Integra setas, faróis e lampejo/buzina conforme versão — conferir diagrama e funções na unidade",
+        "sources": [
+          "manual-proprietario-gol-1995",
+          "manual-reparacion-gol-g2",
+          "manual-haynes-golf-jetta-mk2"
+        ],
+        "confidence": "low",
+        "status": "to-confirm"
+      },
+      {
+        "id": "fact.lighting.combination-switch.part-number",
+        "label": "Part number/grupo",
+        "value": "Não consolidado no catálogo consultado; confirmar OEM/versão na unidade",
+        "sources": ["catalogo-pecas-gol-saveiro-2008"],
+        "confidence": "low",
+        "status": "to-confirm",
+        "note": "Catálogo 2008 grupo 941-00 orienta a consulta; validar o part number da alavanca instalada."
+      }
+    ],
+    "media": [
+      {
+        "id": "media.lighting.combination-switch",
+        "type": "diagram",
+        "url": "/part-illustrations/lighting.combination-switch.svg",
+        "alt": "Ilustração esquemática de Interruptor combinado de seta/farol",
+        "credit": "Ilustração própria Motor Aberto",
+        "license": "CC BY-SA 4.0"
+      }
+    ]
+  },
+  {
+    "id": "part.lighting.fog-lights",
+    "systemId": "lighting",
+    "assemblyId": "asm.lighting.external",
+    "kind": "electrical",
+    "name": "Faróis de neblina (se equipados)",
+    "slug": "farois-de-neblina-condicionais",
+    "aliases": ["farol de neblina", "milha", "fog light"],
+    "function": "Ilumina a faixa baixa da via em neblina/chuva forte, com feixe baixo e amplo para reduzir o reflexo.",
+    "location": "Para-choque dianteiro, abaixo dos faróis principais (se a unidade tiver o opcional).",
+    "material": "Conjunto óptico com lente, refletor, lâmpada, soquete e molduras/suporte",
+    "oemNumbers": [],
+    "applicability": {
+      "status": "optional",
+      "note": "Opcional: confirmar presença física, interruptor e fiação na unidade 505 base antes de considerar peça/serviço."
+    },
+    "serviceNotes": [
+      "Opcional: confirmar presença dos faróis de neblina, interruptor e chicote na unidade.",
+      "Catálogo 2008 grupo 941-10 cobre faróis dianteiros; confirmar variante/aplicação.",
+      "Use apenas com feixe baixo e desligue quando não houver redução de visibilidade para não ofuscar."
+    ],
+    "tools": ["chave de fenda", "multímetro", "pano limpo"],
+    "warnings": [
+      "Não presumir que a 1995 base possui neblina; confirmar na unidade antes de comprar peças.",
+      "Regule a altura do feixe conforme manual/oficina para não ofuscar outros motoristas."
+    ],
+    "difficulty": 1,
+    "sources": [
+      "catalogo-pecas-gol-saveiro-2008",
+      "manual-proprietario-gol-g2",
+      "manual-reparacion-gol-g2"
+    ],
+    "review": {
+      "status": "reviewed",
+      "notes": "Conferido contra catálogo em 19/12/2026; opcional, presença/part number a confirmar na unidade."
+    },
+    "confidence": "low",
+    "tags": ["iluminação", "neblina", "opcional", "condicional"],
+    "beginner": {
+      "description": "São faróis extras e baixos no para-choque para enxergar melhor em neblina ou chuva forte sem refletir luz demais de volta nos olhos.",
+      "analogy": "Como uma lanterna apontada para o chão à frente dos pés: ilumina o caminho sem ofuscar quem olha de frente."
+    },
+    "technicalFacts": [
+      {
+        "id": "fact.lighting.fog-lights.presence",
+        "label": "Presença na unidade",
+        "value": "Opcional: confirmar faróis, interruptor e chicote na unidade 505 base",
+        "sources": ["manual-proprietario-gol-g2", "catalogo-pecas-gol-saveiro-2008"],
+        "confidence": "low",
+        "status": "to-confirm"
+      },
+      {
+        "id": "fact.lighting.fog-lights.bulb",
+        "label": "Lâmpada (referência)",
+        "value": "Referência usual H3 12 V 55 W — confirmar tipo na unidade",
+        "sources": ["manual-proprietario-gol-g2", "manual-reparacion-gol-g2"],
+        "confidence": "low",
+        "status": "to-confirm",
+        "note": "Conferir a lâmpada/óptica instalada; não há part number consolidado nas fontes."
+      }
+    ],
+    "media": [
+      {
+        "id": "media.lighting.fog-lights",
+        "type": "diagram",
+        "url": "/part-illustrations/lighting.fog-lights.svg",
+        "alt": "Ilustração esquemática de Faróis de neblina (se equipados)",
+        "credit": "Ilustração própria Motor Aberto",
+        "license": "CC BY-SA 4.0"
+      }
+    ]
+  },
+  {
+    "id": "part.lighting.third-brake-light",
+    "systemId": "lighting",
+    "assemblyId": "asm.lighting.external",
+    "kind": "electrical",
+    "name": "Luz adicional de freio (se equipada)",
+    "slug": "luz-adicional-de-freio-condicional",
+    "aliases": ["terceira luz de freio", "brake light", "luz alta de freio", "CHMSL"],
+    "function": "Acende junto com as luzes de freio em posição elevada para chamar mais atenção de quem vem atrás.",
+    "location": "Parte superior da tampa traseira/vidro traseiro (se a unidade tiver o opcional).",
+    "material": "Módulo com lente vermelha, lâmpada(s) ou LEDs e conector",
+    "oemNumbers": [],
+    "applicability": {
+      "status": "optional",
+      "note": "Não presumir terceira luz na 1995: confirmar presença, fixação e conector na unidade."
+    },
+    "serviceNotes": [
+      "Confirmar se a unidade possui a luz adicional de freio; o catálogo 2008 grupos 941-10/853-30 orientam a consulta.",
+      "Se apenas a luz adicional falhar, verifique lâmpada/módulo, conector e massa antes do interruptor de freio.",
+      "Não instale luz solta ou sem vedação: risco de água/vibração e curto."
+    ],
+    "tools": ["chave de fenda", "multímetro", "pano limpo"],
+    "warnings": [
+      "Confirmar presença/fixação na unidade antes de comprar; não improvisar furação na tampa.",
+      "Desligue a ignição ao remover a lente/módulo."
+    ],
+    "difficulty": 1,
+    "sources": [
+      "catalogo-pecas-gol-saveiro-2008",
+      "manual-proprietario-gol-g2",
+      "manual-reparacion-gol-g2",
+      "manual-haynes-golf-jetta-mk2"
+    ],
+    "review": {
+      "status": "reviewed",
+      "notes": "Conferido contra catálogo/manuais em 19/12/2026; opcional, presença/tipo a confirmar na unidade."
+    },
+    "confidence": "low",
+    "tags": ["iluminação", "freio", "opcional", "condicional"],
+    "beginner": {
+      "description": "É uma luz de freio extra, mais alta, que acende junto com as lanternas traseiras para quem vem atrás perceber mais rápido que você está freando.",
+      "analogy": "Como um segundo alerta no alto de uma porta: fica mais visível no meio do trânsito."
+    },
+    "technicalFacts": [
+      {
+        "id": "fact.lighting.third-brake-light.presence",
+        "label": "Presença na unidade",
+        "value": "Opcional: confirmar lente/módulo, fixação e conector na unidade 1995",
+        "sources": ["manual-proprietario-gol-g2", "catalogo-pecas-gol-saveiro-2008"],
+        "confidence": "low",
+        "status": "to-confirm"
+      },
+      {
+        "id": "fact.lighting.third-brake-light.type",
+        "label": "Tipo de lâmpada/módulo",
+        "value": "Conferir se a unidade usa lâmpada ou módulo de LEDs e o conector correspondente",
+        "sources": ["manual-proprietario-gol-g2", "manual-reparacion-gol-g2"],
+        "confidence": "low",
+        "status": "to-confirm"
+      },
+      {
+        "id": "fact.lighting.third-brake-light.circuit",
+        "label": "Ligação elétrica",
+        "value": "Aciona junto ao interruptor da luz de freio; conferir ligação/massa no diagrama da unidade",
+        "sources": ["manual-reparacion-gol-g2", "manual-haynes-golf-jetta-mk2"],
+        "confidence": "low",
+        "status": "to-confirm"
+      }
+    ],
+    "media": [
+      {
+        "id": "media.lighting.third-brake-light",
+        "type": "diagram",
+        "url": "/part-illustrations/lighting.third-brake-light.svg",
+        "alt": "Ilustração esquemática de Luz adicional de freio (se equipada)",
         "credit": "Ilustração própria Motor Aberto",
         "license": "CC BY-SA 4.0"
       }

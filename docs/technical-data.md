@@ -84,6 +84,17 @@ Fontes usadas (detalhes e links em [references.md](references.md) e em `content/
 | Motor ao câmbio (M12) / motor de partida | 55 Nm / 20 Nm                                                                                                            | AP1800 p. 104                                                          |
 | Radiador                                 | 10 Nm                                                                                                                    | AP1800 p. 104                                                          |
 
+### 3.3 Elétrica, iluminação e instrumentação
+
+| Componente                                              | Torque / observação                                                                                                                                        | Fonte                                                |
+| ------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------- |
+| Motor de partida ao motor                               | **20 Nm** (referência da tabela AP; confirmar parafuso/versão na unidade)                                                                                  | AP1800 p. 104                                        |
+| Correia de acessórios Poly-V                            | Aciona alternador e bomba d'água (e DH, se equipada); canais, comprimento e tensão conforme a correia/manual da unidade — não consolidados nas fontes      | ContiTech p. 19–20; Haynes; Rep. Gol G2              |
+| Bateria e terminais                                     | Sistema nominal **12 V**; capacidade (Ah), dimensões e torque dos terminais conforme etiqueta/manual — conferir na unidade                                 | Manual do proprietário Gol 1995; Rep. Gol G2; Haynes |
+| Lâmpadas (farol, lanternas, setas, ré, placa e interna) | Referências usuais H4 60/55 W, P21/5W, P21W, W5W e C5W em 12 V — confirmar tipo/tensão/potência na lâmpada instalada/manual da unidade                     | Manual do proprietário Gol 1995; Rep. Gol G2         |
+| Boia de combustível                                     | Tanque **51 L** (fichas 1995; 47 L no manual argentino); resistência do sensor e pinagem conforme manual/diagrama da unidade — não consolidadas nas fontes | Fichas 1995; Rep. Gol G2                             |
+| Alinhamento dos faróis e fusíveis                       | Critério de alinhamento, posições e amperagens dos fusíveis conforme manual/diagrama da unidade — confirmar antes de ajustar                               | Manual do proprietário Gol 1995; Rep. Gol G2; Haynes |
+
 ## 4. Sincronismo e correia dentada
 
 Procedimento resumido (ContiTech p. 19–21; Haynes 2C•18–19; Rep. Gol G2 p. 66–67):

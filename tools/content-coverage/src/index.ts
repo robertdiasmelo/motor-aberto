@@ -451,7 +451,7 @@ function renderMainDoc(
     "## 1. Resumo executivo",
     "",
     `- **Base atual:** ${totals.parts} peças em ${bundle.systems.length} sistemas, ${totals.assemblies} montagens, ${totals.occurrences} ocorrências e ${totals.relations} relações mecânicas.`,
-    `- **Didática e mídia:** ${totals.partsWithDescription}/${totals.parts} peças com explicação simples, ${totals.partsWithAnalogy}/${totals.parts} com analogia e ${totals.partsWithSvg}/${totals.parts} com ilustração SVG própria. A prévia 3D detalhada cobre 103/103 peças e não depende mais de modelos procedurais (validado por \`scenePartModels.test.ts\`).`,
+    `- **Didática e mídia:** ${totals.partsWithDescription}/${totals.parts} peças com explicação simples, ${totals.partsWithAnalogy}/${totals.parts} com analogia e ${totals.partsWithSvg}/${totals.parts} com ilustração SVG própria. A prévia 3D detalhada cobre todas as ${totals.parts} peças (25 no motor, 108 em nós de cena e 9 por reuso de nó) e não depende mais de modelos procedurais (validado por \`scenePartModels.test.ts\`).`,
     `- **Prática:** ${totals.procedures} procedimentos (${totals.procedureSteps} etapas, ${totals.torqueSteps} com torque estruturado), ${totals.diagnostics} diagnósticos (${totals.diagnosticChecks} verificações) e ${bundle.guidedPath?.steps.length ?? 0} etapas na trilha guiada. Todos os sistemas têm ao menos 1 procedimento e 1 diagnóstico.`,
     `- **Oficina (dados duros):** ${totals.partsWithOem}/${totals.parts} peças com OEM (${totals.oemReferences} referências ao todo, ~${(totals.oemReferences / (totals.partsWithOem || 1)).toFixed(1).replace(".", ",")} por peça com OEM); ${totals.partsWithMaterial}/${totals.parts} com material; ${totals.partsWithServiceNotes}/${totals.parts} com notas de serviço; ${totals.partsWithTools}/${totals.parts} com ferramentas. **É aqui que está a maior lacuna.**`,
     `- **Lacunas mapeadas:** ${totalGaps} itens — ${totals.n1} de Nível 1 (${totals.n1Fichas} novas fichas + ${totals.n1Kits} kits de fixação/vedação/acabamento) e ${totals.n2} de Nível 2 (internos/oficina). Se todo o Nível 1 for concluído, o catálogo passa de ${bundle.parts.length} para ~${projectedN1Parts} fichas de peça, com mais de uma centena de micro-peças dentro de kits — sem transformar cada parafuso em card.`,
@@ -554,7 +554,7 @@ function renderMainDoc(
         [
           "**3D**",
           "Prévia 3D detalhada própria por peça",
-          "103/103 peças (25 motor + 78 cena)",
+          "Todas as peças (25 motor + 108 cena + 9 reuso)",
           "Completo, mas o orçamento de GLBs está apertado (ver riscos no plano).",
         ],
         [
@@ -820,7 +820,7 @@ function renderPlanDoc(inventory: Inventory, stats: readonly SystemStats[]): str
       "",
       ...batch.exitCriteria.map(
         (criterion) =>
-          `- [${batch.id === "lote-0" || batch.id === "lote-1" || batch.id === "lote-2" || batch.id === "lote-3" || batch.id === "lote-4" ? "x" : " "}] ${criterion}`,
+          `- [${batch.id === "lote-0" || batch.id === "lote-1" || batch.id === "lote-2" || batch.id === "lote-3" || batch.id === "lote-4" || batch.id === "lote-5" ? "x" : " "}] ${criterion}`,
       ),
       "",
     ]),
@@ -845,13 +845,13 @@ function renderPlanDoc(inventory: Inventory, stats: readonly SystemStats[]): str
     "",
     "## 5. Próxima sessão — retomar",
     "",
-    "1. Abrir o Lote 5 — Elétrica, iluminação e instrumentação: carga/partida, correia Poly-V, fusíveis/relés, lâmpadas, interruptores, boia e painel.",
-    "2. Manter os itens Nível 2 (válvulas/internos de bomba, bronzinas, válvula reguladora de arrefecimento, pick-up do distribuidor, regulador de pressão, rolamentos internos do câmbio e balanceamento/geometria de rodas) em conferência na unidade.",
+    "1. Abrir o Lote 6 — HVAC, limpadores e conforto: resistência do ventilador, válvula de água quente, dutos, braços/bicos do limpador, antena, maçanetas, canaletas e retrovisores.",
+    "2. Manter os itens Nível 2 (válvulas/internos de bomba, bronzinas, válvula reguladora de arrefecimento, pick-up do distribuidor, regulador de pressão, rolamentos internos do câmbio, balanceamento/geometria de rodas, refletor/regulagem de faróis e mecanismo/odômetro do painel) em conferência na unidade.",
     "3. Ao final de cada bloco: `pnpm content:coverage --write`, rodar os gates, commitar com Conventional Commits e publicar.",
     "",
     "## 6. Riscos e decisões em aberto",
     "",
-    "- **Orçamento de GLBs:** o total está em 4,46 MB para um teto de 5,00 MB (7 arquivos). Os próximos lotes exigem política explícita: reaproveitar nós/geometrias, comprimir mais, separar GLBs por sistema ou elevar o teto com justificativa e medição — não esconder o estouro.",
+    "- **Orçamento de GLBs:** o total está em 4,59 MB para um teto de 5,00 MB (7 arquivos). O Lote 5 reaproveitou nós existentes sem adicionar GLB; os próximos lotes seguem a mesma política (reaproveitar geometria, comprimir mais, separar por sistema ou elevar o teto com justificativa e medição — não esconder o estouro).",
     "- **Direitos autorais:** catálogos são fonte de fatos (OEM, nome, grupo, aplicação). Não copiar desenhos, pranchas ou tabelas inteiras; textos/3D/ilustrações do app são próprios. Manter citações e nenhum PDF no Git.",
     "- **Explosão de entidades:** segurar Nível 3 fora da navegação, micro-peças em kits e Nível 2 no modo Oficina. Se uma peça nova não tem uso didático claro, ela é Nível 3.",
     "- **Variantes/ano:** 1995 é 505 base, mas o catálogo tem mudanças por data e opcionais. Registrar aplicação por linha; não corrigir ficha existente sem evidência (ex.: divergência de embreagem 190 mm no texto atual × 210 mm no grupo 141-10 da 505 no catálogo 2008).",

@@ -452,6 +452,22 @@
         ],
         "tools": ["multímetro", "chave de vela"],
         "warning": "Alta tensão e combustível: faça faísca em local seguro."
+      },
+      {
+        "id": "diag.ignition.no-start.check-7",
+        "order": 7,
+        "title": "Partida: solenoide e motor de partida",
+        "test": "Ao girar a chave, observe se há um clique seco (solenoide) sem o motor girar ou se o motor de partida gira normalmente; confira cabos/terra e tensão da bateria sob carga.",
+        "expected": "Motor de partida gira forte e regular, sem clique seco; solenoide empurra o pinhão e o motor gira.",
+        "ifFailed": "Se houver apenas clique, verifique bateria, cabos, terminais e terra antes de condenar o solenoide; se nada acontecer, verifique fusível/relé, chave de ignição e conexões do motor de partida.",
+        "partIds": [
+          "part.electrical.starter-motor",
+          "part.electrical.starter-solenoid",
+          "part.electrical.battery",
+          "part.electrical.ground-cables"
+        ],
+        "tools": ["multímetro", "chave 10 mm"],
+        "warning": "Conexões de partida conduzem alta corrente; desconecte o polo negativo da bateria antes de remover componentes."
       }
     ],
     "conclusion": "Se bateria, fusíveis, faísca, combustível e sincronismo estiverem corretos e o motor não pegar, encaminhe para diagnóstico da central EEC-IV e compressão em oficina.",
@@ -491,10 +507,14 @@
         "id": "diag.ignition.no-charge.check-2",
         "order": 2,
         "title": "Correia de acessórios Poly-V",
-        "test": "Inspecione a correia que aciona o alternador e a bomba d'água (Poly-V), verificando rachaduras e tensão.",
-        "expected": "Correia íntegra, sem brilho de patinação e com tensão correta.",
-        "ifFailed": "Troque a correia ou o tensor; verifique os rolamentos das polias.",
-        "partIds": ["part.ignition.alternator", "part.engine.water-pump"],
+        "test": "Inspecione a correia de acessórios Poly-V que aciona o alternador e a bomba d'água, verificando rachaduras, brilho de patinação e tensão conforme manual da unidade.",
+        "expected": "Correia Poly-V íntegra, alinhada e com tensão correta, sem patinação.",
+        "ifFailed": "Troque a correia Poly-V (e verifique tensor/polias se houver ruído); confira também os rolamentos das polias.",
+        "partIds": [
+          "part.electrical.poly-v-belt",
+          "part.ignition.alternator",
+          "part.engine.water-pump"
+        ],
         "tools": ["chave 13 mm"],
         "warning": "Desligue o motor antes de tocar na correia e mantenha dedos longe das polias."
       },
@@ -502,9 +522,9 @@
         "id": "diag.ignition.no-charge.check-3",
         "order": 3,
         "title": "Alternador e tensão de carga",
-        "test": "Meça a tensão nos terminais da bateria com o motor em marcha lenta e compare com a especificação do manual da unidade.",
+        "test": "Meça a tensão nos terminais da bateria com o motor em marcha lenta e compare com a especificação do manual da unidade; se não houver carga, inspecione escovas/regulador e conexões do alternador.",
         "expected": "Alternador 026 903 015 45 ou 048 903 017 gerando carga estável (valor de tensão não consolidado nas fontes).",
-        "ifFailed": "Verifique escovas/retificador ou substitua o alternador.",
+        "ifFailed": "Verifique escovas/regulador e conexões; encaminhe o alternador para reparo/substituição se necessário.",
         "partIds": ["part.ignition.alternator"],
         "tools": ["multímetro"],
         "warning": "Não desconecte o polo da bateria com o motor ligado."
@@ -518,6 +538,16 @@
         "ifFailed": "Isole o circuito com consumo em oficina especializada.",
         "partIds": [],
         "tools": ["multímetro com escala de corrente"]
+      },
+      {
+        "id": "diag.ignition.no-charge.check-5",
+        "order": 5,
+        "title": "Fusível/circuito de carga e regulador",
+        "test": "Verifique o fusível do circuito de carga e o estado dos conectores do alternador; se a tensão não subir com a correia ok, avalie escovas/regulador e rolamentos em oficina.",
+        "expected": "Fusível íntegro, conectores limpos/firmes e regulador/escovas em condição.",
+        "ifFailed": "Substitua o fusível por outro de mesma amperagem ou encaminhe o alternador para teste/reparo de escovas, regulador e rolamentos.",
+        "partIds": ["part.electrical.fuse-box", "part.ignition.alternator"],
+        "tools": ["multímetro"]
       }
     ],
     "conclusion": "Se terminais, correia e alternador estiverem corretos e a luz permanecer acesa, verifique a fiação de carga e a bateria com teste de capacidade em oficina.",
@@ -546,9 +576,9 @@
         "id": "diag.lighting.dark.check-1",
         "order": 1,
         "title": "Lâmpada e soquete",
-        "test": "Verifique a lâmpada e o soquete do farol/lanterna afetado.",
+        "test": "Verifique a lâmpada do farol/lanterna afetado comparando tipo/tensão/potência com a tabela do manual/peça instalada e inspecione o soquete.",
         "expected": "Lâmpada íntegra (sem filamento rompido/escurecido) e soquete sem oxidação.",
-        "ifFailed": "Substitua a lâmpada por outra de mesmo tipo/tensão e limpe o soquete.",
+        "ifFailed": "Substitua a lâmpada por outra equivalente (mesmo tipo/tensão/potência) e limpe/substitua o soquete se oxidado.",
         "partIds": ["part.lighting.headlights", "part.lighting.taillights"],
         "tools": ["pano limpo", "chave de fenda"]
       },
@@ -586,6 +616,22 @@
         "partIds": ["part.lighting.brake-light-switch", "part.lighting.taillights"],
         "tools": ["multímetro"],
         "warning": "Desligue a chave antes de mexer no interruptor."
+      },
+      {
+        "id": "diag.lighting.dark.check-5",
+        "order": 5,
+        "title": "Tabela de lâmpadas, soquete e chave de seta",
+        "test": "Compare a lâmpada instalada com a referência do manual/tabela (tipo/tensão/potência) e teste o interruptor combinado se as setas ou o farol não responderem ao comando.",
+        "expected": "Lâmpada correta, soquete/vedação íntegros e chave de seta acionando setas/farol/lampejo.",
+        "ifFailed": "Substitua por lâmpada equivalente; limpe/troque o soquete ou encaminhe a chave de seta para reparo/substituição.",
+        "partIds": [
+          "part.lighting.headlights",
+          "part.lighting.taillights",
+          "part.lighting.license-plate-light",
+          "part.lighting.side-markers",
+          "part.lighting.combination-switch"
+        ],
+        "tools": ["pano limpo", "chave de fenda", "multímetro"]
       }
     ],
     "conclusion": "Se lâmpadas, fusíveis, conectores e interruptor estiverem corretos e o circuito continuar sem tensão, encaminhe a fiação elétrica para oficina.",
@@ -626,7 +672,7 @@
         "title": "Luzes de aviso no teste",
         "test": "Ligue a chave sem dar partida e observe luzes de bateria/óleo.",
         "expected": "Luzes acendem no teste e apagam com o motor funcionando.",
-        "ifFailed": "Se não acenderem, verifique lâmpadas do painel e conexões; não ignore luz acesa com motor ligado.",
+        "ifFailed": "Se as luzes não acenderem, verifique lâmpadas/soquetes e circuito flexível do painel; não ignore luz acesa com o motor ligado.",
         "partIds": ["part.instrumentation.cluster"],
         "tools": []
       },
@@ -650,6 +696,21 @@
         "partIds": ["part.instrumentation.ignition-switch", "part.electrical.battery"],
         "tools": ["multímetro"],
         "warning": "Desconecte a bateria antes de remover o comutador."
+      },
+      {
+        "id": "diag.instrumentation.panel.check-5",
+        "order": 5,
+        "title": "Circuito flexível, boia e sensores",
+        "test": "Se iluminação/avisos falham junto com combustível/temperatura, inspecione circuito flexível e conectores do painel, fusível e ligação da boia/sensores conforme diagrama.",
+        "expected": "Conectores firmes, circuito flexível sem trincas/oxidação e leituras coerentes de combustível/temperatura.",
+        "ifFailed": "Repare conexões/circuito flexível ou troque lâmpadas/soquete; teste boia e sensores conforme os diagnósticos específicos.",
+        "partIds": [
+          "part.instrumentation.cluster",
+          "part.instrumentation.fuel-sender",
+          "part.cooling.coolant-temp-sensor",
+          "part.electrical.fuse-box"
+        ],
+        "tools": ["multímetro", "chave de fenda"]
       }
     ],
     "conclusion": "Sem fusíveis, terra, cabo e chave em ordem, encaminhe o painel/fiação para oficina especializada.",
@@ -2049,6 +2110,154 @@
     "review": {
       "status": "reviewed",
       "notes": "Árvore conferida contra catálogo/manuais em 19/12/2026; conferência física na unidade pendente."
+    }
+  },
+  {
+    "id": "diag.lighting.interior-side",
+    "vehicleId": "gol-1995-cli-16",
+    "systemId": "lighting",
+    "title": "Luz interna ou seta lateral não funciona",
+    "slug": "luz-interna-ou-seta-lateral-nao-funciona",
+    "symptom": "A luz do teto não acende/não apaga ou uma seta lateral não pisca.",
+    "summary": "Separe lâmpada/soquete, fusível, interruptor de porta ou chave de seta antes de trocar o conjunto.",
+    "urgency": "low",
+    "order": 28,
+    "checks": [
+      {
+        "id": "diag.lighting.interior-side.check-1",
+        "order": 1,
+        "title": "Lâmpada e soquete",
+        "test": "Verifique a lâmpada e o soquete/lente do conjunto afetado (luz interna ou seta lateral), observando filamento rompido, oxidação ou lente solta.",
+        "expected": "Lâmpada íntegra, soquete sem oxidação e lente/vedação encaixada.",
+        "ifFailed": "Substitua a lâmpada por outra de mesmo tipo/tensão e limpe ou troque o soquete.",
+        "partIds": ["part.lighting.interior-light", "part.lighting.side-markers"],
+        "tools": ["pano limpo", "chave de fenda"]
+      },
+      {
+        "id": "diag.lighting.interior-side.check-2",
+        "order": 2,
+        "title": "Fusível do circuito",
+        "test": "Confira na caixa de fusíveis o fusível correspondente ao circuito de iluminação interna/setas.",
+        "expected": "Fusível íntegro e de amperagem correta conforme diagrama da unidade.",
+        "ifFailed": "Troque por fusível de mesma amperagem; se queimar de novo, procure curto no circuito.",
+        "partIds": ["part.electrical.fuse-box"],
+        "tools": ["multímetro"]
+      },
+      {
+        "id": "diag.lighting.interior-side.check-3",
+        "order": 3,
+        "title": "Interruptor de porta ou chave de seta",
+        "test": "Para a luz interna, teste os interruptores de porta e o comando manual do teto; para a seta lateral, acione o interruptor combinado e compare com as setas dianteira/traseira.",
+        "expected": "Interruptores de porta acionam/liberam a luz e a chave de seta comanda as setas dos dois lados.",
+        "ifFailed": "Limpe/regule o interruptor de porta ou encaminhe a chave de seta/conector para reparo.",
+        "partIds": [
+          "part.lighting.interior-light",
+          "part.lighting.combination-switch",
+          "part.lighting.brake-light-switch"
+        ],
+        "tools": ["multímetro", "chave de fenda"],
+        "warning": "Desligue a chave ao inspecionar conectores; não force alavancas/plásticos antigos."
+      },
+      {
+        "id": "diag.lighting.interior-side.check-4",
+        "order": 4,
+        "title": "Massa e conector",
+        "test": "Verifique massa, conector e continuidade do chicote até o conjunto afetado.",
+        "expected": "Conector firme, massa com continuidade e sem oxidação.",
+        "ifFailed": "Limpe/repare conector e ponto de massa.",
+        "partIds": [
+          "part.lighting.interior-light",
+          "part.lighting.side-markers",
+          "part.electrical.ground-cables"
+        ],
+        "tools": ["multímetro"]
+      }
+    ],
+    "conclusion": "Se lâmpada, fusível, massa, interruptores de porta e chave de seta estiverem corretos e a luz/seta lateral continuar inoperante, encaminhe a fiação/chicote para oficina.",
+    "sources": [
+      "manual-proprietario-gol-1995",
+      "manual-reparacion-gol-g2",
+      "manual-haynes-golf-jetta-mk2"
+    ],
+    "review": {
+      "status": "reviewed",
+      "notes": "Árvore conferida contra manuais em 19/12/2026; conferência física pendente."
+    }
+  },
+  {
+    "id": "diag.instrumentation.fuel-gauge",
+    "vehicleId": "gol-1995-cli-16",
+    "systemId": "instrumentation",
+    "title": "Marcador de combustível errado",
+    "slug": "marcador-de-combustivel-errado",
+    "symptom": "Ponteiro fica em cheio/vazio, oscila ou indica nível errado mesmo com o tanque abastecido.",
+    "summary": "Comece por fusível, massa e conector da boia antes de trocar o sensor no tanque.",
+    "urgency": "low",
+    "order": 29,
+    "checks": [
+      {
+        "id": "diag.instrumentation.fuel-gauge.check-1",
+        "order": 1,
+        "title": "Indicação no teste da chave",
+        "test": "Ligue a chave sem dar partida e observe se o ponteiro se move; se ficar totalmente parado, suspeite de circuito/fusível/massa ou painel.",
+        "expected": "Ponteiro reage ao ligar a chave conforme o nível do tanque (referência do manual da unidade).",
+        "ifFailed": "Verifique fusível, massa e conectores do painel/boia antes de trocar o sensor.",
+        "partIds": ["part.instrumentation.cluster", "part.instrumentation.fuel-sender"],
+        "tools": ["multímetro"]
+      },
+      {
+        "id": "diag.instrumentation.fuel-gauge.check-2",
+        "order": 2,
+        "title": "Fusível, massa e conectores do painel",
+        "test": "Confira fusível do circuito de instrumentos, ponto de massa do painel e conectores das lâmpadas/avisos; teste continuidade.",
+        "expected": "Fusível íntegro, massa firme e conectores sem oxidação.",
+        "ifFailed": "Troque fusível/corrija massa e limpe conectores.",
+        "partIds": ["part.electrical.fuse-box", "part.instrumentation.cluster"],
+        "tools": ["multímetro", "chave de fenda"]
+      },
+      {
+        "id": "diag.instrumentation.fuel-gauge.check-3",
+        "order": 3,
+        "title": "Conector e resistência da boia no tanque",
+        "test": "Desconecte o conector da boia no tanque com cuidado e meça a resistência entre os terminais conforme o manual da unidade (valores a confirmar no manual), comparando com o indicador no painel.",
+        "expected": "Resistência dentro da faixa do manual para o nível atual e fiação sem interrupção.",
+        "ifFailed": "Repare conector/fiação; se a resistência não variar ou estiver fora da faixa, troque a boia/sensor com vedação nova.",
+        "partIds": ["part.instrumentation.fuel-sender"],
+        "tools": ["multímetro", "chave de soquete"],
+        "warning": "Combustível é inflamável: não faça faíscas e trabalhe em local ventilado."
+      },
+      {
+        "id": "diag.instrumentation.fuel-gauge.check-4",
+        "order": 4,
+        "title": "Movimento da bóia/haste",
+        "test": "Se houver acesso/indicação do manual, verifique se a bóia/haste se move livremente e se o cursor no resistor não trava; bóia afundada ou presa dá leitura errada.",
+        "expected": "Bóia e haste livres, com movimento suave e resistência variando de forma progressiva.",
+        "ifFailed": "Substitua o sensor/boia e a vedação da flange; não improvise reparo dentro do tanque.",
+        "partIds": ["part.instrumentation.fuel-sender", "part.fuel-exhaust.tank"],
+        "tools": ["chave de soquete", "pano limpo"],
+        "warning": "Não abra o tanque com combustível quente ou perto de faíscas."
+      },
+      {
+        "id": "diag.instrumentation.fuel-gauge.check-5",
+        "order": 5,
+        "title": "Painel/marcador e circuito flexível",
+        "test": "Se a boia responde corretamente no conector mas o ponteiro continua errado, inspecione circuito flexível, conectores e o conjunto do painel.",
+        "expected": "Ponteiro acompanha a variação de resistência da boia e o circuito flexível está íntegro.",
+        "ifFailed": "Repare conexões/circuito flexível ou encaminhe o painel/marcador para reparo.",
+        "partIds": ["part.instrumentation.cluster"],
+        "tools": ["multímetro", "chave de fenda"]
+      }
+    ],
+    "conclusion": "Se fusível, massa, fiação e boia estiverem dentro do manual e o ponteiro continuar errado, encaminhe o painel/marcador para oficina especializada.",
+    "sources": [
+      "catalogo-pecas-gol-saveiro-2008",
+      "manual-proprietario-gol-1995",
+      "manual-reparacion-gol-g2",
+      "manual-haynes-golf-jetta-mk2"
+    ],
+    "review": {
+      "status": "reviewed",
+      "notes": "Árvore conferida contra manuais em 19/12/2026; valores/resistência e conferência física pendentes."
     }
   }
 ]

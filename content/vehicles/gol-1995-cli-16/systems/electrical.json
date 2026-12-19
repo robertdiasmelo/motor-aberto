@@ -36,6 +36,14 @@
       "description": "Fusíveis, relés e cabos de terra.",
       "order": 3,
       "parentId": "asm.electrical.system"
+    },
+    {
+      "id": "asm.electrical.horn",
+      "parentId": "asm.electrical.system",
+      "name": "Buzina",
+      "slug": "buzina",
+      "description": "Aviso sonoro acionado pelo volante.",
+      "order": 4
     }
   ],
   "occurrences": [
@@ -67,6 +75,24 @@
       "id": "occ.electrical.ground-cables",
       "assemblyId": "asm.electrical.protection",
       "partId": "part.electrical.ground-cables",
+      "quantity": 1
+    },
+    {
+      "id": "occ.electrical.poly-v-belt",
+      "assemblyId": "asm.electrical.charging",
+      "partId": "part.electrical.poly-v-belt",
+      "quantity": 1
+    },
+    {
+      "id": "occ.electrical.starter-solenoid",
+      "assemblyId": "asm.electrical.starting",
+      "partId": "part.electrical.starter-solenoid",
+      "quantity": 1
+    },
+    {
+      "id": "occ.electrical.horn",
+      "assemblyId": "asm.electrical.horn",
+      "partId": "part.electrical.horn",
       "quantity": 1
     }
   ],
@@ -105,6 +131,27 @@
       "from": "occ.electrical.fuse-box",
       "to": ["occ.electrical.battery", "occ.electrical.alternator"],
       "description": "A caixa de fusíveis distribui e protege os circuitos alimentados pela bateria/alternador."
+    },
+    {
+      "id": "rel.electrical.poly-v-belt.drive",
+      "type": "connectsMechanical",
+      "from": "occ.electrical.poly-v-belt",
+      "to": ["occ.electrical.alternator", "occ.engine.water-pump"],
+      "description": "A correia Poly-V transmite o giro do virabrequim ao alternador e à bomba d'água (e à bomba da direção hidráulica, se equipada)."
+    },
+    {
+      "id": "rel.electrical.starter-solenoid.starter",
+      "type": "connectsElectrical",
+      "from": "occ.electrical.starter-solenoid",
+      "to": ["occ.electrical.starter-motor", "occ.electrical.battery"],
+      "description": "O solenoide recebe o sinal da chave, aproxima o pinhão e fecha o contato de corrente da bateria para o motor de partida."
+    },
+    {
+      "id": "rel.electrical.horn.fuse-box",
+      "type": "connectsElectrical",
+      "from": "occ.electrical.horn",
+      "to": ["occ.electrical.fuse-box"],
+      "description": "A buzina é alimentada pelo circuito de acessórios protegido pela caixa de fusíveis e acionada pelo contato no volante."
     }
   ]
 }

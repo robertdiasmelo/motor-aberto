@@ -59,5 +59,271 @@
       "status": "reviewed",
       "notes": "Passos conferidos contra manuais em 18/12/2026; conferência física pendente."
     }
+  },
+  {
+    "id": "proc.instrumentation.cluster-bulb",
+    "vehicleId": "gol-1995-cli-16",
+    "systemId": "instrumentation",
+    "title": "Trocar lâmpada do painel",
+    "slug": "trocar-lampada-do-painel",
+    "difficulty": 2,
+    "estimatedMinutes": 25,
+    "tools": ["chave de fenda", "pano limpo", "lanterna"],
+    "partIds": ["part.instrumentation.cluster", "part.instrumentation.ignition-switch"],
+    "safety": [
+      "Desligue a chave e desconecte o polo negativo da bateria antes de remover painel/soquete.",
+      "Não force conectores plásticos antigos; eles ficam quebradiços com o tempo.",
+      "Evite deixar o painel pendurado apenas pelos fios."
+    ],
+    "steps": [
+      {
+        "id": "proc.instrumentation.cluster-bulb.step-1",
+        "order": 1,
+        "title": "Desconecte a bateria e acesse o painel",
+        "instruction": "Desligue a chave, remova a chave do contato, desconecte o terminal negativo e posicione o volante/coluna conforme o manual para acessar o painel.",
+        "partIds": ["part.instrumentation.cluster", "part.instrumentation.ignition-switch"],
+        "tools": ["chave de fenda"],
+        "warning": "Bateria desconectada evita curto nos conectores do painel."
+      },
+      {
+        "id": "proc.instrumentation.cluster-bulb.step-2",
+        "order": 2,
+        "title": "Remova a moldura/tampa com cuidado",
+        "instruction": "Solte parafusos/travas da moldura e remova a tampa do painel apoioando as peças; não puxe pelos fios nem force clipes ressecados.",
+        "partIds": ["part.instrumentation.cluster"],
+        "tools": ["chave de fenda", "pano limpo"],
+        "verification": "Moldura removida sem quebrar travas ou danificar o acabamento."
+      },
+      {
+        "id": "proc.instrumentation.cluster-bulb.step-3",
+        "order": 3,
+        "title": "Identifique e remova o soquete/lâmpada",
+        "instruction": "Na traseira do painel, localize o soquete da lâmpada queimada (iluminação ou aviso), gire/desencaixe com cuidado e remova a lâmpada.",
+        "partIds": ["part.instrumentation.cluster"],
+        "tools": ["lanterna"],
+        "verification": "Soquete/lâmpada identificados e removidos sem danificar o circuito flexível."
+      },
+      {
+        "id": "proc.instrumentation.cluster-bulb.step-4",
+        "order": 4,
+        "title": "Troque a lâmpada e remonte",
+        "instruction": "Instale lâmpada de mesma referência/tipo no soquete, confira encaixe e oxidação, posicione o painel/moldura e aperte as fixações sem exagerar.",
+        "partIds": ["part.instrumentation.cluster"],
+        "tools": ["chave de fenda", "pano limpo"],
+        "verification": "Lâmpada nova instalada, soquete firme e painel/moldura alinhados."
+      },
+      {
+        "id": "proc.instrumentation.cluster-bulb.step-5",
+        "order": 5,
+        "title": "Reconecte a bateria e teste",
+        "instruction": "Reconecte o terminal negativo, ligue a chave sem dar partida e confira iluminação do painel e luzes de aviso no teste; ajuste relógio/rádio se necessário.",
+        "partIds": ["part.instrumentation.cluster", "part.instrumentation.ignition-switch"],
+        "tools": ["multímetro"],
+        "verification": "Painel iluminado e luzes de aviso acendem corretamente no teste da chave."
+      }
+    ],
+    "sources": [
+      "catalogo-pecas-gol-saveiro-2008",
+      "manual-proprietario-gol-1995",
+      "manual-reparacion-gol-g2",
+      "manual-haynes-golf-jetta-mk2"
+    ],
+    "review": {
+      "status": "reviewed",
+      "notes": "Passos conferidos contra manuais e catálogo em 19/12/2026; valores pendentes de conferência física estão explicitados no texto."
+    }
+  },
+  {
+    "id": "proc.instrumentation.fuel-temp-test",
+    "vehicleId": "gol-1995-cli-16",
+    "systemId": "instrumentation",
+    "title": "Testar boia e sensor de temperatura",
+    "slug": "testar-boia-e-sensor-de-temperatura",
+    "difficulty": 2,
+    "estimatedMinutes": 30,
+    "tools": ["multímetro", "chave de soquete", "pano limpo", "lanterna"],
+    "partIds": [
+      "part.instrumentation.fuel-sender",
+      "part.cooling.coolant-temp-sensor",
+      "part.instrumentation.cluster",
+      "part.electrical.fuse-box"
+    ],
+    "safety": [
+      "Combustível é inflamável: não faça faíscas ao acessar a boia e trabalhe em local ventilado.",
+      "Verifique o sensor de temperatura com o motor frio para evitar queimaduras.",
+      "Use óculos/luvas ao manusear combustível e ferramentas."
+    ],
+    "steps": [
+      {
+        "id": "proc.instrumentation.fuel-temp-test.step-1",
+        "order": 1,
+        "title": "Confira os indicadores no teste da chave",
+        "instruction": "Ligue a chave sem dar partida e observe o marcador de combustível e o indicador de temperatura; se ambos não reagem, confira fusível, massa e conectores do painel antes dos sensores.",
+        "partIds": ["part.instrumentation.cluster", "part.electrical.fuse-box"],
+        "tools": ["multímetro"],
+        "verification": "Ponteiros/indicadores reagem no teste da chave conforme o manual da unidade."
+      },
+      {
+        "id": "proc.instrumentation.fuel-temp-test.step-2",
+        "order": 2,
+        "title": "Teste o sensor de temperatura com o motor frio",
+        "instruction": "Meça continuidade/resistência ou tensão no sensor/conector conforme o diagrama e o manual da unidade (valores a confirmar no manual), com o motor frio; compare com a indicação no painel.",
+        "partIds": ["part.cooling.coolant-temp-sensor", "part.instrumentation.cluster"],
+        "tools": ["multímetro"],
+        "verification": "Leitura elétrica/tensão coerente com o manual e indicador respondendo ao aquecimento."
+      },
+      {
+        "id": "proc.instrumentation.fuel-temp-test.step-3",
+        "order": 3,
+        "title": "Acesse e teste a boia/conector no tanque",
+        "instruction": "Localize o conector da boia no tanque, desconecte com cuidado e meça a resistência entre os terminais conforme o manual da unidade; confira massa/continuidade do fio até o painel.",
+        "partIds": ["part.instrumentation.fuel-sender", "part.instrumentation.cluster"],
+        "tools": ["multímetro", "chave de soquete"],
+        "warning": "Não abra o tanque com o carro quente ou perto de faíscas; limpe a área antes de remover a flange."
+      },
+      {
+        "id": "proc.instrumentation.fuel-temp-test.step-4",
+        "order": 4,
+        "title": "Confira o movimento da boia",
+        "instruction": "Se a resistência não variar de forma suave/simétrica com o movimento da bóia ou se a haste estiver presa, substitua o sensor/boia e a vedação da flange.",
+        "partIds": ["part.instrumentation.fuel-sender"],
+        "tools": ["chave de soquete", "pano limpo"],
+        "verification": "Resistência varia de forma progressiva e bóia/haste livres de travamento."
+      },
+      {
+        "id": "proc.instrumentation.fuel-temp-test.step-5",
+        "order": 5,
+        "title": "Substitua o sensor de temperatura se fora da faixa",
+        "instruction": "Se o sensor de temperatura não responder ou medir fora da faixa do manual, troque o sensor com o motor frio e use anel/vedação nova quando aplicável.",
+        "partIds": ["part.cooling.coolant-temp-sensor"],
+        "tools": ["chave de soquete"],
+        "warning": "Motor frio e alívio de pressão do sistema de arrefecimento antes de remover o sensor."
+      },
+      {
+        "id": "proc.instrumentation.fuel-temp-test.step-6",
+        "order": 6,
+        "title": "Reconecte, teste e registre",
+        "instruction": "Reconecte conectores, ligue o motor em segurança e confira indicadores/possíveis vazamentos; anote as medições e o resultado.",
+        "partIds": [
+          "part.instrumentation.fuel-sender",
+          "part.cooling.coolant-temp-sensor",
+          "part.instrumentation.cluster"
+        ],
+        "tools": ["pano limpo"],
+        "verification": "Indicadores coerentes, sem vazamentos e resultado anotado."
+      }
+    ],
+    "sources": [
+      "catalogo-pecas-gol-saveiro-2008",
+      "manual-proprietario-gol-1995",
+      "manual-reparacion-gol-g2",
+      "manual-haynes-golf-jetta-mk2"
+    ],
+    "review": {
+      "status": "reviewed",
+      "notes": "Passos conferidos contra manuais e catálogo em 19/12/2026; valores pendentes de conferência física estão explicitados no texto."
+    }
+  },
+  {
+    "id": "proc.instrumentation.cluster-remove",
+    "vehicleId": "gol-1995-cli-16",
+    "systemId": "instrumentation",
+    "title": "Remover e reinstalar o painel de instrumentos com segurança",
+    "slug": "remover-e-reinstalar-painel-de-instrumentos",
+    "difficulty": 3,
+    "estimatedMinutes": 45,
+    "tools": ["chave de fenda", "chave de soquete", "pano limpo", "lanterna"],
+    "partIds": [
+      "part.instrumentation.cluster",
+      "part.instrumentation.speedometer-cable",
+      "part.instrumentation.ignition-switch",
+      "part.lighting.combination-switch",
+      "part.electrical.fuse-box"
+    ],
+    "safety": [
+      "Desconecte o polo negativo da bateria antes de remover o painel; não puxe pelos fios.",
+      "Plásticos antigos quebram fácil: libere travas com cuidado e apoie o painel.",
+      "Não deixe o painel pendurado pelos cabos/conectores."
+    ],
+    "steps": [
+      {
+        "id": "proc.instrumentation.cluster-remove.step-1",
+        "order": 1,
+        "title": "Desconecte a bateria e proteja a área",
+        "instruction": "Desligue a chave, desconecte o polo negativo da bateria, proteja volante/console com pano e ajuste a coluna conforme o manual para facilitar o acesso.",
+        "partIds": ["part.instrumentation.cluster", "part.electrical.fuse-box"],
+        "tools": ["chave de soquete", "pano limpo"],
+        "warning": "Bateria desconectada evita curto nos conectores e acionamento acidental."
+      },
+      {
+        "id": "proc.instrumentation.cluster-remove.step-2",
+        "order": 2,
+        "title": "Remova moldura e fixações do painel",
+        "instruction": "Remova a moldura/tampa de acabamento liberando clipes/parafusos com cuidado e identifique as fixações do painel ao berço/console sem forçar.",
+        "partIds": ["part.instrumentation.cluster", "part.instrumentation.ignition-switch"],
+        "tools": ["chave de fenda", "chave de soquete"],
+        "verification": "Moldura e fixações removidas sem quebrar travas."
+      },
+      {
+        "id": "proc.instrumentation.cluster-remove.step-3",
+        "order": 3,
+        "title": "Desconecte conectores e cabo do velocímetro",
+        "instruction": "Apoie o painel, libere as travas dos conectores e remova o cabo do velocímetro (se mecânico) com cuidado, sem puxar pelos fios nem torcer o cabo.",
+        "partIds": [
+          "part.instrumentation.cluster",
+          "part.instrumentation.speedometer-cable",
+          "part.lighting.combination-switch"
+        ],
+        "tools": ["chave de fenda", "lanterna"],
+        "warning": "Não puxe pelos fios; segure pelo corpo do conector."
+      },
+      {
+        "id": "proc.instrumentation.cluster-remove.step-4",
+        "order": 4,
+        "title": "Inspecione o painel e componentes internos",
+        "instruction": "Com o painel fora, examine circuito flexível, lâmpadas/soquetes, conectores, trilhas e fixações; identifique trincas/oxidação e substitua o necessário.",
+        "partIds": ["part.instrumentation.cluster"],
+        "tools": ["lanterna", "pano limpo"],
+        "verification": "Painel/conectores inspecionados e peças danificadas identificadas."
+      },
+      {
+        "id": "proc.instrumentation.cluster-remove.step-5",
+        "order": 5,
+        "title": "Reinstale painel, conectores e cabo",
+        "instruction": "Encaixe os conectores e o cabo do velocímetro até o fim, fixe o painel e a moldura sem apertar demais e reconecte a bateria por último.",
+        "partIds": [
+          "part.instrumentation.cluster",
+          "part.instrumentation.speedometer-cable",
+          "part.instrumentation.ignition-switch",
+          "part.lighting.combination-switch"
+        ],
+        "tools": ["chave de soquete", "chave de fenda"],
+        "verification": "Conectores/cabo firmes, painel alinhado e fixações completas."
+      },
+      {
+        "id": "proc.instrumentation.cluster-remove.step-6",
+        "order": 6,
+        "title": "Teste todas as funções do painel",
+        "instruction": "Ligue a chave e teste iluminação, luzes de aviso, mostradores, velocímetro e comandos; faça um teste curto seguro e registre se algo não funcionar.",
+        "partIds": [
+          "part.instrumentation.cluster",
+          "part.instrumentation.speedometer-cable",
+          "part.instrumentation.ignition-switch",
+          "part.lighting.combination-switch"
+        ],
+        "tools": ["multímetro"],
+        "verification": "Iluminação, avisos, mostradores e velocímetro funcionam corretamente."
+      }
+    ],
+    "sources": [
+      "catalogo-pecas-gol-saveiro-2008",
+      "manual-proprietario-gol-1995",
+      "manual-reparacion-gol-g2",
+      "manual-haynes-golf-jetta-mk2"
+    ],
+    "review": {
+      "status": "reviewed",
+      "notes": "Passos conferidos contra manuais e catálogo em 19/12/2026; valores pendentes de conferência física estão explicitados no texto."
+    }
   }
 ]

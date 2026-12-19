@@ -25,9 +25,17 @@
       "id": "asm.lighting.control",
       "name": "Comando de luzes",
       "slug": "comando-de-luzes",
-      "description": "Interruptor da luz de freio.",
+      "description": "Chave de seta e interruptor da luz de freio.",
       "order": 2,
       "parentId": "asm.lighting.system"
+    },
+    {
+      "id": "asm.lighting.interior",
+      "parentId": "asm.lighting.system",
+      "name": "Luz interna e interruptores de porta",
+      "slug": "luz-interna-e-interruptores-de-porta",
+      "description": "Luz de teto/leitura e interruptores de porta.",
+      "order": 3
     }
   ],
   "occurrences": [
@@ -53,6 +61,36 @@
       "id": "occ.lighting.brake-light-switch",
       "assemblyId": "asm.lighting.control",
       "partId": "part.lighting.brake-light-switch",
+      "quantity": 1
+    },
+    {
+      "id": "occ.lighting.side-markers",
+      "assemblyId": "asm.lighting.external",
+      "partId": "part.lighting.side-markers",
+      "quantity": 2
+    },
+    {
+      "id": "occ.lighting.interior-light",
+      "assemblyId": "asm.lighting.interior",
+      "partId": "part.lighting.interior-light",
+      "quantity": 1
+    },
+    {
+      "id": "occ.lighting.combination-switch",
+      "assemblyId": "asm.lighting.control",
+      "partId": "part.lighting.combination-switch",
+      "quantity": 1
+    },
+    {
+      "id": "occ.lighting.fog-lights",
+      "assemblyId": "asm.lighting.external",
+      "partId": "part.lighting.fog-lights",
+      "quantity": 2
+    },
+    {
+      "id": "occ.lighting.third-brake-light",
+      "assemblyId": "asm.lighting.external",
+      "partId": "part.lighting.third-brake-light",
       "quantity": 1
     }
   ],
@@ -84,6 +122,41 @@
       "from": "occ.lighting.headlights",
       "to": ["occ.electrical.fuse-box"],
       "description": "Os faróis são alimentados e protegidos pela caixa de fusíveis."
+    },
+    {
+      "id": "rel.lighting.side-markers.combination-switch",
+      "type": "connectsElectrical",
+      "from": "occ.lighting.side-markers",
+      "to": ["occ.lighting.combination-switch"],
+      "description": "As setas laterais são acionadas pelo interruptor combinado junto com as setas dianteiras e traseiras."
+    },
+    {
+      "id": "rel.lighting.combination-switch.fuse-box",
+      "type": "connectsElectrical",
+      "from": "occ.lighting.combination-switch",
+      "to": ["occ.electrical.fuse-box"],
+      "description": "A chave de seta comanda os circuitos de setas/farol alimentados e protegidos pela caixa de fusíveis."
+    },
+    {
+      "id": "rel.lighting.interior-light.door",
+      "type": "connectsElectrical",
+      "from": "occ.lighting.interior-light",
+      "to": ["occ.body.doors-hatch"],
+      "description": "A luz interna é acionada pelos interruptores de porta e pelo comando manual no teto."
+    },
+    {
+      "id": "rel.lighting.fog-lights.fuse-box",
+      "type": "connectsElectrical",
+      "from": "occ.lighting.fog-lights",
+      "to": ["occ.electrical.fuse-box"],
+      "description": "Quando equipados, os faróis de neblina têm comando próprio e alimentação protegida na caixa de fusíveis."
+    },
+    {
+      "id": "rel.lighting.third-brake-light.brake-switch",
+      "type": "connectsElectrical",
+      "from": "occ.lighting.third-brake-light",
+      "to": ["occ.lighting.brake-light-switch", "occ.lighting.taillights"],
+      "description": "A luz adicional de freio acende junto com as lanternas traseiras pelo interruptor do pedal."
     }
   ]
 }

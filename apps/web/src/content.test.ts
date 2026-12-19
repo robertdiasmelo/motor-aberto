@@ -14,9 +14,9 @@ describe("modelo Lego do motor", () => {
     const headBolts = catalog.occurrencesByPartId.get("part.engine.head-bolts") ?? [];
     const headGasketConnections = getPartConnections(catalog, "part.engine.head-gasket");
 
-    expect(catalog.occurrences).toHaveLength(133);
-    expect(catalog.relations).toHaveLength(124);
-    expect(catalog.diagnostics).toHaveLength(27);
+    expect(catalog.occurrences).toHaveLength(142);
+    expect(catalog.relations).toHaveLength(134);
+    expect(catalog.diagnostics).toHaveLength(29);
     expect(catalog.vehicle.dimensions).toMatchObject({
       lengthMm: 3807,
       widthMm: 1647,

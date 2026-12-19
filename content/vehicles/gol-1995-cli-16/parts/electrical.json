@@ -46,6 +46,73 @@
         "credit": "Ilustração própria Motor Aberto",
         "license": "CC BY-SA 4.0"
       }
+    ],
+    "technicalFacts": [
+      {
+        "id": "fact.ignition.alternator.repair",
+        "label": "Kit de reparo",
+        "value": "Escovas/regulador e rolamentos conforme versão Bosch/Lucas — confirmar marca e OEM na unidade",
+        "sources": [
+          "catalogo-pecas-gol-saveiro-2008",
+          "manual-reparacion-gol-g2",
+          "manual-haynes-golf-jetta-mk2"
+        ],
+        "confidence": "low",
+        "status": "to-confirm",
+        "note": "Catálogo 2008 grupos 903-05 (Lucas/Indiel) e 903-10 (Bosch); validar o alternador instalado antes de comprar."
+      },
+      {
+        "id": "fact.ignition.alternator.output",
+        "label": "Tensão e capacidade de carga",
+        "value": "Sistema nominal 12 V; corrente/capacidade por versão (34–90 A Bosch no catálogo) e tensão de carga exata conferir no manual da unidade",
+        "sources": ["catalogo-pecas-gol-saveiro-2008", "manual-reparacion-gol-g2"],
+        "confidence": "low",
+        "status": "to-confirm",
+        "note": "Medir a tensão de carga nos terminais da bateria com o motor em marcha lenta e comparar com o manual."
+      }
+    ],
+    "kits": [
+      {
+        "id": "kit.ignition.alternator.repair",
+        "name": "Escovas, regulador e rolamentos do alternador",
+        "type": "electrical",
+        "description": "Componentes de reparo do alternador (escovas/regulador e rolamentos) para recuperar a carga quando o defeito não é correia/cabos.",
+        "status": "to-confirm",
+        "sources": [
+          "catalogo-pecas-gol-saveiro-2008",
+          "manual-reparacion-gol-g2",
+          "manual-haynes-golf-jetta-mk2"
+        ],
+        "items": [
+          {
+            "id": "item.ignition.alternator.repair.brushes",
+            "name": "Escovas/regulador do alternador",
+            "quantity": 1,
+            "specification": "Conferir versão do alternador (026 903 015 45 ou 048 903 017) antes de comprar",
+            "position": "Traseira do alternador",
+            "status": "to-confirm",
+            "note": "Catálogo 2008 903-05 (Lucas/Indiel) e 903-10 (Bosch); confirmar marca/versão instalada."
+          },
+          {
+            "id": "item.ignition.alternator.repair.bearings",
+            "name": "Rolamentos do alternador",
+            "quantity": 1,
+            "specification": "Conferir medida/versão na desmontagem",
+            "position": "Eixo do rotor",
+            "status": "to-confirm",
+            "note": "Serviço de oficina; confirmar também a polia e a porca de fixação."
+          },
+          {
+            "id": "item.ignition.alternator.repair.pulley-hardware",
+            "name": "Porca/arruela e espaçador da polia",
+            "quantity": 1,
+            "specification": "Conferir medida e estado da polia",
+            "position": "Eixo dianteiro do alternador",
+            "status": "to-confirm",
+            "note": "Verificar desgaste/alinhamento da polia ao desmontar."
+          }
+        ]
+      }
     ]
   },
   {
@@ -89,6 +156,91 @@
         "alt": "Ilustração esquemática de Bateria",
         "credit": "Ilustração própria Motor Aberto",
         "license": "CC BY-SA 4.0"
+      }
+    ],
+    "technicalFacts": [
+      {
+        "id": "fact.electrical.battery.nominal",
+        "label": "Sistema elétrico",
+        "value": "12 V nominal; capacidade (Ah) e dimensões conforme a etiqueta da bateria instalada — não consolidadas nas fontes",
+        "sources": [
+          "manual-proprietario-gol-1995",
+          "manual-reparacion-gol-g2",
+          "manual-haynes-golf-jetta-mk2"
+        ],
+        "confidence": "medium",
+        "status": "to-confirm",
+        "note": "Ler a etiqueta da bateria instalada antes de substituir; conferir também a fixação."
+      },
+      {
+        "id": "fact.electrical.battery.torque",
+        "label": "Torque dos terminais",
+        "value": "Conferir no manual da unidade; apertar sem esmagar o grampo nem a caixa da bateria",
+        "sources": ["manual-reparacion-gol-g2", "manual-haynes-golf-jetta-mk2"],
+        "confidence": "low",
+        "status": "to-confirm"
+      }
+    ],
+    "kits": [
+      {
+        "id": "kit.electrical.battery.terminals",
+        "name": "Terminais, grampos e caixa da bateria",
+        "type": "electrical",
+        "description": "Terminais positivo/negativo, parafusos de aperto, fixação/bandeja e proteção do polo; limpeza e reaperto evitam mau contato e partida fraca.",
+        "status": "to-confirm",
+        "sources": [
+          "catalogo-pecas-gol-saveiro-2008",
+          "manual-reparacion-gol-g2",
+          "manual-haynes-golf-jetta-mk2",
+          "manual-proprietario-gol-1995"
+        ],
+        "items": [
+          {
+            "id": "item.electrical.battery.terminals.positive",
+            "name": "Terminal positivo (grampo)",
+            "quantity": 1,
+            "specification": "Conferir bitola/aperto e estado do grampo",
+            "position": "Polo positivo da bateria",
+            "status": "to-confirm",
+            "note": "OEM não consolidado no catálogo consultado (grupo 915-00 cobre bateria e fixações); conferir diâmetro do polo e estado."
+          },
+          {
+            "id": "item.electrical.battery.terminals.negative",
+            "name": "Terminal negativo (grampo)",
+            "quantity": 1,
+            "specification": "Conferir diâmetro do polo e aperto",
+            "position": "Polo negativo da bateria",
+            "status": "to-confirm",
+            "note": "Pode haver mais de um cabo/terminal no polo negativo; conferir a unidade."
+          },
+          {
+            "id": "item.electrical.battery.terminals.bolt",
+            "name": "Parafuso de aperto do terminal",
+            "quantity": 2,
+            "specification": "Conferir rosca/medida",
+            "position": "Grampos dos polos",
+            "status": "to-confirm",
+            "torque": "Conferir no manual da unidade (não consolidado nas fontes)"
+          },
+          {
+            "id": "item.electrical.battery.terminals.tray",
+            "name": "Bandeja/fixação da bateria e cinto de retenção",
+            "quantity": 1,
+            "specification": "Conferir versão e estado da travessa",
+            "position": "Compartimento do motor",
+            "status": "to-confirm",
+            "note": "Bateria solta vibra e pode causar curto; catálogo 2008 grupo 915-00 cobre bateria e fixações."
+          },
+          {
+            "id": "item.electrical.battery.terminals.protection",
+            "name": "Capa/proteção do polo positivo",
+            "quantity": 1,
+            "specification": "Plástico; conferir presença e encaixe",
+            "position": "Terminal positivo",
+            "status": "to-confirm",
+            "note": "Evita curto acidental com ferramentas; substituir se ausente ou quebrada."
+          }
+        ]
       }
     ]
   },
@@ -134,6 +286,69 @@
         "credit": "Ilustração própria Motor Aberto",
         "license": "CC BY-SA 4.0"
       }
+    ],
+    "technicalFacts": [
+      {
+        "id": "fact.electrical.starter-motor.mount",
+        "label": "Torque de fixação ao motor",
+        "value": "20 Nm (referência da tabela AP 1800 para o motor de partida) — confirmar no manual da unidade",
+        "sources": ["manual-ap1800-vw-ford", "manual-reparacion-gol-g2"],
+        "confidence": "medium",
+        "status": "reviewed",
+        "unit": "Nm",
+        "note": "AP1800 p. 104 cita 20 Nm para motor de partida; conferir parafuso/versão na unidade."
+      },
+      {
+        "id": "fact.electrical.starter-motor.repair",
+        "label": "Componentes de reparo",
+        "value": "Escovas, buchas e alavanca/garfo do pinhão: conferir versão do motor de partida no catálogo 2008 grupo 911-30",
+        "sources": ["catalogo-pecas-gol-saveiro-2008", "manual-reparacion-gol-g2"],
+        "confidence": "low",
+        "status": "to-confirm"
+      }
+    ],
+    "kits": [
+      {
+        "id": "kit.electrical.starter-motor.repair",
+        "name": "Escovas, buchas e alavanca do motor de partida",
+        "type": "electrical",
+        "description": "Kit de reparo do motor de partida: escovas, buchas, alavanca/garfo do pinhão e peças internas; serviço de oficina.",
+        "status": "to-confirm",
+        "sources": [
+          "catalogo-pecas-gol-saveiro-2008",
+          "manual-reparacion-gol-g2",
+          "manual-haynes-golf-jetta-mk2"
+        ],
+        "items": [
+          {
+            "id": "item.electrical.starter-motor.repair.brushes",
+            "name": "Escovas do motor de partida",
+            "quantity": 1,
+            "specification": "Conferir versão do motor (ZBC/ZBA e variantes)",
+            "position": "Porta-escovas do motor de partida",
+            "status": "to-confirm",
+            "note": "Catálogo 2008 grupo 911-30 lista componentes internos por versão/fabricante."
+          },
+          {
+            "id": "item.electrical.starter-motor.repair.bushings",
+            "name": "Buchas do eixo do motor de partida",
+            "quantity": 2,
+            "specification": "Conferir medidas na desmontagem",
+            "position": "Eixo do induzido",
+            "status": "to-confirm",
+            "note": "Medir folga axial/radial antes de recondicionar."
+          },
+          {
+            "id": "item.electrical.starter-motor.repair.lever",
+            "name": "Alavanca/garfo do pinhão (bendix)",
+            "quantity": 1,
+            "specification": "Conferir formato e versão",
+            "position": "Entre solenoide e pinhão",
+            "status": "to-confirm",
+            "note": "Verificar desgaste do pinhão e da cremalheira do volante antes de montar."
+          }
+        ]
+      }
     ]
   },
   {
@@ -178,6 +393,74 @@
         "credit": "Ilustração própria Motor Aberto",
         "license": "CC BY-SA 4.0"
       }
+    ],
+    "technicalFacts": [
+      {
+        "id": "fact.electrical.fuse-box.table",
+        "label": "Diagrama de fusíveis e relés",
+        "value": "Consultar o diagrama/tampa da caixa e o manual da unidade; posições, funções e amperagens não consolidadas nas fontes",
+        "sources": [
+          "manual-proprietario-gol-1995",
+          "manual-reparacion-gol-g2",
+          "catalogo-pecas-gol-saveiro-2008"
+        ],
+        "confidence": "low",
+        "status": "to-confirm",
+        "note": "Nunca substituir fusível por amperagem maior; usar sempre o diagrama da unidade."
+      }
+    ],
+    "kits": [
+      {
+        "id": "kit.electrical.fuse-box.fuses-relays",
+        "name": "Fusíveis e relés por circuito (tabela da caixa)",
+        "type": "fuse",
+        "description": "Tabela de fusíveis e relés da caixa com posição, função e amperagem; conferir o diagrama da unidade antes de trocar e manter reservas.",
+        "status": "to-confirm",
+        "sources": [
+          "catalogo-pecas-gol-saveiro-2008",
+          "manual-proprietario-gol-1995",
+          "manual-reparacion-gol-g2",
+          "manual-haynes-golf-jetta-mk2"
+        ],
+        "items": [
+          {
+            "id": "item.electrical.fuse-box.fuses-relays.fuses",
+            "name": "Fusíveis por circuito (iluminação, ignição/injeção, ventilação, limpador, acessórios)",
+            "quantity": 1,
+            "specification": "Amperagem e posição conforme diagrama/tampa da caixa — conferir na unidade",
+            "position": "Caixa de fusíveis",
+            "status": "to-confirm",
+            "note": "Nunca usar amperagem maior; catálogo 2008 grupo 937-00 cobre central elétrica e relés."
+          },
+          {
+            "id": "item.electrical.fuse-box.fuses-relays.relays",
+            "name": "Relés de serviço",
+            "quantity": 1,
+            "specification": "Conferir função e part number no diagrama da unidade",
+            "position": "Caixa de relés",
+            "status": "to-confirm",
+            "note": "Catálogo 2008 grupo 937-00 lista relés; confirmar quais relés são separados na 505 base."
+          },
+          {
+            "id": "item.electrical.fuse-box.fuses-relays.spares",
+            "name": "Fusíveis de reserva",
+            "quantity": 1,
+            "specification": "Amperagens conforme diagrama; guardar na tampa/porta-fusíveis",
+            "position": "Tampa da caixa de fusíveis",
+            "status": "to-confirm",
+            "note": "Conjunto de reserva para reposição emergencial com a mesma amperagem do circuito."
+          },
+          {
+            "id": "item.electrical.fuse-box.fuses-relays.cover",
+            "name": "Tampa da caixa de fusíveis e fixação",
+            "quantity": 1,
+            "specification": "Conferir presença e trava",
+            "position": "Caixa de fusíveis",
+            "status": "to-confirm",
+            "note": "Protege contra sujeira e mantém o mapa de fusíveis visível."
+          }
+        ]
+      }
     ]
   },
   {
@@ -215,6 +498,298 @@
         "type": "diagram",
         "url": "/part-illustrations/part.electrical.ground-cables.svg",
         "alt": "Ilustração esquemática de Cabos de alimentação e terra",
+        "credit": "Ilustração própria Motor Aberto",
+        "license": "CC BY-SA 4.0"
+      }
+    ],
+    "technicalFacts": [
+      {
+        "id": "fact.electrical.ground-cables.repair",
+        "label": "Reparos elétricos",
+        "value": "Bitolas, cores e terminais conforme o diagrama da unidade — não consolidados nas fontes consultadas",
+        "sources": ["catalogo-pecas-gol-saveiro-2008", "manual-reparacion-gol-g2"],
+        "confidence": "low",
+        "status": "to-confirm",
+        "note": "Catálogo 2008 grupo 979-00 cobre componentes para reparo elétrico; usar terminais/vedação adequados."
+      },
+      {
+        "id": "fact.electrical.ground-cables.ground",
+        "label": "Pontos de massa",
+        "value": "Bateria/bloco/carroceria: conferir limpeza e aperto; torque não consolidado nas fontes",
+        "sources": ["manual-reparacion-gol-g2", "manual-haynes-golf-jetta-mk2"],
+        "confidence": "low",
+        "status": "to-confirm",
+        "note": "Massa corroída causa partida fraca e falhas elétricas intermitentes."
+      }
+    ],
+    "kits": [
+      {
+        "id": "kit.electrical.ground-cables.repair-wires",
+        "name": "Terminais e fios de reparo elétrico",
+        "type": "electrical",
+        "description": "Fios, terminais, conectores, vedantes e emendas para reparos elétricos seguros — sem gambiarra nem emenda solta.",
+        "status": "to-confirm",
+        "sources": [
+          "catalogo-pecas-gol-saveiro-2008",
+          "manual-reparacion-gol-g2",
+          "manual-haynes-golf-jetta-mk2"
+        ],
+        "items": [
+          {
+            "id": "item.electrical.ground-cables.repair-wires.wire",
+            "name": "Fio de reparo (bitolas variadas conforme circuito)",
+            "quantity": 1,
+            "specification": "Conferir bitola e cor pelo diagrama da unidade",
+            "position": "Chicotes e reparos",
+            "status": "to-confirm",
+            "note": "Catálogo 2008 grupo 979-00; não substituir por fio de bitola menor."
+          },
+          {
+            "id": "item.electrical.ground-cables.repair-wires.terminal",
+            "name": "Terminais e conectores de reposição",
+            "quantity": 1,
+            "specification": "Conferir tipo/medida do conector",
+            "position": "Emendas e conectores",
+            "status": "to-confirm",
+            "note": "Preferir terminal compatível com o conector original e crimpagem adequada."
+          },
+          {
+            "id": "item.electrical.ground-cables.repair-wires.splice-seal",
+            "name": "Vedante/isolamento de emenda (termorretrátil ou fita automotiva)",
+            "quantity": 1,
+            "specification": "Conferir compatibilidade com o local",
+            "position": "Emendas elétricas",
+            "status": "to-confirm",
+            "note": "Evitar fita solta perto de calor/umidade; vedar a emenda e fixar o chicote."
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "part.electrical.poly-v-belt",
+    "systemId": "electrical",
+    "assemblyId": "asm.electrical.charging",
+    "kind": "belt",
+    "name": "Correia de acessórios Poly-V",
+    "slug": "correia-de-acessorios-poly-v",
+    "aliases": ["correia poly-v", "correia do alternador", "correia de acessórios", "poly-v belt"],
+    "function": "Transmite o giro do virabrequim ao alternador e à bomba d'água (e à direção hidráulica, se equipada), mantendo a carga e o arrefecimento funcionando.",
+    "location": "Face dianteira do motor, ligando a polia do virabrequim às polias do alternador e da bomba d'água.",
+    "material": "Borracha com cordame interno e costelas Poly-V",
+    "oemNumbers": [],
+    "serviceNotes": [
+      "É a correia de acessórios Poly-V, diferente da correia dentada do sincronismo (que fica atrás da proteção).",
+      "Catálogo 2008 grupos 903-00/903-10 cobrem alternador, correia e fixação; conferir número de canais/comprimento na unidade.",
+      "Rachaduras, brilho de patinação, pedaços faltando ou folga excessiva indicam troca; tensão exata conforme o manual da unidade."
+    ],
+    "tools": ["chave 13 mm", "chave de fenda", "lanterna"],
+    "warnings": [
+      "Desligue o motor e retire a chave antes de tocar na correia; mantenha os dedos longe das polias e do eletroventilador.",
+      "Não confunda a correia Poly-V com a correia dentada do sincronismo."
+    ],
+    "difficulty": 2,
+    "sources": [
+      "catalogo-pecas-gol-saveiro-2008",
+      "manual-reparacion-gol-g2",
+      "manual-haynes-golf-jetta-mk2",
+      "contitech-manual-correias-2015"
+    ],
+    "review": {
+      "status": "reviewed",
+      "notes": "Conferido contra catálogo 2008 e manuais em 19/12/2026; número de canais/comprimento e tensão a confirmar na unidade."
+    },
+    "confidence": "medium",
+    "tags": ["elétrica", "carga", "alternador", "correia", "poly-v"],
+    "beginner": {
+      "description": "É a correia que leva o giro do motor para o alternador e para a bomba d'água, como uma cinta ligando várias polias.",
+      "analogy": "Como uma correia de bicicleta que liga o pedal às rodas: o motor gira uma polia e a cinta faz as outras girarem juntas."
+    },
+    "technicalFacts": [
+      {
+        "id": "fact.electrical.poly-v-belt.application",
+        "label": "Aplicação",
+        "value": "Aciona alternador e bomba d'água; em versões com direção hidráulica pode acionar também a bomba da DH — conferir a unidade",
+        "sources": [
+          "catalogo-pecas-gol-saveiro-2008",
+          "manual-reparacion-gol-g2",
+          "manual-haynes-golf-jetta-mk2"
+        ],
+        "confidence": "medium",
+        "status": "to-confirm",
+        "note": "A configuração de polias muda conforme ar-condicionado/direção hidráulica; confirmar no motor da unidade."
+      },
+      {
+        "id": "fact.electrical.poly-v-belt.spec",
+        "label": "Número de canais e comprimento",
+        "value": "Conferir na correia instalada/catálogo 2008 (não consolidado nas fontes)",
+        "sources": ["catalogo-pecas-gol-saveiro-2008", "manual-reparacion-gol-g2"],
+        "confidence": "low",
+        "status": "to-confirm",
+        "note": "Usar o código gravado na correia antiga e confirmar aplicação por versão/ano."
+      },
+      {
+        "id": "fact.electrical.poly-v-belt.tension",
+        "label": "Tensão da correia",
+        "value": "Conferir no manual da unidade; valor numérico não consolidado nas fontes",
+        "sources": [
+          "manual-reparacion-gol-g2",
+          "manual-haynes-golf-jetta-mk2",
+          "contitech-manual-correias-2015"
+        ],
+        "confidence": "low",
+        "status": "to-confirm",
+        "note": "Verificar deflexão/torcimento conforme manual e conferir alinhamento das polias após instalar."
+      }
+    ],
+    "media": [
+      {
+        "id": "media.electrical.poly-v-belt",
+        "type": "diagram",
+        "url": "/part-illustrations/electrical.poly-v-belt.svg",
+        "alt": "Ilustração esquemática de Correia de acessórios Poly-V",
+        "credit": "Ilustração própria Motor Aberto",
+        "license": "CC BY-SA 4.0"
+      }
+    ]
+  },
+  {
+    "id": "part.electrical.starter-solenoid",
+    "systemId": "electrical",
+    "assemblyId": "asm.electrical.starting",
+    "kind": "electrical",
+    "name": "Solenoide do motor de partida (automático)",
+    "slug": "solenoide-do-motor-de-partida",
+    "aliases": ["solenoide", "automático do arranque", "relé de partida", "starter solenoid"],
+    "function": "Funciona como um relé forte que empurra o pinhão até a cremalheira do volante e liga o motor elétrico de partida quando você gira a chave.",
+    "location": "Acoplado ao corpo do motor de partida, na lateral do bloco do motor, junto ao volante.",
+    "material": "Carcaça metálica com bobinas, êmbolo e contatos de cobre",
+    "oemNumbers": [],
+    "serviceNotes": [
+      "Um clique seco sem o motor girar pode ser bateria fraca, cabo/terminal com mau contato ou solenoide com defeito: verifique a parte elétrica antes de trocar.",
+      "Catálogo 2008 grupo 911-30 cobre motor de partida e componentes internos; confirmar o OEM/versão do solenoide na unidade.",
+      "Desconecte o polo negativo da bateria antes de remover o solenoide ou o motor de partida."
+    ],
+    "tools": ["chave de soquete", "multímetro", "macaco e cavalete"],
+    "warnings": [
+      "Desconecte o polo negativo da bateria antes de trabalhar na partida.",
+      "Motor de partida e cabos ficam quentes após o uso; aguarde esfriar."
+    ],
+    "difficulty": 3,
+    "sources": [
+      "catalogo-pecas-gol-saveiro-2008",
+      "manual-reparacion-gol-g2",
+      "manual-haynes-golf-jetta-mk2"
+    ],
+    "review": {
+      "status": "reviewed",
+      "notes": "Conferido contra catálogo 2008 e manuais em 19/12/2026; OEM/versão a confirmar na unidade."
+    },
+    "confidence": "medium",
+    "tags": ["elétrica", "partida", "motor de partida", "solenoide"],
+    "beginner": {
+      "description": "É o interruptor elétrico reforçado preso ao motor de partida: faz o pinhão encostar no volante e liga o motor elétrico para girar o motor.",
+      "analogy": "Como a alavanca de partida de um gerador: ao acionar, empurra a engrenagem e liga o motor ao mesmo tempo."
+    },
+    "technicalFacts": [
+      {
+        "id": "fact.electrical.starter-solenoid.function",
+        "label": "Função",
+        "value": "Relé de partida: desloca o pinhão até a cremalheira do volante e fecha o contato de alta corrente do motor de partida",
+        "sources": ["manual-reparacion-gol-g2", "manual-haynes-golf-jetta-mk2"],
+        "confidence": "medium",
+        "status": "reviewed",
+        "note": "Confirmar ligação específica do conjunto instalado no diagrama da unidade."
+      },
+      {
+        "id": "fact.electrical.starter-solenoid.torque",
+        "label": "Torque de fixação e bornes",
+        "value": "Conferir no manual da unidade (não consolidado nas fontes)",
+        "sources": ["manual-reparacion-gol-g2", "manual-haynes-golf-jetta-mk2"],
+        "confidence": "low",
+        "status": "to-confirm",
+        "note": "A tab. AP 1800 cita 20 Nm para o motor de partida ao motor; confirmar o valor para os parafusos do solenoide."
+      }
+    ],
+    "media": [
+      {
+        "id": "media.electrical.starter-solenoid",
+        "type": "diagram",
+        "url": "/part-illustrations/electrical.starter-solenoid.svg",
+        "alt": "Ilustração esquemática de Solenoide do motor de partida",
+        "credit": "Ilustração própria Motor Aberto",
+        "license": "CC BY-SA 4.0"
+      }
+    ]
+  },
+  {
+    "id": "part.electrical.horn",
+    "systemId": "electrical",
+    "assemblyId": "asm.electrical.horn",
+    "kind": "electrical",
+    "name": "Buzina",
+    "slug": "buzina",
+    "aliases": ["buzina", "sinal sonoro", "horn"],
+    "function": "Produz o aviso sonoro acionado pelo volante para alertar outros usuários da via.",
+    "location": "Compartimento do motor, fixada à carroceria com conector elétrico e retorno por massa.",
+    "material": "Carcaça metálica, diafragma e conjunto eletromagnético com conector",
+    "oemNumbers": [],
+    "serviceNotes": [
+      "Antes de trocar a buzina, confira fusível, relé/conector, ponto de massa e o contato da buzina no volante.",
+      "Catálogo 2008 grupo 951-00 lista buzina; confirmar OEM/versão e posição na unidade.",
+      "Buzina fraca ou muda pode ser mau contato, massa corroída ou diafragma danificado."
+    ],
+    "tools": ["multímetro", "chave de fenda", "escova de aço", "chave de boca"],
+    "warnings": [
+      "Desligue a ignição e desconecte a bateria ao remover a buzina ou os cabos.",
+      "Não acione a buzina por longos períodos com o motor desligado: consome bateria e pode danificar a bobina."
+    ],
+    "difficulty": 1,
+    "sources": [
+      "catalogo-pecas-gol-saveiro-2008",
+      "manual-reparacion-gol-g2",
+      "manual-haynes-golf-jetta-mk2"
+    ],
+    "review": {
+      "status": "reviewed",
+      "notes": "Conferido contra catálogo 2008 e manuais em 19/12/2026; OEM/versão a confirmar na unidade."
+    },
+    "confidence": "medium",
+    "tags": ["elétrica", "buzina", "sinalização", "acessório"],
+    "beginner": {
+      "description": "É a buzina que faz o som de aviso quando você aperta o volante, para chamar atenção de pedestres e outros motoristas.",
+      "analogy": "Como uma campainha elétrica: uma bobina vibra um diafragma e produz o som."
+    },
+    "technicalFacts": [
+      {
+        "id": "fact.electrical.horn.circuit",
+        "label": "Circuito e proteção",
+        "value": "Alimentação pelo circuito de acessórios com fusível/relé; conferir diagrama e caixa de fusíveis da unidade",
+        "sources": [
+          "manual-reparacion-gol-g2",
+          "manual-proprietario-gol-1995",
+          "catalogo-pecas-gol-saveiro-2008"
+        ],
+        "confidence": "low",
+        "status": "to-confirm",
+        "note": "Catálogo 2008 grupo 951-00 lista a buzina; posição do relé/fusível a confirmar no diagrama da unidade."
+      },
+      {
+        "id": "fact.electrical.horn.voltage",
+        "label": "Tensão nominal",
+        "value": "12 V (sistema elétrico nominal); medir tensão no conector com a ignição ligada",
+        "sources": ["manual-reparacion-gol-g2", "manual-haynes-golf-jetta-mk2"],
+        "confidence": "medium",
+        "status": "reviewed",
+        "note": "Confirmar a tensão medida e o ponto de massa antes de condenar a buzina."
+      }
+    ],
+    "media": [
+      {
+        "id": "media.electrical.horn",
+        "type": "diagram",
+        "url": "/part-illustrations/electrical.horn.svg",
+        "alt": "Ilustração esquemática de Buzina",
         "credit": "Ilustração própria Motor Aberto",
         "license": "CC BY-SA 4.0"
       }

@@ -23,9 +23,9 @@
 | Freios                               | 11         | 10     | 99      | 206                | 26           |
 | Carroceria e chassi                  | 4          | 27     | 187     | 456                | 2            |
 | Lubrificação                         | 8          | 2      | 35      | 82                 | 16           |
-| Elétrica, partida e carga            | 5          | 14     | 224     | 340                | 56           |
-| Iluminação e sinalização             | 4          | 3      | 30      | 37                 | 0            |
-| Painel e instrumentação              | 3          | 2      | 31      | 36                 | 13           |
+| Elétrica, partida e carga            | 8          | 14     | 224     | 340                | 56           |
+| Iluminação e sinalização             | 9          | 3      | 30      | 37                 | 0            |
+| Painel e instrumentação              | 4          | 2      | 31      | 36                 | 13           |
 | Ventilação e aquecimento             | 3          | 12     | 100     | 210                | 0            |
 | Limpadores e lavador                 | 4          | 3      | 17      | 54                 | 0            |
 | Cabine, segurança e acabamento       | 5          | 22     | 344     | 243                | 0            |

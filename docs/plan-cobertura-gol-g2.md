@@ -1,6 +1,6 @@
 # Plano de continuidade — cobertura detalhada do Gol G2
 
-> Plano vivo gerado por `pnpm content:coverage --write` em 2026-12-18. Diagnóstico e inventário completo: [coverage-gol-g2.md](coverage-gol-g2.md).
+> Plano vivo gerado por `pnpm content:coverage --write` em 2026-12-19. Diagnóstico e inventário completo: [coverage-gol-g2.md](coverage-gol-g2.md).
 
 ## 1. Decisão de produto
 
@@ -13,7 +13,7 @@ O laboratório vai atrás do **quebra-cabeça completo do Gol G2**, mas com **di
 - **Opções da unidade** (A/C, direção hidráulica, vidros/travas elétricas, limpador traseiro, alarme) são condicionais: só cadastrar após confirmação na unidade física; nunca presumir.
 - **Verdade:** sem fonte ou conferência física, fica pendente. `reviewed` é o teto sem revisão humana; `verified` só com revisor, data e evidência.
 
-**Horizonte do plano:** 23 novas fichas Nível 1, 32 kits Nível 1 e 20 itens Nível 2 mapeados em 8 lotes. As contagens diminuem conforme o inventário é concluído.
+**Horizonte do plano:** 14 novas fichas Nível 1, 21 kits Nível 1 e 22 itens Nível 2 mapeados em 8 lotes. As contagens diminuem conforme o inventário é concluído.
 
 ## 2. Antes de conteúdo: fundação do detalhe (Fase A)
 
@@ -41,7 +41,7 @@ Cada lote é uma fatia vertical completa (conteúdo + dados + mídia/3D + práti
 | 2    | **Ignição/injeção CFI e alimentação/escape**        | `ignition`, `fuel-exhaust`                  | 0 (0 + 0)          | 3   | Cobrir o coração do CFI/TBI e o escape: itens de falha e desgaste com rastreabilidade de OEM e diagnóstico.                                            |
 | 3    | **Freios e suspensão/direção — segurança**          | `brakes`, `suspension`                      | 0 (0 + 0)          | 4   | Fechar os itens de segurança e desgaste mais cobrados: pinças, mangueiras, freio de mão, pivôs, buchas, coxins, molas e direção.                       |
 | 4    | **Transmissão/embreagem e rodas**                   | `transmission`, `wheels`                    | 0 (0 + 0)          | 2   | Completar embreagem, coifas/retentores do câmbio, fixação da caixa, rolamentos de roda, calotas e estepe.                                              |
-| 5    | **Elétrica, iluminação e instrumentação**           | `electrical`, `lighting`, `instrumentation` | 20 (9 + 11)        | 1   | Detalhar carga/partida, correia Poly-V, fusíveis/relés, lâmpadas, interruptores, boia e painel sem criar um card por lâmpada ou fusível.               |
+| 5    | **Elétrica, iluminação e instrumentação**           | `electrical`, `lighting`, `instrumentation` | 0 (0 + 0)          | 3   | Detalhar carga/partida, correia Poly-V, fusíveis/relés, lâmpadas, interruptores, boia e painel sem criar um card por lâmpada ou fusível.               |
 | 6    | **HVAC, limpadores e conforto**                     | `hvac`, `wipers`, `comfort`                 | 18 (7 + 11)        | 4   | Cobrir resistência do ventilador, válvula do aquecedor, dutos, braços/bicos do limpador, antena, maçanetas, canaletas e retrovisores.                  |
 | 7    | **Carroceria e cabine/acabamento**                  | `body`, `cabin`                             | 17 (7 + 10)        | 2   | Finalizar o mapa visual e de acabamento: capô, grade/frisos, para-lamas, vedações, vidros, para-sóis, forro, tapetes, forros de porta e console.       |
 
@@ -80,9 +80,9 @@ Critérios de saída de cada lote:
 
 ### Lote 5 — Elétrica, iluminação e instrumentação
 
-- [ ] Correia Poly-V, solenoide, terminais, escovas e buzina cobertos.
-- [ ] Tabela de lâmpadas/fusíveis e kits de painel estruturados; boia e sensores ligados ao painel.
-- [ ] Procedimentos de teste de carga/partida e iluminação com valores de referência.
+- [x] Correia Poly-V, solenoide, terminais, escovas e buzina cobertos.
+- [x] Tabela de lâmpadas/fusíveis e kits de painel estruturados; boia e sensores ligados ao painel.
+- [x] Procedimentos de teste de carga/partida e iluminação com valores de referência.
 
 ### Lote 6 — HVAC, limpadores e conforto
 
@@ -117,13 +117,13 @@ Critérios detalhados de DoD por peça/sistema e a arquitetura de apresentação
 
 ## 5. Próxima sessão — retomar
 
-1. Abrir o Lote 5 — Elétrica, iluminação e instrumentação: carga/partida, correia Poly-V, fusíveis/relés, lâmpadas, interruptores, boia e painel.
-2. Manter os itens Nível 2 (válvulas/internos de bomba, bronzinas, válvula reguladora de arrefecimento, pick-up do distribuidor, regulador de pressão, rolamentos internos do câmbio e balanceamento/geometria de rodas) em conferência na unidade.
+1. Abrir o Lote 6 — HVAC, limpadores e conforto: resistência do ventilador, válvula de água quente, dutos, braços/bicos do limpador, antena, maçanetas, canaletas e retrovisores.
+2. Manter os itens Nível 2 (válvulas/internos de bomba, bronzinas, válvula reguladora de arrefecimento, pick-up do distribuidor, regulador de pressão, rolamentos internos do câmbio, balanceamento/geometria de rodas, refletor/regulagem de faróis e mecanismo/odômetro do painel) em conferência na unidade.
 3. Ao final de cada bloco: `pnpm content:coverage --write`, rodar os gates, commitar com Conventional Commits e publicar.
 
 ## 6. Riscos e decisões em aberto
 
-- **Orçamento de GLBs:** o total está em 4,46 MB para um teto de 5,00 MB (7 arquivos). Os próximos lotes exigem política explícita: reaproveitar nós/geometrias, comprimir mais, separar GLBs por sistema ou elevar o teto com justificativa e medição — não esconder o estouro.
+- **Orçamento de GLBs:** o total está em 4,59 MB para um teto de 5,00 MB (7 arquivos). O Lote 5 reaproveitou nós existentes sem adicionar GLB; os próximos lotes seguem a mesma política (reaproveitar geometria, comprimir mais, separar por sistema ou elevar o teto com justificativa e medição — não esconder o estouro).
 - **Direitos autorais:** catálogos são fonte de fatos (OEM, nome, grupo, aplicação). Não copiar desenhos, pranchas ou tabelas inteiras; textos/3D/ilustrações do app são próprios. Manter citações e nenhum PDF no Git.
 - **Explosão de entidades:** segurar Nível 3 fora da navegação, micro-peças em kits e Nível 2 no modo Oficina. Se uma peça nova não tem uso didático claro, ela é Nível 3.
 - **Variantes/ano:** 1995 é 505 base, mas o catálogo tem mudanças por data e opcionais. Registrar aplicação por linha; não corrigir ficha existente sem evidência (ex.: divergência de embreagem 190 mm no texto atual × 210 mm no grupo 141-10 da 505 no catálogo 2008).

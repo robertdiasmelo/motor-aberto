@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "vehicleId": "gol-1995-cli-16",
-  "dataAsOf": "2026-12-18",
+  "dataAsOf": "2026-12-19",
   "levels": {
     "1": "Núcleo de serviço — peças que o dono vê, toca, inspeciona ou troca, além de kits de fixação/vedação essenciais.",
     "2": "Funcionamento interno — subconjuntos que explicam o sistema e apoiam procedimentos/diagnósticos, sem virar card solto para iniciante.",
@@ -420,70 +420,6 @@
       "microFocus": "Tabela de fusíveis/relés, terminais/grampos de bateria, escovas/regulador/rolamentos de alternador, reparos de fio e correia Poly-V.",
       "gaps": [
         {
-          "name": "Correia de acessórios Poly-V",
-          "level": 1,
-          "form": "ficha",
-          "priority": "P0",
-          "groups": ["903-00", "903-10"],
-          "note": "Aciona alternador e bomba d'água (não é a correia dentada); conferir nº de canais/comprimento."
-        },
-        {
-          "name": "Solenoide do motor de partida (automático)",
-          "level": 1,
-          "form": "ficha",
-          "priority": "P0",
-          "groups": ["911-30"],
-          "note": "Relé/solenoide de partida; clique sem girar; OEMs do grupo 911-30."
-        },
-        {
-          "name": "Terminais, grampos e caixa da bateria",
-          "level": 1,
-          "form": "kit",
-          "priority": "P0",
-          "groups": ["915-00"],
-          "note": "Terminais, conectores, fixação e proteção; limpeza e aperto."
-        },
-        {
-          "name": "Fusíveis e relés por circuito (tabela da caixa)",
-          "level": 1,
-          "form": "kit",
-          "priority": "P0",
-          "groups": ["937-00"],
-          "note": "Lista de fusíveis/relés, posição, função e amperagem; amplia a ficha existente sem card por fusível."
-        },
-        {
-          "name": "Escovas, regulador e rolamentos do alternador",
-          "level": 1,
-          "form": "kit",
-          "priority": "P1",
-          "groups": ["903-10", "903-05"],
-          "note": "Componentes de reparo do alternador (026 903 015 45 / 048 903 017)."
-        },
-        {
-          "name": "Escovas, buchas e alavanca do motor de partida",
-          "level": 1,
-          "form": "kit",
-          "priority": "P1",
-          "groups": ["911-30"],
-          "note": "Kit de reparo do motor de arranque; serviço de oficina."
-        },
-        {
-          "name": "Buzina",
-          "level": 1,
-          "form": "ficha",
-          "priority": "P1",
-          "groups": ["951-00"],
-          "note": "Buzina e conector; conferir funcionamento e aterramento."
-        },
-        {
-          "name": "Terminais e fios de reparo elétrico",
-          "level": 1,
-          "form": "kit",
-          "priority": "P1",
-          "groups": ["979-00"],
-          "note": "Fios, terminais, vedantes e emendas; reparos sem gambiarra."
-        },
-        {
           "name": "Chicote principal, conectores e fixação",
           "level": 2,
           "form": "kit",
@@ -493,19 +429,19 @@
         }
       ],
       "dataGaps": [
-        "Diagrama elétrico, lista de fusíveis/relés e bitolas; capacidade do alternador/bateria por versão.",
-        "Torques de terminais e fixações, queda de tensão admissível e procedimentos de teste de carga/partida.",
-        "OEMs de correia Poly-V, solenoide, escovas/regulador, buzina, terminais e chicotes."
+        "Pinagem do chicote principal, conectores e fixação (Nível 2) e bitolas/cores por circuito: conferir no diagrama da unidade.",
+        "Torques de terminais/fixações, capacidade exata do alternador/bateria por versão e tensão de carga de referência: validar no manual/etiqueta da unidade.",
+        "OEMs/aplicação de solenoide, buzina, terminais, fusíveis/relés e correia Poly-V (número de canais/comprimento) por versão/ano: confirmar na unidade."
       ],
       "practice": {
         "procedures": [
           "Testar sistema de carga e partida com multímetro",
-          "Trocar correia Poly-V",
-          "Trocar terminais/limpar bateria com segurança"
+          "Trocar a correia de acessórios Poly-V",
+          "Trocar terminais/limpar a bateria com segurança"
         ],
         "diagnostics": [
           "Ampliar 'Motor não pega' com solenoide/partida",
-          "Ampliar 'Bateria não carrega' com correia, escovas e regulador"
+          "Ampliar 'Bateria não carrega' com correia Poly-V, escovas e regulador"
         ]
       }
     },
@@ -514,75 +450,27 @@
       "microFocus": "Tabela de lâmpadas por função, soquetes, lentes/vedações, interruptor combinado e luz interna.",
       "gaps": [
         {
-          "name": "Tabela de lâmpadas e soquetes por função",
-          "level": 1,
-          "form": "kit",
-          "priority": "P0",
-          "groups": ["941-10", "947-00"],
-          "note": "Faróis, lanternas, setas, ré, placa e luz interna: tipo/tensão/potência com fonte e confirmação na unidade."
-        },
-        {
-          "name": "Sinalizadores/setas laterais",
-          "level": 1,
-          "form": "ficha",
-          "priority": "P1",
-          "groups": ["941-00"],
-          "note": "Luz indicadora de direção lateral; confirmar versão e posição."
-        },
-        {
-          "name": "Luz interna, interruptores de porta e luz de cortesia",
-          "level": 1,
-          "form": "ficha",
-          "priority": "P1",
-          "groups": ["947-00"],
-          "note": "Luz de teto/leitura e interruptores; conferir versão."
-        },
-        {
-          "name": "Interruptor combinado de seta/farol (chave de seta)",
-          "level": 1,
-          "form": "ficha",
-          "priority": "P1",
-          "groups": ["941-00"],
-          "note": "Comando de setas/farol; confirmar part number/grupo exato no catálogo da unidade."
-        },
-        {
-          "name": "Lentes, molduras, soquetes e vedações das lanternas",
-          "level": 1,
-          "form": "kit",
-          "priority": "P1",
-          "groups": ["941-10"],
-          "note": "Lentes, molduras, soquetes e borrachas; complementa a ficha das lanternas."
-        },
-        {
-          "name": "Faróis de neblina (se equipados)",
-          "level": 1,
+          "name": "Refletor, regulagem interna e vedação da lente dos faróis (Nível 2)",
+          "level": 2,
           "form": "ficha",
           "priority": "P2",
-          "groups": ["941-10"],
-          "note": "Opcional; confirmar presença na unidade e interruptor correspondente."
-        },
-        {
-          "name": "Luz adicional de freio (se equipada)",
-          "level": 1,
-          "form": "ficha",
-          "priority": "P2",
-          "groups": ["941-10", "853-30"],
-          "note": "Não presumir terceira luz na 1995; confirmar na unidade."
+          "groups": ["941-00", "941-10"],
+          "note": "Funcionamento interno do conjunto óptico; fica em modo Oficina após o Nível 1 de lâmpadas, interruptores e sinalizadores."
         }
       ],
       "dataGaps": [
-        "Tabela de lâmpadas (tipo/tensão/potência) com fonte e diagrama de fusíveis; alinhamento de faróis.",
-        "OEMs de lentes, soquetes, interruptor combinado e luz interna; confirmar neblina e terceira luz.",
-        "Procedimento de troca de lâmpadas e diagnóstico de falhas por circuito."
+        "Tipos/tensões/potências exatos das lâmpadas e amperagens dos fusíveis por circuito: confirmar na tabela/etiqueta da unidade e no manual.",
+        "Critério numérico de alinhamento dos faróis e separate de faróis de neblina/luz adicional de freio: confirmar presença e manual da unidade.",
+        "OEMs/versões de lentes, soquetes, interruptor combinado, luz interna e sinalizadores laterais: validar na unidade."
       ],
       "practice": {
         "procedures": [
           "Trocar lâmpadas de farol/lanterna/placa sem danificar soquete",
-          "Alinhar faróis (verificar critério)",
+          "Alinhar faróis (critério do manual da unidade)",
           "Testar interruptor combinado e luz de freio"
         ],
         "diagnostics": [
-          "Ampliar 'Farol ou lanterna não acende' com tabela de lâmpadas/fusíveis",
+          "Ampliar 'Farol ou lanterna não acende' com tabela de lâmpadas/fusíveis e chave de seta",
           "Novo: luz interna ou seta lateral não funciona"
         ]
       }
@@ -592,50 +480,18 @@
       "microFocus": "Boia, lâmpadas/soquetes/circuito flexível, interruptores do painel, pinagem dos sensores e engrenagem do velocímetro.",
       "gaps": [
         {
-          "name": "Sensor de nível de combustível (boia)",
-          "level": 1,
+          "name": "Odômetro, engrenagens internas e mecanismo dos mostradores (Nível 2)",
+          "level": 2,
           "form": "ficha",
-          "priority": "P0",
-          "groups": ["919-00", "201-00"],
-          "note": "Boia/indicador de nível e vedação no tanque; conferir resistência e número OEM."
-        },
-        {
-          "name": "Lâmpadas, soquetes e circuito flexível do painel",
-          "level": 1,
-          "form": "kit",
-          "priority": "P0",
-          "groups": ["919-00"],
-          "note": "Iluminação do painel, soquetes e placa flexível; não criar card por lâmpada."
-        },
-        {
-          "name": "Interruptores do painel (pisca-alerta, desembaçador, luz de aviso)",
-          "level": 1,
-          "form": "kit",
-          "priority": "P1",
-          "groups": ["919-00", "947-00"],
-          "note": "Interruptores, soquetes e fixação; conferir presença na unidade."
-        },
-        {
-          "name": "Engrenagem/pinhão e retentor do velocímetro no câmbio",
-          "level": 1,
-          "form": "kit",
-          "priority": "P1",
-          "groups": ["957-00", "311-30"],
-          "note": "Junto ao cabo do velocímetro; conferir dentes e vedação."
-        },
-        {
-          "name": "Sensores de temperatura e pressão de óleo: pinagem e leitura no painel",
-          "level": 1,
-          "form": "kit",
-          "priority": "P1",
-          "groups": ["919-00", "103-50", "115-05"],
-          "note": "As fichas ficam em arrefecimento/lubrificação; aqui entram ligação elétrica, cor do fio e teste no painel."
+          "priority": "P2",
+          "groups": ["919-00", "957-00"],
+          "note": "Mecanismo interno do painel/velocímetro; fica em modo Oficina. Engrenagem/retentor do velocímetro no câmbio já foram cobertos no kit do câmbio (Lote 4)."
         }
       ],
       "dataGaps": [
-        "Pinagem/valores dos sensores (temperatura, óleo, nível, velocidade), código de cores dos fios e tensão de referência.",
-        "OEMs de boia, interruptores, engrenagem do velocímetro e lâmpadas; códigos de falha do painel se existirem.",
-        "Procedimento de remoção do painel e cuidado com conectores plásticos antigos."
+        "Valores de resistência/tensão da boia, sensor de temperatura e pressão de óleo e pinagem/cor dos fios: confirmar no manual/diagrama da unidade.",
+        "Tipos/potências das lâmpadas do painel, OEMs de boia/interruptores e part number do circuito flexível: validar na unidade.",
+        "Procedimento/cuidados de remoção do painel e regulagem do interruptor de freio: confirmar no manual da unidade."
       ],
       "practice": {
         "procedures": [

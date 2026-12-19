@@ -41,6 +41,180 @@
         "credit": "Ilustração própria Motor Aberto",
         "license": "CC BY-SA 4.0"
       }
+    ],
+    "technicalFacts": [
+      {
+        "id": "fact.instrumentation.cluster.bulbs",
+        "label": "Lâmpadas e soquetes do painel",
+        "value": "Tipos e quantidades conforme versão/painel — confirmar no manual e na peça instalada",
+        "sources": ["manual-proprietario-gol-1995", "manual-reparacion-gol-g2"],
+        "confidence": "low",
+        "status": "to-confirm"
+      },
+      {
+        "id": "fact.instrumentation.cluster.connectors",
+        "label": "Cuidados com conectores antigos",
+        "value": "Conectores plásticos antigos podem esfarelar; desconectar com a trava liberada e a bateria desligada",
+        "sources": ["manual-reparacion-gol-g2", "manual-haynes-golf-jetta-mk2"],
+        "confidence": "medium",
+        "status": "reviewed",
+        "note": "Prática de oficina para painel/circuito flexível; não puxar pelos fios."
+      }
+    ],
+    "kits": [
+      {
+        "id": "kit.instrumentation.cluster.bulbs-sockets",
+        "name": "Lâmpadas, soquetes e circuito flexível do painel",
+        "type": "bulb",
+        "description": "Iluminação do painel, lâmpadas de aviso, soquetes e placa/circuito flexível; não criar card por lâmpada.",
+        "status": "to-confirm",
+        "sources": [
+          "catalogo-pecas-gol-saveiro-2008",
+          "manual-proprietario-gol-1995",
+          "manual-reparacion-gol-g2",
+          "manual-haynes-golf-jetta-mk2"
+        ],
+        "items": [
+          {
+            "id": "item.instrumentation.cluster.bulbs-sockets.bulbs",
+            "name": "Lâmpadas do painel (iluminação e avisos)",
+            "quantity": 1,
+            "specification": "Tipos/potências conforme painel da unidade (referências usuais W1.2W/W3W e lâmpadas de aviso dedicadas — confirmar)",
+            "position": "Soquetes atrás do painel",
+            "status": "to-confirm",
+            "note": "Não criar card por lâmpada; conferir quantidade/tipo no manual e na peça instalada."
+          },
+          {
+            "id": "item.instrumentation.cluster.bulbs-sockets.sockets",
+            "name": "Soquetes das lâmpadas do painel",
+            "quantity": 1,
+            "specification": "Conferir quantidade/tipo por função",
+            "position": "Traseira do painel",
+            "status": "to-confirm"
+          },
+          {
+            "id": "item.instrumentation.cluster.bulbs-sockets.flex",
+            "name": "Circuito flexível/placa de conexões do painel",
+            "quantity": 1,
+            "specification": "Conferir versão/estado (trincas/oxidação)",
+            "position": "Traseira do painel de instrumentos",
+            "status": "to-confirm",
+            "note": "Plástico antigo fica quebradiço; manusear com cuidado."
+          },
+          {
+            "id": "item.instrumentation.cluster.bulbs-sockets.fixings",
+            "name": "Parafusos de fixação do painel",
+            "quantity": 1,
+            "specification": "Conferir quantidade/medida na unidade",
+            "position": "Moldura/berço do painel",
+            "status": "to-confirm",
+            "torque": "Conferir no manual da unidade (não consolidado nas fontes)"
+          }
+        ]
+      },
+      {
+        "id": "kit.instrumentation.cluster.switches",
+        "name": "Interruptores do painel (pisca-alerta, desembaçador, luz de aviso)",
+        "type": "electrical",
+        "description": "Interruptores, soquetes e fixação dos comandos do painel; conferir presença/versão na unidade.",
+        "status": "to-confirm",
+        "sources": [
+          "catalogo-pecas-gol-saveiro-2008",
+          "manual-proprietario-gol-1995",
+          "manual-reparacion-gol-g2"
+        ],
+        "items": [
+          {
+            "id": "item.instrumentation.cluster.switches.hazard",
+            "name": "Interruptor do pisca-alerta",
+            "quantity": 1,
+            "specification": "Conferir versão/conector",
+            "position": "Painel/console central",
+            "status": "to-confirm"
+          },
+          {
+            "id": "item.instrumentation.cluster.switches.defog",
+            "name": "Interruptor do desembaçador traseiro (se equipado)",
+            "quantity": 1,
+            "specification": "Conferir presença/versão",
+            "position": "Painel/console central",
+            "status": "to-confirm",
+            "note": "Condicional: confirmar na unidade antes de considerar peça."
+          },
+          {
+            "id": "item.instrumentation.cluster.switches.warning",
+            "name": "Interruptor/chave de luz de aviso (conferir função)",
+            "quantity": 1,
+            "specification": "Conferir função no manual/versão",
+            "position": "Painel",
+            "status": "to-confirm",
+            "note": "Algumas funções são acionadas por chaves de seta/ignição; confirmar arquitetura da unidade."
+          },
+          {
+            "id": "item.instrumentation.cluster.switches.sockets-fixings",
+            "name": "Soquetes/lâmpadas e fixação dos interruptores",
+            "quantity": 1,
+            "specification": "Conferir quantidade",
+            "position": "Traseira dos interruptores",
+            "status": "to-confirm"
+          }
+        ],
+        "applicability": {
+          "status": "to-confirm",
+          "note": "Confirmar presença/versão dos interruptores (pisca-alerta, desembaçador e luz de aviso) na unidade."
+        }
+      },
+      {
+        "id": "kit.instrumentation.cluster.sensors-wiring",
+        "name": "Sensores de temperatura e pressão de óleo: pinagem e leitura no painel",
+        "type": "electrical",
+        "description": "Ligação elétrica, conector/cor de fio e teste de leitura no painel dos sensores de temperatura do líquido e pressão de óleo; as fichas dos sensores ficam em arrefecimento e lubrificação.",
+        "status": "to-confirm",
+        "sources": [
+          "catalogo-pecas-gol-saveiro-2008",
+          "manual-proprietario-gol-1995",
+          "manual-reparacion-gol-g2",
+          "manual-haynes-golf-jetta-mk2"
+        ],
+        "items": [
+          {
+            "id": "item.instrumentation.cluster.sensors-wiring.temp-connector",
+            "name": "Conector/terminal do sensor de temperatura do líquido",
+            "quantity": 1,
+            "specification": "Conferir pinagem, cor do fio e estado do conector",
+            "position": "Sensor de temperatura no motor/alojamento do termostato",
+            "status": "to-confirm",
+            "note": "Sensor em part.cooling.coolant-temp-sensor (027 919 501 1 / 026 906 161 4); conferir ligação no diagrama."
+          },
+          {
+            "id": "item.instrumentation.cluster.sensors-wiring.oil-connector",
+            "name": "Conector/terminal do interruptor de pressão de óleo",
+            "quantity": 1,
+            "specification": "Conferir pinagem, cor do fio e estado do conector",
+            "position": "Interruptor de pressão de óleo no bloco",
+            "status": "to-confirm",
+            "note": "Ficha do interruptor em part.lubrication.oil-pressure-switch; conferir ligação no diagrama."
+          },
+          {
+            "id": "item.instrumentation.cluster.sensors-wiring.panel-ground",
+            "name": "Massa do painel/instrumentos",
+            "quantity": 1,
+            "specification": "Conferir ponto de massa limpo e firme",
+            "position": "Painel/coluna (conferir na unidade)",
+            "status": "to-confirm",
+            "note": "Massa ruim faz ponteiros oscilarem e luzes de aviso apagarem/acesas de forma estranha."
+          },
+          {
+            "id": "item.instrumentation.cluster.sensors-wiring.warning-lamps",
+            "name": "Lâmpadas de aviso de temperatura e óleo",
+            "quantity": 1,
+            "specification": "Conferir tipo/soquete no painel",
+            "position": "Painel de instrumentos",
+            "status": "to-confirm",
+            "note": "Fazem parte do kit do painel; conferir se acendem no teste da chave."
+          }
+        ]
+      }
     ]
   },
   {
@@ -85,6 +259,17 @@
         "credit": "Ilustração própria Motor Aberto",
         "license": "CC BY-SA 4.0"
       }
+    ],
+    "technicalFacts": [
+      {
+        "id": "fact.instrumentation.speedometer-cable.gear-seal",
+        "label": "Engrenagem, pinhão e retentor no câmbio",
+        "value": "Ver kit.transmission.speedometer-gear na ficha da caixa de câmbio; conferir dentes/vedação e OEM na unidade",
+        "sources": ["catalogo-pecas-gol-saveiro-2008", "manual-reparacion-gol-g2"],
+        "confidence": "low",
+        "status": "to-confirm",
+        "note": "A engrenagem e o retentor ficam na saída do câmbio/diferencial; não duplicar a ficha/kit."
+      }
     ]
   },
   {
@@ -125,6 +310,86 @@
         "type": "diagram",
         "url": "/part-illustrations/part.instrumentation.ignition-switch.svg",
         "alt": "Ilustração esquemática de Chave de ignição e miolo",
+        "credit": "Ilustração própria Motor Aberto",
+        "license": "CC BY-SA 4.0"
+      }
+    ]
+  },
+  {
+    "id": "part.instrumentation.fuel-sender",
+    "systemId": "instrumentation",
+    "assemblyId": "asm.instrumentation.sensors",
+    "kind": "sensor",
+    "name": "Sensor de nível de combustível (boia)",
+    "slug": "sensor-de-nivel-de-combustivel-boia",
+    "aliases": ["boia de combustível", "boia", "sensor de nível", "fuel level sender", "float"],
+    "function": "Mede o nível de combustível no tanque por meio de uma boia e resistência variável, enviando o sinal ao marcador no painel.",
+    "location": "Dentro do tanque de combustível, fixada pela tampa/flange com vedação e conector elétrico.",
+    "material": "Flange/tampa metálica ou plástica, haste e boia, resistor/contatos e vedação",
+    "oemNumbers": [],
+    "serviceNotes": [
+      "O catálogo 2008 grupos 919-00/201-00 orientam instrumentos e tanque/boia; OEM e resistência a confirmar na unidade.",
+      "Marcador preso em cheio/vazio, oscilando ou errado pode ser boia, conector, massa do painel ou fiação — teste resistência/continuidade conforme o manual.",
+      "Ao remover a boia do tanque, trabalhe em local ventilado e sem faísca/combustível quente."
+    ],
+    "tools": ["chave de soquete", "multímetro", "pano limpo", "lanterna"],
+    "warnings": [
+      "Combustível é inflamável: não faça faíscas e mantenha extintor por perto; trabalhe em local ventilado.",
+      "Não solte a boia com o tanque pressurizado/combustível quente; limpe a área antes de abrir.",
+      "Lave as mãos após contato com combustível."
+    ],
+    "difficulty": 3,
+    "sources": [
+      "catalogo-pecas-gol-saveiro-2008",
+      "manual-proprietario-gol-1995",
+      "manual-reparacion-gol-g2",
+      "manual-haynes-golf-jetta-mk2"
+    ],
+    "review": {
+      "status": "reviewed",
+      "notes": "Conferido contra catálogo 2008 e manuais em 19/12/2026; resistência/OEM a confirmar na unidade."
+    },
+    "confidence": "low",
+    "tags": ["painel", "combustível", "boia", "sensor", "tanque"],
+    "beginner": {
+      "description": "É um flutuador dentro do tanque que sobe e desce com o combustível; ele muda uma resistência elétrica e faz o ponteiro do painel mostrar o nível.",
+      "analogy": "Como o flutuador de uma caixa d’água que, ligado a um ponteiro, indica quanto líquido ainda resta."
+    },
+    "technicalFacts": [
+      {
+        "id": "fact.instrumentation.fuel-sender.resistance",
+        "label": "Resistência do sensor",
+        "value": "Valores ôhmicos (cheio/vazio) conforme manual da unidade — não consolidados nas fontes consultadas",
+        "sources": ["manual-proprietario-gol-1995", "manual-reparacion-gol-g2"],
+        "confidence": "low",
+        "status": "to-confirm",
+        "note": "Medir com multímetro e comparar com o manual; não substituir por valor suposto."
+      },
+      {
+        "id": "fact.instrumentation.fuel-sender.tank",
+        "label": "Tanque de combustível",
+        "value": "51 L (fichas brasileiras do G2 1995; 47 L no manual argentino Gol 95)",
+        "sources": ["ficha-carrosnaweb", "ficha-fichacompleta", "manual-reparacion-gol-g2"],
+        "confidence": "medium",
+        "status": "reviewed",
+        "unit": "L",
+        "note": "Capacidade nominal do tanque; não confundir com reserva/indicação do marcador."
+      },
+      {
+        "id": "fact.instrumentation.fuel-sender.wiring",
+        "label": "Ligação elétrica",
+        "value": "Conector/flange no tanque; cor do fio e pinagem conforme diagrama da unidade (não consolidadas)",
+        "sources": ["manual-proprietario-gol-1995", "manual-reparacion-gol-g2"],
+        "confidence": "low",
+        "status": "to-confirm"
+      }
+    ],
+    "media": [
+      {
+        "id": "media.instrumentation.fuel-sender",
+        "type": "diagram",
+        "url": "/part-illustrations/instrumentation.fuel-sender.svg",
+        "alt": "Ilustração esquemática de Sensor de nível de combustível (boia)",
         "credit": "Ilustração própria Motor Aberto",
         "license": "CC BY-SA 4.0"
       }

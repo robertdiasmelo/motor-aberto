@@ -20,6 +20,14 @@
       "description": "Painel de instrumentos e comandos no volante.",
       "order": 1,
       "parentId": "asm.instrumentation.system"
+    },
+    {
+      "id": "asm.instrumentation.sensors",
+      "parentId": "asm.instrumentation.system",
+      "name": "Sensor de nível de combustível",
+      "slug": "sensor-de-nivel-de-combustivel",
+      "description": "Boia e ligação elétrica do indicador de combustível no tanque.",
+      "order": 2
     }
   ],
   "occurrences": [
@@ -39,6 +47,12 @@
       "id": "occ.instrumentation.ignition-switch",
       "assemblyId": "asm.instrumentation.panel",
       "partId": "part.instrumentation.ignition-switch",
+      "quantity": 1
+    },
+    {
+      "id": "occ.instrumentation.fuel-sender",
+      "assemblyId": "asm.instrumentation.sensors",
+      "partId": "part.instrumentation.fuel-sender",
       "quantity": 1
     }
   ],
@@ -63,6 +77,20 @@
       "from": "occ.instrumentation.speedometer-cable",
       "to": ["occ.instrumentation.cluster"],
       "description": "O cabo transmite a rotação da caixa ao velocímetro no painel."
+    },
+    {
+      "id": "rel.instrumentation.fuel-sender.tank",
+      "type": "matesWith",
+      "from": "occ.instrumentation.fuel-sender",
+      "to": ["occ.fuel-exhaust.tank"],
+      "description": "A boia fica instalada no tanque de combustível com flange e vedação."
+    },
+    {
+      "id": "rel.instrumentation.fuel-sender.cluster",
+      "type": "connectsElectrical",
+      "from": "occ.instrumentation.fuel-sender",
+      "to": ["occ.instrumentation.cluster", "occ.electrical.fuse-box"],
+      "description": "O sensor envia o sinal de nível ao marcador no painel; alimentação/instrumentos passam pela proteção elétrica."
     }
   ]
 }

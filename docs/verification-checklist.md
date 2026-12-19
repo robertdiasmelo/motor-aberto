@@ -15,7 +15,7 @@
 
 **Revisor:** (nome/registro) **Data:** dd/mm/aaaa **Evidências:** (links/arquivos)
 
-## 2. Peças (133 do catálogo)
+## 2. Peças (142 do catálogo)
 
 | #   | Peça (`partId`) — sistema — OEM                                                                                                                                       | OEM | Local | Função | Evidência | Revisor / data |
 | --- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------- | --- | ----- | ------ | --------- | -------------- |
@@ -152,8 +152,17 @@
 | 131 | Cabo de acionamento da embreagem (`part.transmission.clutch-cable`) — Transmissão e embreagem — OEM ref.: 377 721 335                                                 | [ ] | [ ]   | [ ]    | [ ]       |                |
 | 132 | Rolamentos de roda (`part.wheels.wheel-bearings`) — Rodas e pneus — OEM ref.: APS 498625 / APS 598625 / 3X0 407 625 (conferir)                                        | [ ] | [ ]   | [ ]    | [ ]       |                |
 | 133 | Calotas das rodas de aço (`part.wheels.wheel-caps`) — Rodas e pneus — OEM ref.: 377 601 147 L / G / ZBA 601 171 (conferir)                                            | [ ] | [ ]   | [ ]    | [ ]       |                |
+| 134 | Correia de acessórios Poly-V (`part.electrical.poly-v-belt`) — Elétrica, partida e carga — OEM ref.: confirmar na unidade                                             | [ ] | [ ]   | [ ]    | [ ]       |                |
+| 135 | Solenoide do motor de partida (automático) (`part.electrical.starter-solenoid`) — Elétrica, partida e carga — OEM ref.: confirmar na unidade                          | [ ] | [ ]   | [ ]    | [ ]       |                |
+| 136 | Buzina (`part.electrical.horn`) — Elétrica, partida e carga — OEM ref.: confirmar na unidade                                                                          | [ ] | [ ]   | [ ]    | [ ]       |                |
+| 137 | Sinalizadores/setas laterais (`part.lighting.side-markers`) — Iluminação e sinalização — OEM ref.: confirmar na unidade                                               | [ ] | [ ]   | [ ]    | [ ]       |                |
+| 138 | Luz interna, interruptores de porta e luz de cortesia (`part.lighting.interior-light`) — Iluminação e sinalização — OEM ref.: confirmar na unidade                    | [ ] | [ ]   | [ ]    | [ ]       |                |
+| 139 | Interruptor combinado de seta/farol (chave de seta) (`part.lighting.combination-switch`) — Iluminação e sinalização — OEM ref.: confirmar na unidade                  | [ ] | [ ]   | [ ]    | [ ]       |                |
+| 140 | Faróis de neblina (se equipados) (`part.lighting.fog-lights`) — Iluminação e sinalização — OEM ref.: confirmar na unidade (opcional condicional)                      | [ ] | [ ]   | [ ]    | [ ]       |                |
+| 141 | Luz adicional de freio (se equipada) (`part.lighting.third-brake-light`) — Iluminação e sinalização — OEM ref.: confirmar na unidade (opcional condicional)           | [ ] | [ ]   | [ ]    | [ ]       |                |
+| 142 | Sensor de nível de combustível (boia) (`part.instrumentation.fuel-sender`) — Painel e instrumentação — OEM ref.: confirmar na unidade                                 | [ ] | [ ]   | [ ]    | [ ]       |                |
 
-## 3. Procedimentos (35)
+## 3. Procedimentos (44)
 
 ### Trocar a junta da tampa de válvulas (`proc.engine.valve-cover-gasket`)
 
@@ -412,6 +421,69 @@
 - Passos: 5 · Ferramentas citadas: 4 · Avisos: 3
 - [ ] Carro apoiado em cavaletes/elevador e folgas alavancadas com segurança.
 - [ ] Pivôs, buchas, coxins, molas, terminais e direção conferidos; DH condicional verificada.
+- [ ] Evidência registrada sem placa/VIN/nº do motor. Revisor: (nome/registro) — Data: dd/mm/aaaa
+
+### Testar sistema de carga e partida com multímetro (`proc.electrical.charging-starting-test`)
+
+- Passos: 6
+- [ ] Sequência reproduzível e segura na unidade física.
+- [ ] Ferramentas, avisos e critérios de verificação conferidos.
+- [ ] Evidência registrada sem placa/VIN/nº do motor. Revisor: (nome/registro) — Data: dd/mm/aaaa
+
+### Trocar a correia de acessórios Poly-V (`proc.electrical.poly-v-replace`)
+
+- Passos: 6
+- [ ] Sequência reproduzível e segura na unidade física.
+- [ ] Ferramentas, avisos e critérios de verificação conferidos.
+- [ ] Evidência registrada sem placa/VIN/nº do motor. Revisor: (nome/registro) — Data: dd/mm/aaaa
+
+### Trocar terminais e limpar a bateria com segurança (`proc.electrical.battery-terminals`)
+
+- Passos: 5
+- [ ] Sequência reproduzível e segura na unidade física.
+- [ ] Ferramentas, avisos e critérios de verificação conferidos.
+- [ ] Evidência registrada sem placa/VIN/nº do motor. Revisor: (nome/registro) — Data: dd/mm/aaaa
+
+### Trocar lâmpadas de farol, lanterna e placa sem danificar o soquete (`proc.lighting.bulb-replace`)
+
+- Passos: 5
+- [ ] Sequência reproduzível e segura na unidade física.
+- [ ] Ferramentas, avisos e critérios de verificação conferidos.
+- [ ] Evidência registrada sem placa/VIN/nº do motor. Revisor: (nome/registro) — Data: dd/mm/aaaa
+
+### Alinhar faróis e conferir o critério (`proc.lighting.headlight-aim`)
+
+- Passos: 5
+- [ ] Sequência reproduzível e segura na unidade física.
+- [ ] Ferramentas, avisos e critérios de verificação conferidos.
+- [ ] Evidência registrada sem placa/VIN/nº do motor. Revisor: (nome/registro) — Data: dd/mm/aaaa
+
+### Testar interruptor combinado e luz de freio (`proc.lighting.switch-brake-test`)
+
+- Passos: 5
+- [ ] Sequência reproduzível e segura na unidade física.
+- [ ] Ferramentas, avisos e critérios de verificação conferidos.
+- [ ] Evidência registrada sem placa/VIN/nº do motor. Revisor: (nome/registro) — Data: dd/mm/aaaa
+
+### Trocar lâmpada do painel (`proc.instrumentation.cluster-bulb`)
+
+- Passos: 5
+- [ ] Sequência reproduzível e segura na unidade física.
+- [ ] Ferramentas, avisos e critérios de verificação conferidos.
+- [ ] Evidência registrada sem placa/VIN/nº do motor. Revisor: (nome/registro) — Data: dd/mm/aaaa
+
+### Testar boia e sensor de temperatura (`proc.instrumentation.fuel-temp-test`)
+
+- Passos: 6
+- [ ] Sequência reproduzível e segura na unidade física.
+- [ ] Ferramentas, avisos e critérios de verificação conferidos.
+- [ ] Evidência registrada sem placa/VIN/nº do motor. Revisor: (nome/registro) — Data: dd/mm/aaaa
+
+### Remover e reinstalar o painel de instrumentos com segurança (`proc.instrumentation.cluster-remove`)
+
+- Passos: 6
+- [ ] Sequência reproduzível e segura na unidade física.
+- [ ] Ferramentas, avisos e critérios de verificação conferidos.
 - [ ] Evidência registrada sem placa/VIN/nº do motor. Revisor: (nome/registro) — Data: dd/mm/aaaa
 
 ## 4. Promoção para `verified`

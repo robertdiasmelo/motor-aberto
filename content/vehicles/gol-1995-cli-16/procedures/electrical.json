@@ -74,5 +74,287 @@
       "status": "reviewed",
       "notes": "Passos conferidos contra dados técnicos consolidados em 18/12/2026; conferência física pendente."
     }
+  },
+  {
+    "id": "proc.electrical.charging-starting-test",
+    "vehicleId": "gol-1995-cli-16",
+    "systemId": "electrical",
+    "title": "Testar sistema de carga e partida com multímetro",
+    "slug": "testar-sistema-de-carga-e-partida",
+    "difficulty": 2,
+    "estimatedMinutes": 25,
+    "tools": ["multímetro", "chave 10 mm", "escova de aço"],
+    "partIds": [
+      "part.electrical.battery",
+      "part.ignition.alternator",
+      "part.electrical.starter-motor",
+      "part.electrical.starter-solenoid",
+      "part.electrical.poly-v-belt",
+      "part.electrical.ground-cables",
+      "part.electrical.fuse-box"
+    ],
+    "safety": [
+      "Bateria libera gás inflamável: não faça faíscas perto dela e use óculos ao manusear.",
+      "Não desconecte o polo da bateria com o motor ligado: pode danificar a eletrônica.",
+      "Mantenha mãos, cabelo e ferramentas longe da correia Poly-V e do eletroventilador com o motor ligado."
+    ],
+    "steps": [
+      {
+        "id": "proc.electrical.charging-starting-test.step-1",
+        "order": 1,
+        "title": "Inspecione bateria, terminais e cabos de terra",
+        "instruction": "Com o motor desligado, verifique oxidação, folga e aperto dos terminais positivo/negativo, cabos de alimentação/terra e fixação da bateria.",
+        "partIds": ["part.electrical.battery", "part.electrical.ground-cables"],
+        "tools": ["chave 10 mm", "escova de aço"],
+        "warning": "Evite encostar ferramentas nos dois polos ao mesmo tempo.",
+        "verification": "Terminais limpos e firmes; tensão em repouso conforme o manual da unidade (sistema nominal 12 V)."
+      },
+      {
+        "id": "proc.electrical.charging-starting-test.step-2",
+        "order": 2,
+        "title": "Observe a partida",
+        "instruction": "Ligue os faróis e gire a chave para dar partida: o motor deve girar forte e regular. Um clique seco sem giro aponta para bateria/cabos/terra ou solenoide.",
+        "partIds": [
+          "part.electrical.battery",
+          "part.electrical.starter-motor",
+          "part.electrical.starter-solenoid",
+          "part.electrical.ground-cables"
+        ],
+        "tools": ["multímetro"],
+        "verification": "Partida forte e regular, sem clique seco nem queda brusca das luzes."
+      },
+      {
+        "id": "proc.electrical.charging-starting-test.step-3",
+        "order": 3,
+        "title": "Meça a tensão durante a partida (se necessário)",
+        "instruction": "Com o multímetro nos terminais da bateria, observe a tensão ao dar partida e compare com o manual da unidade; queda exagerada indica bateria fraca ou cabo/terminal com resistência.",
+        "partIds": [
+          "part.electrical.battery",
+          "part.electrical.starter-motor",
+          "part.electrical.ground-cables"
+        ],
+        "tools": ["multímetro"],
+        "verification": "Tensão sob partida dentro da referência do manual e sem aquecimento anormal de cabos/terminais."
+      },
+      {
+        "id": "proc.electrical.charging-starting-test.step-4",
+        "order": 4,
+        "title": "Inspecione a correia de acessórios Poly-V",
+        "instruction": "Confira a correia que aciona alternador e bomba d’água (rachaduras, brilho de patinação, pedaços faltando) e o alinhamento das polias; a tensão exata deve seguir o manual da unidade.",
+        "partIds": ["part.electrical.poly-v-belt", "part.ignition.alternator"],
+        "tools": ["chave 13 mm"],
+        "warning": "Desligue o motor antes de tocar na correia e mantenha os dedos longe das polias.",
+        "verification": "Correia Poly-V íntegra, alinhada e com tensão conforme o manual da unidade."
+      },
+      {
+        "id": "proc.electrical.charging-starting-test.step-5",
+        "order": 5,
+        "title": "Meça a tensão de carga com o motor em marcha lenta",
+        "instruction": "Ligue o motor em marcha lenta e meça a tensão nos terminais da bateria: ela deve ficar acima da tensão em repouso e dentro da faixa indicada pelo manual da unidade. A luz de bateria deve apagar.",
+        "partIds": [
+          "part.ignition.alternator",
+          "part.electrical.battery",
+          "part.electrical.fuse-box"
+        ],
+        "tools": ["multímetro"],
+        "warning": "Não desconecte os polos da bateria com o motor ligado.",
+        "verification": "Luz de bateria apagada e tensão de carga estável dentro da faixa do manual da unidade."
+      },
+      {
+        "id": "proc.electrical.charging-starting-test.step-6",
+        "order": 6,
+        "title": "Registre o resultado e encaminhe a falha",
+        "instruction": "Se a partida gira mas o motor não pega, siga o diagnóstico de ignição/alimentação; se só houver clique, verifique bateria/cabos/terra e solenoide; se a carga não subir, teste escovas/regulador ou encaminhe o alternador para oficina.",
+        "partIds": [
+          "part.electrical.starter-motor",
+          "part.electrical.starter-solenoid",
+          "part.ignition.alternator",
+          "part.electrical.battery"
+        ],
+        "tools": [],
+        "verification": "Resultado anotado com os valores medidos e próximo passo definido."
+      }
+    ],
+    "sources": [
+      "catalogo-pecas-gol-saveiro-2008",
+      "manual-reparacion-gol-g2",
+      "manual-haynes-golf-jetta-mk2",
+      "manual-proprietario-gol-1995"
+    ],
+    "review": {
+      "status": "reviewed",
+      "notes": "Passos conferidos contra manuais e catálogo em 19/12/2026; valores pendentes de conferência física estão explicitados no texto."
+    }
+  },
+  {
+    "id": "proc.electrical.poly-v-replace",
+    "vehicleId": "gol-1995-cli-16",
+    "systemId": "electrical",
+    "title": "Trocar a correia de acessórios Poly-V",
+    "slug": "trocar-a-correia-de-acessorios-poly-v",
+    "difficulty": 3,
+    "estimatedMinutes": 30,
+    "tools": ["chave 13 mm", "chave de fenda", "lanterna", "alicate"],
+    "partIds": [
+      "part.electrical.poly-v-belt",
+      "part.ignition.alternator",
+      "part.engine.water-pump"
+    ],
+    "safety": [
+      "Desligue o motor e retire a chave; aguarde esfriar antes de tocar na correia/polias.",
+      "Mantenha dedos, cabelo e ferramentas longe do eletroventilador e das polias.",
+      "Não gire o motor pela correia com o veículo em movimento ou sem apoiar as ferramentas."
+    ],
+    "steps": [
+      {
+        "id": "proc.electrical.poly-v-replace.step-1",
+        "order": 1,
+        "title": "Prepare o carro e identifique a correia correta",
+        "instruction": "Estacione em piso plano, desligue o motor e retire a chave. Confira se a correia a trocar é a Poly-V de acessórios (na frente do motor, acionando alternador/bomba d’água), não a dentada do sincronismo.",
+        "partIds": ["part.electrical.poly-v-belt", "part.ignition.alternator"],
+        "tools": ["lanterna"],
+        "warning": "Motor quente ou em funcionamento pode causar queimaduras/ferimentos; aguarde esfriar e desligue."
+      },
+      {
+        "id": "proc.electrical.poly-v-replace.step-2",
+        "order": 2,
+        "title": "Inspecione correia e polias",
+        "instruction": "Observe rachaduras, brilho de patinação, pedaços faltando e alinhamento das polias do virabrequim, alternador e bomba d’água; gire as polias manualmente para conferir folga/ruído.",
+        "partIds": [
+          "part.electrical.poly-v-belt",
+          "part.ignition.alternator",
+          "part.engine.water-pump"
+        ],
+        "tools": ["lanterna"],
+        "verification": "Defeito localizado na correia e polias sem folga/ruído anormal."
+      },
+      {
+        "id": "proc.electrical.poly-v-replace.step-3",
+        "order": 3,
+        "title": "Alivie a tensão e remova a correia",
+        "instruction": "Siga o sistema tensor/fixação da versão da unidade (conferir no manual): alivie a tensão, desloque a correia com cuidado e remova-a das polias sem forçar a borracha.",
+        "partIds": ["part.electrical.poly-v-belt"],
+        "tools": ["chave 13 mm", "chave de fenda"],
+        "warning": "Não coloque as mãos entre a correia e as polias enquanto houver tensão."
+      },
+      {
+        "id": "proc.electrical.poly-v-replace.step-4",
+        "order": 4,
+        "title": "Instale a correia nova e regule a tensão",
+        "instruction": "Posicione a correia nova no mesmo caminho das polias (conferir se há DH/AC na unidade), aplique a tensão especificada no manual da unidade e aperte as fixações conforme o manual.",
+        "partIds": [
+          "part.electrical.poly-v-belt",
+          "part.ignition.alternator",
+          "part.engine.water-pump"
+        ],
+        "tools": ["chave 13 mm"],
+        "warning": "Tensão excessiva danifica rolamentos; tensão baixa patina e sobreaquece."
+      },
+      {
+        "id": "proc.electrical.poly-v-replace.step-5",
+        "order": 5,
+        "title": "Confira o assentamento girando o motor manualmente",
+        "instruction": "Gire o virabrequim manualmente cerca de 2 voltas e reconfira se a correia está centrada nas polias, sem escapar ou dobrar.",
+        "partIds": [
+          "part.electrical.poly-v-belt",
+          "part.engine.water-pump",
+          "part.ignition.alternator"
+        ],
+        "tools": [],
+        "verification": "Correia centrada, tensa conforme manual e sem ruído/escorregamento."
+      },
+      {
+        "id": "proc.electrical.poly-v-replace.step-6",
+        "order": 6,
+        "title": "Reinstale proteções e teste",
+        "instruction": "Reinstale proteções/ferramentas retiradas, reconecte a bateria se desconectada, ligue o motor e observe ruído/luz de bateria; faça um teste curto seguro.",
+        "partIds": ["part.electrical.poly-v-belt", "part.ignition.alternator"],
+        "tools": ["chave de fenda"],
+        "verification": "Sem ruído de patinação, luz de bateria apaga e acessórios funcionam normalmente."
+      }
+    ],
+    "sources": [
+      "catalogo-pecas-gol-saveiro-2008",
+      "manual-reparacion-gol-g2",
+      "manual-haynes-golf-jetta-mk2",
+      "contitech-manual-correias-2015"
+    ],
+    "review": {
+      "status": "reviewed",
+      "notes": "Passos conferidos contra manuais e catálogo em 19/12/2026; valores pendentes de conferência física estão explicitados no texto."
+    }
+  },
+  {
+    "id": "proc.electrical.battery-terminals",
+    "vehicleId": "gol-1995-cli-16",
+    "systemId": "electrical",
+    "title": "Trocar terminais e limpar a bateria com segurança",
+    "slug": "trocar-terminais-e-limpar-bateria",
+    "difficulty": 2,
+    "estimatedMinutes": 25,
+    "tools": ["chave 10 mm", "escova de aço", "pano limpo", "óleo protetor/vaselina"],
+    "partIds": ["part.electrical.battery", "part.electrical.ground-cables"],
+    "safety": [
+      "Use óculos e luvas; bateria libera gás inflamável — não faça faíscas perto dela.",
+      "Desconecte primeiro o polo negativo e reconecte-o por último.",
+      "Não apoie ferramentas sobre a bateria nem encoste nos dois polos ao mesmo tempo."
+    ],
+    "steps": [
+      {
+        "id": "proc.electrical.battery-terminals.step-1",
+        "order": 1,
+        "title": "Desligue tudo e desconecte o polo negativo",
+        "instruction": "Desligue o motor e todos os acessórios, retire a chave e desconecte primeiro o terminal negativo da bateria.",
+        "partIds": ["part.electrical.battery", "part.electrical.ground-cables"],
+        "tools": ["chave 10 mm"],
+        "warning": "Evite faíscas e não use anéis/relógio metálico ao manusear a bateria."
+      },
+      {
+        "id": "proc.electrical.battery-terminals.step-2",
+        "order": 2,
+        "title": "Desconecte o positivo e limpe os polos/terminais",
+        "instruction": "Remova o terminal positivo, limpe os polos e grampos com escova de aço e pano limpo, removendo oxidação e resíduos sem deixar partículas na bateria.",
+        "partIds": ["part.electrical.battery"],
+        "tools": ["chave 10 mm", "escova de aço", "pano limpo"],
+        "verification": "Polos e terminais limpos, brilhantes e sem trincas na caixa."
+      },
+      {
+        "id": "proc.electrical.battery-terminals.step-3",
+        "order": 3,
+        "title": "Troque terminais/grampos danificados",
+        "instruction": "Substitua terminais corroídos, quebrados ou com parafuso espanado por equivalentes; aperte o grampo no polo sem esmagar a caixa (torque conforme manual da unidade).",
+        "partIds": ["part.electrical.battery"],
+        "tools": ["chave 10 mm"],
+        "verification": "Terminais firmes, bem encostados no polo e sem folga."
+      },
+      {
+        "id": "proc.electrical.battery-terminals.step-4",
+        "order": 4,
+        "title": "Fixe a bateria e proteja o polo positivo",
+        "instruction": "Confira a bandeja/cinto de fixação e a capa/proteção do polo positivo; a bateria não pode se mover no compartimento.",
+        "partIds": ["part.electrical.battery"],
+        "tools": ["chave 10 mm"],
+        "verification": "Bateria presa na bandeja e capa do positivo instalada."
+      },
+      {
+        "id": "proc.electrical.battery-terminals.step-5",
+        "order": 5,
+        "title": "Reconecte positivo e depois negativo e teste",
+        "instruction": "Reconecte o terminal positivo e por último o negativo (cabos de terra), aplique protetor de contatos se disponível e teste partida/luzes.",
+        "partIds": ["part.electrical.battery", "part.electrical.ground-cables"],
+        "tools": ["chave 10 mm"],
+        "verification": "Terminais firmes, partida forte, luzes normais e sem faísca/correto aquecimento nos cabos."
+      }
+    ],
+    "sources": [
+      "catalogo-pecas-gol-saveiro-2008",
+      "manual-reparacion-gol-g2",
+      "manual-haynes-golf-jetta-mk2",
+      "manual-proprietario-gol-1995"
+    ],
+    "review": {
+      "status": "reviewed",
+      "notes": "Passos conferidos contra manuais e catálogo em 19/12/2026; valores pendentes de conferência física estão explicitados no texto."
+    }
   }
 ]

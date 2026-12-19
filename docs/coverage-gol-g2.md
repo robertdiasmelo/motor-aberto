@@ -1,15 +1,15 @@
 # Cobertura do catálogo Gol G2 — diagnóstico e mapa de lacunas
 
-> Documento gerado por `pnpm content:coverage --write` em 2026-12-18 a partir do conteúdo do veículo `gol-1995-cli-16`, do inventário `tools/content-coverage/data/gol-g2-inventory.json` e do snapshot `tools/content-coverage/data/catalog-gol-g2-2008.json`.
+> Documento gerado por `pnpm content:coverage --write` em 2026-12-19 a partir do conteúdo do veículo `gol-1995-cli-16`, do inventário `tools/content-coverage/data/gol-g2-inventory.json` e do snapshot `tools/content-coverage/data/catalog-gol-g2-2008.json`.
 > Não editar manualmente: atualize o conteúdo/inventário e regenere. O plano operacional está em [plan-cobertura-gol-g2.md](plan-cobertura-gol-g2.md); o mapa completo dos grupos do catálogo está em [coverage-catalogo-gol-g2-2008.md](coverage-catalogo-gol-g2-2008.md).
 
 ## 1. Resumo executivo
 
-- **Base atual:** 133 peças em 17 sistemas, 68 montagens, 133 ocorrências e 124 relações mecânicas.
-- **Didática e mídia:** 133/133 peças com explicação simples, 133/133 com analogia e 133/133 com ilustração SVG própria. A prévia 3D detalhada cobre 103/103 peças e não depende mais de modelos procedurais (validado por `scenePartModels.test.ts`).
-- **Prática:** 35 procedimentos (183 etapas, 10 com torque estruturado), 27 diagnósticos (127 verificações) e 10 etapas na trilha guiada. Todos os sistemas têm ao menos 1 procedimento e 1 diagnóstico.
-- **Oficina (dados duros):** 70/133 peças com OEM (126 referências ao todo, ~1,8 por peça com OEM); 86/133 com material; 133/133 com notas de serviço; 114/133 com ferramentas. **É aqui que está a maior lacuna.**
-- **Lacunas mapeadas:** 75 itens — 55 de Nível 1 (23 novas fichas + 32 kits de fixação/vedação/acabamento) e 20 de Nível 2 (internos/oficina). Se todo o Nível 1 for concluído, o catálogo passa de 133 para ~156 fichas de peça, com mais de uma centena de micro-peças dentro de kits — sem transformar cada parafuso em card.
+- **Base atual:** 142 peças em 17 sistemas, 71 montagens, 142 ocorrências e 134 relações mecânicas.
+- **Didática e mídia:** 142/142 peças com explicação simples, 142/142 com analogia e 142/142 com ilustração SVG própria. A prévia 3D detalhada cobre todas as 142 peças (25 no motor, 108 em nós de cena e 9 por reuso de nó) e não depende mais de modelos procedurais (validado por `scenePartModels.test.ts`).
+- **Prática:** 44 procedimentos (232 etapas, 10 com torque estruturado), 29 diagnósticos (140 verificações) e 10 etapas na trilha guiada. Todos os sistemas têm ao menos 1 procedimento e 1 diagnóstico.
+- **Oficina (dados duros):** 70/142 peças com OEM (126 referências ao todo, ~1,8 por peça com OEM); 95/142 com material; 142/142 com notas de serviço; 123/142 com ferramentas. **É aqui que está a maior lacuna.**
+- **Lacunas mapeadas:** 57 itens — 35 de Nível 1 (14 novas fichas + 21 kits de fixação/vedação/acabamento) e 22 de Nível 2 (internos/oficina). Se todo o Nível 1 for concluído, o catálogo passa de 142 para ~156 fichas de peça, com mais de uma centena de micro-peças dentro de kits — sem transformar cada parafuso em card.
 - **Universo do catálogo G2 (Edição 06/2008):** 2.124 páginas, 234 grupos e 4.270 entradas extraídas automaticamente; 393 citam literalmente a aplicação 505 (piso aproximado, ver ressalvas). O catálogo cobre todas as versões Gol/Saveiro 1994–2002; o laboratório foca a 505 base (Gol 2 portas 1.6 AP-1600 CFI, 1995).
 - **Estratégia:** níveis 1/2/3 + apresentação em camadas (Entender → No carro → Oficina) + micro-peças agrupadas em kits. O plano em lotes verticais está em [plan-cobertura-gol-g2.md](plan-cobertura-gol-g2.md).
 
@@ -42,25 +42,25 @@
 | 8. Freios                                | 11      | 4      | 11      | 11      | 4 (0)           | 2 (9)          | 2/11       | 7/11       | 0 (0+0)                | 2          | 0               |
 | 9. Carroceria e chassi                   | 4       | 4      | 4       | 3       | 1 (0)           | 1 (4)          | 0/4        | 2/4        | 9 (3+6)                | 2          | 3               |
 | 10. Lubrificação                         | 8       | 3      | 8       | 2       | 2 (2)           | 2 (10)         | 8/8        | 7/8        | 0 (0+0)                | 2          | 0               |
-| 11. Elétrica, partida e carga            | 5       | 4      | 5       | 5       | 1 (0)           | 2 (10)         | 1/5        | 1/5        | 8 (3+5)                | 1          | 3               |
-| 12. Iluminação e sinalização             | 4       | 3      | 4       | 4       | 1 (0)           | 1 (4)          | 0/4        | 0/4        | 7 (5+2)                | 0          | 5               |
-| 13. Painel e instrumentação              | 3       | 2      | 3       | 3       | 1 (0)           | 1 (4)          | 0/3        | 0/3        | 5 (1+4)                | 0          | 1               |
+| 11. Elétrica, partida e carga            | 8       | 5      | 8       | 8       | 4 (0)           | 2 (12)         | 1/8        | 4/8        | 0 (0+0)                | 1          | 0               |
+| 12. Iluminação e sinalização             | 9       | 4      | 9       | 9       | 4 (0)           | 2 (9)          | 0/9        | 5/9        | 0 (0+0)                | 1          | 0               |
+| 13. Painel e instrumentação              | 4       | 3      | 4       | 5       | 4 (0)           | 2 (10)         | 0/4        | 1/4        | 0 (0+0)                | 1          | 0               |
 | 14. Ventilação e aquecimento             | 3       | 3      | 3       | 2       | 1 (0)           | 1 (4)          | 0/3        | 0/3        | 6 (2+4)                | 1          | 2               |
 | 15. Limpadores e lavador                 | 4       | 3      | 4       | 3       | 1 (0)           | 1 (4)          | 0/4        | 0/4        | 6 (3+3)                | 0          | 3               |
 | 16. Cabine, segurança e acabamento       | 5       | 5      | 5       | 3       | 1 (0)           | 1 (4)          | 0/5        | 0/5        | 8 (4+4)                | 0          | 4               |
 | 17. Travas, vidros, retrovisores e áudio | 5       | 5      | 5       | 4       | 1 (0)           | 1 (4)          | 0/5        | 0/5        | 6 (2+4)                | 3          | 2               |
-| **Total**                                | **133** | **68** | **133** | **124** | **35 (10)**     | **27 (127)**   | **70/133** | **86/133** | **55 (23+32)**         | **20**     | **23**          |
+| **Total**                                | **142** | **71** | **142** | **134** | **44 (10)**     | **29 (140)**   | **70/142** | **95/142** | **35 (14+21)**         | **22**     | **14**          |
 
 ### Dimensões de cobertura
 
 | Dimensão                   | O que mede                                              | Estado atual                                      | Leitura                                                                                                    |
 | -------------------------- | ------------------------------------------------------- | ------------------------------------------------- | ---------------------------------------------------------------------------------------------------------- |
-| **Identidade e navegação** | Peça com ocorrência, sistema, montagem e relações       | 133/133 ocorrências · 124 relações                | Base sólida; relações ainda concentradas em matesWith/elétricas/fluido — ampliar fixação/vedação com kits. |
+| **Identidade e navegação** | Peça com ocorrência, sistema, montagem e relações       | 142/142 ocorrências · 134 relações                | Base sólida; relações ainda concentradas em matesWith/elétricas/fluido — ampliar fixação/vedação com kits. |
 | **Didática**               | Explicação simples, analogia, mídia e localização       | 100,0% descrição · 100,0% analogia · 100,0% SVG   | Cobertura total; manter o mesmo padrão em cada peça nova.                                                  |
-| **3D**                     | Prévia 3D detalhada própria por peça                    | 103/103 peças (25 motor + 78 cena)                | Completo, mas o orçamento de GLBs está apertado (ver riscos no plano).                                     |
-| **Oficina**                | OEM, material, medidas, torques, ferramentas, variantes | 52,6% OEM · 64,7% material · 10 etapas com torque | Prioridade máxima: dados estruturados e kits de fixação/vedação.                                           |
-| **Prática**                | Procedimentos, diagnósticos, quiz e trilha              | 35 proc. · 27 diag. · 10 etapas                   | Todo sistema tem ao menos 1 de cada; faltam procedimentos de troca reais e diagnósticos mais profundos.    |
-| **Lacunas mapeadas**       | Itens candidatos com grupo de catálogo                  | 75 itens em 8 lotes                               | Inventário vivo; diminui conforme os lotes são concluídos.                                                 |
+| **3D**                     | Prévia 3D detalhada própria por peça                    | Todas as peças (25 motor + 108 cena + 9 reuso)    | Completo, mas o orçamento de GLBs está apertado (ver riscos no plano).                                     |
+| **Oficina**                | OEM, material, medidas, torques, ferramentas, variantes | 49,3% OEM · 66,9% material · 10 etapas com torque | Prioridade máxima: dados estruturados e kits de fixação/vedação.                                           |
+| **Prática**                | Procedimentos, diagnósticos, quiz e trilha              | 44 proc. · 29 diag. · 10 etapas                   | Todo sistema tem ao menos 1 de cada; faltam procedimentos de troca reais e diagnósticos mais profundos.    |
+| **Lacunas mapeadas**       | Itens candidatos com grupo de catálogo                  | 57 itens em 8 lotes                               | Inventário vivo; diminui conforme os lotes são concluídos.                                                 |
 
 ## 4. Universo do catálogo G2 × escopo do laboratório
 
@@ -83,9 +83,9 @@ O snapshot de **Catálogo de Peças e Acessórios Gol/Saveiro 1994–2002 — Ed
 | Freios                                                  | 11         | 10                 | 99      | 206                | 26           |
 | Carroceria e chassi                                     | 4          | 27                 | 187     | 456                | 2            |
 | Lubrificação                                            | 8          | 2                  | 35      | 82                 | 16           |
-| Elétrica, partida e carga                               | 5          | 14                 | 224     | 340                | 56           |
-| Iluminação e sinalização                                | 4          | 3                  | 30      | 37                 | 0            |
-| Painel e instrumentação                                 | 3          | 2                  | 31      | 36                 | 13           |
+| Elétrica, partida e carga                               | 8          | 14                 | 224     | 340                | 56           |
+| Iluminação e sinalização                                | 9          | 3                  | 30      | 37                 | 0            |
+| Painel e instrumentação                                 | 4          | 2                  | 31      | 36                 | 13           |
 | Ventilação e aquecimento                                | 3          | 12                 | 100     | 210                | 0            |
 | Limpadores e lavador                                    | 4          | 3                  | 17      | 54                 | 0            |
 | Cabine, segurança e acabamento                          | 5          | 22                 | 344     | 243                | 0            |
@@ -287,75 +287,57 @@ Os lotes são fatias verticais: cada um fecha um conjunto de sistemas em conteú
 
 **Objetivo:** Detalhar carga/partida, correia Poly-V, fusíveis/relés, lâmpadas, interruptores, boia e painel sem criar um card por lâmpada ou fusível.
 
-#### 11. Elétrica, partida e carga (`electrical`) — 5 peças hoje · +3 fichas N1 + 5 kits N1 · 1 item N2
+#### 11. Elétrica, partida e carga (`electrical`) — 8 peças hoje · +0 fichas N1 + 0 kits N1 · 1 item N2
 
 **Meta do sistema:** Elétrica de carga/partida e proteção detalhada sem inflar o catálogo com fusíveis ou terminais soltos.
 
 **Foco de micro-peças e dados:** Tabela de fusíveis/relés, terminais/grampos de bateria, escovas/regulador/rolamentos de alternador, reparos de fio e correia Poly-V.
 
-| Candidato                                       | Forma | Nível | Prioridade | Grupo(s)           | Por que / observação                                                                                 |
-| ----------------------------------------------- | ----- | ----- | ---------- | ------------------ | ---------------------------------------------------------------------------------------------------- |
-| Correia de acessórios Poly-V                    | ficha | N1    | P0         | `903-00`, `903-10` | Aciona alternador e bomba d'água (não é a correia dentada); conferir nº de canais/comprimento.       |
-| Fusíveis e relés por circuito (tabela da caixa) | kit   | N1    | P0         | `937-00`           | Lista de fusíveis/relés, posição, função e amperagem; amplia a ficha existente sem card por fusível. |
-| Solenoide do motor de partida (automático)      | ficha | N1    | P0         | `911-30`           | Relé/solenoide de partida; clique sem girar; OEMs do grupo 911-30.                                   |
-| Terminais, grampos e caixa da bateria           | kit   | N1    | P0         | `915-00`           | Terminais, conectores, fixação e proteção; limpeza e aperto.                                         |
-| Buzina                                          | ficha | N1    | P1         | `951-00`           | Buzina e conector; conferir funcionamento e aterramento.                                             |
-| Escovas, buchas e alavanca do motor de partida  | kit   | N1    | P1         | `911-30`           | Kit de reparo do motor de arranque; serviço de oficina.                                              |
-| Escovas, regulador e rolamentos do alternador   | kit   | N1    | P1         | `903-10`, `903-05` | Componentes de reparo do alternador (026 903 015 45 / 048 903 017).                                  |
-| Terminais e fios de reparo elétrico             | kit   | N1    | P1         | `979-00`           | Fios, terminais, vedantes e emendas; reparos sem gambiarra.                                          |
-| Chicote principal, conectores e fixação         | kit   | N2    | P2         | `971-00`, `971-70` | Chicotes e abraçadeiras em modo oficina; não abrir em dezenas de cards.                              |
+| Candidato                               | Forma | Nível | Prioridade | Grupo(s)           | Por que / observação                                                    |
+| --------------------------------------- | ----- | ----- | ---------- | ------------------ | ----------------------------------------------------------------------- |
+| Chicote principal, conectores e fixação | kit   | N2    | P2         | `971-00`, `971-70` | Chicotes e abraçadeiras em modo oficina; não abrir em dezenas de cards. |
 
 **Lacunas de dados e oficina:**
 
-- Diagrama elétrico, lista de fusíveis/relés e bitolas; capacidade do alternador/bateria por versão.
-- Torques de terminais e fixações, queda de tensão admissível e procedimentos de teste de carga/partida.
-- OEMs de correia Poly-V, solenoide, escovas/regulador, buzina, terminais e chicotes.
+- Pinagem do chicote principal, conectores e fixação (Nível 2) e bitolas/cores por circuito: conferir no diagrama da unidade.
+- Torques de terminais/fixações, capacidade exata do alternador/bateria por versão e tensão de carga de referência: validar no manual/etiqueta da unidade.
+- OEMs/aplicação de solenoide, buzina, terminais, fusíveis/relés e correia Poly-V (número de canais/comprimento) por versão/ano: confirmar na unidade.
 
-**Prática sugerida:** procedimentos — Testar sistema de carga e partida com multímetro; Trocar correia Poly-V; Trocar terminais/limpar bateria com segurança. Diagnósticos — Ampliar 'Motor não pega' com solenoide/partida; Ampliar 'Bateria não carrega' com correia, escovas e regulador.
+**Prática sugerida:** procedimentos — Testar sistema de carga e partida com multímetro; Trocar a correia de acessórios Poly-V; Trocar terminais/limpar a bateria com segurança. Diagnósticos — Ampliar 'Motor não pega' com solenoide/partida; Ampliar 'Bateria não carrega' com correia Poly-V, escovas e regulador.
 
-#### 12. Iluminação e sinalização (`lighting`) — 4 peças hoje · +5 fichas N1 + 2 kits N1 · 0 itens N2
+#### 12. Iluminação e sinalização (`lighting`) — 9 peças hoje · +0 fichas N1 + 0 kits N1 · 1 item N2
 
 **Meta do sistema:** Iluminação com tabela de lâmpadas/fusíveis, conjuntos e interruptores; sem criar ficha para cada lâmpada.
 
 **Foco de micro-peças e dados:** Tabela de lâmpadas por função, soquetes, lentes/vedações, interruptor combinado e luz interna.
 
-| Candidato                                             | Forma | Nível | Prioridade | Grupo(s)           | Por que / observação                                                                                        |
-| ----------------------------------------------------- | ----- | ----- | ---------- | ------------------ | ----------------------------------------------------------------------------------------------------------- |
-| Tabela de lâmpadas e soquetes por função              | kit   | N1    | P0         | `941-10`, `947-00` | Faróis, lanternas, setas, ré, placa e luz interna: tipo/tensão/potência com fonte e confirmação na unidade. |
-| Interruptor combinado de seta/farol (chave de seta)   | ficha | N1    | P1         | `941-00`           | Comando de setas/farol; confirmar part number/grupo exato no catálogo da unidade.                           |
-| Lentes, molduras, soquetes e vedações das lanternas   | kit   | N1    | P1         | `941-10`           | Lentes, molduras, soquetes e borrachas; complementa a ficha das lanternas.                                  |
-| Luz interna, interruptores de porta e luz de cortesia | ficha | N1    | P1         | `947-00`           | Luz de teto/leitura e interruptores; conferir versão.                                                       |
-| Sinalizadores/setas laterais                          | ficha | N1    | P1         | `941-00`           | Luz indicadora de direção lateral; confirmar versão e posição.                                              |
-| Faróis de neblina (se equipados)                      | ficha | N1    | P2         | `941-10`           | Opcional; confirmar presença na unidade e interruptor correspondente.                                       |
-| Luz adicional de freio (se equipada)                  | ficha | N1    | P2         | `941-10`, `853-30` | Não presumir terceira luz na 1995; confirmar na unidade.                                                    |
+| Candidato                                                           | Forma | Nível | Prioridade | Grupo(s)           | Por que / observação                                                                                                      |
+| ------------------------------------------------------------------- | ----- | ----- | ---------- | ------------------ | ------------------------------------------------------------------------------------------------------------------------- |
+| Refletor, regulagem interna e vedação da lente dos faróis (Nível 2) | ficha | N2    | P2         | `941-00`, `941-10` | Funcionamento interno do conjunto óptico; fica em modo Oficina após o Nível 1 de lâmpadas, interruptores e sinalizadores. |
 
 **Lacunas de dados e oficina:**
 
-- Tabela de lâmpadas (tipo/tensão/potência) com fonte e diagrama de fusíveis; alinhamento de faróis.
-- OEMs de lentes, soquetes, interruptor combinado e luz interna; confirmar neblina e terceira luz.
-- Procedimento de troca de lâmpadas e diagnóstico de falhas por circuito.
+- Tipos/tensões/potências exatos das lâmpadas e amperagens dos fusíveis por circuito: confirmar na tabela/etiqueta da unidade e no manual.
+- Critério numérico de alinhamento dos faróis e separate de faróis de neblina/luz adicional de freio: confirmar presença e manual da unidade.
+- OEMs/versões de lentes, soquetes, interruptor combinado, luz interna e sinalizadores laterais: validar na unidade.
 
-**Prática sugerida:** procedimentos — Trocar lâmpadas de farol/lanterna/placa sem danificar soquete; Alinhar faróis (verificar critério); Testar interruptor combinado e luz de freio. Diagnósticos — Ampliar 'Farol ou lanterna não acende' com tabela de lâmpadas/fusíveis; Novo: luz interna ou seta lateral não funciona.
+**Prática sugerida:** procedimentos — Trocar lâmpadas de farol/lanterna/placa sem danificar soquete; Alinhar faróis (critério do manual da unidade); Testar interruptor combinado e luz de freio. Diagnósticos — Ampliar 'Farol ou lanterna não acende' com tabela de lâmpadas/fusíveis e chave de seta; Novo: luz interna ou seta lateral não funciona.
 
-#### 13. Painel e instrumentação (`instrumentation`) — 3 peças hoje · +1 fichas N1 + 4 kits N1 · 0 itens N2
+#### 13. Painel e instrumentação (`instrumentation`) — 4 peças hoje · +0 fichas N1 + 0 kits N1 · 1 item N2
 
 **Meta do sistema:** Painel e instrumentação explicados e diagnosticáveis, com sensores ligados aos sistemas de origem e sem duplicar fichas.
 
 **Foco de micro-peças e dados:** Boia, lâmpadas/soquetes/circuito flexível, interruptores do painel, pinagem dos sensores e engrenagem do velocímetro.
 
-| Candidato                                                              | Forma | Nível | Prioridade | Grupo(s)                     | Por que / observação                                                                                       |
-| ---------------------------------------------------------------------- | ----- | ----- | ---------- | ---------------------------- | ---------------------------------------------------------------------------------------------------------- |
-| Lâmpadas, soquetes e circuito flexível do painel                       | kit   | N1    | P0         | `919-00`                     | Iluminação do painel, soquetes e placa flexível; não criar card por lâmpada.                               |
-| Sensor de nível de combustível (boia)                                  | ficha | N1    | P0         | `919-00`, `201-00`           | Boia/indicador de nível e vedação no tanque; conferir resistência e número OEM.                            |
-| Engrenagem/pinhão e retentor do velocímetro no câmbio                  | kit   | N1    | P1         | `957-00`, `311-30`           | Junto ao cabo do velocímetro; conferir dentes e vedação.                                                   |
-| Interruptores do painel (pisca-alerta, desembaçador, luz de aviso)     | kit   | N1    | P1         | `919-00`, `947-00`           | Interruptores, soquetes e fixação; conferir presença na unidade.                                           |
-| Sensores de temperatura e pressão de óleo: pinagem e leitura no painel | kit   | N1    | P1         | `919-00`, `103-50`, `115-05` | As fichas ficam em arrefecimento/lubrificação; aqui entram ligação elétrica, cor do fio e teste no painel. |
+| Candidato                                                            | Forma | Nível | Prioridade | Grupo(s)           | Por que / observação                                                                                                                                     |
+| -------------------------------------------------------------------- | ----- | ----- | ---------- | ------------------ | -------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Odômetro, engrenagens internas e mecanismo dos mostradores (Nível 2) | ficha | N2    | P2         | `919-00`, `957-00` | Mecanismo interno do painel/velocímetro; fica em modo Oficina. Engrenagem/retentor do velocímetro no câmbio já foram cobertos no kit do câmbio (Lote 4). |
 
 **Lacunas de dados e oficina:**
 
-- Pinagem/valores dos sensores (temperatura, óleo, nível, velocidade), código de cores dos fios e tensão de referência.
-- OEMs de boia, interruptores, engrenagem do velocímetro e lâmpadas; códigos de falha do painel se existirem.
-- Procedimento de remoção do painel e cuidado com conectores plásticos antigos.
+- Valores de resistência/tensão da boia, sensor de temperatura e pressão de óleo e pinagem/cor dos fios: confirmar no manual/diagrama da unidade.
+- Tipos/potências das lâmpadas do painel, OEMs de boia/interruptores e part number do circuito flexível: validar na unidade.
+- Procedimento/cuidados de remoção do painel e regulagem do interruptor de freio: confirmar no manual da unidade.
 
 **Prática sugerida:** procedimentos — Trocar lâmpada do painel; Testar boia e sensor de temperatura; Remover/reinstalar painel de instrumentos com segurança. Diagnósticos — Ampliar 'Painel apagado ou mostradores falhando' com boia, sensores e circuito flexível; Novo: marcador de combustível errado.
 
@@ -549,7 +531,7 @@ Cada item Nível 1/2 só é dado como concluído quando:
 
 ## 8. Fontes e método
 
-- **Conteúdo:** bundle público `gol-1995-cli-16` (23 fontes catalogadas em `sources.json`, das quais 89 citações únicas por sistema — não somar como fontes distintas).
+- **Conteúdo:** bundle público `gol-1995-cli-16` (23 fontes catalogadas em `sources.json`, das quais 94 citações únicas por sistema — não somar como fontes distintas).
 - **Inventário:** `tools/content-coverage/data/gol-g2-inventory.json` (curadoria de lacunas e lotes; validado pelo script contra os IDs do conteúdo e os códigos do snapshot).
 - **Catálogo:** `tools/content-coverage/data/catalog-gol-g2-2008.json` — snapshot de cabeçalhos/contagens do PDF local `manual/catalogo_pecas_vw_gol_saveiro_1994_2002.pdf (ignorado pelo Git)`, citado como fonte `catalogo-pecas-gol-saveiro-2008`. O PDF, desenhos e pranchas não são redistribuídos.
 - **Regenerar:** `pnpm content:coverage --write`; conferir: `pnpm content:coverage --check`; resumo no terminal: `pnpm content:coverage`.
