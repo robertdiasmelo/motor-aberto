@@ -908,9 +908,9 @@
         "id": "diag.cabin.seatbelt.check-1",
         "order": 1,
         "title": "Travamento dos cintos",
-        "test": "Puxe cada cinto com firmeza e teste a fivela.",
+        "test": "Puxe cada cinto dianteiro e traseiro (se equipado) com firmeza e teste as fivelas.",
         "expected": "Cinto trava sob puxão firme e destrava na fivela.",
-        "ifFailed": "Substitua cinto/fivela danificados; não altere o sistema de segurança.",
+        "ifFailed": "Substitua cinto/fivela por peça homologada; não altere o sistema de segurança.",
         "partIds": ["part.cabin.seat-belts"],
         "tools": ["lanterna"],
         "warning": "Cintos são essenciais: não transporte passageiros com cinto defeituoso."
@@ -921,7 +921,7 @@
         "title": "Retrator e tecido",
         "test": "Puxe o cinto até o fim e observe se recolhe e se há cortes/desfiados.",
         "expected": "Cinto recolhe sozinho e tecido íntegro.",
-        "ifFailed": "Troque o conjunto do cinto por peça adequada.",
+        "ifFailed": "Troque o conjunto do cinto/guia por peça adequada; não improvise reparo no tecido/retrator.",
         "partIds": ["part.cabin.seat-belts"],
         "tools": []
       },
@@ -931,7 +931,7 @@
         "title": "Trilhos e fixações dos bancos",
         "test": "Verifique folga ao movimentar o banco e estado dos parafusos/trilhos.",
         "expected": "Banco trava em todas as posições e fixações firmes.",
-        "ifFailed": "Reaperte com torque do manual ou substitua trilhos/parafusos danificados.",
+        "ifFailed": "Reaperte com torque do manual ou substitua trilhos/parafusos/capas danificados; banco solto é risco.",
         "partIds": ["part.cabin.front-seats", "part.cabin.rear-seat"],
         "tools": ["chave de soquete"],
         "warning": "Não solte os parafusos sem consultar o torque no manual."
@@ -945,6 +945,22 @@
         "ifFailed": "Verifique coxim/rolamento da coluna e caixa de direção com profissional.",
         "partIds": ["part.cabin.steering-wheel", "part.suspension.steering-column"],
         "tools": []
+      },
+      {
+        "id": "diag.cabin.seatbelt.check-5",
+        "order": 5,
+        "title": "Forrações, para-sóis, console e ruídos de acabamento",
+        "test": "Verifique fixação de forros de porta, forro do teto, console central, tapetes, para-sóis e espelho interno; ande/devagar em piso regular ouvindo estalos ou batidas.",
+        "expected": "Forrações/acabamentos firmes, sem clipes soltos, ruído, descolamento do teto ou peça caída.",
+        "ifFailed": "Reaperte parafusos e substitua clipes quebrados; repara/cole forro do teto descolado ou troque o forro se danificado.",
+        "partIds": [
+          "part.cabin.interior-trim",
+          "part.cabin.door-trims",
+          "part.cabin.sun-visors-mirror",
+          "part.cabin.headliner",
+          "part.cabin.center-console"
+        ],
+        "tools": ["chave de fenda", "pano limpo"]
       }
     ],
     "conclusion": "Cintos e fixações comprometidos devem ser corrigidos imediatamente antes de rodar com passageiros.",
@@ -1557,10 +1573,10 @@
         "id": "diag.body.water-rust.check-1",
         "order": 1,
         "title": "Borrachas e vedações",
-        "test": "Inspecione borrachas de portas, tampa, vidros e pontos de entrada de água.",
+        "test": "Inspecione borrachas de portas, tampa, capô, canaletas/guarnições de vidro e drenos; procure rachaduras, partes soltas ou pontos de entrada de água.",
         "expected": "Borrachas íntegras e bem assentadas.",
-        "ifFailed": "Troque/reassente borrachas e limpe drenos.",
-        "partIds": ["part.body.doors-hatch", "part.body.shell"],
+        "ifFailed": "Troque/reassente borrachas e guarnições de vidro/canaletas e limpe drenos; se persistir, faça teste de água controlado.",
+        "partIds": ["part.body.doors-hatch", "part.body.shell", "part.body.hood"],
         "tools": ["pano limpo"]
       },
       {
@@ -1569,18 +1585,23 @@
         "title": "Assoalho e drenos",
         "test": "Verifique carpete úmido, drenos entupidos, ferrugem e amassados no assoalho/túnel.",
         "expected": "Assoalho seco, drenos livres e sem corrosão estrutural.",
-        "ifFailed": "Seque a cabine, desobstrua drenos e trate ferrugem superficial; corrosão estrutural exige oficina.",
-        "partIds": ["part.body.floor-pan"],
+        "ifFailed": "Seque a cabine/tapetes, desobstrua drenos e trate ferrugem superficial; corrosão estrutural exige oficina.",
+        "partIds": ["part.body.floor-pan", "part.cabin.interior-trim"],
         "tools": ["lanterna"]
       },
       {
         "id": "diag.body.water-rust.check-3",
         "order": 3,
-        "title": "Portas, tampa e dobradiças",
-        "test": "Verifique dobradiças, limitadores e fechaduras de portas/tampa.",
-        "expected": "Abrem/fecham sem folga, ruído ou esforço.",
-        "ifFailed": "Regule/aperte dobradiças e limitadores conforme manual.",
-        "partIds": ["part.body.doors-hatch", "part.comfort.door-locks"],
+        "title": "Portas, tampa, capô e dobradiças",
+        "test": "Verifique dobradiças, limitadores, fechaduras e trava/alinhamento do capô e da tampa traseira.",
+        "expected": "Portas/tampa/capô abrem e fecham alinhados, sem folga, ruído ou esforço; capô trava totalmente.",
+        "ifFailed": "Regule/aperte dobradiças/limitadores/linguete conforme manual; troque peças gastas e trate ferrugem.",
+        "partIds": [
+          "part.body.doors-hatch",
+          "part.body.hood",
+          "part.comfort.door-locks",
+          "part.comfort.trunk-lock"
+        ],
         "tools": ["chave de soquete"]
       },
       {
@@ -1589,9 +1610,19 @@
         "title": "Para-choques e fixações",
         "test": "Confira trincas, grampos e alinhamento dos para-choques.",
         "expected": "Para-choques firmes e alinhados.",
-        "ifFailed": "Troque grampos quebrados/repare trincas antes de piorar.",
-        "partIds": ["part.body.bumpers"],
+        "ifFailed": "Troque grampos quebrados/repare trincas antes de piorar; confira para-barros/protetores de caixa de roda e pontos de ferrugem.",
+        "partIds": ["part.body.bumpers", "part.body.front-fenders", "part.body.shell"],
         "tools": ["chave de fenda"]
+      },
+      {
+        "id": "diag.body.water-rust.check-5",
+        "order": 5,
+        "title": "Frisos, emblemas, grade e fixações",
+        "test": "Confira grade, emblema, frisos/letreiros e protetores de caixa de roda: peças soltas, clipes quebrados, trincas ou ferrugem sob/fixações.",
+        "expected": "Grade/frisos/emblemas/protetores firmes, alinhados e sem acúmulo de água/sujeira.",
+        "ifFailed": "Encaixe/substitua clipes e peças soltas/trincadas, limpe/trate ferrugem e confira drenagem.",
+        "partIds": ["part.body.grille", "part.body.front-fenders", "part.body.shell"],
+        "tools": ["pano limpo", "chave de fenda"]
       }
     ],
     "conclusion": "Corrosão estrutural ou infiltração recorrente deve ser tratada em oficina de funilaria.",
@@ -2508,6 +2539,148 @@
       "manual-proprietario-gol-1995",
       "manual-reparacion-gol-g2",
       "manual-haynes-golf-jetta-mk2"
+    ],
+    "review": {
+      "status": "reviewed",
+      "notes": "Árvore conferida contra manuais/catálogo em 19/12/2026; conferência física pendente."
+    }
+  },
+  {
+    "id": "diag.body.hood-alignment",
+    "vehicleId": "gol-1995-cli-16",
+    "systemId": "body",
+    "title": "Capô ou tampa não fecha alinhado",
+    "slug": "capo-ou-tampa-nao-fecha-alinhado",
+    "symptom": "O capô levanta de um lado, não trava totalmente ou a tampa traseira fica folgada/desalinhada ao fechar.",
+    "summary": "Verifique dobradiças, limitadores, linguete/trava, borrachas batentes e fechadura/cilindro antes de forçar.",
+    "urgency": "medium",
+    "order": 33,
+    "checks": [
+      {
+        "id": "diag.body.hood-alignment.check-1",
+        "order": 1,
+        "title": "Dobradiças, parafusos e pontos de ferrugem",
+        "test": "Abra o capô/tampa apoiado e inspecione dobradiças, pinos, parafusos e fixações quanto a folga, tortuosidade, corrosão ou trinca.",
+        "expected": "Dobradiças fixas, alinhadas, sem folga excessiva ou ferrugem estrutural.",
+        "ifFailed": "Reaperte/substitua dobradiças/parafusos com torque do manual e trate ferrugem superficial; corrosão estrutural exige funilaria.",
+        "partIds": ["part.body.hood", "part.body.doors-hatch", "part.body.shell"],
+        "tools": ["chave de soquete", "lanterna"],
+        "warning": "Apoie o capô/tampa antes de soltar fixações."
+      },
+      {
+        "id": "diag.body.hood-alignment.check-2",
+        "order": 2,
+        "title": "Alinhamento de folgas e batentes",
+        "test": "Com o capô/tampa fechado suavemente, observe folgas em relação aos para-lamas/portas/para-choque e o contato nos batentes/borrachas; reabra e ajuste em pequenos passos.",
+        "expected": "Folgas uniformes, capô/tampa nivelados e apoiados nos batentes sem esforço.",
+        "ifFailed": "Ajuste dobradiças/batentes em pequenos passos, conferindo alinhamento a cada tentativa; evite forçar a chapa.",
+        "partIds": ["part.body.hood", "part.body.front-fenders", "part.body.doors-hatch"],
+        "tools": ["chave de soquete", "pano limpo"]
+      },
+      {
+        "id": "diag.body.hood-alignment.check-3",
+        "order": 3,
+        "title": "Linguete, trava, cabo e limitadores",
+        "test": "Teste abrir/fechar e travar o capô até o fim: a trava/linguete deve prender firme e o cabo (se houver) retornar sem prender; verifique limitadores das portas.",
+        "expected": "Capô trava totalmente e destrava suave; cabo/linguete sem folga/dobras; limitadores controlando abertura.",
+        "ifFailed": "Lubrifique/ajuste ou troque linguete/cabo/limitador; nunca rode com capô sem confirmação de trava.",
+        "partIds": ["part.body.hood", "part.body.doors-hatch"],
+        "tools": ["chave de fenda", "lanterna"],
+        "warning": "Confira a trava puxando suavemente o capô antes de rodar."
+      },
+      {
+        "id": "diag.body.hood-alignment.check-4",
+        "order": 4,
+        "title": "Fechadura/cilindro da tampa traseira",
+        "test": "Se a tampa traseira estiver desalinhada/folgada, verifique fechadura, linguete, haste e cilindro, além dos batentes/borrachas da tampa.",
+        "expected": "Tampa traseira fecha firme, trava/destrava suave e mantém folgas uniformes.",
+        "ifFailed": "Ajuste batente/folga, lubrifique ou troque fechadura/cilindro compatível com a versão e confira a chave.",
+        "partIds": ["part.comfort.trunk-lock", "part.body.doors-hatch"],
+        "tools": ["chave de soquete", "chave de fenda"]
+      }
+    ],
+    "conclusion": "Se dobradiças, batentes, trava e fechadura estiverem em ordem e o capô/tampa continuar desalinhado ou sem travar firme, encaminhe a carroceria para funilaria antes de rodar.",
+    "sources": [
+      "manual-proprietario-gol-1995",
+      "manual-reparacion-gol-g2",
+      "manual-haynes-golf-jetta-mk2",
+      "catalogo-pecas-gol-saveiro-2008"
+    ],
+    "review": {
+      "status": "reviewed",
+      "notes": "Árvore conferida contra manuais/catálogo em 19/12/2026; conferência física pendente."
+    }
+  },
+  {
+    "id": "diag.cabin.trim-noise",
+    "vehicleId": "gol-1995-cli-16",
+    "systemId": "cabin",
+    "title": "Ruído de acabamento ou forro solto",
+    "slug": "ruido-de-acabamento-ou-forro-solto",
+    "symptom": "Estalos, vibração ou batidas em portas/painel/console/teto; forro do teto ou forro de porta solto/descolado.",
+    "summary": "Localize a origem, confira clipes/parafusos e forro do teto/portas antes de desmontar; use peças/fixações adequadas.",
+    "urgency": "low",
+    "order": 34,
+    "checks": [
+      {
+        "id": "diag.cabin.trim-noise.check-1",
+        "order": 1,
+        "title": "Localizar a fonte do ruído",
+        "test": "Com o carro parado e em teste curto em piso regular, pressione suavemente forros de porta, console, painel, forro do teto e tapetes para reproduzir/localizar o estalo.",
+        "expected": "Origem do ruído identificada em um acabamento/clipe/forro específico.",
+        "ifFailed": "Se o ruído for mecânico (suspensão/coluna/bancos), siga o diagnóstico do sistema correspondente.",
+        "partIds": [
+          "part.cabin.door-trims",
+          "part.cabin.center-console",
+          "part.cabin.headliner",
+          "part.cabin.interior-trim"
+        ],
+        "tools": ["pano limpo"],
+        "warning": "Não pressione com força plásticos antigos enquanto dirige; faça em local seguro/parado."
+      },
+      {
+        "id": "diag.cabin.trim-noise.check-2",
+        "order": 2,
+        "title": "Forro do teto e para-sóis/espelho",
+        "test": "Verifique se o forro do teto está descolado/bolhas nas bordas, se para-sóis/espelho interno estão fixos e se a luz interna/guarnições não vibram.",
+        "expected": "Forro colado/firme, para-sóis/espelho fixos e acabamentos do teto sem folga.",
+        "ifFailed": "Reaperte/encaixe para-sóis/espelho; recole o forro do teto com adesivo adequado ou troque o forro se danificado.",
+        "partIds": [
+          "part.cabin.headliner",
+          "part.cabin.sun-visors-mirror",
+          "part.lighting.interior-light"
+        ],
+        "tools": ["chave de fenda", "pano limpo"]
+      },
+      {
+        "id": "diag.cabin.trim-noise.check-3",
+        "order": 3,
+        "title": "Forros de porta, clipes e maçaneta interna",
+        "test": "Feche a porta e bata suavemente/pressione o forro nas bordas: procure clipes quebrados/soltos, forro encostando em fios/alto-falante ou maçaneta/varão folgado.",
+        "expected": "Forro de porta firme, clipes íntegros, maçaneta interna sem folga e sem contato com fios.",
+        "ifFailed": "Substitua clipes, alinhe o forro e reaperte fixações; corrija maçaneta/varão solto.",
+        "partIds": ["part.cabin.door-trims", "part.comfort.door-locks"],
+        "tools": ["chave de fenda", "ferramenta plástica"],
+        "warning": "Não puxe o forro pelos fios/alto-falante/maçaneta ao soltar clipes."
+      },
+      {
+        "id": "diag.cabin.trim-noise.check-4",
+        "order": 4,
+        "title": "Console central, tapetes e isoladores",
+        "test": "Verifique fixações do console no túnel, encaixes/tapetes soltos ou dobrados junto aos trilhos/pedais e presença de isoladores/anti-ruídos deslocados.",
+        "expected": "Console firme, tapetes encaixados sem tocar pedais/trilhos e isoladores no lugar.",
+        "ifFailed": "Reaperte/substitua clipes do console, recorte/instale tapetes e fixadores corretamente; nunca deixe tapete solto perto dos pedais.",
+        "partIds": ["part.cabin.center-console", "part.cabin.interior-trim"],
+        "tools": ["chave de fenda", "pano limpo"],
+        "warning": "Tapete solto junto aos pedais é risco de segurança; corrija imediatamente."
+      }
+    ],
+    "conclusion": "Se o ruído persistir após reapertar clipes/fixar forros e isolar a origem, encaminhe o acabamento/forro para oficina de estofaria ou funilaria.",
+    "sources": [
+      "manual-proprietario-gol-1995",
+      "manual-reparacion-gol-g2",
+      "manual-haynes-golf-jetta-mk2",
+      "catalogo-pecas-gol-saveiro-2008"
     ],
     "review": {
       "status": "reviewed",

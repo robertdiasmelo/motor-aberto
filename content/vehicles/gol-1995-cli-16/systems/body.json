@@ -62,6 +62,24 @@
       "assemblyId": "asm.body.shell",
       "partId": "part.body.doors-hatch",
       "quantity": 3
+    },
+    {
+      "id": "occ.body.hood",
+      "assemblyId": "asm.body.shell",
+      "partId": "part.body.hood",
+      "quantity": 1
+    },
+    {
+      "id": "occ.body.grille",
+      "assemblyId": "asm.body.trim",
+      "partId": "part.body.grille",
+      "quantity": 1
+    },
+    {
+      "id": "occ.body.front-fenders",
+      "assemblyId": "asm.body.shell",
+      "partId": "part.body.front-fenders",
+      "quantity": 2
     }
   ],
   "relations": [
@@ -85,6 +103,27 @@
       "from": "occ.body.doors-hatch",
       "to": ["occ.body.shell"],
       "description": "Portas e tampa traseira articulam-se na carroceria."
+    },
+    {
+      "id": "rel.body.hood.shell",
+      "type": "matesWith",
+      "from": "occ.body.hood",
+      "to": ["occ.body.shell", "occ.body.front-fenders"],
+      "description": "O capô articula-se nas dobradiças fixadas à carroceria e trava na travessa frontal, alinhando-se aos para-lamas."
+    },
+    {
+      "id": "rel.body.grille.radiator",
+      "type": "matesWith",
+      "from": "occ.body.grille",
+      "to": ["occ.cooling.radiator", "occ.body.bumpers"],
+      "description": "A grade fica à frente do radiador, entre os faróis e acima do para-choque dianteiro."
+    },
+    {
+      "id": "rel.body.front-fenders.shell",
+      "type": "matesWith",
+      "from": "occ.body.front-fenders",
+      "to": ["occ.body.shell", "occ.body.doors-hatch"],
+      "description": "Os para-lamas dianteiros fixam-se à carroceria ao redor das caixas de roda, junto ao capô e às portas."
     }
   ]
 }

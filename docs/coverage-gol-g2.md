@@ -5,11 +5,11 @@
 
 ## 1. Resumo executivo
 
-- **Base atual:** 149 peças em 17 sistemas, 73 montagens, 149 ocorrências e 141 relações mecânicas.
-- **Didática e mídia:** 149/149 peças com explicação simples, 149/149 com analogia e 149/149 com ilustração SVG própria. A prévia 3D detalhada cobre todas as 149 peças (25 no motor, 115 em nós de cena e 9 por reuso de nó) e não depende mais de modelos procedurais (validado por `scenePartModels.test.ts`).
-- **Prática:** 53 procedimentos (278 etapas, 10 com torque estruturado), 32 diagnósticos (155 verificações) e 10 etapas na trilha guiada. Todos os sistemas têm ao menos 1 procedimento e 1 diagnóstico.
-- **Oficina (dados duros):** 71/149 peças com OEM (128 referências ao todo, ~1,8 por peça com OEM); 102/149 com material; 149/149 com notas de serviço; 130/149 com ferramentas. **É aqui que está a maior lacuna.**
-- **Lacunas mapeadas:** 40 itens — 17 de Nível 1 (7 novas fichas + 10 kits de fixação/vedação/acabamento) e 23 de Nível 2 (internos/oficina). Se todo o Nível 1 for concluído, o catálogo passa de 149 para ~156 fichas de peça, com mais de uma centena de micro-peças dentro de kits — sem transformar cada parafuso em card.
+- **Base atual:** 156 peças em 17 sistemas, 73 montagens, 156 ocorrências e 148 relações mecânicas.
+- **Didática e mídia:** 156/156 peças com explicação simples, 156/156 com analogia e 156/156 com ilustração SVG própria. A prévia 3D detalhada cobre todas as 156 peças (25 no motor, 122 em nós de cena e 9 por reuso de nó) e não depende mais de modelos procedurais (validado por `scenePartModels.test.ts`).
+- **Prática:** 59 procedimentos (309 etapas, 10 com torque estruturado), 34 diagnósticos (165 verificações) e 10 etapas na trilha guiada. Todos os sistemas têm ao menos 1 procedimento e 1 diagnóstico.
+- **Oficina (dados duros):** 72/156 peças com OEM (129 referências ao todo, ~1,8 por peça com OEM); 109/156 com material; 156/156 com notas de serviço; 137/156 com ferramentas. **É aqui que está a maior lacuna.**
+- **Lacunas mapeadas:** 24 itens — 0 de Nível 1 (0 novas fichas + 0 kits de fixação/vedação/acabamento) e 24 de Nível 2 (internos/oficina). Se todo o Nível 1 for concluído, o catálogo passa de 156 para ~156 fichas de peça, com mais de uma centena de micro-peças dentro de kits — sem transformar cada parafuso em card.
 - **Universo do catálogo G2 (Edição 06/2008):** 2.124 páginas, 234 grupos e 4.270 entradas extraídas automaticamente; 393 citam literalmente a aplicação 505 (piso aproximado, ver ressalvas). O catálogo cobre todas as versões Gol/Saveiro 1994–2002; o laboratório foca a 505 base (Gol 2 portas 1.6 AP-1600 CFI, 1995).
 - **Estratégia:** níveis 1/2/3 + apresentação em camadas (Entender → No carro → Oficina) + micro-peças agrupadas em kits. O plano em lotes verticais está em [plan-cobertura-gol-g2.md](plan-cobertura-gol-g2.md).
 
@@ -40,27 +40,27 @@
 | 6. Rodas e pneus                         | 5       | 2      | 5       | 4       | 3 (0)           | 2 (9)          | 2/5        | 5/5         | 0 (0+0)                | 1          | 0               |
 | 7. Suspensão e direção                   | 12      | 4      | 12      | 11      | 2 (0)           | 2 (10)         | 2/12       | 8/12        | 0 (0+0)                | 2          | 0               |
 | 8. Freios                                | 11      | 4      | 11      | 11      | 4 (0)           | 2 (9)          | 2/11       | 7/11        | 0 (0+0)                | 2          | 0               |
-| 9. Carroceria e chassi                   | 4       | 4      | 4       | 3       | 1 (0)           | 1 (4)          | 0/4        | 2/4         | 9 (3+6)                | 2          | 3               |
+| 9. Carroceria e chassi                   | 7       | 4      | 7       | 6       | 4 (0)           | 2 (9)          | 1/7        | 5/7         | 0 (0+0)                | 2          | 0               |
 | 10. Lubrificação                         | 8       | 3      | 8       | 2       | 2 (2)           | 2 (10)         | 8/8        | 7/8         | 0 (0+0)                | 2          | 0               |
 | 11. Elétrica, partida e carga            | 8       | 5      | 8       | 8       | 4 (0)           | 2 (12)         | 1/8        | 4/8         | 0 (0+0)                | 1          | 0               |
 | 12. Iluminação e sinalização             | 9       | 4      | 9       | 9       | 4 (0)           | 2 (9)          | 0/9        | 5/9         | 0 (0+0)                | 1          | 0               |
 | 13. Painel e instrumentação              | 4       | 3      | 4       | 5       | 4 (0)           | 2 (10)         | 0/4        | 1/4         | 0 (0+0)                | 1          | 0               |
 | 14. Ventilação e aquecimento             | 5       | 3      | 5       | 4       | 4 (0)           | 2 (9)          | 1/5        | 2/5         | 0 (0+0)                | 1          | 0               |
 | 15. Limpadores e lavador                 | 7       | 4      | 7       | 6       | 4 (0)           | 2 (9)          | 0/7        | 3/7         | 0 (0+0)                | 1          | 0               |
-| 16. Cabine, segurança e acabamento       | 5       | 5      | 5       | 3       | 1 (0)           | 1 (4)          | 0/5        | 0/5         | 8 (4+4)                | 0          | 4               |
+| 16. Cabine, segurança e acabamento       | 9       | 5      | 9       | 7       | 4 (0)           | 2 (9)          | 0/9        | 4/9         | 0 (0+0)                | 1          | 0               |
 | 17. Travas, vidros, retrovisores e áudio | 7       | 6      | 7       | 6       | 4 (0)           | 2 (9)          | 0/7        | 2/7         | 0 (0+0)                | 3          | 0               |
-| **Total**                                | **149** | **73** | **149** | **141** | **53 (10)**     | **32 (155)**   | **71/149** | **102/149** | **17 (7+10)**          | **23**     | **7**           |
+| **Total**                                | **156** | **73** | **156** | **148** | **59 (10)**     | **34 (165)**   | **72/156** | **109/156** | **0 (0+0)**            | **24**     | **0**           |
 
 ### Dimensões de cobertura
 
 | Dimensão                   | O que mede                                              | Estado atual                                      | Leitura                                                                                                    |
 | -------------------------- | ------------------------------------------------------- | ------------------------------------------------- | ---------------------------------------------------------------------------------------------------------- |
-| **Identidade e navegação** | Peça com ocorrência, sistema, montagem e relações       | 149/149 ocorrências · 141 relações                | Base sólida; relações ainda concentradas em matesWith/elétricas/fluido — ampliar fixação/vedação com kits. |
+| **Identidade e navegação** | Peça com ocorrência, sistema, montagem e relações       | 156/156 ocorrências · 148 relações                | Base sólida; relações ainda concentradas em matesWith/elétricas/fluido — ampliar fixação/vedação com kits. |
 | **Didática**               | Explicação simples, analogia, mídia e localização       | 100,0% descrição · 100,0% analogia · 100,0% SVG   | Cobertura total; manter o mesmo padrão em cada peça nova.                                                  |
-| **3D**                     | Prévia 3D detalhada própria por peça                    | Todas as peças (25 motor + 115 cena + 9 reuso)    | Completo, mas o orçamento de GLBs está apertado (ver riscos no plano).                                     |
-| **Oficina**                | OEM, material, medidas, torques, ferramentas, variantes | 47,7% OEM · 68,5% material · 10 etapas com torque | Prioridade máxima: dados estruturados e kits de fixação/vedação.                                           |
-| **Prática**                | Procedimentos, diagnósticos, quiz e trilha              | 53 proc. · 32 diag. · 10 etapas                   | Todo sistema tem ao menos 1 de cada; faltam procedimentos de troca reais e diagnósticos mais profundos.    |
-| **Lacunas mapeadas**       | Itens candidatos com grupo de catálogo                  | 40 itens em 8 lotes                               | Inventário vivo; diminui conforme os lotes são concluídos.                                                 |
+| **3D**                     | Prévia 3D detalhada própria por peça                    | Todas as peças (25 motor + 122 cena + 9 reuso)    | Completo, mas o orçamento de GLBs está apertado (ver riscos no plano).                                     |
+| **Oficina**                | OEM, material, medidas, torques, ferramentas, variantes | 46,2% OEM · 69,9% material · 10 etapas com torque | Prioridade máxima: dados estruturados e kits de fixação/vedação.                                           |
+| **Prática**                | Procedimentos, diagnósticos, quiz e trilha              | 59 proc. · 34 diag. · 10 etapas                   | Todo sistema tem ao menos 1 de cada; faltam procedimentos de troca reais e diagnósticos mais profundos.    |
+| **Lacunas mapeadas**       | Itens candidatos com grupo de catálogo                  | 24 itens em 8 lotes                               | Inventário vivo; diminui conforme os lotes são concluídos.                                                 |
 
 ## 4. Universo do catálogo G2 × escopo do laboratório
 
@@ -81,14 +81,14 @@ O snapshot de **Catálogo de Peças e Acessórios Gol/Saveiro 1994–2002 — Ed
 | Rodas e pneus                                           | 5          | 3                  | 15      | 16                 | 0            |
 | Suspensão e direção                                     | 12         | 9                  | 79      | 176                | 17           |
 | Freios                                                  | 11         | 10                 | 99      | 206                | 26           |
-| Carroceria e chassi                                     | 4          | 27                 | 187     | 456                | 2            |
+| Carroceria e chassi                                     | 7          | 27                 | 187     | 456                | 2            |
 | Lubrificação                                            | 8          | 2                  | 35      | 82                 | 16           |
 | Elétrica, partida e carga                               | 8          | 14                 | 224     | 340                | 56           |
 | Iluminação e sinalização                                | 9          | 3                  | 30      | 37                 | 0            |
 | Painel e instrumentação                                 | 4          | 2                  | 31      | 36                 | 13           |
 | Ventilação e aquecimento                                | 5          | 12                 | 100     | 210                | 0            |
 | Limpadores e lavador                                    | 7          | 3                  | 17      | 54                 | 0            |
-| Cabine, segurança e acabamento                          | 5          | 22                 | 344     | 243                | 0            |
+| Cabine, segurança e acabamento                          | 9          | 22                 | 344     | 243                | 0            |
 | Travas, vidros, retrovisores e áudio                    | 7          | 13                 | 112     | 177                | 1            |
 | Insumos/ferramentas/fluidos (fora do catálogo didático) | —          | 3                  | 17      | 18                 | 0            |
 
@@ -405,56 +405,40 @@ Os lotes são fatias verticais: cada um fecha um conjunto de sistemas em conteú
 
 **Objetivo:** Finalizar o mapa visual e de acabamento: capô, grade/frisos, para-lamas, vedações, vidros, para-sóis, forro, tapetes, forros de porta e console.
 
-#### 9. Carroceria e chassi (`body`) — 4 peças hoje · +3 fichas N1 + 6 kits N1 · 2 itens N2
+#### 9. Carroceria e chassi (`body`) — 7 peças hoje · +0 fichas N1 + 0 kits N1 · 2 itens N2
 
 **Meta do sistema:** Carroceria com todos os painéis e acabamentos de serviço Nível 1 e vedações; estrutura entra em Nível 2.
 
 **Foco de micro-peças e dados:** Dobradiças/limitadores, vedações de capô/porta/tampa, frisos/emblemas, protetores de caixa de roda, fixação de vidros.
 
-| Candidato                                                       | Forma | Nível | Prioridade | Grupo(s)                     | Por que / observação                                                         |
-| --------------------------------------------------------------- | ----- | ----- | ---------- | ---------------------------- | ---------------------------------------------------------------------------- |
-| Borrachas e vedações de capô, portas e tampa traseira           | kit   | N1    | P0         | `845-00`                     | Guarnições/borrachas; infiltração, ruído e ferrugem.                         |
-| Capô, dobradiças e trava                                        | ficha | N1    | P0         | `823-10`                     | Capô, dobradiça 377 823 301, fechadura/trava e pontos de ferrugem.           |
-| Grade do radiador, emblema e frisos                             | ficha | N1    | P0         | `853-00`                     | Acabamento frontal; conferir versão CLi/ano e fixações.                      |
-| Dobradiças e limitadores das portas                             | kit   | N1    | P1         | `829-10`                     | Dobradiça/limitador; a fechadura fica no sistema conforto.                   |
-| Frisos, letreiros e emblema traseiro                            | kit   | N1    | P1         | `853-30`                     | Letreiro/modelo/emblema VW e fixações; variantes por versão.                 |
-| Painel frontal/travessa e suportes do radiador                  | kit   | N1    | P1         | `805-00`                     | Estrutura dianteira/travessa; verificar empenamento e ferrugem.              |
-| Para-lamas dianteiros                                           | ficha | N1    | P1         | `821-10`                     | Par esquerdo/direito; conferir fixação e para-barros.                        |
-| Protetores de caixa de roda/para-barros e fixações              | kit   | N1    | P1         | `829-10`, `821-10`           | Proteção contra água/pedra; pontos de ferrugem.                              |
-| Vidros, canaletas e guarnições (para-brisa, laterais, traseiro) | kit   | N1    | P1         | `845-00`, `845-10`, `847-10` | Vidros, canaletas e colagem; janela lateral basculante (847-10) se equipada. |
-| Painéis laterais, traseiros e caixas de roda                    | ficha | N2    | P2         | `809-00`, `813-00`, `803-30` | Estrutura/carroceria; serviço de funilaria, não item de desgaste.            |
-| Teto e travessas                                                | ficha | N2    | P2         | `817-10`                     | Estrutura do teto; aprofundar apenas em modo oficina.                        |
+| Candidato                                    | Forma | Nível | Prioridade | Grupo(s)                     | Por que / observação                                              |
+| -------------------------------------------- | ----- | ----- | ---------- | ---------------------------- | ----------------------------------------------------------------- |
+| Painéis laterais, traseiros e caixas de roda | ficha | N2    | P2         | `809-00`, `813-00`, `803-30` | Estrutura/carroceria; serviço de funilaria, não item de desgaste. |
+| Teto e travessas                             | ficha | N2    | P2         | `817-10`                     | Estrutura do teto; aprofundar apenas em modo oficina.             |
 
 **Lacunas de dados e oficina:**
 
-- Pontos típicos de ferrugem, vedantes/colas de vidro, torques de dobradiças/limitadores e alinhamento de painéis.
-- OEMs de capô, grade, frisos, emblemas, para-lamas, dobradiças e vedações por ano/versão 2 portas.
-- Método de inspeção de infiltração/ferrugem sem desmontar o carro de uso diário.
+- Pontos típicos de ferrugem, vedantes/colas de vidro, torques de dobradiças/limitadores/linguete e alinhamento de painéis: confirmar no manual/unidade.
+- OEMs/versões de capô, grade, frisos, emblemas, para-lamas, dobradiças, vedações e vidros por ano/versão 2 portas: validar na unidade.
+- Confirmar método de fixação dos vidros e presença de janela lateral basculante/para-barros na unidade; usar teste de água controlado para infiltração.
 
 **Prática sugerida:** procedimentos — Inspecionar vedações e infiltrações na carroceria; Ajustar capô/dobradiças e trava; Trocar frisos/emblemas e protetores de caixa de roda. Diagnósticos — Ampliar 'Água na cabine, ruído ou ferrugem' com vedações, vidros e drenos; Novo: capô ou tampa não fecha alinhado.
 
-#### 16. Cabine, segurança e acabamento (`cabin`) — 5 peças hoje · +4 fichas N1 + 4 kits N1 · 0 itens N2
+#### 16. Cabine, segurança e acabamento (`cabin`) — 9 peças hoje · +0 fichas N1 + 0 kits N1 · 1 item N2
 
 **Meta do sistema:** Cabine e acabamento interno completos no que é visual/tátil, sem fichas desnecessárias; airbag só se existir.
 
 **Foco de micro-peças e dados:** Fixação de para-sóis/espelho, forro/tapetes, forros de porta, console, trilhos de banco, cintos traseiros e maçanetas internas.
 
-| Candidato                                      | Forma | Nível | Prioridade | Grupo(s)           | Por que / observação                                                       |
-| ---------------------------------------------- | ----- | ----- | ---------- | ------------------ | -------------------------------------------------------------------------- |
-| Para-sóis e espelho retrovisor interno         | ficha | N1    | P0         | `857-50`           | Para-sóis, espelho interno, suportes e fixações; conferir versão.          |
-| Cintos traseiros, guias e fixações             | kit   | N1    | P1         | `857-70`, `857-60` | Cinto traseiro, guia e parafusos; amplia a ficha única de cintos.          |
-| Console central e suporte                      | ficha | N1    | P1         | `863-50`           | Console entre bancos, suporte e fixações; conferir versão.                 |
-| Forro do teto                                  | ficha | N1    | P1         | `867-00`           | Forro/tecido e cola; descolamento comum; conferir subgrupo no catálogo.    |
-| Forros de porta e painéis internos             | ficha | N1    | P1         | `867-00`, `867-40` | Forro de porta, bolso, maçaneta interna e fixações; coordena com conforto. |
-| Maçanetas internas, buchas e varões de comando | kit   | N1    | P1         | `867-00`, `837-00` | Maçaneta interna, bucha e haste; coordena com a fechadura no conforto.     |
-| Tapetes e isoladores acústicos                 | kit   | N1    | P1         | `863-00`, `863-20` | Tapetes, anti-ruídos e enchimentos; conferir peças do Gol 2 portas.        |
-| Trilhos, corrediças e coxins dos bancos        | kit   | N1    | P1         | `881-00`, `885-20` | Trilhos, parafusos e capas; banco solto é risco.                           |
+| Candidato                                                | Forma | Nível | Prioridade | Grupo(s)           | Por que / observação                                                                                        |
+| -------------------------------------------------------- | ----- | ----- | ---------- | ------------------ | ----------------------------------------------------------------------------------------------------------- |
+| Estrutura, espumas e molas internas dos bancos (Nível 2) | ficha | N2    | P2         | `881-00`, `885-20` | Serviço de estofaria/oficina; fixações, trilhos, cintos, forros e acabamentos já foram cobertos no Nível 1. |
 
 **Lacunas de dados e oficina:**
 
-- Tecidos/estofamento e cores por versão; torques de fixação de cinto e banco; airbag não é padrão nesta versão (só registrar se existir).
-- OEMs de para-sóis, espelho interno, forros, tapetes, console e cintos traseiros.
-- Cuidados ao remover forros/plásticos antigos e método de limpeza/colagem.
+- Tecidos/estofamento e cores por versão; torques de fixação de cinto e banco/trilhos: confirmar no manual e na unidade.
+- OEMs de para-sóis, espelho interno, forro do teto, forros de porta, tapetes, console e cintos traseiros: validar na unidade.
+- Adesivo/método de colagem do forro do teto e cuidados com plásticos antigos: confirmar instrução do fabricante/manual; airbag não é padrão nesta versão (só registrar se existir).
 
 **Prática sugerida:** procedimentos — Inspecionar fixação de bancos e cintos; Trocar/colar forro do teto (Nível 2); Remover forro de porta com cuidado. Diagnósticos — Ampliar 'Cinto travado ou banco solto' com trilhos e fixações; Novo: ruído de acabamento/forro solto.
 
@@ -514,7 +498,7 @@ Cada item Nível 1/2 só é dado como concluído quando:
 
 ## 8. Fontes e método
 
-- **Conteúdo:** bundle público `gol-1995-cli-16` (23 fontes catalogadas em `sources.json`, das quais 99 citações únicas por sistema — não somar como fontes distintas).
+- **Conteúdo:** bundle público `gol-1995-cli-16` (23 fontes catalogadas em `sources.json`, das quais 101 citações únicas por sistema — não somar como fontes distintas).
 - **Inventário:** `tools/content-coverage/data/gol-g2-inventory.json` (curadoria de lacunas e lotes; validado pelo script contra os IDs do conteúdo e os códigos do snapshot).
 - **Catálogo:** `tools/content-coverage/data/catalog-gol-g2-2008.json` — snapshot de cabeçalhos/contagens do PDF local `manual/catalogo_pecas_vw_gol_saveiro_1994_2002.pdf (ignorado pelo Git)`, citado como fonte `catalogo-pecas-gol-saveiro-2008`. O PDF, desenhos e pranchas não são redistribuídos.
 - **Regenerar:** `pnpm content:coverage --write`; conferir: `pnpm content:coverage --check`; resumo no terminal: `pnpm content:coverage`.

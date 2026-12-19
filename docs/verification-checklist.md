@@ -15,7 +15,7 @@
 
 **Revisor:** (nome/registro) **Data:** dd/mm/aaaa **Evidências:** (links/arquivos)
 
-## 2. Peças (149 do catálogo)
+## 2. Peças (156 do catálogo)
 
 | #   | Peça (`partId`) — sistema — OEM                                                                                                                                       | OEM | Local | Função | Evidência | Revisor / data |
 | --- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------- | --- | ----- | ------ | --------- | -------------- |
@@ -168,8 +168,15 @@
 | 147 | Limpador/lavador do vidro traseiro (se equipado) (`part.wipers.rear-wiper`) — Limpadores e lavador — OEM ref.: confirmar na unidade (condicional a confirmar)         | [ ] | [ ]   | [ ]    | [ ]       |                |
 | 148 | Fechadura e cilindro da tampa traseira (`part.comfort.trunk-lock`) — Travas, vidros, retrovisores e áudio — OEM ref.: confirmar na unidade                            | [ ] | [ ]   | [ ]    | [ ]       |                |
 | 149 | Antena e cabo (`part.comfort.antenna`) — Travas, vidros, retrovisores e áudio — OEM ref.: confirmar na unidade                                                        | [ ] | [ ]   | [ ]    | [ ]       |                |
+| 150 | Capô, dobradiças e trava (`part.body.hood`) — Carroceria e chassi — OEM ref.: 377 823 301                                                                             | [ ] | [ ]   | [ ]    | [ ]       |                |
+| 151 | Grade do radiador, emblema e frisos (`part.body.grille`) — Carroceria e chassi — OEM ref.: confirmar na unidade                                                       | [ ] | [ ]   | [ ]    | [ ]       |                |
+| 152 | Para-lamas dianteiros (`part.body.front-fenders`) — Carroceria e chassi — OEM ref.: confirmar na unidade                                                              | [ ] | [ ]   | [ ]    | [ ]       |                |
+| 153 | Para-sóis e espelho retrovisor interno (`part.cabin.sun-visors-mirror`) — Cabine, segurança e acabamento — OEM ref.: confirmar na unidade                             | [ ] | [ ]   | [ ]    | [ ]       |                |
+| 154 | Forro do teto (`part.cabin.headliner`) — Cabine, segurança e acabamento — OEM ref.: confirmar na unidade                                                              | [ ] | [ ]   | [ ]    | [ ]       |                |
+| 155 | Forros de porta e painéis internos (`part.cabin.door-trims`) — Cabine, segurança e acabamento — OEM ref.: confirmar na unidade                                        | [ ] | [ ]   | [ ]    | [ ]       |                |
+| 156 | Console central e suporte (`part.cabin.center-console`) — Cabine, segurança e acabamento — OEM ref.: confirmar na unidade                                             | [ ] | [ ]   | [ ]    | [ ]       |                |
 
-## 3. Procedimentos (53)
+## 3. Procedimentos (59)
 
 ### Trocar a junta da tampa de válvulas (`proc.engine.valve-cover-gasket`)
 
@@ -552,6 +559,48 @@
 ### Trocar vidro/base do retrovisor externo (`proc.comfort.mirror-glass`)
 
 - Passos: 4
+- [ ] Sequência reproduzível e segura na unidade física.
+- [ ] Ferramentas, avisos e critérios de verificação conferidos.
+- [ ] Evidência registrada sem placa/VIN/nº do motor. Revisor: (nome/registro) — Data: dd/mm/aaaa
+
+### Inspecionar vedações e infiltrações na carroceria (`proc.body.seals-leaks`)
+
+- Passos: 5
+- [ ] Sequência reproduzível e segura na unidade física.
+- [ ] Ferramentas, avisos e critérios de verificação conferidos.
+- [ ] Evidência registrada sem placa/VIN/nº do motor. Revisor: (nome/registro) — Data: dd/mm/aaaa
+
+### Ajustar capô, dobradiças e trava (`proc.body.hood-adjust`)
+
+- Passos: 5
+- [ ] Sequência reproduzível e segura na unidade física.
+- [ ] Ferramentas, avisos e critérios de verificação conferidos.
+- [ ] Evidência registrada sem placa/VIN/nº do motor. Revisor: (nome/registro) — Data: dd/mm/aaaa
+
+### Trocar frisos/emblemas e protetores de caixa de roda (`proc.body.trim-protectors`)
+
+- Passos: 5
+- [ ] Sequência reproduzível e segura na unidade física.
+- [ ] Ferramentas, avisos e critérios de verificação conferidos.
+- [ ] Evidência registrada sem placa/VIN/nº do motor. Revisor: (nome/registro) — Data: dd/mm/aaaa
+
+### Inspecionar fixação de bancos e cintos (`proc.cabin.seats-belts-check`)
+
+- Passos: 5
+- [ ] Sequência reproduzível e segura na unidade física.
+- [ ] Ferramentas, avisos e critérios de verificação conferidos.
+- [ ] Evidência registrada sem placa/VIN/nº do motor. Revisor: (nome/registro) — Data: dd/mm/aaaa
+
+### Trocar ou colar o forro do teto (`proc.cabin.headliner-replace`)
+
+- Passos: 6
+- [ ] Sequência reproduzível e segura na unidade física.
+- [ ] Ferramentas, avisos e critérios de verificação conferidos.
+- [ ] Evidência registrada sem placa/VIN/nº do motor. Revisor: (nome/registro) — Data: dd/mm/aaaa
+
+### Remover forro de porta com cuidado (`proc.cabin.door-trim-remove`)
+
+- Passos: 5
 - [ ] Sequência reproduzível e segura na unidade física.
 - [ ] Ferramentas, avisos e critérios de verificação conferidos.
 - [ ] Evidência registrada sem placa/VIN/nº do motor. Revisor: (nome/registro) — Data: dd/mm/aaaa

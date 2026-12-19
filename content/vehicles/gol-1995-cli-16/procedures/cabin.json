@@ -59,5 +59,281 @@
       "status": "reviewed",
       "notes": "Passos conferidos contra manuais em 18/12/2026; conferência física pendente."
     }
+  },
+  {
+    "id": "proc.cabin.seats-belts-check",
+    "vehicleId": "gol-1995-cli-16",
+    "systemId": "cabin",
+    "title": "Inspecionar fixação de bancos e cintos",
+    "slug": "inspecionar-fixacao-de-bancos-e-cintos",
+    "difficulty": 2,
+    "estimatedMinutes": 25,
+    "tools": ["chave de soquete", "lanterna", "pano limpo"],
+    "partIds": [
+      "part.cabin.front-seats",
+      "part.cabin.rear-seat",
+      "part.cabin.seat-belts",
+      "part.cabin.interior-trim"
+    ],
+    "safety": [
+      "Cintos e fixações são itens de segurança: não transporte passageiros com cinto/banco defeituoso.",
+      "Não altere, corte ou improvise cintos/fivelas; use peças homologadas e torque do manual da unidade.",
+      "Ao acessar parafusos sob tapetes/forrações, não deixe ferramentas soltas na cabine."
+    ],
+    "steps": [
+      {
+        "id": "proc.cabin.seats-belts-check.step-1",
+        "order": 1,
+        "title": "Inspecione trilhos, corrediças e travamento dos bancos",
+        "instruction": "Mova cada banco dianteiro pelo curso completo e verifique se trava firmemente em todas as posições, sem folga anormal, ruído ou corrediça solta; confira fixação do banco traseiro.",
+        "partIds": ["part.cabin.front-seats", "part.cabin.rear-seat"],
+        "tools": ["lanterna", "pano limpo"],
+        "verification": "Bancos travam em todas as posições e estão firmes ao balançar suavemente."
+      },
+      {
+        "id": "proc.cabin.seats-belts-check.step-2",
+        "order": 2,
+        "title": "Confira parafusos/fixações ao assoalho",
+        "instruction": "Com a lanterna, inspecione parafusos e pontos de fixação dos trilhos/bancos ao assoalho; reaperte com torque do manual da unidade se necessário e substitua parafusos corroídos/torcidos.",
+        "partIds": ["part.cabin.front-seats", "part.cabin.rear-seat"],
+        "tools": ["chave de soquete"],
+        "warning": "Torque correto conforme manual da unidade; parafuso faltando/torcido compromete a segurança.",
+        "verification": "Todos os parafusos presentes, íntegros e apertados no torque correto."
+      },
+      {
+        "id": "proc.cabin.seats-belts-check.step-3",
+        "order": 3,
+        "title": "Teste cintos dianteiros e traseiros",
+        "instruction": "Puxe cada cinto com firmeza para testar o travamento, destrave/trave as fivelas, puxe até o fim observando tecido/retrator e confira cintos/guias traseiros (se equipados).",
+        "partIds": ["part.cabin.seat-belts"],
+        "tools": ["lanterna", "pano limpo"],
+        "warning": "Não transporte passageiros com cinto/fivela danificado ou retrator que não trave.",
+        "verification": "Cintos travam sob puxão firme, recolhem, tecido íntegro e fivelas prendem/soltam corretamente."
+      },
+      {
+        "id": "proc.cabin.seats-belts-check.step-4",
+        "order": 4,
+        "title": "Verifique guias e pontos de fixação dos cintos",
+        "instruction": "Inspecione guias, ancoragens e parafusos dos cintos quanto a desgaste, ferrugem ou folga; substitua peças danificadas por conjuntos adequados.",
+        "partIds": ["part.cabin.seat-belts"],
+        "tools": ["chave de soquete", "lanterna"],
+        "verification": "Guias/ancoragens íntegras e parafusos firmes no torque do manual."
+      },
+      {
+        "id": "proc.cabin.seats-belts-check.step-5",
+        "order": 5,
+        "title": "Confira acabamento e registre",
+        "instruction": "Reinstale tapetes/forrações removidos sem prender comandos de banco/cintos, teste banco/cinto novamente e registre qualquer pendência.",
+        "partIds": [
+          "part.cabin.interior-trim",
+          "part.cabin.front-seats",
+          "part.cabin.rear-seat",
+          "part.cabin.seat-belts"
+        ],
+        "tools": ["pano limpo"],
+        "verification": "Acabamento no lugar, bancos/cintos operando e resultado registrado."
+      }
+    ],
+    "sources": [
+      "catalogo-pecas-gol-saveiro-2008",
+      "manual-proprietario-gol-1995",
+      "manual-reparacion-gol-g2",
+      "manual-haynes-golf-jetta-mk2"
+    ],
+    "review": {
+      "status": "reviewed",
+      "notes": "Passos conferidos contra manuais e catálogo em 19/12/2026; valores pendentes de conferência física estão explicitados no texto."
+    }
+  },
+  {
+    "id": "proc.cabin.headliner-replace",
+    "vehicleId": "gol-1995-cli-16",
+    "systemId": "cabin",
+    "title": "Trocar ou colar o forro do teto",
+    "slug": "trocar-ou-colar-o-forro-do-teto",
+    "difficulty": 3,
+    "estimatedMinutes": 90,
+    "tools": [
+      "chave de fenda",
+      "ferramenta plástica",
+      "pano limpo",
+      "lanterna",
+      "adesivo adequado"
+    ],
+    "partIds": [
+      "part.cabin.headliner",
+      "part.cabin.sun-visors-mirror",
+      "part.cabin.interior-trim",
+      "part.lighting.interior-light"
+    ],
+    "safety": [
+      "Trabalhe com o forro apoiado (preferencialmente duas pessoas): forro pesado pode quebrar plásticos ou trincar o para-brisa.",
+      "Use adesivo adequado a altas temperaturas em local ventilado; proteja bancos/console e respeite o tempo de cura.",
+      "Não force guarnições/para-sóis/luz interna antigos: libere travas com ferramenta plástica."
+    ],
+    "steps": [
+      {
+        "id": "proc.cabin.headliner-replace.step-1",
+        "order": 1,
+        "title": "Proteja a cabine e remova acabamentos do teto",
+        "instruction": "Estacione em local ventilado/área coberta, proteja bancos/console com panos e remova com cuidado guarnições, para-sóis, espelho interno e luz interna (se necessário) para liberar a borda do forro.",
+        "partIds": [
+          "part.cabin.sun-visors-mirror",
+          "part.lighting.interior-light",
+          "part.cabin.interior-trim"
+        ],
+        "tools": ["chave de fenda", "ferramenta plástica", "pano limpo"],
+        "verification": "Acabamentos removidos sem quebrar travas/encaixes e cabine protegida."
+      },
+      {
+        "id": "proc.cabin.headliner-replace.step-2",
+        "order": 2,
+        "title": "Remova o forro antigo com apoio",
+        "instruction": "Com ajuda, solte o forro antigo das bordas/cola com cuidado, mantendo-o apoiado enquanto sai; evite puxar pelo tecido para não dobrar a estrutura ou riscar a cabine.",
+        "partIds": ["part.cabin.headliner"],
+        "tools": ["ferramenta plástica", "pano limpo"],
+        "warning": "Não deixe o forro cair sobre volante/console nem apoiar ponta no para-brisa.",
+        "verification": "Forro removido inteiro/sem danificar teto interno, para-brisa ou plásticos."
+      },
+      {
+        "id": "proc.cabin.headliner-replace.step-3",
+        "order": 3,
+        "title": "Limpe o teto e prepare o forro/adesivo",
+        "instruction": "Remova resíduo de cola/espuma solta do teto interno, limpe/seque a superfície e teste o encaixe do forro novo (ou reaproveitado) antes de aplicar o adesivo adequado conforme instrução do fabricante.",
+        "partIds": ["part.cabin.headliner"],
+        "tools": ["pano limpo", "adesivo adequado"],
+        "warning": "Adesivo em local ventilado; teste em área pequena e respeite o tempo de pega.",
+        "verification": "Superfície limpa/seca, forro alinhado e adesivo compatível pronto para aplicação."
+      },
+      {
+        "id": "proc.cabin.headliner-replace.step-4",
+        "order": 4,
+        "title": "Cole/instale o forro de dentro para fora",
+        "instruction": "Posicione o forro centralizado, fixe a região central e avance para as bordas alisando para evitar bolhas/dobras; encaixe nas guarnições/bordas conforme o projeto.",
+        "partIds": ["part.cabin.headliner"],
+        "tools": ["pano limpo"],
+        "verification": "Forro esticado, sem bolhas/dobras, encaixado nas bordas."
+      },
+      {
+        "id": "proc.cabin.headliner-replace.step-5",
+        "order": 5,
+        "title": "Reinstale para-sóis, espelho, luz e guarnições",
+        "instruction": "Recoloque guarnições, para-sóis, espelho interno e luz interna nos encaixes originais, conferindo fixação e alinhamento sem forçar plásticos.",
+        "partIds": [
+          "part.cabin.sun-visors-mirror",
+          "part.lighting.interior-light",
+          "part.cabin.interior-trim"
+        ],
+        "tools": ["chave de fenda", "ferramenta plástica"],
+        "verification": "Acabamentos firmes/alinhados e luz interna funcionando (se aplicável)."
+      },
+      {
+        "id": "proc.cabin.headliner-replace.step-6",
+        "order": 6,
+        "title": "Aguarde cura e inspecione",
+        "instruction": "Respeite o tempo de cura do adesivo, inspecione bordas/regiões coladas e faça um teste curto observando ruído/vibração ou descolamento.",
+        "partIds": ["part.cabin.headliner"],
+        "tools": ["pano limpo"],
+        "verification": "Forro firme/sem descolamento após cura e sem ruído anormal."
+      }
+    ],
+    "sources": [
+      "manual-proprietario-gol-1995",
+      "manual-reparacion-gol-g2",
+      "manual-haynes-golf-jetta-mk2"
+    ],
+    "review": {
+      "status": "reviewed",
+      "notes": "Passos conferidos contra manuais e catálogo em 19/12/2026; valores pendentes de conferência física estão explicitados no texto."
+    }
+  },
+  {
+    "id": "proc.cabin.door-trim-remove",
+    "vehicleId": "gol-1995-cli-16",
+    "systemId": "cabin",
+    "title": "Remover forro de porta com cuidado",
+    "slug": "remover-forro-de-porta-com-cuidado",
+    "difficulty": 2,
+    "estimatedMinutes": 30,
+    "tools": ["chave de fenda", "ferramenta plástica", "pano limpo", "lanterna"],
+    "partIds": [
+      "part.cabin.door-trims",
+      "part.comfort.window-regulators",
+      "part.comfort.door-locks"
+    ],
+    "safety": [
+      "Desligue a chave; se o vidro for elétrico (opcional condicional), desconecte a bateria antes de mexer na fiação/forro.",
+      "Apoie o vidro antes de acessar a máquina (ver sistema conforto) e não puxe pelos fios/alto-falante/maçaneta.",
+      "Clipes/plásticos antigos quebram fácil: use ferramenta plástica e guarde/substitua clipes quebrados."
+    ],
+    "steps": [
+      {
+        "id": "proc.cabin.door-trim-remove.step-1",
+        "order": 1,
+        "title": "Identifique fixações e remova acessórios do forro",
+        "instruction": "Com a porta fechada/vidro apoiado, localize parafusos, tampa do puxador, maçaneta interna/apliche de manivela e alto-falante; remova/libere os acessórios com cuidado sem soltar fios.",
+        "partIds": [
+          "part.cabin.door-trims",
+          "part.comfort.window-regulators",
+          "part.comfort.door-locks"
+        ],
+        "tools": ["chave de fenda", "ferramenta plástica", "lanterna"],
+        "verification": "Parafusos/acessórios do forro identificados e soltos sem quebrar encaixes."
+      },
+      {
+        "id": "proc.cabin.door-trim-remove.step-2",
+        "order": 2,
+        "title": "Libere os clipes e retire o forro apoiado",
+        "instruction": "Insira ferramenta plástica junto aos clipes nas bordas e solte um a um, mantendo o forro apoiado; desencaixe puxando para cima/para fora conforme o manual, sem puxar pelos fios.",
+        "partIds": ["part.cabin.door-trims"],
+        "tools": ["ferramenta plástica", "pano limpo"],
+        "warning": "Não puxe o forro pelas mãos/apoiar todo o peso em um clipe; ele pode quebrar ou trincar o painel.",
+        "verification": "Forro removido com clipes preservados (ou substituíveis) e sem rasgos."
+      },
+      {
+        "id": "proc.cabin.door-trim-remove.step-3",
+        "order": 3,
+        "title": "Desconecte comandos/fiação se necessário",
+        "instruction": "Se precisar remover o forro da porta, desconecte com cuidado o conector do alto-falante/comando (se houver) e solte o varão/maçaneta interna conforme aplicável, apoiando o forro em superfície limpa.",
+        "partIds": [
+          "part.cabin.door-trims",
+          "part.comfort.window-regulators",
+          "part.comfort.door-locks"
+        ],
+        "tools": ["chave de fenda"],
+        "verification": "Forro removido/apoiado sem fios tensionados ou quebrados."
+      },
+      {
+        "id": "proc.cabin.door-trim-remove.step-4",
+        "order": 4,
+        "title": "Inspecione e remonte com clipes novos",
+        "instruction": "Aproveite para inspecionar clipes, guarnição, maçaneta/varão e passagem de fios; substitua clipes quebrados, reconecte comandos, alinhe o forro e fixe parafusos sem exagerar.",
+        "partIds": ["part.cabin.door-trims", "part.comfort.door-locks"],
+        "tools": ["chave de fenda", "ferramenta plástica"],
+        "verification": "Forro alinhado/firme, clipes novos no lugar e comandos reconectados."
+      },
+      {
+        "id": "proc.cabin.door-trim-remove.step-5",
+        "order": 5,
+        "title": "Teste maçaneta, vidro e ruído",
+        "instruction": "Teste abrir a porta pela maçaneta interna/externa, percorra o vidro completo e bata/freie suavemente em baixa velocidade ouvindo ruído de acabamento.",
+        "partIds": [
+          "part.cabin.door-trims",
+          "part.comfort.window-regulators",
+          "part.comfort.door-locks"
+        ],
+        "tools": ["pano limpo"],
+        "verification": "Maçaneta e vidro funcionam, forro firme e sem ruído de clipe solto."
+      }
+    ],
+    "sources": [
+      "manual-proprietario-gol-1995",
+      "manual-reparacion-gol-g2",
+      "manual-haynes-golf-jetta-mk2"
+    ],
+    "review": {
+      "status": "reviewed",
+      "notes": "Passos conferidos contra manuais e catálogo em 19/12/2026; valores pendentes de conferência física estão explicitados no texto."
+    }
   }
 ]

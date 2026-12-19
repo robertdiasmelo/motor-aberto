@@ -16,9 +16,9 @@ describe("conteúdo do Gol 1995", () => {
     expect(bundle.vehicle.powertrain).toBe("combustion");
     expect(bundle.systems).toHaveLength(17);
     expect(bundle.systems[0]?.assemblies).toHaveLength(12);
-    expect(bundle.parts).toHaveLength(149);
-    expect(bundle.procedures).toHaveLength(53);
-    expect(bundle.diagnostics).toHaveLength(32);
+    expect(bundle.parts).toHaveLength(156);
+    expect(bundle.procedures).toHaveLength(59);
+    expect(bundle.diagnostics).toHaveLength(34);
     expect(bundle.diagnostics.map((d) => d.id)).toEqual([
       "diag.cooling.overheat",
       "diag.ignition.rough-idle",
@@ -52,6 +52,8 @@ describe("conteúdo do Gol 1995", () => {
       "diag.hvac.blower-max-only",
       "diag.wipers.park-position",
       "diag.comfort.manual-window",
+      "diag.body.hood-alignment",
+      "diag.cabin.trim-noise",
     ]);
     expect(bundle.systems[0]?.occurrences).toHaveLength(23);
     expect(bundle.systems[0]?.relations).toHaveLength(26);
@@ -77,6 +79,8 @@ describe("conteúdo do Gol 1995", () => {
     expect(bundle.systems[7]?.occurrences).toHaveLength(11);
     expect(bundle.systems[7]?.relations).toHaveLength(11);
     expect(bundle.systems[8]?.id).toBe("body");
+    expect(bundle.systems[8]?.occurrences).toHaveLength(7);
+    expect(bundle.systems[8]?.relations).toHaveLength(6);
     expect(bundle.systems[9]?.id).toBe("lubrication");
     expect(bundle.systems[9]?.occurrences).toHaveLength(8);
     expect(bundle.systems[10]?.id).toBe("electrical");
@@ -95,6 +99,8 @@ describe("conteúdo do Gol 1995", () => {
     expect(bundle.systems[14]?.occurrences).toHaveLength(7);
     expect(bundle.systems[14]?.relations).toHaveLength(6);
     expect(bundle.systems[15]?.id).toBe("cabin");
+    expect(bundle.systems[15]?.occurrences).toHaveLength(9);
+    expect(bundle.systems[15]?.relations).toHaveLength(7);
     expect(bundle.systems[16]?.id).toBe("comfort");
     expect(bundle.systems[16]?.occurrences).toHaveLength(7);
     expect(bundle.systems[16]?.relations).toHaveLength(6);

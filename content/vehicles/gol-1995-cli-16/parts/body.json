@@ -40,6 +40,279 @@
         "credit": "Ilustração própria Motor Aberto",
         "license": "CC BY-SA 4.0"
       }
+    ],
+    "technicalFacts": [
+      {
+        "id": "fact.body.shell.seals",
+        "label": "Borrachas e vedações",
+        "value": "Conferir guarnições de capô, portas e tampa, canaletas/guarnições de vidro e drenos; infiltração causa ruído/ferrugem",
+        "sources": ["manual-proprietario-gol-1995", "manual-reparacion-gol-g2"],
+        "confidence": "low",
+        "status": "to-confirm"
+      },
+      {
+        "id": "fact.body.shell.front-panel",
+        "label": "Painel frontal/travessa e suportes",
+        "value": "Conferir empenamento, ferrugem e fixações dos suportes do radiador/travessa dianteira; OEM/torques a confirmar",
+        "sources": ["catalogo-pecas-gol-saveiro-2008", "manual-reparacion-gol-g2"],
+        "confidence": "low",
+        "status": "to-confirm"
+      },
+      {
+        "id": "fact.body.shell.wheel-arch",
+        "label": "Protetores de caixa de roda/para-barros",
+        "value": "Conferir presença, fixação e pontos de ferrugem atrás dos para-barros (grupos 829-10/821-10)",
+        "sources": ["catalogo-pecas-gol-saveiro-2008", "manual-proprietario-gol-1995"],
+        "confidence": "low",
+        "status": "to-confirm"
+      }
+    ],
+    "kits": [
+      {
+        "id": "kit.body.shell.weatherstrips",
+        "name": "Borrachas e vedações de capô, portas e tampa traseira",
+        "type": "seal",
+        "description": "Guarnições/borrachas de capô, portas e tampa traseira que vedam contra água, poeira e ruído; ressecadas causam infiltração, ruído e ferrugem.",
+        "status": "to-confirm",
+        "sources": [
+          "catalogo-pecas-gol-saveiro-2008",
+          "manual-proprietario-gol-1995",
+          "manual-reparacion-gol-g2"
+        ],
+        "items": [
+          {
+            "id": "item.body.shell.weatherstrips.door",
+            "name": "Borrachas de vedação das portas (contorno)",
+            "quantity": 2,
+            "specification": "Conferir perfil/comprimento e fixação",
+            "position": "Batente/contorno das portas",
+            "status": "to-confirm",
+            "note": "Catálogo 2008 grupo 845-00; confirmar perfil da versão 2 portas."
+          },
+          {
+            "id": "item.body.shell.weatherstrips.hood",
+            "name": "Borrachas/vedações do capô",
+            "quantity": 1,
+            "specification": "Conferir perfil e pontos de encaixe",
+            "position": "Borda/travessa do compartimento do motor",
+            "status": "to-confirm",
+            "note": "Evitam água/ruído na frente; conferir também drenos."
+          },
+          {
+            "id": "item.body.shell.weatherstrips.hatch",
+            "name": "Borracha de vedação da tampa traseira (hatch)",
+            "quantity": 1,
+            "specification": "Conferir perfil/comprimento",
+            "position": "Contorno da tampa traseira",
+            "status": "to-confirm",
+            "note": "Borracha cansada ou fora do canal deixa água entrar no porta-malas."
+          },
+          {
+            "id": "item.body.shell.weatherstrips.clips",
+            "name": "Presilhas/fixações das guarnições",
+            "quantity": 1,
+            "specification": "Conferir quantidade/estado",
+            "position": "Canais das borrachas",
+            "status": "to-confirm"
+          }
+        ]
+      },
+      {
+        "id": "kit.body.shell.front-panel",
+        "name": "Painel frontal/travessa e suportes do radiador",
+        "type": "mount",
+        "description": "Estrutura dianteira/travessa e suportes do radiador; conferir empenamento, corrosão e fixações antes de alinhar capô/para-choques.",
+        "status": "to-confirm",
+        "sources": [
+          "catalogo-pecas-gol-saveiro-2008",
+          "manual-reparacion-gol-g2",
+          "manual-ap1800-vw-ford"
+        ],
+        "items": [
+          {
+            "id": "item.body.shell.front-panel.panel",
+            "name": "Painel frontal/travessa dianteira",
+            "quantity": 1,
+            "specification": "Conferir versão/estado (empenamento/ferrugem)",
+            "position": "Frente do compartimento do motor",
+            "status": "to-confirm",
+            "note": "Catálogo 2008 grupo 805-00; serviço de funilaria se deformado."
+          },
+          {
+            "id": "item.body.shell.front-panel.supports",
+            "name": "Suportes do radiador/inferior e superior",
+            "quantity": 1,
+            "specification": "Conferir quantidade/estado",
+            "position": "Apoio do radiador na travessa",
+            "status": "to-confirm",
+            "note": "Conferir borrachas/coxins em conjunto com o sistema de arrefecimento."
+          },
+          {
+            "id": "item.body.shell.front-panel.bolts",
+            "name": "Parafusos de fixação do painel/suportes",
+            "quantity": 1,
+            "specification": "Conferir quantidade/medida",
+            "position": "Travessa/suportes do radiador",
+            "status": "to-confirm",
+            "torque": "Conferir no manual da unidade (não consolidado nas fontes)"
+          }
+        ]
+      },
+      {
+        "id": "kit.body.shell.windows-seals",
+        "name": "Vidros, canaletas e guarnições (para-brisa, laterais, traseiro)",
+        "type": "seal",
+        "description": "Vidros, canaletas, guarnições e colagem do para-brisa, laterais e vidro traseiro; janela lateral basculante considerada se equipada e confirmada na unidade.",
+        "status": "to-confirm",
+        "sources": [
+          "catalogo-pecas-gol-saveiro-2008",
+          "manual-proprietario-gol-1995",
+          "manual-reparacion-gol-g2",
+          "manual-haynes-golf-jetta-mk2"
+        ],
+        "items": [
+          {
+            "id": "item.body.shell.windows-seals.windshield",
+            "name": "Vidro para-brisa com guarnição/cola",
+            "quantity": 1,
+            "specification": "Conferir versão e método de fixação (cola/borracha)",
+            "position": "Frente da cabine",
+            "status": "to-confirm",
+            "note": "Catálogo 2008 grupos 845-00/845-10; troca normalmente exige vidraceiro/cola adequada."
+          },
+          {
+            "id": "item.body.shell.windows-seals.side-glass",
+            "name": "Vidros laterais e canaletas/guarnições",
+            "quantity": 2,
+            "specification": "Conferir lado/versão e canaleta",
+            "position": "Portas laterais",
+            "status": "to-confirm",
+            "note": "Vidro trincado/riscado ou canaleta dura causa ruído/travamento (coordena com conforto)."
+          },
+          {
+            "id": "item.body.shell.windows-seals.rear-glass",
+            "name": "Vidro traseiro (hatch) e guarnição/cola",
+            "quantity": 1,
+            "specification": "Conferir versão e vedação",
+            "position": "Tampa traseira",
+            "status": "to-confirm",
+            "note": "Conferir se há limpador traseiro opcional na unidade (sistema limpadores)."
+          },
+          {
+            "id": "item.body.shell.windows-seals.vent-glass",
+            "name": "Janela lateral basculante (se equipada)",
+            "quantity": 1,
+            "specification": "Conferir presença/versão e borrachas",
+            "position": "Lateral traseira (conferir)",
+            "status": "to-confirm",
+            "note": "Grupo 847-10: condicional, confirmar na unidade antes de considerar peça."
+          },
+          {
+            "id": "item.body.shell.windows-seals.sealant-clips",
+            "name": "Cola/vedante de vidro e presilhas de acabamento",
+            "quantity": 1,
+            "specification": "Conferir compatibilidade com o método de fixação",
+            "position": "Encaixes dos vidros",
+            "status": "to-confirm",
+            "note": "Usar vedante/cola apropriados e deixar curar conforme instrução."
+          }
+        ],
+        "applicability": {
+          "status": "to-confirm",
+          "note": "Confirmar método de fixação dos vidros e presença da janela lateral basculante na unidade."
+        }
+      },
+      {
+        "id": "kit.body.shell.badges",
+        "name": "Frisos, letreiros e emblema traseiro",
+        "type": "clip",
+        "description": "Frisos, letreiros/modelo e emblema VW traseiro com clipes/fixações; variantes por versão/ano e acabamento.",
+        "status": "to-confirm",
+        "sources": [
+          "catalogo-pecas-gol-saveiro-2008",
+          "manual-proprietario-gol-1995",
+          "manual-reparacion-gol-g2"
+        ],
+        "items": [
+          {
+            "id": "item.body.shell.badges.rear-emblem",
+            "name": "Emblema traseiro VW",
+            "quantity": 1,
+            "specification": "Conferir versão/acabamento",
+            "position": "Tampa traseira",
+            "status": "to-confirm",
+            "note": "Catálogo 2008 grupo 853-30; confirmar dimensão/fixação da versão."
+          },
+          {
+            "id": "item.body.shell.badges.lettering",
+            "name": "Letreiro/modelo traseiro",
+            "quantity": 1,
+            "specification": "Conferir versão (ex.: CLi 1.6)",
+            "position": "Tampa traseira",
+            "status": "to-confirm",
+            "note": "Pode variar por ano/versão; confirmar na unidade."
+          },
+          {
+            "id": "item.body.shell.badges.side-strips",
+            "name": "Frisos/protetores laterais",
+            "quantity": 2,
+            "specification": "Conferir perfil/comprimento/lado",
+            "position": "Laterais das portas/para-lamas",
+            "status": "to-confirm",
+            "note": "Conferir se a unidade possui frisos protetores de fábrica."
+          },
+          {
+            "id": "item.body.shell.badges.clips",
+            "name": "Clipes/fita de fixação de emblemas e frisos",
+            "quantity": 1,
+            "specification": "Conferir tipo/compatibilidade",
+            "position": "Encaixes dos frisos/emblemas",
+            "status": "to-confirm",
+            "note": "Evitar parafusar/furar pintura; usar fixação original/adesiva adequada."
+          }
+        ]
+      },
+      {
+        "id": "kit.body.shell.wheel-arch-protectors",
+        "name": "Protetores de caixa de roda/para-barros e fixações",
+        "type": "clip",
+        "description": "Protetores/para-barros das quatro caixas de roda e fixações; protegem contra água/pedras e são ponto comum de ferrugem quando soltos.",
+        "status": "to-confirm",
+        "sources": [
+          "catalogo-pecas-gol-saveiro-2008",
+          "manual-proprietario-gol-1995",
+          "manual-reparacion-gol-g2"
+        ],
+        "items": [
+          {
+            "id": "item.body.shell.wheel-arch-protectors.mudflaps",
+            "name": "Para-barros dianteiros e traseiros",
+            "quantity": 4,
+            "specification": "Conferir quantidade/lado e versão",
+            "position": "Atrás das quatro rodas",
+            "status": "to-confirm",
+            "note": "Grupos 829-10/821-10; conferir se a unidade usa todos os para-barros."
+          },
+          {
+            "id": "item.body.shell.wheel-arch-protectors.arch-protectors",
+            "name": "Protetores/proteções de caixa de roda",
+            "quantity": 2,
+            "specification": "Conferir versão/lado (se aplicável)",
+            "position": "Caixas de roda dianteiras/traseiras",
+            "status": "to-confirm",
+            "note": "Confirmar se a versão possui protetor plástico interno."
+          },
+          {
+            "id": "item.body.shell.wheel-arch-protectors.clips-bolts",
+            "name": "Clipes/parafusos de fixação",
+            "quantity": 1,
+            "specification": "Conferir quantidade/medida",
+            "position": "Fixação dos para-barros/protetores",
+            "status": "to-confirm",
+            "note": "Fixação solta acumula água/lama e acelera ferrugem."
+          }
+        ]
+      }
     ]
   },
   {
@@ -81,6 +354,16 @@
         "alt": "Ilustração esquemática de Para-choques dianteiro e traseiro",
         "credit": "Ilustração própria Motor Aberto",
         "license": "CC BY-SA 4.0"
+      }
+    ],
+    "technicalFacts": [
+      {
+        "id": "fact.body.bumpers.clips",
+        "label": "Grampos/fixações e alinhamento",
+        "value": "Conferir grampos, suportes e alinhamento com para-lamas/carroceria; trincas/pontas soltas exigem reparo",
+        "sources": ["manual-proprietario-gol-1995", "manual-reparacion-gol-g2"],
+        "confidence": "low",
+        "status": "to-confirm"
       }
     ]
   },
@@ -159,6 +442,279 @@
         "type": "diagram",
         "url": "/part-illustrations/part.body.doors-hatch.svg",
         "alt": "Ilustração esquemática de Portas e tampa traseira (hatch)",
+        "credit": "Ilustração própria Motor Aberto",
+        "license": "CC BY-SA 4.0"
+      }
+    ],
+    "technicalFacts": [
+      {
+        "id": "fact.body.doors-hatch.hinges",
+        "label": "Dobradiças e limitadores",
+        "value": "Conferir folga, ruído, estado dos pinos/parafusos e pontos de ferrugem; torques conforme manual da unidade (não consolidados)",
+        "sources": ["manual-reparacion-gol-g2", "manual-haynes-golf-jetta-mk2"],
+        "confidence": "low",
+        "status": "to-confirm"
+      }
+    ],
+    "kits": [
+      {
+        "id": "kit.body.doors-hatch.hinges-stops",
+        "name": "Dobradiças e limitadores das portas",
+        "type": "other",
+        "description": "Dobradiças, pinos e limitadores das portas que sustentam e controlam a abertura; a fechadura fica no sistema conforto.",
+        "status": "to-confirm",
+        "sources": [
+          "catalogo-pecas-gol-saveiro-2008",
+          "manual-reparacion-gol-g2",
+          "manual-haynes-golf-jetta-mk2"
+        ],
+        "items": [
+          {
+            "id": "item.body.doors-hatch.hinges-stops.hinge",
+            "name": "Dobradiça da porta (superior/inferior)",
+            "quantity": 4,
+            "specification": "Conferir quantidade/versão e lado",
+            "position": "Encaixe porta × carroceria",
+            "status": "to-confirm",
+            "note": "Catálogo 2008 grupo 829-10; confirmar pinos/parafusos e folga."
+          },
+          {
+            "id": "item.body.doors-hatch.hinges-stops.check-strap",
+            "name": "Limitador de abertura da porta",
+            "quantity": 2,
+            "specification": "Conferir versão/estado",
+            "position": "Entre porta e coluna",
+            "status": "to-confirm",
+            "note": "Limitador solto/estalando pode danificar dobradiça/porta."
+          },
+          {
+            "id": "item.body.doors-hatch.hinges-stops.pins-bolts",
+            "name": "Pinos/parafusos de fixação das dobradiças",
+            "quantity": 1,
+            "specification": "Conferir quantidade/medida",
+            "position": "Dobradiças das portas",
+            "status": "to-confirm",
+            "torque": "Conferir no manual da unidade (não consolidado nas fontes)"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "part.body.hood",
+    "systemId": "body",
+    "assemblyId": "asm.body.shell",
+    "kind": "structural",
+    "name": "Capô, dobradiças e trava",
+    "slug": "capo-dobradicas-e-trava",
+    "aliases": ["capô", "capot", "dobradiça do capô", "trava do capô", "hood"],
+    "function": "Cobre e protege o compartimento do motor, abre para acesso à manutenção e trava na carroceria para não levantar com o carro em movimento.",
+    "location": "Frente da carroceria, articulado por duas dobradiças na travessa dianteira e travado por fechadura/linguete e cabo.",
+    "material": "Aço estampado pintado com reforços internos, dobradiças metálicas, trava/linguete e cabo",
+    "oemNumbers": ["377 823 301"],
+    "serviceNotes": [
+      "Dobradiça de referência do catálogo 2008: 377 823 301 (grupo 823-10); confirmar lado/versão e OEM do capô/trava na unidade.",
+      "Pontos comuns de ferrugem: borda inferior, regiões das dobradiças e linguete; manter drenos e articulações limpos.",
+      "Capô que não alinha ou não trava totalmente deve ser ajustado nas dobradiças/linguete e ter o cabo/trava inspecionados antes de rodar."
+    ],
+    "tools": ["chave de soquete", "chave de fenda", "lanterna", "pano limpo"],
+    "warnings": [
+      "Confira se o capô está totalmente travado antes de rodar: capô destravado pode levantar e obstruir a visão.",
+      "Cuidado ao fechar o capô: afaste mãos/dedos da borda e da trava."
+    ],
+    "difficulty": 2,
+    "sources": [
+      "catalogo-pecas-gol-saveiro-2008",
+      "manual-reparacion-gol-g2",
+      "manual-haynes-golf-jetta-mk2",
+      "manual-proprietario-gol-1995"
+    ],
+    "review": {
+      "status": "reviewed",
+      "notes": "Conferido contra catálogo/manuais em 19/12/2026; OEM do capô/trava, torques e conferência física pendentes."
+    },
+    "confidence": "low",
+    "tags": ["carroceria", "capô", "dobradiça", "trava", "ferrugem"],
+    "beginner": {
+      "description": "É a tampa de metal que cobre o motor: abre para você mexer no motor e trava fechada para não voar quando o carro anda.",
+      "analogy": "Como a tampa do capô de um baú: protege o que está dentro e precisa de uma trava firme para ficar fechada."
+    },
+    "technicalFacts": [
+      {
+        "id": "fact.body.hood.hinge",
+        "label": "Dobradiça de referência",
+        "value": "377 823 301 (catálogo 2008, grupo 823-10) — confirmar lado/versão na unidade",
+        "sources": ["catalogo-pecas-gol-saveiro-2008"],
+        "confidence": "medium",
+        "status": "to-confirm",
+        "note": "OEM do capô e da trava não consolidado no catálogo consultado."
+      },
+      {
+        "id": "fact.body.hood.torque",
+        "label": "Torques de dobradiça/trava",
+        "value": "Conferir no manual da unidade (não consolidados nas fontes)",
+        "sources": ["manual-reparacion-gol-g2", "manual-haynes-golf-jetta-mk2"],
+        "confidence": "low",
+        "status": "to-confirm"
+      },
+      {
+        "id": "fact.body.hood.rust",
+        "label": "Pontos de ferrugem",
+        "value": "Inspecionar bordas, dobradiças, linguete e dreno; tratar ferrugem superficial e corrigir infiltração",
+        "sources": ["manual-proprietario-gol-1995", "manual-reparacion-gol-g2"],
+        "confidence": "medium",
+        "status": "reviewed"
+      }
+    ],
+    "media": [
+      {
+        "id": "media.body.hood",
+        "type": "diagram",
+        "url": "/part-illustrations/body.hood.svg",
+        "alt": "Ilustração esquemática de Capô, dobradiças e trava",
+        "credit": "Ilustração própria Motor Aberto",
+        "license": "CC BY-SA 4.0"
+      }
+    ]
+  },
+  {
+    "id": "part.body.grille",
+    "systemId": "body",
+    "assemblyId": "asm.body.trim",
+    "kind": "other",
+    "name": "Grade do radiador, emblema e frisos",
+    "slug": "grade-do-radiador-emblema-e-frisos",
+    "aliases": ["grade do radiador", "grade frontal", "emblema VW", "frisos frontais", "grille"],
+    "function": "Deixa o ar entrar para o radiador e protege a frente do carro, trazendo o emblema e os frisos de acabamento da versão.",
+    "location": "Frente da carroceria, entre os faróis e acima do para-choque, à frente do radiador.",
+    "material": "Grade/moldura plástica preta com emblema e frisos cromados ou pintados (conferir versão)",
+    "oemNumbers": [],
+    "serviceNotes": [
+      "Conferir versão CLi/ano e fixações/grampos; catálogo 2008 grupo 853-00 orienta a consulta.",
+      "Grade solta ou trincada pode vibrar/soltar em rodagem; emblema e frisos pequenos precisam de clipes íntegros.",
+      "Ao lavar, evitar jato forte direto em emblemas/frisos antigos e conferir fixação após o uso."
+    ],
+    "tools": ["chave de fenda", "pano limpo", "ferramenta plástica"],
+    "warnings": [
+      "Não force clipes/plásticos antigos; podem quebrar e deixar a grade solta.",
+      "Cuidado para não riscar a pintura ao remover emblema/frisos."
+    ],
+    "difficulty": 1,
+    "sources": [
+      "catalogo-pecas-gol-saveiro-2008",
+      "manual-proprietario-gol-1995",
+      "manual-reparacion-gol-g2"
+    ],
+    "review": {
+      "status": "reviewed",
+      "notes": "Conferido contra catálogo/manuais em 19/12/2026; versão/OEM e conferência física pendentes."
+    },
+    "confidence": "low",
+    "tags": ["carroceria", "grade", "emblema", "frisos", "acabamento"],
+    "beginner": {
+      "description": "É a peça na frente do carro que deixa o ar passar para o radiador e traz o símbolo/frisos de acabamento do modelo.",
+      "analogy": "Como a grade de uma janela: deixa o ar passar, protege o que está atrás e dá o acabamento visual."
+    },
+    "technicalFacts": [
+      {
+        "id": "fact.body.grille.version",
+        "label": "Versão/fixações",
+        "value": "Conferir versão CLi/ano, emblema e clipes de fixação na unidade (não consolidados nas fontes)",
+        "sources": ["catalogo-pecas-gol-saveiro-2008", "manual-proprietario-gol-1995"],
+        "confidence": "low",
+        "status": "to-confirm"
+      },
+      {
+        "id": "fact.body.grille.oem",
+        "label": "OEM",
+        "value": "Não consolidado no catálogo consultado; confirmar número gravado/versão na unidade",
+        "sources": ["catalogo-pecas-gol-saveiro-2008"],
+        "confidence": "low",
+        "status": "to-confirm"
+      }
+    ],
+    "media": [
+      {
+        "id": "media.body.grille",
+        "type": "diagram",
+        "url": "/part-illustrations/body.grille.svg",
+        "alt": "Ilustração esquemática de Grade do radiador, emblema e frisos",
+        "credit": "Ilustração própria Motor Aberto",
+        "license": "CC BY-SA 4.0"
+      }
+    ]
+  },
+  {
+    "id": "part.body.front-fenders",
+    "systemId": "body",
+    "assemblyId": "asm.body.shell",
+    "kind": "structural",
+    "name": "Para-lamas dianteiros",
+    "slug": "para-lamas-dianteiros",
+    "aliases": ["para-lama", "para-lamas", "paralamas dianteiros", "fender"],
+    "function": "Cobrem as rodas dianteiras e a lateral do compartimento do motor, protegendo contra respingos e completando a carroceria.",
+    "location": "Laterais dianteiras da carroceria, ao redor das caixas de roda, entre capô/portas/para-choque.",
+    "material": "Aço estampado pintado com fixações/parafusos e vedantes (conferir versão)",
+    "oemNumbers": [],
+    "serviceNotes": [
+      "Par esquerdo/direito; conferir fixação, alinhamento com capô/porta/para-choque e para-barros (catálogo 2008 grupo 821-10).",
+      "Pontos comuns de ferrugem: borda da caixa de roda, atrás do para-barro e fixação inferior.",
+      "Se amassado/oxidado, avaliar funilaria/reposição e proteção anticorrosiva; conferir alinhamento de folgas após montar."
+    ],
+    "tools": ["chave de soquete", "chave de fenda", "lanterna", "pano limpo"],
+    "warnings": [
+      "Não solte todas as fixações sem apoiar o para-lama; a peça tensionada pode saltar ou riscar a pintura.",
+      "Ferrugem estrutural/corte exige funilaria especializada; não cobrir corrosão com massa sem tratar."
+    ],
+    "difficulty": 3,
+    "sources": [
+      "catalogo-pecas-gol-saveiro-2008",
+      "manual-reparacion-gol-g2",
+      "manual-haynes-golf-jetta-mk2",
+      "manual-proprietario-gol-1995"
+    ],
+    "review": {
+      "status": "reviewed",
+      "notes": "Conferido contra catálogo/manuais em 19/12/2026; OEM/torques e conferência física pendentes."
+    },
+    "confidence": "low",
+    "tags": ["carroceria", "para-lama", "caixa de roda", "ferrugem"],
+    "beginner": {
+      "description": "São as chapas laterais dianteiras que cobrem as rodas e a lateral do motor, protegendo contra lama/pedras e completando o formato do carro.",
+      "analogy": "Como um guarda-chuva rígido em volta da roda: desvia a água e a sujeira que sobem quando o carro anda."
+    },
+    "technicalFacts": [
+      {
+        "id": "fact.body.front-fenders.fixing",
+        "label": "Fixação e alinhamento",
+        "value": "Conferir fixações/folgas com capô, portas e para-choque e presença de para-barros; torques não consolidados nas fontes",
+        "sources": ["manual-reparacion-gol-g2", "manual-haynes-golf-jetta-mk2"],
+        "confidence": "low",
+        "status": "to-confirm"
+      },
+      {
+        "id": "fact.body.front-fenders.rust",
+        "label": "Ferrugem típica",
+        "value": "Inspecionar borda da caixa de roda, atrás do para-barro e fixação inferior; tratar superficial e corrigir drenagem/infiltração",
+        "sources": ["manual-proprietario-gol-1995", "manual-reparacion-gol-g2"],
+        "confidence": "medium",
+        "status": "reviewed"
+      },
+      {
+        "id": "fact.body.front-fenders.oem",
+        "label": "OEM/versão",
+        "value": "Não consolidado no catálogo consultado (grupo 821-10); confirmar lado/versão na unidade",
+        "sources": ["catalogo-pecas-gol-saveiro-2008"],
+        "confidence": "low",
+        "status": "to-confirm"
+      }
+    ],
+    "media": [
+      {
+        "id": "media.body.front-fenders",
+        "type": "diagram",
+        "url": "/part-illustrations/body.front-fenders.svg",
+        "alt": "Ilustração esquemática de Para-lamas dianteiros",
         "credit": "Ilustração própria Motor Aberto",
         "license": "CC BY-SA 4.0"
       }

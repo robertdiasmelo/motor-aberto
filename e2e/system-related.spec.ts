@@ -87,7 +87,7 @@ test.describe("sistema 3D ligado ao catálogo", () => {
       {
         id: "cabin",
         title: "Cabine, segurança e acabamento",
-        parts: 5,
+        parts: 9,
         procedure: "Inspecionar cintos e fixações dos bancos",
         diagnostic: "Cinto travado ou banco solto",
       },

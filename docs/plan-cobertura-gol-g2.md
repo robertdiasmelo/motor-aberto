@@ -13,7 +13,7 @@ O laboratório vai atrás do **quebra-cabeça completo do Gol G2**, mas com **di
 - **Opções da unidade** (A/C, direção hidráulica, vidros/travas elétricas, limpador traseiro, alarme) são condicionais: só cadastrar após confirmação na unidade física; nunca presumir.
 - **Verdade:** sem fonte ou conferência física, fica pendente. `reviewed` é o teto sem revisão humana; `verified` só com revisor, data e evidência.
 
-**Horizonte do plano:** 7 novas fichas Nível 1, 10 kits Nível 1 e 23 itens Nível 2 mapeados em 8 lotes. As contagens diminuem conforme o inventário é concluído.
+**Horizonte do plano:** 0 novas fichas Nível 1, 0 kits Nível 1 e 24 itens Nível 2 mapeados em 8 lotes. As contagens diminuem conforme o inventário é concluído.
 
 ## 2. Antes de conteúdo: fundação do detalhe (Fase A)
 
@@ -43,7 +43,7 @@ Cada lote é uma fatia vertical completa (conteúdo + dados + mídia/3D + práti
 | 4    | **Transmissão/embreagem e rodas**                   | `transmission`, `wheels`                    | 0 (0 + 0)          | 2   | Completar embreagem, coifas/retentores do câmbio, fixação da caixa, rolamentos de roda, calotas e estepe.                                              |
 | 5    | **Elétrica, iluminação e instrumentação**           | `electrical`, `lighting`, `instrumentation` | 0 (0 + 0)          | 3   | Detalhar carga/partida, correia Poly-V, fusíveis/relés, lâmpadas, interruptores, boia e painel sem criar um card por lâmpada ou fusível.               |
 | 6    | **HVAC, limpadores e conforto**                     | `hvac`, `wipers`, `comfort`                 | 0 (0 + 0)          | 5   | Cobrir resistência do ventilador, válvula do aquecedor, dutos, braços/bicos do limpador, antena, maçanetas, canaletas e retrovisores.                  |
-| 7    | **Carroceria e cabine/acabamento**                  | `body`, `cabin`                             | 17 (7 + 10)        | 2   | Finalizar o mapa visual e de acabamento: capô, grade/frisos, para-lamas, vedações, vidros, para-sóis, forro, tapetes, forros de porta e console.       |
+| 7    | **Carroceria e cabine/acabamento**                  | `body`, `cabin`                             | 0 (0 + 0)          | 3   | Finalizar o mapa visual e de acabamento: capô, grade/frisos, para-lamas, vedações, vidros, para-sóis, forro, tapetes, forros de porta e console.       |
 
 Critérios de saída de cada lote:
 
@@ -92,9 +92,9 @@ Critérios de saída de cada lote:
 
 ### Lote 7 — Carroceria e cabine/acabamento
 
-- [ ] Lacunas Nível 1 de carroceria e cabine cobertas; estrutura fica em Nível 2.
-- [ ] Kits de vedação, vidros e fixação de acabamento estruturados.
-- [ ] Diagnóstico de água/ferrugem e ruídos de acabamento ampliado.
+- [x] Lacunas Nível 1 de carroceria e cabine cobertas; estrutura fica em Nível 2.
+- [x] Kits de vedação, vidros e fixação de acabamento estruturados.
+- [x] Diagnóstico de água/ferrugem e ruídos de acabamento ampliado.
 
 Critérios detalhados de DoD por peça/sistema e a arquitetura de apresentação estão em [coverage-gol-g2.md](coverage-gol-g2.md) seções 6 e 7.
 
@@ -117,13 +117,13 @@ Critérios detalhados de DoD por peça/sistema e a arquitetura de apresentação
 
 ## 5. Próxima sessão — retomar
 
-1. Abrir o Lote 7 — Carroceria e cabine/acabamento: capô, grade/frisos, para-lamas, vedações, vidros, para-sóis, forro, tapetes, forros de porta e console.
-2. Manter os itens Nível 2 (válvulas/internos de bomba, bronzinas, válvula reguladora de arrefecimento, pick-up do distribuidor, regulador de pressão, rolamentos internos do câmbio, balanceamento/geometria de rodas, refletor/regulagem de faróis, mecanismo/odômetro do painel, A/C condicional, alto-falantes traseiros/tweeters, vidros/travas elétricas e escovas/buchas internas do motor do limpador) em conferência na unidade.
+1. Nível 1 do plano concluído em todos os sistemas (Lotes 0–7): próximos passos são aprofundar os itens Nível 2, concluir a conferência física do checklist e revisar os dados pendentes de cada lote.
+2. Manter os itens Nível 2 (válvulas/internos de bomba, bronzinas, válvula reguladora de arrefecimento, pick-up do distribuidor, regulador de pressão, rolamentos internos do câmbio, balanceamento/geometria de rodas, refletor/regulagem de faróis, mecanismo/odômetro do painel, A/C condicional, alto-falantes traseiros/tweeters, vidros/travas elétricas, escovas/buchas internas do motor do limpador, painéis estruturais/caixas de roda, teto/travessas e espumas/estrutura dos bancos) em conferência na unidade.
 3. Ao final de cada bloco: `pnpm content:coverage --write`, rodar os gates, commitar com Conventional Commits e publicar.
 
 ## 6. Riscos e decisões em aberto
 
-- **Orçamento de GLBs:** o total está em 4,59 MB para um teto de 5,00 MB (7 arquivos). Os Lotes 5/6 reaproveitaram nós existentes sem adicionar GLB; os próximos lotes seguem a mesma política (reaproveitar geometria, comprimir mais, separar por sistema ou elevar o teto com justificativa e medição — não esconder o estouro).
+- **Orçamento de GLBs:** o total está em 4,59 MB para um teto de 5,00 MB (7 arquivos). Os Lotes 5–7 reaproveitaram nós existentes sem adicionar GLB; manter a mesma política em novos itens (reaproveitar geometria, comprimir mais, separar por sistema ou elevar o teto com justificativa e medição — não esconder o estouro).
 - **Direitos autorais:** catálogos são fonte de fatos (OEM, nome, grupo, aplicação). Não copiar desenhos, pranchas ou tabelas inteiras; textos/3D/ilustrações do app são próprios. Manter citações e nenhum PDF no Git.
 - **Explosão de entidades:** segurar Nível 3 fora da navegação, micro-peças em kits e Nível 2 no modo Oficina. Se uma peça nova não tem uso didático claro, ela é Nível 3.
 - **Variantes/ano:** 1995 é 505 base, mas o catálogo tem mudanças por data e opcionais. Registrar aplicação por linha; não corrigir ficha existente sem evidência (ex.: divergência de embreagem 190 mm no texto atual × 210 mm no grupo 141-10 da 505 no catálogo 2008).

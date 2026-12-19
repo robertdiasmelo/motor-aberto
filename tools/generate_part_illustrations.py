@@ -2019,6 +2019,97 @@ def m_antenna():
     )
 
 
+def m_hood():
+    return (
+        path("M-190 -24 Q0 -104 190 -24 L172 46 Q0 104 -172 46 Z", STEEL_DARK, INK, 6)
+        + path("M-150 -18 Q0 -82 150 -18", stroke=STEEL_LIGHT, sw=4, extra='stroke-dasharray="10 12"')
+        + rect(-76, -14, 152, 36, 10, STEEL, INK, 4)
+        + circle(-196, 44, 20, STEEL, INK, 4)
+        + circle(196, 44, 20, STEEL, INK, 4)
+        + rect(-34, 54, 68, 24, 8, COPPER, INK, 4)
+        + text(0, 128, "cobre o motor, abre para manutenção e trava fechado", AMBER, 13, weight=600)
+    )
+
+
+def m_grille():
+    return (
+        rect(-176, -58, 352, 116, 24, STEEL_DARK, INK, 5)
+        + "".join(rect(-138 + i * 46, -38, 12, 76, 4, INK, STEEL_LIGHT, 2) for i in range(7))
+        + circle(0, 8, 38, STEEL_LIGHT, INK, 5)
+        + path("M-20 6 L-8 -16 L2 4 L14 -14 L26 8", stroke=STEEL_DARK, sw=5)
+        + circle(-160, 0, 10, AMBER, INK, 2)
+        + circle(160, 0, 10, RED, INK, 2)
+        + text(0, 132, "deixa o ar entrar para o radiador e traz o emblema/frisos", AMBER, 13, weight=600)
+    )
+
+
+def m_front_fenders():
+    return (
+        path("M-190 -54 Q-96 -96 8 -76 L8 94 L-178 94 L-178 -22 Q-178 -42 -190 -54 Z", STEEL_DARK, INK, 6)
+        + path("M-152 94 A82 82 0 0 1 12 94", stroke=INK, sw=14, fill=INK)
+        + path("M-146 88 A72 72 0 0 1 6 88", stroke=STEEL_LIGHT, sw=4)
+        + path("M190 -54 Q96 -96 -8 -76 L-8 94 L178 94 L178 -22 Q178 -42 190 -54 Z", STEEL, INK, 6)
+        + path("M152 94 A82 82 0 0 1 -12 94", stroke=INK, sw=14, fill=INK)
+        + path("M146 88 A72 72 0 0 1 -6 88", stroke=STEEL_LIGHT, sw=4)
+        + circle(130, 42, 6, AMBER, INK, 2)
+        + circle(-130, 42, 6, AMBER, INK, 2)
+        + text(0, 140, "cobrem as rodas dianteiras e protegem contra lama/pedras", AMBER, 13, weight=600)
+    )
+
+
+def m_sun_visors():
+    return (
+        rect(-190, -76, 180, 104, 16, STEEL_DARK, INK, 5)
+        + rect(-172, -58, 144, 68, 10, STEEL_LIGHT, INK, 4, extra='opacity="0.85"')
+        + circle(-112, -92, 12, STEEL, INK, 3)
+        + rect(20, -68, 166, 92, 14, STEEL_DARK, INK, 5)
+        + rect(34, -54, 138, 64, 10, "#cfe6f4", INK, 4)
+        + line(100, -48, 72, 4, STEEL_LIGHT, 4)
+        + line(100, -48, 128, 4, STEEL_LIGHT, 4)
+        + circle(103, -64, 16, STEEL, INK, 3)
+        + text(0, 126, "bloqueiam o sol e mostram o trânsito atrás", AMBER, 13, weight=600)
+    )
+
+
+def m_headliner():
+    return (
+        path("M-190 -56 Q0 -106 190 -56 L190 34 Q0 92 -190 34 Z", STEEL_DARK, INK, 6)
+        + path("M-156 -34 Q0 -76 156 -34 L156 20 Q0 64 -156 20 Z", "#3d4751", STEEL_LIGHT, 4)
+        + path("M-140 -10 Q0 -46 140 -10", stroke=STEEL_LIGHT, sw=3, extra='stroke-dasharray="8 12" opacity="0.7"')
+        + "".join(circle(-130 + i * 52, 42, 5, AMBER, INK, 2) for i in range(6))
+        + path("M-164 -46 q-18 -16 -4 -30 M164 -46 q18 -16 4 -30", stroke=AMBER, sw=4)
+        + text(0, 128, "reveste o teto interno e reduz ruído/calor", AMBER, 13, weight=600)
+    )
+
+
+def m_door_trims():
+    return (
+        rect(-150, -92, 300, 184, 24, STEEL_DARK, INK, 6)
+        + rect(-126, -64, 252, 76, 14, STEEL_LIGHT, INK, 4, extra='opacity="0.75"')
+        + rect(-128, 26, 256, 46, 12, INK, STEEL, 4)
+        + rect(-86, 40, 72, 16, 6, STEEL, INK, 3)
+        + circle(92, -24, 24, INK, STEEL, 4)
+        + circle(92, -24, 8, AMBER, INK, 2)
+        + rect(42, 36, 64, 22, 8, COPPER, INK, 3)
+        + "".join(circle(-120 + i * 60, 96, 5, AMBER, INK, 2) for i in range(5))
+        + text(0, 134, "cobre máquina/fios e traz bolso, alto-falante e maçaneta", AMBER, 13, weight=600)
+    )
+
+
+def m_center_console():
+    return (
+        path("M-110 -78 L110 -78 L150 86 Q0 116 -150 86 Z", STEEL_DARK, INK, 6)
+        + rect(-78, -62, 156, 50, 12, STEEL, INK, 4)
+        + rect(-24, -42, 48, 22, 6, COPPER, INK, 3)
+        + line(0, -56, 0, -76, STEEL_LIGHT, 8)
+        + circle(0, -82, 13, AMBER, INK, 3)
+        + path("M52 -40 L86 42", stroke=STEEL_LIGHT, sw=8)
+        + circle(88, 48, 10, STEEL, INK, 3)
+        + rect(-126, 34, 56, 34, 10, INK, STEEL_LIGHT, 3)
+        + text(0, 138, "organiza o túnel central entre os bancos dianteiros", AMBER, 13, weight=600)
+    )
+
+
 def fallback(part):
     return (
         gear_shape(0, 0, 82, 62, 12, STEEL_DARK)
@@ -2118,6 +2209,13 @@ MOTIFS = {
     "part.comfort.exterior-mirrors": m_exterior_mirrors,
     "part.comfort.radio": m_radio,
     "part.comfort.speakers": m_speakers,
+    "part.body.hood": m_hood,
+    "part.body.grille": m_grille,
+    "part.body.front-fenders": m_front_fenders,
+    "part.cabin.sun-visors-mirror": m_sun_visors,
+    "part.cabin.headliner": m_headliner,
+    "part.cabin.door-trims": m_door_trims,
+    "part.cabin.center-console": m_center_console,
     "part.hvac.blower-resistor": m_blower_resistor,
     "part.hvac.heater-valve": m_heater_valve,
     "part.wipers.wiper-arms": m_wiper_arms,

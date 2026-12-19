@@ -39,6 +39,77 @@
         "credit": "Ilustração própria Motor Aberto",
         "license": "CC BY-SA 4.0"
       }
+    ],
+    "technicalFacts": [
+      {
+        "id": "fact.cabin.front-seats.tracks",
+        "label": "Trilhos, corrediças e coxins",
+        "value": "Conferir folga, travamento das corrediças e fixações ao assoalho; banco solto é risco de segurança",
+        "sources": ["manual-proprietario-gol-1995", "manual-reparacion-gol-g2"],
+        "confidence": "low",
+        "status": "to-confirm"
+      },
+      {
+        "id": "fact.cabin.front-seats.torque",
+        "label": "Torque dos parafusos do banco",
+        "value": "Conferir no manual da unidade (não consolidado nas fontes); reapertar com torque correto",
+        "sources": ["manual-reparacion-gol-g2", "manual-haynes-golf-jetta-mk2"],
+        "confidence": "low",
+        "status": "to-confirm"
+      }
+    ],
+    "kits": [
+      {
+        "id": "kit.cabin.front-seats.tracks-slides",
+        "name": "Trilhos, corrediças e coxins dos bancos",
+        "type": "fastener",
+        "description": "Trilhos, corrediças/travas, parafusos e capas que fixam os bancos ao assoalho e permitem regular a posição; banco solto é risco.",
+        "status": "to-confirm",
+        "sources": [
+          "catalogo-pecas-gol-saveiro-2008",
+          "manual-proprietario-gol-1995",
+          "manual-reparacion-gol-g2"
+        ],
+        "items": [
+          {
+            "id": "item.cabin.front-seats.tracks-slides.track",
+            "name": "Trilho/corrediça do banco dianteiro",
+            "quantity": 2,
+            "specification": "Conferir lado/versão e estado das travas",
+            "position": "Sob os bancos dianteiros × assoalho",
+            "status": "to-confirm",
+            "note": "Catálogo 2008 grupos 881-00/885-20; confirmar se a corrediça é manual/elétrica (elétrica condicional a confirmar)."
+          },
+          {
+            "id": "item.cabin.front-seats.tracks-slides.bolt",
+            "name": "Parafuso de fixação do banco ao assoalho",
+            "quantity": 1,
+            "specification": "Conferir quantidade/rosca e estado",
+            "position": "Pontos de fixação dos trilhos",
+            "status": "to-confirm",
+            "torque": "Conferir no manual da unidade (não consolidado nas fontes)",
+            "note": "Nunca reinstalar com parafuso faltando/torcido; torque correto é segurança."
+          },
+          {
+            "id": "item.cabin.front-seats.tracks-slides.slide-lock",
+            "name": "Trava/alavanca de regulagem da corrediça",
+            "quantity": 1,
+            "specification": "Conferir versão/estado",
+            "position": "Frente do banco/trilho",
+            "status": "to-confirm",
+            "note": "Banco deve travar em todas as posições; peça gasta compromete segurança."
+          },
+          {
+            "id": "item.cabin.front-seats.tracks-slides.caps",
+            "name": "Capas/tampas plásticas dos trilhos",
+            "quantity": 1,
+            "specification": "Conferir quantidade/versão",
+            "position": "Acabamento dos trilhos",
+            "status": "to-confirm",
+            "note": "Evitam sujeira e protegem contra prendimento/dedos."
+          }
+        ]
+      }
     ]
   },
   {
@@ -121,6 +192,72 @@
         "alt": "Ilustração esquemática de Cintos de segurança",
         "credit": "Ilustração própria Motor Aberto",
         "license": "CC BY-SA 4.0"
+      }
+    ],
+    "technicalFacts": [
+      {
+        "id": "fact.cabin.seat-belts.rear",
+        "label": "Cintos traseiros/guias",
+        "value": "Conferir cintos traseiros, guias e fixações conforme versão; usar peças homologadas e não alterar o sistema",
+        "sources": [
+          "manual-proprietario-gol-1995",
+          "manual-reparacion-gol-g2",
+          "catalogo-pecas-gol-saveiro-2008"
+        ],
+        "confidence": "low",
+        "status": "to-confirm"
+      },
+      {
+        "id": "fact.cabin.seat-belts.torque",
+        "label": "Torque de fixação",
+        "value": "Conferir no manual da unidade (não consolidado nas fontes); cinto/fivela danificados devem ser substituídos",
+        "sources": ["manual-reparacion-gol-g2", "manual-haynes-golf-jetta-mk2"],
+        "confidence": "low",
+        "status": "to-confirm"
+      }
+    ],
+    "kits": [
+      {
+        "id": "kit.cabin.seat-belts.rear-belts",
+        "name": "Cintos traseiros, guias e fixações",
+        "type": "other",
+        "description": "Cinto(s) traseiro(s), guias e parafusos de fixação que ampliam a ficha única de cintos; itens de segurança exigem peças íntegras/homologadas.",
+        "status": "to-confirm",
+        "sources": [
+          "catalogo-pecas-gol-saveiro-2008",
+          "manual-proprietario-gol-1995",
+          "manual-reparacion-gol-g2"
+        ],
+        "items": [
+          {
+            "id": "item.cabin.seat-belts.rear-belts.belt",
+            "name": "Cinto de segurança traseiro",
+            "quantity": 1,
+            "specification": "Conferir quantidade/lado e tipo (2/3 pontos conforme versão)",
+            "position": "Banco traseiro/laterais",
+            "status": "to-confirm",
+            "note": "Catálogo 2008 grupos 857-70/857-60; confirmar configuração da unidade e peça homologada."
+          },
+          {
+            "id": "item.cabin.seat-belts.rear-belts.guide",
+            "name": "Guia/fixação do cinto traseiro",
+            "quantity": 1,
+            "specification": "Conferir posição/versão",
+            "position": "Apoio do cinto no banco/coluna",
+            "status": "to-confirm",
+            "note": "Guia quebrado/desgastado danifica o tecido; usar peça adequada."
+          },
+          {
+            "id": "item.cabin.seat-belts.rear-belts.bolts",
+            "name": "Parafusos de fixação do cinto",
+            "quantity": 1,
+            "specification": "Conferir quantidade/rosca",
+            "position": "Pontos de fixação no assoalho/carroceria",
+            "status": "to-confirm",
+            "torque": "Conferir no manual da unidade (não consolidado nas fontes)",
+            "note": "Usar parafusos em bom estado; não improvizar fixação."
+          }
+        ]
       }
     ]
   },
@@ -205,6 +342,405 @@
         "type": "diagram",
         "url": "/part-illustrations/part.cabin.interior-trim.svg",
         "alt": "Ilustração esquemática de Forrações, carpete e painel de acabamento",
+        "credit": "Ilustração própria Motor Aberto",
+        "license": "CC BY-SA 4.0"
+      }
+    ],
+    "technicalFacts": [
+      {
+        "id": "fact.cabin.interior-trim.carpets",
+        "label": "Tapetes e isoladores acústicos",
+        "value": "Conferir tapetes, anti-ruídos e enchimentos do Gol 2 portas; umidade sob o carpete indica infiltração",
+        "sources": [
+          "catalogo-pecas-gol-saveiro-2008",
+          "manual-proprietario-gol-1995",
+          "manual-reparacion-gol-g2"
+        ],
+        "confidence": "low",
+        "status": "to-confirm"
+      }
+    ],
+    "kits": [
+      {
+        "id": "kit.cabin.interior-trim.carpets-insulators",
+        "name": "Tapetes e isoladores acústicos",
+        "type": "other",
+        "description": "Tapetes, mantas anti-ruído e enchimentos que isolam ruído/calor e cobrem o assoalho/túnel; conferir peças do Gol 2 portas.",
+        "status": "to-confirm",
+        "sources": [
+          "catalogo-pecas-gol-saveiro-2008",
+          "manual-proprietario-gol-1995",
+          "manual-reparacion-gol-g2"
+        ],
+        "items": [
+          {
+            "id": "item.cabin.interior-trim.carpets-insulators.front-carpet",
+            "name": "Tapete dianteiro (jogo)",
+            "quantity": 1,
+            "specification": "Conferir versão/recortes (2 portas)",
+            "position": "Assoalho dianteiro/túnel",
+            "status": "to-confirm",
+            "note": "Catálogo 2008 grupos 863-00/863-20; confirmar recortes do Gol 2 portas."
+          },
+          {
+            "id": "item.cabin.interior-trim.carpets-insulators.rear-carpet",
+            "name": "Tapete traseiro",
+            "quantity": 1,
+            "specification": "Conferir versão/recortes",
+            "position": "Assoalho traseiro",
+            "status": "to-confirm",
+            "note": "Conferir estado e fixação; tapete úmido pode esconder ferrugem/infiltração."
+          },
+          {
+            "id": "item.cabin.interior-trim.carpets-insulators.insulators",
+            "name": "Anti-ruído/isoladores térmicos e enchimentos",
+            "quantity": 1,
+            "specification": "Conferir peças/quantidade",
+            "position": "Assoalho, túnel e painel",
+            "status": "to-confirm",
+            "note": "Evitar cobrir drenos ou pontos de inspeção."
+          },
+          {
+            "id": "item.cabin.interior-trim.carpets-insulators.clips",
+            "name": "Clipes/fixações de acabamento",
+            "quantity": 1,
+            "specification": "Conferir quantidade/tipo",
+            "position": "Encaixes dos tapetes/forrações",
+            "status": "to-confirm",
+            "note": "Fixação solta causa ruído e deslocamento do tapete junto aos pedais (risco)."
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "part.cabin.sun-visors-mirror",
+    "systemId": "cabin",
+    "assemblyId": "asm.cabin.controls",
+    "kind": "other",
+    "name": "Para-sóis e espelho retrovisor interno",
+    "slug": "para-sois-e-espelho-retrovisor-interno",
+    "aliases": ["para-sol", "para-sóis", "espelho interno", "retrovisor interno", "sun visor"],
+    "function": "Os para-sóis bloqueiam a luz do sol nos olhos do motorista/passageiro e o espelho interno permite ver o trânsito atrás sem virar o corpo.",
+    "location": "Forro do teto acima do para-brisa (para-sóis) e centro superior do para-brisa (espelho interno).",
+    "material": "Para-sóis revestidos com suporte/articulação e espelho de vidro/plástico com base",
+    "oemNumbers": [],
+    "serviceNotes": [
+      "Conferir versão/fixação dos para-sóis e do espelho interno (base colada/parafusada) na unidade; catálogo 2008 grupo 857-50.",
+      "Para-sol solto ou sem trava pode cair na visão; verificar suportes/parafusos e não forçar articulação ressecada.",
+      "Espelho interno trincado/solto deve ser substituído; conferir posição e ajuste sem forçar a base no para-brisa."
+    ],
+    "tools": ["chave de fenda", "pano limpo", "lanterna"],
+    "warnings": [
+      "Não force para-sóis/espelho com plástico ressecado; cuidado ao remover base colada para não trincar o para-brisa.",
+      "Não dirija com para-sol abaixado bloqueando a visão sem necessidade."
+    ],
+    "difficulty": 1,
+    "sources": [
+      "catalogo-pecas-gol-saveiro-2008",
+      "manual-proprietario-gol-1995",
+      "manual-reparacion-gol-g2"
+    ],
+    "review": {
+      "status": "reviewed",
+      "notes": "Conferido contra catálogo/manuais em 19/12/2026; OEM/fixação e conferência física pendentes."
+    },
+    "confidence": "low",
+    "tags": ["cabine", "para-sol", "espelho interno", "acabamento"],
+    "beginner": {
+      "description": "São as abas que você baixa para bloquear o sol e o espelho no alto do para-brisa para olhar quem vem atrás.",
+      "analogy": "Como usar a mão para fazer sombra nos olhos e um pequeno espelho retrovisor preso no alto da janela."
+    },
+    "technicalFacts": [
+      {
+        "id": "fact.cabin.sun-visors-mirror.fixing",
+        "label": "Fixação/suportes",
+        "value": "Conferir suportes, parafusos e base do espelho (colada/parafusada) na unidade; não forçar plásticos antigos",
+        "sources": [
+          "manual-proprietario-gol-1995",
+          "manual-reparacion-gol-g2",
+          "catalogo-pecas-gol-saveiro-2008"
+        ],
+        "confidence": "low",
+        "status": "to-confirm"
+      },
+      {
+        "id": "fact.cabin.sun-visors-mirror.oem",
+        "label": "OEM/versão",
+        "value": "Não consolidado no catálogo consultado; confirmar versão/cor na unidade (grupo 857-50)",
+        "sources": ["catalogo-pecas-gol-saveiro-2008"],
+        "confidence": "low",
+        "status": "to-confirm"
+      }
+    ],
+    "media": [
+      {
+        "id": "media.cabin.sun-visors-mirror",
+        "type": "diagram",
+        "url": "/part-illustrations/cabin.sun-visors-mirror.svg",
+        "alt": "Ilustração esquemática de Para-sóis e espelho retrovisor interno",
+        "credit": "Ilustração própria Motor Aberto",
+        "license": "CC BY-SA 4.0"
+      }
+    ]
+  },
+  {
+    "id": "part.cabin.headliner",
+    "systemId": "cabin",
+    "assemblyId": "asm.cabin.trim",
+    "kind": "other",
+    "name": "Forro do teto",
+    "slug": "forro-do-teto",
+    "aliases": ["forro do teto", "forração do teto", "teto interno", "headliner"],
+    "function": "Cobre o teto interno da cabine, dá acabamento e ajuda a reduzir ruído e calor; é sustentado por cola e fixações/guarnições.",
+    "location": "Face interna do teto, atrás dos para-sóis/guarnições e acima dos vidros.",
+    "material": "Forro de fibra/tecido com camada de cola e fixações (conferir versão/cor)",
+    "oemNumbers": [],
+    "serviceNotes": [
+      "Descolamento com idade/calor é comum; conferir subgrupo 867-00 no catálogo e cor/versão na unidade.",
+      "Ao remover, apoiar/sustentar o forro e retirar guarnições/para-sóis/luz interna com cuidado; plásticos antigos quebram.",
+      "Colar com adesivo adequado a altas temperaturas conforme instrução do fabricante; não danificar o revestimento."
+    ],
+    "tools": ["chave de fenda", "pano limpo", "lanterna", "ferramenta plástica"],
+    "warnings": [
+      "Trabalhe com o forro apoiado; não faça pressão que quebre o para-brisa/plásticos.",
+      "Use adesivos em local ventilado e proteja bancos/console; siga o tempo de cura."
+    ],
+    "difficulty": 2,
+    "sources": [
+      "catalogo-pecas-gol-saveiro-2008",
+      "manual-proprietario-gol-1995",
+      "manual-reparacion-gol-g2"
+    ],
+    "review": {
+      "status": "reviewed",
+      "notes": "Conferido contra catálogo/manuais em 19/12/2026; adesivo/método e conferência física pendentes."
+    },
+    "confidence": "low",
+    "tags": ["cabine", "forro do teto", "acabamento", "ruído"],
+    "beginner": {
+      "description": "É o tecido/forro que cobre o teto por dentro do carro, dando acabamento e ajudando a abafar ruído e calor.",
+      "analogy": "Como o estofamento de um sofá colado na parte de baixo da chapa do teto."
+    },
+    "technicalFacts": [
+      {
+        "id": "fact.cabin.headliner.glue",
+        "label": "Tipo de forro/cola",
+        "value": "Conferir forro/tecido, cola e método de fixação da unidade; usar adesivo adequado a altas temperaturas",
+        "sources": ["manual-reparacion-gol-g2", "manual-haynes-golf-jetta-mk2"],
+        "confidence": "low",
+        "status": "to-confirm"
+      },
+      {
+        "id": "fact.cabin.headliner.removal",
+        "label": "Cuidados na remoção",
+        "value": "Apoiar o forro e remover guarnições/para-sóis/luz interna com cuidado; plásticos antigos quebram",
+        "sources": ["manual-reparacion-gol-g2", "manual-haynes-golf-jetta-mk2"],
+        "confidence": "medium",
+        "status": "reviewed"
+      },
+      {
+        "id": "fact.cabin.headliner.oem",
+        "label": "OEM/cor",
+        "value": "Não consolidado no catálogo consultado; confirmar cor/versão na unidade",
+        "sources": ["catalogo-pecas-gol-saveiro-2008", "manual-proprietario-gol-1995"],
+        "confidence": "low",
+        "status": "to-confirm"
+      }
+    ],
+    "media": [
+      {
+        "id": "media.cabin.headliner",
+        "type": "diagram",
+        "url": "/part-illustrations/cabin.headliner.svg",
+        "alt": "Ilustração esquemática de Forro do teto",
+        "credit": "Ilustração própria Motor Aberto",
+        "license": "CC BY-SA 4.0"
+      }
+    ]
+  },
+  {
+    "id": "part.cabin.door-trims",
+    "systemId": "cabin",
+    "assemblyId": "asm.cabin.trim",
+    "kind": "other",
+    "name": "Forros de porta e painéis internos",
+    "slug": "forros-de-porta-e-paineis-internos",
+    "aliases": ["forro de porta", "painel de porta", "forração da porta", "door trim"],
+    "function": "Revestem a face interna das portas, cobrindo máquina de vidro, fios e alto-falantes, com bolso/maçaneta interna e acabamento.",
+    "location": "Face interna das duas portas dianteiras (Gol 2 portas), presos por clipes/parafusos.",
+    "material": "Painel plástico/forro revestido com clipes, parafusos, bolso e guarnição",
+    "oemNumbers": [],
+    "serviceNotes": [
+      "Conferir versão/cores, clipes e fixações; catálogo 2008 grupos 867-00/867-40.",
+      "Ao remover, apoiar e soltar clipes com ferramenta plástica; clipes antigos quebram e deixam ruído.",
+      "A maçaneta interna e o varão coordenam com o sistema conforto; conferir se a forração não prende o comando."
+    ],
+    "tools": ["chave de fenda", "ferramenta plástica", "pano limpo", "lanterna"],
+    "warnings": [
+      "Não puxe pelos fios/alto-falantes/maçaneta ao remover o forro.",
+      "Apoie o vidro antes de acessar a máquina (ver sistema conforto)."
+    ],
+    "difficulty": 2,
+    "sources": [
+      "catalogo-pecas-gol-saveiro-2008",
+      "manual-proprietario-gol-1995",
+      "manual-reparacion-gol-g2",
+      "manual-haynes-golf-jetta-mk2"
+    ],
+    "review": {
+      "status": "reviewed",
+      "notes": "Conferido contra catálogo/manuais em 19/12/2026; clipes/OEM e conferência física pendentes."
+    },
+    "confidence": "low",
+    "tags": ["cabine", "forro de porta", "acabamento", "maçaneta interna", "ruído"],
+    "beginner": {
+      "description": "É o painel acolchoado/plástico que cobre a parte de dentro da porta, escondendo a máquina do vidro e os fios e trazendo bolso/maçaneta.",
+      "analogy": "Como a capa interna de uma porta de armário: esconde o mecanismo e deixa o visual acabado."
+    },
+    "technicalFacts": [
+      {
+        "id": "fact.cabin.door-trims.clips",
+        "label": "Clipes/fixações",
+        "value": "Conferir clipes, parafusos e encaixes da forração; clipes antigos quebram e causam ruído",
+        "sources": ["manual-reparacion-gol-g2", "manual-haynes-golf-jetta-mk2"],
+        "confidence": "low",
+        "status": "to-confirm"
+      },
+      {
+        "id": "fact.cabin.door-trims.version",
+        "label": "Versão/cor/OEM",
+        "value": "Conferir cor/versão e acabamento na unidade; OEM não consolidado no catálogo consultado",
+        "sources": ["catalogo-pecas-gol-saveiro-2008", "manual-proprietario-gol-1995"],
+        "confidence": "low",
+        "status": "to-confirm"
+      }
+    ],
+    "media": [
+      {
+        "id": "media.cabin.door-trims",
+        "type": "diagram",
+        "url": "/part-illustrations/cabin.door-trims.svg",
+        "alt": "Ilustração esquemática de Forros de porta e painéis internos",
+        "credit": "Ilustração própria Motor Aberto",
+        "license": "CC BY-SA 4.0"
+      }
+    ],
+    "kits": [
+      {
+        "id": "kit.cabin.door-trims.inner-handles-rods",
+        "name": "Maçanetas internas, buchas e varões de comando",
+        "type": "other",
+        "description": "Maçaneta interna, buchas, varão/haste e clipes que ligam o comando à fechadura; coordena com o sistema conforto.",
+        "status": "to-confirm",
+        "sources": [
+          "catalogo-pecas-gol-saveiro-2008",
+          "manual-proprietario-gol-1995",
+          "manual-reparacion-gol-g2"
+        ],
+        "items": [
+          {
+            "id": "item.cabin.door-trims.inner-handles-rods.handle",
+            "name": "Maçaneta interna da porta",
+            "quantity": 2,
+            "specification": "Conferir lado/versão/cor",
+            "position": "Forro interno das portas",
+            "status": "to-confirm",
+            "note": "Grupos 867-00/837-00; confirmar versão e estado da mola/encaixe."
+          },
+          {
+            "id": "item.cabin.door-trims.inner-handles-rods.bushing",
+            "name": "Bucha/guia da maçaneta interna",
+            "quantity": 2,
+            "specification": "Conferir quantidade/estado",
+            "position": "Encaixe da maçaneta no forro",
+            "status": "to-confirm",
+            "note": "Bucha gasta deixa maçaneta folgada/ruidosa."
+          },
+          {
+            "id": "item.cabin.door-trims.inner-handles-rods.rod",
+            "name": "Varão/haste de comando da fechadura",
+            "quantity": 2,
+            "specification": "Conferir lado/versão",
+            "position": "Entre maçaneta interna e fechadura",
+            "status": "to-confirm",
+            "note": "Haste solta/dobrada impede abertura interna; conferir clipes."
+          },
+          {
+            "id": "item.cabin.door-trims.inner-handles-rods.clips",
+            "name": "Presilhas/fixação do varão e forro",
+            "quantity": 1,
+            "specification": "Conferir quantidade/tipo",
+            "position": "Encaixes internos da porta/forro",
+            "status": "to-confirm",
+            "note": "Clipes quebrados causam ruído e deixam o forro solto."
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "part.cabin.center-console",
+    "systemId": "cabin",
+    "assemblyId": "asm.cabin.trim",
+    "kind": "other",
+    "name": "Console central e suporte",
+    "slug": "console-central-e-suporte",
+    "aliases": ["console central", "túnel central", "porta-objetos central", "center console"],
+    "function": "Organiza o espaço entre os bancos dianteiros, apoiando alavanca de câmbio/freio de mão e oferecendo porta-objetos/suporte conforme versão.",
+    "location": "Túnel central entre os bancos dianteiros, encaixado/fixado ao assoalho.",
+    "material": "Console plástico com suporte/fixadores e acabamento (conferir versão)",
+    "oemNumbers": [],
+    "serviceNotes": [
+      "Conferir versão (porta-objetos/fixações) e estado dos encaixes; catálogo 2008 grupo 863-50.",
+      "Ruído no console costuma ser clipe solto/parafuso frouxo ou encaixe trincado; remover com cuidado.",
+      "Não confundir com o acabamento do painel; conferir pontos de fixação no túnel/assoalho."
+    ],
+    "tools": ["chave de fenda", "pano limpo", "lanterna"],
+    "warnings": [
+      "Não force o console sobre a alavanca/freio de mão; solte fixações primeiro.",
+      "Cuidado com peças plásticas ressecadas e com fios que passem sob o console."
+    ],
+    "difficulty": 1,
+    "sources": [
+      "catalogo-pecas-gol-saveiro-2008",
+      "manual-proprietario-gol-1995",
+      "manual-reparacion-gol-g2"
+    ],
+    "review": {
+      "status": "reviewed",
+      "notes": "Conferido contra catálogo/manuais em 19/12/2026; OEM/versão e conferência física pendentes."
+    },
+    "confidence": "low",
+    "tags": ["cabine", "console central", "túnel", "acabamento"],
+    "beginner": {
+      "description": "É a peça/console entre os dois bancos da frente que organiza o espaço, cobre o túnel e oferece porta-objetos.",
+      "analogy": "Como uma bandeja divisória entre duas cadeiras, presa ao chão para não se mover."
+    },
+    "technicalFacts": [
+      {
+        "id": "fact.cabin.center-console.fixing",
+        "label": "Fixação/suporte",
+        "value": "Conferir parafusos/clipes e pontos de apoio no túnel/assoalho; torques não consolidados nas fontes",
+        "sources": ["manual-proprietario-gol-1995", "manual-reparacion-gol-g2"],
+        "confidence": "low",
+        "status": "to-confirm"
+      },
+      {
+        "id": "fact.cabin.center-console.oem",
+        "label": "OEM/versão",
+        "value": "Conferir versão (porta-objetos/suporte) e OEM na unidade; não consolidado no catálogo consultado",
+        "sources": ["catalogo-pecas-gol-saveiro-2008"],
+        "confidence": "low",
+        "status": "to-confirm"
+      }
+    ],
+    "media": [
+      {
+        "id": "media.cabin.center-console",
+        "type": "diagram",
+        "url": "/part-illustrations/cabin.center-console.svg",
+        "alt": "Ilustração esquemática de Console central e suporte",
         "credit": "Ilustração própria Motor Aberto",
         "license": "CC BY-SA 4.0"
       }

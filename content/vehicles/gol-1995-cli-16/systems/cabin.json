@@ -76,6 +76,30 @@
       "assemblyId": "asm.cabin.trim",
       "partId": "part.cabin.interior-trim",
       "quantity": 1
+    },
+    {
+      "id": "occ.cabin.sun-visors-mirror",
+      "assemblyId": "asm.cabin.controls",
+      "partId": "part.cabin.sun-visors-mirror",
+      "quantity": 1
+    },
+    {
+      "id": "occ.cabin.headliner",
+      "assemblyId": "asm.cabin.trim",
+      "partId": "part.cabin.headliner",
+      "quantity": 1
+    },
+    {
+      "id": "occ.cabin.door-trims",
+      "assemblyId": "asm.cabin.trim",
+      "partId": "part.cabin.door-trims",
+      "quantity": 2
+    },
+    {
+      "id": "occ.cabin.center-console",
+      "assemblyId": "asm.cabin.trim",
+      "partId": "part.cabin.center-console",
+      "quantity": 1
     }
   ],
   "relations": [
@@ -99,6 +123,34 @@
       "from": "occ.cabin.front-seats",
       "to": ["occ.body.floor-pan"],
       "description": "Os bancos são fixados ao assoalho por parafusos/trilhos."
+    },
+    {
+      "id": "rel.cabin.sun-visors.shell",
+      "type": "matesWith",
+      "from": "occ.cabin.sun-visors-mirror",
+      "to": ["occ.body.shell"],
+      "description": "Para-sóis e espelho retrovisor interno fixam-se ao teto/para-brisa da carroceria."
+    },
+    {
+      "id": "rel.cabin.headliner.shell",
+      "type": "matesWith",
+      "from": "occ.cabin.headliner",
+      "to": ["occ.body.shell"],
+      "description": "O forro do teto reveste a face interna do teto da carroceria."
+    },
+    {
+      "id": "rel.cabin.door-trims.doors",
+      "type": "matesWith",
+      "from": "occ.cabin.door-trims",
+      "to": ["occ.body.doors-hatch", "occ.comfort.window-regulators"],
+      "description": "Os forros de porta cobrem a face interna das portas, a máquina de vidro e os fios/alto-falantes."
+    },
+    {
+      "id": "rel.cabin.center-console.floor",
+      "type": "matesWith",
+      "from": "occ.cabin.center-console",
+      "to": ["occ.body.floor-pan", "occ.cabin.front-seats"],
+      "description": "O console central encaixa-se no túnel/assoalho entre os bancos dianteiros."
     }
   ]
 }

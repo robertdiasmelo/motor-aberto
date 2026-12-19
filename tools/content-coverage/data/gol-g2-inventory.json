@@ -616,78 +616,6 @@
       "microFocus": "Dobradiças/limitadores, vedações de capô/porta/tampa, frisos/emblemas, protetores de caixa de roda, fixação de vidros.",
       "gaps": [
         {
-          "name": "Capô, dobradiças e trava",
-          "level": 1,
-          "form": "ficha",
-          "priority": "P0",
-          "groups": ["823-10"],
-          "note": "Capô, dobradiça 377 823 301, fechadura/trava e pontos de ferrugem."
-        },
-        {
-          "name": "Grade do radiador, emblema e frisos",
-          "level": 1,
-          "form": "ficha",
-          "priority": "P0",
-          "groups": ["853-00"],
-          "note": "Acabamento frontal; conferir versão CLi/ano e fixações."
-        },
-        {
-          "name": "Borrachas e vedações de capô, portas e tampa traseira",
-          "level": 1,
-          "form": "kit",
-          "priority": "P0",
-          "groups": ["845-00"],
-          "note": "Guarnições/borrachas; infiltração, ruído e ferrugem."
-        },
-        {
-          "name": "Para-lamas dianteiros",
-          "level": 1,
-          "form": "ficha",
-          "priority": "P1",
-          "groups": ["821-10"],
-          "note": "Par esquerdo/direito; conferir fixação e para-barros."
-        },
-        {
-          "name": "Painel frontal/travessa e suportes do radiador",
-          "level": 1,
-          "form": "kit",
-          "priority": "P1",
-          "groups": ["805-00"],
-          "note": "Estrutura dianteira/travessa; verificar empenamento e ferrugem."
-        },
-        {
-          "name": "Vidros, canaletas e guarnições (para-brisa, laterais, traseiro)",
-          "level": 1,
-          "form": "kit",
-          "priority": "P1",
-          "groups": ["845-00", "845-10", "847-10"],
-          "note": "Vidros, canaletas e colagem; janela lateral basculante (847-10) se equipada."
-        },
-        {
-          "name": "Dobradiças e limitadores das portas",
-          "level": 1,
-          "form": "kit",
-          "priority": "P1",
-          "groups": ["829-10"],
-          "note": "Dobradiça/limitador; a fechadura fica no sistema conforto."
-        },
-        {
-          "name": "Frisos, letreiros e emblema traseiro",
-          "level": 1,
-          "form": "kit",
-          "priority": "P1",
-          "groups": ["853-30"],
-          "note": "Letreiro/modelo/emblema VW e fixações; variantes por versão."
-        },
-        {
-          "name": "Protetores de caixa de roda/para-barros e fixações",
-          "level": 1,
-          "form": "kit",
-          "priority": "P1",
-          "groups": ["829-10", "821-10"],
-          "note": "Proteção contra água/pedra; pontos de ferrugem."
-        },
-        {
           "name": "Painéis laterais, traseiros e caixas de roda",
           "level": 2,
           "form": "ficha",
@@ -705,9 +633,9 @@
         }
       ],
       "dataGaps": [
-        "Pontos típicos de ferrugem, vedantes/colas de vidro, torques de dobradiças/limitadores e alinhamento de painéis.",
-        "OEMs de capô, grade, frisos, emblemas, para-lamas, dobradiças e vedações por ano/versão 2 portas.",
-        "Método de inspeção de infiltração/ferrugem sem desmontar o carro de uso diário."
+        "Pontos típicos de ferrugem, vedantes/colas de vidro, torques de dobradiças/limitadores/linguete e alinhamento de painéis: confirmar no manual/unidade.",
+        "OEMs/versões de capô, grade, frisos, emblemas, para-lamas, dobradiças, vedações e vidros por ano/versão 2 portas: validar na unidade.",
+        "Confirmar método de fixação dos vidros e presença de janela lateral basculante/para-barros na unidade; usar teste de água controlado para infiltração."
       ],
       "practice": {
         "procedures": [
@@ -726,74 +654,18 @@
       "microFocus": "Fixação de para-sóis/espelho, forro/tapetes, forros de porta, console, trilhos de banco, cintos traseiros e maçanetas internas.",
       "gaps": [
         {
-          "name": "Para-sóis e espelho retrovisor interno",
-          "level": 1,
+          "name": "Estrutura, espumas e molas internas dos bancos (Nível 2)",
+          "level": 2,
           "form": "ficha",
-          "priority": "P0",
-          "groups": ["857-50"],
-          "note": "Para-sóis, espelho interno, suportes e fixações; conferir versão."
-        },
-        {
-          "name": "Forro do teto",
-          "level": 1,
-          "form": "ficha",
-          "priority": "P1",
-          "groups": ["867-00"],
-          "note": "Forro/tecido e cola; descolamento comum; conferir subgrupo no catálogo."
-        },
-        {
-          "name": "Tapetes e isoladores acústicos",
-          "level": 1,
-          "form": "kit",
-          "priority": "P1",
-          "groups": ["863-00", "863-20"],
-          "note": "Tapetes, anti-ruídos e enchimentos; conferir peças do Gol 2 portas."
-        },
-        {
-          "name": "Forros de porta e painéis internos",
-          "level": 1,
-          "form": "ficha",
-          "priority": "P1",
-          "groups": ["867-00", "867-40"],
-          "note": "Forro de porta, bolso, maçaneta interna e fixações; coordena com conforto."
-        },
-        {
-          "name": "Console central e suporte",
-          "level": 1,
-          "form": "ficha",
-          "priority": "P1",
-          "groups": ["863-50"],
-          "note": "Console entre bancos, suporte e fixações; conferir versão."
-        },
-        {
-          "name": "Cintos traseiros, guias e fixações",
-          "level": 1,
-          "form": "kit",
-          "priority": "P1",
-          "groups": ["857-70", "857-60"],
-          "note": "Cinto traseiro, guia e parafusos; amplia a ficha única de cintos."
-        },
-        {
-          "name": "Trilhos, corrediças e coxins dos bancos",
-          "level": 1,
-          "form": "kit",
-          "priority": "P1",
+          "priority": "P2",
           "groups": ["881-00", "885-20"],
-          "note": "Trilhos, parafusos e capas; banco solto é risco."
-        },
-        {
-          "name": "Maçanetas internas, buchas e varões de comando",
-          "level": 1,
-          "form": "kit",
-          "priority": "P1",
-          "groups": ["867-00", "837-00"],
-          "note": "Maçaneta interna, bucha e haste; coordena com a fechadura no conforto."
+          "note": "Serviço de estofaria/oficina; fixações, trilhos, cintos, forros e acabamentos já foram cobertos no Nível 1."
         }
       ],
       "dataGaps": [
-        "Tecidos/estofamento e cores por versão; torques de fixação de cinto e banco; airbag não é padrão nesta versão (só registrar se existir).",
-        "OEMs de para-sóis, espelho interno, forros, tapetes, console e cintos traseiros.",
-        "Cuidados ao remover forros/plásticos antigos e método de limpeza/colagem."
+        "Tecidos/estofamento e cores por versão; torques de fixação de cinto e banco/trilhos: confirmar no manual e na unidade.",
+        "OEMs de para-sóis, espelho interno, forro do teto, forros de porta, tapetes, console e cintos traseiros: validar na unidade.",
+        "Adesivo/método de colagem do forro do teto e cuidados com plásticos antigos: confirmar instrução do fabricante/manual; airbag não é padrão nesta versão (só registrar se existir)."
       ],
       "practice": {
         "procedures": [

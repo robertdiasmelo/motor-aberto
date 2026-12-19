@@ -60,5 +60,236 @@
       "status": "reviewed",
       "notes": "Inspeção baseada em fichas/manuais em 18/12/2026; conferência física pendente."
     }
+  },
+  {
+    "id": "proc.body.seals-leaks",
+    "vehicleId": "gol-1995-cli-16",
+    "systemId": "body",
+    "title": "Inspecionar vedações e infiltrações na carroceria",
+    "slug": "inspecionar-vedacoes-e-infiltracoes-na-carroceria",
+    "difficulty": 2,
+    "estimatedMinutes": 30,
+    "tools": ["lanterna", "pano limpo", "chave de fenda", "mangueira ou regador"],
+    "partIds": [
+      "part.body.shell",
+      "part.body.doors-hatch",
+      "part.body.floor-pan",
+      "part.body.hood"
+    ],
+    "safety": [
+      "Não aponte jato forte para central elétrica, fusíveis, conectores ou entrada de ar; use fluxo suave.",
+      "Seque carpetes/assoalho após o teste para evitar mofo/ferrugem; não deixe água acumulada.",
+      "Não solte borrachas/fixações com força; plásticos antigos podem quebrar."
+    ],
+    "steps": [
+      {
+        "id": "proc.body.seals-leaks.step-1",
+        "order": 1,
+        "title": "Inspecione borrachas, canaletas e drenos",
+        "instruction": "Com o carro seco, examine borrachas de portas, capô e tampa, guarnições/canaletas de vidro e drenos (portas/teto/assoalho); procure rachaduras, partes soltas, deformações ou drenos entupidos.",
+        "partIds": ["part.body.shell", "part.body.doors-hatch", "part.body.hood"],
+        "tools": ["lanterna", "pano limpo"],
+        "verification": "Borrachas/canaletas íntegras e drenos livres; pontos suspeitos anotados."
+      },
+      {
+        "id": "proc.body.seals-leaks.step-2",
+        "order": 2,
+        "title": "Verifique o interior antes do teste de água",
+        "instruction": "Abra/levante tapetes/carpetes nas áreas suspeitas e observe umidade, manchas, ferrugem ou cheiro de mofo no assoalho/túnel e saias internas.",
+        "partIds": ["part.body.floor-pan", "part.body.shell"],
+        "tools": ["lanterna", "pano limpo"],
+        "warning": "Não remova bancos/forrações sem necessidade; use o que for acessível.",
+        "verification": "Áreas úmidas/manchas mapeadas antes de molhar o carro."
+      },
+      {
+        "id": "proc.body.seals-leaks.step-3",
+        "order": 3,
+        "title": "Faça teste de água controlado",
+        "instruction": "Com a cabine fechada e assistente observando por dentro (ou pó de giz/papel nos cantos), aplique água em fluxo suave em volta de para-brisa, portas, tampa e capô, uma região por vez, procurando entrada de água.",
+        "partIds": ["part.body.shell", "part.body.doors-hatch", "part.body.hood"],
+        "tools": ["mangueira ou regador", "pano limpo"],
+        "warning": "Evite molhar central/fusíveis e não use lavadora de alta pressão perto de borrachas/conectores.",
+        "verification": "Ponto de entrada localizado ou ausência de infiltração após teste controlado."
+      },
+      {
+        "id": "proc.body.seals-leaks.step-4",
+        "order": 4,
+        "title": "Corrija vedações/drenos e seque a cabine",
+        "instruction": "Reassente ou troque borrachas/canaletas, limpe drenos com cuidado (sem danificar/soltar mangueiras) e seque carpetes/assoalho; se houver ferrugem superficial, limpe/trate e corrija a causa.",
+        "partIds": ["part.body.shell", "part.body.doors-hatch", "part.body.floor-pan"],
+        "tools": ["chave de fenda", "pano limpo"],
+        "verification": "Vedação corrigida, drenos livres e interior seco."
+      },
+      {
+        "id": "proc.body.seals-leaks.step-5",
+        "order": 5,
+        "title": "ReTeste com água suave e registre",
+        "instruction": "Repita o teste controlado na região corrigida; se a infiltração persistir ou houver corrosão estrutural, encaminhe para funilaria.",
+        "partIds": ["part.body.shell", "part.body.doors-hatch", "part.body.floor-pan"],
+        "tools": ["mangueira ou regador", "pano limpo"],
+        "verification": "Sem retorno de água no teste e resultado anotado."
+      }
+    ],
+    "sources": [
+      "manual-proprietario-gol-1995",
+      "manual-reparacion-gol-g2",
+      "manual-haynes-golf-jetta-mk2"
+    ],
+    "review": {
+      "status": "reviewed",
+      "notes": "Passos conferidos contra manuais e catálogo em 19/12/2026; valores pendentes de conferência física estão explicitados no texto."
+    }
+  },
+  {
+    "id": "proc.body.hood-adjust",
+    "vehicleId": "gol-1995-cli-16",
+    "systemId": "body",
+    "title": "Ajustar capô, dobradiças e trava",
+    "slug": "ajustar-capo-dobradicas-e-trava",
+    "difficulty": 2,
+    "estimatedMinutes": 25,
+    "tools": ["chave de soquete", "chave de fenda", "lanterna", "pano limpo"],
+    "partIds": ["part.body.hood", "part.body.shell", "part.body.grille", "part.body.front-fenders"],
+    "safety": [
+      "Apoie o capô antes de soltar dobradiças/parafusos; ele é pesado e pode cair.",
+      "Não feche o capô sobre ferramentas/mãos; afaste dedos da borda ao testar a trava.",
+      "Torques de dobradiça/trava conforme manual da unidade (não consolidados nas fontes)."
+    ],
+    "steps": [
+      {
+        "id": "proc.body.hood-adjust.step-1",
+        "order": 1,
+        "title": "Inspecione capô, dobradiças e pontos de ferrugem",
+        "instruction": "Abra o capô apoiado, examine dobradiças, parafusos, bordas, linguete/trava e pontos de ferrugem/dobras do cabo; mova suavemente para sentir folga ou travamento.",
+        "partIds": ["part.body.hood", "part.body.shell"],
+        "tools": ["lanterna", "pano limpo"],
+        "verification": "Folgas, ferrugem, dobradiças e trava inspecionadas com defeito anotado."
+      },
+      {
+        "id": "proc.body.hood-adjust.step-2",
+        "order": 2,
+        "title": "Ajuste alinhamento/folgas com o capô apoiado",
+        "instruction": "Com o capô apoiado, solte parcialmente as dobradiças/parafusos conforme necessário, centralize o capô em relação aos para-lamas/grade e reaperte na sequência/torque do manual da unidade.",
+        "partIds": [
+          "part.body.hood",
+          "part.body.front-fenders",
+          "part.body.grille",
+          "part.body.shell"
+        ],
+        "tools": ["chave de soquete", "chave de fenda"],
+        "verification": "Capô centralizado, folgas uniformes e dobradiças firmes."
+      },
+      {
+        "id": "proc.body.hood-adjust.step-3",
+        "order": 3,
+        "title": "Lubrifique articulações e verifique cabo/trava",
+        "instruction": "Lubrifique as articulações/dobradiças e o linguete com produto adequado, confira o cabo (se existir) sem dobras ou folga e teste a trava/retorno.",
+        "partIds": ["part.body.hood"],
+        "tools": ["chave de fenda"],
+        "warning": "Não deixe cabo preso/dobrado que impeça a trava de fechar completamente.",
+        "verification": "Articulações suaves, cabo livre e trava fechando/liberando corretamente."
+      },
+      {
+        "id": "proc.body.hood-adjust.step-4",
+        "order": 4,
+        "title": "Teste abertura/fechamento várias vezes",
+        "instruction": "Feche o capô suavemente e confira se trava totalmente; abra e repita 2–3 vezes, observando alinhamento, ruído e se a luz/respiro de segurança (se houver) atua.",
+        "partIds": ["part.body.hood", "part.body.front-fenders", "part.body.shell"],
+        "tools": ["pano limpo"],
+        "verification": "Capô abre/fecha firme, trava totalmente e mantém alinhamento."
+      },
+      {
+        "id": "proc.body.hood-adjust.step-5",
+        "order": 5,
+        "title": "Confira pontos de ferrugem e proteja",
+        "instruction": "Limpe/trate ferrugem superficial nos pontos acessíveis, confira drenos e aplique proteção adequada; se houver corrosão estrutural/dobradiça comprometida, encaminhe para funilaria.",
+        "partIds": ["part.body.hood", "part.body.shell", "part.body.front-fenders"],
+        "tools": ["pano limpo", "lanterna"],
+        "verification": "Ferrugem superficial tratada, drenos livres e trava confiável antes de rodar."
+      }
+    ],
+    "sources": [
+      "catalogo-pecas-gol-saveiro-2008",
+      "manual-proprietario-gol-1995",
+      "manual-reparacion-gol-g2",
+      "manual-haynes-golf-jetta-mk2"
+    ],
+    "review": {
+      "status": "reviewed",
+      "notes": "Passos conferidos contra manuais e catálogo em 19/12/2026; valores pendentes de conferência física estão explicitados no texto."
+    }
+  },
+  {
+    "id": "proc.body.trim-protectors",
+    "vehicleId": "gol-1995-cli-16",
+    "systemId": "body",
+    "title": "Trocar frisos/emblemas e protetores de caixa de roda",
+    "slug": "trocar-frisos-emblemas-e-protetores-de-caixa-de-roda",
+    "difficulty": 1,
+    "estimatedMinutes": 20,
+    "tools": ["chave de fenda", "ferramenta plástica", "pano limpo"],
+    "partIds": ["part.body.grille", "part.body.front-fenders", "part.body.shell"],
+    "safety": [
+      "Não use chave metálica direto na pintura; proteja a área com pano e use ferramenta plástica.",
+      "Confira fixação dos frisos/emblemas/para-barros antes de rodar: peça solta pode cair na via.",
+      "Não cubra pontos de ferrugem com adesivo/peça nova sem limpar/tratar a causa."
+    ],
+    "steps": [
+      {
+        "id": "proc.body.trim-protectors.step-1",
+        "order": 1,
+        "title": "Solte com cuidado frisos/emblemas antigos",
+        "instruction": "Com o carro limpo, aqueça levemente/desencaixe clipes conforme o caso e remova frisos/emblemas antigos com ferramenta plástica, puxando devagar para não dobrar/riscar a pintura.",
+        "partIds": ["part.body.grille", "part.body.shell"],
+        "tools": ["ferramenta plástica", "pano limpo"],
+        "verification": "Frisos/emblemas removidos sem danificar pintura ou abrir furos."
+      },
+      {
+        "id": "proc.body.trim-protectors.step-2",
+        "order": 2,
+        "title": "Limpe resíduos e inspecione pontos de fixação",
+        "instruction": "Remova resíduo de fita/cola com produto adequado, limpe/seque a superfície e verifique clipes, pinos ou encaixes; trate ferrugem superficial se aparecer.",
+        "partIds": ["part.body.shell", "part.body.grille"],
+        "tools": ["pano limpo"],
+        "verification": "Superfície limpa/seca, encaixes íntegros e ferrugem superficial tratada."
+      },
+      {
+        "id": "proc.body.trim-protectors.step-3",
+        "order": 3,
+        "title": "Instale frisos/emblemas novos alinhados",
+        "instruction": "Encaixe clipes/fitas dos frisos/emblemas novos centralizados e pressione firmemente conforme a fixação; confira alinhamento com grade/portas/para-lamas.",
+        "partIds": ["part.body.grille", "part.body.shell"],
+        "tools": ["pano limpo"],
+        "verification": "Frisos/emblemas alinhados, firmes e sem folga."
+      },
+      {
+        "id": "proc.body.trim-protectors.step-4",
+        "order": 4,
+        "title": "Instale/confira protetores de caixa de roda e para-barros",
+        "instruction": "Encaixe para-barros/protetores de caixa de roda com clipes/parafusos íntegros nas quatro rodas, conferindo posição, folga em relação ao pneu e limpeza atrás das peças.",
+        "partIds": ["part.body.shell", "part.body.front-fenders"],
+        "tools": ["chave de fenda"],
+        "warning": "Verifique se os para-barros não rasparam os pneus no esterço total.",
+        "verification": "Protetores/para-barros firmes, alinhados e sem contato com pneus."
+      },
+      {
+        "id": "proc.body.trim-protectors.step-5",
+        "order": 5,
+        "title": "Confira fixação final e faça teste curto",
+        "instruction": "Puxe suavemente cada friso/emblema/protetor para conferir fixação, limpe marcas de dedos e faça um teste curto ouvindo ruídos/vibração.",
+        "partIds": ["part.body.grille", "part.body.front-fenders", "part.body.shell"],
+        "tools": ["pano limpo"],
+        "verification": "Acabamentos firmes, sem ruído/vibração e sem peças soltas."
+      }
+    ],
+    "sources": [
+      "catalogo-pecas-gol-saveiro-2008",
+      "manual-proprietario-gol-1995",
+      "manual-reparacion-gol-g2"
+    ],
+    "review": {
+      "status": "reviewed",
+      "notes": "Passos conferidos contra manuais e catálogo em 19/12/2026; valores pendentes de conferência física estão explicitados no texto."
+    }
   }
 ]
