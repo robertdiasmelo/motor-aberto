@@ -40,6 +40,76 @@
         "credit": "Ilustração própria Motor Aberto",
         "license": "CC BY-SA 4.0"
       }
+    ],
+    "technicalFacts": [
+      {
+        "id": "fact.wheels.tire.size",
+        "label": "Medida do pneu",
+        "value": "175/70 R13 nas quatro rodas e no estepe",
+        "sources": ["ficha-fichacompleta", "ficha-carrosnaweb"],
+        "confidence": "high",
+        "status": "reviewed"
+      },
+      {
+        "id": "fact.wheels.tire.pressure",
+        "label": "Pressão de calibragem",
+        "value": "Conferir na etiqueta do veículo/manual da unidade (valor não consolidado nas fontes)",
+        "sources": ["manual-proprietario-gol-1995", "manual-reparacion-gol-g2"],
+        "confidence": "low",
+        "status": "to-confirm",
+        "note": "Calibrar com os pneus frios; conferir também o estepe."
+      }
+    ],
+    "kits": [
+      {
+        "id": "kit.wheels.tire-valves",
+        "name": "Válvulas de pneu, tampas e contrapesos",
+        "type": "consumable",
+        "description": "Válvulas de borracha, tampas e contrapesos de balanceamento — consumíveis do pneu e da roda.",
+        "status": "to-confirm",
+        "sources": ["catalogo-pecas-gol-saveiro-2008", "guia-tecnico-rodas-gol-g2"],
+        "items": [
+          {
+            "id": "item.wheels.tire-valves.valve",
+            "name": "Válvula de borracha do pneu",
+            "quantity": 4,
+            "specification": "Conferir quantidade (quatro rodas + estepe)",
+            "position": "Furo da válvula no aro",
+            "oemNumbers": ["305 601 361 2"],
+            "sources": ["catalogo-pecas-gol-saveiro-2008"],
+            "status": "reviewed",
+            "note": "Catálogo 2008 (601-10); conferir estado/quantidade."
+          },
+          {
+            "id": "item.wheels.tire-valves.cap",
+            "name": "Tampa da válvula",
+            "quantity": 4,
+            "specification": "Conferir quantidade",
+            "position": "Válvula do pneu",
+            "oemNumbers": ["311 601 367"],
+            "sources": ["catalogo-pecas-gol-saveiro-2008"],
+            "status": "reviewed"
+          },
+          {
+            "id": "item.wheels.tire-valves.weights",
+            "name": "Contrapesos de balanceamento (5 a 55 g)",
+            "quantity": 1,
+            "specification": "Conjunto conforme balanceamento (5 a 55 g)",
+            "position": "Aro da roda",
+            "oemNumbers": [
+              "377 601 190",
+              "377 601 191",
+              "377 601 192",
+              "377 601 193",
+              "377 601 194",
+              "377 601 195"
+            ],
+            "sources": ["catalogo-pecas-gol-saveiro-2008"],
+            "status": "to-confirm",
+            "note": "Catálogo 2008 (601-10) lista pesos de 5 a 55 g; a quantidade depende do balanceamento."
+          }
+        ]
+      }
     ]
   },
   {
@@ -79,6 +149,89 @@
         "alt": "Ilustração esquemática de Roda de aço 13'' (4×100)",
         "credit": "Ilustração própria Motor Aberto",
         "license": "CC BY-SA 4.0"
+      }
+    ],
+    "technicalFacts": [
+      {
+        "id": "fact.wheels.rim.specs",
+        "label": "Especificações da roda",
+        "value": "Aro 13\" · furação 4×100 · cubo central 57,1 mm · rosca M12×1,5 · offset de referência ET38",
+        "sources": ["guia-tecnico-rodas-gol-g2"],
+        "confidence": "medium",
+        "status": "reviewed",
+        "note": "Conferir a marcação/furação na roda física."
+      },
+      {
+        "id": "fact.wheels.rim.caps",
+        "label": "Calotas de referência",
+        "value": "377 601 147 L / G (13\") · ZBA 601 171 — confirmar desenho na unidade",
+        "sources": ["catalogo-pecas-gol-saveiro-2008"],
+        "confidence": "low",
+        "status": "to-confirm"
+      }
+    ],
+    "kits": [
+      {
+        "id": "kit.wheels.spare-fixing",
+        "name": "Fixação do estepe",
+        "type": "mount",
+        "description": "Suporte, parafuso, arruela e porca borboleta que prendem a roda sobressalente no porta-malas/assoalho.",
+        "status": "to-confirm",
+        "sources": ["catalogo-pecas-gol-saveiro-2008", "manual-proprietario-gol-1995"],
+        "items": [
+          {
+            "id": "item.wheels.spare-fixing.support",
+            "name": "Suporte para roda sobressalente",
+            "quantity": 1,
+            "specification": "Conferir posição/versão na unidade",
+            "position": "Porta-malas/assoalho traseiro",
+            "oemNumbers": ["309 601 975 1"],
+            "sources": ["catalogo-pecas-gol-saveiro-2008"],
+            "status": "to-confirm",
+            "note": "Catálogo 2008 (601-80); confirmar o suporte da 505 base."
+          },
+          {
+            "id": "item.wheels.spare-fixing.bolt",
+            "name": "Parafuso de fixação do estepe",
+            "quantity": 1,
+            "specification": "Conferir rosca/versão",
+            "position": "Suporte do estepe",
+            "oemNumbers": ["377 601 983", "377 601 983 A", "542 601 983"],
+            "sources": ["catalogo-pecas-gol-saveiro-2008"],
+            "status": "reviewed",
+            "note": "Catálogo 2008 (601-80) lista versões por modelo; conferir a rosca/versão."
+          },
+          {
+            "id": "item.wheels.spare-fixing.washer",
+            "name": "Arruela de fixação do estepe",
+            "quantity": 1,
+            "specification": "Conferir medida/posição",
+            "position": "Parafuso/suporte do estepe",
+            "oemNumbers": ["NFE 836 090 AA"],
+            "sources": ["catalogo-pecas-gol-saveiro-2008"],
+            "status": "to-confirm"
+          },
+          {
+            "id": "item.wheels.spare-fixing.wingnut",
+            "name": "Porca borboleta do estepe",
+            "quantity": 1,
+            "specification": "Conferir rosca/medida",
+            "position": "Fixação do estepe",
+            "oemNumbers": ["231 881 281 Z"],
+            "sources": ["catalogo-pecas-gol-saveiro-2008"],
+            "status": "reviewed"
+          },
+          {
+            "id": "item.wheels.spare-fixing.small-washer",
+            "name": "Arruela 6,1×18",
+            "quantity": 1,
+            "specification": "6,1×18 mm",
+            "position": "Conjunto de fixação do estepe",
+            "oemNumbers": ["N 011 695 2"],
+            "sources": ["catalogo-pecas-gol-saveiro-2008"],
+            "status": "to-confirm"
+          }
+        ]
       }
     ]
   },
@@ -120,6 +273,263 @@
         "type": "diagram",
         "url": "/part-illustrations/part.wheels.wheel-nut.svg",
         "alt": "Ilustração esquemática de Porcas de roda",
+        "credit": "Ilustração própria Motor Aberto",
+        "license": "CC BY-SA 4.0"
+      }
+    ],
+    "technicalFacts": [
+      {
+        "id": "fact.wheels.wheel-nut.thread",
+        "label": "Rosca da fixação",
+        "value": "M12×1,5 · quatro fixações por roda (4×100)",
+        "sources": ["guia-tecnico-rodas-gol-g2"],
+        "confidence": "medium",
+        "status": "reviewed"
+      },
+      {
+        "id": "fact.wheels.wheel-nut.torque",
+        "label": "Torque das porcas/parafusos de roda",
+        "value": "Conferir no manual da unidade; aplicar em cruz e reapertar após os primeiros quilômetros",
+        "sources": ["manual-reparacion-gol-g2", "manual-haynes-golf-jetta-mk2"],
+        "confidence": "low",
+        "status": "to-confirm"
+      },
+      {
+        "id": "fact.wheels.wheel-nut.type",
+        "label": "Porca ou parafuso de roda",
+        "value": "Catálogo 2008 (601-10) lista parafuso da roda M12×1,5×23,5 (305 601 139 C / 321 601 139 C); a ficha atual descreve porcas M12×1,5 — confirmar na unidade",
+        "sources": ["catalogo-pecas-gol-saveiro-2008", "guia-tecnico-rodas-gol-g2"],
+        "confidence": "low",
+        "status": "to-confirm"
+      }
+    ],
+    "kits": [
+      {
+        "id": "kit.wheels.nut-hardware",
+        "name": "Conjunto de fixação das porcas de roda (arruelas e estepe)",
+        "type": "fastener",
+        "description": "Fixação de roda (porca/parafuso M12×1,5) e itens de arruela/estepe associados; conferir o tipo instalado na unidade.",
+        "status": "to-confirm",
+        "sources": ["catalogo-pecas-gol-saveiro-2008", "guia-tecnico-rodas-gol-g2"],
+        "items": [
+          {
+            "id": "item.wheels.nut-hardware.fastener",
+            "name": "Porca/parafuso de roda M12×1,5",
+            "quantity": 16,
+            "specification": "M12×1,5×23,5 mm (conferir se a unidade usa porca ou parafuso)",
+            "position": "Cubo × roda (4 por roda)",
+            "oemNumbers": ["305 601 139 C", "321 601 139 C"],
+            "sources": ["catalogo-pecas-gol-saveiro-2008"],
+            "status": "to-confirm",
+            "note": "Catálogo 2008 (601-10) lista parafuso da roda; a ficha atual descreve porcas M12×1,5 — corroborar na unidade."
+          },
+          {
+            "id": "item.wheels.nut-hardware.spare-washer",
+            "name": "Arruela de fixação do estepe",
+            "quantity": 1,
+            "specification": "Conferir medida/posição",
+            "position": "Suporte/parafuso do estepe",
+            "oemNumbers": ["NFE 836 090 AA"],
+            "sources": ["catalogo-pecas-gol-saveiro-2008"],
+            "status": "to-confirm",
+            "note": "Catálogo 2008 (601-80)."
+          },
+          {
+            "id": "item.wheels.nut-hardware.wingnut",
+            "name": "Porca borboleta do estepe",
+            "quantity": 1,
+            "specification": "Conferir rosca/medida",
+            "position": "Fixação do estepe",
+            "oemNumbers": ["231 881 281 Z"],
+            "sources": ["catalogo-pecas-gol-saveiro-2008"],
+            "status": "to-confirm",
+            "note": "Catálogo 2008 (601-80)."
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "part.wheels.wheel-bearings",
+    "systemId": "wheels",
+    "assemblyId": "asm.wheels.set",
+    "kind": "bearing",
+    "name": "Rolamentos de roda dianteiros e traseiros",
+    "slug": "rolamentos-de-roda-dianteiros-e-traseiros",
+    "aliases": ["rolamento de roda", "rolamento de cubo", "wheel bearing"],
+    "function": "Permitem que as rodas girem com baixo atrito nos cubos e suportem as cargas do veículo, com retentores que mantêm a graxa e afastam água e poeira.",
+    "beginner": {
+      "description": "São os rolamentos dentro do cubo das rodas que deixam a roda girar leve e firme, sem folga.",
+      "analogy": "Como o rolamento de uma bicicleta: faz o giro ficar suave e aguenta o peso."
+    },
+    "location": "Nos cubos das quatro rodas (dianteiros e traseiros), atrás do disco ou tambor.",
+    "material": "Aço temperado com esferas, retentores e graxa",
+    "oemNumbers": ["APS 498625", "APS 598625", "3X0 407 625"],
+    "serviceNotes": [
+      "Catálogo 2008 lista APS 498625 (rolamento dianteiro com peças de montagem, 72 mm), APS 598625 (traseiro com peças de montagem) e 3X0 407 625 (rolamento de esferas); confirmar versão/ano na unidade.",
+      "Ruído que varia com a velocidade, folga ao balançar a roda suspensa ou vazamento de graxa indicam verificar/substituir rolamento e retentor.",
+      "A troca exige remover roda e disco/tambor e prensar o rolamento no cubo; conferir o torque da porca do cubo no manual da unidade."
+    ],
+    "tools": ["macaco e cavaletes", "chave de roda", "prensa/saca rolamento", "torquímetro"],
+    "warnings": [
+      "Sustente o carro em cavaletes de segurança; nunca trabalhe embaixo só com o macaco.",
+      "Rolamento com folga compromete a direção e a frenagem; não rode com folga acentuada."
+    ],
+    "difficulty": 4,
+    "sources": [
+      "catalogo-pecas-gol-saveiro-2008",
+      "manual-reparacion-gol-g2",
+      "manual-haynes-golf-jetta-mk2",
+      "volda-catalogo"
+    ],
+    "review": {
+      "status": "reviewed",
+      "notes": "Conferido contra catálogo/manuais em 19/12/2026; versão/ano dos rolamentos e cubos a confirmar na unidade."
+    },
+    "confidence": "medium",
+    "tags": ["rodas", "rolamento", "cubo", "segurança"],
+    "technicalFacts": [
+      {
+        "id": "fact.wheels.wheel-bearings.oem",
+        "label": "OEMs no catálogo 2008",
+        "value": "APS 498625 (dianteiro) · APS 598625 (traseiro) · 3X0 407 625 (esferas) — conferir versão/ano",
+        "sources": ["catalogo-pecas-gol-saveiro-2008"],
+        "confidence": "low",
+        "status": "to-confirm",
+        "note": "O catálogo agrupa versões/anos distintos; validar com a unidade."
+      },
+      {
+        "id": "fact.wheels.wheel-bearings.diagnosis",
+        "label": "Critério de folga/ruído",
+        "value": "Folga ao balançar a roda suspensa ou ruído que varia com a velocidade",
+        "sources": ["manual-reparacion-gol-g2", "manual-haynes-golf-jetta-mk2"],
+        "confidence": "medium",
+        "status": "reviewed"
+      },
+      {
+        "id": "fact.wheels.wheel-bearings.torque",
+        "label": "Torque da porca do cubo",
+        "value": "Conferir no manual da unidade (não consolidado nas fontes)",
+        "sources": ["manual-reparacion-gol-g2"],
+        "confidence": "low",
+        "status": "to-confirm"
+      }
+    ],
+    "media": [
+      {
+        "id": "media.wheels.wheel-bearings",
+        "type": "diagram",
+        "url": "/part-illustrations/part.wheels.wheel-bearings.svg",
+        "alt": "Ilustração esquemática de Rolamentos de roda dianteiros e traseiros",
+        "credit": "Ilustração própria Motor Aberto",
+        "license": "CC BY-SA 4.0"
+      }
+    ],
+    "kits": [
+      {
+        "id": "kit.wheels.hubs",
+        "name": "Cubos de roda dianteiro e traseiro",
+        "type": "other",
+        "description": "Cubos, anel de segurança e porca de fixação que complementam o rolamento de roda; trocar junto quando houver dano ou folga no cubo.",
+        "status": "to-confirm",
+        "sources": ["catalogo-pecas-gol-saveiro-2008", "manual-reparacion-gol-g2"],
+        "items": [
+          {
+            "id": "item.wheels.hubs.front",
+            "name": "Cubo de roda dianteiro",
+            "quantity": 2,
+            "specification": "Conferir versão/ano na unidade",
+            "position": "Cubo dianteiro",
+            "oemNumbers": ["ZBA 407 615", "377 407 615"],
+            "sources": ["catalogo-pecas-gol-saveiro-2008"],
+            "status": "reviewed",
+            "note": "Catálogo 2008 (407-10) lista ZBA/377 407 615; conferir aplicação na 505 base."
+          },
+          {
+            "id": "item.wheels.hubs.ring",
+            "name": "Anel de segurança 72×2,5",
+            "quantity": 2,
+            "specification": "72×2,5 mm",
+            "position": "Cubo dianteiro",
+            "oemNumbers": ["N 012 295 1"],
+            "sources": ["catalogo-pecas-gol-saveiro-2008"],
+            "status": "reviewed",
+            "note": "Catálogo 2008 (407-10) junto ao cubo dianteiro."
+          },
+          {
+            "id": "item.wheels.hubs.nut",
+            "name": "Porca sextavada autotravante do cubo",
+            "quantity": 2,
+            "specification": "Conferir medida e torque no manual da unidade",
+            "position": "Cubo/rolamento dianteiro",
+            "oemNumbers": ["171 407 643 A"],
+            "sources": ["catalogo-pecas-gol-saveiro-2008"],
+            "status": "to-confirm",
+            "note": "Catálogo 2008 (407-10) lista a porca; confirmar torque/versão."
+          },
+          {
+            "id": "item.wheels.hubs.rear",
+            "name": "Cubo de roda traseiro",
+            "quantity": 2,
+            "specification": "Conferir versão/ano na unidade",
+            "position": "Cubo traseiro",
+            "oemNumbers": ["377 501 613"],
+            "sources": ["catalogo-pecas-gol-saveiro-2008"],
+            "status": "to-confirm",
+            "note": "Catálogo 2008 (500-10) lista 377 501 613; conferir versão/ano."
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "part.wheels.wheel-caps",
+    "systemId": "wheels",
+    "assemblyId": "asm.wheels.set",
+    "kind": "other",
+    "name": "Calotas das rodas de aço",
+    "slug": "calotas-das-rodas-de-aco",
+    "aliases": ["calota", "calotas", "tampa da roda", "wheel cover"],
+    "function": "Cobrem as porcas e o centro da roda de aço, protegendo a fixação e dando acabamento.",
+    "beginner": {
+      "description": "São as tampas que encaixam na roda de aço e escondem as porcas, protegendo e decorando a roda.",
+      "analogy": "Como a tampa decorativa de um pote: protege e dá acabamento sem segurar a roda."
+    },
+    "location": "No centro das quatro rodas de aço 13\".",
+    "material": "Plástico ou chapa de aço com molas de encaixe",
+    "oemNumbers": ["377 601 147 L", "377 601 147 G", "ZBA 601 171"],
+    "serviceNotes": [
+      "Catálogo 2008 (601-10) lista calotas 13\" 377 601 147 L/G e ZBA 601 171; confirmar o desenho da 505 base na unidade.",
+      "Calota solta ou perdida não compromete a fixação das porcas, mas pode gerar ruído; confira as molas de encaixe.",
+      "Não use calota para esconder porca solta: reaperte as porcas conforme o manual antes de encaixar."
+    ],
+    "tools": ["chave de roda", "pano limpo"],
+    "warnings": ["Calota solta pode se soltar em movimento; confira o encaixe após a montagem."],
+    "difficulty": 1,
+    "sources": ["catalogo-pecas-gol-saveiro-2008"],
+    "review": {
+      "status": "reviewed",
+      "notes": "Conferido contra catálogo 2008 em 19/12/2026; desenho/versão da calota na unidade a confirmar."
+    },
+    "confidence": "low",
+    "tags": ["rodas", "calota", "acabamento"],
+    "technicalFacts": [
+      {
+        "id": "fact.wheels.wheel-caps.oem",
+        "label": "OEMs de referência",
+        "value": "377 601 147 L · 377 601 147 G · ZBA 601 171 — confirmar desenho/medida na unidade",
+        "sources": ["catalogo-pecas-gol-saveiro-2008"],
+        "confidence": "low",
+        "status": "to-confirm",
+        "note": "O catálogo 2008 (601-10) lista opções de 13\" e 14\"; a 505 base usa rodas 13\"."
+      }
+    ],
+    "media": [
+      {
+        "id": "media.wheels.wheel-caps",
+        "type": "diagram",
+        "url": "/part-illustrations/part.wheels.wheel-caps.svg",
+        "alt": "Ilustração esquemática de Calotas das rodas de aço",
         "credit": "Ilustração própria Motor Aberto",
         "license": "CC BY-SA 4.0"
       }

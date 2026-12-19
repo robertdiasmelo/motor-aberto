@@ -40,6 +40,18 @@
       "assemblyId": "asm.wheels.set",
       "partId": "part.wheels.wheel-nut",
       "quantity": 16
+    },
+    {
+      "id": "occ.wheels.wheel-bearings",
+      "assemblyId": "asm.wheels.set",
+      "partId": "part.wheels.wheel-bearings",
+      "quantity": 4
+    },
+    {
+      "id": "occ.wheels.wheel-caps",
+      "assemblyId": "asm.wheels.set",
+      "partId": "part.wheels.wheel-caps",
+      "quantity": 4
     }
   ],
   "relations": [
@@ -56,6 +68,20 @@
       "from": "occ.wheels.wheel-nut",
       "to": ["occ.wheels.rim"],
       "description": "Quatro porcas fixam cada roda ao cubo (furação 4×100)."
+    },
+    {
+      "id": "rel.wheels.bearings.rim",
+      "type": "connectsMechanical",
+      "from": "occ.wheels.wheel-bearings",
+      "to": ["occ.wheels.rim", "occ.transmission.half-shafts"],
+      "description": "Os rolamentos nos cubos sustentam o giro das rodas e recebem o movimento dos semi-eixos dianteiros."
+    },
+    {
+      "id": "rel.wheels.caps.rim",
+      "type": "matesWith",
+      "from": "occ.wheels.wheel-caps",
+      "to": ["occ.wheels.rim"],
+      "description": "As calotas encaixam nas rodas de aço cobrindo as porcas."
     }
   ]
 }

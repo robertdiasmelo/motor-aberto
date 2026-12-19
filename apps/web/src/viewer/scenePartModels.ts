@@ -184,6 +184,20 @@ export const SCENE_PART_MODEL_BY_ID: ReadonlyMap<string, ScenePartModel> = new M
   scenePart("part.transmission.gearbox", "transmission"),
   scenePart("part.transmission.half-shafts", "transmission", FACE_CAMERA),
   scenePart("part.transmission.shift-linkage", "transmission", [0, 0.35, 0]),
+  scenePart(
+    "part.transmission.clutch-release-bearing",
+    "transmission",
+    [0, -Math.PI / 2, 0],
+    GOL_UNDERBODY_MODEL_URL,
+    "part.transmission.clutch-pressure-plate",
+  ),
+  scenePart(
+    "part.transmission.clutch-cable",
+    "transmission",
+    undefined,
+    GOL_UNDERBODY_MODEL_URL,
+    "part.transmission.gearbox",
+  ),
 
   // Suspensão e direção
   scenePart("part.suspension.front-control-arm", "suspension", FACE_CAMERA),
@@ -258,6 +272,20 @@ export const SCENE_PART_MODEL_BY_ID: ReadonlyMap<string, ScenePartModel> = new M
   scenePart("part.wheels.rim", "wheels", [0, -0.25, 0], GOL_WHEEL_CATALOG_MODEL_URL),
   scenePart("part.wheels.tire", "wheels", [0, -0.78, 0], GOL_WHEEL_CATALOG_MODEL_URL),
   scenePart("part.wheels.wheel-nut", "wheels", [0, -0.6, 0.2], GOL_WHEEL_CATALOG_MODEL_URL),
+  scenePart(
+    "part.wheels.wheel-bearings",
+    "wheels",
+    [0, -0.25, 0],
+    GOL_WHEEL_CATALOG_MODEL_URL,
+    "part.wheels.rim",
+  ),
+  scenePart(
+    "part.wheels.wheel-caps",
+    "wheels",
+    [0, -0.4, 0],
+    GOL_WHEEL_CATALOG_MODEL_URL,
+    "part.wheels.rim",
+  ),
 
   // Elétrica (bateria, caixa de fusíveis e cabos no underbody; alternador e partida no catálogo)
   scenePart("part.electrical.battery", "ignition", [0, -0.35, 0]),

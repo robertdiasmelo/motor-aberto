@@ -16,9 +16,9 @@ describe("conteúdo do Gol 1995", () => {
     expect(bundle.vehicle.powertrain).toBe("combustion");
     expect(bundle.systems).toHaveLength(17);
     expect(bundle.systems[0]?.assemblies).toHaveLength(12);
-    expect(bundle.parts).toHaveLength(129);
-    expect(bundle.procedures).toHaveLength(31);
-    expect(bundle.diagnostics).toHaveLength(25);
+    expect(bundle.parts).toHaveLength(133);
+    expect(bundle.procedures).toHaveLength(35);
+    expect(bundle.diagnostics).toHaveLength(27);
     expect(bundle.diagnostics.map((d) => d.id)).toEqual([
       "diag.cooling.overheat",
       "diag.ignition.rough-idle",
@@ -45,6 +45,8 @@ describe("conteúdo do Gol 1995", () => {
       "diag.fuel-exhaust.exhaust",
       "diag.brakes.parking-brake",
       "diag.suspension.pull",
+      "diag.transmission.clutch-noise",
+      "diag.wheels.bearing-noise",
     ]);
     expect(bundle.systems[0]?.occurrences).toHaveLength(23);
     expect(bundle.systems[0]?.relations).toHaveLength(26);
@@ -58,10 +60,11 @@ describe("conteúdo do Gol 1995", () => {
     expect(bundle.systems[3]?.occurrences).toHaveLength(9);
     expect(bundle.systems[3]?.relations).toHaveLength(9);
     expect(bundle.systems[4]?.id).toBe("transmission");
-    expect(bundle.systems[4]?.occurrences).toHaveLength(6);
-    expect(bundle.systems[4]?.relations).toHaveLength(6);
+    expect(bundle.systems[4]?.occurrences).toHaveLength(8);
+    expect(bundle.systems[4]?.relations).toHaveLength(8);
     expect(bundle.systems[5]?.id).toBe("wheels");
-    expect(bundle.systems[5]?.occurrences).toHaveLength(3);
+    expect(bundle.systems[5]?.occurrences).toHaveLength(5);
+    expect(bundle.systems[5]?.relations).toHaveLength(4);
     expect(bundle.systems[6]?.id).toBe("suspension");
     expect(bundle.systems[6]?.occurrences).toHaveLength(12);
     expect(bundle.systems[6]?.relations).toHaveLength(11);

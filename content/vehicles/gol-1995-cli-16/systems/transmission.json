@@ -82,6 +82,18 @@
       "assemblyId": "asm.transmission.controls",
       "partId": "part.transmission.shift-linkage",
       "quantity": 1
+    },
+    {
+      "id": "occ.transmission.clutch-release-bearing",
+      "assemblyId": "asm.transmission.clutch",
+      "partId": "part.transmission.clutch-release-bearing",
+      "quantity": 1
+    },
+    {
+      "id": "occ.transmission.clutch-cable",
+      "assemblyId": "asm.transmission.clutch",
+      "partId": "part.transmission.clutch-cable",
+      "quantity": 1
     }
   ],
   "relations": [
@@ -126,6 +138,31 @@
       "from": "occ.transmission.shift-linkage",
       "to": ["occ.transmission.gearbox"],
       "description": "A alavanca e os cabos selecionam as marchas na caixa de câmbio."
+    },
+    {
+      "id": "rel.transmission.release-bearing.pressure-plate",
+      "type": "matesWith",
+      "from": "occ.transmission.clutch-release-bearing",
+      "to": ["occ.transmission.clutch-pressure-plate", "occ.transmission.clutch-disc"],
+      "description": "O rolamento de desacoplamento pressiona as alavancas do platô para soltar o disco do volante."
+    },
+    {
+      "id": "rel.transmission.cable.release-bearing",
+      "type": "connectsMechanical",
+      "from": "occ.transmission.clutch-cable",
+      "to": ["occ.transmission.clutch-release-bearing", "occ.transmission.gearbox"],
+      "description": "O cabo transmite o movimento do pedal ao garfo/rolamento de desengate na caixa."
+    }
+  ],
+  "fluidSpecs": [
+    {
+      "id": "fluid.transmission.gearbox-oil",
+      "name": "Óleo de câmbio manual",
+      "capacity": "2,0 L",
+      "specification": "SAE 80 ou 80W-90 API GL-5 (referências de oficina citam GL-4/GL-5)",
+      "note": "Conferir a especificação no manual da unidade; drenar/descartar o óleo usado em local autorizado.",
+      "sources": ["manual-reparacion-gol-g2"],
+      "status": "reviewed"
     }
   ]
 }

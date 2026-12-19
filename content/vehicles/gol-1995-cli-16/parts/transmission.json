@@ -46,6 +46,26 @@
         "credit": "Ilustração própria Motor Aberto",
         "license": "CC BY-SA 4.0"
       }
+    ],
+    "technicalFacts": [
+      {
+        "id": "fact.transmission.clutch-disc.diameter",
+        "label": "Diâmetro do disco",
+        "value": "190 mm na ficha atual; inventário registra divergência de 210 mm para a 505 no catálogo 2008 — confirmar etiqueta/ano antes de alterar",
+        "sources": ["catalogo-pecas-gol-saveiro-2008", "manual-reparacion-gol-g2"],
+        "confidence": "low",
+        "status": "to-confirm",
+        "note": "Não trocar o diâmetro da ficha sem conferir a etiqueta/ano e o motor da unidade."
+      },
+      {
+        "id": "fact.transmission.clutch-disc.kit",
+        "label": "Jogo de embreagem",
+        "value": "LUK APS 198 015 B · SACHS APS 198 015 H",
+        "sources": ["catalogo-pecas-gol-saveiro-2008"],
+        "confidence": "medium",
+        "status": "reviewed",
+        "note": "Catálogo 2008 (141-10) lista o jogo completo; conferir diâmetro/versão na unidade."
+      }
     ]
   },
   {
@@ -89,6 +109,24 @@
         "alt": "Ilustração esquemática de Platô de embreagem",
         "credit": "Ilustração própria Motor Aberto",
         "license": "CC BY-SA 4.0"
+      }
+    ],
+    "technicalFacts": [
+      {
+        "id": "fact.transmission.clutch-pressure-plate.kit",
+        "label": "Jogo de embreagem",
+        "value": "LUK APS 198 015 B · SACHS APS 198 015 H",
+        "sources": ["catalogo-pecas-gol-saveiro-2008"],
+        "confidence": "medium",
+        "status": "reviewed"
+      },
+      {
+        "id": "fact.transmission.clutch-pressure-plate.torque",
+        "label": "Torque de fixação do platô",
+        "value": "Conferir no manual da unidade (não consolidado nas fontes)",
+        "sources": ["manual-reparacion-gol-g2", "manual-haynes-golf-jetta-mk2"],
+        "confidence": "low",
+        "status": "to-confirm"
       }
     ]
   },
@@ -134,6 +172,175 @@
         "credit": "Ilustração própria Motor Aberto",
         "license": "CC BY-SA 4.0"
       }
+    ],
+    "technicalFacts": [
+      {
+        "id": "fact.transmission.gearbox.oil",
+        "label": "Óleo do câmbio",
+        "value": "2,0 L · SAE 80 ou 80W-90 API GL-5 (referências de oficina citam GL-4/GL-5)",
+        "unit": "L",
+        "sources": ["manual-reparacion-gol-g2"],
+        "confidence": "medium",
+        "status": "reviewed",
+        "note": "Conferir a especificação no manual da unidade antes de completar ou trocar."
+      },
+      {
+        "id": "fact.transmission.gearbox.mounts",
+        "label": "Suportes e batente de referência",
+        "value": "Dianteiro 377 399 113 · traseiro 377 399 115 · batente 377 399 291 A / 5X3 399 291",
+        "sources": ["catalogo-pecas-gol-saveiro-2008"],
+        "confidence": "low",
+        "status": "to-confirm",
+        "note": "Catálogo 2008 (399-20) lista versões/anos diferentes; confirmar número e estado na unidade."
+      },
+      {
+        "id": "fact.transmission.gearbox.torque",
+        "label": "Torques de bujões e tampas",
+        "value": "Conferir no manual da unidade (não consolidados nas fontes)",
+        "sources": ["manual-reparacion-gol-g2"],
+        "confidence": "low",
+        "status": "to-confirm"
+      }
+    ],
+    "kits": [
+      {
+        "id": "kit.transmission.gearbox-mounts",
+        "name": "Coxins e suportes da caixa de câmbio",
+        "type": "mount",
+        "description": "Suportes/batentes que fixam a caixa ao assoalho/carroceria e absorvem vibração; desgaste causa batidas e movimento da alavanca.",
+        "status": "to-confirm",
+        "sources": ["catalogo-pecas-gol-saveiro-2008", "manual-reparacion-gol-g2"],
+        "items": [
+          {
+            "id": "item.transmission.gearbox-mounts.front",
+            "name": "Suporte dianteiro da caixa",
+            "quantity": 1,
+            "specification": "Conferir versão/ano na unidade",
+            "position": "Caixa de câmbio × carroceria (dianteiro)",
+            "oemNumbers": ["377 399 113", "377 399 113 B"],
+            "sources": ["catalogo-pecas-gol-saveiro-2008"],
+            "status": "reviewed",
+            "note": "Catálogo 2008 (399-20) lista 377 399 113 para a 505 e versão B para outros acabamentos; conferir."
+          },
+          {
+            "id": "item.transmission.gearbox-mounts.rear",
+            "name": "Suporte traseiro da caixa",
+            "quantity": 1,
+            "specification": "Conferir versão/ano na unidade",
+            "position": "Caixa de câmbio × carroceria (traseiro)",
+            "oemNumbers": ["377 399 115", "377 399 115 B"],
+            "sources": ["catalogo-pecas-gol-saveiro-2008"],
+            "status": "reviewed",
+            "note": "Catálogo 2008 (399-20); conferir versão/estado."
+          },
+          {
+            "id": "item.transmission.gearbox-mounts.stop",
+            "name": "Batente limitador da caixa",
+            "quantity": 1,
+            "specification": "Conferir formato/versão",
+            "position": "Apoio da caixa de câmbio",
+            "oemNumbers": ["377 399 291 A", "5X3 399 291"],
+            "sources": ["catalogo-pecas-gol-saveiro-2008"],
+            "status": "to-confirm",
+            "note": "Catálogo 2008 lista batente; confirmar aplicação na 505 base."
+          },
+          {
+            "id": "item.transmission.gearbox-mounts.bolt",
+            "name": "Parafuso de fixação do suporte",
+            "quantity": 2,
+            "specification": "Conferir medida e torque no manual da unidade",
+            "position": "Suportes da caixa",
+            "oemNumbers": ["N 010 240 11", "N 010 363 2"],
+            "sources": ["catalogo-pecas-gol-saveiro-2008"],
+            "status": "to-confirm",
+            "note": "Conferir quantidade/medida e torque na unidade."
+          }
+        ]
+      },
+      {
+        "id": "kit.transmission.gearbox-seals",
+        "name": "Retentores e vedações do câmbio e diferencial",
+        "type": "seal",
+        "description": "Anéis, retentores e vedações de bujões/tampas que contêm o óleo do câmbio e do diferencial.",
+        "status": "to-confirm",
+        "sources": ["catalogo-pecas-gol-saveiro-2008", "manual-reparacion-gol-g2"],
+        "items": [
+          {
+            "id": "item.transmission.gearbox-seals.diff-seal",
+            "name": "Anel de vedação do diferencial",
+            "quantity": 1,
+            "specification": "Conferir posição/medida",
+            "position": "Diferencial/caixa de câmbio",
+            "oemNumbers": ["013 409 399 2"],
+            "sources": ["catalogo-pecas-gol-saveiro-2008"],
+            "status": "reviewed",
+            "note": "Catálogo 2008 (409-20); conferir posição/lado."
+          },
+          {
+            "id": "item.transmission.gearbox-seals.retainer",
+            "name": "Retentor 45×60×8",
+            "quantity": 1,
+            "specification": "45×60×8 mm (conferir aplicação)",
+            "position": "Diferencial",
+            "oemNumbers": ["016 409 399 B"],
+            "sources": ["catalogo-pecas-gol-saveiro-2008"],
+            "status": "to-confirm",
+            "note": "Catálogo 2008 (409-30) lista para a família 112; confirmar aplicação na unidade."
+          },
+          {
+            "id": "item.transmission.gearbox-seals.plug",
+            "name": "Bujão de nível/abastecimento com vedação",
+            "quantity": 1,
+            "specification": "Conferir rosca/medida na unidade",
+            "position": "Caixa de câmbio",
+            "status": "to-confirm",
+            "note": "OEM/rosca não consolidados no catálogo 2008 consultado; usar vedação nova se aplicável."
+          }
+        ]
+      },
+      {
+        "id": "kit.transmission.speedometer-gear",
+        "name": "Engrenagem e retentor do velocímetro no câmbio",
+        "type": "other",
+        "description": "Engrenagem acionadora, pinhão/guia e vedação do velocímetro na saída do câmbio/diferencial.",
+        "status": "to-confirm",
+        "sources": ["catalogo-pecas-gol-saveiro-2008", "manual-reparacion-gol-g2"],
+        "items": [
+          {
+            "id": "item.transmission.speedometer-gear.gear",
+            "name": "Engrenagem acionadora do velocímetro",
+            "quantity": 1,
+            "specification": "Conferir número de dentes/versão",
+            "position": "Saída do câmbio/diferencial",
+            "oemNumbers": ["014 409 187", "012 409 182 C"],
+            "sources": ["catalogo-pecas-gol-saveiro-2008"],
+            "status": "to-confirm",
+            "note": "Catálogo 2008 (409-20/409-30) lista 014 409 187 e 012 409 182 C; confirmar a versão da caixa/diferencial."
+          },
+          {
+            "id": "item.transmission.speedometer-gear.pinion",
+            "name": "Pinhão/guia do velocímetro",
+            "quantity": 1,
+            "specification": "Conferir versão/comprimento",
+            "position": "Conexão do cabo do velocímetro no câmbio",
+            "oemNumbers": ["013 409 193", "014 409 197 1"],
+            "sources": ["catalogo-pecas-gol-saveiro-2008"],
+            "status": "to-confirm",
+            "note": "Conferir a versão instalada."
+          },
+          {
+            "id": "item.transmission.speedometer-gear.seal",
+            "name": "Anel de vedação redondo 14,5×2",
+            "quantity": 1,
+            "specification": "14,5×2 mm (conferir posição)",
+            "position": "Saída do velocímetro/diferencial",
+            "oemNumbers": ["N 903 684 01"],
+            "sources": ["catalogo-pecas-gol-saveiro-2008"],
+            "status": "to-confirm",
+            "note": "Catálogo 2008 (409-30) lista anel 14,5×2; confirmar aplicação na unidade."
+          }
+        ]
+      }
     ]
   },
   {
@@ -173,6 +380,17 @@
         "alt": "Ilustração esquemática de Diferencial",
         "credit": "Ilustração própria Motor Aberto",
         "license": "CC BY-SA 4.0"
+      }
+    ],
+    "technicalFacts": [
+      {
+        "id": "fact.transmission.differential.seal",
+        "label": "Vedação do diferencial",
+        "value": "Anel de vedação 013 409 399 2 · retentor 45×60×8 016 409 399 B (conferir aplicação)",
+        "sources": ["catalogo-pecas-gol-saveiro-2008"],
+        "confidence": "low",
+        "status": "to-confirm",
+        "note": "Catálogo 2008 (409-20/409-30) lista as peças em famílias/versões distintas; confirmar na unidade."
       }
     ]
   },
@@ -216,6 +434,81 @@
         "credit": "Ilustração própria Motor Aberto",
         "license": "CC BY-SA 4.0"
       }
+    ],
+    "technicalFacts": [
+      {
+        "id": "fact.transmission.half-shafts.boots",
+        "label": "Coifas e jogos de montagem",
+        "value": "337 498 203 · 377 498 203 A/B · jogos 377 498 201 / 325 498 201 1",
+        "sources": ["catalogo-pecas-gol-saveiro-2008"],
+        "confidence": "medium",
+        "status": "to-confirm",
+        "note": "Catálogo 2008 (407-25) lista coifas internas/externas e jogos por versão; conferir a junção/lado na unidade."
+      },
+      {
+        "id": "fact.transmission.half-shafts.hubnut",
+        "label": "Torque da porca do cubo",
+        "value": "Conferir no manual da unidade (não consolidado nas fontes)",
+        "sources": ["manual-reparacion-gol-g2", "manual-haynes-golf-jetta-mk2"],
+        "confidence": "low",
+        "status": "to-confirm"
+      }
+    ],
+    "kits": [
+      {
+        "id": "kit.transmission.cv-boots",
+        "name": "Coifas, abraçadeiras e graxa das juntas homocinéticas",
+        "type": "seal",
+        "description": "Coifas, jogos de montagem, abraçadeiras e graxa para preservar as juntas homocinéticas quando a coifa rasga ou vaza.",
+        "status": "to-confirm",
+        "sources": [
+          "catalogo-pecas-gol-saveiro-2008",
+          "manual-reparacion-gol-g2",
+          "volda-catalogo"
+        ],
+        "items": [
+          {
+            "id": "item.transmission.cv-boots.boot",
+            "name": "Coifa da junta homocinética (interna/externa)",
+            "quantity": 2,
+            "specification": "Conferir lado e versão da junta",
+            "position": "Semi-eixo, junto à caixa e à roda",
+            "oemNumbers": ["337 498 203", "377 498 203 A", "377 498 203 B"],
+            "sources": ["catalogo-pecas-gol-saveiro-2008"],
+            "status": "reviewed",
+            "note": "Catálogo 2008 (407-25) lista coifas com peças de montagem/lubrificante; conferir o número por lado."
+          },
+          {
+            "id": "item.transmission.cv-boots.joint-kit",
+            "name": "Jogo de reparo/peças da junta homocinética",
+            "quantity": 1,
+            "specification": "Conferir se a junta também precisa ser trocada",
+            "position": "Junta homocinética",
+            "oemNumbers": ["377 498 201", "325 498 201 1", "377 498 201 D"],
+            "sources": ["catalogo-pecas-gol-saveiro-2008"],
+            "status": "to-confirm",
+            "note": "Catálogo 2008 (407-25) lista jogos por versão; confirmar antes de comprar."
+          },
+          {
+            "id": "item.transmission.cv-boots.clamp",
+            "name": "Abraçadeira da coifa",
+            "quantity": 2,
+            "specification": "Conferir diâmetro nas duas extremidades",
+            "position": "Pescoços da coifa",
+            "status": "to-confirm",
+            "note": "Diâmetro/OEM não consolidados no catálogo consultado."
+          },
+          {
+            "id": "item.transmission.cv-boots.grease",
+            "name": "Graxa para junta homocinética",
+            "quantity": 1,
+            "specification": "Graxa compatível com a junta/coifa; quantidade conforme manual",
+            "position": "Interior da coifa/junta",
+            "status": "to-confirm",
+            "note": "Usar graxa indicada para homocinética e não misturar tipos."
+          }
+        ]
+      }
     ]
   },
   {
@@ -253,6 +546,271 @@
         "type": "diagram",
         "url": "/part-illustrations/part.transmission.shift-linkage.svg",
         "alt": "Ilustração esquemática de Alavanca e cabos de seleção de marchas",
+        "credit": "Ilustração própria Motor Aberto",
+        "license": "CC BY-SA 4.0"
+      }
+    ],
+    "technicalFacts": [
+      {
+        "id": "fact.transmission.shift-linkage.parts",
+        "label": "Buchas, coifa e mancal de referência",
+        "value": "Coifa 377 863 293 · buchas 171 711 217 / 5X0 711 217 · mancal 811 711 279",
+        "sources": ["catalogo-pecas-gol-saveiro-2008"],
+        "confidence": "medium",
+        "status": "to-confirm",
+        "note": "Catálogo 2008 (711-20); conferir a versão da alavanca/hastes na unidade."
+      }
+    ],
+    "kits": [
+      {
+        "id": "kit.transmission.shift-linkage-bushings",
+        "name": "Alavanca, buchas e coifa do comando de marchas",
+        "type": "bushing",
+        "description": "Coifa, buchas/manete, mancal e haste do comando de marchas; folga ou coifa rasgada causam vibração e encaixe impreciso.",
+        "status": "to-confirm",
+        "sources": ["catalogo-pecas-gol-saveiro-2008", "manual-reparacion-gol-g2"],
+        "items": [
+          {
+            "id": "item.transmission.shift-linkage-bushings.boot",
+            "name": "Coifa da alavanca de mudanças",
+            "quantity": 1,
+            "specification": "Conferir versão/cor",
+            "position": "Base da alavanca no assoalho/console",
+            "oemNumbers": ["377 863 293"],
+            "sources": ["catalogo-pecas-gol-saveiro-2008"],
+            "status": "reviewed",
+            "note": "Catálogo 2008 (711-20/863) lista a coifa com sufixos de cor; conferir a versão."
+          },
+          {
+            "id": "item.transmission.shift-linkage-bushings.bush",
+            "name": "Bucha/casquilho da alavanca",
+            "quantity": 2,
+            "specification": "Conferir medida/posição",
+            "position": "Alavanca/mecanismo de mudanças",
+            "oemNumbers": ["171 711 217", "5X0 711 217"],
+            "sources": ["catalogo-pecas-gol-saveiro-2008"],
+            "status": "to-confirm",
+            "note": "Catálogo 2008 (711-20) lista casquilho e bucha; conferir a versão necessária."
+          },
+          {
+            "id": "item.transmission.shift-linkage-bushings.ball-joint",
+            "name": "Mancal esférico da alavanca",
+            "quantity": 1,
+            "specification": "Conferir folga/encaixe",
+            "position": "Alavanca de mudanças",
+            "oemNumbers": ["811 711 279"],
+            "sources": ["catalogo-pecas-gol-saveiro-2008"],
+            "status": "to-confirm"
+          },
+          {
+            "id": "item.transmission.shift-linkage-bushings.rod",
+            "name": "Haste de mudanças",
+            "quantity": 1,
+            "specification": "Conferir versão/comprimento",
+            "position": "Alavanca × caixa de câmbio",
+            "oemNumbers": ["377 711 155"],
+            "sources": ["catalogo-pecas-gol-saveiro-2008"],
+            "status": "to-confirm",
+            "note": "Catálogo 2008 (711-20) lista haste traseira; confirmar a aplicação na unidade."
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "part.transmission.clutch-release-bearing",
+    "systemId": "transmission",
+    "assemblyId": "asm.transmission.clutch",
+    "kind": "bearing",
+    "name": "Rolamento de desacoplamento da embreagem",
+    "slug": "rolamento-de-desacoplamento-da-embreagem",
+    "aliases": ["rolamento de embreagem", "rolamento de desacoplamento", "release bearing"],
+    "function": "Transmite o movimento do garfo para as alavancas do platô, desacoplando o disco do volante quando o pedal é pressionado.",
+    "beginner": {
+      "description": "É o rolamento que fica entre o garfo e o platô. Quando você pisa na embreagem, ele empurra o platô e solta o disco para trocar de marcha.",
+      "analogy": "Como um patim giratório que empurra uma alavanca sem travar o giro."
+    },
+    "location": "No centro do garfo de embreagem, entre a caixa de câmbio e o platô.",
+    "material": "Aço com rolamento de esferas e lubricante",
+    "oemNumbers": ["088 141 165 B", "012 141 165 E"],
+    "serviceNotes": [
+      "Catálogo 2008 (141-10) lista 088 141 165 B e 012 141 165 E; o inventário cita 012 141 165 E para a 505, mas as linhas do catálogo apontam famílias Gol diferentes — conferir etiqueta/versão na unidade.",
+      "Ruído ao pisar o pedal, vibração ou pedal pesado podem indicar rolamento/garfo gasto; troque junto com disco e platô quando abrir a embreagem.",
+      "A troca exige remover a caixa de câmbio; escore o motor e use alinhador de disco na montagem."
+    ],
+    "tools": ["macaco e cavaletes", "suporte de motor", "alinhador de disco", "torquímetro"],
+    "warnings": [
+      "Trabalhe com o carro apoiado em cavaletes e o motor escorado; nunca fique sob o veículo só com o macaco.",
+      "Não reutilize rolamento com folga ou ruído: risco de ficar sem embreagem."
+    ],
+    "difficulty": 4,
+    "sources": [
+      "catalogo-pecas-gol-saveiro-2008",
+      "manual-reparacion-gol-g2",
+      "manual-haynes-golf-jetta-mk2"
+    ],
+    "review": {
+      "status": "reviewed",
+      "notes": "Conferido contra catálogo/manuais em 19/12/2026; versão/aplicação do rolamento na unidade a confirmar."
+    },
+    "confidence": "medium",
+    "tags": ["transmissão", "embreagem", "rolamento", "desacoplamento"],
+    "technicalFacts": [
+      {
+        "id": "fact.transmission.clutch-release-bearing.oem",
+        "label": "OEMs no catálogo 2008",
+        "value": "088 141 165 B · 012 141 165 E — confirmar versão/etiqueta na unidade",
+        "sources": ["catalogo-pecas-gol-saveiro-2008"],
+        "confidence": "low",
+        "status": "to-confirm",
+        "note": "O inventário menciona 012 141 165 E para a 505; conferir a aplicação exata antes de comprar."
+      },
+      {
+        "id": "fact.transmission.clutch-release-bearing.torque",
+        "label": "Torque da embreagem",
+        "value": "Conferir no manual da unidade (não consolidado nas fontes)",
+        "sources": ["manual-reparacion-gol-g2"],
+        "confidence": "low",
+        "status": "to-confirm"
+      }
+    ],
+    "media": [
+      {
+        "id": "media.transmission.clutch-release-bearing",
+        "type": "diagram",
+        "url": "/part-illustrations/part.transmission.clutch-release-bearing.svg",
+        "alt": "Ilustração esquemática de Rolamento de desacoplamento da embreagem",
+        "credit": "Ilustração própria Motor Aberto",
+        "license": "CC BY-SA 4.0"
+      }
+    ],
+    "kits": [
+      {
+        "id": "kit.transmission.clutch-fork",
+        "name": "Garfo, alavanca e buchas de desengate",
+        "type": "bushing",
+        "description": "Eixo de desengate, buchas, alavanca e anel de borracha do garfo; desgaste causa ruído e pedal irregular.",
+        "status": "to-confirm",
+        "sources": ["catalogo-pecas-gol-saveiro-2008", "manual-reparacion-gol-g2"],
+        "items": [
+          {
+            "id": "item.transmission.clutch-fork.shaft",
+            "name": "Eixo de desengate",
+            "quantity": 1,
+            "specification": "Conferir desgaste/medida na unidade",
+            "position": "Caixa de câmbio, atrás do rolamento",
+            "oemNumbers": ["013 141 701"],
+            "sources": ["catalogo-pecas-gol-saveiro-2008"],
+            "status": "reviewed",
+            "note": "Catálogo 2008 (141-10); conferir versão/aplicação."
+          },
+          {
+            "id": "item.transmission.clutch-fork.bush",
+            "name": "Bucha do eixo de desengate",
+            "quantity": 2,
+            "specification": "Conferir quantidade e medida na unidade",
+            "position": "Eixo de desengate/alavanca",
+            "oemNumbers": ["013 141 699", "014 141 713", "014 141 713 B"],
+            "sources": ["catalogo-pecas-gol-saveiro-2008"],
+            "status": "reviewed",
+            "note": "Catálogo 2008 (141-10) lista bucha, bucha do mancal e versão B; conferir a necessária."
+          },
+          {
+            "id": "item.transmission.clutch-fork.lever",
+            "name": "Alavanca de desengate",
+            "quantity": 1,
+            "specification": "Conferir desgaste na ponta",
+            "position": "Caixa de câmbio, junto ao eixo de desengate",
+            "oemNumbers": ["ZBA 141 719"],
+            "sources": ["catalogo-pecas-gol-saveiro-2008"],
+            "status": "reviewed"
+          },
+          {
+            "id": "item.transmission.clutch-fork.ring",
+            "name": "Anel de borracha do garfo/vedação",
+            "quantity": 1,
+            "specification": "Conferir posição e estado",
+            "position": "Garfo/eixo de desengate",
+            "oemNumbers": ["014 141 733"],
+            "sources": ["catalogo-pecas-gol-saveiro-2008"],
+            "status": "to-confirm",
+            "note": "Conferir a posição exata na unidade."
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "part.transmission.clutch-cable",
+    "systemId": "transmission",
+    "assemblyId": "asm.transmission.clutch",
+    "kind": "other",
+    "name": "Cabo de acionamento da embreagem",
+    "slug": "cabo-de-acionamento-da-embreagem",
+    "aliases": ["cabo de embreagem", "cabo do pedal de embreagem", "clutch cable"],
+    "function": "Leva o movimento do pedal até o garfo de desengate na caixa de câmbio, com regulagem de folga.",
+    "beginner": {
+      "description": "É o cabo que liga o pedal da embreagem ao garfo no câmbio. Quando você pisa, ele puxa o garfo e solta a embreagem.",
+      "analogy": "Como o cabo do freio de uma bicicleta: puxa uma alavanca para acionar o mecanismo."
+    },
+    "location": "Do pedal até a caixa de câmbio, passando pelo compartimento do motor; confirmar se a unidade usa cabo (não hidráulica).",
+    "material": "Cabo de aço com capa e terminais metálicos",
+    "oemNumbers": ["377 721 335"],
+    "serviceNotes": [
+      "Catálogo 2008 (721-20) lista 377 721 335 para a 505; conferir versão e fixações na unidade.",
+      "Folga/regulagem errada deixa a embreagem arrastando ou patinando; confira também o batente do pedal e a mola de retorno.",
+      "Cabo desfiado, preso ou com capa rompida deve ser substituído; lubrifique apenas onde o manual permitir."
+    ],
+    "tools": ["chave de boca", "alicate", "lanterna", "pano limpo"],
+    "warnings": [
+      "Não regulue o cabo com o motor em movimento; pare o carro em local seguro e aplique o freio de mão.",
+      "Cabo desgastado pode romper e deixar o carro sem embreagem; troque ao notar fios rompidos."
+    ],
+    "difficulty": 2,
+    "sources": [
+      "catalogo-pecas-gol-saveiro-2008",
+      "manual-reparacion-gol-g2",
+      "manual-haynes-golf-jetta-mk2"
+    ],
+    "review": {
+      "status": "reviewed",
+      "notes": "Conferido contra catálogo/manuais em 19/12/2026; tipo de acionamento e regulagem a confirmar na unidade."
+    },
+    "confidence": "medium",
+    "tags": ["transmissão", "embreagem", "cabo", "regulagem"],
+    "technicalFacts": [
+      {
+        "id": "fact.transmission.clutch-cable.oem",
+        "label": "OEM de referência",
+        "value": "377 721 335",
+        "sources": ["catalogo-pecas-gol-saveiro-2008"],
+        "confidence": "medium",
+        "status": "reviewed",
+        "note": "Catálogo 2008 (721-20) relaciona 377 721 335 à 505; conferir versão/etiqueta."
+      },
+      {
+        "id": "fact.transmission.clutch-cable.type",
+        "label": "Tipo de acionamento",
+        "value": "Cabo mecânico — confirmar na unidade (não hidráulico)",
+        "sources": ["catalogo-pecas-gol-saveiro-2008"],
+        "confidence": "low",
+        "status": "to-confirm"
+      },
+      {
+        "id": "fact.transmission.clutch-cable.adjust",
+        "label": "Folga/regulagem do cabo",
+        "value": "Conferir no manual da unidade; ajustar até a embreagem desacoplar sem patinar",
+        "sources": ["manual-reparacion-gol-g2", "manual-haynes-golf-jetta-mk2"],
+        "confidence": "low",
+        "status": "to-confirm"
+      }
+    ],
+    "media": [
+      {
+        "id": "media.transmission.clutch-cable",
+        "type": "diagram",
+        "url": "/part-illustrations/part.transmission.clutch-cable.svg",
+        "alt": "Ilustração esquemática de Cabo de acionamento da embreagem",
         "credit": "Ilustração própria Motor Aberto",
         "license": "CC BY-SA 4.0"
       }

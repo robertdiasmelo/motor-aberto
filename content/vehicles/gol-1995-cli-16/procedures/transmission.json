@@ -3,18 +3,26 @@
     "id": "proc.transmission.oil-check",
     "vehicleId": "gol-1995-cli-16",
     "systemId": "transmission",
-    "title": "Verificar nível e vazamentos do câmbio",
-    "slug": "verificar-nivel-e-vazamentos-do-cambio",
-    "difficulty": 1,
-    "estimatedMinutes": 15,
-    "tools": ["chave de bujão", "bacia", "pano limpo", "macaco e cavalete"],
+    "title": "Trocar o óleo do câmbio e conferir vazamentos",
+    "slug": "trocar-oleo-do-cambio-e-conferir-vazamentos",
+    "difficulty": 2,
+    "estimatedMinutes": 35,
+    "tools": [
+      "chave de bujão",
+      "bacia",
+      "pano limpo",
+      "macaco e cavaletes",
+      "funil/extensão para abastecer"
+    ],
     "partIds": [
       "part.transmission.gearbox",
       "part.transmission.half-shafts",
-      "part.transmission.shift-linkage"
+      "part.transmission.shift-linkage",
+      "part.transmission.differential"
     ],
     "safety": [
-      "Use cavaletes em piso firme.",
+      "Use cavaletes em piso firme; nunca fique sob o carro só com o macaco.",
+      "Não abra o câmbio com o óleo muito quente; espere esfriar o suficiente para manusear com segurança.",
       "Óleo de câmbio usado deve ser descartado em local autorizado."
     ],
     "steps": [
@@ -22,42 +30,241 @@
         "id": "proc.transmission.oil-check.step-1",
         "order": 1,
         "title": "Apoie e nivele o carro",
-        "instruction": "Estacione em piso nivelado, desligue o motor e apoie em cavaletes.",
+        "instruction": "Estacione em piso plano, desligue o motor e apoie o carro em cavaletes nas quatro rodas ou no eixo conforme o manual.",
         "partIds": [],
-        "tools": ["macaco e cavalete"],
+        "tools": ["macaco e cavaletes"],
         "warning": "Nunca trabalhe embaixo do carro só com o macaco."
       },
       {
         "id": "proc.transmission.oil-check.step-2",
         "order": 2,
-        "title": "Confira o nível do óleo do câmbio",
-        "instruction": "Retire o bujão de nível da caixa de marchas e confira se o óleo está na borda do furo. Capacidade de referência: 2,0 L SAE 80 ou 80W-90 API GL-5.",
+        "title": "Localize os bujões de nível, abastecimento e dreno",
+        "instruction": "Limpe a área da caixa de câmbio, identifique o bujão de nível lateral e o de dreno e confira se ambos abrem antes de drenar.",
         "partIds": ["part.transmission.gearbox"],
-        "tools": ["chave de bujão", "bacia", "pano limpo"],
-        "verification": "Nível na borda do bujão de nível e sem sinal de contaminação."
+        "tools": ["chave de bujão", "pano limpo"],
+        "verification": "Bujões identificados e acessíveis; nenhuma vedação danificada."
       },
       {
         "id": "proc.transmission.oil-check.step-3",
         "order": 3,
-        "title": "Procure vazamentos e coifas",
-        "instruction": "Inspecione a carcaça do câmbio, retentores dos semi-eixos e coifas das homocinéticas.",
-        "partIds": ["part.transmission.gearbox", "part.transmission.half-shafts"],
-        "tools": ["lanterna"],
-        "verification": "Sem vazamento de óleo ou graxa nas coifas/retentores."
+        "title": "Confira o nível/estado antes de drenar",
+        "instruction": "Com o carro nivelado, retire o bujão de nível e observe se o óleo está na borda do furo. Se estiver baixo ou contaminado, registre o sintoma antes da troca.",
+        "partIds": ["part.transmission.gearbox"],
+        "tools": ["chave de bujão", "pano limpo"],
+        "verification": "Nível e aspecto do óleo observados; capacidade de referência 2,0 L SAE 80/80W-90 API GL-5."
       },
       {
         "id": "proc.transmission.oil-check.step-4",
         "order": 4,
-        "title": "Teste a seleção de marchas",
-        "instruction": "Com o motor ligado em local seguro, engate as 5 marchas e a ré verificando folga ou dificuldade anormal no comando.",
-        "partIds": ["part.transmission.shift-linkage", "part.transmission.gearbox"],
-        "tools": []
+        "title": "Drene o óleo usado",
+        "instruction": "Coloque a bacia sob o bujão de dreno, remova o bujão com cuidado e deixe o óleo escorrer totalmente. Descarte o óleo em local autorizado.",
+        "partIds": ["part.transmission.gearbox"],
+        "tools": ["chave de bujão", "bacia"],
+        "warning": "Óleo usado é contaminante; recolha em recipiente próprio e não despeje no solo/rede."
+      },
+      {
+        "id": "proc.transmission.oil-check.step-5",
+        "order": 5,
+        "title": "Reinstale o bujão de dreno",
+        "instruction": "Limpe a rosca, instale vedação/anel novo se aplicável e recoloque o bujão de dreno com o torque indicado no manual da unidade.",
+        "partIds": ["part.transmission.gearbox"],
+        "tools": ["chave de bujão", "pano limpo"],
+        "verification": "Bujão firme, com vedação nova, sem aperto excessivo; torque conforme manual da unidade."
+      },
+      {
+        "id": "proc.transmission.oil-check.step-6",
+        "order": 6,
+        "title": "Abasteça com 2,0 L e confira o nível",
+        "instruction": "Abasteça óleo SAE 80 ou 80W-90 API GL-5 (conforme manual) até a borda do bujão de nível, com o carro nivelado, e reinstale o bujão de nível.",
+        "partIds": ["part.transmission.gearbox"],
+        "tools": ["funil/extensão para abastecer", "chave de bujão", "pano limpo"],
+        "verification": "Nível na borda do furo e sem vazamento no bujão de nível."
+      },
+      {
+        "id": "proc.transmission.oil-check.step-7",
+        "order": 7,
+        "title": "Inspecione vazamentos/coifas e teste as marchas",
+        "instruction": "Confira vazamentos nos retentores, bujões e coifas das homocinéticas; abaixe o carro e teste a seleção das 5 marchas e a ré em local seguro.",
+        "partIds": [
+          "part.transmission.gearbox",
+          "part.transmission.half-shafts",
+          "part.transmission.shift-linkage",
+          "part.transmission.differential"
+        ],
+        "tools": ["lanterna"],
+        "verification": "Sem vazamento de óleo/graxa e marchas engatando normalmente."
       }
     ],
     "sources": ["ficha-carrosnaweb", "manual-reparacion-gol-g2", "manual-haynes-golf-jetta-mk2"],
     "review": {
       "status": "reviewed",
-      "notes": "Passos e capacidade conferidos contra manuais em 18/12/2026; conferência física pendente."
+      "notes": "Passos conferidos contra manuais em 19/12/2026; torques dos bujões e especificação exata do óleo dependem do manual da unidade."
+    }
+  },
+  {
+    "id": "proc.transmission.clutch-cable",
+    "vehicleId": "gol-1995-cli-16",
+    "systemId": "transmission",
+    "title": "Inspecionar e regular o cabo de embreagem",
+    "slug": "inspecionar-e-regular-cabo-de-embreagem",
+    "difficulty": 2,
+    "estimatedMinutes": 25,
+    "tools": ["chave de boca", "alicate", "lanterna", "pano limpo"],
+    "partIds": [
+      "part.transmission.clutch-cable",
+      "part.transmission.clutch-release-bearing",
+      "part.transmission.clutch-disc",
+      "part.transmission.clutch-pressure-plate",
+      "part.transmission.gearbox"
+    ],
+    "safety": [
+      "Pare o carro em piso plano, aplique o freio de mão e mantenha o câmbio em ponto morto.",
+      "Não regulue o cabo com o motor em movimento nem em via pública.",
+      "Cabo desgastado pode romper; substitua se houver fios rompidos ou capa danificada."
+    ],
+    "steps": [
+      {
+        "id": "proc.transmission.clutch-cable.step-1",
+        "order": 1,
+        "title": "Confirme o acionamento por cabo e localize os pontos",
+        "instruction": "Com o motor desligado, confirme na unidade que a embreagem é acionada por cabo (não hidráulica) e localize o cabo entre o pedal e a caixa de câmbio.",
+        "partIds": ["part.transmission.clutch-cable", "part.transmission.gearbox"],
+        "tools": ["lanterna"],
+        "verification": "Cabo localizado e identificado o mecanismo de regulagem."
+      },
+      {
+        "id": "proc.transmission.clutch-cable.step-2",
+        "order": 2,
+        "title": "Inspecione cabo, capa, batente e mola",
+        "instruction": "Pressione o pedal e observe se o cabo desliza livre pela capa, sem fios rompidos, dobras, atrito ou capa derretida; confira batente e mola de retorno.",
+        "partIds": ["part.transmission.clutch-cable"],
+        "tools": ["lanterna", "pano limpo"],
+        "verification": "Cabo íntegro, capa sem danos e retorno completo do pedal."
+      },
+      {
+        "id": "proc.transmission.clutch-cable.step-3",
+        "order": 3,
+        "title": "Ajuste a folga conforme o manual da unidade",
+        "instruction": "Ajuste a regulagem (porca/rosca do cabo) conforme o manual da unidade até obter o curso correto do pedal, sem deixar a embreagem patinando nem arrastando.",
+        "partIds": ["part.transmission.clutch-cable", "part.transmission.clutch-release-bearing"],
+        "tools": ["chave de boca", "alicate"],
+        "verification": "Pedal com curso/folga de referência e retorno livre; embreagem desacopla sem esforço excessivo."
+      },
+      {
+        "id": "proc.transmission.clutch-cable.step-4",
+        "order": 4,
+        "title": "Confira o desacoplamento",
+        "instruction": "Com o motor ligado em local seguro e o carro parado, pise até o fundo e engate as marchas; a embreagem deve desacoplar sem raspar nem exigir força anormal.",
+        "partIds": [
+          "part.transmission.clutch-cable",
+          "part.transmission.clutch-release-bearing",
+          "part.transmission.clutch-disc",
+          "part.transmission.clutch-pressure-plate"
+        ],
+        "tools": [],
+        "verification": "Marchas engatam sem arranhar e a embreagem não patina ao sair."
+      },
+      {
+        "id": "proc.transmission.clutch-cable.step-5",
+        "order": 5,
+        "title": "Teste em baixa velocidade e registre",
+        "instruction": "Faça um teste lento em local seguro: saída suave, trocas sem raspar e sem ponto de patinação; registre a regulagem e condição do cabo.",
+        "partIds": ["part.transmission.clutch-cable"],
+        "tools": [],
+        "verification": "Trocas suaves, pedal com retorno completo e nenhum ruído anormal."
+      }
+    ],
+    "sources": [
+      "catalogo-pecas-gol-saveiro-2008",
+      "manual-reparacion-gol-g2",
+      "manual-haynes-golf-jetta-mk2"
+    ],
+    "review": {
+      "status": "reviewed",
+      "notes": "Passos conferidos contra manuais em 19/12/2026; valores de folga/regulagem e tipo de acionamento a confirmar na unidade."
+    }
+  },
+  {
+    "id": "proc.transmission.cv-boots",
+    "vehicleId": "gol-1995-cli-16",
+    "systemId": "transmission",
+    "title": "Inspecionar coifas das homocinéticas e retentores do câmbio",
+    "slug": "inspecionar-coifas-das-homocineticas-e-retentores-do-cambio",
+    "difficulty": 3,
+    "estimatedMinutes": 45,
+    "tools": ["macaco e cavaletes", "chave de roda", "alicate", "pano limpo", "lanterna"],
+    "partIds": [
+      "part.transmission.half-shafts",
+      "part.transmission.gearbox",
+      "part.transmission.differential",
+      "part.wheels.wheel-bearings"
+    ],
+    "safety": [
+      "Apoie o carro em cavaletes; nunca trabalhe embaixo só com o macaco.",
+      "Use óculos ao manusear graxa e pano limpo ao remover sujeira.",
+      "Não gire as rodas com o motor ligado durante a inspeção."
+    ],
+    "steps": [
+      {
+        "id": "proc.transmission.cv-boots.step-1",
+        "order": 1,
+        "title": "Eleve e apoie o carro com segurança",
+        "instruction": "Estacione em piso plano, calce as rodas traseiras, eleve o carro e apoie nos cavaletes; remova a roda do lado a inspecionar se necessário.",
+        "partIds": ["part.transmission.half-shafts"],
+        "tools": ["macaco e cavaletes", "chave de roda"],
+        "warning": "Nunca trabalhe embaixo do carro só com o macaco."
+      },
+      {
+        "id": "proc.transmission.cv-boots.step-2",
+        "order": 2,
+        "title": "Inspecione coifas, abraçadeiras e graxa",
+        "instruction": "Gire o semi-eixo manualmente e examine as coifas interna e externa: rasgos, rachaduras, abraçadeiras soltas ou graxa vazando indicam troca imediata.",
+        "partIds": ["part.transmission.half-shafts"],
+        "tools": ["lanterna", "pano limpo"],
+        "verification": "Coifas íntegras, abraçadeiras firmes e sem vazamento de graxa."
+      },
+      {
+        "id": "proc.transmission.cv-boots.step-3",
+        "order": 3,
+        "title": "Inspecione retentores e vazamentos do câmbio/diferencial",
+        "instruction": "Confira a área dos retentores dos semi-eixos, tampas e bujões da caixa/diferencial em busca de óleo acumulado ou respingos.",
+        "partIds": ["part.transmission.gearbox", "part.transmission.differential"],
+        "tools": ["lanterna", "pano limpo"],
+        "verification": "Sem vazamento ativo na caixa/diferencial e retentores secos."
+      },
+      {
+        "id": "proc.transmission.cv-boots.step-4",
+        "order": 4,
+        "title": "Troque a coifa/junta se houver dano",
+        "instruction": "Se a coifa estiver rasgada, desmonte o semi-eixo conforme o manual, limpe a junta, troque a coifa e as abraçadeiras e aplique graxa nova na quantidade correta.",
+        "partIds": ["part.transmission.half-shafts", "part.transmission.gearbox"],
+        "tools": ["alicate", "pano limpo"],
+        "verification": "Coifa nova assentada, abraçadeiras apertadas e graxa específica aplicada."
+      },
+      {
+        "id": "proc.transmission.cv-boots.step-5",
+        "order": 5,
+        "title": "Remonte, confira nível e teste",
+        "instruction": "Reinstale roda/semi-eixo, confira o nível do óleo do câmbio e faça teste lento em curva em local seguro, ouvindo estalos e conferindo vazamentos.",
+        "partIds": [
+          "part.transmission.half-shafts",
+          "part.transmission.gearbox",
+          "part.transmission.differential",
+          "part.wheels.wheel-bearings"
+        ],
+        "tools": ["chave de roda"],
+        "verification": "Sem estalos em curva, sem vazamento e roda girando livre."
+      }
+    ],
+    "sources": [
+      "catalogo-pecas-gol-saveiro-2008",
+      "manual-reparacion-gol-g2",
+      "manual-haynes-golf-jetta-mk2",
+      "volda-catalogo"
+    ],
+    "review": {
+      "status": "reviewed",
+      "notes": "Passos conferidos contra catálogo/manuais em 19/12/2026; versão de coifa/junta e torque do cubo a confirmar na unidade."
     }
   }
 ]

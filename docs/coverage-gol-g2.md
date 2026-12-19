@@ -5,11 +5,11 @@
 
 ## 1. Resumo executivo
 
-- **Base atual:** 129 peças em 17 sistemas, 68 montagens, 129 ocorrências e 120 relações mecânicas.
-- **Didática e mídia:** 129/129 peças com explicação simples, 129/129 com analogia e 129/129 com ilustração SVG própria. A prévia 3D detalhada cobre 103/103 peças e não depende mais de modelos procedurais (validado por `scenePartModels.test.ts`).
-- **Prática:** 31 procedimentos (160 etapas, 10 com torque estruturado), 25 diagnósticos (117 verificações) e 10 etapas na trilha guiada. Todos os sistemas têm ao menos 1 procedimento e 1 diagnóstico.
-- **Oficina (dados duros):** 66/129 peças com OEM (117 referências ao todo, ~1,8 por peça com OEM); 82/129 com material; 129/129 com notas de serviço; 110/129 com ferramentas. **É aqui que está a maior lacuna.**
-- **Lacunas mapeadas:** 88 itens — 69 de Nível 1 (27 novas fichas + 42 kits de fixação/vedação/acabamento) e 19 de Nível 2 (internos/oficina). Se todo o Nível 1 for concluído, o catálogo passa de 129 para ~156 fichas de peça, com mais de uma centena de micro-peças dentro de kits — sem transformar cada parafuso em card.
+- **Base atual:** 133 peças em 17 sistemas, 68 montagens, 133 ocorrências e 124 relações mecânicas.
+- **Didática e mídia:** 133/133 peças com explicação simples, 133/133 com analogia e 133/133 com ilustração SVG própria. A prévia 3D detalhada cobre 103/103 peças e não depende mais de modelos procedurais (validado por `scenePartModels.test.ts`).
+- **Prática:** 35 procedimentos (183 etapas, 10 com torque estruturado), 27 diagnósticos (127 verificações) e 10 etapas na trilha guiada. Todos os sistemas têm ao menos 1 procedimento e 1 diagnóstico.
+- **Oficina (dados duros):** 70/133 peças com OEM (126 referências ao todo, ~1,8 por peça com OEM); 86/133 com material; 133/133 com notas de serviço; 114/133 com ferramentas. **É aqui que está a maior lacuna.**
+- **Lacunas mapeadas:** 75 itens — 55 de Nível 1 (23 novas fichas + 32 kits de fixação/vedação/acabamento) e 20 de Nível 2 (internos/oficina). Se todo o Nível 1 for concluído, o catálogo passa de 133 para ~156 fichas de peça, com mais de uma centena de micro-peças dentro de kits — sem transformar cada parafuso em card.
 - **Universo do catálogo G2 (Edição 06/2008):** 2.124 páginas, 234 grupos e 4.270 entradas extraídas automaticamente; 393 citam literalmente a aplicação 505 (piso aproximado, ver ressalvas). O catálogo cobre todas as versões Gol/Saveiro 1994–2002; o laboratório foca a 505 base (Gol 2 portas 1.6 AP-1600 CFI, 1995).
 - **Estratégia:** níveis 1/2/3 + apresentação em camadas (Entender → No carro → Oficina) + micro-peças agrupadas em kits. O plano em lotes verticais está em [plan-cobertura-gol-g2.md](plan-cobertura-gol-g2.md).
 
@@ -36,8 +36,8 @@
 | 2. Arrefecimento                         | 9       | 3      | 9       | 8       | 4 (0)           | 3 (15)         | 8/9        | 9/9        | 0 (0+0)                | 1          | 0               |
 | 3. Ignição e injeção CFI                 | 15      | 3      | 15      | 18      | 3 (1)           | 1 (7)          | 13/15      | 13/15      | 0 (0+0)                | 2          | 0               |
 | 4. Alimentação e escape                  | 9       | 3      | 9       | 9       | 2 (0)           | 2 (9)          | 7/9        | 7/9        | 0 (0+0)                | 1          | 0               |
-| 5. Transmissão e embreagem               | 6       | 5      | 6       | 6       | 1 (0)           | 1 (4)          | 2/6        | 3/6        | 8 (2+6)                | 1          | 2               |
-| 6. Rodas e pneus                         | 3       | 2      | 3       | 2       | 1 (0)           | 1 (4)          | 0/3        | 3/3        | 6 (2+4)                | 0          | 2               |
+| 5. Transmissão e embreagem               | 8       | 5      | 8       | 8       | 3 (0)           | 2 (9)          | 4/8        | 5/8        | 0 (0+0)                | 1          | 0               |
+| 6. Rodas e pneus                         | 5       | 2      | 5       | 4       | 3 (0)           | 2 (9)          | 2/5        | 5/5        | 0 (0+0)                | 1          | 0               |
 | 7. Suspensão e direção                   | 12      | 4      | 12      | 11      | 2 (0)           | 2 (10)         | 2/12       | 8/12       | 0 (0+0)                | 2          | 0               |
 | 8. Freios                                | 11      | 4      | 11      | 11      | 4 (0)           | 2 (9)          | 2/11       | 7/11       | 0 (0+0)                | 2          | 0               |
 | 9. Carroceria e chassi                   | 4       | 4      | 4       | 3       | 1 (0)           | 1 (4)          | 0/4        | 2/4        | 9 (3+6)                | 2          | 3               |
@@ -49,18 +49,18 @@
 | 15. Limpadores e lavador                 | 4       | 3      | 4       | 3       | 1 (0)           | 1 (4)          | 0/4        | 0/4        | 6 (3+3)                | 0          | 3               |
 | 16. Cabine, segurança e acabamento       | 5       | 5      | 5       | 3       | 1 (0)           | 1 (4)          | 0/5        | 0/5        | 8 (4+4)                | 0          | 4               |
 | 17. Travas, vidros, retrovisores e áudio | 5       | 5      | 5       | 4       | 1 (0)           | 1 (4)          | 0/5        | 0/5        | 6 (2+4)                | 3          | 2               |
-| **Total**                                | **129** | **68** | **129** | **120** | **31 (10)**     | **25 (117)**   | **66/129** | **82/129** | **69 (27+42)**         | **19**     | **27**          |
+| **Total**                                | **133** | **68** | **133** | **124** | **35 (10)**     | **27 (127)**   | **70/133** | **86/133** | **55 (23+32)**         | **20**     | **23**          |
 
 ### Dimensões de cobertura
 
 | Dimensão                   | O que mede                                              | Estado atual                                      | Leitura                                                                                                    |
 | -------------------------- | ------------------------------------------------------- | ------------------------------------------------- | ---------------------------------------------------------------------------------------------------------- |
-| **Identidade e navegação** | Peça com ocorrência, sistema, montagem e relações       | 129/129 ocorrências · 120 relações                | Base sólida; relações ainda concentradas em matesWith/elétricas/fluido — ampliar fixação/vedação com kits. |
+| **Identidade e navegação** | Peça com ocorrência, sistema, montagem e relações       | 133/133 ocorrências · 124 relações                | Base sólida; relações ainda concentradas em matesWith/elétricas/fluido — ampliar fixação/vedação com kits. |
 | **Didática**               | Explicação simples, analogia, mídia e localização       | 100,0% descrição · 100,0% analogia · 100,0% SVG   | Cobertura total; manter o mesmo padrão em cada peça nova.                                                  |
 | **3D**                     | Prévia 3D detalhada própria por peça                    | 103/103 peças (25 motor + 78 cena)                | Completo, mas o orçamento de GLBs está apertado (ver riscos no plano).                                     |
-| **Oficina**                | OEM, material, medidas, torques, ferramentas, variantes | 51,2% OEM · 63,6% material · 10 etapas com torque | Prioridade máxima: dados estruturados e kits de fixação/vedação.                                           |
-| **Prática**                | Procedimentos, diagnósticos, quiz e trilha              | 31 proc. · 25 diag. · 10 etapas                   | Todo sistema tem ao menos 1 de cada; faltam procedimentos de troca reais e diagnósticos mais profundos.    |
-| **Lacunas mapeadas**       | Itens candidatos com grupo de catálogo                  | 88 itens em 8 lotes                               | Inventário vivo; diminui conforme os lotes são concluídos.                                                 |
+| **Oficina**                | OEM, material, medidas, torques, ferramentas, variantes | 52,6% OEM · 64,7% material · 10 etapas com torque | Prioridade máxima: dados estruturados e kits de fixação/vedação.                                           |
+| **Prática**                | Procedimentos, diagnósticos, quiz e trilha              | 35 proc. · 27 diag. · 10 etapas                   | Todo sistema tem ao menos 1 de cada; faltam procedimentos de troca reais e diagnósticos mais profundos.    |
+| **Lacunas mapeadas**       | Itens candidatos com grupo de catálogo                  | 75 itens em 8 lotes                               | Inventário vivo; diminui conforme os lotes são concluídos.                                                 |
 
 ## 4. Universo do catálogo G2 × escopo do laboratório
 
@@ -77,8 +77,8 @@ O snapshot de **Catálogo de Peças e Acessórios Gol/Saveiro 1994–2002 — Ed
 | Arrefecimento                                           | 9          | 13                 | 84      | 260                | 17           |
 | Ignição e injeção CFI                                   | 15         | 11                 | 80      | 195                | 52           |
 | Alimentação e escape                                    | 9          | 15                 | 121     | 403                | 52           |
-| Transmissão e embreagem                                 | 6          | 15                 | 164     | 361                | 33           |
-| Rodas e pneus                                           | 3          | 3                  | 15      | 16                 | 0            |
+| Transmissão e embreagem                                 | 8          | 15                 | 164     | 361                | 33           |
+| Rodas e pneus                                           | 5          | 3                  | 15      | 16                 | 0            |
 | Suspensão e direção                                     | 12         | 9                  | 79      | 176                | 17           |
 | Freios                                                  | 11         | 10                 | 99      | 206                | 26           |
 | Carroceria e chassi                                     | 4          | 27                 | 187     | 456                | 2            |
@@ -247,52 +247,39 @@ Os lotes são fatias verticais: cada um fecha um conjunto de sistemas em conteú
 
 **Objetivo:** Completar embreagem, coifas/retentores do câmbio, fixação da caixa, rolamentos de roda, calotas e estepe.
 
-#### 5. Transmissão e embreagem (`transmission`) — 6 peças hoje · +2 fichas N1 + 6 kits N1 · 1 item N2
+#### 5. Transmissão e embreagem (`transmission`) — 8 peças hoje · +0 fichas N1 + 0 kits N1 · 1 item N2
 
 **Meta do sistema:** Embreagem e câmbio cobertos no que dá para inspecionar, regular e trocar sem abrir a caixa; internos ficam em Nível 2.
 
 **Foco de micro-peças e dados:** Garfo/buchas de embreagem, coifas e abraçadeiras das homocinéticas, retentores do câmbio/diferencial e fixação da caixa.
 
-| Candidato                                             | Forma | Nível | Prioridade | Grupo(s)           | Por que / observação                                                          |
-| ----------------------------------------------------- | ----- | ----- | ---------- | ------------------ | ----------------------------------------------------------------------------- |
-| Cabo de acionamento da embreagem                      | ficha | N1    | P0         | `721-20`           | Confirmar se a unidade usa cabo (não hidráulica); folga, regulagem e fixação. |
-| Coifas, abraçadeiras e graxa das juntas homocinéticas | kit   | N1    | P0         | `407-25`           | Coifa 337 498 203/kit de montagem; rasgou, perde graxa e quebra a junta.      |
-| Rolamento de desacoplamento da embreagem              | ficha | N1    | P0         | `141-10`           | OEM 012 141 165 E (505); ruído ao pisar o pedal.                              |
-| Alavanca, buchas e coifa do comando de marchas        | kit   | N1    | P1         | `711-20`           | Buchas, coifa 377 863 293 e hastes; folga de engate.                          |
-| Coxins e suportes da caixa de câmbio                  | kit   | N1    | P1         | `399-20`           | Coxins, batentes e suportes; vibração/alavanca de marchas.                    |
-| Engrenagem e retentor do velocímetro no câmbio        | kit   | N1    | P1         | `311-30`, `957-00` | Liga ao cabo do velocímetro; conferir dentes e vedação.                       |
-| Garfo, alavanca e buchas de desengate                 | kit   | N1    | P1         | `141-10`           | Eixo de desengate 013 141 701, buchas e alavanca; conferir desgaste.          |
-| Retentores e vedações do câmbio e diferencial         | kit   | N1    | P1         | `300-10`, `409-20` | Retentores de semi-eixo, tampa e bujões; conferir vazamentos.                 |
-| Rolamentos internos e engrenagens do câmbio           | ficha | N2    | P2         | `311-30`, `311-40` | Abrir caixa é serviço de oficina especializada; manter em modo oficina.       |
+| Candidato                                   | Forma | Nível | Prioridade | Grupo(s)           | Por que / observação                                                    |
+| ------------------------------------------- | ----- | ----- | ---------- | ------------------ | ----------------------------------------------------------------------- |
+| Rolamentos internos e engrenagens do câmbio | ficha | N2    | P2         | `311-30`, `311-40` | Abrir caixa é serviço de oficina especializada; manter em modo oficina. |
 
 **Lacunas de dados e oficina:**
 
-- Divergência de embreagem: referências atuais citam disco 190 mm, enquanto o catálogo 2008 lista disco 210 mm para a 505 no grupo 141-10 — conferir ano/motor/etiqueta antes de corrigir a ficha.
-- Óleo de câmbio 2,0 L SAE 80/80W-90 API GL-5; torques de tampas/bujões, passo do cabo de embreagem e relação de marchas.
-- OEMs de rolamento de desacoplamento, cabo, coifas, retentores, coxins e engrenagem do velocímetro.
+- Divergência de embreagem 190 mm × 210 mm (505 no catálogo 2008) permanece condicionada à etiqueta/ano e conferência da unidade.
+- Torques de fixação da embreagem, porca do cubo, bujões do câmbio e folga/regulagem do cabo: confirmar no manual da unidade.
+- OEMs/aplicação de rolamento de desacoplamento, coifas, retentores, coxins e engrenagem do velocímetro por versão/ano: validar na unidade.
 
 **Prática sugerida:** procedimentos — Inspecionar e regular o cabo de embreagem; Inspecionar coifas das homocinéticas e retentores do câmbio; Trocar óleo do câmbio (ampliar procedimento existente). Diagnósticos — Ampliar 'Dificuldade de engatar marchas ou ruído no câmbio' com cabo/coifas/coxins; Novo: ruído ao pisar a embreagem.
 
-#### 6. Rodas e pneus (`wheels`) — 3 peças hoje · +2 fichas N1 + 4 kits N1 · 0 itens N2
+#### 6. Rodas e pneus (`wheels`) — 5 peças hoje · +0 fichas N1 + 0 kits N1 · 1 item N2
 
 **Meta do sistema:** Rodas e pneus com itens de desgaste, fixação e estepe bem resolvidos, sem expandir para rodas de liga que não são da versão.
 
 **Foco de micro-peças e dados:** Rolamentos/cubos/retentores de roda, calotas, válvulas de pneu, fixação do estepe e porcas.
 
-| Candidato                                                  | Forma | Nível | Prioridade | Grupo(s)           | Por que / observação                                                                                        |
-| ---------------------------------------------------------- | ----- | ----- | ---------- | ------------------ | ----------------------------------------------------------------------------------------------------------- |
-| Rolamentos de roda dianteiros e traseiros com retentores   | ficha | N1    | P0         | `407-10`, `500-10` | Confirmar part numbers por lado/ano; ruído e folga; cubos listados no catálogo.                             |
-| Calotas das rodas de aço                                   | ficha | N1    | P1         | `601-10`           | Acabamento/cobertura das porcas; confirmar desenho da 505 base.                                             |
-| Conjunto de fixação das porcas de roda (arruelas e estepe) | kit   | N1    | P1         | `601-10`           | Porca, arruela e estepe; a ficha da porca já existe — aqui entram dados de rosca/torque e itens associados. |
-| Cubos de roda dianteiro e traseiro                         | kit   | N1    | P1         | `407-10`, `500-10` | Cubo dianteiro ZBA 407 615 e traseiro 377 501 613; complementa o rolamento.                                 |
-| Fixação do estepe                                          | kit   | N1    | P1         | `601-80`           | Parafuso/porca, suporte e borracha; evitar estepe solto.                                                    |
-| Válvulas de pneu, tampas e contrapesos                     | kit   | N1    | P1         | `601-10`           | Consumíveis de pneus e balanceamento; não criar card por válvula.                                           |
+| Candidato                                             | Forma | Nível | Prioridade | Grupo(s) | Por que / observação                                                                                |
+| ----------------------------------------------------- | ----- | ----- | ---------- | -------- | --------------------------------------------------------------------------------------------------- |
+| Balanceamento dinâmico e geometria de rodas (Nível 2) | ficha | N2    | P2         | `601-10` | Aprofundar no modo Oficina; calibragem, rodízio, rolamentos e fixação já foram cobertos no Nível 1. |
 
 **Lacunas de dados e oficina:**
 
-- Torque das porcas de roda, pressão dos pneus e índice de carga/velocidade (confirmar manual da unidade).
-- Furação 4×100, cubo 57,1 mm, rosca M12×1,5 e offset ET38 (já em references) ligados à ficha; conferir no veículo.
-- Procedimento de rodízio/calibragem e critério de folga/ruído de rolamento; OEMs de rolamentos, cubos e calotas.
+- Torque das porcas/parafusos de roda, pressão dos pneus e índice de carga/velocidade: confirmar no manual/etiqueta da unidade.
+- OEMs/aplicação de rolamentos, cubos, calotas, válvulas, contrapesos e fixação do estepe por versão/ano: validar na unidade.
+- Confirmar se a unidade usa porcas ou parafusos M12×1,5 e o desenho da calota 13".
 
 **Prática sugerida:** procedimentos — Calibrar pneus e inspecionar desgaste irregular; Trocar/inspecionar rolamento de roda; Fazer rodízio de pneus com torque correto. Diagnósticos — Ampliar 'Vibração ou desgaste irregular de pneus' com rolamento/cubo e calibragem; Novo: ruído de rolamento varia com a velocidade.
 
@@ -562,7 +549,7 @@ Cada item Nível 1/2 só é dado como concluído quando:
 
 ## 8. Fontes e método
 
-- **Conteúdo:** bundle público `gol-1995-cli-16` (23 fontes catalogadas em `sources.json`, das quais 85 citações únicas por sistema — não somar como fontes distintas).
+- **Conteúdo:** bundle público `gol-1995-cli-16` (23 fontes catalogadas em `sources.json`, das quais 89 citações únicas por sistema — não somar como fontes distintas).
 - **Inventário:** `tools/content-coverage/data/gol-g2-inventory.json` (curadoria de lacunas e lotes; validado pelo script contra os IDs do conteúdo e os códigos do snapshot).
 - **Catálogo:** `tools/content-coverage/data/catalog-gol-g2-2008.json` — snapshot de cabeçalhos/contagens do PDF local `manual/catalogo_pecas_vw_gol_saveiro_1994_2002.pdf (ignorado pelo Git)`, citado como fonte `catalogo-pecas-gol-saveiro-2008`. O PDF, desenhos e pranchas não são redistribuídos.
 - **Regenerar:** `pnpm content:coverage --write`; conferir: `pnpm content:coverage --check`; resumo no terminal: `pnpm content:coverage`.

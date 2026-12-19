@@ -61,5 +61,172 @@
       "status": "reviewed",
       "notes": "Passos conferidos contra fichas/guia técnico em 18/12/2026; pressão/torque a confirmar na unidade."
     }
+  },
+  {
+    "id": "proc.wheels.rotation",
+    "vehicleId": "gol-1995-cli-16",
+    "systemId": "wheels",
+    "title": "Fazer rodízio de pneus e conferir o aperto das rodas",
+    "slug": "fazer-rodizio-de-pneus-e-conferir-aperto",
+    "difficulty": 2,
+    "estimatedMinutes": 30,
+    "tools": ["macaco e cavaletes", "chave de roda", "torquímetro", "calibrador de pneus"],
+    "partIds": ["part.wheels.tire", "part.wheels.rim", "part.wheels.wheel-nut"],
+    "safety": [
+      "Apoie o carro em cavaletes e calce as rodas antes de levantar.",
+      "Afrouxe levemente as fixações com o carro no chão antes de erguer.",
+      "Reaperte com torque do manual da unidade e recheck após os primeiros quilômetros."
+    ],
+    "steps": [
+      {
+        "id": "proc.wheels.rotation.step-1",
+        "order": 1,
+        "title": "Inspecione pneus e calibre com pneus frios",
+        "instruction": "Confira medida 175/70 R13, desgaste irregular, cortes/bolhas e pressão dos quatro pneus e do estepe conforme a etiqueta/manual.",
+        "partIds": ["part.wheels.tire"],
+        "tools": ["calibrador de pneus"],
+        "verification": "Pneus sem danos, mesma medida e pressão ajustada."
+      },
+      {
+        "id": "proc.wheels.rotation.step-2",
+        "order": 2,
+        "title": "Defina o esquema de rodízio",
+        "instruction": "Consulte o manual da unidade para o esquema de rodízio; se ele não definir, alterne os eixos preservando o sentido de rotação quando os pneus forem direcionais.",
+        "partIds": ["part.wheels.tire", "part.wheels.rim"],
+        "verification": "Esquema compatível com o tipo de pneu e com o manual."
+      },
+      {
+        "id": "proc.wheels.rotation.step-3",
+        "order": 3,
+        "title": "Levante e troque as rodas com segurança",
+        "instruction": "Com o carro no chão, afrouxe levemente as fixações; eleve e apoie em cavaletes, remova as rodas e troque-as conforme o esquema definido.",
+        "partIds": ["part.wheels.tire", "part.wheels.rim", "part.wheels.wheel-nut"],
+        "tools": ["macaco e cavaletes", "chave de roda"],
+        "warning": "Nunca coloque parte do corpo embaixo do carro apoiado só no macaco."
+      },
+      {
+        "id": "proc.wheels.rotation.step-4",
+        "order": 4,
+        "title": "Aperte as fixações em cruz com o torque do manual",
+        "instruction": "Com o carro ainda apoiado, encoste as fixações à mão, abaixe até o pneu tocar o chão e aperte em cruz com torquímetro no valor do manual da unidade.",
+        "partIds": ["part.wheels.rim", "part.wheels.wheel-nut"],
+        "tools": ["torquímetro", "chave de roda"],
+        "verification": "Fixações apertadas em cruz e torque conferido no manual da unidade."
+      },
+      {
+        "id": "proc.wheels.rotation.step-5",
+        "order": 5,
+        "title": "Calibre e faça teste seguro",
+        "instruction": "Confira novamente a pressão, guarde ferramentas/calços e faça teste lento em local seguro; reaperte após os primeiros quilômetros conforme orientação do manual.",
+        "partIds": ["part.wheels.tire", "part.wheels.wheel-nut"],
+        "tools": ["calibrador de pneus"],
+        "verification": "Sem vibração/ruído anormal e fixações reapertadas."
+      }
+    ],
+    "sources": [
+      "manual-proprietario-gol-1995",
+      "manual-reparacion-gol-g2",
+      "manual-haynes-golf-jetta-mk2",
+      "guia-tecnico-rodas-gol-g2"
+    ],
+    "review": {
+      "status": "reviewed",
+      "notes": "Passos conferidos contra manuais em 19/12/2026; torque das fixações e pressão a confirmar no manual/etiqueta da unidade."
+    }
+  },
+  {
+    "id": "proc.wheels.bearing-check",
+    "vehicleId": "gol-1995-cli-16",
+    "systemId": "wheels",
+    "title": "Inspecionar rolamento de roda e trocar se houver folga ou ruído",
+    "slug": "inspecionar-rolamento-de-roda",
+    "difficulty": 4,
+    "estimatedMinutes": 60,
+    "tools": [
+      "macaco e cavaletes",
+      "chave de roda",
+      "prensa/saca rolamento",
+      "torquímetro",
+      "lanterna"
+    ],
+    "partIds": [
+      "part.wheels.wheel-bearings",
+      "part.wheels.rim",
+      "part.wheels.tire",
+      "part.wheels.wheel-nut",
+      "part.brakes.front-disc",
+      "part.brakes.rear-drum"
+    ],
+    "safety": [
+      "Apoie o carro em cavaletes de segurança; nunca trabalhe embaixo só com o macaco.",
+      "Use óculos/luvas ao usar prensa ou saca-rolamento.",
+      "Rolamento com folga compromete a segurança: não rode antes de corrigir."
+    ],
+    "steps": [
+      {
+        "id": "proc.wheels.bearing-check.step-1",
+        "order": 1,
+        "title": "Eleve a roda e teste a folga",
+        "instruction": "Eleve o carro e apoie em cavaletes, deixando a roda suspensa; com as mãos em 12h/6h e depois 3h/9h, balance a roda buscando folga ou estalo.",
+        "partIds": ["part.wheels.wheel-bearings", "part.wheels.rim"],
+        "tools": ["macaco e cavaletes", "lanterna"],
+        "warning": "Segure a roda com firmeza e mantenha o carro bem apoiado."
+      },
+      {
+        "id": "proc.wheels.bearing-check.step-2",
+        "order": 2,
+        "title": "Gire a roda e ouça o ruído",
+        "instruction": "Gire a roda manualmente: zumbido/ronco contínuo que aumenta com a velocidade sugere rolamento; compare com os outros lados e verifique se há graxa vazando no cubo.",
+        "partIds": ["part.wheels.wheel-bearings", "part.wheels.tire"],
+        "tools": ["lanterna"],
+        "verification": "Giro suave, sem folga, ruído anormal ou vazamento de graxa."
+      },
+      {
+        "id": "proc.wheels.bearing-check.step-3",
+        "order": 3,
+        "title": "Remova roda e acessórios para acessar o cubo",
+        "instruction": "Remova a roda e, conforme o lado, o disco ou tambor de freio para acessar o cubo/rolamento; apoie as peças sem forçar mangueiras ou cabos.",
+        "partIds": [
+          "part.wheels.rim",
+          "part.wheels.wheel-nut",
+          "part.brakes.front-disc",
+          "part.brakes.rear-drum"
+        ],
+        "tools": ["chave de roda", "lanterna"]
+      },
+      {
+        "id": "proc.wheels.bearing-check.step-4",
+        "order": 4,
+        "title": "Troque rolamento, retentor e cubo se necessário",
+        "instruction": "Se confirmada folga/ruído, prense o rolamento novo no cubo com o retentor/anel correto para a versão da unidade; troque o cubo se houver dano no assento.",
+        "partIds": ["part.wheels.wheel-bearings"],
+        "tools": ["prensa/saca rolamento"],
+        "verification": "Rolamento assentado sem folga axial, retentor novo e graxa adequada."
+      },
+      {
+        "id": "proc.wheels.bearing-check.step-5",
+        "order": 5,
+        "title": "Monte com torque correto e faça teste seguro",
+        "instruction": "Reinstale disco/tambor, roda e fixações; aplique o torque da porca do cubo e das fixações de roda conforme o manual da unidade, calibre o pneu e faça teste lento.",
+        "partIds": [
+          "part.wheels.wheel-bearings",
+          "part.wheels.rim",
+          "part.wheels.tire",
+          "part.wheels.wheel-nut"
+        ],
+        "tools": ["torquímetro", "chave de roda"],
+        "verification": "Sem folga/ruído, roda girando livre e fixações reapertadas."
+      }
+    ],
+    "sources": [
+      "catalogo-pecas-gol-saveiro-2008",
+      "manual-reparacion-gol-g2",
+      "manual-haynes-golf-jetta-mk2",
+      "volda-catalogo"
+    ],
+    "review": {
+      "status": "reviewed",
+      "notes": "Passos conferidos contra catálogo/manuais em 19/12/2026; versão do rolamento/cubo e torques a confirmar na unidade."
+    }
   }
 ]

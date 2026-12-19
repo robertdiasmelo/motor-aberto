@@ -284,70 +284,6 @@
       "microFocus": "Garfo/buchas de embreagem, coifas e abraçadeiras das homocinéticas, retentores do câmbio/diferencial e fixação da caixa.",
       "gaps": [
         {
-          "name": "Rolamento de desacoplamento da embreagem",
-          "level": 1,
-          "form": "ficha",
-          "priority": "P0",
-          "groups": ["141-10"],
-          "note": "OEM 012 141 165 E (505); ruído ao pisar o pedal."
-        },
-        {
-          "name": "Cabo de acionamento da embreagem",
-          "level": 1,
-          "form": "ficha",
-          "priority": "P0",
-          "groups": ["721-20"],
-          "note": "Confirmar se a unidade usa cabo (não hidráulica); folga, regulagem e fixação."
-        },
-        {
-          "name": "Garfo, alavanca e buchas de desengate",
-          "level": 1,
-          "form": "kit",
-          "priority": "P1",
-          "groups": ["141-10"],
-          "note": "Eixo de desengate 013 141 701, buchas e alavanca; conferir desgaste."
-        },
-        {
-          "name": "Coxins e suportes da caixa de câmbio",
-          "level": 1,
-          "form": "kit",
-          "priority": "P1",
-          "groups": ["399-20"],
-          "note": "Coxins, batentes e suportes; vibração/alavanca de marchas."
-        },
-        {
-          "name": "Coifas, abraçadeiras e graxa das juntas homocinéticas",
-          "level": 1,
-          "form": "kit",
-          "priority": "P0",
-          "groups": ["407-25"],
-          "note": "Coifa 337 498 203/kit de montagem; rasgou, perde graxa e quebra a junta."
-        },
-        {
-          "name": "Retentores e vedações do câmbio e diferencial",
-          "level": 1,
-          "form": "kit",
-          "priority": "P1",
-          "groups": ["300-10", "409-20"],
-          "note": "Retentores de semi-eixo, tampa e bujões; conferir vazamentos."
-        },
-        {
-          "name": "Alavanca, buchas e coifa do comando de marchas",
-          "level": 1,
-          "form": "kit",
-          "priority": "P1",
-          "groups": ["711-20"],
-          "note": "Buchas, coifa 377 863 293 e hastes; folga de engate."
-        },
-        {
-          "name": "Engrenagem e retentor do velocímetro no câmbio",
-          "level": 1,
-          "form": "kit",
-          "priority": "P1",
-          "groups": ["311-30", "957-00"],
-          "note": "Liga ao cabo do velocímetro; conferir dentes e vedação."
-        },
-        {
           "name": "Rolamentos internos e engrenagens do câmbio",
           "level": 2,
           "form": "ficha",
@@ -357,9 +293,9 @@
         }
       ],
       "dataGaps": [
-        "Divergência de embreagem: referências atuais citam disco 190 mm, enquanto o catálogo 2008 lista disco 210 mm para a 505 no grupo 141-10 — conferir ano/motor/etiqueta antes de corrigir a ficha.",
-        "Óleo de câmbio 2,0 L SAE 80/80W-90 API GL-5; torques de tampas/bujões, passo do cabo de embreagem e relação de marchas.",
-        "OEMs de rolamento de desacoplamento, cabo, coifas, retentores, coxins e engrenagem do velocímetro."
+        "Divergência de embreagem 190 mm × 210 mm (505 no catálogo 2008) permanece condicionada à etiqueta/ano e conferência da unidade.",
+        "Torques de fixação da embreagem, porca do cubo, bujões do câmbio e folga/regulagem do cabo: confirmar no manual da unidade.",
+        "OEMs/aplicação de rolamento de desacoplamento, coifas, retentores, coxins e engrenagem do velocímetro por versão/ano: validar na unidade."
       ],
       "practice": {
         "procedures": [
@@ -378,58 +314,18 @@
       "microFocus": "Rolamentos/cubos/retentores de roda, calotas, válvulas de pneu, fixação do estepe e porcas.",
       "gaps": [
         {
-          "name": "Rolamentos de roda dianteiros e traseiros com retentores",
-          "level": 1,
+          "name": "Balanceamento dinâmico e geometria de rodas (Nível 2)",
+          "level": 2,
           "form": "ficha",
-          "priority": "P0",
-          "groups": ["407-10", "500-10"],
-          "note": "Confirmar part numbers por lado/ano; ruído e folga; cubos listados no catálogo."
-        },
-        {
-          "name": "Cubos de roda dianteiro e traseiro",
-          "level": 1,
-          "form": "kit",
-          "priority": "P1",
-          "groups": ["407-10", "500-10"],
-          "note": "Cubo dianteiro ZBA 407 615 e traseiro 377 501 613; complementa o rolamento."
-        },
-        {
-          "name": "Calotas das rodas de aço",
-          "level": 1,
-          "form": "ficha",
-          "priority": "P1",
+          "priority": "P2",
           "groups": ["601-10"],
-          "note": "Acabamento/cobertura das porcas; confirmar desenho da 505 base."
-        },
-        {
-          "name": "Válvulas de pneu, tampas e contrapesos",
-          "level": 1,
-          "form": "kit",
-          "priority": "P1",
-          "groups": ["601-10"],
-          "note": "Consumíveis de pneus e balanceamento; não criar card por válvula."
-        },
-        {
-          "name": "Fixação do estepe",
-          "level": 1,
-          "form": "kit",
-          "priority": "P1",
-          "groups": ["601-80"],
-          "note": "Parafuso/porca, suporte e borracha; evitar estepe solto."
-        },
-        {
-          "name": "Conjunto de fixação das porcas de roda (arruelas e estepe)",
-          "level": 1,
-          "form": "kit",
-          "priority": "P1",
-          "groups": ["601-10"],
-          "note": "Porca, arruela e estepe; a ficha da porca já existe — aqui entram dados de rosca/torque e itens associados."
+          "note": "Aprofundar no modo Oficina; calibragem, rodízio, rolamentos e fixação já foram cobertos no Nível 1."
         }
       ],
       "dataGaps": [
-        "Torque das porcas de roda, pressão dos pneus e índice de carga/velocidade (confirmar manual da unidade).",
-        "Furação 4×100, cubo 57,1 mm, rosca M12×1,5 e offset ET38 (já em references) ligados à ficha; conferir no veículo.",
-        "Procedimento de rodízio/calibragem e critério de folga/ruído de rolamento; OEMs de rolamentos, cubos e calotas."
+        "Torque das porcas/parafusos de roda, pressão dos pneus e índice de carga/velocidade: confirmar no manual/etiqueta da unidade.",
+        "OEMs/aplicação de rolamentos, cubos, calotas, válvulas, contrapesos e fixação do estepe por versão/ano: validar na unidade.",
+        "Confirmar se a unidade usa porcas ou parafusos M12×1,5 e o desenho da calota 13\"."
       ],
       "practice": {
         "procedures": [

@@ -1101,20 +1101,25 @@
         "id": "diag.transmission.gears.check-1",
         "order": 1,
         "title": "Embreagem e pedal",
-        "test": "Verifique se a embreagem desacopla bem (pedal/folga) e se há ruído ao pisar.",
+        "test": "Verifique cabo/regulagem e folga do pedal, embreagem desacoplando bem e presença de ruído ao pisar (rolamento de desacoplamento/garfo).",
         "expected": "Pedal com curso normal e sem ruído anormal ao acionar.",
-        "ifFailed": "Verifique disco/platô e atuador; embreagem arrastando dificulta engatar marchas.",
-        "partIds": ["part.transmission.clutch-disc", "part.transmission.clutch-pressure-plate"],
+        "ifFailed": "Ajuste/ troque o cabo, verifique disco/platô e o rolamento de desacoplamento/garfo; embreagem arrastando dificulta engatar marchas.",
+        "partIds": [
+          "part.transmission.clutch-disc",
+          "part.transmission.clutch-pressure-plate",
+          "part.transmission.clutch-cable",
+          "part.transmission.clutch-release-bearing"
+        ],
         "tools": ["lanterna"]
       },
       {
         "id": "diag.transmission.gears.check-2",
         "order": 2,
         "title": "Nível e vazamentos do câmbio",
-        "test": "Confira nível de óleo do câmbio (2,0 L SAE 80/80W-90 API GL-5) e vazamentos nos retentores.",
+        "test": "Confira nível de óleo do câmbio (2,0 L SAE 80/80W-90 API GL-5) e vazamentos nos retentores/bujões.",
         "expected": "Nível correto e sem vazamento.",
         "ifFailed": "Complete/troque óleo conforme manual e corrija vazamento antes de rodar.",
-        "partIds": ["part.transmission.gearbox"],
+        "partIds": ["part.transmission.gearbox", "part.transmission.differential"],
         "tools": ["chave de bujão", "bacia"]
       },
       {
@@ -1131,18 +1136,33 @@
         "id": "diag.transmission.gears.check-4",
         "order": 4,
         "title": "Homocinéticas e diferencial",
-        "test": "Verifique coifas, graxa, folga das juntas e ruído do diferencial em curva.",
+        "test": "Verifique coifas, graxa, folga das juntas homocinéticas e retentores do câmbio/diferencial em busca de vazamento ou ruído em curva.",
         "expected": "Coifas íntegras sem vazamento de graxa e sem ruído em curva.",
-        "ifFailed": "Troque coifa/junta homocinética antes de agravar; ruído interno de diferencial exige oficina.",
-        "partIds": ["part.transmission.half-shafts", "part.transmission.differential"],
+        "ifFailed": "Troque coifa/junta homocinética e retentor antes de agravar; ruído interno de diferencial exige oficina.",
+        "partIds": [
+          "part.transmission.half-shafts",
+          "part.transmission.differential",
+          "part.transmission.gearbox"
+        ],
         "tools": ["lanterna"]
+      },
+      {
+        "id": "diag.transmission.gears.check-5",
+        "order": 5,
+        "title": "Coxins, suportes e comando de marchas",
+        "test": "Verifique folga/excesso de movimento da caixa nos coxins e suportes, buchas/coifa do comando e fixações do câmbio.",
+        "expected": "Caixa firme nos suportes, sem batidas e com alavanca engatando todas as marchas.",
+        "ifFailed": "Troque coxins/suportes e buchas/coifa gastos; reaperte fixações com torque do manual.",
+        "partIds": ["part.transmission.gearbox", "part.transmission.shift-linkage"],
+        "tools": ["pé de cabra", "lanterna"],
+        "warning": "Carro apoiado em cavaletes; não faça alavanca com o motor em movimento."
       }
     ],
     "conclusion": "Ruído interno forte ou marcha que salta exige desmontagem da caixa por oficina especializada.",
     "sources": ["ficha-carrosnaweb", "manual-reparacion-gol-g2", "volda-catalogo"],
     "review": {
       "status": "reviewed",
-      "notes": "Árvore conferida contra dados técnicos consolidados em 18/12/2026; conferência física pendente."
+      "notes": "Árvore ampliada e conferida contra catálogo/manuais em 19/12/2026; conferência física na unidade pendente."
     }
   },
   {
@@ -1170,10 +1190,10 @@
         "id": "diag.wheels.vibration.check-2",
         "order": 2,
         "title": "Porcas e rodas",
-        "test": "Verifique as 4 porcas por roda (4×100), trincas/amassados na roda e centralização no cubo.",
+        "test": "Verifique as 4 fixações por roda (4×100), trincas/amassados na roda, calotas soltas e centralização no cubo.",
         "expected": "Porcas apertadas e roda íntegra/centralizada.",
-        "ifFailed": "Reaperte com torque do manual e substitua roda trincada.",
-        "partIds": ["part.wheels.rim", "part.wheels.wheel-nut"],
+        "ifFailed": "Reaperte com torque do manual, substitua roda trincada e recoloque calota com encaixe firme.",
+        "partIds": ["part.wheels.rim", "part.wheels.wheel-nut", "part.wheels.wheel-caps"],
         "tools": ["chave de roda"],
         "warning": "Torque não consolidado nas fontes: conferir no manual."
       },
@@ -1181,21 +1201,32 @@
         "id": "diag.wheels.vibration.check-3",
         "order": 3,
         "title": "Balanceamento e alinhamento",
-        "test": "Se a vibração aparece em faixa de velocidade, avalie balanceamento; se puxa/desgasta irregular, alinhamento e geometria.",
+        "test": "Se a vibração aparece em faixa de velocidade, avalie balanceamento (contrapesos soltos/aparentes); se puxa/desgasta irregular, alinhamento e geometria.",
         "expected": "Rodas balanceadas e alinhamento dentro das especificações.",
-        "ifFailed": "Faça balanceamento/alinhamento em oficina e verifique suspensão/direção.",
-        "partIds": [],
+        "ifFailed": "Faça balanceamento/alinhamento em oficina, troque contrapesos/válvulas se necessário e verifique suspensão/direção.",
+        "partIds": ["part.wheels.tire", "part.wheels.rim"],
         "tools": []
       },
       {
         "id": "diag.wheels.vibration.check-4",
         "order": 4,
         "title": "Folga de cubo/rolamento",
-        "test": "Com a roda suspensa, balance buscando folga ou ruído.",
-        "expected": "Sem folga ou ruído anormal ao girar.",
-        "ifFailed": "Troque rolamento/cubo conforme diagnóstico em oficina.",
-        "partIds": ["part.wheels.rim"],
+        "test": "Com a roda suspensa, balance buscando folga, gire ouvindo ruído e confira vazamento de graxa/retentor no cubo.",
+        "expected": "Sem folga ou ruído anormal ao girar e sem vazamento de graxa.",
+        "ifFailed": "Troque rolamento/cubo e retentor conforme o diagnóstico, aplicando o torque do manual da unidade.",
+        "partIds": ["part.wheels.wheel-bearings", "part.wheels.rim"],
         "tools": ["macaco e cavalete"]
+      },
+      {
+        "id": "diag.wheels.vibration.check-5",
+        "order": 5,
+        "title": "Válvulas, tampas e pressão do estepe",
+        "test": "Confira vazamento nas válvulas, tampas ausentes/danificadas e a pressão do estepe; válvula vazando causa perda de pressão e desgaste irregular.",
+        "expected": "Válvulas/tampas íntegras, sem vazamento, e estepe calibrado na mesma medida.",
+        "ifFailed": "Troque válvula/tampa, calibre os pneus e o estepe e reavalie o desgaste.",
+        "partIds": ["part.wheels.tire"],
+        "tools": ["calibrador de pneus"],
+        "warning": "Calibre com os pneus frios."
       }
     ],
     "conclusion": "Vibração persistente após balanceamento/alinhamento pede revisão de suspensão, direção e cubos.",
@@ -1207,7 +1238,7 @@
     ],
     "review": {
       "status": "reviewed",
-      "notes": "Árvore conferida contra dados técnicos consolidados em 18/12/2026; conferência física pendente."
+      "notes": "Árvore ampliada e conferida contra catálogo/manuais em 19/12/2026; conferência física na unidade pendente."
     }
   },
   {
@@ -1869,6 +1900,155 @@
     "review": {
       "status": "reviewed",
       "notes": "Árvore conferida contra manuais em 19/12/2026; valores de geometria e pressão da DH a confirmar na unidade."
+    }
+  },
+  {
+    "id": "diag.transmission.clutch-noise",
+    "vehicleId": "gol-1995-cli-16",
+    "systemId": "transmission",
+    "title": "Ruído ao pisar a embreagem",
+    "slug": "ruido-ao-pisar-a-embreagem",
+    "symptom": "Chiado, rangido ou ronco ao pressionar o pedal, às vezes sumindo quando solta a embreagem.",
+    "summary": "Separe pedal/cabo, garfo/buchas, rolamento de desacoplamento e folga da embreagem; ruído interno exige oficina.",
+    "urgency": "medium",
+    "order": 26,
+    "checks": [
+      {
+        "id": "diag.transmission.clutch-noise.check-1",
+        "order": 1,
+        "title": "Pedal, cabo e retorno",
+        "test": "Confira folga/curso do pedal, batente, mola de retorno e cabo (fios rompidos, atrito ou regulagem fora do ponto).",
+        "expected": "Pedal retorna completo e cabo íntegro/regulado conforme o manual.",
+        "ifFailed": "Troque o cabo danificado ou regule a folga; lubrifique apenas onde o manual permitir.",
+        "partIds": ["part.transmission.clutch-cable"],
+        "tools": ["lanterna", "chave de boca"]
+      },
+      {
+        "id": "diag.transmission.clutch-noise.check-2",
+        "order": 2,
+        "title": "Garfo, alavanca e buchas de desengate",
+        "test": "Com o motor desligado, observe folga/desgaste do garfo, buchas e ponto de contato com o rolamento de desacoplamento.",
+        "expected": "Garfo e buchas sem folga excessiva e contato alinhado com o rolamento.",
+        "ifFailed": "Troque buchas/garfo gastos; se o ruído continuar, avalie o rolamento de desacoplamento.",
+        "partIds": ["part.transmission.clutch-release-bearing", "part.transmission.gearbox"],
+        "tools": ["lanterna"]
+      },
+      {
+        "id": "diag.transmission.clutch-noise.check-3",
+        "order": 3,
+        "title": "Rolamento de desacoplamento e platô",
+        "test": "Se o ruído aparece ao pisar a embreagem e desaparece ao soltar, avalie o rolamento de desacoplamento e as alavancas do platô.",
+        "expected": "Ruído apenas ao acionar ou ausente; caso apareça ronco forte ao pisar, exige desmontagem.",
+        "ifFailed": "Baixe a caixa e troque rolamento de desacoplamento junto com disco/platô conforme desgaste.",
+        "partIds": [
+          "part.transmission.clutch-release-bearing",
+          "part.transmission.clutch-pressure-plate",
+          "part.transmission.clutch-disc"
+        ],
+        "tools": ["macaco e cavaletes", "suporte de motor"],
+        "warning": "Não deixe o motor em marcha lenta sob o carro apoiado só no macaco."
+      },
+      {
+        "id": "diag.transmission.clutch-noise.check-4",
+        "order": 4,
+        "title": "Embreagem arrastando e marchas",
+        "test": "Confira se as marchas arranham ou o carro trepida ao sair; sintomas junto com ruído indicam folga/regulagem ou desgaste do disco/platô.",
+        "expected": "Embreagem desacopla limpa, sem patinar ou arrastar.",
+        "ifFailed": "Regule o cabo e, se persistir, inspecione disco/platô/rolamento em oficina.",
+        "partIds": [
+          "part.transmission.clutch-cable",
+          "part.transmission.clutch-disc",
+          "part.transmission.clutch-pressure-plate",
+          "part.transmission.gearbox"
+        ],
+        "tools": []
+      }
+    ],
+    "conclusion": "Chiado leve costuma ser cabo/regulagem ou bucha do garfo; ronco ao pisar aponta rolamento de desacoplamento e exige baixar a caixa se confirmado.",
+    "sources": [
+      "catalogo-pecas-gol-saveiro-2008",
+      "manual-reparacion-gol-g2",
+      "manual-haynes-golf-jetta-mk2",
+      "volda-catalogo"
+    ],
+    "review": {
+      "status": "reviewed",
+      "notes": "Árvore conferida contra catálogo/manuais em 19/12/2026; conferência física na unidade pendente."
+    }
+  },
+  {
+    "id": "diag.wheels.bearing-noise",
+    "vehicleId": "gol-1995-cli-16",
+    "systemId": "wheels",
+    "title": "Ruído de rolamento varia com a velocidade",
+    "slug": "ruido-de-rolamento-varia-com-a-velocidade",
+    "symptom": "Zumbido ou ronco que aumenta com a velocidade e às vezes muda ao fazer curva.",
+    "summary": "Diferencie pneu, rolamento, cubo e freio arrastando; teste a roda suspensa e confira folga, graxa e fixações.",
+    "urgency": "medium",
+    "order": 27,
+    "checks": [
+      {
+        "id": "diag.wheels.bearing-noise.check-1",
+        "order": 1,
+        "title": "Pneus e desgaste irregular",
+        "test": "Confira pressão, medida 175/70 R13, desgaste em degraus, bolhas ou pedras presas na banda de rodagem.",
+        "expected": "Pneus calibrados, sem danos e com desgaste uniforme.",
+        "ifFailed": "Calibre ou troque o pneu danificado; desgaste irregular pede alinhamento/balanceamento.",
+        "partIds": ["part.wheels.tire"],
+        "tools": ["calibrador de pneus", "lanterna"]
+      },
+      {
+        "id": "diag.wheels.bearing-noise.check-2",
+        "order": 2,
+        "title": "Roda suspensa: folga e giro",
+        "test": "Eleve e apoie o carro, balance a roda em 12h/6h e 3h/9h e gire-a ouvindo zumbido/ronco contínuo que varia com a velocidade.",
+        "expected": "Giro suave, sem folga perceptível ou ruído anormal.",
+        "ifFailed": "Confirmar folga/ruído de rolamento e trocar rolamento/retentor/cubo conforme o procedimento.",
+        "partIds": ["part.wheels.wheel-bearings", "part.wheels.rim"],
+        "tools": ["macaco e cavaletes", "lanterna"],
+        "warning": "Carro bem apoiado em cavaletes; nunca só no macaco."
+      },
+      {
+        "id": "diag.wheels.bearing-noise.check-3",
+        "order": 3,
+        "title": "Cubo, fixações e freio arrastando",
+        "test": "Confira fixações de roda, estado do cubo e se há arraste/aquecimento anormal no freio do lado suspeito.",
+        "expected": "Fixações apertadas, cubo sem dano e roda girando sem arrasto do freio.",
+        "ifFailed": "Aperte com torque do manual, corrija o freio arrastando ou troque o cubo danificado.",
+        "partIds": [
+          "part.wheels.wheel-nut",
+          "part.wheels.wheel-bearings",
+          "part.brakes.front-disc",
+          "part.brakes.rear-drum"
+        ],
+        "tools": ["chave de roda", "torquímetro"]
+      },
+      {
+        "id": "diag.wheels.bearing-noise.check-4",
+        "order": 4,
+        "title": "Confirmar o lado e reparar",
+        "test": "Ruído que aumenta ao carregar um lado em curva ajuda a localizar o rolamento comprometido; ruído que muda ao frear pode ser pneu ou freio.",
+        "expected": "Defeito localizado em rolamento/cubo antes da troca.",
+        "ifFailed": "Troque rolamento/retentor/cubo com o torque do manual e faça alinhamento/balanceamento após a montagem.",
+        "partIds": [
+          "part.wheels.wheel-bearings",
+          "part.wheels.rim",
+          "part.wheels.tire",
+          "part.wheels.wheel-nut"
+        ],
+        "tools": ["prensa/saca rolamento", "torquímetro"]
+      }
+    ],
+    "conclusion": "Ruído proporcional à velocidade com folga aponta rolamento/cubo; ruído que muda em curva ajuda a localizar o lado. Não rode com folga acentuada.",
+    "sources": [
+      "catalogo-pecas-gol-saveiro-2008",
+      "manual-reparacion-gol-g2",
+      "manual-haynes-golf-jetta-mk2",
+      "guia-tecnico-rodas-gol-g2"
+    ],
+    "review": {
+      "status": "reviewed",
+      "notes": "Árvore conferida contra catálogo/manuais em 19/12/2026; conferência física na unidade pendente."
     }
   }
 ]

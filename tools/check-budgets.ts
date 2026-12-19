@@ -93,10 +93,10 @@ const checks: BudgetCheck[] = [
   },
   {
     label: "Chunks de conteúdo sob demanda (gzip)",
-    // 150 → 160 KB: Lote 3 (freios/suspensão) somou 7 fichas, 11 kits,
-    // 4 procedimentos e 2 diagnósticos; os chunks continuam sob demanda por sistema.
+    // 150 → 160 KB (Lote 3) → 180 KB (Lote 4): freios/suspensão e transmissão/rodas
+    // somaram 11 fichas, 21 kits, 8 procedimentos e 4 diagnósticos; os chunks seguem sob demanda por sistema.
     actual: contentJs.reduce((total, file) => total + gzipSize(join(ASSETS_DIR, file)), 0),
-    limit: 160 * KB,
+    limit: 180 * KB,
     format: "kb",
   },
   {

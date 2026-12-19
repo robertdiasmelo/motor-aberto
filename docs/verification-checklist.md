@@ -15,7 +15,7 @@
 
 **Revisor:** (nome/registro) **Data:** dd/mm/aaaa **Evidências:** (links/arquivos)
 
-## 2. Peças (129 do catálogo)
+## 2. Peças (133 do catálogo)
 
 | #   | Peça (`partId`) — sistema — OEM                                                                                                                                       | OEM | Local | Função | Evidência | Revisor / data |
 | --- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------- | --- | ----- | ------ | --------- | -------------- |
@@ -148,8 +148,12 @@
 | 127 | Molas helicoidais traseiras (`part.suspension.rear-springs`) — Suspensão e direção — OEM ref.: 377 511 105                                                            | [ ] | [ ]   | [ ]    | [ ]       |                |
 | 128 | Barras estabilizadoras e bieletas (`part.suspension.stabilizer-bars`) — Suspensão e direção — OEM ref.: confirmar na unidade                                          | [ ] | [ ]   | [ ]    | [ ]       |                |
 | 129 | Direção hidráulica condicional (`part.suspension.power-steering`) — Suspensão e direção — OEM ref.: 377 422 155 B / 377 422 893 L / 377 422 887 A (conferir presença) | [ ] | [ ]   | [ ]    | [ ]       |                |
+| 130 | Rolamento de desacoplamento da embreagem (`part.transmission.clutch-release-bearing`) — Transmissão e embreagem — OEM ref.: 088 141 165 B / 012 141 165 E (conferir)  | [ ] | [ ]   | [ ]    | [ ]       |                |
+| 131 | Cabo de acionamento da embreagem (`part.transmission.clutch-cable`) — Transmissão e embreagem — OEM ref.: 377 721 335                                                 | [ ] | [ ]   | [ ]    | [ ]       |                |
+| 132 | Rolamentos de roda (`part.wheels.wheel-bearings`) — Rodas e pneus — OEM ref.: APS 498625 / APS 598625 / 3X0 407 625 (conferir)                                        | [ ] | [ ]   | [ ]    | [ ]       |                |
+| 133 | Calotas das rodas de aço (`part.wheels.wheel-caps`) — Rodas e pneus — OEM ref.: 377 601 147 L / G / ZBA 601 171 (conferir)                                            | [ ] | [ ]   | [ ]    | [ ]       |                |
 
-## 3. Procedimentos (31)
+## 3. Procedimentos (35)
 
 ### Trocar a junta da tampa de válvulas (`proc.engine.valve-cover-gasket`)
 
@@ -319,9 +323,23 @@
 - [ ] Ferramentas, avisos e critérios de verificação conferidos.
 - [ ] Evidência registrada sem placa/VIN/nº do motor. Revisor: (nome/registro) — Data: dd/mm/aaaa
 
-### Verificar nível e vazamentos do câmbio (`proc.transmission.oil-check`)
+### Trocar o óleo do câmbio e conferir vazamentos (`proc.transmission.oil-check`)
 
-- Passos: 4
+- Passos: 7
+- [ ] Sequência reproduzível e segura na unidade física.
+- [ ] Ferramentas, avisos e critérios de verificação conferidos.
+- [ ] Evidência registrada sem placa/VIN/nº do motor. Revisor: (nome/registro) — Data: dd/mm/aaaa
+
+### Inspecionar e regular o cabo de embreagem (`proc.transmission.clutch-cable`)
+
+- Passos: 5
+- [ ] Sequência reproduzível e segura na unidade física.
+- [ ] Ferramentas, avisos e critérios de verificação conferidos.
+- [ ] Evidência registrada sem placa/VIN/nº do motor. Revisor: (nome/registro) — Data: dd/mm/aaaa
+
+### Inspecionar coifas das homocinéticas e retentores do câmbio (`proc.transmission.cv-boots`)
+
+- Passos: 5
 - [ ] Sequência reproduzível e segura na unidade física.
 - [ ] Ferramentas, avisos e critérios de verificação conferidos.
 - [ ] Evidência registrada sem placa/VIN/nº do motor. Revisor: (nome/registro) — Data: dd/mm/aaaa
@@ -329,6 +347,20 @@
 ### Inspecionar pneus, rodas e porcas (`proc.wheels.inspection`)
 
 - Passos: 4
+- [ ] Sequência reproduzível e segura na unidade física.
+- [ ] Ferramentas, avisos e critérios de verificação conferidos.
+- [ ] Evidência registrada sem placa/VIN/nº do motor. Revisor: (nome/registro) — Data: dd/mm/aaaa
+
+### Fazer rodízio de pneus e conferir o aperto das rodas (`proc.wheels.rotation`)
+
+- Passos: 5
+- [ ] Sequência reproduzível e segura na unidade física.
+- [ ] Ferramentas, avisos e critérios de verificação conferidos.
+- [ ] Evidência registrada sem placa/VIN/nº do motor. Revisor: (nome/registro) — Data: dd/mm/aaaa
+
+### Inspecionar rolamento de roda e trocar se houver folga ou ruído (`proc.wheels.bearing-check`)
+
+- Passos: 5
 - [ ] Sequência reproduzível e segura na unidade física.
 - [ ] Ferramentas, avisos e critérios de verificação conferidos.
 - [ ] Evidência registrada sem placa/VIN/nº do motor. Revisor: (nome/registro) — Data: dd/mm/aaaa

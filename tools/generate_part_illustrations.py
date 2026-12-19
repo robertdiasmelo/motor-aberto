@@ -1747,6 +1747,56 @@ def m_power_steering():
     )
 
 
+def m_clutch_release_bearing():
+    return (
+        circle(0, -8, 106, STEEL_DARK, INK, 6)
+        + circle(0, -8, 74, STEEL_LIGHT, INK, 5)
+        + circle(0, -8, 42, INK, STEEL_DARK, 4)
+        + "".join(circle(60 * math.cos(a), -8 + 60 * math.sin(a), 11, AMBER, INK, 3) for a in [i * math.pi / 3 for i in range(6)])
+        + path("M-146 -10 L-96 -10 L-60 -52", stroke=STEEL_LIGHT, sw=14)
+        + circle(-154, -10, 20, STEEL, INK, 4)
+        + arrow(120, -84, 78, -46, AMBER, 6)
+        + text(0, 138, "empurra o platô para soltar o disco", AMBER, 13, weight=600)
+    )
+
+
+def m_clutch_cable():
+    return (
+        path("M-196 28 C-120 -76 8 92 160 -18", stroke=RUBBER, sw=24)
+        + path("M-186 28 C-114 -64 6 78 148 -18", stroke=STEEL_LIGHT, sw=6, extra='stroke-dasharray="10 12"')
+        + rect(-222, -10, 62, 58, 14, STEEL_DARK, INK, 5)
+        + circle(-190, 19, 13, AMBER, INK, 3)
+        + rect(144, -46, 62, 58, 14, STEEL_DARK, INK, 5)
+        + path("M174 -46 L174 -92", stroke=STEEL_LIGHT, sw=10)
+        + circle(174, -100, 18, STEEL, INK, 4)
+        + text(0, 140, "leva o movimento do pedal ao garfo", AMBER, 13, weight=600)
+    )
+
+
+def m_wheel_bearings():
+    return (
+        circle(0, 0, 112, STEEL_DARK, INK, 6)
+        + circle(0, 0, 82, STEEL_LIGHT, INK, 5)
+        + circle(0, 0, 44, INK, STEEL_DARK, 4)
+        + "".join(circle(63 * math.cos(a), 63 * math.sin(a), 13, AMBER, INK, 3) for a in [i * math.pi / 4 for i in range(8)])
+        + "".join(bolt(136 * math.cos(a), 136 * math.sin(a), 13) for a in [i * math.pi / 2 + 0.78 for i in range(4)])
+        + circle(0, 0, 20, STEEL, INK, 4)
+        + text(0, 176, "faz a roda girar leve e sem folga", AMBER, 13, weight=600)
+    )
+
+
+def m_wheel_caps():
+    return (
+        circle(0, -4, 112, STEEL_LIGHT, INK, 6)
+        + circle(0, -4, 84, STEEL, INK, 5)
+        + circle(0, -4, 44, STEEL_DARK, INK, 5)
+        + circle(0, -4, 20, AMBER, INK, 4)
+        + path("M-104 54 Q0 112 104 54", stroke=STEEL_DARK, sw=16)
+        + "".join(path(f"M{x} {-94 + abs(x)*0.16:.0f} l{10 if x < 0 else -10} 18", stroke=AMBER, sw=5) for x in [-64, 0, 64])
+        + text(0, 152, "cobre as porcas e dá acabamento à roda", AMBER, 13, weight=600)
+    )
+
+
 def fallback(part):
     return (
         gear_shape(0, 0, 82, 62, 12, STEEL_DARK)
@@ -1870,6 +1920,10 @@ MOTIFS = {
     "part.wheels.tire": m_tire,
     "part.wheels.rim": m_rim,
     "part.wheels.wheel-nut": m_wheel_nut,
+    "part.transmission.clutch-release-bearing": m_clutch_release_bearing,
+    "part.transmission.clutch-cable": m_clutch_cable,
+    "part.wheels.wheel-bearings": m_wheel_bearings,
+    "part.wheels.wheel-caps": m_wheel_caps,
     "part.suspension.front-strut": m_front_strut,
     "part.suspension.front-spring": m_front_spring,
     "part.suspension.rear-beam": m_rear_beam,
