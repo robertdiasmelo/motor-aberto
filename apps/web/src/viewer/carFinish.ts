@@ -15,19 +15,19 @@ export type CarFinish = {
  */
 export const UNDERBODY_FINISH: Record<string, CarFinish> = {
   "Fundo protetor (antivibração)": {
-    color: "#23272b",
+    color: "#2f3439",
     metalness: 0.14,
     roughness: 0.86,
     envMapIntensity: 0.46,
   },
   "Aço estampado do assoalho": {
-    color: "#30363a",
+    color: "#444c53",
     metalness: 0.5,
     roughness: 0.66,
     envMapIntensity: 0.6,
   },
   "Aço estampado claro": {
-    color: "#41484d",
+    color: "#566068",
     metalness: 0.54,
     roughness: 0.58,
     envMapIntensity: 0.68,
@@ -287,10 +287,10 @@ export const GOL_DETAIL_FINISH: Record<string, CarFinish> = {
   "Aros dos mostradores": { metalness: 0.85, roughness: 0.22, envMapIntensity: 1.05 },
   "Tecido dos bancos": { roughness: 0.94, envMapIntensity: 0.3 },
   "Tecido central dos bancos": { roughness: 0.95, envMapIntensity: 0.28 },
-  "Painel emborrachado": { roughness: 0.8, envMapIntensity: 0.38 },
-  "Plástico interno": { roughness: 0.62, envMapIntensity: 0.46 },
+  "Painel emborrachado": { color: "#3b3f43", roughness: 0.76, envMapIntensity: 0.5 },
+  "Plástico interno": { color: "#33373b", roughness: 0.58, envMapIntensity: 0.55 },
   Volante: { roughness: 0.52, envMapIntensity: 0.58 },
-  Carpetes: { roughness: 0.96, envMapIntensity: 0.24 },
+  Carpetes: { color: "#35383b", roughness: 0.94, envMapIntensity: 0.34 },
   "Para-barro de borracha": { roughness: 0.9, envMapIntensity: 0.28 },
   "Palheta do limpador": { roughness: 0.84, envMapIntensity: 0.3 },
   "Braço do limpador": { metalness: 0.58, roughness: 0.4, envMapIntensity: 0.78 },

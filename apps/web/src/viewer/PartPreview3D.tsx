@@ -11,9 +11,6 @@ import {
 } from "react";
 import { ACESFilmicToneMapping, Box3, type Camera, Spherical, Vector3 } from "three";
 import { prepareEngineModel } from "./engineModel.js";
-import { buildPartGeometry, type PartGeometry } from "./meshGeometry.js";
-import { PART_PREVIEW_MODELS } from "./partPreviewModels.js";
-import type { PartView } from "./partViews.js";
 import { SCENE_PART_MODEL_BY_ID, type ScenePartModel } from "./scenePartModels.js";
 import { prepareUnderbodyPartModel } from "./underbodyModel.js";
 import type { VehicleViewerProfile } from "./vehicleProfiles.js";
@@ -40,22 +37,6 @@ function fitFromBounds(box: Box3): PreviewFit {
 function fitObject(object: import("three").Object3D): PreviewFit {
   object.updateMatrixWorld(true);
   return fitFromBounds(new Box3().setFromObject(object));
-}
-
-function fitGeometry(geometry: PartGeometry): PreviewFit {
-  const box = new Box3();
-  const point = new Vector3();
-  for (const bucket of geometry.buckets) {
-    const position = bucket.geometry.getAttribute("position");
-    if (!position) {
-      continue;
-    }
-    for (let index = 0; index < position.count; index += 1) {
-      point.fromBufferAttribute(position, index);
-      box.expandByPoint(point);
-    }
-  }
-  return fitFromBounds(box);
 }
 
 function PreviewLights() {
@@ -138,10 +119,7 @@ function EnginePartMesh({
   );
 }
 
-type PreviewSource =
-  | { kind: "engine-part" }
-  | { kind: "underbody-part"; model: ScenePartModel }
-  | { kind: "part-model" };
+type PreviewSource = { kind: "engine-part" } | { kind: "underbody-part"; model: ScenePartModel };
 
 function previewSource(partId: string, viewerProfile: VehicleViewerProfile): PreviewSource {
   if (viewerProfile.partModelsById.has(partId)) {
@@ -151,13 +129,17 @@ function previewSource(partId: string, viewerProfile: VehicleViewerProfile): Pre
   if (model) {
     return { kind: "underbody-part", model };
   }
-  return { kind: "part-model" };
+  throw new Error(`Prévia 3D ausente para a peça ${partId}`);
 }
 
 function ScenePartMesh({ model }: { model: ScenePartModel }) {
   const { scene } = useGLTF(model.url);
   const prepared = useMemo(() => {
-    const entry = prepareUnderbodyPartModel(scene, model.nodeName);
+    const entry = prepareUnderbodyPartModel(scene, {
+      nodeName: model.nodeName,
+      nodePrefixes: model.nodePrefixes,
+      nodeExcludes: model.nodeExcludes,
+    });
     if (!entry) {
       return null;
     }
@@ -176,7 +158,9 @@ function ScenePartMesh({ model }: { model: ScenePartModel }) {
   }, [prepared]);
 
   if (!prepared) {
-    throw new Error(`Malha 3D da peça ausente no underbody: ${model.nodeName}`);
+    throw new Error(
+      `Malha 3D da peça ausente no GLB de cena: ${model.nodeName ?? model.nodePrefixes?.join(", ")}`,
+    );
   }
   const { object, fit } = prepared;
   return (
@@ -185,64 +169,6 @@ function ScenePartMesh({ model }: { model: ScenePartModel }) {
       scale={fit.scale}
     >
       <primitive object={object} />
-    </group>
-  );
-}
-
-function ProceduralPartMesh({ partId }: { partId: string }) {
-  const geometry = useMemo(() => {
-    const meshes = PART_PREVIEW_MODELS[partId];
-    if (!meshes) {
-      return null;
-    }
-    const view: PartView = {
-      partId,
-      position: [0, 0, 0],
-      explode: [0, 0, 0],
-      color: "#9aa3ab",
-      meshes,
-    };
-    return buildPartGeometry(view);
-  }, [partId]);
-
-  useEffect(() => {
-    return () => {
-      geometry?.dispose();
-    };
-  }, [geometry]);
-
-  const fit = useMemo(() => (geometry ? fitGeometry(geometry) : null), [geometry]);
-
-  if (!geometry || !fit) {
-    return null;
-  }
-
-  return (
-    <group
-      position={[-fit.center.x * fit.scale, -fit.center.y * fit.scale, -fit.center.z * fit.scale]}
-      scale={fit.scale}
-    >
-      {geometry.buckets.map((bucket) => (
-        <mesh key={bucket.key} geometry={bucket.geometry}>
-          {bucket.clearcoat > 0 ? (
-            <meshPhysicalMaterial
-              color={bucket.color}
-              metalness={bucket.metalness}
-              roughness={bucket.roughness}
-              clearcoat={bucket.clearcoat}
-              clearcoatRoughness={0.08}
-              envMapIntensity={1.15 * bucket.envMapIntensity}
-            />
-          ) : (
-            <meshStandardMaterial
-              color={bucket.color}
-              metalness={bucket.metalness}
-              roughness={bucket.roughness}
-              envMapIntensity={0.95 * bucket.envMapIntensity}
-            />
-          )}
-        </mesh>
-      ))}
     </group>
   );
 }
@@ -284,10 +210,8 @@ function PreviewScene({
       <PreviewLights />
       {source.kind === "engine-part" ? (
         <EnginePartMesh partId={part.id} viewerProfile={viewerProfile} />
-      ) : source.kind === "underbody-part" ? (
-        <ScenePartMesh model={source.model} />
       ) : (
-        <ProceduralPartMesh partId={part.id} />
+        <ScenePartMesh model={source.model} />
       )}
       <OrbitControls
         ref={controlsRef}

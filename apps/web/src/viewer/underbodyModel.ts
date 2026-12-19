@@ -1,5 +1,5 @@
-import type { Mesh, MeshStandardMaterial, Object3D } from "three";
-import { underbodyFinishFor } from "./carFinish.js";
+import { Group, type Mesh, type MeshStandardMaterial, type Object3D } from "three";
+import { golDetailFinishFor, underbodyFinishFor } from "./carFinish.js";
 import type { Vec3 } from "./explode.js";
 import { GOL_UNDERBODY_MODEL_URL } from "./modelAssets.js";
 import { applySurfaceDetail, scaleSurfaceProfile, surfaceProfileFor } from "./surfaceDetail.js";
@@ -105,7 +105,8 @@ function prepareUnderbodyMaterial(
   }
   const cloned = sourceMaterial.clone();
   cloned.envMapIntensity = 0.9;
-  const finish = underbodyFinishFor(sourceMaterial.name ?? "");
+  const materialName = sourceMaterial.name ?? "";
+  const finish = underbodyFinishFor(materialName) ?? golDetailFinishFor(materialName);
   if (finish) {
     if (finish.color) {
       cloned.color.set(finish.color);
@@ -126,34 +127,76 @@ function prepareUnderbodyMaterial(
   return cloned;
 }
 
+export type ScenePartNodeSelector = {
+  nodeName?: string;
+  nodePrefixes?: readonly string[];
+  nodeExcludes?: readonly string[];
+};
+
+function matchesScenePartSelector(name: string, selector: ScenePartNodeSelector): boolean {
+  const normalized = normalizedNodeName(name);
+  if (selector.nodeName) {
+    return normalized === normalizedNodeName(selector.nodeName);
+  }
+  const prefixes = selector.nodePrefixes ?? [];
+  if (prefixes.length === 0) {
+    return false;
+  }
+  const matchesPrefix = prefixes.some(
+    (prefix) => name.startsWith(prefix) || normalized.startsWith(normalizedNodeName(prefix)),
+  );
+  if (!matchesPrefix) {
+    return false;
+  }
+  return !(selector.nodeExcludes ?? []).some(
+    (exclude) => name.startsWith(exclude) || normalized.startsWith(normalizedNodeName(exclude)),
+  );
+}
+
 /**
- * Isola um nó `part.*` do underbody (ex.: `part.cooling.radiator`) para a
- * prévia 3D da ficha, com o mesmo acabamento PBR/micro-relevo usado no carro.
+ * Isola um nó `part.*` (ou um conjunto de nós por prefixo, ex.: peças do
+ * interior em `gol-details.glb`) para a prévia 3D da ficha, com o mesmo
+ * acabamento PBR/micro-relevo usado no carro.
  */
 export function prepareUnderbodyPartModel(
   source: Object3D,
-  nodeName: string,
+  selector: string | ScenePartNodeSelector,
 ): UnderbodyPreparedPart | null {
   source.updateMatrixWorld(true);
-  const target = normalizedNodeName(nodeName);
-  let matched: Object3D | null = null;
+  const config: ScenePartNodeSelector =
+    typeof selector === "string" ? { nodeName: selector } : selector;
+  const matched: Object3D[] = [];
   source.traverse((object) => {
-    if (matched || !object.name) {
-      return;
-    }
-    if (normalizedNodeName(object.name) === target) {
-      matched = object;
+    if (object.name && matchesScenePartSelector(object.name, config)) {
+      matched.push(object);
     }
   });
-  const node = matched as Object3D | null;
-  if (!node) {
+  if (matched.length === 0) {
     return null;
   }
 
-  const object = node.clone(true);
+  const first = matched[0];
+  let object: Object3D;
+  if (matched.length === 1 && first) {
+    object = first.clone(true);
+  } else {
+    object = new Group();
+    for (const node of matched) {
+      object.add(node.clone(true));
+    }
+  }
   object.position.set(0, 0, 0);
   object.quaternion.identity();
   object.scale.set(1, 1, 1);
+  object.traverse((child) => {
+    // nós raiz clonados de GLBs de catálogo mantêm identidade; só garantimos
+    // que filhos diretos múltiplos não carreguem deslocamento do contêiner.
+    if (child !== object && matched.length > 1) {
+      child.position.set(0, 0, 0);
+      child.quaternion.identity();
+      child.scale.set(1, 1, 1);
+    }
+  });
 
   const materialClones = new Map<MeshStandardMaterial, MeshStandardMaterial>();
   const materials: MeshStandardMaterial[] = [];

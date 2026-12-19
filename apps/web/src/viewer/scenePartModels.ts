@@ -1,18 +1,30 @@
 import type { Vec3 } from "./explode.js";
 import {
   GOL_CATALOG_PARTS_MODEL_URL,
+  GOL_DETAILS_MODEL_URL,
   GOL_UNDERBODY_MODEL_URL,
   GOL_WHEEL_CATALOG_MODEL_URL,
 } from "./modelAssets.js";
 import type { UnderbodySystemId } from "./underbodyModel.js";
 
 export type ScenePartSystemId =
-  UnderbodySystemId | "wheels" | "electrical" | "lighting" | "instrumentation" | "hvac" | "wipers";
+  | UnderbodySystemId
+  | "wheels"
+  | "electrical"
+  | "lighting"
+  | "instrumentation"
+  | "hvac"
+  | "wipers"
+  | "cabin"
+  | "comfort";
 
 export type ScenePartModel = {
   url: string;
-  /** Nó `part.*` dentro do GLB de cena, compartilhado com o carro quando aplicável. */
-  nodeName: string;
+  /** Nó `part.*` ou `system.*` dentro do GLB de cena. */
+  nodeName?: string;
+  /** Alternativa para peças distribuídas em vários nós (ex.: interior no gol-details). */
+  nodePrefixes?: readonly string[];
+  nodeExcludes?: readonly string[];
   systemId: ScenePartSystemId;
   /** Giro de enquadramento na prévia (o carro usa as coordenadas originais). */
   rotation?: Vec3;
@@ -26,27 +38,47 @@ function scenePart(
   systemId: ScenePartSystemId,
   rotation?: Vec3,
   url: string = GOL_UNDERBODY_MODEL_URL,
+  nodeName: string = partId,
 ): readonly [string, ScenePartModel] {
   return [
     partId,
     {
       url,
-      nodeName: partId,
+      nodeName,
       systemId,
       ...(rotation ? { rotation } : {}),
     },
   ];
 }
 
+function scenePartGroup(
+  partId: string,
+  systemId: ScenePartSystemId,
+  url: string,
+  nodePrefixes: readonly string[],
+  options?: { nodeExcludes?: readonly string[]; rotation?: Vec3 },
+): readonly [string, ScenePartModel] {
+  return [
+    partId,
+    {
+      url,
+      nodePrefixes,
+      ...(options?.nodeExcludes ? { nodeExcludes: options.nodeExcludes } : {}),
+      systemId,
+      ...(options?.rotation ? { rotation: options.rotation } : {}),
+    },
+  ];
+}
+
 /**
  * Peças do catálogo cuja malha detalhada é exportada em nós `part.*` de GLBs
- * de cena (`underbody.glb`, `wheel-catalog.glb` ou `catalog-parts.glb`). A
+ * de cena (`underbody.glb`, `wheel-catalog.glb`, `catalog-parts.glb` ou `gol-details.glb`). A
  * prévia da ficha isola o nó; no carro completo, as peças do underbody
  * reutilizam a mesma geometria.
  *
  * Ondas migradas: Lubrificação + Arrefecimento; Ignição + Alimentação/Escape;
  * Transmissão + Suspensão + Freios + Rodas; Elétrica + Iluminação + Painel +
- * HVAC + Limpadores.
+ * HVAC + Limpadores; Cabine + Conforto + Carroceria.
  */
 export const SCENE_PART_MODEL_BY_ID: ReadonlyMap<string, ScenePartModel> = new Map([
   // Lubrificação + Arrefecimento
@@ -166,4 +198,58 @@ export const SCENE_PART_MODEL_BY_ID: ReadonlyMap<string, ScenePartModel> = new M
   scenePart("part.wipers.wiper-blades", "wipers", [0.1, -0.2, 0.95], GOL_CATALOG_PARTS_MODEL_URL),
   scenePart("part.wipers.wiper-motor", "wipers", [0, -0.35, 0], GOL_CATALOG_PARTS_MODEL_URL),
   scenePart("part.wipers.washer-pump", "wipers", [0, -0.35, 0], GOL_CATALOG_PARTS_MODEL_URL),
+
+  // Cabine (geometria detalhada já existente no gol-details.glb)
+  scenePartGroup(
+    "part.cabin.front-seats",
+    "cabin",
+    GOL_DETAILS_MODEL_URL,
+    ["interior-banco-dianteiro-"],
+    { rotation: [0, Math.PI - 0.45, 0] },
+  ),
+  scenePartGroup(
+    "part.cabin.rear-seat",
+    "cabin",
+    GOL_DETAILS_MODEL_URL,
+    ["interior-banco-traseiro-"],
+    { rotation: [0, Math.PI - 0.45, 0] },
+  ),
+  scenePartGroup(
+    "part.cabin.steering-wheel",
+    "cabin",
+    GOL_DETAILS_MODEL_URL,
+    ["interior-volante-"],
+    { rotation: [0, -0.8, 0.1] },
+  ),
+  scenePartGroup("part.cabin.interior-trim", "cabin", GOL_DETAILS_MODEL_URL, ["interior-"], {
+    nodeExcludes: [
+      "interior-banco-",
+      "interior-cinto-",
+      "interior-volante-",
+      "interior-radio-",
+      "interior-alto-falante-",
+    ],
+    rotation: [0.35, -0.35, 0.15],
+  }),
+
+  // Cinto de segurança próprio (webbing, retrator, fecho e pretensionador)
+  scenePart("part.cabin.seat-belts", "cabin", [0, -0.3, 0.05], GOL_CATALOG_PARTS_MODEL_URL),
+
+  // Conforto (modelos próprios no catalog-parts.glb)
+  scenePart("part.comfort.door-locks", "comfort", [0, -0.3, 0.1], GOL_CATALOG_PARTS_MODEL_URL),
+  scenePart(
+    "part.comfort.window-regulators",
+    "comfort",
+    [0, -0.3, 0.05],
+    GOL_CATALOG_PARTS_MODEL_URL,
+  ),
+  scenePart("part.comfort.exterior-mirrors", "comfort", [0, -0.32, 0], GOL_CATALOG_PARTS_MODEL_URL),
+  scenePart("part.comfort.radio", "comfort", [0, -0.35, 0], GOL_CATALOG_PARTS_MODEL_URL),
+  scenePart("part.comfort.speakers", "comfort", [0, -0.3, 0.05], GOL_CATALOG_PARTS_MODEL_URL),
+
+  // Carroceria (modelos próprios + assoalho do underbody)
+  scenePart("part.body.shell", "body", [0, 2.3, 0], GOL_CATALOG_PARTS_MODEL_URL),
+  scenePart("part.body.bumpers", "body", [0, -0.55, 0.08], GOL_CATALOG_PARTS_MODEL_URL),
+  scenePart("part.body.floor-pan", "body", [1.15, 0.4, 0], GOL_UNDERBODY_MODEL_URL, "system.body"),
+  scenePart("part.body.doors-hatch", "body", [0, -0.28, 0.08], GOL_CATALOG_PARTS_MODEL_URL),
 ]);

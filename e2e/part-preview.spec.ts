@@ -43,14 +43,14 @@ test.describe("prévia 3D interativa da peça", () => {
     expect(reset.equals(keyboardRotated)).toBe(false);
   });
 
-  test("gera modelo 3D próprio para peça de outro sistema", async ({ page }) => {
+  test("mostra modelo 3D detalhado de peça de conforto (rádio)", async ({ page }) => {
     await page.setViewportSize({ width: 1280, height: 900 });
     await page.goto("/");
     await page.locator('[data-testid="part-card"][data-part-id="part.comfort.radio"]').click();
 
     const preview = page.getByTestId("part-preview-3d");
     await expect(preview).toBeVisible({ timeout: 20_000 });
-    await expect(preview).toHaveAttribute("data-preview-kind", "part-model");
+    await expect(preview).toHaveAttribute("data-preview-kind", "underbody-part");
     await expect(preview.locator("canvas")).toBeVisible();
     await expect(preview).toHaveAttribute("aria-label", /Modelo 3D interativo de Rádio automotivo/);
   });
@@ -205,6 +205,40 @@ test.describe("prévia 3D interativa da peça", () => {
       .click();
     await expect(preview).toHaveAttribute("data-preview-kind", "underbody-part");
     await expect(preview).toHaveAttribute("aria-label", /Modelo 3D interativo de Alternador/);
+    await expect(preview.locator("canvas")).toBeVisible();
+  });
+
+  test("cobre as últimas peças de cabine, conforto e carroceria", async ({ page }) => {
+    await page.setViewportSize({ width: 1280, height: 900 });
+    await page.goto("/");
+
+    const preview = page.getByTestId("part-preview-3d");
+    await page.locator('[data-testid="part-card"][data-part-id="part.body.doors-hatch"]').click();
+    await expect(preview).toBeVisible({ timeout: 20_000 });
+    await expect(preview).toHaveAttribute("data-preview-kind", "underbody-part");
+    await expect(preview).toHaveAttribute(
+      "aria-label",
+      /Modelo 3D interativo de Portas e tampa traseira/,
+    );
+    await expect(preview.locator("canvas")).toBeVisible();
+
+    await page.locator('[data-testid="part-card"][data-part-id="part.cabin.front-seats"]').click();
+    await expect(preview).toHaveAttribute("data-preview-kind", "underbody-part");
+    await expect(preview).toHaveAttribute(
+      "aria-label",
+      /Modelo 3D interativo de Bancos dianteiros/,
+    );
+
+    await page.locator('[data-testid="part-card"][data-part-id="part.comfort.speakers"]').click();
+    await expect(preview).toHaveAttribute("data-preview-kind", "underbody-part");
+    await expect(preview).toHaveAttribute("aria-label", /Modelo 3D interativo de Alto-falantes/);
+
+    await page.locator('[data-testid="part-card"][data-part-id="part.cabin.seat-belts"]').click();
+    await expect(preview).toHaveAttribute("data-preview-kind", "underbody-part");
+    await expect(preview).toHaveAttribute(
+      "aria-label",
+      /Modelo 3D interativo de Cintos de segurança/,
+    );
     await expect(preview.locator("canvas")).toBeVisible();
   });
 });

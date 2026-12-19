@@ -22,6 +22,7 @@ from pathlib import Path
 
 import bpy
 from mathutils import Matrix, Vector
+from mathutils.geometry import tessellate_polygon
 
 ROOT = Path(__file__).resolve().parents[2]
 OUT = ROOT / "apps" / "web" / "public" / "models" / "vehicles" / "gol-1995-cli-16"
@@ -97,6 +98,14 @@ M = {
     "foam": material("Espuma de vedação", "#161719", 0.01, 0.95),
     "spring": material("Mola de aço", "#7a8186", 0.82, 0.3),
     "ceramic": material("Cerâmica de vela", "#d7d3c6", 0.04, 0.34),
+    "paint_red": material("Pintura vermelha do Gol", "#b3261e", 0.28, 0.26),
+    "glass_tint": material("Vidro fumê", "#16242c", 0.15, 0.06, alpha=0.52),
+    "mirror_glass": material("Espelho retrovisor", "#b9cbd7", 0.95, 0.04),
+    "radio_display": material("Display do rádio", "#2b4f58", 0.12, 0.22),
+    "speaker_cone": material("Cone do alto-falante", "#34373b", 0.18, 0.7),
+    "speaker_surround": material("Borda do alto-falante", "#181a1c", 0.02, 0.6),
+    "chrome": material("Cromado", "#d7dde2", 0.95, 0.12),
+    "seat_belt": material("Cinto de segurança", "#303338", 0.02, 0.84),
 }
 
 
@@ -221,6 +230,40 @@ def tube(name, points, radius, mat, closed=False, poly=True, resolution=8, bevel
     obj = bpy.context.object
     obj.select_set(False)
     return finish(obj, mat, 0)
+
+
+def mesh_obj(name, verts, faces, mat, bevel=0.0, segments=2):
+    mesh = bpy.data.meshes.new(name)
+    mesh.from_pydata(verts, [], faces)
+    mesh.validate()
+    mesh.update()
+    obj = bpy.data.objects.new(name, mesh)
+    bpy.context.collection.objects.link(obj)
+    bpy.context.view_layer.objects.active = obj
+    bpy.ops.object.select_all(action="DESELECT")
+    obj.select_set(True)
+    bpy.ops.object.mode_set(mode="EDIT")
+    bpy.ops.mesh.select_all(action="SELECT")
+    bpy.ops.mesh.normals_make_consistent(inside=False)
+    bpy.ops.object.mode_set(mode="OBJECT")
+    obj.select_set(False)
+    return finish(obj, mat, bevel, segments)
+
+
+def prism_xy(name, profile, z_center, depth, mat, bevel=0.004):
+    n = len(profile)
+    verts = [(x, y, z_center - depth / 2) for x, y in profile] + [
+        (x, y, z_center + depth / 2) for x, y in profile
+    ]
+    tris = tessellate_polygon([[Vector((x, y, 0.0)) for x, y in profile]])
+    faces = []
+    for a, b, c in tris:
+        faces.append((a, c, b))
+        faces.append((n + a, n + b, n + c))
+    for i in range(n):
+        j = (i + 1) % n
+        faces.append((i, j, n + j, n + i))
+    return mesh_obj(name, verts, faces, mat, bevel)
 
 
 def bolt(name, center, radius=0.0045, length=0.012, mat=None, axis="Z"):
@@ -724,6 +767,342 @@ def build_washer_pump():
     bolt("lavador-bomba-suporte-parafuso", (0.025, -0.042, 0.0), 0.004, 0.012, M["zinc"], "Y")
 
 
+# ================================================================ CABINE / CONFORTO / CARROCERIA
+def build_seat_belts():
+    set_part("part.cabin.seat-belts", "cabin")
+    for side, cx in ((-1, -0.20), (1, 0.20)):
+        tag = "esq" if side < 0 else "dir"
+        box(f"cinto-{tag}-retrator", (cx + side * 0.125, 0.180, 0.0), (0.075, 0.095, 0.045), M["plastic_satin"], 0.012)
+        cyl(f"cinto-{tag}-retrator-tampa", (cx + side * 0.125, 0.180, 0.026), 0.034, 0.010, M["plastic_gray"], "Z", 24, 0.003)
+        torus(f"cinto-{tag}-retrator-aro", (cx + side * 0.125, 0.180, 0.032), 0.034, 0.004, M["steel"], "Z", 24, 6)
+        bolt(f"cinto-{tag}-retrator-parafuso", (cx + side * 0.125, 0.180, 0.036), 0.006, 0.010, M["zinc"], "Z")
+        box(f"cinto-{tag}-regulador", (cx + side * 0.125, 0.245, -0.004), (0.060, 0.035, 0.030), M["steel_dark"], 0.006)
+        bolt(f"cinto-{tag}-regulador-parafuso", (cx + side * 0.125, 0.245, 0.014), 0.005, 0.010, M["zinc"], "Z")
+        sx, sy = cx + side * 0.115, 0.215
+        ex, ey = cx - side * 0.035, -0.115
+        dx, dy = ex - sx, ey - sy
+        angle = math.atan2(dy, dx)
+        length = math.hypot(dx, dy)
+        box(
+            f"cinto-{tag}-faixa-ombro",
+            ((sx + ex) / 2, (sy + ey) / 2, 0.008),
+            (length, 0.044, 0.006),
+            M["seat_belt"],
+            0.003,
+            (0, 0, angle),
+        )
+        lx, ly = cx + side * 0.135, -0.150
+        ldx, ldy = lx - ex, ly - ey
+        langle = math.atan2(ldy, ldx)
+        llen = math.hypot(ldx, ldy)
+        box(
+            f"cinto-{tag}-faixa-colo",
+            ((ex + lx) / 2, (ey + ly) / 2, 0.008),
+            (llen, 0.046, 0.006),
+            M["seat_belt"],
+            0.003,
+            (0, 0, langle),
+        )
+        box(f"cinto-{tag}-ancora-interna", (cx - side * 0.020, -0.130, -0.006), (0.055, 0.040, 0.018), M["steel_dark"], 0.005)
+        bolt(f"cinto-{tag}-ancora-interna-parafuso", (cx - side * 0.020, -0.130, 0.006), 0.005, 0.010, M["zinc"], "Z")
+        rod(
+            f"cinto-{tag}-fecho-haste",
+            (cx - side * 0.025, -0.125, 0.010),
+            (cx - side * 0.032, -0.075, 0.024),
+            0.008,
+            M["steel"],
+            12,
+        )
+        box(f"cinto-{tag}-fecho-caixa", (cx - side * 0.032, -0.062, 0.026), (0.046, 0.034, 0.024), M["plastic"], 0.006)
+        box(f"cinto-{tag}-fecho-botao", (cx - side * 0.032, -0.054, 0.040), (0.020, 0.018, 0.006), M["lens_red"], 0.003)
+        box(f"cinto-{tag}-lingua", (cx - side * 0.055, -0.085, 0.026), (0.034, 0.016, 0.004), M["chrome"], 0.002, (0, 0, angle))
+        box(f"cinto-{tag}-lingua-furo", (cx - side * 0.060, -0.085, 0.029), (0.010, 0.008, 0.002), M["plastic"], 0.0005, (0, 0, angle))
+        box(f"cinto-{tag}-ancora-externa", (cx + side * 0.140, -0.158, -0.006), (0.060, 0.042, 0.018), M["steel_dark"], 0.005)
+        bolt(f"cinto-{tag}-ancora-externa-parafuso", (cx + side * 0.140, -0.158, 0.006), 0.005, 0.010, M["zinc"], "Z")
+        cyl(
+            f"cinto-{tag}-pretensionador",
+            (cx + side * 0.145, -0.158, 0.010),
+            0.024,
+            0.055,
+            M["steel_dark"],
+            "X",
+            24,
+            0.004,
+        )
+        tube(
+            f"cinto-{tag}-chicote",
+            [(cx + side * 0.145, -0.140, 0.012), (cx + side * 0.170, -0.100, 0.020), (cx + side * 0.185, -0.060, 0.015)],
+            0.004,
+            M["cable_black"],
+        )
+
+
+def build_radio():
+    set_part("part.comfort.radio", "comfort")
+    box("radio-carcaca", (0, 0, -0.006), (0.176, 0.048, 0.105), M["steel_dark"], 0.006)
+    for i in range(6):
+        box(f"radio-nervura-{i}", (-0.065 + i * 0.026, 0.028, -0.025), (0.012, 0.008, 0.070), M["steel_dark"], 0.002)
+    box("radio-moldura", (0, 0, 0.054), (0.184, 0.054, 0.014), M["plastic_satin"], 0.006)
+    box("radio-painel", (0, 0, 0.061), (0.168, 0.042, 0.008), M["plastic"], 0.004)
+    box("radio-display", (-0.036, 0.009, 0.066), (0.082, 0.017, 0.003), M["radio_display"], 0.002)
+    for i in range(4):
+        box(f"radio-display-traco-{i}", (-0.065 + i * 0.018, 0.009, 0.068), (0.010, 0.008, 0.001), M["lens_clear"], 0.0005)
+    for i in range(4):
+        box(f"radio-tecla-{i}", (-0.068 + i * 0.022, -0.011, 0.066), (0.016, 0.010, 0.004), M["plastic_gray"], 0.002)
+    box("radio-cd", (-0.030, -0.018, 0.0655), (0.090, 0.002, 0.002), M["plastic"], 0.0005)
+    cyl("radio-knob-volume", (0.056, 0.006, 0.070), 0.012, 0.014, M["plastic_gray"], "Z", 24, 0.003)
+    torus("radio-knob-volume-aro", (0.056, 0.006, 0.069), 0.012, 0.002, M["zinc"], "Z", 24, 6)
+    for i in range(10):
+        a = i * math.tau / 10
+        box(
+            f"radio-knob-ressalto-{i}",
+            (0.056 + math.cos(a) * 0.012, 0.006 + math.sin(a) * 0.012, 0.072),
+            (0.004, 0.004, 0.010),
+            M["plastic_gray"],
+            0.0008,
+            (0, 0, a),
+        )
+    for i in range(3):
+        box(f"radio-botao-dir-{i}", (0.020 + i * 0.024, -0.013, 0.066), (0.018, 0.008, 0.004), M["plastic_satin"], 0.0015)
+    box("radio-etiqueta", (0.056, 0.023, 0.062), (0.022, 0.004, 0.001), M["label_white"], 0.0005)
+    box("radio-conector-a", (-0.040, -0.002, -0.064), (0.045, 0.028, 0.018), M["plastic"], 0.004)
+    box("radio-conector-b", (0.025, -0.002, -0.064), (0.045, 0.028, 0.018), M["plastic"], 0.004)
+    for row, y in enumerate((-0.008, 0.004, 0.014)):
+        for i in range(4):
+            box(f"radio-pino-a-{row}-{i}", (-0.052 + i * 0.008, y, -0.074), (0.004, 0.005, 0.004), M["copper"], 0.0005)
+            box(f"radio-pino-b-{row}-{i}", (0.013 + i * 0.008, y, -0.074), (0.004, 0.005, 0.004), M["copper"], 0.0005)
+    for i, (dx, mat) in enumerate(((-0.03, M["cable_red"]), (-0.01, M["cable_black"]), (0.02, M["cable_black"]), (0.04, M["lens_amber"]))):
+        tube(f"radio-chicote-{i}", [(dx, -0.01, -0.078), (dx + 0.015, -0.035, -0.09), (dx + 0.03, -0.05, -0.075)], 0.004, mat)
+    for x in (-0.086, 0.086):
+        box(f"radio-trilho-{x}", (x, 0, 0.008), (0.004, 0.040, 0.070), M["steel"], 0.001)
+        bolt(f"radio-trilho-parafuso-{x}", (x, 0.020, 0.040), 0.0035, 0.008, M["zinc"], "Z")
+
+
+def build_speakers():
+    set_part("part.comfort.speakers", "comfort")
+    for idx, cx in enumerate((-0.128, 0.128)):
+        cyl(f"alto-falante-{idx}-cesto", (cx, 0, -0.018), 0.070, 0.030, M["steel_dark"], "Z", 40, 0.004)
+        cyl(f"alto-falante-{idx}-ima", (cx, 0, -0.052), 0.034, 0.032, M["steel_dark"], "Z", 32, 0.004)
+        torus(f"alto-falante-{idx}-aro", (cx, 0, 0.004), 0.071, 0.009, M["plastic_gray"], "Z", 48, 8)
+        cyl(f"alto-falante-{idx}-cone", (cx, 0, -0.006), 0.030, 0.025, M["speaker_cone"], "Z", 40, 0.002, radius2=0.062)
+        torus(f"alto-falante-{idx}-borda", (cx, 0, 0.007), 0.060, 0.007, M["speaker_surround"], "Z", 48, 8)
+        sphere(f"alto-falante-{idx}-capa", (cx, 0, -0.001), 0.022, M["plastic"], (1, 1, 0.45))
+        for k in range(4):
+            a = math.pi / 4 + k * math.pi / 2
+            box(
+                f"alto-falante-{idx}-aba-{k}",
+                (cx + math.cos(a) * 0.078, math.sin(a) * 0.078, -0.002),
+                (0.030, 0.022, 0.006),
+                M["steel_dark"],
+                0.002,
+                (0, 0, a),
+            )
+            bolt(
+                f"alto-falante-{idx}-parafuso-{k}",
+                (cx + math.cos(a) * 0.087, math.sin(a) * 0.087, -0.001),
+                0.004,
+                0.010,
+                M["zinc"],
+                "Z",
+            )
+        box(f"alto-falante-{idx}-terminal-a", (cx - 0.012, -0.075, -0.022), (0.010, 0.012, 0.005), M["copper"], 0.001)
+        box(f"alto-falante-{idx}-terminal-b", (cx + 0.012, -0.075, -0.022), (0.010, 0.012, 0.005), M["copper"], 0.001)
+        tube(f"alto-falante-{idx}-cabo-vermelho", [(cx - 0.012, -0.08, -0.022), (cx - 0.03, -0.095, -0.035), (cx - 0.045, -0.10, -0.02)], 0.0035, M["cable_red"])
+        tube(f"alto-falante-{idx}-cabo-preto", [(cx + 0.012, -0.08, -0.022), (cx + 0.025, -0.095, -0.035), (cx + 0.04, -0.105, -0.02)], 0.0035, M["cable_black"])
+
+
+def build_exterior_mirrors():
+    set_part("part.comfort.exterior-mirrors", "comfort")
+    for side, cx in ((-1, -0.18), (1, 0.18)):
+        tag = "esq" if side < 0 else "dir"
+        box(f"retrovisor-{tag}-carcaca", (cx, 0, 0), (0.128, 0.085, 0.050), M["plastic_satin"], 0.022)
+        box(f"retrovisor-{tag}-aro", (cx, 0, 0.024), (0.112, 0.070, 0.006), M["plastic"], 0.009)
+        box(f"retrovisor-{tag}-vidro", (cx, 0, 0.028), (0.102, 0.061, 0.004), M["mirror_glass"], 0.007)
+        box(f"retrovisor-{tag}-borracha", (cx - side * 0.10, -0.073, -0.002), (0.056, 0.032, 0.006), M["rubber"], 0.004)
+        rod(
+            f"retrovisor-{tag}-braco",
+            (cx - side * 0.052, -0.038, -0.005),
+            (cx - side * 0.095, -0.068, -0.010),
+            0.012,
+            M["plastic_satin"],
+            12,
+        )
+        box(f"retrovisor-{tag}-base", (cx - side * 0.10, -0.073, -0.012), (0.050, 0.028, 0.016), M["plastic_satin"], 0.006)
+        bolt(f"retrovisor-{tag}-parafuso", (cx - side * 0.10, -0.062, 0.0), 0.004, 0.008, M["zinc"], "Z")
+        rod(
+            f"retrovisor-{tag}-alavanca",
+            (cx + side * 0.016, -0.048, -0.008),
+            (cx + side * 0.030, -0.075, -0.018),
+            0.005,
+            M["plastic_gray"],
+            8,
+        )
+        sphere(f"retrovisor-{tag}-pomo", (cx + side * 0.030, -0.075, -0.018), 0.007, M["plastic"])
+
+
+def build_door_locks():
+    set_part("part.comfort.door-locks", "comfort")
+    box("fechadura-placa", (-0.018, 0, -0.012), (0.130, 0.130, 0.012), M["steel_dark"], 0.006)
+    box("fechadura-corpo", (0, 0, 0.004), (0.085, 0.090, 0.030), M["steel"], 0.008)
+    cyl("fechadura-garfo-pivo", (-0.038, -0.010, 0.022), 0.022, 0.018, M["steel"], "Z", 24, 0.003)
+    box("fechadura-garfo-a", (-0.060, -0.024, 0.026), (0.048, 0.014, 0.010), M["steel"], 0.003, (0, 0, -0.5))
+    box("fechadura-garfo-b", (-0.060, 0.004, 0.026), (0.048, 0.014, 0.010), M["steel"], 0.003, (0, 0, 0.5))
+    rod("fechadura-aro", (-0.080, -0.032, 0.032), (-0.080, 0.012, 0.032), 0.006, M["zinc"], 12, 0.001)
+    box("fechadura-atuador", (0.032, 0.048, 0.014), (0.052, 0.044, 0.026), M["plastic_satin"], 0.008)
+    cyl("fechadura-atuador-motor", (0.012, 0.048, 0.014), 0.020, 0.030, M["plastic"], "X", 24, 0.003)
+    box("fechadura-conector", (0.032, 0.074, 0.018), (0.030, 0.014, 0.020), M["plastic"], 0.003)
+    for i, dx in enumerate((-0.006, 0.006)):
+        box(f"fechadura-pino-{i}", (0.032 + dx, 0.082, 0.018), (0.005, 0.006, 0.004), M["copper"], 0.0005)
+    rod("fechadura-alavanca-externa", (0.008, -0.044, 0.030), (0.074, -0.070, 0.020), 0.005, M["steel"], 10)
+    rod("fechadura-haste-trava", (0.032, 0.060, 0.020), (0.032, 0.094, 0.016), 0.004, M["steel"], 10)
+    sphere("fechadura-pomo-trava", (0.032, 0.101, 0.016), 0.010, M["plastic_gray"])
+    box("fechadura-trava-crianca", (0.064, 0.034, 0.022), (0.030, 0.012, 0.012), M["zinc"], 0.003)
+    torus("fechadura-mola", (0.006, 0.022, 0.024), 0.018, 0.0035, M["spring"], "Z", 24, 6)
+    for i, (dx, dy) in enumerate(((-0.060, -0.045), (-0.060, 0.045), (0.050, -0.045))):
+        bolt(f"fechadura-parafuso-{i}", (dx, dy, 0.004), 0.0045, 0.010, M["zinc"], "Z")
+    tube("fechadura-chicote-vermelho", [(0.032, 0.082, 0.018), (0.045, 0.105, 0.030), (0.062, 0.115, 0.050)], 0.0035, M["cable_red"])
+    tube("fechadura-chicote-preto", [(0.042, 0.082, 0.018), (0.060, 0.102, 0.026), (0.08, 0.108, 0.045)], 0.0035, M["cable_black"])
+
+
+def build_window_regulators():
+    set_part("part.comfort.window-regulators", "comfort")
+    box("regulador-vidro", (0.065, 0.040, 0.0), (0.250, 0.340, 0.006), M["glass_tint"], 0.008)
+    box("regulador-vidro-canal", (0.065, -0.135, 0.006), (0.260, 0.016, 0.014), M["steel_dark"], 0.003)
+    box("regulador-trilho", (-0.080, 0.0, -0.002), (0.026, 0.400, 0.018), M["steel"], 0.004)
+    box("regulador-trilho-canal", (-0.066, 0.0, 0.006), (0.012, 0.380, 0.012), M["steel_dark"], 0.002)
+    rod("regulador-braco-a", (-0.080, -0.130, 0.012), (0.020, 0.120, 0.018), 0.010, M["steel"], 12)
+    rod("regulador-braco-b", (-0.080, 0.020, 0.016), (0.100, 0.140, 0.020), 0.007, M["steel_dark"], 12)
+    cyl("regulador-carcaca", (-0.080, -0.130, 0.018), 0.045, 0.028, M["alu"], "Z", 32, 0.004)
+    torus("regulador-carcaca-aro", (-0.080, -0.130, 0.032), 0.040, 0.004, M["steel_dark"], "Z", 28, 6)
+    for i in range(10):
+        a = math.pi + i * math.pi / 10
+        box(
+            f"regulador-dente-{i}",
+            (-0.080 + math.cos(a) * 0.052, -0.130 + math.sin(a) * 0.052, 0.020),
+            (0.010, 0.010, 0.018),
+            M["steel"],
+            0.0015,
+            (0, 0, a),
+        )
+    bolts_ring("regulador-carcaca-parafuso", (-0.080, -0.130, 0.032), "Z", 0.042, 3, 0.0035, 0.008, M["zinc"], 0.3)
+    cyl("regulador-eixo-manivela", (-0.080, -0.130, 0.040), 0.012, 0.045, M["steel"], "Z", 20, 0.002)
+    box("regulador-manivela", (-0.048, -0.116, 0.064), (0.070, 0.016, 0.014), M["steel_dark"], 0.004, (0, 0, 0.42))
+    cyl("regulador-manopla", (-0.018, -0.102, 0.073), 0.016, 0.020, M["plastic_satin"], "Z", 24, 0.004)
+    torus("regulador-mola", (-0.080, -0.130, 0.037), 0.024, 0.004, M["spring"], "Z", 24, 6)
+    box("regulador-suporte-sup", (-0.080, 0.140, -0.006), (0.060, 0.025, 0.018), M["steel_dark"], 0.004)
+    box("regulador-suporte-inf", (-0.080, -0.175, -0.006), (0.060, 0.025, 0.018), M["steel_dark"], 0.004)
+    bolt("regulador-suporte-sup-parafuso", (-0.080, 0.140, 0.004), 0.0045, 0.010, M["zinc"], "Z")
+    bolt("regulador-suporte-inf-parafuso", (-0.080, -0.175, 0.004), 0.0045, 0.010, M["zinc"], "Z")
+    box("regulador-grampo-vidro", (0.020, -0.130, 0.012), (0.090, 0.028, 0.018), M["steel_dark"], 0.004)
+    bolt("regulador-grampo-parafuso-a", (0.0, -0.130, 0.022), 0.0035, 0.008, M["zinc"], "Z")
+    bolt("regulador-grampo-parafuso-b", (0.045, -0.130, 0.022), 0.0035, 0.008, M["zinc"], "Z")
+
+
+def build_body_shell():
+    set_part("part.body.shell", "body")
+    profile = [
+        (-1.88, 0.34), (-1.90, 0.50), (-1.84, 0.70), (-1.68, 0.82), (-1.38, 0.88), (-0.82, 0.90),
+        (1.14, 0.90), (1.50, 0.88), (1.72, 0.82), (1.85, 0.68), (1.89, 0.50), (1.88, 0.34),
+        (1.689, 0.31),
+    ]
+    for i in range(1, 16):
+        a = 0.06 + (math.pi - 0.12) * i / 16
+        profile.append((1.325 + math.cos(a) * 0.365, 0.288 + math.sin(a) * 0.365))
+    profile.append((-0.779, 0.31))
+    for i in range(1, 16):
+        a = 0.06 + (math.pi - 0.12) * i / 16
+        profile.append((-1.143 + math.cos(a) * 0.365, 0.288 + math.sin(a) * 0.365))
+    prism_xy("carroceria-corpo-inferior", profile, 0.0, 1.56, M["paint_red"], 0.008)
+    # teto e colunas
+    box("carroceria-teto", (0.20, 1.385, 0.0), (1.78, 0.055, 1.28), M["paint_red"], 0.040)
+    for side in (-1, 1):
+        rod("carroceria-pilar-a", (-0.85, 0.90, side * 0.70), (-0.70, 1.36, side * 0.60), 0.033, M["paint_red"], 16)
+        box(f"carroceria-pilar-b-{side}", (0.27, 1.13, side * 0.70), (0.075, 0.46, 0.055), M["paint_red"], 0.015)
+        rod("carroceria-pilar-c", (1.10, 1.36, side * 0.60), (1.48, 0.88, side * 0.72), 0.040, M["paint_red"], 16)
+        glass_front = [(-0.72, 0.94), (0.19, 0.94), (0.20, 1.31), (-0.61, 1.29)]
+        glass_rear = [(0.33, 0.94), (1.20, 0.94), (1.05, 1.32), (0.34, 1.32)]
+        prism_xy(f"carroceria-vidro-lat-{side}-diant", glass_front, side * 0.722, 0.016, M["glass_tint"], 0.004)
+        prism_xy(f"carroceria-vidro-lat-{side}-tras", glass_rear, side * 0.722, 0.016, M["glass_tint"], 0.004)
+        box(f"carroceria-friso-lateral-{side}", (-0.10, 0.62, side * 0.786), (2.90, 0.035, 0.020), M["plastic_satin"], 0.008)
+        box(f"carroceria-limiar-{side}", (0.10, 0.35, side * 0.784), (2.35, 0.055, 0.022), M["plastic_satin"], 0.008)
+        for x in (-0.68, 0.52):
+            box(f"carroceria-fresta-porta-{side}-{x}", (x, 0.66, side * 0.791), (0.008, 0.46, 0.010), M["plastic"], 0.002)
+        box(f"carroceria-macaneta-{side}", (0.35, 0.81, side * 0.795), (0.115, 0.024, 0.014), M["plastic_satin"], 0.006)
+        box(f"carroceria-macaneta-base-{side}", (0.35, 0.81, side * 0.787), (0.135, 0.038, 0.010), M["plastic"], 0.004)
+    # para-brisa e vidro traseiro
+    box("carroceria-para-brisa", (-0.775, 1.13, 0.0), (0.485, 0.020, 1.24), M["glass_tint"], 0.010, (0, 0, 1.256))
+    box("carroceria-vidro-traseiro", (1.30, 1.13, 0.0), (0.630, 0.020, 1.22), M["glass_tint"], 0.010, (0, 0, -0.855))
+    # recortes de faróis/lanternas e grade
+    for side in (-1, 1):
+        box(f"carroceria-recorte-farol-{side}", (-1.896, 0.72, side * 0.50), (0.014, 0.105, 0.28), M["plastic"], 0.004)
+        box(f"carroceria-recorte-lanterna-{side}", (1.896, 0.73, side * 0.52), (0.014, 0.145, 0.24), M["plastic"], 0.004)
+    box("carroceria-grade", (-1.896, 0.57, 0.0), (0.014, 0.060, 0.44), M["plastic"], 0.004)
+    for i in range(3):
+        box(f"carroceria-grade-lamina-{i}", (-1.904, 0.55 + i * 0.020, 0.0), (0.010, 0.008, 0.42), M["plastic_gray"], 0.002)
+    # tampa de combustível
+    cyl("carroceria-tampa-combustivel", (1.50, 0.72, 0.792), 0.045, 0.010, M["paint_red"], "Z", 28, 0.003)
+    torus("carroceria-tampa-combustivel-aro", (1.50, 0.72, 0.792), 0.045, 0.004, M["steel_dark"], "Z", 28, 6)
+
+
+def build_bumpers():
+    set_part("part.body.bumpers", "body")
+    for label, yc, front in (("dianteiro", 0.22, True), ("traseiro", -0.18, False)):
+        box(f"para-choque-{label}-centro", (0, yc, 0.020), (1.12, 0.170, 0.140), M["plastic_satin"], 0.045)
+        for side in (-1, 1):
+            box(
+                f"para-choque-{label}-ponta-{side}",
+                (side * 0.610, yc, -0.005),
+                (0.300, 0.166, 0.135),
+                M["plastic_satin"],
+                0.045,
+                (0, side * 0.48, 0),
+            )
+            box(f"para-choque-{label}-suporte-{side}", (side * 0.42, yc, -0.095), (0.090, 0.070, 0.030), M["steel_dark"], 0.006)
+            bolt(f"para-choque-{label}-parafuso-{side}", (side * 0.42, yc, -0.078), 0.0055, 0.012, M["zinc"], "Z")
+        box(f"para-choque-{label}-faixa", (0, yc, 0.093), (0.900, 0.030, 0.018), M["plastic_gray"], 0.006)
+        if front:
+            box(f"para-choque-{label}-grade", (0, yc - 0.020, 0.092), (0.560, 0.066, 0.014), M["plastic"], 0.004)
+            for i in range(3):
+                box(f"para-choque-{label}-grade-lamina-{i}", (0, yc - 0.040 + i * 0.020, 0.102), (0.540, 0.006, 0.008), M["plastic_gray"], 0.002)
+            box(f"para-choque-{label}-reboque", (-0.33, yc - 0.025, 0.098), (0.085, 0.050, 0.012), M["plastic_satin"], 0.003)
+        else:
+            box(f"para-choque-{label}-placa", (0, yc - 0.018, 0.094), (0.420, 0.112, 0.014), M["plastic"], 0.006)
+            box(f"para-choque-{label}-placa-luz", (0, yc + 0.022, 0.101), (0.300, 0.016, 0.010), M["lens_clear"], 0.003)
+            for side in (-1, 1):
+                box(f"para-choque-{label}-refletor-{side}", (side * 0.52, yc - 0.010, 0.092), (0.075, 0.034, 0.012), M["lens_red"], 0.004)
+
+
+def build_doors_hatch():
+    set_part("part.body.doors-hatch", "body")
+    for side, cx in ((-1, -0.49), (1, 0.49)):
+        tag = "esq" if side < 0 else "dir"
+        box(f"porta-{tag}-painel", (cx, -0.180, 0.0), (0.860, 0.540, 0.055), M["paint_red"], 0.035)
+        box(f"porta-{tag}-cinta", (cx, 0.090, 0.0), (0.860, 0.032, 0.048), M["paint_red"], 0.014)
+        box(f"porta-{tag}-moldura-sup", (cx, 0.385, 0.0), (0.800, 0.050, 0.048), M["paint_red"], 0.016)
+        box(f"porta-{tag}-moldura-a", (cx - side * 0.375, 0.245, 0.0), (0.055, 0.280, 0.048), M["paint_red"], 0.016)
+        box(f"porta-{tag}-moldura-b", (cx + side * 0.355, 0.245, 0.0), (0.070, 0.280, 0.048), M["paint_red"], 0.016)
+        box(f"porta-{tag}-vidro", (cx + 0.010, 0.242, 0.002), (0.690, 0.245, 0.012), M["glass_tint"], 0.012)
+        box(f"porta-{tag}-faixa", (cx, -0.060, 0.034), (0.800, 0.032, 0.014), M["plastic_satin"], 0.005)
+        box(f"porta-{tag}-macaneta-base", (cx + side * 0.00, 0.030, 0.035), (0.135, 0.038, 0.012), M["plastic"], 0.004)
+        box(f"porta-{tag}-macaneta", (cx + side * 0.00, 0.030, 0.043), (0.115, 0.024, 0.010), M["plastic_satin"], 0.005)
+        cyl(f"porta-{tag}-fechadura", (cx - side * 0.31, 0.040, 0.034), 0.012, 0.010, M["chrome"], "Z", 20, 0.002)
+        for y in (-0.10, 0.28):
+            box(f"porta-{tag}-dobradica-{y}", (cx - side * 0.425, y, -0.004), (0.032, 0.050, 0.024), M["steel_dark"], 0.004)
+        box(f"porta-{tag}-borracha", (cx - side * 0.425, 0.000, 0.006), (0.020, 0.820, 0.026), M["rubber"], 0.006)
+    # tampa traseira (hatch)
+    box("tampa-traseira-painel", (0, 0.780, 0.0), (1.060, 0.600, 0.060), M["paint_red"], 0.035)
+    box("tampa-traseira-vidro", (0, 0.840, 0.036), (0.850, 0.340, 0.020), M["glass_tint"], 0.018)
+    box("tampa-traseira-spoiler", (0, 1.095, 0.020), (1.000, 0.045, 0.075), M["paint_red"], 0.018)
+    box("tampa-traseira-moldura-inf", (0, 0.520, 0.034), (0.760, 0.040, 0.014), M["paint_red"], 0.006)
+    box("tampa-traseira-placa", (0, 0.590, 0.055), (0.400, 0.110, 0.012), M["plastic"], 0.006)
+    box("tampa-traseira-placa-luz", (0, 0.650, 0.062), (0.280, 0.016, 0.010), M["lens_clear"], 0.003)
+    box("tampa-traseira-emblema", (0, 0.720, 0.034), (0.065, 0.065, 0.008), M["chrome"], 0.004)
+    for side in (-1, 1):
+        cyl(f"tampa-traseira-dobradica-{side}", (side * 0.36, 1.090, 0.020), 0.014, 0.080, M["steel_dark"], "X", 16, 0.002)
+        rod(f"tampa-traseira-barra-{side}", (side * 0.46, 0.54, -0.015), (side * 0.42, 0.96, -0.010), 0.006, M["steel"], 12)
+        box(f"tampa-traseira-macaneta-lado-{side}", (side * 0.49, 0.66, 0.035), (0.025, 0.055, 0.014), M["plastic_satin"], 0.003)
+
+
 build_alternator()
 build_starter()
 build_headlights()
@@ -739,6 +1118,15 @@ build_hvac_controls()
 build_wiper_blades()
 build_wiper_motor()
 build_washer_pump()
+build_seat_belts()
+build_radio()
+build_speakers()
+build_exterior_mirrors()
+build_door_locks()
+build_window_regulators()
+build_body_shell()
+build_bumpers()
+build_doors_hatch()
 
 # ================================================================ EXPORTAÇÃO
 TO_BLENDER = Matrix.Rotation(math.pi / 2, 4, "X")
