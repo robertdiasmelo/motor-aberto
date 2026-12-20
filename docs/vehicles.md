@@ -1,10 +1,10 @@
 # Coleção de veículos
 
-O Motor Aberto nasceu em volta de um Gol G2 1995, mas o produto é uma coleção de laboratórios de mecânica. A base multi-veículo já existe para que os próximos carros entrem **sem reescrever o app**. O **Gol G2 segue como foco principal** até o esquema dele ficar 100%; os demais laboratórios estão reservados no manifesto e serão produzidos depois.
+O Motor Aberto nasceu em volta de um Gol G2 1995, e o produto está preparado para virar uma coleção de laboratórios de mecânica. A base multi-veículo já existe para que os próximos carros entrem **sem reescrever o app**. Por enquanto o **Gol G2 é o único veículo ativo e o foco do produto**: o planejamento de novos laboratórios fica interno, fora do app e do manifesto, até o G2 ficar 100%.
 
-## Trilha planejada
+## Planejamento interno (não exibido no app por enquanto)
 
-A sequência mostra a evolução da engenharia automotiva:
+A sequência abaixo é referência interna de produto; ela **não aparece na interface** nem no `content/vehicles/catalog.json` (que mantém `planned: []`). O schema continua aceitando `planned` para quando o planejamento for retomado:
 
 | Ordem | Laboratório planejado                         | Tipo de trem de força                 | Foco pedagógico                                                          |
 | ----- | --------------------------------------------- | ------------------------------------- | ------------------------------------------------------------------------ |
@@ -64,7 +64,7 @@ O catálogo de peças também já tem tipos para o mundo elétrico/híbrido: `ba
 
 ```text
 content/vehicles/
-├─ catalog.json                 # manifesto: padrão, ativos e planejados
+├─ catalog.json                 # manifesto: padrão, ativos e planejados internos opcionais
 └─ gol-1995-cli-16/
    ├─ vehicle.json
    ├─ sources.json
@@ -83,7 +83,7 @@ content/vehicles/
 
 - URL: `?veiculo=<id>` (ex.: `/?veiculo=gol-1995-cli-16`). Sem o parâmetro, abre o `defaultVehicleId` do manifesto.
 - Ids desconhecidos ou ainda planejados caem com segurança no veículo padrão.
-- O seletor no cabeçalho abre a coleção com os ativos e a trilha de próximos laboratórios; o botão também está preparado para alternar entre vários ativos.
+- O seletor no cabeçalho só aparece quando há **mais de um veículo ativo**; com o foco atual só no Gol G2 ele fica oculto e a folha de coleção lista apenas os ativos. O planejamento de próximos laboratórios não é exibido no app.
 - Progresso de procedimentos, desafio e quiz é isolado por veículo (`motor-aberto:<vehicleId>:<chave>`). O progresso antigo do Gol é migrado automaticamente na primeira leitura.
 - O título do documento e os textos de cabeçalho/3D derivam do veículo atual (`vehicleCollection.ts`).
 

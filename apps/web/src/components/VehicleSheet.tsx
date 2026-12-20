@@ -1,11 +1,6 @@
-import type { PlannedVehicle, Vehicle } from "@motor-aberto/schema";
+import type { Vehicle } from "@motor-aberto/schema";
 import { useRef } from "react";
-import {
-  POWERTRAIN_LABELS,
-  plannedVehicleMeta,
-  vehicleSubtitle,
-  vehicleTitle,
-} from "../vehicleCollection";
+import { vehicleSubtitle, vehicleTitle } from "../vehicleCollection";
 import { Icon } from "./Icon";
 import { useFocusTrap } from "./useFocusTrap";
 
@@ -18,7 +13,6 @@ export type ActiveVehicleOption = {
 type VehicleSheetProps = {
   currentVehicleId: string;
   activeVehicles: readonly ActiveVehicleOption[];
-  planned: readonly PlannedVehicle[];
   onSelectVehicle: (vehicleId: string) => void;
   onClose: () => void;
 };
@@ -26,7 +20,6 @@ type VehicleSheetProps = {
 export function VehicleSheet({
   currentVehicleId,
   activeVehicles,
-  planned,
   onSelectVehicle,
   onClose,
 }: VehicleSheetProps) {
@@ -67,15 +60,15 @@ export function VehicleSheet({
         </div>
 
         <p className="vehicle-sheet__intro">
-          O laboratório cresce por veículos completos: cada um tem catálogo, procedimentos, quiz e
-          modelos próprios. Comece pelo Gol G2 e acompanhe a evolução da mecânica dos carburados aos
-          elétricos.
+          Cada laboratório reúne catálogo, procedimentos, quiz e modelos próprios.
         </p>
 
         <section className="vehicle-sheet__section" aria-labelledby="vehicle-active-title">
           <div className="vehicle-sheet__section-head">
             <h3 id="vehicle-active-title">Disponível agora</h3>
-            <span className="badge badge--verified">{activeVehicles.length} ativo</span>
+            <span className="badge badge--verified">
+              {activeVehicles.length} {activeVehicles.length === 1 ? "ativo" : "ativos"}
+            </span>
           </div>
           <ul className="vehicle-list">
             {activeVehicles.map(({ id, vehicle, hasViewer }) => {
@@ -113,49 +106,6 @@ export function VehicleSheet({
             })}
           </ul>
         </section>
-
-        <section className="vehicle-sheet__section" aria-labelledby="vehicle-planned-title">
-          <div className="vehicle-sheet__section-head">
-            <h3 id="vehicle-planned-title">Próximos laboratórios</h3>
-            <span className="badge badge--info">em breve</span>
-          </div>
-          <p className="vehicle-sheet__hint">
-            Trilha de evolução planejada: carburado → injeção moderna → híbrido → elétrico. Os
-            veículos abaixo já têm o tipo de trem de força reservado no schema; o conteúdo entra
-            quando o Gol G2 estiver completo.
-          </p>
-          <ol className="vehicle-roadmap">
-            {planned.map((item, index) => (
-              <li
-                key={item.id}
-                className="vehicle-planned"
-                data-testid="planned-vehicle"
-                data-planned-id={item.id}
-              >
-                <span className="vehicle-planned__index" aria-hidden="true">
-                  {String(index + 1).padStart(2, "0")}
-                </span>
-                <div className="vehicle-planned__body">
-                  <div className="vehicle-planned__title">
-                    <strong>{item.title}</strong>
-                    <span className="badge">{POWERTRAIN_LABELS[item.powertrain]}</span>
-                  </div>
-                  <p className="vehicle-planned__meta">{plannedVehicleMeta(item)}</p>
-                  <p className="vehicle-planned__headline">{item.headline}</p>
-                  <ul className="vehicle-planned__focus" aria-label="O que este laboratório ensina">
-                    {item.learningFocus.map((focus) => (
-                      <li key={focus}>{focus}</li>
-                    ))}
-                  </ul>
-                </div>
-              </li>
-            ))}
-          </ol>
-        </section>
-
-        <p className="vehicle-sheet__note">
-          O Gol G2 segue como foco principal até o esquema dele ficar 100%.
-        </p>
       </section>
     </>
   );

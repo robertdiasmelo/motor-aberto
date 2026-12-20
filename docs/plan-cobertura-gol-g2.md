@@ -27,7 +27,7 @@ A fundação do detalhe progressivo já está implementada no ADR 0004 (schema, 
   - `fluidSpecs` ou bloco de insumos por sistema (óleo, arrefecimento, DOT 4, câmbio, A/C).
 - [x] **Loader, lint e testes:** validar IDs/quantidades/fontes dos kits e fatos, impedir duplicação de peça-mãe, manter privacidade e retrocompatibilidade; `content:lint`, `test` e `content:coverage --check` no CI.
 - [x] **UI progressiva:** ficha em três camadas internas (Entender / No carro / Oficina), preferência de densidade Essencial/Oficina persistida localmente e buscável, busca agrupada por tipo; manter abas globais atuais, acessibilidade e snapshots.
-- [ ] **Mapa de domínio por sistema:** estados explorado/entendido/praticado no mapa/lista de sistemas e “continuar de onde parei”.
+- [x] **Mapa de domínio por sistema:** estados explorado/entendido/praticado no mapa/lista de sistemas e “continuar de onde parei”.
 - [x] **Mídia e 3D:** política para novos nós sem estourar o orçamento de GLBs (reaproveitar geometria, comprimir mais, dividir por sistema ou elevar teto com decisão explícita registrada).
 
 ## 3. Lotes verticais
@@ -117,7 +117,7 @@ Critérios detalhados de DoD por peça/sistema e a arquitetura de apresentação
 
 ## 5. Próxima sessão — retomar
 
-1. Nível 1 (Lotes 0–7), Nível 2 (oficina + condicionais) e Nível 3 (consulta por OEM/descrição sob demanda no modo Oficina) concluídos: próximos passos são a conferência física do checklist, a revisão de dados pendentes/OEMs e os próximos laboratórios planejados.
+1. Nível 1 (Lotes 0–7), Nível 2 (oficina + condicionais) e Nível 3 (consulta por OEM/descrição sob demanda no modo Oficina) concluídos: o foco agora é o Gol G2 (conferência física do checklist, revisão de dados pendentes/OEMs e polimento de desempenho/experiência). Laboratórios futuros ficam apenas no planejamento interno, fora do app e do manifesto, por enquanto.
 2. Manter os itens condicionais marcados com `applicability` (válvula reguladora de arrefecimento, pick-up do distribuidor, regulador de pressão, A/C, alto-falantes traseiros/tweeters, vidros elétricos e travas elétricas) em conferência na unidade; só considerar serviço/peças após confirmar presença e versão.
 3. Ao final de cada bloco: `pnpm content:coverage --write`, rodar os gates, commitar com Conventional Commits e publicar.
 

@@ -1020,29 +1020,31 @@ function VehicleWorkspace({
           <span className="sr-only">— voltar à página inicial</span>
         </a>
         <div className="header__actions">
-          <button
-            type="button"
-            className="vehicle-switcher"
-            data-testid="vehicle-switcher"
-            aria-haspopup="dialog"
-            aria-expanded={vehicleSheetOpen}
-            aria-controls="vehicle-sheet"
-            onClick={() => {
-              setVehicleSheetOpen(true);
-              setHelpOpen(false);
-              setFiltersOpen(false);
-            }}
-          >
-            <Icon name="car" />
-            <span className="vehicle-switcher__text">
-              <small>Veículo</small>
-              <strong>
-                {catalog.vehicle.model} {catalog.vehicle.trim} · {catalog.vehicle.year}
-              </strong>
-            </span>
-            <Icon name="chevronDown" />
-            <span className="sr-only">— trocar veículo</span>
-          </button>
+          {ACTIVE_VEHICLE_OPTIONS.length > 1 ? (
+            <button
+              type="button"
+              className="vehicle-switcher"
+              data-testid="vehicle-switcher"
+              aria-haspopup="dialog"
+              aria-expanded={vehicleSheetOpen}
+              aria-controls="vehicle-sheet"
+              onClick={() => {
+                setVehicleSheetOpen(true);
+                setHelpOpen(false);
+                setFiltersOpen(false);
+              }}
+            >
+              <Icon name="car" />
+              <span className="vehicle-switcher__text">
+                <small>Veículo</small>
+                <strong>
+                  {catalog.vehicle.model} {catalog.vehicle.trim} · {catalog.vehicle.year}
+                </strong>
+              </span>
+              <Icon name="chevronDown" />
+              <span className="sr-only">— trocar veículo</span>
+            </button>
+          ) : null}
           <div className="header__stats">
             <span>
               <strong>{visibleParts.length}</strong> peças
@@ -1779,7 +1781,6 @@ function VehicleWorkspace({
         <VehicleSheet
           currentVehicleId={catalog.vehicle.id}
           activeVehicles={ACTIVE_VEHICLE_OPTIONS}
-          planned={vehicleCatalogManifest.planned}
           onSelectVehicle={switchVehicle}
           onClose={() => setVehicleSheetOpen(false)}
         />

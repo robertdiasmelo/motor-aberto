@@ -1,5 +1,11 @@
 import { describe, expect, it } from "vitest";
-import { nextQualityTier, shouldDegradeForFps, VIEWER_QUALITY_PROFILES } from "./viewerQuality";
+import {
+  createFpsSample,
+  nextQualityTier,
+  recordFpsFrame,
+  shouldDegradeForFps,
+  VIEWER_QUALITY_PROFILES,
+} from "./viewerQuality";
 
 describe("perfis de qualidade do viewer", () => {
   it("reduz custo de renderização de high para low", () => {
@@ -10,6 +16,9 @@ describe("perfis de qualidade do viewer", () => {
     expect(high.multisampling).toBe(4);
     expect(medium.multisampling).toBe(0);
     expect(low.multisampling).toBe(0);
+    expect(high.ambientOcclusion).toBe(true);
+    expect(medium.ambientOcclusion).toBe(true);
+    expect(low.ambientOcclusion).toBe(false);
     expect(high.directionalShadows).toBe(true);
     expect(low.directionalShadows).toBe(false);
     expect(high.shadowMapSize).toBeGreaterThan(medium.shadowMapSize);
@@ -27,5 +36,19 @@ describe("perfis de qualidade do viewer", () => {
     expect(shouldDegradeForFps(60)).toBe(false);
     expect(shouldDegradeForFps(Number.NaN)).toBe(false);
     expect(shouldDegradeForFps(0)).toBe(false);
+  });
+
+  it("mede FPS por janela ignorando pausas do frameloop demand", () => {
+    const sample = createFpsSample();
+    expect(recordFpsFrame(sample, 0.5)).toBeNull();
+    expect(recordFpsFrame(sample, 0)).toBeNull();
+
+    for (let index = 0; index < 44; index += 1) {
+      expect(recordFpsFrame(sample, 1 / 30)).toBeNull();
+    }
+    const fps = recordFpsFrame(sample, 1 / 30);
+    expect(fps).toBeCloseTo(30, 5);
+    expect(sample.frames).toBe(0);
+    expect(sample.elapsed).toBe(0);
   });
 });

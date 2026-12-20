@@ -143,17 +143,11 @@ test.describe("acessibilidade", () => {
     await expect(page.locator(".header")).not.toHaveAttribute("inert", "");
   });
 
-  test("seletor de veículo prende o foco e fecha com Esc devolvendo ao botão", async ({ page }) => {
+  test("com um único veículo ativo o seletor de coleção fica oculto", async ({ page }) => {
     await page.goto("/");
 
-    const switcher = page.getByTestId("vehicle-switcher");
-    await switcher.click();
-    const sheet = page.getByTestId("vehicle-sheet");
-    await expect(sheet).toBeVisible();
-    await expect(sheet.getByRole("button", { name: "Fechar seletor de veículos" })).toBeFocused();
-
-    await page.keyboard.press("Escape");
-    await expect(sheet).toBeHidden();
-    await expect(switcher).toBeFocused();
+    await expect(page.getByTestId("vehicle-switcher")).toHaveCount(0);
+    await expect(page.getByTestId("vehicle-sheet")).toHaveCount(0);
+    await expect(page.locator(".brand__title")).toHaveText("Motor Aberto");
   });
 });

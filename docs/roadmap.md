@@ -113,11 +113,13 @@
 
 ## Fase 6 — Escala
 
-- [x] Base multi-veículo: manifesto de coleção, schema de powertrain (combustão/carburado, híbrido, elétrico), rota `?veiculo=`, seletor de coleção, storage por veículo e perfis 3D.
-- [ ] Laboratório carburado (`planned-carbureted`).
-- [ ] Laboratório Honda Civic G10 (`planned-civic-g10`).
-- [ ] Laboratório híbrido (`planned-hybrid`).
-- [ ] Laboratório elétrico (`planned-electric`).
+> Planejamento interno em pausa: com o foco atual no Gol G2, nenhum laboratório futuro é exibido no app nem no manifesto (`planned: []`). Os itens abaixo ficam reservados para quando o G2 estiver 100%.
+
+- [x] Base multi-veículo: manifesto de coleção, schema de powertrain (combustão/carburado, híbrido, elétrico), rota `?veiculo=`, storage por veículo e perfis 3D.
+- [ ] Laboratório carburado (`planned-carbureted`) — interno, fora do app.
+- [ ] Laboratório Honda Civic G10 (`planned-civic-g10`) — interno, fora do app.
+- [ ] Laboratório híbrido (`planned-hybrid`) — interno, fora do app.
+- [ ] Laboratório elétrico (`planned-electric`) — interno, fora do app.
 - [ ] Contribuições da comunidade com revisão.
 - [ ] Modo professor/turma.
 - [ ] Pacotes premium e parcerias com escolas.

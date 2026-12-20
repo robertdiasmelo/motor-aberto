@@ -4,7 +4,7 @@
 
 ```text
 content/ (JSON versionado, um bundle por veículo)
-   │  vehicles/catalog.json (ativos + planejados)
+   │  vehicles/catalog.json (ativos; planejados internos opcionais)
    │  vehicles/<vehicleId>/{vehicle,sources,systems,parts,procedures}
    │
    ├─ Zod schemas (packages/schema) — multi-trem de força
@@ -16,7 +16,7 @@ content/ (JSON versionado, um bundle por veículo)
    │     └─ testes (Vitest)
    │
    └─ apps/web (React + Vite, PWA)
-         ├─ catálogo multi-veículo (?veiculo=<id>, seletor de coleção)
+         ├─ catálogo multi-veículo (?veiculo=<id>, seletor só com >1 ativo)
          ├─ onboarding guiado e ficha de peça
          ├─ viewer 3D por perfil de veículo (motor + carro, lazy)
          ├─ procedimentos guiados + lista de peças
@@ -24,9 +24,9 @@ content/ (JSON versionado, um bundle por veículo)
          └─ sobre, privacidade, créditos e gestão do progresso local
 ```
 
-O conteúdo é a fonte da verdade. O app descobre os veículos ativos pelo manifesto e pelas pastas de conteúdo, valida com Zod no carregamento e no build. O CI bloqueia merge se `content:lint` ou os testes de schema/conteúdo falharem. Veículos novos entram como bundle + manifesto + (quando houver 3D) perfil de cena — sem espalhar `if (veiculo === "gol")` pelo app.
+O conteúdo é a fonte da verdade. O app descobre os veículos ativos pelo manifesto e pelas pastas de conteúdo, valida com Zod no carregamento e no CI (`content:lint` + testes de schema/conteúdo). O CI bloqueia merge se `content:lint` ou os testes de schema/conteúdo falharem. Veículos novos entram como bundle + manifesto + (quando houver 3D) perfil de cena — sem espalhar `if (veiculo === "gol")` pelo app.
 
-Carregamento multi-veículo: apenas os `vehicle.json` (metadados leves) entram no shell para o seletor de coleção; fontes, sistemas, peças e procedimentos são carregados sob demanda em chunks separados por veículo (`loadVehicleCatalog` em `apps/web/src/content.ts`), com cache em memória e tela de carregamento/erro acessível no `App`. O shell ficou em ~132 KB gzip; os chunks de conteúdo do Gol somam ~19 KB gzip.
+Carregamento multi-veículo: apenas os `vehicle.json` (metadados leves) entram no shell para o seletor de coleção (exibido só quando há mais de um veículo ativo; hoje o Gol G2 é o único e o planejamento de futuros laboratórios fica fora do app/manifesto); fontes, sistemas, peças e procedimentos são carregados sob demanda em chunks separados por veículo (`loadVehicleCatalog` em `apps/web/src/content.ts`), com cache em memória e tela de carregamento/erro acessível no `App`. O shell ficou em ~146 KB gzip; o conteúdo do Gol sob demanda soma ~240 KB gzip em 57 chunks.
 
 Detalhes da coleção, schema de powertrain, rota, armazenamento por veículo e checklist de novo veículo: [vehicles.md](vehicles.md).
 
@@ -72,14 +72,14 @@ Unity/Unreal entram apenas se um dia precisarmos de física real de montagem ou 
 - Carregamento lazy em chunk separado (`LazyEngineViewer`), comprimido com Meshopt.
 - Assets por veículo em `apps/web/public/models/vehicles/<vehicleId>/`.
 - Contrato de peças: nós nomeados pelo `partId` no GLB + manifesto do perfil (`partModelsById`, `partViewsById`); acessórios visuais ficam agrupados nesses nós.
-- Acabamento: materiais PBR reprocessados por peça (`engineFinish.ts`), micro-relevo procedural sem UVs (`surfaceDetail.ts`), N8AO, ACES e sombras PCF no caminho GPU; modo `lowPower` para renderizador software ou telas < 600 px (sem sombras direcionais, N8AO baixo, câmera instantânea, `multisampling=0`).
+- Acabamento: materiais PBR reprocessados por peça (`engineFinish.ts`), micro-relevo procedural sem UVs (`surfaceDetail.ts`), N8AO, ACES e sombras PCF no caminho GPU; modo `lowPower` para renderizador software ou telas < 600 px (sem sombras direcionais, N8AO desligado no composer, câmera instantânea, `multisampling=0`).
 - Resiliência: overlay de carregamento com progresso (`useProgress`), error boundary com “Tentar novamente” (limpa o cache do GLTF e remonta o canvas) e boundary próprio para falha do chunk lazy.
-- Acessibilidade e performance: cena focável com câmera por teclado (setas giram, +/− aproximam com `CameraControls`), `AdaptiveDpr` no caminho GPU, foco visível na cena e perfis de qualidade (`viewerQuality.ts`: `high`/`medium`/`low`).
+- Acessibilidade e performance: cena focável com câmera por teclado (setas giram, +/− aproximam com `CameraControls`), `AdaptiveDpr` no caminho GPU, foco visível na cena e perfis de qualidade (`viewerQuality.ts`: `high`/`medium`/`low`); o probe de FPS expõe a última amostra em `window.__motorAberto.getState().fps` para medição em dispositivo real.
 - Vista explodida: vetor `explode` por peça + animação.
 - Labels: overlay HTML.
 - Foco de procedimento: peças fora do passo ficam esmaecidas; peças do passo recebem contorno vermelho.
 - Corte: planos de clipping e materiais fantasma (próximo).
-- Performance: `AdaptiveDpr` já ativo no caminho GPU; próximos passos são LOD, KTX2 para texturas, instancing, lazy loading por sistema e fallback 2.5D.
+- Performance: `AdaptiveDpr` ativo no caminho GPU, degradação automática `high → medium → low` por FPS e N8AO desligado no tier `low`; próximos passos são LOD geométrico, instancing, lazy loading por sistema e KTX2 quando houver texturas reais (hoje só o `gol-g2.glb` tem 5 texturas pequenas em JPEG/PNG).
 
 ## Procedimentos guiados
 
@@ -145,11 +145,13 @@ Valores medidos no build de referência e verificados por `pnpm check:budgets`:
 
 | Item                   | Limite do gate | Estado de referência |
 | ---------------------- | -------------- | -------------------- |
-| JS inicial do catálogo | 145 KB gzip    | ~144 KB gzip         |
-| Chunk lazy do viewer   | 465 KB gzip    | ~457 KB gzip         |
-| CSS total              | 17 KB gzip     | ~16,8 KB gzip        |
-| Total de GLBs          | 4 MB           | ~3,31 MB             |
-| Maior GLB individual   | 2 MB           | ~1,64 MB (`ap1600`)  |
-| GLBs versionados       | 8              | 5                    |
+| JS inicial do catálogo | 150 KB gzip    | ~145,7 KB gzip       |
+| Chunks de conteúdo     | 255 KB gzip    | ~240,4 KB gzip       |
+| Chunk lazy do viewer   | 465 KB gzip    | ~451,9 KB gzip       |
+| CSS total              | 17,5 KB gzip   | ~17,3 KB gzip        |
+| Índice OEM Nível 3     | 3,5 MB         | ~2,59 MB             |
+| Total de GLBs          | 5 MB           | ~4,59 MB             |
+| Maior GLB individual   | 2 MB           | ~1,77 MB (`ap1600`)  |
+| GLBs versionados       | 8              | 7                    |
 
-Carregamento por veículo já está dividido em chunks e o viewer reduz qualidade sozinho (`high → medium → low`) após janelas sustentadas abaixo de 24 fps durante interação; metas aspiracionais para os próximos ciclos: LOD/KTX2 quando houver texturas, 60 fps em Android intermediário e fallback 2.5D abaixo disso.
+Carregamento por veículo já está dividido em chunks e o viewer reduz qualidade sozinho (`high → medium → low`) após janelas sustentadas abaixo de 24 fps durante interação, desligando N8AO e sombras direcionais no tier `low`; a última amostra de FPS fica em `window.__motorAberto.getState().fps`. Metas aspiracionais para os próximos ciclos: LOD geométrico, KTX2 quando houver texturas reais, 60 fps em Android intermediário e fallback 2.5D abaixo disso.

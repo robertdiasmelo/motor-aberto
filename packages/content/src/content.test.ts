@@ -339,27 +339,12 @@ describe("coleção de veículos", () => {
     expect(ids).toEqual([...ids].sort((a, b) => a.localeCompare(b)));
   });
 
-  it("carrega o manifesto com o Gol ativo e os próximos laboratórios", async () => {
+  it("carrega o manifesto com o Gol ativo e sem laboratórios planejados expostos", async () => {
     const manifest = await loadVehicleCatalog();
-    const plannedIds = manifest.planned.map((entry) => entry.id);
 
     expect(manifest.defaultVehicleId).toBe("gol-1995-cli-16");
-    expect(manifest.featured).toContain("gol-1995-cli-16");
-    expect(plannedIds).toEqual([
-      "planned-carbureted",
-      "planned-civic-g10",
-      "planned-hybrid",
-      "planned-electric",
-    ]);
-    expect(manifest.planned.find((entry) => entry.id === "planned-electric")?.powertrain).toBe(
-      "electric",
-    );
-    expect(manifest.planned.find((entry) => entry.id === "planned-hybrid")?.powertrain).toBe(
-      "hybrid",
-    );
-    expect(manifest.planned.find((entry) => entry.id === "planned-carbureted")?.fuelSystem).toBe(
-      "carburetor",
-    );
+    expect(manifest.featured).toEqual(["gol-1995-cli-16"]);
+    expect(manifest.planned).toEqual([]);
   });
 
   it("carrega e valida todos os bundles ativos sem depender do id do Gol", async () => {

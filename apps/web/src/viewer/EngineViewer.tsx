@@ -41,7 +41,9 @@ import Viewer2DFallback from "./Viewer2DFallback.js";
 import { VEHICLE_FOCUS_VIEWS, type VehicleFocusView } from "./vehicleExplode.js";
 import type { VehicleViewerProfile } from "./vehicleProfiles.js";
 import {
+  createFpsSample,
   nextQualityTier,
+  recordFpsFrame,
   shouldDegradeForFps,
   VIEWER_QUALITY_PROFILES,
   type ViewerQualityProfile,
@@ -81,6 +83,7 @@ declare global {
         selectedSystemId: string | null;
         cameraPosition: number[] | null;
         qualityTier: ViewerQualityTier;
+        fps: number | null;
       };
     };
   }
@@ -340,12 +343,14 @@ function useViewerQuality(): ViewerQualityState {
 function QualityProbe({
   onForceTier,
   onDegrade,
+  onFps,
 }: {
   onForceTier: (tier: ViewerQualityTier) => void;
   onDegrade: () => void;
+  onFps: (fps: number) => void;
 }) {
   const { lowPower, tier } = useViewerQuality();
-  const probe = useRef({ frames: 0, elapsed: 0 });
+  const probe = useRef(createFpsSample());
 
   useEffect(() => {
     if (lowPower) {
@@ -354,22 +359,13 @@ function QualityProbe({
   }, [lowPower, onForceTier]);
 
   useFrame((_state, delta) => {
-    if (lowPower || tier === "low") {
+    const fps = recordFpsFrame(probe.current, delta);
+    if (fps === null) {
       return;
     }
-    // Descarta o primeiro frame depois de uma pausa no frameloop "demand".
-    if (!(delta > 0 && delta <= 0.25)) {
-      return;
-    }
-    probe.current.frames += 1;
-    probe.current.elapsed += delta;
-    if (probe.current.frames >= 45 && probe.current.elapsed >= 1.2) {
-      const fps = probe.current.frames / probe.current.elapsed;
-      probe.current.frames = 0;
-      probe.current.elapsed = 0;
-      if (shouldDegradeForFps(fps)) {
-        onDegrade();
-      }
+    onFps(fps);
+    if (!lowPower && tier !== "low" && shouldDegradeForFps(fps)) {
+      onDegrade();
     }
   });
 
@@ -390,16 +386,18 @@ function ViewerEffects({ sceneMode }: { sceneMode: ViewerScene }) {
 
   return (
     <EffectComposer multisampling={profile.multisampling} enableNormalPass={false}>
-      <N8AO
-        halfRes={profile.ambientOcclusionHalfRes}
-        quality={profile.ambientOcclusionQuality}
-        aoRadius={system ? 0.28 : 0.18}
-        distanceFalloff={system ? 0.85 : 1.05}
-        intensity={system ? 3.6 : 2.0}
-        denoiseSamples={profile.ambientOcclusionDenoiseSamples}
-        denoiseRadius={10}
-        color="#07080a"
-      />
+      {profile.ambientOcclusion ? (
+        <N8AO
+          halfRes={profile.ambientOcclusionHalfRes}
+          quality={profile.ambientOcclusionQuality}
+          aoRadius={system ? 0.28 : 0.18}
+          distanceFalloff={system ? 0.85 : 1.05}
+          intensity={system ? 3.6 : 2.0}
+          denoiseSamples={profile.ambientOcclusionDenoiseSamples}
+          denoiseRadius={10}
+          color="#07080a"
+        />
+      ) : null}
       <ToneMapping mode={ToneMappingMode.ACES_FILMIC} />
     </EffectComposer>
   );
@@ -929,6 +927,7 @@ export default function EngineViewer({
   const [scenePending, setScenePending] = useState(false);
   const [retryKey, setRetryKey] = useState(0);
   const [qualityTier, setQualityTier] = useState<ViewerQualityTier>("high");
+  const lastFpsRef = useRef<number | null>(null);
   const cameraControlsRef = useRef<CameraControls>(null);
   const { active: loadingActive, progress } = useProgress();
   const loading = scenePending || loadingActive;
@@ -964,6 +963,10 @@ export default function EngineViewer({
 
   const handleDegradeQuality = useCallback(() => {
     setQualityTier((current) => nextQualityTier(current) ?? current);
+  }, []);
+
+  const handleFpsSample = useCallback((fps: number) => {
+    lastFpsRef.current = fps;
   }, []);
 
   const handleViewerKeyDown = (event: ReactKeyboardEvent<HTMLElement>) => {
@@ -1013,6 +1016,7 @@ export default function EngineViewer({
         selectedSystemId,
         cameraPosition: cameraControlsRef.current?.camera.position.toArray() ?? null,
         qualityTier,
+        fps: lastFpsRef.current,
       }),
     };
 
@@ -1107,7 +1111,11 @@ export default function EngineViewer({
           }}
         >
           <ViewerQualityProvider requestedTier={qualityTier}>
-            <QualityProbe onForceTier={handleForceQualityTier} onDegrade={handleDegradeQuality} />
+            <QualityProbe
+              onForceTier={handleForceQualityTier}
+              onDegrade={handleDegradeQuality}
+              onFps={handleFpsSample}
+            />
             <ViewerLighting
               sceneMode={sceneMode}
               fogNear={cameraConfig.fogNear}

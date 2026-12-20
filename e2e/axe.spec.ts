@@ -42,18 +42,6 @@ test.describe("axe — acessibilidade automatizada", () => {
         },
       ],
       [
-        "seletor de veículo",
-        async () => {
-          await page.getByTestId("vehicle-switcher").click();
-        },
-      ],
-      [
-        "fechar seletor",
-        async () => {
-          await page.keyboard.press("Escape");
-        },
-      ],
-      [
         "trilha guiada",
         async () => {
           await page.getByRole("tab", { name: "Trilha" }).click();

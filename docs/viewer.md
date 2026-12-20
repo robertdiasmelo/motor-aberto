@@ -90,22 +90,22 @@ O viewer expõe `window.__motorAberto` para testes:
 ```ts
 window.__motorAberto?.selectPart("part.engine.crankcase");
 window.__motorAberto?.getState();
-// { selectedPartId, explode, showLabels, transparent, camera, scene, selectedSystemId }
+// { selectedPartId, explode, showLabels, transparent, camera, scene, selectedSystemId, qualityTier, fps }
 ```
 
-Ele é registrado no `useEffect` e removido no cleanup.
+Ele é registrado no `useEffect` e removido no cleanup. `fps` traz a última média de uma janela de amostragem (>= 45 frames e >= 1,2 s de interação) e serve para medir o desempenho em aparelho real sem telemetria externa.
 
 ## Trocar placeholder por modelo real
 
 1. Modele/escaneie a peça no Blender.
-2. Exporte GLB com Draco/Meshopt e texturas KTX2.
+2. Exporte GLB com Meshopt (e KTX2 quando houver texturas reais; hoje só há texturas pequenas em JPEG/PNG).
 3. Nomeie o nó raiz com o `partId` (ex.: `part.engine.crankcase`).
 4. Adicione `model.glb` + `nodeName` na view.
 5. No `PartGroup`, substitua as malhas procedurais pelo `<primitive object={gltf.scene} />` ou pelo nó correspondente.
 6. Mantenha `position`/`explode` como offsets relativos ao nó do GLB.
 7. Rode `pnpm test` e `pnpm test:e2e`.
 
-Enquanto o GLB real não chega, a geometria procedural não deve ser usada para medidas. Ela é esquemática.
+Os modelos atuais são ilustrativos e não dimensionais; não use o 3D para medidas.
 
 Tipos de malha disponíveis em `MeshSpec` (`partViews.ts`): `box`, `roundedBox`, `cylinder`, `torus`, `sphere`, `tube`, `extrude` (com furos), `lathe`, `gear` e `belt`. Cada malha pode sobrescrever `color`, `metalness`, `roughness`, `clearcoat`, `envMapIntensity`, `position`, `rotation` e `scale`; há ambiente de estúdio (`Environment` + `Lightformer`), três luzes direcionais coloridas e `ContactShadows` para dar volume e contraste ao metal sem custo de shadow map por malha.
 
@@ -115,8 +115,11 @@ Tipos de malha disponíveis em `MeshSpec` (`partViews.ts`): `box`, `roundedBox`,
 - As malhas procedurais de cada peça são fundidas por acabamento (cor/metalness/roughness/clearcoat/envMapIntensity) em `apps/web/src/viewer/meshGeometry.ts` e guardadas em cache, com uma `BufferGeometry` por acabamento e `frameloop="demand"` (só renderiza em mudança de câmera/seleção/explosão).
 - Sem shadow map por malha; a sombra de contato é calculada uma vez (`ContactShadows` com `frames={1}`).
 - A oclusão ambiental de tela (`N8AO`) roda dentro do `EffectComposer` e respeita `frameloop="demand"` (só recalcula em mudança de câmera, seleção, explosão ou transparência). O shader de superfície não usa texturas nem UVs: custo fixo em memória, só ruído 3D no fragment shader.
-- Build atual: catálogo/coleção ~493 KB (~144 KB gzip); viewer ~1,48 MB (~457 KB gzip) com `postprocessing`, `n8ao` e shaders de acabamento. O perfil 3D do Gol e os adaptadores de carroceria ficam no chunk lazy do viewer, fora da carga inicial.
-- Próximos passos: LOD, compressão Draco/Meshopt por sistema, texturas KTX2, `AdaptiveDpr`, desligar N8AO em aparelhos muito fracos e fallback 2.5D.
+- Build atual: shell ~146 KB gzip; conteúdo sob demanda ~240 KB gzip em 57 chunks; viewer ~452 KB gzip com `postprocessing`, `n8ao` e shaders de acabamento. O perfil 3D do Gol e os adaptadores de carroceria ficam no chunk lazy do viewer, fora da carga inicial.
+- Perfis de qualidade: `high` (N8AO + MSAA 4 + sombras 2048 + DPR até 1,75), `medium` (N8AO baixo + sombras 1024 + DPR até 1,25) e `low` (sem N8AO/sombras direcionais, DPR 1, câmera sem suavização); a degradação acontece sozinha por FPS e o tier `low` também é o fallback imediato para software renderer/tela estreita.
+- Medição em dispositivo real: `window.__motorAberto.getState().fps` expõe a última média de FPS amostrada durante a interação; não há envio automático de dados.
+- KTX2/Basis foi avaliado e adiado: apenas o `gol-g2.glb` tem texturas embutidas (5 imagens, ~354 KB, já em JPEG/PNG otimizadas e deduplicadas); adicionar o transcoder KTX2 pesaria o shell sem ganho relevante. Reavaliar quando entrar mídia/fotogrametria com texturas maiores.
+- Próximos passos: LOD geométrico por sistema, instancing de repetidos, compressão mais agressiva onde houver ganho e fallback 2.5D para aparelhos muito fracos.
 - Metas: 60 fps em Android intermediário; < 8 MB de GLB por sistema; < 2 MB de textura por sistema.
 
 ## Testes

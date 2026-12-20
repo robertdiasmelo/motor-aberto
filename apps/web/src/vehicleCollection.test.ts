@@ -7,7 +7,6 @@ import {
 } from "./content";
 import {
   buildVehicleSearch,
-  plannedVehicleMeta,
   resolveVehicleId,
   vehicle3DTitle,
   vehiclePowertrainLabel,
@@ -17,19 +16,15 @@ import {
 const catalog = await loadVehicleCatalog("gol-1995-cli-16");
 
 describe("coleção de veículos no app", () => {
-  it("carrega o Gol como padrão e mantém os próximos laboratórios no manifesto", async () => {
+  it("carrega o Gol como padrão e mantém o foco no G2 sem laboratórios planejados expostos", async () => {
     expect(catalog.vehicle.id).toBe("gol-1995-cli-16");
     expect(getVehiclePreview("gol-1995-cli-16")?.model).toBe("Gol");
     expect(getCachedVehicleCatalog("gol-1995-cli-16")?.parts).toHaveLength(174);
     expect(await loadVehicleCatalog("gol-1995-cli-16")).toBe(catalog);
     await expect(loadVehicleCatalog("nao-existe")).rejects.toThrow(/não está ativo/);
     expect(vehicleCatalogManifest.defaultVehicleId).toBe("gol-1995-cli-16");
-    expect(vehicleCatalogManifest.planned.map((item) => item.id)).toEqual([
-      "planned-carbureted",
-      "planned-civic-g10",
-      "planned-hybrid",
-      "planned-electric",
-    ]);
+    expect(vehicleCatalogManifest.featured).toEqual(["gol-1995-cli-16"]);
+    expect(vehicleCatalogManifest.planned).toEqual([]);
   });
 
   it("resolve o veículo pela URL e ignora ids desconhecidos", () => {
@@ -72,15 +67,5 @@ describe("coleção de veículos no app", () => {
     };
     expect(vehiclePowertrainLabel(hybrid)).toBe("Híbrido · AP-1600");
     expect(vehicle3DTitle(hybrid)).toBe("Sistema híbrido AP-1600 em 3D");
-  });
-
-  it("descreve os laboratórios planejados com era e tecnologia", () => {
-    const electric = vehicleCatalogManifest.planned.find((item) => item.id === "planned-electric");
-    const carbureted = vehicleCatalogManifest.planned.find(
-      (item) => item.id === "planned-carbureted",
-    );
-
-    expect(electric && plannedVehicleMeta(electric)).toContain("Elétrico");
-    expect(carbureted && plannedVehicleMeta(carbureted)).toContain("Carburador");
   });
 });

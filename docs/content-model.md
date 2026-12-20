@@ -25,7 +25,7 @@ O arquivo `content/vehicles/catalog.json` lista:
 
 - `defaultVehicleId`: veículo aberto quando não há parâmetro na URL;
 - `featured`: ids ativos (cada um precisa ter pasta de conteúdo);
-- `planned`: laboratórios futuros, com título, época, `powertrain`, combustível/sistema de alimentação, frase de destaque, focos de aprendizado e status (`planned` ou `in_progress`).
+- `planned`: campo opcional do schema para planejamento interno de laboratórios futuros (título, época, `powertrain`, combustível/sistema de alimentação, frase de destaque, focos de aprendizado e status `planned` ou `in_progress`). Fica **vazio e não é exibido no app** enquanto o foco for o Gol G2.
 
 Um id não pode ser ativo e planejado ao mesmo tempo. O app web carrega os bundles ativos pelo `id` da pasta e o manifesto valida a coerência em tempo de build.
 
@@ -39,7 +39,7 @@ O trem de força é declarado por `powertrain` (`combustion`, `hybrid` ou `elect
 - **Híbrido:** `engine` + `electricMotor` + `battery`.
 - **Elétrico:** `electricMotor` + `battery`, sem `engine`, com `fuel: "eletricidade"`.
 
-`electricMotor` descreve tipo, quantidade, potência (kW), torque (Nm) e tensão opcional. `battery` descreve química, capacidade (kWh), tensão nominal opcional e notas. A trilha planejada (carburado, Civic G10, híbrido e elétrico) está em [vehicles.md](vehicles.md).
+`electricMotor` descreve tipo, quantidade, potência (kW), torque (Nm) e tensão opcional. `battery` descreve química, capacidade (kWh), tensão nominal opcional e notas. O planejamento interno de futuros laboratórios está em [vehicles.md](vehicles.md) e não aparece no app por enquanto.
 
 ### Sistema
 

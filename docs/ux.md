@@ -31,7 +31,7 @@ O Motor Aberto é pensado para quem nunca usou um catálogo técnico e pode aces
 - **Logo clicável:** a marca no cabeçalho é um link para a página inicial do veículo atual; clicar nela volta ao catálogo, limpa busca/filtros e rola para o topo, sem perder o veículo selecionado.
 - **Pular para o conteúdo:** primeiro elemento focável da página; leva o foco direto para `<main id="conteudo-principal">`.
 - **Abas com teclado:** as áreas (Catálogo, Vista 3D, Procedimentos e Quiz) respondem a `←`, `→`, `Home` e `End`, com roving tabindex e `aria-selected`.
-- **Diálogos modais** (Ajuda e seletor de veículo): `role="dialog"`, `aria-modal`, `aria-labelledby`, `aria-controls` no gatilho, foco inicial no primeiro controle, foco preso durante `Tab`/`Shift+Tab`, fechamento com `Esc`/fundo e devolução do foco ao botão que abriu.
+- **Diálogos modais** (Ajuda e, quando houver mais de um veículo ativo, seletor de coleção): `role="dialog"`, `aria-modal`, `aria-labelledby`, `aria-controls` no gatilho, foco inicial no primeiro controle, foco preso durante `Tab`/`Shift+Tab`, fechamento com `Esc`/fundo e devolução do foco ao botão que abriu. Com o foco único no Gol G2, o seletor não aparece.
 - **Links externos nas fontes:** cada fonte com URL vira link com ícone, `target="_blank"`, `rel="noopener noreferrer"` e aviso “abre em nova aba” para leitores de tela; licença aparece como texto secundário.
 - **Busca com limpeza:** botão “Limpar busca” com rótulo acessível devolve o foco ao campo.
 - **Estrutura semântica:** `header`, `nav` de trilha, `main`, `aside`, `footer`, `section` com títulos; breadcrumb com `aria-current="page"`; rodapé com link “Voltar ao início”.
@@ -39,9 +39,9 @@ O Motor Aberto é pensado para quem nunca usou um catálogo técnico e pode aces
 - `prefers-reduced-motion` desativa animações/transições.
 - A seleção e os testes automatizados continuam usando atributos estáveis (`data-testid`, `aria-label`), sem depender de pixel.
 
-## Próxima evolução planejada — detalhe sem sobrecarga
+## Detalhe progressivo implementado — sem sobrecarga
 
-O mapa de cobertura e a arquitetura de apresentação estão em [coverage-gol-g2.md](coverage-gol-g2.md) (seção 6), ainda **não implementados**: ficha em três camadas internas (Entender / No carro / Oficina), modos de densidade Essencial (padrão) e Oficina persistidos localmente, micro-peças em kits ligados à peça-mãe, busca agrupada por tipo (peças, kits/micro-peças, medidas, procedimentos, diagnósticos) e mapa de domínio por sistema (explorado/entendido/praticado). As abas globais e os padrões mobile-first/acessibilidade atuais são preservados.
+O mapa de cobertura e a arquitetura de apresentação estão em [coverage-gol-g2.md](coverage-gol-g2.md) (seção 6) e já estão implementados: ficha em três camadas internas (Entender / No carro / Oficina), modos de densidade Essencial (padrão) e Oficina persistidos localmente, micro-peças em kits ligados à peça-mãe, busca agrupada por tipo (peças, kits/micro-peças, medidas, procedimentos, diagnósticos) e mapa de domínio por sistema (explorado/entendido/praticado) com “Continuar de onde parei”. As abas globais e os padrões mobile-first/acessibilidade são preservados.
 
 ## Testes
 

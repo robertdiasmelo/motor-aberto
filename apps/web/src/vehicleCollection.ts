@@ -1,4 +1,4 @@
-import type { FuelSystem, PlannedVehicle, PowertrainType, Vehicle } from "@motor-aberto/schema";
+import type { Vehicle } from "@motor-aberto/schema";
 
 export const VEHICLE_QUERY_PARAM = "veiculo";
 
@@ -64,26 +64,4 @@ export function vehicleDetailedTitle(vehicle: Vehicle): string {
     return vehicle.engine ? `Sistema híbrido ${vehicle.engine.family}` : "Sistema híbrido";
   }
   return `Motor ${vehicle.engine?.family ?? "a combustão"}`;
-}
-
-export const POWERTRAIN_LABELS: Record<PowertrainType, string> = {
-  combustion: "Combustão",
-  hybrid: "Híbrido",
-  electric: "Elétrico",
-};
-
-export const FUEL_SYSTEM_LABELS: Record<FuelSystem, string> = {
-  carburetor: "Carburador",
-  single_point_injection: "Injeção monoponto",
-  multi_point_injection: "Injeção multiponto",
-  direct_injection: "Injeção direta",
-  other: "Outro sistema",
-};
-
-export function plannedVehicleMeta(planned: PlannedVehicle): string {
-  const parts = [planned.era, POWERTRAIN_LABELS[planned.powertrain]];
-  if (planned.fuelSystem) {
-    parts.push(FUEL_SYSTEM_LABELS[planned.fuelSystem]);
-  }
-  return parts.join(" · ");
 }

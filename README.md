@@ -6,7 +6,7 @@ Motor Aberto é um laboratório aberto de mecânica automotiva. A ideia é permi
 
 O primeiro veículo é o **Volkswagen Gol CLi 1.6 1995 (G2/AB9, “Gol Bola”)**, motor **AP-1600 código UNC**, injeção eletrônica monoponto (CFI/TBI), 81 cv. É o carro do pai do autor, usado como objeto de estudo — sem desmontar o carro de uso diário.
 
-**Status:** o primeiro vertical slice (motor AP-1600 + carro completo do Gol) está funcional e o app agora é um **PWA offline de verdade** (service worker versionado, fontes auto-hospedadas, aviso de atualização e cache dos modelos visitados). A base multi-veículo está preparada — manifesto `content/vehicles/catalog.json`, schema de powertrain (combustão/carburado, híbrido, elétrico), rota `?veiculo=<id>`, seletor de coleção, storage isolado por veículo e perfis 3D. O **Gol G2 continua como foco principal** até o esquema dele ficar 100%; só depois entram os laboratórios planejados (carburado, Civic G10, híbrido e elétrico). Ver [docs/vehicles.md](docs/vehicles.md).
+**Status:** o primeiro vertical slice (motor AP-1600 + carro completo do Gol) está funcional e o app agora é um **PWA offline de verdade** (service worker versionado, fontes auto-hospedadas, aviso de atualização e cache dos modelos visitados). A base multi-veículo está preparada — manifesto `content/vehicles/catalog.json`, schema de powertrain (combustão/carburado, híbrido, elétrico), rota `?veiculo=<id>`, storage isolado por veículo e perfis 3D. O **Gol G2 é o foco único no momento**: o planejamento de novos laboratórios fica interno e fora do app até o G2 ficar 100%. Ver [docs/vehicles.md](docs/vehicles.md).
 
 A auditoria geral do projeto (pontos fortes, lacunas e acompanhamento das correções) está em [docs/audit.md](docs/audit.md).
 
@@ -51,7 +51,7 @@ Aprender mecânica é caro e arriscado: ferramentas, espaço, medo de quebrar a 
 - **Mapa de domínio por sistema**: a barra lateral mostra os estados **explorado / entendido / praticado** de cada sistema e o botão **“Continuar de onde parei”**, que abre a próxima peça ou leva ao próximo procedimento/diagnóstico pendente; o estado “entendido” é registrado ao abrir a camada Entender da ficha.
 - **Acessibilidade**: skip link, logo como link para início, abas com setas, foco preso/devolvido em diálogos, fundo `inert` em modais, alvos de toque ≥ 44 px, contraste corrigido, links externos identificados e `prefers-reduced-motion`; `@axe-core/playwright` no E2E com zero violações sérias/críticas.
 - **Schema Zod** para veículo, sistema, montagem, peça e procedimento, com trem de força multi-tipo (combustão/carburado, híbrido e elétrico) e tipos de peça para bateria, motor elétrico, inversor e controlador; URLs de fontes restritas a `http(s)`; mídias aceitam `http(s)` ou caminhos locais seguros validados (`/part-illustrations/...svg`).
-- **Base multi-veículo preparada e sob demanda**: manifesto `content/vehicles/catalog.json` (Gol ativo + laboratórios planejados: carburado, Civic G10, híbrido e elétrico), carregamento lazy dos bundles de conteúdo por veículo em chunks próprios (metadados leves ficam no shell), rota `?veiculo=<id>` com fallback seguro, seletor de coleção no cabeçalho, progresso/quiz isolados por veículo (com migração do Gol) e perfis 3D por veículo. Novos veículos ativos sem modelo 3D mostram “Modelo 3D em preparação” sem quebrar catálogo, procedimentos ou quiz. Detalhes em [docs/vehicles.md](docs/vehicles.md).
+- **Base multi-veículo preparada e sob demanda**: manifesto `content/vehicles/catalog.json` (só o Gol G2 ativo; laboratórios futuros ficam no planejamento interno, fora da UI e do manifesto por enquanto), carregamento lazy dos bundles de conteúdo por veículo em chunks próprios (metadados leves ficam no shell), rota `?veiculo=<id>` com fallback seguro, seletor de coleção no cabeçalho exibido apenas quando há mais de um veículo ativo, progresso/quiz isolados por veículo (com migração do Gol) e perfis 3D por veículo. Novos veículos ativos sem modelo 3D mostram “Modelo 3D em preparação” sem quebrar catálogo, procedimentos ou quiz. Detalhes em [docs/vehicles.md](docs/vehicles.md).
 - **Content lint** que valida referências, IDs, ciclo da árvore, fontes, privacidade, manifesto da coleção e todos os veículos ativos.
 - **Testes e gates**: Vitest com cobertura v8 mínima, Playwright contra o build de produção (incluindo PWA offline real, resiliência de rede, onboarding, backup local, axe, mobile e regressão visual do catálogo/cena 3D/carro completo) + smoke em Firefox e WebKit, `pnpm check:budgets` para artefatos/tamanhos de bundles e GLBs, CI com Actions fixadas por SHA, `pnpm audit`, `dependency-review`, Dependabot agrupado e cache do Playwright.
 - **Entrega**: workflow de deploy no **Cloudflare Pages** (produção em `main` e preview por PR), `_headers` com CSP restritiva, HSTS, `nosniff`, `Permissions-Policy` e cache imutável para assets/fontes, além de `robots.txt`, `sitemap.xml`, Open Graph/Twitter e imagem social própria. Ver [docs/deploy.md](docs/deploy.md).
@@ -109,7 +109,7 @@ motor-aberto/
 │  └─ vite.config.ts                 # build + plugin do service worker
 ├─ content/
 │  └─ vehicles/
-│     ├─ catalog.json                # coleção: padrão, ativos e planejados
+│     ├─ catalog.json                # coleção: padrão e ativos (planejados internos opcionais)
 │     └─ gol-1995-cli-16/
 │        ├─ vehicle.json             # ficha pública (sem placa/VIN/RENAVAM)
 │        ├─ sources.json             # fontes citadas
@@ -147,7 +147,7 @@ motor-aberto/
 - [docs/references.md](docs/references.md) — catálogos, manuais e links úteis, com cobertura, preço, status e cuidados legais.
 - [docs/technical-data.md](docs/technical-data.md) — dados técnicos consolidados: identificação, capacidades, fluidos, torques, sincronismo e o que ainda depende de conferência física.
 - [docs/viewer.md](docs/viewer.md) — arquitetura do viewer 3D, motor/carro, perfis por veículo, eixos, peças mapeadas, debug e como trocar geometria.
-- [docs/vehicles.md](docs/vehicles.md) — coleção multi-veículo: trilha carburado → injeção → híbrido → elétrico, schema de powertrain, manifesto, rota, storage e checklist para adicionar um veículo.
+- [docs/vehicles.md](docs/vehicles.md) — base multi-veículo: schema de powertrain, manifesto, rota, storage e checklist para adicionar um veículo (planejamento de futuros laboratórios fica interno e oculto do app).
 - [docs/adr/0003-lego-occurrences-vehicle-scene.md](docs/adr/0003-lego-occurrences-vehicle-scene.md) — contrato de ocorrências, relações e cena única do veículo.
 - [docs/ux.md](docs/ux.md) — decisões de usabilidade mobile-first, onboarding, ajuda, linguagem e acessibilidade.
 - [brand/README.md](brand/README.md) e [brand/design-system.md](brand/design-system.md) — identidade visual, logotipo, favicon, tokens e regras de marca aplicados.
@@ -190,4 +190,4 @@ O app não tem cadastro, login, backend, cookies de rastreamento ou analytics de
 
 ## Próximo passo
 
-O foco continua no **Gol G2**: os Níveis 1, 2 e 3 do mapa de cobertura foram concluídos (174 peças no conteúdo, 59 procedimentos, 34 diagnósticos) e o próximo passo é a conferência física do checklist em [docs/verification-checklist.md](docs/verification-checklist.md), a validação de OEMs/versões na unidade e os laboratórios planejados. Em paralelo, o próximo ciclo de engenharia ataca o que ficou aberto na auditoria: LOD/KTX2 e medição de FPS em dispositivo real e i18n. Veja [docs/audit.md](docs/audit.md), [docs/vehicles.md](docs/vehicles.md), [docs/viewer.md](docs/viewer.md), [docs/procedures.md](docs/procedures.md), [docs/quiz.md](docs/quiz.md) e [docs/roadmap.md](docs/roadmap.md).
+O foco é o **Gol G2**: os Níveis 1, 2 e 3 do mapa de cobertura foram concluídos (174 peças no conteúdo, 59 procedimentos, 34 diagnósticos) e o próximo passo é a conferência física do checklist em [docs/verification-checklist.md](docs/verification-checklist.md), a validação de OEMs/versões na unidade e o polimento de desempenho/experiência do G2. Em paralelo, o próximo ciclo de engenharia ataca o que ficou aberto na auditoria: FPS em dispositivo real, LOD/KTX2 quando houver texturas e i18n. Veja [docs/audit.md](docs/audit.md), [docs/vehicles.md](docs/vehicles.md), [docs/viewer.md](docs/viewer.md), [docs/procedures.md](docs/procedures.md), [docs/quiz.md](docs/quiz.md) e [docs/roadmap.md](docs/roadmap.md).
