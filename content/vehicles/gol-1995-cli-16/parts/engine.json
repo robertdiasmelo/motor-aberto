@@ -1742,7 +1742,7 @@
     "function": "São as casquilhas de metal antifricção que apoiam o virabrequim nos mancais do bloco e nas bielas, formando uma película de óleo que reduz atrito e desgaste.",
     "location": "Internamente no bloco (mancais do virabrequim) e entre bielas e virabrequim (bronzinas de biela).",
     "material": "Liga metálica antifricção (aço com camadas de alumínio/cobre/estanho conforme fabricante)",
-    "oemNumbers": [],
+    "oemNumbers": ["ZBA 198 451 A", "SPA 198 451 A"],
     "serviceNotes": [
       "Serviço de retífica/montagem interna: requer medir folgas com plastigauge/paquímetro e conferir medidas do virabrequim.",
       "Folga ou riscos nas bronzinas reduzem pressão de óleo e podem causar batida/emperramento; confirmar valores no manual do motor AP.",
@@ -1757,11 +1757,12 @@
     "sources": [
       "manual-ap1800-vw-ford",
       "manual-reparacion-gol-g2",
-      "manual-haynes-golf-jetta-mk2"
+      "manual-haynes-golf-jetta-mk2",
+      "catalogo-pecas-gol-saveiro-2008"
     ],
     "review": {
       "status": "reviewed",
-      "notes": "Conteúdo Nível 2/oficina conferido contra fontes em 19/12/2026; medidas/OEM e conferência física pendentes."
+      "notes": "Conteúdo Nível 2/oficina conferido contra catálogo 2008 e fontes em 21/12/2026; medidas e conferência física pendentes."
     },
     "confidence": "low",
     "tags": ["motor", "bronzina", "virabrequim", "biela", "retífica", "nivel-2", "oficina"],
@@ -1792,6 +1793,15 @@
         "confidence": "medium",
         "status": "reviewed",
         "note": "Divergência de parafuso de biela registrada em technical-data.md."
+      },
+      {
+        "id": "fact.engine.bearings.oem",
+        "label": "Jogo de mancal do virabrequim (STD)",
+        "value": "ZBA 198 451 A · SPA 198 451 A",
+        "note": "Catálogo 2008 (105-10 p. 137–138): jogo de mancal STD para 505/529, 01.09.94–30.09.96; medidas sobrem e bronzinas de biela seguem para conferência na unidade.",
+        "sources": ["catalogo-pecas-gol-saveiro-2008"],
+        "confidence": "medium",
+        "status": "reviewed"
       }
     ],
     "media": [

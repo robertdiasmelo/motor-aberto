@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "vehicleId": "gol-1995-cli-16",
-  "dataAsOf": "2026-12-19",
+  "dataAsOf": "2026-12-21",
   "levels": {
     "1": "Núcleo de serviço — peças que o dono vê, toca, inspeciona ou troca, além de kits de fixação/vedação essenciais.",
     "2": "Funcionamento interno — subconjuntos que explicam o sistema e apoiam procedimentos/diagnósticos, sem virar card solto para iniciante.",

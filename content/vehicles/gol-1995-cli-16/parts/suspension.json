@@ -9,6 +9,7 @@
     "function": "Controla a oscilação da mola e mantém o pneu dianteiro em contato com o solo.",
     "location": "Torres dianteiras, acima das rodas dianteiras.",
     "material": "Aço e gás pressurizado",
+    "oemNumbers": ["377 412 503 B", "377 412 503 E"],
     "serviceNotes": [
       "Suspensão dianteira independente tipo McPherson (ficha pública do Gol CLi 1.6 1995).",
       "Após troca de amortecedor ou mola, conferir alinhamento e cambagem.",
@@ -27,7 +28,7 @@
     ],
     "review": {
       "status": "reviewed",
-      "notes": "Conferido contra fontes em 18/12/2026; conferência física pendente."
+      "notes": "Conferido contra catálogo 2008 e fontes em 21/12/2026; conferência física pendente."
     },
     "confidence": "medium",
     "tags": ["suspensão", "amortecedor", "dianteira"],
@@ -142,6 +143,7 @@
     "function": "Sustenta o peso da dianteira e trabalha junto com o amortecedor McPherson.",
     "location": "Ao redor do amortecedor dianteiro, entre o prato da mola e a torre.",
     "material": "Aço mola",
+    "oemNumbers": ["377 411 105 A"],
     "serviceNotes": [
       "Suspensão dianteira McPherson com mola helicoidal (ficha do Gol CLi 1.6 1995).",
       "Troque molas em pares no mesmo eixo e confira a altura do carro após a montagem.",
@@ -153,7 +155,7 @@
     "sources": ["ficha-carrosnaweb", "manual-reparacion-gol-g2", "catalogo-pecas-gol-saveiro-2008"],
     "review": {
       "status": "reviewed",
-      "notes": "Conferido contra fontes em 18/12/2026; conferência física pendente."
+      "notes": "Conferido contra catálogo 2008 e fontes em 21/12/2026; conferência física pendente."
     },
     "confidence": "medium",
     "tags": ["suspensão", "mola", "dianteira"],
@@ -170,6 +172,17 @@
         "alt": "Ilustração esquemática de Mola helicoidal dianteira",
         "credit": "Ilustração própria Motor Aberto",
         "license": "CC BY-SA 4.0"
+      }
+    ],
+    "technicalFacts": [
+      {
+        "id": "fact.suspension.front-spring.oem",
+        "label": "Mola helicoidal dianteira",
+        "value": "377 411 105 A",
+        "note": "Catálogo 2008 (411-20 p. 825): 505, 01.09.94–30.09.96; conferir medida/taxa na unidade.",
+        "sources": ["catalogo-pecas-gol-saveiro-2008"],
+        "confidence": "medium",
+        "status": "reviewed"
       }
     ]
   },
@@ -263,6 +276,7 @@
     "function": "Controla a oscilação da suspensão traseira junto com o eixo de torção e as molas.",
     "location": "Traseira, entre a carroceria e o eixo de torção.",
     "material": "Aço e gás pressurizado",
+    "oemNumbers": ["377 513 029 B"],
     "serviceNotes": [
       "A suspensão traseira do Gol G2 usa eixo de torção com amortecedores e molas.",
       "Troque amortecedores em pares no mesmo eixo e verifique vazamentos e buchas.",
@@ -274,7 +288,7 @@
     "sources": ["ficha-carrosnaweb", "manual-reparacion-gol-g2", "catalogo-pecas-gol-saveiro-2008"],
     "review": {
       "status": "reviewed",
-      "notes": "Conferido contra fontes em 18/12/2026; conferência física pendente."
+      "notes": "Conferido contra catálogo 2008 e fontes em 21/12/2026; conferência física pendente."
     },
     "confidence": "medium",
     "tags": ["suspensão", "amortecedor", "traseira"],
@@ -291,6 +305,17 @@
         "alt": "Ilustração esquemática de Amortecedor traseiro",
         "credit": "Ilustração própria Motor Aberto",
         "license": "CC BY-SA 4.0"
+      }
+    ],
+    "technicalFacts": [
+      {
+        "id": "fact.suspension.rear-shock.oem",
+        "label": "Amortecedor traseiro",
+        "value": "377 513 029 B (Cofap)",
+        "note": "Catálogo 2008 (511-10 p. 896): 505, 01.09.94–30.09.96; conferir par/lado e fixação na unidade.",
+        "sources": ["catalogo-pecas-gol-saveiro-2008"],
+        "confidence": "medium",
+        "status": "reviewed"
       }
     ]
   },
@@ -730,9 +755,9 @@
     },
     "location": "Sob o carro, na frente (e na traseira quando equipada), ligada à bandeja/eixo por bieletas.",
     "material": "Aço mola com buchas de borracha e bieletas metálicas",
-    "oemNumbers": [],
+    "oemNumbers": ["307 411 309 6"],
     "serviceNotes": [
-      "Confirmar na unidade a presença, o diâmetro e o formato das barras estabilizadoras/bieletas da versão 505 base.",
+      "O catálogo 2008 (411-20) lista barra estabilizadora dianteira para a 505/529; confirmar presença/diâmetro e bieletas/barra traseira na unidade.",
       "Buchas ressecadas ou bieletas com folga causam estalos/batidas; trocar junto com as buchas do conjunto.",
       "Ao reinstalar, apertar com o carro na altura de trabalho e conferir alinhamento."
     ],
@@ -749,7 +774,7 @@
     ],
     "review": {
       "status": "reviewed",
-      "notes": "Conferido contra manuais em 19/12/2026; presença/diâmetro na 505 base a confirmar na unidade."
+      "notes": "Conferido contra catálogo 2008 e manuais em 21/12/2026; presença/diâmetro na 505 base a confirmar na unidade."
     },
     "confidence": "low",
     "tags": ["suspensão", "barra estabilizadora", "bieleta", "segurança"],
@@ -769,6 +794,15 @@
         "sources": ["manual-reparacion-gol-g2"],
         "confidence": "low",
         "status": "to-confirm"
+      },
+      {
+        "id": "fact.suspension.stabilizer-bars.oem",
+        "label": "Barra estabilizadora dianteira e fixação",
+        "value": "Barra 307 411 309 6 · mancal de borracha 305 411 327 1 · estribo de retenção 307 411 335 2",
+        "note": "Catálogo 2008 (411-20 p. 827–829): 505/529, 01.09.94–30.09.96; confirmar presença/diâmetro e condição das buchas na unidade.",
+        "sources": ["catalogo-pecas-gol-saveiro-2008"],
+        "confidence": "medium",
+        "status": "reviewed"
       }
     ],
     "media": [

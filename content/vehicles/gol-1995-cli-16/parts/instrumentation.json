@@ -8,6 +8,7 @@
     "aliases": ["painel", "mostradores", "instrument cluster"],
     "function": "Mostra velocidade, rotação, temperatura, combustível e luzes de aviso ao motorista.",
     "location": "À frente do motorista, embutido no painel.",
+    "oemNumbers": ["377 919 053", "377 919 053 D", "377 919 033 CB"],
     "serviceNotes": [
       "Se vários mostradores/luzes falharem, confira fusíveis e conectores/terra do painel.",
       "Luz de pressão de óleo, bateria e temperatura devem funcionar; não ignore avisos.",
@@ -19,11 +20,12 @@
     "sources": [
       "manual-proprietario-gol-1995",
       "manual-reparacion-gol-g2",
-      "manual-haynes-golf-jetta-mk2"
+      "manual-haynes-golf-jetta-mk2",
+      "catalogo-pecas-gol-saveiro-2008"
     ],
     "review": {
       "status": "reviewed",
-      "notes": "Conferido contra fontes em 18/12/2026; conferência física pendente."
+      "notes": "Conferido contra catálogo 2008 e fontes em 21/12/2026; conferência física pendente."
     },
     "confidence": "medium",
     "tags": ["painel", "instrumentos", "cabine"],
@@ -59,6 +61,15 @@
         "confidence": "medium",
         "status": "reviewed",
         "note": "Prática de oficina para painel/circuito flexível; não puxar pelos fios."
+      },
+      {
+        "id": "fact.instrumentation.cluster.oem",
+        "label": "Conjunto/caixa do painel de instrumentos",
+        "value": "Caixa 377 919 053 (até 01.10.95) · 377 919 053 D (a partir de 02.10.95) · instrumento combinado 377 919 033 CB",
+        "note": "Catálogo 2008 (919-00 p. 1848/1858): aplicação 505/504/521/522; conferir versão/data e conjunto instalado na unidade.",
+        "sources": ["catalogo-pecas-gol-saveiro-2008"],
+        "confidence": "medium",
+        "status": "reviewed"
       }
     ],
     "kits": [
@@ -226,6 +237,7 @@
     "aliases": ["cabo do velocímetro", "speedometer cable"],
     "function": "Transmite mecanicamente a rotação da caixa de câmbio ao velocímetro.",
     "location": "Da caixa de câmbio até o painel de instrumentos.",
+    "oemNumbers": ["377 957 801"],
     "serviceNotes": [
       "Ruído ou oscilação do ponteiro podem indicar cabo seco/rompido ou engrenagem gasta.",
       "Lubrifique/aprove apenas conforme especificação do manual; não dobre o cabo.",
@@ -237,11 +249,12 @@
     "sources": [
       "manual-reparacion-gol-g2",
       "manual-haynes-golf-jetta-mk2",
-      "manual-proprietario-gol-1995"
+      "manual-proprietario-gol-1995",
+      "catalogo-pecas-gol-saveiro-2008"
     ],
     "review": {
       "status": "reviewed",
-      "notes": "Conferido contra fontes em 18/12/2026; conferência física pendente."
+      "notes": "Conferido contra catálogo 2008 e fontes em 21/12/2026; conferência física pendente."
     },
     "confidence": "low",
     "tags": ["painel", "velocímetro", "câmbio"],
@@ -269,6 +282,15 @@
         "confidence": "low",
         "status": "to-confirm",
         "note": "A engrenagem e o retentor ficam na saída do câmbio/diferencial; não duplicar a ficha/kit."
+      },
+      {
+        "id": "fact.instrumentation.speedometer-cable.oem",
+        "label": "Cabo do velocímetro",
+        "value": "377 957 801 — cabos do velocímetro",
+        "note": "Catálogo 2008 (957-00 p. 1957): 505, 01.09.94–30.09.96; conferir comprimento/encaixe no painel e câmbio.",
+        "sources": ["catalogo-pecas-gol-saveiro-2008"],
+        "confidence": "medium",
+        "status": "reviewed"
       }
     ]
   },
@@ -326,9 +348,9 @@
     "function": "Mede o nível de combustível no tanque por meio de uma boia e resistência variável, enviando o sinal ao marcador no painel.",
     "location": "Dentro do tanque de combustível, fixada pela tampa/flange com vedação e conector elétrico.",
     "material": "Flange/tampa metálica ou plástica, haste e boia, resistor/contatos e vedação",
-    "oemNumbers": [],
+    "oemNumbers": ["377 998 051", "377 998 051 A"],
     "serviceNotes": [
-      "O catálogo 2008 grupos 919-00/201-00 orientam instrumentos e tanque/boia; OEM e resistência a confirmar na unidade.",
+      "O catálogo 2008 (201-00) lista o sensor de reserva 377 998 051/A para a 505; resistência e ligação ainda a confirmar na unidade.",
       "Marcador preso em cheio/vazio, oscilando ou errado pode ser boia, conector, massa do painel ou fiação — teste resistência/continuidade conforme o manual.",
       "Ao remover a boia do tanque, trabalhe em local ventilado e sem faísca/combustível quente."
     ],
@@ -347,7 +369,7 @@
     ],
     "review": {
       "status": "reviewed",
-      "notes": "Conferido contra catálogo 2008 e manuais em 19/12/2026; resistência/OEM a confirmar na unidade."
+      "notes": "Conferido contra catálogo 2008 e manuais em 21/12/2026; resistência e ligação elétrica a confirmar na unidade."
     },
     "confidence": "low",
     "tags": ["painel", "combustível", "boia", "sensor", "tanque"],
@@ -382,6 +404,15 @@
         "sources": ["manual-proprietario-gol-1995", "manual-reparacion-gol-g2"],
         "confidence": "low",
         "status": "to-confirm"
+      },
+      {
+        "id": "fact.instrumentation.fuel-sender.oem",
+        "label": "Sensor indicador de reserva",
+        "value": "377 998 051 A (até 17.06.96) · 377 998 051 (a partir de 18.06.96)",
+        "note": "Catálogo 2008 (201-00 p. 631): 505/529; conferir data e conector na unidade. Resistência elétrica segue não consolidada.",
+        "sources": ["catalogo-pecas-gol-saveiro-2008"],
+        "confidence": "medium",
+        "status": "reviewed"
       }
     ],
     "media": [

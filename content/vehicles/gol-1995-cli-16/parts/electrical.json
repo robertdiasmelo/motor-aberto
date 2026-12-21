@@ -368,14 +368,16 @@
     "tools": ["chave de fenda", "multímetro"],
     "warnings": ["Nunca use arame ou lâmina no lugar do fusível."],
     "difficulty": 2,
+    "oemNumbers": ["4A0 937 503", "377 937 555"],
     "sources": [
       "manual-reparacion-gol-g2",
       "manual-proprietario-gol-g2",
-      "manual-haynes-golf-jetta-mk2"
+      "manual-haynes-golf-jetta-mk2",
+      "catalogo-pecas-gol-saveiro-2008"
     ],
     "review": {
       "status": "reviewed",
-      "notes": "Conferido contra fontes em 18/12/2026; conferência física pendente."
+      "notes": "Conferido contra catálogo 2008 e fontes em 21/12/2026; conferência física pendente."
     },
     "confidence": "medium",
     "tags": ["elétrica", "fusíveis", "proteção"],
@@ -407,6 +409,15 @@
         "confidence": "low",
         "status": "to-confirm",
         "note": "Nunca substituir fusível por amperagem maior; usar sempre o diagrama da unidade."
+      },
+      {
+        "id": "fact.electrical.fuse-box.oem",
+        "label": "Porta-relé e cobertura da caixa",
+        "value": "Porta-relé 4A0 937 503 · cobertura 377 937 555",
+        "note": "Catálogo 2008 (937-30 p. 1891–1892): 505/529, 01.09.94–30.09.96; a caixa completa não tem referência única no índice — conferir conjunto/versão na unidade.",
+        "sources": ["catalogo-pecas-gol-saveiro-2008"],
+        "confidence": "medium",
+        "status": "reviewed"
       }
     ],
     "kits": [
@@ -456,8 +467,10 @@
             "quantity": 1,
             "specification": "Conferir presença e trava",
             "position": "Caixa de fusíveis",
-            "status": "to-confirm",
-            "note": "Protege contra sujeira e mantém o mapa de fusíveis visível."
+            "oemNumbers": ["377 937 555"],
+            "sources": ["catalogo-pecas-gol-saveiro-2008"],
+            "status": "reviewed",
+            "note": "Catálogo 2008 (937-30 p. 1892): cobertura para 505/529, 01.09.94–30.09.96; protege contra sujeira e mantém o mapa de fusíveis visível."
           }
         ]
       }
@@ -472,6 +485,7 @@
     "aliases": ["cabo de bateria", "cabo terra", "wiring harness"],
     "function": "Ligam bateria, motor de partida, alternador e carroceria ao terra comum.",
     "location": "Da bateria ao motor de partida/bloco e à carroceria.",
+    "oemNumbers": ["377 971 225 A", "307 971 228 1"],
     "serviceNotes": [
       "Oxidação nos terminais causa partida lenta, luzes fracas e falhas elétricas.",
       "Inspecione isolamento, terminais e pontos de massa; troque cabos ressecados.",
@@ -480,10 +494,14 @@
     "tools": ["chave 10 mm", "multímetro"],
     "warnings": ["Desconecte o polo negativo antes de mexer nos cabos."],
     "difficulty": 2,
-    "sources": ["manual-reparacion-gol-g2", "manual-haynes-golf-jetta-mk2"],
+    "sources": [
+      "manual-reparacion-gol-g2",
+      "manual-haynes-golf-jetta-mk2",
+      "catalogo-pecas-gol-saveiro-2008"
+    ],
     "review": {
       "status": "reviewed",
-      "notes": "Conferido contra fontes em 18/12/2026; conferência física pendente."
+      "notes": "Conferido contra catálogo 2008 e fontes em 21/12/2026; conferência física pendente."
     },
     "confidence": "low",
     "tags": ["elétrica", "cabos", "terra"],
@@ -520,6 +538,15 @@
         "confidence": "low",
         "status": "to-confirm",
         "note": "Massa corroída causa partida fraca e falhas elétricas intermitentes."
+      },
+      {
+        "id": "fact.electrical.ground-cables.oem",
+        "label": "Cabos de alimentação",
+        "value": "Cabo positivo da bateria 377 971 225 A · cabo do motor de partida 307 971 228 1",
+        "note": "Catálogo 2008 (971-00 p. 2037–2038): 505/529, 01.09.94–30.09.96; os pontos de massa e bitolas de reparo seguem a conferir na unidade.",
+        "sources": ["catalogo-pecas-gol-saveiro-2008"],
+        "confidence": "medium",
+        "status": "reviewed"
       }
     ],
     "kits": [

@@ -462,6 +462,16 @@
     "aliases": ["tubulação de combustível", "mangueiras de combustível", "fuel lines"],
     "function": "Levam o combustível do tanque/bomba até o filtro e o corpo de borboleta, com retorno e respiro de vapores.",
     "location": "Sob o assoalho, pelo túnel central, até o compartimento do motor.",
+    "oemNumbers": [
+      "377 201 217 B",
+      "377 201 177 AL",
+      "377 133 575 A",
+      "035 133 784",
+      "325 133 809 3",
+      "377 201 231",
+      "377 201 232",
+      "377 201 511"
+    ],
     "serviceNotes": [
       "Inspecione ressecamento, amassados e vazamentos nas conexões; não dobre mangueiras rígidas.",
       "Trabalhe com o sistema despressurizado e longe de fontes de ignição."
@@ -476,7 +486,7 @@
     ],
     "review": {
       "status": "reviewed",
-      "notes": "Conferido contra fontes em 18/12/2026; conferência física pendente."
+      "notes": "Conferido contra catálogo 2008 e fontes em 21/12/2026; conferência física pendente."
     },
     "confidence": "medium",
     "tags": ["alimentação", "combustível", "linhas"],
@@ -493,6 +503,17 @@
         "alt": "Ilustração esquemática de Linhas de combustível",
         "credit": "Ilustração própria Motor Aberto",
         "license": "CC BY-SA 4.0"
+      }
+    ],
+    "technicalFacts": [
+      {
+        "id": "fact.fuel-exhaust.fuel-lines.oem",
+        "label": "Tubos, mangueiras e abraçadeiras de combustível",
+        "value": "Tubo 377 201 217 B (até 29.02.96; retorno 377 201 217 K após 02.05.96) · tubo de conexão 377 201 177 AL · mangueiras 377 133 575 A / 035 133 784 / 325 133 809 3 / 377 201 231 / 377 201 232 · abraçadeira 377 201 511",
+        "note": "Catálogo 2008 (201-00/201-30/201-40/133-10): aplicação 505/529 com mudanças por data; conferir versão instalada na unidade.",
+        "sources": ["catalogo-pecas-gol-saveiro-2008"],
+        "confidence": "medium",
+        "status": "reviewed"
       }
     ]
   },

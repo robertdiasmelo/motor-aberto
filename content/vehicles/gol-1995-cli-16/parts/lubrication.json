@@ -708,7 +708,7 @@
     "function": "Limita a pressão do óleo dentro do sistema: quando a pressão sobe demais, a mola cede e o pistão desvia parte do óleo de volta, protegendo vedações e componentes.",
     "location": "Internamente na bomba de óleo, no corpo/coletor da bomba.",
     "material": "Pistão/êmbolo de aço coalescido com mola de compressão e alojamento",
-    "oemNumbers": [],
+    "oemNumbers": ["077 103 175 B"],
     "serviceNotes": [
       "Peça interna da bomba: se a pressão de óleo estiver baixa/alta, medir pressão com manômetro antes de abrir a bomba.",
       "Mola fraca, pistão preso ou sujeira podem causar pressão irregular; conferir folgas no manual do motor AP.",
@@ -723,11 +723,12 @@
     "sources": [
       "manual-ap1800-vw-ford",
       "manual-reparacion-gol-g2",
-      "manual-haynes-golf-jetta-mk2"
+      "manual-haynes-golf-jetta-mk2",
+      "catalogo-pecas-gol-saveiro-2008"
     ],
     "review": {
       "status": "reviewed",
-      "notes": "Conteúdo Nível 2/oficina conferido contra fontes em 19/12/2026; medidas/OEM e conferência física pendentes."
+      "notes": "Conteúdo Nível 2/oficina conferido contra catálogo 2008 e fontes em 21/12/2026; medidas e conferência física pendentes."
     },
     "confidence": "low",
     "tags": ["lubrificação", "bomba de óleo", "válvula de alívio", "pressão", "nivel-2", "oficina"],
@@ -752,6 +753,15 @@
         "sources": ["manual-haynes-golf-jetta-mk2"],
         "confidence": "low",
         "status": "to-confirm"
+      },
+      {
+        "id": "fact.lubrication.oil-relief-valve.oem",
+        "label": "Válvula de alívio da bomba de óleo",
+        "value": "077 103 175 B",
+        "note": "Catálogo 2008 (115-10 p. 252): 505/529, 01.09.94–30.09.96; conferir mola/pistão e medida na unidade.",
+        "sources": ["catalogo-pecas-gol-saveiro-2008"],
+        "confidence": "medium",
+        "status": "reviewed"
       }
     ],
     "media": [

@@ -842,7 +842,7 @@ function renderPlanDoc(inventory: Inventory, stats: readonly SystemStats[]): str
     "",
     "## 5. Próxima sessão — retomar",
     "",
-    "1. Nível 1 (Lotes 0–7), Nível 2 (oficina + condicionais) e Nível 3 (consulta por OEM/descrição sob demanda no modo Oficina) concluídos: o foco agora é o Gol G2 (conferência física do checklist, revisão de dados pendentes/OEMs e polimento de desempenho/experiência). Laboratórios futuros ficam apenas no planejamento interno, fora do app e do manifesto, por enquanto.",
+    "1. Nível 1 (Lotes 0–7), Nível 2 (oficina + condicionais) e Nível 3 (consulta por OEM/descrição sob demanda no modo Oficina) concluídos; o primeiro bloco de revisão de OEMs do catálogo 2008 promoveu 24 fichas e elevou a cobertura para 96/174 peças com OEM (motor, transmissão e lubrificação completos no dado disponível). O foco agora é o Gol G2: conferência física do checklist, OEMs restantes sem citação 505 no catálogo 2008 (iluminação, cabine, limpadores, rodas etc.), revisão de dados/versões e polimento de desempenho/experiência. Laboratórios futuros ficam apenas no planejamento interno, fora do app e do manifesto, por enquanto.",
     "2. Manter os itens condicionais marcados com `applicability` (válvula reguladora de arrefecimento, pick-up do distribuidor, regulador de pressão, A/C, alto-falantes traseiros/tweeters, vidros elétricos e travas elétricas) em conferência na unidade; só considerar serviço/peças após confirmar presença e versão.",
     "3. Ao final de cada bloco: `pnpm content:coverage --write`, rodar os gates, commitar com Conventional Commits e publicar.",
     "",

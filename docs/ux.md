@@ -12,6 +12,10 @@ O Motor Aberto é pensado para quem nunca usou um catálogo técnico e pode aces
 - **3D utilizável no toque:** o rótulo das peças tem tamanho constante (não cresce ao aproximar), o controle **Separar peças** tem polegar grande e os toggles **Rótulos**, **Ver internos**, ângulos de câmera e **Redefinir** quebram em linhas organizadas.
 - **Sem rolagem horizontal:** o layout foi verificado em 390 px de largura em catálogo, 3D, procedimentos e quiz; tabelas de peças largas rolam apenas dentro do próprio contêiner.
 
+## Backlog de usabilidade
+
+- **Nitidez/resolução no celular vs. desktop (reportado em 21/12/2026):** no aparelho móvel a renderização não tem a mesma resolução percebida no navegador do computador. Investigar `devicePixelRatio`, o tier de qualidade do viewer (`viewerQuality`/`low`), `AdaptiveDpr`/probe de FPS e o tamanho efetivo do canvas no viewport móvel; comparar capturas em viewport/DPR reais, medir FPS e ajustar o compromisso nitidez × desempenho sem regredir o modo desktop.
+
 ## Onboarding e ajuda
 
 - O catálogo traz um bloco **Comece por aqui** com três passos e atalhos **Explorar em 3D** e **Ver procedimentos** enquanto não há busca nem filtro ativo.

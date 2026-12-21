@@ -9,6 +9,7 @@
     "function": "Superfície giratória onde as pastilhas atritam para reduzir a velocidade do carro.",
     "location": "Nas rodas dianteiras, dentro da pinça de freio.",
     "material": "Ferro fundido",
+    "oemNumbers": ["ZBA 615 301"],
     "serviceNotes": [
       "Freios dianteiros a disco sólido (ficha pública do Gol CLi 1.6 1995).",
       "Fluido de freio DOT 4, capacidade 0,34 L (manual de reparação Gol G2 p. 13–14).",
@@ -23,11 +24,12 @@
       "ficha-carrosnaweb",
       "ficha-fichacompleta",
       "manual-reparacion-gol-g2",
-      "manual-haynes-golf-jetta-mk2"
+      "manual-haynes-golf-jetta-mk2",
+      "catalogo-pecas-gol-saveiro-2008"
     ],
     "review": {
       "status": "reviewed",
-      "notes": "Conferido contra fontes em 18/12/2026; conferência física pendente."
+      "notes": "Conferido contra catálogo 2008 e fontes em 21/12/2026; conferência física pendente."
     },
     "confidence": "medium",
     "tags": ["freios", "disco", "dianteira"],
@@ -54,6 +56,15 @@
         "sources": ["manual-reparacion-gol-g2", "manual-haynes-golf-jetta-mk2"],
         "confidence": "low",
         "status": "to-confirm"
+      },
+      {
+        "id": "fact.brakes.front-disc.oem",
+        "label": "Disco de freio dianteiro",
+        "value": "ZBA 615 301",
+        "note": "Catálogo 2008 (615-10 p. 967): disco dianteiro para GOL 2 PORTAS 505, 01.09.94–30.09.96. Conferir diâmetro/espessura e versão na unidade.",
+        "sources": ["catalogo-pecas-gol-saveiro-2008"],
+        "confidence": "medium",
+        "status": "reviewed"
       }
     ]
   },
@@ -67,6 +78,7 @@
     "function": "Elemento de atrito que pressiona o disco dianteiro para frear o veículo.",
     "location": "Na pinça de freio sobre o disco dianteiro.",
     "material": "Compósito de fricção",
+    "oemNumbers": ["377 698 151", "377 698 151 A", "377 698 151 K"],
     "serviceNotes": [
       "Freios dianteiros a disco sólido no Gol CLi 1.6 1995.",
       "Troque as pastilhas em pares no mesmo eixo e verifique riscos ou empenamento do disco.",
@@ -75,10 +87,15 @@
     "tools": ["chave de roda", "alicate de pistão", "torquímetro", "limpa-freio"],
     "warnings": ["Evite inalar poeira de pastilha; use máscara e limpe com pano úmido."],
     "difficulty": 2,
-    "sources": ["ficha-carrosnaweb", "manual-reparacion-gol-g2", "manual-haynes-golf-jetta-mk2"],
+    "sources": [
+      "ficha-carrosnaweb",
+      "manual-reparacion-gol-g2",
+      "manual-haynes-golf-jetta-mk2",
+      "catalogo-pecas-gol-saveiro-2008"
+    ],
     "review": {
       "status": "reviewed",
-      "notes": "Conferido contra fontes em 18/12/2026; conferência física pendente."
+      "notes": "Conferido contra catálogo 2008 e fontes em 21/12/2026; conferência física pendente."
     },
     "confidence": "medium",
     "tags": ["freios", "pastilha", "dianteira"],
@@ -105,6 +122,15 @@
         "sources": ["manual-reparacion-gol-g2", "manual-haynes-golf-jetta-mk2"],
         "confidence": "low",
         "status": "to-confirm"
+      },
+      {
+        "id": "fact.brakes.front-pad.oem",
+        "label": "Jogo de pastilhas dianteiro",
+        "value": "377 698 151 / 377 698 151 A (até 02.07.95) · 377 698 151 K (a partir de 03.07.95)",
+        "note": "Catálogo 2008 (615-10 p. 968–970): versões por data para 503/505; conferir a instalada na unidade.",
+        "sources": ["catalogo-pecas-gol-saveiro-2008"],
+        "confidence": "medium",
+        "status": "reviewed"
       }
     ]
   },
@@ -166,6 +192,7 @@
     "function": "Elemento de atrito interno que pressiona a parede do tambor traseiro para frear.",
     "location": "Dentro do tambor de freio traseiro.",
     "material": "Compósito de fricção",
+    "oemNumbers": ["5X0 698 075 B"],
     "serviceNotes": [
       "Freios traseiros a tambor no Gol CLi 1.6 1995.",
       "Troque as lonas em pares no mesmo eixo e confira o funcionamento do sistema de ajuste automático.",
@@ -174,10 +201,15 @@
     "tools": ["macaco e cavalete", "chave de roda", "alicate de bico", "limpa-freio"],
     "warnings": ["Evite inalar poeira de lona; use máscara e pano úmido."],
     "difficulty": 3,
-    "sources": ["ficha-carrosnaweb", "manual-reparacion-gol-g2", "manual-haynes-golf-jetta-mk2"],
+    "sources": [
+      "ficha-carrosnaweb",
+      "manual-reparacion-gol-g2",
+      "manual-haynes-golf-jetta-mk2",
+      "catalogo-pecas-gol-saveiro-2008"
+    ],
     "review": {
       "status": "reviewed",
-      "notes": "Conferido contra fontes em 18/12/2026; conferência física pendente."
+      "notes": "Conferido contra catálogo 2008 e fontes em 21/12/2026; conferência física pendente."
     },
     "confidence": "medium",
     "tags": ["freios", "lona", "traseira"],
@@ -204,6 +236,15 @@
         "sources": ["manual-reparacion-gol-g2", "manual-haynes-golf-jetta-mk2"],
         "confidence": "low",
         "status": "to-confirm"
+      },
+      {
+        "id": "fact.brakes.rear-shoe.oem",
+        "label": "Lonas e sapatas traseiras",
+        "value": "Jogo de lonas 5X0 698 075 B · sapatas com lonas LE/LD 305 609 525 A / 305 609 528 A",
+        "note": "Catálogo 2008 (609-20 p. 918–921): 505, 01.09.94–30.09.96; conferir versão/lado na unidade.",
+        "sources": ["catalogo-pecas-gol-saveiro-2008"],
+        "confidence": "medium",
+        "status": "reviewed"
       }
     ],
     "kits": [
@@ -327,6 +368,7 @@
     "aliases": ["servo freio", "hidrovácuo", "brake booster"],
     "function": "Aproveita o vácuo do motor para multiplicar a força aplicada ao pedal de freio.",
     "location": "Entre o pedal e o cilindro mestre, no painel corta-fogo.",
+    "oemNumbers": ["377 612 103 C", "377 612 105 A"],
     "serviceNotes": [
       "Mangueira de vácuo trincada deixa o pedal duro e altera a marcha lenta.",
       "Pedal duro ou motor acelerando ao pisar no freio indicam verificar a mangueira/vedação do servo.",
@@ -335,10 +377,14 @@
     "tools": ["alicate", "chave de soquete", "multímetro"],
     "warnings": ["Não desmonte o servo: é uma peça selada a vácuo."],
     "difficulty": 2,
-    "sources": ["manual-reparacion-gol-g2", "manual-haynes-golf-jetta-mk2"],
+    "sources": [
+      "manual-reparacion-gol-g2",
+      "manual-haynes-golf-jetta-mk2",
+      "catalogo-pecas-gol-saveiro-2008"
+    ],
     "review": {
       "status": "reviewed",
-      "notes": "Conferido contra fontes em 18/12/2026; conferência física pendente."
+      "notes": "Conferido contra catálogo 2008 e fontes em 21/12/2026; conferência física pendente."
     },
     "confidence": "medium",
     "tags": ["freios", "servo", "vácuo"],
@@ -356,6 +402,17 @@
         "credit": "Ilustração própria Motor Aberto",
         "license": "CC BY-SA 4.0"
       }
+    ],
+    "technicalFacts": [
+      {
+        "id": "fact.brakes.brake-booster.oem",
+        "label": "Servo de freio",
+        "value": "377 612 103 C (Varga) · 377 612 105 A",
+        "note": "Catálogo 2008 (611-20 p. 943–944): duas variantes listadas para 505 (até 30.06.96 / 31.08.95); conferir fabricante/versão na unidade.",
+        "sources": ["catalogo-pecas-gol-saveiro-2008"],
+        "confidence": "medium",
+        "status": "reviewed"
+      }
     ]
   },
   {
@@ -367,6 +424,7 @@
     "aliases": ["tubulação de freio", "mangueiras de freio", "brake lines"],
     "function": "Transportam a pressão hidráulica do cilindro mestre até os cilindros de roda e pinças.",
     "location": "Sob o assoalho e junto às rodas, em tubos metálicos e trechos flexíveis.",
+    "oemNumbers": ["377 611 723 C", "377 611 724 C", "377 611 742 C"],
     "serviceNotes": [
       "Inspecione vazamento, ferrugem em tubos metálicos e trincas nas mangueiras flexíveis.",
       "Ao trocar fluidos ou linhas, faça a sangria completa do circuito.",
@@ -382,7 +440,7 @@
     ],
     "review": {
       "status": "reviewed",
-      "notes": "Conferido contra fontes em 18/12/2026; conferência física pendente."
+      "notes": "Conferido contra catálogo 2008 e fontes em 21/12/2026; conferência física pendente."
     },
     "confidence": "medium",
     "tags": ["freios", "hidráulico", "linhas"],
@@ -416,6 +474,15 @@
         "label": "Troca de mangueiras flexíveis",
         "value": "Substituir por idade/trinca/abaulamento; conferir também pinças e cilindros",
         "sources": ["manual-reparacion-gol-g2", "manual-haynes-golf-jetta-mk2"],
+        "confidence": "medium",
+        "status": "reviewed"
+      },
+      {
+        "id": "fact.brakes.brake-lines.oem",
+        "label": "Tubos rígidos de freio",
+        "value": "377 611 723 C (dianteiro LE) · 377 611 724 C (dianteiro LD) · 377 611 742 C (traseiro LD)",
+        "note": "Catálogo 2008 (611-30 p. 947–950): 505, 01.09.94–30.09.96 (traseiro LD a partir de 09.01.95); conferir lado/versão na unidade.",
+        "sources": ["catalogo-pecas-gol-saveiro-2008"],
         "confidence": "medium",
         "status": "reviewed"
       }
@@ -467,18 +534,23 @@
     "aliases": ["cilindro de roda", "wheel cylinder"],
     "function": "Empurra as lonas contra o tambor traseiro quando o pedal é acionado.",
     "location": "Dentro do tambor de freio traseiro.",
+    "oemNumbers": ["305 611 051 4"],
     "serviceNotes": [
       "Vazamento interno deixa as lonas contaminadas e o tambor escorregadio.",
       "Troque em pares no mesmo eixo e faça a sangria do circuito.",
-      "Diâmetro e kit de reparo não consolidados nas fontes: conferir no manual da unidade."
+      "Catálogo 2008 (611-10) lista cilindro Ø14,29 mm 305 611 051 4 para a 505; conferir lado/versão e o jogo de reparo na unidade."
     ],
     "tools": ["alicate", "chave de linha", "bacia"],
     "warnings": ["Não reutilize lonas contaminadas por fluido de freio."],
     "difficulty": 2,
-    "sources": ["manual-reparacion-gol-g2", "manual-haynes-golf-jetta-mk2"],
+    "sources": [
+      "manual-reparacion-gol-g2",
+      "manual-haynes-golf-jetta-mk2",
+      "catalogo-pecas-gol-saveiro-2008"
+    ],
     "review": {
       "status": "reviewed",
-      "notes": "Conferido contra fontes em 18/12/2026; conferência física pendente."
+      "notes": "Conferido contra catálogo 2008 e fontes em 21/12/2026; conferência física pendente."
     },
     "confidence": "medium",
     "tags": ["freios", "traseira", "hidráulico"],
@@ -972,7 +1044,15 @@
     "function": "Explica como as lonas traseiras se apoiam no tambor e como o mecanismo de alavanca/catraca mantém a folga ajustada durante o uso.",
     "location": "Dentro dos tambores de freio traseiros, entre o cilindro de roda, as sapatas/lonas e o prisioneiro de regulagem.",
     "material": "Sapatas com lonas de atrito, molas, alavanca/catraca de regulagem e cilindro de roda",
-    "oemNumbers": [],
+    "oemNumbers": [
+      "305 609 613 2",
+      "305 609 614 2",
+      "305 609 707 A",
+      "305 609 711 A",
+      "305 609 717 B",
+      "171 609 819 B",
+      "171 609 820 B"
+    ],
     "serviceNotes": [
       "O mecanismo de regulagem automática ajusta a folga conforme as lonas desgastam; peças gastas/travadas causam curso excessivo ou freio arrastando.",
       "Montagem incorreta de molas/alavanca trava a roda ou deixa o freio fraco; conferir posição em desenho/manual antes de montar.",
@@ -984,10 +1064,14 @@
       "Não teste o carro em via pública com tambor desmontado; monte/ajuste e confira pedal antes."
     ],
     "difficulty": 4,
-    "sources": ["manual-reparacion-gol-g2", "manual-haynes-golf-jetta-mk2"],
+    "sources": [
+      "manual-reparacion-gol-g2",
+      "manual-haynes-golf-jetta-mk2",
+      "catalogo-pecas-gol-saveiro-2008"
+    ],
     "review": {
       "status": "reviewed",
-      "notes": "Conteúdo Nível 2/oficina conferido contra fontes em 19/12/2026; medidas/OEM e conferência física pendentes."
+      "notes": "Conteúdo Nível 2/oficina conferido contra catálogo 2008 e fontes em 21/12/2026; medidas e conferência física pendentes."
     },
     "confidence": "low",
     "tags": ["freios", "tambor", "lonas", "regulagem automática", "oficina", "nivel-2", "oficina"],
@@ -1012,6 +1096,15 @@
         "sources": ["manual-reparacion-gol-g2", "manual-haynes-golf-jetta-mk2"],
         "confidence": "low",
         "status": "to-confirm"
+      },
+      {
+        "id": "fact.brakes.rear-shoe-adjust.oem",
+        "label": "Componentes internos do freio traseiro",
+        "value": "Alavancas 305 609 613 2 / 305 609 614 2 · molas 305 609 707 A / 305 609 711 A / 305 609 717 B · hastes 171 609 819 B / 171 609 820 B",
+        "note": "Catálogo 2008 (609-20 p. 922–927): 505, 01.09.94–30.09.96; conferir posição lado a lado na desmontagem.",
+        "sources": ["catalogo-pecas-gol-saveiro-2008"],
+        "confidence": "medium",
+        "status": "reviewed"
       }
     ],
     "media": [

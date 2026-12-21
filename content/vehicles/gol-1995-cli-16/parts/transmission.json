@@ -140,6 +140,7 @@
     "function": "Seleciona as relações de marcha e transmite o torque do motor às rodas dianteiras por meio dos diferenciais e semi-eixos.",
     "location": "Lado esquerdo do motor, acoplada à embreagem; tração dianteira.",
     "material": "Carcaça de alumínio com engrenagens e rolamentos de aço",
+    "oemNumbers": ["013 300 041 39", "013 301 051 1"],
     "serviceNotes": [
       "Câmbio manual de 5 marchas com tração dianteira (ficha pública do Gol CLi 1.6 1995).",
       "Lubrificante: 2,0 L de óleo SAE 80 ou 80W-90 API GL-5 (manual de reparação Gol G2 p. 13–14); referências de oficina citam GL-4/GL-5 80W-90.",
@@ -151,10 +152,15 @@
       "Nunca gire o motor com a caixa desmontada e o câmbio em marcha."
     ],
     "difficulty": 5,
-    "sources": ["ficha-carrosnaweb", "manual-reparacion-gol-g2", "manual-haynes-golf-jetta-mk2"],
+    "sources": [
+      "ficha-carrosnaweb",
+      "manual-reparacion-gol-g2",
+      "manual-haynes-golf-jetta-mk2",
+      "catalogo-pecas-gol-saveiro-2008"
+    ],
     "review": {
       "status": "reviewed",
-      "notes": "Conferido contra fichas e manuais em 18/12/2026; conferência física pendente."
+      "notes": "Conferido contra catálogo 2008 e fontes em 21/12/2026; conferência física pendente."
     },
     "confidence": "medium",
     "tags": ["transmissão", "câmbio", "lubrificante"],
@@ -200,6 +206,15 @@
         "sources": ["manual-reparacion-gol-g2"],
         "confidence": "low",
         "status": "to-confirm"
+      },
+      {
+        "id": "fact.transmission.gearbox.oem",
+        "label": "Caixa de câmbio e carcaça",
+        "value": "Caixa completa 013 300 041 39 (9:35) · carcaça 013 301 051 1",
+        "note": "Catálogo 2008 (300-10 p. 717/721): 505, 01.09.94–30.09.96; a caixa completa está marcada como peça cancelada sem estoque — conferir substituições/versão na unidade.",
+        "sources": ["catalogo-pecas-gol-saveiro-2008"],
+        "confidence": "medium",
+        "status": "reviewed"
       }
     ],
     "kits": [
@@ -352,18 +367,24 @@
     "aliases": ["diferencial dianteiro", "final drive"],
     "function": "Divide o torque entre as rodas dianteiras e permite que girem em velocidades diferentes em curvas.",
     "location": "Dentro da caixa de câmbio, integrado ao eixo de saída dianteiro.",
+    "oemNumbers": ["013 409 143 9", "ZBA 498 081 B", "014 409 121 M"],
     "serviceNotes": [
       "O Gol CLi 1.6 1995 tem tração dianteira e câmbio manual de 5 marchas (ficha pública).",
       "Ruídos ou vazamento nos retentores dos semi-eixos indicam revisão do diferencial.",
-      "Relação de diferencial e folgas não consolidadas nas fontes: conferir no manual da unidade."
+      "Catálogo 2008 (409-20) lista pinhão/coroa 35:9; conferir relação/versão e folgas no manual da unidade."
     ],
     "tools": ["macaco e cavalete", "bacia de óleo"],
     "warnings": ["Trabalho interno de câmbio exige oficina especializada."],
     "difficulty": 2,
-    "sources": ["ficha-carrosnaweb", "manual-reparacion-gol-g2", "volda-catalogo"],
+    "sources": [
+      "ficha-carrosnaweb",
+      "manual-reparacion-gol-g2",
+      "volda-catalogo",
+      "catalogo-pecas-gol-saveiro-2008"
+    ],
     "review": {
       "status": "reviewed",
-      "notes": "Conferido contra fontes em 18/12/2026; conferência física pendente."
+      "notes": "Conferido contra catálogo 2008 e fontes em 21/12/2026; conferência física pendente."
     },
     "confidence": "medium",
     "tags": ["transmissão", "diferencial", "tração dianteira"],
@@ -391,6 +412,15 @@
         "confidence": "low",
         "status": "to-confirm",
         "note": "Catálogo 2008 (409-20/409-30) lista as peças em famílias/versões distintas; confirmar na unidade."
+      },
+      {
+        "id": "fact.transmission.differential.oem",
+        "label": "Conjunto e reparo do diferencial",
+        "value": "Pinhão e coroa 35:9 013 409 143 9 · jogo satélites/planetárias ZBA 498 081 B · cárter 014 409 121 M",
+        "note": "Catálogo 2008 (409-20 p. 810–818): 505, 01.09.94–30.09.96; conferir relação/versão e folgas na unidade.",
+        "sources": ["catalogo-pecas-gol-saveiro-2008"],
+        "confidence": "medium",
+        "status": "reviewed"
       }
     ]
   },
@@ -403,6 +433,7 @@
     "aliases": ["semi-eixo", "homocinética", "coifa", "CV joint"],
     "function": "Transmitem o torque do diferencial às rodas dianteiras permitindo o movimento da suspensão.",
     "location": "Entre o câmbio/diferencial e os cubos das rodas dianteiras.",
+    "oemNumbers": ["377 407 271 B", "377 407 271 AD", "ZBC 407 331"],
     "serviceNotes": [
       "Volda lista homocinéticas, pivôs, semi-eixos e coifas para o Gol G2.",
       "Inspecione coifas rasgadas e vazamento de graxa; troque a coifa antes de perder a junta.",
@@ -413,10 +444,15 @@
       "Não rode com coifa rasgada: a perda de graxa danifica a homocinética rapidamente."
     ],
     "difficulty": 2,
-    "sources": ["ficha-carrosnaweb", "volda-catalogo", "manual-reparacion-gol-g2"],
+    "sources": [
+      "ficha-carrosnaweb",
+      "volda-catalogo",
+      "manual-reparacion-gol-g2",
+      "catalogo-pecas-gol-saveiro-2008"
+    ],
     "review": {
       "status": "reviewed",
-      "notes": "Conferido contra fontes em 18/12/2026; conferência física pendente."
+      "notes": "Conferido contra catálogo 2008 e fontes em 21/12/2026; conferência física pendente."
     },
     "confidence": "medium",
     "tags": ["transmissão", "semi-eixo", "homocinética"],
@@ -452,6 +488,15 @@
         "sources": ["manual-reparacion-gol-g2", "manual-haynes-golf-jetta-mk2"],
         "confidence": "low",
         "status": "to-confirm"
+      },
+      {
+        "id": "fact.transmission.half-shafts.oem",
+        "label": "Semi-eixo e junta homocinética",
+        "value": "377 407 271 B (LE) · 377 407 271 AD (alternativo) · junta ZBC 407 331",
+        "note": "Catálogo 2008 (407-20/407-25 p. 786/790/795): aplicação 505; conferir lado/junção e coifa na unidade.",
+        "sources": ["catalogo-pecas-gol-saveiro-2008"],
+        "confidence": "medium",
+        "status": "reviewed"
       }
     ],
     "kits": [
@@ -520,6 +565,7 @@
     "aliases": ["alavanca de câmbio", "cabos de seleção", "shift linkage"],
     "function": "Conectam a alavanca no habitáculo à caixa de marchas para selecionar as 5 marchas e a ré.",
     "location": "Do console central até a caixa de câmbio.",
+    "oemNumbers": ["ZBA 141 719", "377 711 155"],
     "serviceNotes": [
       "Câmbio manual de 5 marchas com tração dianteira (ficha pública).",
       "Folga ou dificuldade para engatar marchas pode indicar buchas/cabos desgastados ou regulagem.",
@@ -528,10 +574,15 @@
     "tools": ["chave de fenda", "alicate"],
     "warnings": ["Não force a alavanca com o carro em movimento para evitar danos à caixa."],
     "difficulty": 2,
-    "sources": ["manual-reparacion-gol-g2", "manual-haynes-golf-jetta-mk2", "ficha-carrosnaweb"],
+    "sources": [
+      "manual-reparacion-gol-g2",
+      "manual-haynes-golf-jetta-mk2",
+      "ficha-carrosnaweb",
+      "catalogo-pecas-gol-saveiro-2008"
+    ],
     "review": {
       "status": "reviewed",
-      "notes": "Conferido contra fontes em 18/12/2026; conferência física pendente."
+      "notes": "Conferido contra catálogo 2008 e fontes em 21/12/2026; conferência física pendente."
     },
     "confidence": "low",
     "tags": ["transmissão", "câmbio", "comando"],
@@ -559,6 +610,15 @@
         "confidence": "medium",
         "status": "to-confirm",
         "note": "Catálogo 2008 (711-20); conferir a versão da alavanca/hastes na unidade."
+      },
+      {
+        "id": "fact.transmission.shift-linkage.oem",
+        "label": "Alavanca e haste de mudanças",
+        "value": "Alavanca ZBA 141 719 · haste traseira 377 711 155",
+        "note": "Catálogo 2008 (141-10 p. 548; 711-20 p. 992): 505/529; conferir versão da alavanca/hastes na unidade.",
+        "sources": ["catalogo-pecas-gol-saveiro-2008"],
+        "confidence": "medium",
+        "status": "reviewed"
       }
     ],
     "kits": [
@@ -832,7 +892,15 @@
     "function": "Os rolamentos internos apoiam os eixos do câmbio e as engrenagens transmitem o torque entre os eixos conforme a marcha selecionada.",
     "location": "Dentro da carcaça da caixa de câmbio manual de 5 marchas, nos eixos de entrada, saída e intermediário.",
     "material": "Rolamentos de rolos/esferas de aço e engrenagens helicoidais temperadas",
-    "oemNumbers": [],
+    "oemNumbers": [
+      "013 311 105 1",
+      "019 311 111",
+      "013 311 113 1",
+      "014 311 149 N",
+      "013 311 159",
+      "013 311 257 1",
+      "014 311 351 1"
+    ],
     "serviceNotes": [
       "Abertura da caixa é serviço de oficina especializada; exige limpeza, medição de folgas/endplay e ferramentas adequadas.",
       "Ruído/rastaste que muda com a marcha ou endurece ao engatar pode indicar rolamentos/engrenagens; compare com diagnóstico de câmbio.",
@@ -851,7 +919,7 @@
     ],
     "review": {
       "status": "reviewed",
-      "notes": "Conteúdo Nível 2/oficina conferido contra fontes em 19/12/2026; medidas/OEM e conferência física pendentes."
+      "notes": "Conteúdo Nível 2/oficina conferido contra catálogo 2008 e fontes em 21/12/2026; medidas e conferência física pendentes."
     },
     "confidence": "low",
     "tags": ["transmissão", "câmbio", "rolamentos", "engrenagens", "oficina", "nivel-2", "oficina"],
@@ -877,6 +945,15 @@
         "confidence": "low",
         "status": "to-confirm",
         "note": "Catálogo 2008 grupos 311-30/311-40 orientam a consulta."
+      },
+      {
+        "id": "fact.transmission.internal-gears.oem",
+        "label": "Engrenagens e eixo interno do câmbio",
+        "value": "Eixo motriz 013 311 105 1 · casquilho 019 311 111 · anel 013 311 113 1 · engrenagens 014 311 149 N (4ª Z=30) / 013 311 159 (5ª Z=27) / 013 311 257 1 (1ª Z=38) / 014 311 351 1 (4ª Z=33)",
+        "note": "Catálogo 2008 (311-30 p. 735–746): 505/529, 01.09.94–30.09.96; conferir relação/versão da caixa antes de abrir.",
+        "sources": ["catalogo-pecas-gol-saveiro-2008"],
+        "confidence": "medium",
+        "status": "reviewed"
       }
     ],
     "media": [
