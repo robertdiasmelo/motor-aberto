@@ -42,6 +42,7 @@ import { VEHICLE_FOCUS_VIEWS, type VehicleFocusView } from "./vehicleExplode.js"
 import type { VehicleViewerProfile } from "./vehicleProfiles.js";
 import {
   createFpsSample,
+  initialViewerTier,
   nextQualityTier,
   recordFpsFrame,
   shouldDegradeForFps,
@@ -291,7 +292,6 @@ function CameraRig({
 }
 
 type ViewerQualityState = {
-  compact: boolean;
   lowPower: boolean;
   tier: ViewerQualityTier;
   profile: ViewerQualityProfile;
@@ -306,7 +306,6 @@ function ViewerQualityProvider({
   requestedTier: ViewerQualityTier;
   children: ReactNode;
 }) {
-  const width = useThree((state) => state.size.width);
   const gl = useThree((state) => state.gl);
   const softwareRenderer = useMemo(() => {
     const context = gl.getContext();
@@ -316,17 +315,15 @@ function ViewerQualityProvider({
       : "";
     return /swiftshader|llvmpipe|software/i.test(renderer);
   }, [gl]);
-  const compact = width < 600;
-  const lowPower = softwareRenderer || compact;
+  const lowPower = softwareRenderer;
   const tier: ViewerQualityTier = lowPower ? "low" : requestedTier;
   const value = useMemo<ViewerQualityState>(
     () => ({
-      compact,
       lowPower,
       tier,
       profile: VIEWER_QUALITY_PROFILES[tier],
     }),
-    [compact, lowPower, tier],
+    [lowPower, tier],
   );
 
   return <ViewerQualityContext.Provider value={value}>{children}</ViewerQualityContext.Provider>;
@@ -926,7 +923,15 @@ export default function EngineViewer({
   const cameraConfig = SCENE_CAMERAS[sceneMode];
   const [scenePending, setScenePending] = useState(false);
   const [retryKey, setRetryKey] = useState(0);
-  const [qualityTier, setQualityTier] = useState<ViewerQualityTier>("high");
+  const [qualityTier, setQualityTier] = useState<ViewerQualityTier>(() => {
+    if (typeof window === "undefined") {
+      return "high";
+    }
+    return initialViewerTier({
+      compact: window.innerWidth < 600,
+      coarsePointer: window.matchMedia("(pointer: coarse)").matches,
+    });
+  });
   const lastFpsRef = useRef<number | null>(null);
   const cameraControlsRef = useRef<CameraControls>(null);
   const { active: loadingActive, progress } = useProgress();

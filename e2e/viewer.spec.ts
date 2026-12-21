@@ -83,12 +83,25 @@ test.describe("vista 3D", () => {
 });
 
 test.describe("mobile", () => {
-  test.use({ viewport: { width: 390, height: 844 } });
+  test.use({ viewport: { width: 390, height: 844 }, deviceScaleFactor: 3 });
 
-  test("vista 3D abre no celular", async ({ page }) => {
+  test("vista 3D abre no celular com alta densidade de pixels", async ({ page }) => {
     await page.goto("/");
     await page.getByRole("tab", { name: "Vista 3D" }).click();
     await expect(page.getByTestId("viewer-canvas")).toBeVisible();
+    await expect.poll(() => page.evaluate(() => window.devicePixelRatio)).toBe(3);
+    await expect
+      .poll(() =>
+        page.evaluate(() => {
+          const canvas = document.querySelector('[data-testid="viewer-canvas"] canvas');
+          if (!(canvas instanceof HTMLCanvasElement)) {
+            return 0;
+          }
+          const rect = canvas.getBoundingClientRect();
+          return rect.width > 0 ? canvas.width / rect.width : 0;
+        }),
+      )
+      .toBeGreaterThanOrEqual(1.2);
   });
 
   test("procedimento abre no celular", async ({ page }) => {

@@ -72,14 +72,14 @@ Unity/Unreal entram apenas se um dia precisarmos de física real de montagem ou 
 - Carregamento lazy em chunk separado (`LazyEngineViewer`), comprimido com Meshopt.
 - Assets por veículo em `apps/web/public/models/vehicles/<vehicleId>/`.
 - Contrato de peças: nós nomeados pelo `partId` no GLB + manifesto do perfil (`partModelsById`, `partViewsById`); acessórios visuais ficam agrupados nesses nós.
-- Acabamento: materiais PBR reprocessados por peça (`engineFinish.ts`), micro-relevo procedural sem UVs (`surfaceDetail.ts`), N8AO, ACES e sombras PCF no caminho GPU; modo `lowPower` para renderizador software ou telas < 600 px (sem sombras direcionais, N8AO desligado no composer, câmera instantânea, `multisampling=0`).
+- Acabamento: materiais PBR reprocessados por peça (`engineFinish.ts`), micro-relevo procedural sem UVs (`surfaceDetail.ts`), N8AO, ACES e sombras PCF no caminho GPU; modo `lowPower` reservado a renderizador software (sem sombras direcionais, N8AO desligado no composer, câmera instantânea, `multisampling=0`); telas compactas (< 600 px) ou ponteiro coarse iniciam em `medium` com DPR até 1,5 e o tier `low` mantém DPR até 1,25.
 - Resiliência: overlay de carregamento com progresso (`useProgress`), error boundary com “Tentar novamente” (limpa o cache do GLTF e remonta o canvas) e boundary próprio para falha do chunk lazy.
 - Acessibilidade e performance: cena focável com câmera por teclado (setas giram, +/− aproximam com `CameraControls`), `AdaptiveDpr` no caminho GPU, foco visível na cena e perfis de qualidade (`viewerQuality.ts`: `high`/`medium`/`low`); o probe de FPS expõe a última amostra em `window.__motorAberto.getState().fps` para medição em dispositivo real.
 - Vista explodida: vetor `explode` por peça + animação.
 - Labels: overlay HTML.
 - Foco de procedimento: peças fora do passo ficam esmaecidas; peças do passo recebem contorno vermelho.
 - Corte: planos de clipping e materiais fantasma (próximo).
-- Performance: `AdaptiveDpr` ativo no caminho GPU, degradação automática `high → medium → low` por FPS e N8AO desligado no tier `low`; próximos passos são LOD geométrico, instancing, lazy loading por sistema e KTX2 quando houver texturas reais (hoje só o `gol-g2.glb` tem 5 texturas pequenas em JPEG/PNG).
+- Performance: `AdaptiveDpr` ativo no caminho GPU, degradação automática `high → medium → low` por FPS (DPR 1,75 / 1,5 / 1,25) e N8AO desligado no tier `low`; telas compactas/ponteiro coarse começam em `medium` para manter nitidez em celulares high-DPI; próximos passos são LOD geométrico, instancing, lazy loading por sistema e KTX2 quando houver texturas reais (hoje só o `gol-g2.glb` tem 5 texturas pequenas em JPEG/PNG).
 
 ## Procedimentos guiados
 

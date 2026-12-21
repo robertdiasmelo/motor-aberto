@@ -10,11 +10,8 @@ O Motor Aberto é pensado para quem nunca usou um catálogo técnico e pode aces
 - **Procedimento com instrução primeiro:** a etapa (título, instrução, ferramentas, torque, cuidado e verificação) aparece antes do 3D em qualquer tamanho de tela. No celular, **Anterior** e **Próxima** ficam em barra fixa acima da navegação inferior.
 - **Áreas de toque confortáveis:** botões, chips, abas, campos e opções têm pelo menos 44 px de altura; o campo de busca usa 16 px no celular para evitar zoom automático do iOS.
 - **3D utilizável no toque:** o rótulo das peças tem tamanho constante (não cresce ao aproximar), o controle **Separar peças** tem polegar grande e os toggles **Rótulos**, **Ver internos**, ângulos de câmera e **Redefinir** quebram em linhas organizadas.
+- **Nitidez do 3D no celular:** telas compactas (< 600 px) ou com ponteiro coarse começam no tier `medium` (DPR até 1,5) em vez de serem rebaixadas para `low` só pela largura; o tier `low` mantém DPR até 1,25 (antes 1) e fica reservado ao fallback por software e à degradação por FPS, evitando o 3D borrado em telas high-DPI.
 - **Sem rolagem horizontal:** o layout foi verificado em 390 px de largura em catálogo, 3D, procedimentos e quiz; tabelas de peças largas rolam apenas dentro do próprio contêiner.
-
-## Backlog de usabilidade
-
-- **Nitidez/resolução no celular vs. desktop (reportado em 21/12/2026):** no aparelho móvel a renderização não tem a mesma resolução percebida no navegador do computador. Investigar `devicePixelRatio`, o tier de qualidade do viewer (`viewerQuality`/`low`), `AdaptiveDpr`/probe de FPS e o tamanho efetivo do canvas no viewport móvel; comparar capturas em viewport/DPR reais, medir FPS e ajustar o compromisso nitidez × desempenho sem regredir o modo desktop.
 
 ## Onboarding e ajuda
 
@@ -49,4 +46,4 @@ O mapa de cobertura e a arquitetura de apresentação estão em [coverage-gol-g2
 
 ## Testes
 
-- `pnpm test:e2e` cobre os fluxos existentes e novos cenários em `e2e/usability.spec.ts`, `e2e/accessibility.spec.ts` e `e2e/vehicles.spec.ts`: ajuda rápida, painéis de filtro/ficha no celular, ordem etapa → 3D, ausência de rolagem horizontal, link do logo, skip link, abas por teclado, fontes com links, limpar busca e foco em diálogos.
+- `pnpm test:e2e` cobre os fluxos existentes e novos cenários em `e2e/usability.spec.ts`, `e2e/accessibility.spec.ts`, `e2e/vehicles.spec.ts` e `e2e/viewer.spec.ts`: ajuda rápida, painéis de filtro/ficha no celular, ordem etapa → 3D, ausência de rolagem horizontal, link do logo, skip link, abas por teclado, fontes com links, limpar busca, foco em diálogos e densidade de pixels do canvas 3D no celular (DPR 3).

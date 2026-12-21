@@ -15,11 +15,14 @@ export type ViewerQualityProfile = {
 };
 
 /**
- * Degraus de qualidade do viewer. O caminho `low` também é usado como fallback
- * imediato em renderizador software ou tela estreita; `medium` é acionado
- * quando o caminho GPU mantém FPS baixo por alguns segundos de interação.
- * No tier `low` o N8AO sai do composer (fica só o ToneMapping) para aliviar
- * GPUs fracas sem perder a leitura da cena.
+ * Degraus de qualidade do viewer. O caminho `low` fica reservado ao fallback
+ * imediato de renderizador software e à degradação por FPS; telas pequenas ou
+ * com ponteiro coarse começam em `medium` para preservar a nitidez em telas
+ * high-DPI sem abrir mão do caminho GPU. Todos os tiers mantêm DPR acima de 1
+ * no topo da faixa para que o 3D não fique borrado em celulares (o `low`
+ * continua mais leve que o `medium`/`high`). No tier `low` o N8AO sai do
+ * composer (fica só o ToneMapping) para aliviar GPUs fracas sem perder a
+ * leitura da cena.
  */
 export const VIEWER_QUALITY_PROFILES: Record<ViewerQualityTier, ViewerQualityProfile> = {
   high: {
@@ -36,7 +39,7 @@ export const VIEWER_QUALITY_PROFILES: Record<ViewerQualityTier, ViewerQualityPro
     smoothCamera: true,
   },
   medium: {
-    dpr: [1, 1.25],
+    dpr: [1, 1.5],
     multisampling: 0,
     ambientOcclusion: true,
     ambientOcclusionHalfRes: true,
@@ -49,7 +52,7 @@ export const VIEWER_QUALITY_PROFILES: Record<ViewerQualityTier, ViewerQualityPro
     smoothCamera: true,
   },
   low: {
-    dpr: [1, 1],
+    dpr: [1, 1.25],
     multisampling: 0,
     ambientOcclusion: false,
     ambientOcclusionHalfRes: true,
@@ -62,6 +65,18 @@ export const VIEWER_QUALITY_PROFILES: Record<ViewerQualityTier, ViewerQualityPro
     smoothCamera: false,
   },
 };
+
+export type ViewerDeviceHints = {
+  compact: boolean;
+  coarsePointer: boolean;
+};
+
+export function initialViewerTier({
+  compact,
+  coarsePointer,
+}: ViewerDeviceHints): ViewerQualityTier {
+  return compact || coarsePointer ? "medium" : "high";
+}
 
 export const SLOW_FPS_THRESHOLD = 24;
 export const FPS_SAMPLE_MIN_FRAMES = 45;

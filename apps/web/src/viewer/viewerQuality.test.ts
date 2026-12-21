@@ -1,6 +1,7 @@
 import { describe, expect, it } from "vitest";
 import {
   createFpsSample,
+  initialViewerTier,
   nextQualityTier,
   recordFpsFrame,
   shouldDegradeForFps,
@@ -11,6 +12,9 @@ describe("perfis de qualidade do viewer", () => {
   it("reduz custo de renderização de high para low", () => {
     const { high, medium, low } = VIEWER_QUALITY_PROFILES;
 
+    expect(high.dpr).toEqual([1, 1.75]);
+    expect(medium.dpr).toEqual([1, 1.5]);
+    expect(low.dpr).toEqual([1, 1.25]);
     expect(high.dpr[1]).toBeGreaterThan(medium.dpr[1]);
     expect(medium.dpr[1]).toBeGreaterThan(low.dpr[1]);
     expect(high.multisampling).toBe(4);
@@ -23,7 +27,16 @@ describe("perfis de qualidade do viewer", () => {
     expect(low.directionalShadows).toBe(false);
     expect(high.shadowMapSize).toBeGreaterThan(medium.shadowMapSize);
     expect(high.adaptiveDpr).toBe(true);
+    expect(high.smoothCamera).toBe(true);
     expect(low.smoothCamera).toBe(false);
+  });
+
+  it("mantém DPR acima de 1 no celular e começa compacto/touch em medium", () => {
+    expect(VIEWER_QUALITY_PROFILES.low.dpr[1]).toBeGreaterThan(1);
+    expect(initialViewerTier({ compact: true, coarsePointer: false })).toBe("medium");
+    expect(initialViewerTier({ compact: false, coarsePointer: true })).toBe("medium");
+    expect(initialViewerTier({ compact: true, coarsePointer: true })).toBe("medium");
+    expect(initialViewerTier({ compact: false, coarsePointer: false })).toBe("high");
   });
 
   it("degrada em no máximo dois passos e só com FPS baixo válido", () => {
