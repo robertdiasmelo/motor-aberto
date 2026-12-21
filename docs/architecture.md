@@ -74,7 +74,7 @@ Unity/Unreal entram apenas se um dia precisarmos de física real de montagem ou 
 - Contrato de peças: nós nomeados pelo `partId` no GLB + manifesto do perfil (`partModelsById`, `partViewsById`); acessórios visuais ficam agrupados nesses nós.
 - Acabamento: materiais PBR reprocessados por peça (`engineFinish.ts`), micro-relevo procedural sem UVs (`surfaceDetail.ts`), N8AO, ACES e sombras PCF no caminho GPU; modo `lowPower` reservado a renderizador software (sem sombras direcionais, N8AO desligado no composer, câmera instantânea, `multisampling=0`); telas compactas (< 600 px) ou ponteiro coarse iniciam em `medium` com DPR até 1,5 e o tier `low` mantém DPR até 1,25.
 - Resiliência: overlay de carregamento com progresso (`useProgress`), error boundary com “Tentar novamente” (limpa o cache do GLTF e remonta o canvas) e boundary próprio para falha do chunk lazy.
-- Acessibilidade e performance: cena focável com câmera por teclado (setas giram, +/− aproximam com `CameraControls`), `AdaptiveDpr` no caminho GPU, foco visível na cena, perfis de qualidade (`viewerQuality.ts`: `high`/`medium`/`low`) e preferência local de qualidade na Ajuda (`viewerPreferences.ts`, `motor-aberto:viewer-v1`; fallback automático por software/FPS ou escolha fixa do usuário); o probe de FPS expõe a última amostra em `window.__motorAberto.getState().fps` para medição em dispositivo real.
+- Acessibilidade e performance: cena focável com câmera por teclado (setas giram, +/− aproximam com `CameraControls`), `AdaptiveDpr` no caminho GPU, foco visível na cena, perfis de qualidade (`viewerQuality.ts`: `high`/`medium`/`low`), preferência local de qualidade na Ajuda (`viewerPreferences.ts`, `motor-aberto:viewer-v1`; fallback automático por software/FPS ou escolha fixa do usuário; vale também para a prévia 3D da peça) e painel “Desempenho do 3D” com resolução interna × CSS, densidade e FPS; o probe de FPS expõe a última amostra em `window.__motorAberto.getState().fps` para medição em dispositivo real.
 - Vista explodida: vetor `explode` por peça + animação.
 - Labels: overlay HTML.
 - Foco de procedimento: peças fora do passo ficam esmaecidas; peças do passo recebem contorno vermelho.
@@ -145,10 +145,10 @@ Valores medidos no build de referência e verificados por `pnpm check:budgets`:
 
 | Item                   | Limite do gate | Estado de referência |
 | ---------------------- | -------------- | -------------------- |
-| JS inicial do catálogo | 150 KB gzip    | ~145,7 KB gzip       |
-| Chunks de conteúdo     | 255 KB gzip    | ~240,4 KB gzip       |
-| Chunk lazy do viewer   | 465 KB gzip    | ~451,9 KB gzip       |
-| CSS total              | 17,5 KB gzip   | ~17,3 KB gzip        |
+| JS inicial do catálogo | 150 KB gzip    | ~148,5 KB gzip       |
+| Chunks de conteúdo     | 255 KB gzip    | ~243,9 KB gzip       |
+| Chunk lazy do viewer   | 465 KB gzip    | ~452,3 KB gzip       |
+| CSS total              | 18,0 KB gzip   | ~17,5 KB gzip        |
 | Índice OEM Nível 3     | 3,5 MB         | ~2,59 MB             |
 | Total de GLBs          | 5 MB           | ~4,59 MB             |
 | Maior GLB individual   | 2 MB           | ~1,77 MB (`ap1600`)  |

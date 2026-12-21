@@ -15,6 +15,12 @@ import { PART_PREVIEW_ALIAS_BY_ID } from "./partModels.js";
 import { SCENE_PART_MODEL_BY_ID, type ScenePartModel } from "./scenePartModels.js";
 import { prepareUnderbodyPartModel } from "./underbodyModel.js";
 import type { VehicleViewerProfile } from "./vehicleProfiles.js";
+import {
+  readViewerQualityPreference,
+  VIEWER_QUALITY_EVENT,
+  type ViewerQualityPreference,
+} from "./viewerPreferences.js";
+import { initialViewerTier, VIEWER_QUALITY_PROFILES } from "./viewerQuality.js";
 
 type OrbitControlsImpl = ComponentRef<typeof OrbitControls>;
 
@@ -244,6 +250,28 @@ export default function PartPreview3D({
   part: Part;
   viewerProfile: VehicleViewerProfile;
 }) {
+  const [qualityPreference, setQualityPreference] = useState<ViewerQualityPreference>(() =>
+    readViewerQualityPreference(),
+  );
+  const previewTier =
+    qualityPreference === "auto"
+      ? typeof window === "undefined"
+        ? "high"
+        : initialViewerTier({
+            compact: window.innerWidth < 600,
+            coarsePointer: window.matchMedia("(pointer: coarse)").matches,
+          })
+      : qualityPreference;
+
+  useEffect(() => {
+    const syncPreference = () => setQualityPreference(readViewerQualityPreference());
+    window.addEventListener(VIEWER_QUALITY_EVENT, syncPreference);
+    window.addEventListener("storage", syncPreference);
+    return () => {
+      window.removeEventListener(VIEWER_QUALITY_EVENT, syncPreference);
+      window.removeEventListener("storage", syncPreference);
+    };
+  }, []);
   const [resetTick, setResetTick] = useState(0);
   const controlsRef = useRef<OrbitControlsImpl | null>(null);
   const invalidateRef = useRef<() => void>(() => {});
@@ -310,13 +338,14 @@ export default function PartPreview3D({
       className="part-preview"
       data-testid="part-preview-3d"
       data-preview-kind={sourceKind}
+      data-preview-tier={previewTier}
       // biome-ignore lint/a11y/noNoninteractiveTabindex: cena 3D interativa com controles de câmera por teclado
       tabIndex={0}
       aria-label={`Modelo 3D interativo de ${part.name}. Arraste para girar em todos os ângulos, use a roda ou pinça para aproximar; no teclado, setas giram e +/− aproximam.`}
       onKeyDown={handleKeyDown}
     >
       <Canvas
-        dpr={[1, 1.75]}
+        dpr={VIEWER_QUALITY_PROFILES[previewTier].dpr}
         frameloop="demand"
         gl={{ antialias: true, alpha: true, powerPreference: "high-performance" }}
         camera={{ position: CAMERA_HOME.toArray(), fov: 35, near: 0.05, far: 40 }}

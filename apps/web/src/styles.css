@@ -5491,6 +5491,46 @@ a.brand:hover .brand__title span {
   line-height: 1.4;
 }
 
+.viewer-perf {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 6px;
+}
+
+.viewer-perf__item {
+  display: grid;
+  gap: 2px;
+  padding: 7px 8px;
+  border: 1px solid var(--border);
+  border-radius: 3px;
+  background: #0c0c0c;
+}
+
+.viewer-perf__item small {
+  color: var(--muted);
+  font-family: var(--font-mono);
+  font-size: 8.5px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.viewer-perf__item strong {
+  font-size: 12.5px;
+}
+
+.viewer-perf__hint {
+  margin: 0;
+  color: var(--muted);
+  font-size: 11.5px;
+  line-height: 1.45;
+}
+
+@media (max-width: 400px) {
+  .viewer-perf {
+    grid-template-columns: 1fr;
+  }
+}
+
 /* Carregamento inicial / troca de veículo sob demanda */
 .app-loading {
   display: grid;

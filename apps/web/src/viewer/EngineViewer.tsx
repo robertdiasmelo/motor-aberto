@@ -91,6 +91,11 @@ declare global {
         qualityTier: ViewerQualityTier;
         qualityPreference: ViewerQualityPreference;
         fps: number | null;
+        canvasWidth: number | null;
+        canvasHeight: number | null;
+        canvasCssWidth: number | null;
+        canvasCssHeight: number | null;
+        pixelRatio: number | null;
       };
     };
   }
@@ -1044,19 +1049,33 @@ export default function EngineViewer({
   useEffect(() => {
     window.__motorAberto = {
       selectPart: onSelectPart,
-      getState: () => ({
-        selectedPartId,
-        explode,
-        showLabels,
-        transparent,
-        camera: cameraPreset,
-        scene: sceneMode,
-        selectedSystemId,
-        cameraPosition: cameraControlsRef.current?.camera.position.toArray() ?? null,
-        qualityTier,
-        qualityPreference,
-        fps: lastFpsRef.current,
-      }),
+      getState: () => {
+        const canvas = document.querySelector<HTMLCanvasElement>(
+          '[data-testid="viewer-canvas"] canvas',
+        );
+        const rect = canvas?.getBoundingClientRect() ?? null;
+        return {
+          selectedPartId,
+          explode,
+          showLabels,
+          transparent,
+          camera: cameraPreset,
+          scene: sceneMode,
+          selectedSystemId,
+          cameraPosition: cameraControlsRef.current?.camera.position.toArray() ?? null,
+          qualityTier,
+          qualityPreference,
+          fps: lastFpsRef.current,
+          canvasWidth: canvas?.width ?? null,
+          canvasHeight: canvas?.height ?? null,
+          canvasCssWidth: rect ? Math.round(rect.width) : null,
+          canvasCssHeight: rect ? Math.round(rect.height) : null,
+          pixelRatio:
+            canvas && rect && rect.width > 0
+              ? Number((canvas.width / rect.width).toFixed(2))
+              : null,
+        };
+      },
     };
 
     return () => {

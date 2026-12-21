@@ -74,6 +74,43 @@ test.describe("ajuda", () => {
       .poll(() => page.evaluate(() => window.__motorAberto?.getState().qualityPreference))
       .toBe("high");
   });
+
+  test("painel de desempenho mostra resolução e metadados do viewer 3D", async ({ page }) => {
+    await page.goto("/");
+    await page.getByRole("tab", { name: "Vista 3D" }).click();
+    await expect(page.getByTestId("viewer-canvas")).toBeVisible();
+    await expect
+      .poll(() => page.evaluate(() => window.__motorAberto?.getState().cameraPosition))
+      .not.toBeNull();
+
+    await page.getByRole("button", { name: "Ajuda", exact: true }).click();
+    const perf = page
+      .getByRole("dialog", { name: "Como usar o Motor Aberto" })
+      .getByTestId("viewer-perf");
+    await expect(perf).toBeVisible();
+    await expect(perf).toContainText("Perfil efetivo");
+    await expect(perf).toContainText("Resolução interna");
+    await expect(perf).toContainText("Densidade de pixels");
+    await expect(perf).toContainText(/\d+ × \d+/);
+  });
+
+  test("preferência de qualidade também vale para a prévia 3D da peça", async ({ page }) => {
+    await page.goto("/?peca=part.engine.crankcase");
+    await page
+      .getByRole("button", { name: "Pular tour" })
+      .click()
+      .catch(() => {});
+    const preview = page.getByTestId("part-preview-3d");
+    await expect(preview).toHaveAttribute("data-preview-tier", "high");
+
+    await page.getByRole("button", { name: "Ajuda", exact: true }).click();
+    await page
+      .getByRole("dialog", { name: "Como usar o Motor Aberto" })
+      .getByRole("radio", { name: /Econômica/ })
+      .check();
+    await page.getByRole("button", { name: "Entendi" }).click();
+    await expect(preview).toHaveAttribute("data-preview-tier", "low");
+  });
 });
 
 test.describe("mobile-first", () => {

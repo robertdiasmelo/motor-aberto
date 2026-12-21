@@ -124,9 +124,9 @@ const checks: BudgetCheck[] = [
   {
     label: "CSS total (gzip)",
     // 17.0 → 17.5 KB: ficha em camadas (Entender/No carro/Oficina) e tabelas de
-    // fatos/kits do ADR 0004; o bloco novo foi compactado para ~0,3 KB gzip.
+    // fatos/kits do ADR 0004; 17.5 → 18.0 KB: painel de desempenho do 3D na Ajuda.
     actual: cssFiles.reduce((total, file) => total + gzipSize(join(ASSETS_DIR, file)), 0),
-    limit: 17.5 * KB,
+    limit: 18 * KB,
     format: "kb",
   },
   {

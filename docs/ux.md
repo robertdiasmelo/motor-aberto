@@ -18,7 +18,8 @@ O Motor Aberto é pensado para quem nunca usou um catálogo técnico e pode aces
 - O catálogo traz um bloco **Comece por aqui** com três passos e atalhos **Explorar em 3D** e **Ver procedimentos** enquanto não há busca nem filtro ativo.
 - O botão **Ajuda** no cabeçalho abre a folha **Como usar o Motor Aberto**, explicando as quatro áreas, os gestos do 3D e o salvamento local do progresso, além do aviso educativo.
 - Estados vazios e de conclusão orientam o próximo passo em vez de apenas informar o estado.
-- A Ajuda reúne as preferências locais de retorno (sons/vibração) e de **qualidade do 3D** (`Automático`, `Alta qualidade`, `Equilibrada` ou `Econômica`), salvas no `localStorage` sem conta nem servidor; a escolha fixa permite priorizar nitidez ou fluidez no aparelho.
+- A Ajuda reúne as preferências locais de retorno (sons/vibração) e de **qualidade do 3D** (`Automático`, `Alta qualidade`, `Equilibrada` ou `Econômica`), salvas no `localStorage` sem conta nem servidor; a escolha fixa permite priorizar nitidez ou fluidez no aparelho e vale também para a prévia 3D da peça.
+- A Ajuda mostra o painel **“Desempenho do 3D”** (perfil efetivo, preferência, resolução interna × CSS, densidade de pixels e último FPS) enquanto a Vista 3D está aberta, para conferir a nitidez e o desempenho no próprio aparelho sem telemetria.
 
 ## Linguagem e confiança
 
@@ -47,4 +48,4 @@ O mapa de cobertura e a arquitetura de apresentação estão em [coverage-gol-g2
 
 ## Testes
 
-- `pnpm test:e2e` cobre os fluxos existentes e novos cenários em `e2e/usability.spec.ts`, `e2e/accessibility.spec.ts`, `e2e/vehicles.spec.ts`, `e2e/viewer.spec.ts` e `e2e/deep-links.spec.ts`: ajuda rápida, painéis de filtro/ficha no celular, ordem etapa → 3D, ausência de rolagem horizontal, link do logo, skip link, abas por teclado, fontes com links, limpar busca, foco em diálogos, preferência de qualidade do 3D persistida, densidade de pixels do canvas 3D no celular (DPR 3) e deep links de procedimento/etapa, diagnóstico e etapa da trilha com recarga.
+- `pnpm test:e2e` cobre os fluxos existentes e novos cenários em `e2e/usability.spec.ts`, `e2e/accessibility.spec.ts`, `e2e/vehicles.spec.ts`, `e2e/viewer.spec.ts` e `e2e/deep-links.spec.ts`: ajuda rápida, painéis de filtro/ficha no celular, ordem etapa → 3D, ausência de rolagem horizontal, link do logo, skip link, abas por teclado, fontes com links, limpar busca, foco em diálogos, preferência de qualidade do 3D persistida (viewer e prévia 3D), painel de desempenho com resolução × CSS e densidade, densidade de pixels do canvas 3D no celular (DPR 3) e deep links de procedimento/etapa, diagnóstico e etapa da trilha com recarga.
