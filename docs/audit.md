@@ -98,6 +98,8 @@ Décimo ciclo — simulador de compressão:
 
 **Ainda em aberto (próximos ciclos):** verificação física/revisão humana do conteúdo (`verified`, usando o checklist), OEMs restantes sem citação 505 no catálogo 2008 e validação de versões na unidade, fotos/mídia fotográfica real nas peças (as ilustrações vetoriais próprias já existem), LOD geométrico/instancing e medição de FPS em aparelho físico real (a API local `window.__motorAberto.getState().fps` está pronta), multímetro simulado, i18n e deploy real (por último, conforme definido). KTX2 fica para quando houver texturas/fotogrametria maiores.
 
+**Próximo grande ciclo de produto:** [plano-aprendizagem.md](plano-aprendizagem.md) — transformar quiz, trilha, procedimentos e diagnóstico de tarefas de reconhecimento em raciocínio mecânico baseado em evidências, com banco de itens curado, casos de bancada, domínio local e revisão espaçada; executar após fechar o plano atual.
+
 ---
 
 ## 1. Sumário executivo

@@ -38,6 +38,8 @@ Cada pergunta tem 4 opções, uma correta e uma explicação. As opções são e
 
 ## Próximos passos
 
+> O redesenho completo do quiz (e da aprendizagem em Trilha, Procedimentos e Diagnóstico) está em [plano-aprendizagem.md](plano-aprendizagem.md): banco de itens curado, regras anti-trivialidade, casos de bancada, domínio local e revisão espaçada.
+
 - Modo desafio: esconder a instrução e validar a ordem das etapas.
 - Perguntas com imagem/3D.
 - Progresso por peça e revisão espaçada.
