@@ -10,6 +10,7 @@ import ProgressPanel from "./components/ProgressPanel";
 import SystemMasteryPanel from "./components/SystemMasteryPanel";
 import { useFocusTrap } from "./components/useFocusTrap";
 import { type ActiveVehicleOption, VehicleSheet } from "./components/VehicleSheet";
+import { ViewerPreferences } from "./components/ViewerPreferences";
 import {
   collectDescendantIds,
   getCachedVehicleCatalog,
@@ -398,6 +399,7 @@ function HelpSheet({ onClose }: { onClose: () => void }) {
         </p>
 
         <FeedbackPreferences />
+        <ViewerPreferences />
 
         <button type="button" className="primary-button" onClick={onClose}>
           Entendi

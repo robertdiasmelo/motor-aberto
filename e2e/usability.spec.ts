@@ -36,6 +36,44 @@ test.describe("ajuda", () => {
     await expect(dialog.getByRole("checkbox", { name: /Sons de acerto/ })).not.toBeChecked();
     await expect(dialog.getByRole("checkbox", { name: /Vibração nos acertos/ })).not.toBeChecked();
   });
+
+  test("preferência de qualidade do 3D fica salva e vale para o viewer", async ({ page }) => {
+    await page.goto("/");
+    await page.getByRole("button", { name: "Ajuda", exact: true }).click();
+
+    const dialog = page.getByRole("dialog", { name: "Como usar o Motor Aberto" });
+    const auto = dialog.getByRole("radio", { name: /Automático/ });
+    const low = dialog.getByRole("radio", { name: /Econômica/ });
+    const high = dialog.getByRole("radio", { name: /Alta qualidade/ });
+    await expect(auto).toBeChecked();
+
+    await low.check();
+    await expect
+      .poll(() => page.evaluate(() => localStorage.getItem("motor-aberto:viewer-v1")))
+      .toBe('"low"');
+    await page.getByRole("button", { name: "Entendi" }).click();
+    await page.getByRole("tab", { name: "Vista 3D" }).click();
+    await expect
+      .poll(() => page.evaluate(() => window.__motorAberto?.getState().qualityPreference))
+      .toBe("low");
+
+    await page.reload();
+    await page.getByRole("button", { name: "Ajuda", exact: true }).click();
+    await expect(dialog.getByRole("radio", { name: /Econômica/ })).toBeChecked();
+    await high.check();
+    await expect
+      .poll(() => page.evaluate(() => localStorage.getItem("motor-aberto:viewer-v1")))
+      .toBe('"high"');
+    await page.getByRole("button", { name: "Entendi" }).click();
+    await page.getByRole("tab", { name: "Vista 3D" }).click();
+    await expect(page.getByTestId("viewer-canvas")).toHaveAttribute(
+      "data-quality-preference",
+      "high",
+    );
+    await expect
+      .poll(() => page.evaluate(() => window.__motorAberto?.getState().qualityPreference))
+      .toBe("high");
+  });
 });
 
 test.describe("mobile-first", () => {

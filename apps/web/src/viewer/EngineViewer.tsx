@@ -41,6 +41,11 @@ import Viewer2DFallback from "./Viewer2DFallback.js";
 import { VEHICLE_FOCUS_VIEWS, type VehicleFocusView } from "./vehicleExplode.js";
 import type { VehicleViewerProfile } from "./vehicleProfiles.js";
 import {
+  readViewerQualityPreference,
+  VIEWER_QUALITY_EVENT,
+  type ViewerQualityPreference,
+} from "./viewerPreferences.js";
+import {
   createFpsSample,
   initialViewerTier,
   nextQualityTier,
@@ -84,6 +89,7 @@ declare global {
         selectedSystemId: string | null;
         cameraPosition: number[] | null;
         qualityTier: ViewerQualityTier;
+        qualityPreference: ViewerQualityPreference;
         fps: number | null;
       };
     };
@@ -301,9 +307,11 @@ const ViewerQualityContext = createContext<ViewerQualityState | null>(null);
 
 function ViewerQualityProvider({
   requestedTier,
+  onForceTier,
   children,
 }: {
   requestedTier: ViewerQualityTier;
+  onForceTier: (tier: ViewerQualityTier) => void;
   children: ReactNode;
 }) {
   const gl = useThree((state) => state.gl);
@@ -317,6 +325,13 @@ function ViewerQualityProvider({
   }, [gl]);
   const lowPower = softwareRenderer;
   const tier: ViewerQualityTier = lowPower ? "low" : requestedTier;
+
+  useEffect(() => {
+    if (lowPower && requestedTier !== "low") {
+      onForceTier("low");
+    }
+  }, [lowPower, requestedTier, onForceTier]);
+
   const value = useMemo<ViewerQualityState>(
     () => ({
       lowPower,
@@ -338,22 +353,16 @@ function useViewerQuality(): ViewerQualityState {
 }
 
 function QualityProbe({
-  onForceTier,
+  allowAutoDegrade,
   onDegrade,
   onFps,
 }: {
-  onForceTier: (tier: ViewerQualityTier) => void;
+  allowAutoDegrade: boolean;
   onDegrade: () => void;
   onFps: (fps: number) => void;
 }) {
-  const { lowPower, tier } = useViewerQuality();
+  const { tier } = useViewerQuality();
   const probe = useRef(createFpsSample());
-
-  useEffect(() => {
-    if (lowPower) {
-      onForceTier("low");
-    }
-  }, [lowPower, onForceTier]);
 
   useFrame((_state, delta) => {
     const fps = recordFpsFrame(probe.current, delta);
@@ -361,12 +370,25 @@ function QualityProbe({
       return;
     }
     onFps(fps);
-    if (!lowPower && tier !== "low" && shouldDegradeForFps(fps)) {
+    if (allowAutoDegrade && tier !== "low" && shouldDegradeForFps(fps)) {
       onDegrade();
     }
   });
 
   return null;
+}
+
+function initialTierForPreference(preference: ViewerQualityPreference): ViewerQualityTier {
+  if (preference !== "auto") {
+    return preference;
+  }
+  if (typeof window === "undefined") {
+    return "high";
+  }
+  return initialViewerTier({
+    compact: window.innerWidth < 600,
+    coarsePointer: window.matchMedia("(pointer: coarse)").matches,
+  });
 }
 
 function ViewerAdaptiveDpr() {
@@ -923,15 +945,12 @@ export default function EngineViewer({
   const cameraConfig = SCENE_CAMERAS[sceneMode];
   const [scenePending, setScenePending] = useState(false);
   const [retryKey, setRetryKey] = useState(0);
-  const [qualityTier, setQualityTier] = useState<ViewerQualityTier>(() => {
-    if (typeof window === "undefined") {
-      return "high";
-    }
-    return initialViewerTier({
-      compact: window.innerWidth < 600,
-      coarsePointer: window.matchMedia("(pointer: coarse)").matches,
-    });
-  });
+  const [qualityPreference, setQualityPreference] = useState<ViewerQualityPreference>(() =>
+    readViewerQualityPreference(),
+  );
+  const [qualityTier, setQualityTier] = useState<ViewerQualityTier>(() =>
+    initialTierForPreference(readViewerQualityPreference()),
+  );
   const lastFpsRef = useRef<number | null>(null);
   const cameraControlsRef = useRef<CameraControls>(null);
   const { active: loadingActive, progress } = useProgress();
@@ -972,6 +991,20 @@ export default function EngineViewer({
 
   const handleFpsSample = useCallback((fps: number) => {
     lastFpsRef.current = fps;
+  }, []);
+
+  useEffect(() => {
+    const syncPreference = () => {
+      const nextPreference = readViewerQualityPreference();
+      setQualityPreference(nextPreference);
+      setQualityTier(initialTierForPreference(nextPreference));
+    };
+    window.addEventListener(VIEWER_QUALITY_EVENT, syncPreference);
+    window.addEventListener("storage", syncPreference);
+    return () => {
+      window.removeEventListener(VIEWER_QUALITY_EVENT, syncPreference);
+      window.removeEventListener("storage", syncPreference);
+    };
   }, []);
 
   const handleViewerKeyDown = (event: ReactKeyboardEvent<HTMLElement>) => {
@@ -1021,6 +1054,7 @@ export default function EngineViewer({
         selectedSystemId,
         cameraPosition: cameraControlsRef.current?.camera.position.toArray() ?? null,
         qualityTier,
+        qualityPreference,
         fps: lastFpsRef.current,
       }),
     };
@@ -1038,6 +1072,7 @@ export default function EngineViewer({
     sceneMode,
     selectedSystemId,
     qualityTier,
+    qualityPreference,
   ]);
 
   return (
@@ -1050,6 +1085,7 @@ export default function EngineViewer({
       aria-keyshortcuts="ArrowLeft ArrowRight ArrowUp ArrowDown + -"
       aria-busy={loading}
       data-quality-tier={qualityTier}
+      data-quality-preference={qualityPreference}
       onKeyDown={handleViewerKeyDown}
       onPointerDown={(event) => {
         if (event.pointerType === "mouse") {
@@ -1115,9 +1151,9 @@ export default function EngineViewer({
             }
           }}
         >
-          <ViewerQualityProvider requestedTier={qualityTier}>
+          <ViewerQualityProvider requestedTier={qualityTier} onForceTier={handleForceQualityTier}>
             <QualityProbe
-              onForceTier={handleForceQualityTier}
+              allowAutoDegrade={qualityPreference === "auto"}
               onDegrade={handleDegradeQuality}
               onFps={handleFpsSample}
             />
