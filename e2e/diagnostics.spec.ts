@@ -68,4 +68,41 @@ test.describe("diagnóstico rápido", () => {
       "Verificar e completar o fluido de arrefecimento",
     );
   });
+
+  test("abre o simulador de compressão em diagnóstico relacionado e avalia leituras", async ({
+    page,
+  }) => {
+    await page.goto("/?aba=diagnostico&diagnostico=diag.engine.oil-smoke");
+    const sim = page.getByTestId("compression-sim");
+    await expect(sim).toBeVisible();
+    await expect(sim).toContainText("Referência: 9–12 bar");
+
+    for (const [cylinder, value] of [
+      ["1", "11"],
+      ["2", "11,2"],
+      ["3", "10,8"],
+      ["4", "11,1"],
+    ] as const) {
+      await sim.getByLabel(`Cilindro ${cylinder} (bar)`).fill(value);
+    }
+    await sim.getByRole("button", { name: "Avaliar leituras" }).click();
+    await expect(sim.getByTestId("compression-result")).toContainText(
+      "Dentro da faixa de referência",
+    );
+
+    await sim.getByLabel("Cilindro 2 (bar)").fill("6");
+    await sim.getByRole("button", { name: "Avaliar leituras" }).click();
+    await expect(sim.getByTestId("compression-result")).toContainText(
+      "Compressão abaixo do mínimo",
+    );
+    await expect(sim.getByTestId("compression-result")).toContainText(
+      "abaixo do mínimo de 7,5 bar",
+    );
+
+    await sim.getByLabel("Cilindro 1 (bar)").fill("");
+    await sim.getByRole("button", { name: "Avaliar leituras" }).click();
+    await expect(sim.getByTestId("compression-result")).toContainText(
+      "Leituras incompletas ou inválidas",
+    );
+  });
 });

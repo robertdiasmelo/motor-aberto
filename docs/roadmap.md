@@ -106,8 +106,9 @@
 
 - Mapa do cofre com foto real e hotspots.
 - Árvores de falha (não pega, superaquece, não carrega, etc.).
-- Multímetro e teste de compressão simulados.
-- Diário de manutenção do veículo.
+- [x] Teste de compressão simulado (leitura dos 4 cilindros em bar, faixa 9–12 bar / mínimo 7,5 bar / diferença máx. 3 bar — Haynes 2C•2 e tabela AP 1.6 8V 10–12 bar).
+- [ ] Multímetro simulado (tensões/resistências dependentes de dados confirmados na unidade).
+- [x] Diário de manutenção do veículo.
 
 **Critério de aceite:** diagnosticar 3 falhas comuns seguindo a árvore e conferir no carro real.
 

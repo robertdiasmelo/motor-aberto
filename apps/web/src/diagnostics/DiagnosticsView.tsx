@@ -1,6 +1,7 @@
 import type { Diagnostic, Part, Source, System } from "@motor-aberto/schema";
-import { Fragment, useEffect, useState } from "react";
+import { Fragment, lazy, Suspense, useEffect, useState } from "react";
 import { markDiagnosticViewed } from "../progress";
+import { mentionsCompression } from "./compressionTest";
 import {
   clearDiagnosticChecks,
   completedCheckCount,
@@ -8,6 +9,8 @@ import {
   toggleDiagnosticCheck,
   writeDiagnosticChecks,
 } from "./diagnosticChecks";
+
+const CompressionSimulator = lazy(() => import("./CompressionSimulator"));
 
 type DiagnosticsViewProps = {
   vehicleId: string;
@@ -48,6 +51,20 @@ export default function DiagnosticsView({
   const selected = diagnostics.find((diagnostic) => diagnostic.id === selectedId);
   const validCheckIds = selected ? new Set(selected.checks.map((check) => check.id)) : undefined;
   const doneCount = selected ? completedCheckCount(checkedChecks, selected.id, validCheckIds) : 0;
+  const showsCompressionSimulator = selected
+    ? mentionsCompression(
+        [
+          selected.summary,
+          selected.conclusion,
+          ...selected.checks.flatMap((check) => [
+            check.title,
+            check.test,
+            check.expected,
+            check.ifFailed,
+          ]),
+        ].join(" "),
+      )
+    : false;
 
   const persistChecks = (next: typeof checkedChecks) => {
     setCheckedChecks(next);
@@ -210,6 +227,16 @@ export default function DiagnosticsView({
             <h3>Conclusão</h3>
             <p>{selected.conclusion}</p>
           </section>
+
+          {showsCompressionSimulator ? (
+            <Suspense
+              fallback={
+                <p className="diagnostic-detail__footer">Carregando simulador de compressão…</p>
+              }
+            >
+              <CompressionSimulator />
+            </Suspense>
+          ) : null}
 
           <footer className="diagnostic-detail__footer">
             <p className="diagnostic-detail__review">

@@ -5828,6 +5828,58 @@ a.brand:hover .brand__title span {
   line-height: 1.5;
 }
 
+.compression-sim {
+  display: grid;
+  gap: 10px;
+}
+
+.compression-sim__form {
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+.compression-sim__readings {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 8px;
+}
+
+.compression-sim__result {
+  display: grid;
+  gap: 6px;
+  padding: 10px 12px;
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  background: #111;
+}
+
+.compression-sim__result h4 {
+  margin: 0;
+  font-size: 14px;
+}
+
+.compression-sim__result p {
+  margin: 0;
+}
+
+.compression-sim__result.is-ok {
+  border-color: rgba(110, 231, 168, 0.4);
+  background: rgba(110, 231, 168, 0.06);
+}
+
+.compression-sim__result.is-attention,
+.compression-sim__result.is-invalid {
+  border-color: rgba(240, 179, 90, 0.45);
+  background: rgba(240, 179, 90, 0.08);
+}
+
+@media (max-width: 560px) {
+  .compression-sim__readings {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
 .diagnostic-detail__footer {
   display: grid;
   gap: 6px;
