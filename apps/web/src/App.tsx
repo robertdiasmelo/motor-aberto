@@ -1,6 +1,6 @@
 import type { Assembly, Confidence, Diagnostic, Part, Procedure } from "@motor-aberto/schema";
 import type { KeyboardEvent as ReactKeyboardEvent, MouseEvent as ReactMouseEvent } from "react";
-import { lazy, Suspense, useEffect, useMemo, useRef, useState } from "react";
+import { lazy, Suspense, useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { FeedbackPreferences } from "./components/FeedbackPreferences";
 import { Icon, type IconName } from "./components/Icon";
 import { InfoSheet, type InfoTopic } from "./components/InfoSheet";
@@ -31,7 +31,7 @@ import {
   searchPartDetails,
 } from "./partDetail";
 import { CONFIDENCE_LABELS, REVIEW_LABELS, type ReviewStatus } from "./partLabels";
-import ProceduresView from "./procedures/ProceduresView";
+import ProceduresView, { type ProcedureLinkState } from "./procedures/ProceduresView";
 import { markPartViewed } from "./progress";
 import QuizView from "./quiz/QuizView";
 import { matchesText } from "./search";
@@ -459,6 +459,15 @@ function initialViewMode(): ViewMode {
   return (aba && VIEW_MODE_PARAM[aba.toLowerCase()]) || "catalog";
 }
 
+function initialProcedureStepIndex(): number | null {
+  const raw = initialQueryParam("etapa");
+  if (!raw) {
+    return null;
+  }
+  const parsed = Number(raw);
+  return Number.isInteger(parsed) && parsed >= 1 ? parsed - 1 : null;
+}
+
 function VehicleWorkspace({
   catalog,
   onSelectVehicle,
@@ -491,11 +500,41 @@ function VehicleWorkspace({
   const [selectedSystemId, setSelectedSystemId] = useState<string | null>(() =>
     initialQueryParam("sistema"),
   );
-  const [procedureRequest, setProcedureRequest] = useState<{ id: string; token: number } | null>(
-    null,
-  );
+  const [procedureRequest, setProcedureRequest] = useState<{
+    id: string;
+    stepIndex?: number;
+    token: number;
+  } | null>(() => {
+    if (viewMode !== "procedures") {
+      return null;
+    }
+    const id = initialQueryParam("procedimento");
+    if (!id) {
+      return null;
+    }
+    return { id, stepIndex: initialProcedureStepIndex() ?? undefined, token: 0 };
+  });
   const [diagnosticRequest, setDiagnosticRequest] = useState<{ id: string; token: number } | null>(
-    null,
+    () => {
+      if (viewMode !== "diagnostics") {
+        return null;
+      }
+      const id = initialQueryParam("diagnostico");
+      return id ? { id, token: 0 } : null;
+    },
+  );
+  const [procedureLink, setProcedureLink] = useState<ProcedureLinkState | null>(() => {
+    if (viewMode !== "procedures") {
+      return null;
+    }
+    const id = initialQueryParam("procedimento");
+    return id ? { id, stepIndex: initialProcedureStepIndex() ?? 0, mode: "guided" } : null;
+  });
+  const [activeDiagnosticId, setActiveDiagnosticId] = useState<string | null>(() =>
+    viewMode === "diagnostics" ? initialQueryParam("diagnostico") : null,
+  );
+  const [activeGuidedStepId, setActiveGuidedStepId] = useState<string | null>(() =>
+    viewMode === "path" ? initialQueryParam("trilha") : null,
   );
   const [maintenanceRequest, setMaintenanceRequest] = useState<{
     procedureId?: string;
@@ -544,13 +583,42 @@ function VehicleWorkspace({
     } else {
       params.delete("sistema");
     }
+    if (viewMode === "procedures" && procedureLink) {
+      params.set("procedimento", procedureLink.id);
+      if (procedureLink.mode === "guided") {
+        params.set("etapa", String(procedureLink.stepIndex + 1));
+      } else {
+        params.delete("etapa");
+      }
+    } else {
+      params.delete("procedimento");
+      params.delete("etapa");
+    }
+    if (viewMode === "diagnostics" && activeDiagnosticId) {
+      params.set("diagnostico", activeDiagnosticId);
+    } else {
+      params.delete("diagnostico");
+    }
+    if (viewMode === "path" && activeGuidedStepId) {
+      params.set("trilha", activeGuidedStepId);
+    } else {
+      params.delete("trilha");
+    }
     const query = params.toString();
     const next = `${window.location.pathname}${query ? `?${query}` : ""}${window.location.hash}`;
     const current = `${window.location.pathname}${window.location.search}${window.location.hash}`;
     if (next !== current) {
       window.history.replaceState({}, "", next);
     }
-  }, [viewMode, selectedPartId, selectedSystemId, viewerScene]);
+  }, [
+    viewMode,
+    selectedPartId,
+    selectedSystemId,
+    viewerScene,
+    procedureLink,
+    activeDiagnosticId,
+    activeGuidedStepId,
+  ]);
 
   const goHome = () => {
     setViewMode("catalog");
@@ -563,6 +631,11 @@ function VehicleWorkspace({
     setHelpOpen(false);
     setVehicleSheetOpen(false);
     setProcedurePlayerActive(false);
+    setProcedureRequest(null);
+    setDiagnosticRequest(null);
+    setProcedureLink(null);
+    setActiveDiagnosticId(null);
+    setActiveGuidedStepId(null);
     setExplode(0);
     setShowLabels(false);
     setTransparent(false);
@@ -867,8 +940,21 @@ function VehicleWorkspace({
     setProcedurePlayerActive(false);
   };
 
+  const handleProcedureLinkChange = useCallback((state: ProcedureLinkState | null) => {
+    setProcedureLink(state);
+  }, []);
+
+  const handleDiagnosticChange = useCallback((diagnosticId: string | null) => {
+    setActiveDiagnosticId(diagnosticId);
+  }, []);
+
+  const handleGuidedStepChange = useCallback((stepId: string) => {
+    setActiveGuidedStepId(stepId);
+  }, []);
+
   const openRelatedProcedure = (procedureId: string) => {
     setProcedureRequest({ id: procedureId, token: Date.now() });
+    setProcedureLink({ id: procedureId, stepIndex: 0, mode: "guided" });
     setSelectedPartId(null);
     setDetailSheetOpen(false);
     setFiltersOpen(false);
@@ -877,6 +963,7 @@ function VehicleWorkspace({
 
   const openRelatedDiagnostic = (diagnosticId: string) => {
     setDiagnosticRequest({ id: diagnosticId, token: Date.now() });
+    setActiveDiagnosticId(diagnosticId);
     setSelectedPartId(null);
     setDetailSheetOpen(false);
     setFiltersOpen(false);
@@ -1295,6 +1382,8 @@ function VehicleWorkspace({
                     onOpenProcedure={openRelatedProcedure}
                     onOpenDiagnostic={openRelatedDiagnostic}
                     onOpenQuiz={() => changeViewMode("quiz")}
+                    initialStepId={activeGuidedStepId}
+                    onStepChange={handleGuidedStepChange}
                   />
                 </Suspense>
               ) : (
@@ -1325,6 +1414,8 @@ function VehicleWorkspace({
                 onSelectPart={setSelectedPartId}
                 onPlayerChange={setProcedurePlayerActive}
                 initialProcedureId={procedureRequest?.id ?? null}
+                initialStepIndex={procedureRequest?.stepIndex ?? null}
+                onLinkChange={handleProcedureLinkChange}
                 onOpenMaintenance={(procedureId) =>
                   setMaintenanceRequest({ procedureId, token: Date.now() })
                 }
@@ -1340,6 +1431,7 @@ function VehicleWorkspace({
                 systems={catalog.systems}
                 sources={catalog.sources}
                 initialDiagnosticId={diagnosticRequest?.id ?? null}
+                onDiagnosticChange={handleDiagnosticChange}
                 onSelectPart={(partId) => {
                   setSelectedPartId(partId);
                   setDetailLayerRequest(null);

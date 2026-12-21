@@ -16,6 +16,7 @@ type DiagnosticsViewProps = {
   systems: System[];
   sources: Source[];
   initialDiagnosticId?: string | null;
+  onDiagnosticChange?: (diagnosticId: string | null) => void;
   onSelectPart?: (partId: string) => void;
 };
 
@@ -32,6 +33,7 @@ export default function DiagnosticsView({
   systems,
   sources,
   initialDiagnosticId = null,
+  onDiagnosticChange,
   onSelectPart,
 }: DiagnosticsViewProps) {
   const [selectedId, setSelectedId] = useState<string | null>(() =>
@@ -57,6 +59,14 @@ export default function DiagnosticsView({
       markDiagnosticViewed(vehicleId, selected.id);
     }
   }, [vehicleId, selected]);
+
+  useEffect(() => {
+    onDiagnosticChange?.(selectedId);
+  }, [onDiagnosticChange, selectedId]);
+
+  useEffect(() => {
+    return () => onDiagnosticChange?.(null);
+  }, [onDiagnosticChange]);
 
   return (
     <div className="diagnostics">

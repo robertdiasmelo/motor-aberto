@@ -40,7 +40,15 @@ type ProceduresViewProps = {
   onSelectPart: (partId: string | null) => void;
   onPlayerChange?: (active: boolean) => void;
   initialProcedureId?: string | null;
+  initialStepIndex?: number | null;
+  onLinkChange?: (state: ProcedureLinkState | null) => void;
   onOpenMaintenance?: (procedureId: string) => void;
+};
+
+export type ProcedureLinkState = {
+  id: string;
+  stepIndex: number;
+  mode: ProcedureMode;
 };
 
 function readCompletedIds(vehicleId: string): string[] {
@@ -104,14 +112,22 @@ export default function ProceduresView({
   onSelectPart,
   onPlayerChange,
   initialProcedureId = null,
+  initialStepIndex = null,
+  onLinkChange,
   onOpenMaintenance,
 }: ProceduresViewProps) {
-  const [procedureId, setProcedureId] = useState<string | null>(() =>
+  const initialProcedure =
     initialProcedureId && procedures.some((item) => item.id === initialProcedureId)
-      ? initialProcedureId
-      : null,
-  );
-  const [stepIndex, setStepIndex] = useState(0);
+      ? (procedures.find((item) => item.id === initialProcedureId) ?? null)
+      : null;
+  const [procedureId, setProcedureId] = useState<string | null>(initialProcedure?.id ?? null);
+  const [stepIndex, setStepIndex] = useState(() => {
+    if (!initialProcedure) {
+      return 0;
+    }
+    const maxStep = Math.max(0, initialProcedure.steps.length - 1);
+    return Math.min(Math.max(0, Math.trunc(initialStepIndex ?? 0)), maxStep);
+  });
   const [completed, setCompleted] = useState(false);
   const [explode, setExplode] = useState(0);
   const [showLabels, setShowLabels] = useState(true);
@@ -139,6 +155,18 @@ export default function ProceduresView({
   useEffect(() => {
     onPlayerChange?.(playerActive);
   }, [playerActive, onPlayerChange]);
+
+  useEffect(() => {
+    if (!procedureId || completed || challengeFinished) {
+      onLinkChange?.(null);
+      return;
+    }
+    onLinkChange?.({ id: procedureId, stepIndex, mode });
+  }, [challengeFinished, completed, onLinkChange, mode, procedureId, stepIndex]);
+
+  useEffect(() => {
+    return () => onLinkChange?.(null);
+  }, [onLinkChange]);
 
   useEffect(() => {
     if (!completionVisible) {

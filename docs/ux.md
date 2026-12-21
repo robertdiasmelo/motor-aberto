@@ -47,4 +47,4 @@ O mapa de cobertura e a arquitetura de apresentação estão em [coverage-gol-g2
 
 ## Testes
 
-- `pnpm test:e2e` cobre os fluxos existentes e novos cenários em `e2e/usability.spec.ts`, `e2e/accessibility.spec.ts`, `e2e/vehicles.spec.ts` e `e2e/viewer.spec.ts`: ajuda rápida, painéis de filtro/ficha no celular, ordem etapa → 3D, ausência de rolagem horizontal, link do logo, skip link, abas por teclado, fontes com links, limpar busca, foco em diálogos, preferência de qualidade do 3D persistida e densidade de pixels do canvas 3D no celular (DPR 3).
+- `pnpm test:e2e` cobre os fluxos existentes e novos cenários em `e2e/usability.spec.ts`, `e2e/accessibility.spec.ts`, `e2e/vehicles.spec.ts`, `e2e/viewer.spec.ts` e `e2e/deep-links.spec.ts`: ajuda rápida, painéis de filtro/ficha no celular, ordem etapa → 3D, ausência de rolagem horizontal, link do logo, skip link, abas por teclado, fontes com links, limpar busca, foco em diálogos, preferência de qualidade do 3D persistida, densidade de pixels do canvas 3D no celular (DPR 3) e deep links de procedimento/etapa, diagnóstico e etapa da trilha com recarga.

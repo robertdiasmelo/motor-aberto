@@ -1,5 +1,5 @@
 import type { GuidedPath, GuidedPathAction } from "@motor-aberto/schema";
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import { Icon, type IconName } from "../components/Icon";
 import {
   type GuidedPathProgress,
@@ -17,6 +17,8 @@ type GuidedPathViewProps = {
   onOpenProcedure: (procedureId: string) => void;
   onOpenDiagnostic: (diagnosticId: string) => void;
   onOpenQuiz: () => void;
+  initialStepId?: string | null;
+  onStepChange?: (stepId: string) => void;
 };
 
 const ACTION_ICONS: Record<GuidedPathAction["kind"], IconName> = {
@@ -43,11 +45,17 @@ export default function GuidedPathView({
   onOpenProcedure,
   onOpenDiagnostic,
   onOpenQuiz,
+  initialStepId = null,
+  onStepChange,
 }: GuidedPathViewProps) {
   const steps = guidedPath.steps;
-  const [progress, setProgress] = useState<GuidedPathProgress>(() =>
-    loadGuidedPathProgress(vehicleId, steps),
-  );
+  const [progress, setProgress] = useState<GuidedPathProgress>(() => {
+    const loaded = loadGuidedPathProgress(vehicleId, steps);
+    if (initialStepId && steps.some((step) => step.id === initialStepId)) {
+      return { ...loaded, activeStepId: initialStepId };
+    }
+    return loaded;
+  });
   const [announcement, setAnnouncement] = useState("");
 
   const completedSet = useMemo(
@@ -55,10 +63,17 @@ export default function GuidedPathView({
     [progress.completedStepIds],
   );
   const activeStep = steps.find((step) => step.id === progress.activeStepId) ?? steps[0] ?? null;
+  const activeStepId = activeStep?.id ?? null;
   const activeIndex = activeStep ? steps.indexOf(activeStep) : 0;
   const completedCount = progress.completedStepIds.length;
   const allCompleted = steps.length > 0 && completedCount === steps.length;
   const percent = steps.length > 0 ? Math.round((completedCount / steps.length) * 100) : 0;
+
+  useEffect(() => {
+    if (activeStepId) {
+      onStepChange?.(activeStepId);
+    }
+  }, [activeStepId, onStepChange]);
 
   if (!activeStep) {
     return null;

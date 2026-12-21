@@ -34,4 +34,41 @@ test.describe("deep links", () => {
     );
     await expect(page.getByTestId("guided-path")).toBeVisible();
   });
+
+  test("abre e sincroniza procedimento com etapa, diagnóstico e etapa da trilha", async ({
+    page,
+  }) => {
+    await page.goto("/?aba=procedimentos&procedimento=proc.engine.timing-belt&etapa=4");
+    const player = page.getByTestId("procedure-player");
+    await expect(player).toHaveAttribute("data-procedure-id", "proc.engine.timing-belt");
+    await expect(player).toHaveAttribute("data-step", "4");
+
+    await page.getByRole("button", { name: "Próxima" }).click();
+    await expect(player).toHaveAttribute("data-step", "5");
+    await expect(page).toHaveURL(/aba=procedimentos/);
+    await expect(page).toHaveURL(/procedimento=proc\.engine\.timing-belt/);
+    await expect(page).toHaveURL(/etapa=5/);
+
+    await page.reload();
+    await expect(page.getByTestId("procedure-player")).toHaveAttribute("data-step", "5");
+
+    await page.goto("/?aba=diagnostico&diagnostico=diag.ignition.rough-idle");
+    await expect(page.getByTestId("diagnostic-detail")).toContainText(
+      "Marcha lenta irregular ou consumo alto",
+    );
+    await page.goto("/?aba=diagnostico&diagnostico=diag.cooling.overheat");
+    await expect(
+      page.getByTestId("diagnostic-detail").getByRole("heading", { name: "Motor superaquece" }),
+    ).toBeVisible();
+    await page.getByTestId("diagnostic-card").filter({ hasText: "Marcha lenta irregular" }).click();
+    await expect(page).toHaveURL(/diagnostico=diag\.ignition\.rough-idle/);
+
+    await page.goto("/?aba=trilha&trilha=path.engine.movement");
+    const guidedStep = page.getByTestId("guided-step");
+    await expect(page.getByTestId("guided-path")).toBeVisible();
+    await expect(guidedStep).toHaveAttribute("data-step-id", "path.engine.movement");
+    await page.getByRole("button", { name: /O que mantém o motor vivo/ }).click();
+    await expect(guidedStep).toHaveAttribute("data-step-id", "path.engine.systems");
+    await expect(page).toHaveURL(/trilha=path\.engine\.systems/);
+  });
 });
