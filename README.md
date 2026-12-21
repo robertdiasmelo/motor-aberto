@@ -138,7 +138,7 @@ motor-aberto/
 ## Referências
 
 - [docs/audit.md](docs/audit.md) — auditoria geral do projeto e acompanhamento das melhorias.
-- [docs/plano-aprendizagem.md](docs/plano-aprendizagem.md) — plano para transformar quiz, trilha, procedimentos e diagnóstico em raciocínio mecânico baseado em evidências (próximo grande ciclo).
+- [docs/plano-aprendizagem.md](docs/plano-aprendizagem.md) — plano para transformar quiz, trilha, procedimentos e diagnóstico em raciocínio mecânico baseado em evidências, com **bancada interativa 3D para desmontar, substituir e remontar peças** (próximo grande ciclo).
 - [docs/coverage-gol-g2.md](docs/coverage-gol-g2.md) — diagnóstico de cobertura do catálogo Gol G2 (174 peças, lacunas por sistema, arquitetura de apresentação em camadas e critérios de pronto).
 - [docs/plan-cobertura-gol-g2.md](docs/plan-cobertura-gol-g2.md) — plano de continuidade em 8 lotes verticais, fundação do detalhe progressivo e checklist do próximo lote (Arrefecimento).
 - [docs/coverage-catalogo-gol-g2-2008.md](docs/coverage-catalogo-gol-g2-2008.md) — apêndice com o mapa dos 234 grupos do catálogo Gol/Saveiro G2 (Edição 06/2008) por sistema.

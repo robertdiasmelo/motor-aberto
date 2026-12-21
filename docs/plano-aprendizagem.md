@@ -2,20 +2,21 @@
 
 **Status:** planejado (próximo grande ciclo, após a conclusão do plano atual de cobertura/OEMs e polimento).  
 **Data:** 21/12/2026.  
-**Escopo:** Quiz, Trilha, Procedimentos, Diagnóstico, Catálogo/3D e modelo de progresso local.  
+**Escopo:** Quiz, Trilha, Procedimentos, Diagnóstico, **Bancada interativa 3D (desmontar, substituir e remontar)**, Catálogo/3D e modelo de progresso local.
+
 **Relação com os outros documentos:** complementa [roadmap.md](roadmap.md) (Fases 4 e 5), [audit.md](audit.md), [quiz.md](quiz.md), [procedures.md](procedures.md) e [coverage-gol-g2.md](coverage-gol-g2.md). Não altera a regra de ouro: nada vira `verified` sem conferência humana/física.
 
 ---
 
 ## 1. Resumo executivo
 
-O Motor Aberto já tem uma base rara: catálogo técnico rastreável, 3D interativo, procedimentos, diagnósticos e uma trilha guiada. O problema agora não é falta de conteúdo, e sim **o que o usuário é convidado a fazer com ele**. Hoje o quiz testa principalmente reconhecimento de nomes; a trilha mede leitura e cliques; os procedimentos medem seguir uma sequência visível; os diagnósticos medem marcar uma lista. O usuário reconhece a resposta, mas ainda não precisa **decidir com evidência, prever consequência nem explicar um mecanismo**.
+O Motor Aberto já tem uma base rara: catálogo técnico rastreável, 3D interativo, procedimentos, diagnósticos e uma trilha guiada. O problema agora não é falta de conteúdo, e sim **o que o usuário é convidado a fazer com ele**. Hoje o quiz testa principalmente reconhecimento de nomes; a trilha mede leitura e cliques; os procedimentos medem seguir uma sequência visível; os diagnósticos medem marcar uma lista. O usuário reconhece a resposta, mas ainda não precisa **decidir com evidência, prever consequência, explicar um mecanismo, desmontar, substituir uma peça nem remontar com segurança**.
 
-A proposta deste plano é transformar o app em um **laboratório de raciocínio mecânico baseado em evidências**. A experiência central deixa de ser “Qual peça é esta?” e passa a ser:
+A proposta deste plano é transformar o app em um **laboratório de raciocínio mecânico baseado em evidências e prática de bancada**. A experiência central deixa de ser “Qual peça é esta?” e passa a ser:
 
-> **Caso → evidências → hipóteses → próxima decisão → consequência → feedback explicado → domínio → revisão espaçada.**
+> **Caso → evidências → hipóteses → próxima decisão → consequência → desmontar / substituir / remontar com segurança → verificação → feedback explicado → domínio → revisão espaçada.**
 
-O mesmo motor de competências, itens, evidências e domínio alimentará todas as áreas — não apenas o quiz. O diferencial não é um chatbot nem uma trilha de vídeos: é um ciclo integrado de aprendizagem prática, local-first, rastreável nas fontes e conectado ao carro, ao 3D, aos procedimentos e aos diagnósticos reais do Gol G2.
+O aluno não para no diagnóstico: ele entra na **Bancada Interativa**, remove fixadores e componentes, identifica a falha, troca ou corrige a peça, aplica vedação/consumíveis, remonta na ordem e no torque corretos, executa as verificações finais e vê o resultado no próprio modelo 3D do veículo. O mesmo motor de competências, itens, evidências, regras de bancada e domínio alimentará todas as áreas — não apenas o quiz. O diferencial não é um chatbot nem uma trilha de vídeos: é um ciclo integrado de aprendizagem prática, local-first, rastreável nas fontes e conectado ao carro, ao 3D, aos procedimentos e aos diagnósticos reais do Gol G2.
 
 **Princípio editorial do plano:** uma pergunta boa não é a que esconde a resposta com palavras difíceis; é a que exige uma operação mental útil (interpretar, prever, escolher, justificar, diagnosticar ou agir com segurança) e dá feedback que muda o entendimento de quem errou.
 
@@ -80,13 +81,14 @@ O mesmo motor de competências, itens, evidências e domínio alimentará todas 
 
 - A árvore já vem ordenada: o usuário segue a lista, não decide qual evidência coletar primeiro, qual teste é mais barato/seguro ou como uma leitura descarta hipóteses.
 - Não há caso com hipótese inicial, evidências conflitantes, red herrings, custo de teste, risco de ação errada ou relatório final.
+- O diagnóstico termina no checklist/relatório: o aluno não remove um fixador, não abre a tampa, não substitui a peça, não aplica junta/vedação e não remonta/testa o resultado.
 - O conhecimento de diagnóstico não é avaliado nem ligado ao quiz/trilha; o simulador de compressão não conversa com os checklists.
 
 ### 2.5 Catálogo e 3D
 
 - A ficha da peça tem explicação, analogia, fatos técnicos, kits, relações, 3D e prévia; é excelente para consulta, mas **passiva** para aprendizagem.
 - Não há “saída” após ler uma ficha (uma pergunta curta, um caso relacionado ou uma aplicação para verificar se entendeu).
-- O 3D é uma vitrine poderosa, mas não é usado como avaliação (“toque no componente que…”, “qual destes é o atuador…”).
+- O 3D é uma vitrine poderosa de inspeção, mas **não permite intervenção**: não dá para desparafusar, remover, desconectar, extrair uma peça, trocar, instalar, apertar em sequência/torque e remontar. O aluno vê o sistema, mas nunca pratica a ordem, a ferramenta, a fixação e as consequências de uma ação.
 
 ### 2.6 Transversal
 
@@ -108,6 +110,7 @@ O mesmo motor de competências, itens, evidências e domínio alimentará todas 
 8. **Acessibilidade e mobile-first.** Alvos ≥ 44 px, teclado completo, leitor de tela, `aria-live` para resultados, contraste AA, sem depender só de cor, `prefers-reduced-motion`, linguagem simples e tom adulto/profissional. Sem pressão de tempo por padrão.
 9. **Orçamento e desempenho.** Novos motores e bancos de conteúdo entram em chunks lazy e respeitam os gates de orçamento (shell < 150 KB gzip, conteúdo < 255 KB, CSS < 17,5 KB; revisar limites com justificativa medida se necessário).
 10. **Nada de conteúdo inventado por IA em runtime.** A autoria é curada e versionada; templates determinísticos só podem combinar fatos estruturados já revisados e passam por lint de qualidade. Sem “chatbot que sabe tudo” sem fonte.
+11. **Aprender também é mão na massa.** Diagnóstico só fecha quando o aluno consegue executar o reparo em um ambiente seguro: remover fixadores/peças na ordem certa, substituir o componente, vedar, remontar com torque/sequência e verificar o resultado. A bancada interativa ensina erro e recuperação, não só acerto.
 
 ---
 
@@ -119,11 +122,12 @@ O nome de trabalho é **Mesa de Diagnóstico** (também pode ser apresentado com
 2. **Evidências coletáveis.** O usuário escolhe quais observações/medições fazer (visual, multímetro, compressão, pressão de óleo, temperatura, vazamento, teste com óleo etc.). Cada escolha consome tempo/custo e devolve um resultado verossímil, rastreável e, quando não houver valor consolidado nas fontes, explicitamente qualitativo (“há tensão / não há tensão”, “sem referência numérica validada”).
 3. **Quadro de hipóteses vivo.** As hipóteses possíveis ficam visíveis em três estados — possível, provável, descartada — e cada evidência mostra por que reforça ou elimina uma hipótese. O usuário pratica raciocínio bayesiano qualitativo, sem falsa precisão estatística.
 4. **Decisão e consequência.** Antes de condenar uma peça ou executar um passo, o usuário escolhe a próxima ação. O app mostra a consequência técnica e de segurança (inclusive quando a ação correta é “pare e encaminhe” ou “não teste assim”).
-5. **Fechamento com relatório.** O caso termina em um diagnóstico fundamentado e um pequeno relatório local: hipótese final, evidências usadas, testes desnecessários, red flags de segurança, próximo passo recomendado e fontes. Exportável em texto/CSV para levar ao mecânico.
-6. **Caderno de evidências.** Durante casos e procedimentos, o usuário registra achados e decisões; o caderno local guarda o raciocínio, sugere revisões e entra no backup. Isso transforma o app em ferramenta de estudo _e_ de preparação para a conversa real com o profissional.
-7. **Ciclo de domínio entre módulos.** Errou um item sobre mistura pobre? O app mostra a ficha, o kit, o trecho do procedimento e o caso relacionado; agenda uma variação para depois; a próxima sessão mistura revisão vencida + habilidade fraca + desafio de transferência. A trilha, os procedimentos e o 3D usam o mesmo modelo de competências.
+5. **Bancada interativa 3D.** O aluno realmente mexe no carro virtual: seleciona a ferramenta, remove parafusos/porcas/grampos, desconecta mangueiras e conectores, retira a peça, identifica a falha, troca/repara, instala junta/vedação/consumível, remonta na ordem certa, aplica torque/ângulo e roda as verificações finais. O modelo 3D deixa de ser só visualização e passa a responder ao estado de montagem.
+6. **Fechamento com relatório.** O caso termina em um diagnóstico fundamentado e um pequeno relatório local: hipótese final, evidências usadas, testes desnecessários, red flags de segurança, próximo passo recomendado, o que foi desmontado/substituído/remontado, sobras ou erros de torque e fontes. Exportável em texto/CSV para levar ao mecânico.
+7. **Caderno de evidências.** Durante casos, procedimentos e bancada, o usuário registra achados e decisões; o caderno local guarda o raciocínio, sugere revisões e entra no backup. Isso transforma o app em ferramenta de estudo _e_ de preparação para a conversa real com o profissional.
+8. **Ciclo de domínio entre módulos.** Errou um item sobre mistura pobre? O app mostra a ficha, o kit, o trecho do procedimento e o caso relacionado; agenda uma variação para depois; a próxima sessão mistura revisão vencida + habilidade fraca + desafio de transferência. A trilha, os procedimentos, a bancada e o 3D usam o mesmo modelo de competências.
 
-**Por que é diferente do mercado:** não é um quiz de perguntas soltas, nem um curso em vídeo, nem um simulador 3D sem consequência, nem um chat de IA sem fonte. É a combinação de **conteúdo técnico real e rastreável + raciocínio diagnóstico + execução segura + domínio local explicável**, tudo dentro do mesmo carro e do mesmo catálogo.
+**Por que é diferente do mercado:** não é um quiz de perguntas soltas, nem um curso em vídeo, nem um simulador 3D de vitrine sem consequência, nem um jogo de física genérico, nem um chat de IA sem fonte. É a combinação de **conteúdo técnico real e rastreável + raciocínio diagnóstico + execução manual de desmontagem/substituição/remontagem com regras de torque, ordem e segurança + domínio local explicável**, tudo dentro do mesmo carro e do mesmo catálogo. Simuladores de desmontagem existem em jogos/treinamentos industriais; a combinação com um catálogo veicular educativo rastreável, diagnóstico por evidências, procedimentos reais do 1995 e progresso local é o que não encontramos no mercado.
 
 ---
 
@@ -131,14 +135,15 @@ O nome de trabalho é **Mesa de Diagnóstico** (também pode ser apresentado com
 
 ### 5.1 Competências e progressão
 
-Quatro competências transversais, cada uma com objetivos por sistema:
+Cinco competências transversais, cada uma com objetivos por sistema:
 
-| Competência                | O que o usuário consegue fazer                                               | Evidência de domínio                                                             |
-| -------------------------- | ---------------------------------------------------------------------------- | -------------------------------------------------------------------------------- |
-| **Identificar**            | Localizar peça/sistema e reconhecer função no contexto do carro              | Acerto em itens visuais/3D e de localização com distratores do mesmo sistema     |
-| **Entender**               | Explicar causa-efeito, princípio de funcionamento e interação entre sistemas | Predizer consequência, escolher melhor explicação, relacionar falha × sintoma    |
-| **Diagnosticar**           | Escolher evidência, interpretar leitura, descartar hipóteses e concluir      | Casos de bancada com diagnóstico correto, testes necessários e sem ação insegura |
-| **Executar com segurança** | Escolher ferramenta, torque, ordem, verificação e conduta segura             | Decisões em procedimentos e mini-simulações com consequência                     |
+| Competência                | O que o usuário consegue fazer                                               | Evidência de domínio                                                                                       |
+| -------------------------- | ---------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------- |
+| **Identificar**            | Localizar peça/sistema e reconhecer função no contexto do carro              | Acerto em itens visuais/3D e de localização com distratores do mesmo sistema                               |
+| **Entender**               | Explicar causa-efeito, princípio de funcionamento e interação entre sistemas | Predizer consequência, escolher melhor explicação, relacionar falha × sintoma                              |
+| **Diagnosticar**           | Escolher evidência, interpretar leitura, descartar hipóteses e concluir      | Casos de bancada com diagnóstico correto, testes necessários e sem ação insegura                           |
+| **Executar com segurança** | Escolher ferramenta, torque, ordem, verificação e conduta segura             | Decisões em procedimentos e mini-simulações com consequência                                               |
+| **Reparar e remontar**     | Desmontar, substituir/reparar e remontar no 3D com ordem, torque e cuidado   | Bancada concluída com zero fixador sobrando, sequência/torque corretos, sem ação insegura e teste final ok |
 
 Cada objetivo recebe um `skillId` estável (ex.: `skill.cooling.mixture_ratio`, `skill.ignition.no_start_evidence`, `skill.brakes.torque_safety`) e pode ter pré-requisitos. O mapa de domínio da barra lateral deixa de ser só explorado/entendido/praticado e passa a refletir essas competências (com detalhe no painel “Sua trilha”).
 
@@ -146,20 +151,23 @@ Cada objetivo recebe um `skillId` estável (ex.: `skill.cooling.mixture_ratio`, 
 
 Substituir os 5 tipos atuais por um conjunto de operações cognitivas. Todos podem existir como item avulso (sessão rápida) ou como passo de caso.
 
-| Tipo                 | Operação mental                                  | Exemplo de enunciado (resumo)                                                              | Como construir distratores                                                      |
-| -------------------- | ------------------------------------------------ | ------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------- |
-| `evidence-reading`   | Interpretar observação/medição                   | “Compressão medida: 11,2 / 10,8 / 6,1 / 11,0 bar. O que esses dados permitem afirmar?”     | Leituras alternativas do mesmo sistema, erros de unidade, conclusões apressadas |
-| `next-test`          | Escolher o próximo teste mais útil/seguro/barato | “Luz de óleo acesa com motor quente; manômetro em 0,8 bar a 2000 rpm. Qual próximo passo?” | Testes caros/invasivos, trocar peça sem medir, ignorar segurança                |
-| `hypothesis-match`   | Hipótese × conjunto de evidências                | “Marcha lenta irregular após lavagem do motor. Qual hipótese é mais compatível?”           | Hipóteses de outros sistemas, causa que não explica o momento do sintoma        |
-| `cause-effect`       | Predizer consequência de falha/ação              | “Se a válvula termostática travar fechada, o que se observa?”                              | Efeitos opostos, sintomas de outro sistema, exagero                             |
-| `order`              | Ordenar diagnóstico ou execução com dependências | “Qual sequência de verificação evita retrabalho e risco?”                                  | Ordens plausíveis que pulam pré-requisito ou segurança                          |
-| `measurement-spec`   | Julgar valor contra faixa/tolerância             | “Folga/leitura X está dentro do esperado para a unidade?”                                  | Valores da mesma grandeza, confundir unidade, limites de outra versão           |
-| `safety-trap`        | Reconhecer risco e conduta proibida              | “Motor quente; qual ação é insegura?”                                                      | Ações tecnicamente eficazes porém perigosas, procedimentos incompletos          |
-| `cross-system`       | Integrar dois sistemas                           | “Por que uma entrada falsa de ar pode afetar marcha lenta e consumo?”                      | Explicações de um sistema só, relações sem nexo                                 |
-| `visual-3d`          | Localizar/selecionar peça no contexto 3D         | “Toque no componente que regula a pressão de combustível.”                                 | Peças vizinhas do mesmo sistema/montagem                                        |
-| `procedure-decision` | Decidir ferramenta, torque, ordem ou verificação | “Qual ferramenta e torque para os parafusos M6 do cárter?”                                 | Ferramentas erradas, torques de outro fixador, “apertar até sentir”             |
-| `case-step`          | Avançar um caso com evidências acumuladas        | “Diante do resultado X, qual a próxima coleta de evidência?”                               | Ações prematuras, testes desnecessários, ignorar red flag                       |
-| `explain-choice`     | Escolher a melhor explicação entre hipóteses     | “Qual explicação descreve melhor o que aconteceu?”                                         | Explicações plausíveis, porém incompletas ou que contradizem a evidência        |
+| Tipo                 | Operação mental                                         | Exemplo de enunciado (resumo)                                                              | Como construir distratores                                                      |
+| -------------------- | ------------------------------------------------------- | ------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------- |
+| `evidence-reading`   | Interpretar observação/medição                          | “Compressão medida: 11,2 / 10,8 / 6,1 / 11,0 bar. O que esses dados permitem afirmar?”     | Leituras alternativas do mesmo sistema, erros de unidade, conclusões apressadas |
+| `next-test`          | Escolher o próximo teste mais útil/seguro/barato        | “Luz de óleo acesa com motor quente; manômetro em 0,8 bar a 2000 rpm. Qual próximo passo?” | Testes caros/invasivos, trocar peça sem medir, ignorar segurança                |
+| `hypothesis-match`   | Hipótese × conjunto de evidências                       | “Marcha lenta irregular após lavagem do motor. Qual hipótese é mais compatível?”           | Hipóteses de outros sistemas, causa que não explica o momento do sintoma        |
+| `cause-effect`       | Predizer consequência de falha/ação                     | “Se a válvula termostática travar fechada, o que se observa?”                              | Efeitos opostos, sintomas de outro sistema, exagero                             |
+| `order`              | Ordenar diagnóstico ou execução com dependências        | “Qual sequência de verificação evita retrabalho e risco?”                                  | Ordens plausíveis que pulam pré-requisito ou segurança                          |
+| `measurement-spec`   | Julgar valor contra faixa/tolerância                    | “Folga/leitura X está dentro do esperado para a unidade?”                                  | Valores da mesma grandeza, confundir unidade, limites de outra versão           |
+| `safety-trap`        | Reconhecer risco e conduta proibida                     | “Motor quente; qual ação é insegura?”                                                      | Ações tecnicamente eficazes porém perigosas, procedimentos incompletos          |
+| `cross-system`       | Integrar dois sistemas                                  | “Por que uma entrada falsa de ar pode afetar marcha lenta e consumo?”                      | Explicações de um sistema só, relações sem nexo                                 |
+| `visual-3d`          | Localizar/selecionar peça no contexto 3D                | “Toque no componente que regula a pressão de combustível.”                                 | Peças vizinhas do mesmo sistema/montagem                                        |
+| `procedure-decision` | Decidir ferramenta, torque, ordem ou verificação        | “Qual ferramenta e torque para os parafusos M6 do cárter?”                                 | Ferramentas erradas, torques de outro fixador, “apertar até sentir”             |
+| `case-step`          | Avançar um caso com evidências acumuladas               | “Diante do resultado X, qual a próxima coleta de evidência?”                               | Ações prematuras, testes desnecessários, ignorar red flag                       |
+| `bench-safety`       | Reconhecer pré-condição de segurança antes de mexer     | “Motor quente; o que fazer antes de abrir o circuito de arrefecimento?”                    | Ações apressadas, drenar sem aliviar pressão, soltar mola sem compressor        |
+| `bench-fastener`     | Escolher ferramenta/ordem/torque e soltar fixador no 3D | “Solte e organize os parafusos da tampa na ordem correta.”                                 | Ferramenta errada, bit/torque errado, pular fixador, soltar em ordem que empena |
+| `bench-part`         | Remover/substituir/instalar componente no 3D            | “Retire a tampa, troque a junta e recolocar sem deixar peça sobrando.”                     | Remover sem desconectar/pré-requisito, instalar junta errada, esquecer fixador  |
+| `explain-choice`     | Escolher a melhor explicação entre hipóteses            | “Qual explicação descreve melhor o que aconteceu?”                                         | Explicações plausíveis, porém incompletas ou que contradizem a evidência        |
 
 Regras de dificuldade: dificuldade não é “nome difícil”; é (a) número de hipóteses concorrentes, (b) grau de proximidade dos distratores, (c) necessidade de combinar evidências, (d) custo/risco da decisão. Um item de nível 1 pode ser diagnóstico simples desde que as opções sejam plausíveis e o enunciado não entregue a resposta.
 
@@ -242,9 +250,60 @@ type DiagnosticCaseSchema = {
   sourceIds: string[];
   review: { status: "draft" | "reviewed" | "verified"; notes?: string };
 };
+
+/** Plano executável da bancada interativa; referencia peças, kits, fixadores e passos reais. */
+type BenchProcedureSchema = {
+  id: string;
+  vehicleId: string;
+  sourceProcedureId: string; // procedimento guiado que fundamenta a bancada
+  systemId: string;
+  title: string;
+  difficulty: 1 | 2 | 3 | 4 | 5;
+  preconditions: Array<{
+    id: string;
+    label: string; // motor frio, apoiar em cavaletes, desconectar bateria, aliviar pressão...
+    required: boolean;
+    failureConsequence: string;
+    contentRefs?: string[];
+  }>;
+  nodes: Array<{
+    id: string;
+    kind: "part" | "fastener" | "connector" | "hose" | "cap" | "fluid" | "tool_step";
+    label: string;
+    partId?: string; // contrato partId existente quando houver nó de peça
+    kitItemId?: string; // item de kit/fixador vinculado no conteúdo
+    nodeName?: string; // nó do GLB ou prefixo part.*
+    anchor?: {
+      position?: [number, number, number];
+      axis?: [number, number, number];
+      rotation?: [number, number, number];
+      view?: "engine" | "vehicle";
+    };
+    requiresRemoved?: string[]; // dependências de acesso/desconexão/suporte
+    tool: string;
+    quantity?: number;
+    torque?: { value: string; unit: string; stages?: string[]; sequence?: string; angle?: string };
+    removal: string; // ação de desmontagem/desconexão
+    install?: string; // ação de montagem/substituição
+    replacementPartId?: string;
+    consumableIds?: string[];
+    consumeOnRemoval?: boolean;
+    inspect?: string[];
+    status: "reviewed" | "to-confirm";
+    sourceIds: string[];
+  }>;
+  finalChecks: Array<{
+    id: string;
+    label: string; // sem fixador sobrando, nível correto, sem vazamento, teste funcional...
+    expected: string;
+    contentRefs?: string[];
+  }>;
+  sourceIds: string[];
+  review: { status: "draft" | "reviewed" | "verified"; notes?: string };
+};
 ```
 
-`ProcedureStepSchema` ganha campos opcionais `decisions[]` (tipo `tool`, `torque`, `order`, `verification`, `safety`), com opções, feedback, consequência e `contentRefs`. Itens e casos podem referenciar `partIds`, `stepIds`, `checkIds` e `sourceIds`. Os schemas devem manter retrocompatibilidade com o conteúdo atual e permitir que procedimentos/trilha existentes funcionem sem decisões até serem enriquecidos.
+`ProcedureStepSchema` ganha campos opcionais `decisions[]` (tipo `tool`, `torque`, `order`, `verification`, `safety`), com opções, feedback, consequência e `contentRefs`. Itens, casos e bancadas podem referenciar `partIds`, `stepIds`, `checkIds`, `kitItemIds` e `sourceIds`. Os schemas devem manter retrocompatibilidade com o conteúdo atual e permitir que procedimentos/trilha existentes funcionem sem decisões até serem enriquecidos. O `BenchProcedureSchema` só pode declarar `torque` vindo de fato/fonte `reviewed`; valores `to-confirm` viram etapa “conferir na unidade” sem pontuação fechada.
 
 Arquivos propostos:
 
@@ -257,13 +316,17 @@ content/vehicles/gol-1995-cli-16/learning/
   cases/cooling.json
   cases/ignition.json
   ...
+  bench/engine.json          # planos executáveis da bancada interativa
+  bench/brakes.json
+  ...
 ```
 
 ### 5.5 Autoria e pipeline de qualidade
 
 - **Curadoria primeiro:** os primeiros itens e casos são escritos à mão a partir do conteúdo já revisado (`parts`, `technicalFacts`, `procedures`, `diagnostics`, `sources`). Nenhum fato novo sem fonte.
 - **Templates determinísticos só depois do piloto:** geradores (ex.: variação de leituras de compressão dentro da faixa; trocar sistema/peça mantendo a regra) só podem usar fatos estruturados revisados e precisam passar pelo mesmo lint e por testes de propriedades. O gerador atual de quiz é aposentado ou, no máximo, mantido como “aquecimento” opcional depois de reescrito com pools plausíveis e regras anti-leak.
-- **Lint dedicado (`learning-lint`)** no `content:lint`: IDs únicos, referências válidas, fontes existentes, explicação e misconception dos distratores, pelo menos uma habilidade por item, `status != draft` para entrar em sessão, proibição de `to-confirm` como gabarito, limite de tamanho de opções, heurística de vazamento da resposta, equilíbrio de posições ao montar sessão, cobertura mínima por sistema.
+- **Lint dedicado (`learning-lint`)** no `content:lint`: IDs únicos, referências válidas, fontes existentes, explicação e misconception dos distratores, pelo menos uma habilidade por item, `status != draft` para entrar em sessão, proibição de `to-confirm` como gabarito, limite de tamanho de opções, heurística de vazamento da resposta, equilíbrio de posições ao montar sessão, cobertura mínima por sistema. Para bancada: validar que todo `partId`, `kitItemId`, `nodeName`/âncora e `sourceProcedureId` existem; grafo de dependências sem ciclos e com todos os pré-requisitos; todo `node` tem ferramenta e ação; `finalChecks` referenciam peças/refs válidas; torque só de fonte `reviewed`; nenhum passo crítico de segurança sem consequência.
+- **Bancada não é física livre:** o motor de bancada é uma máquina de estados dirigida por dados (`BenchProcedureSchema`), com regras explícitas de pré-requisito, ferramenta, ordem, torque, consequência e recuperação. Nada de simulação física aberta que permite estados impossíveis ou softlock.
 - **Revisão humana:** itens/casos nascem `reviewed` após conferência contra fonte; `verified` só com revisor/data/evidência, seguindo o mesmo padrão do conteúdo. Casos que dependem de leitura física (ex.: código do motor, presença de opcional) ficam condicionados e avisam “confirmar na unidade”.
 - **Origem e créditos:** textos, cenários e explicações são autorais; manuais e catálogos entram como referência factual com citação, nunca como perguntas copiadas.
 
@@ -291,6 +354,18 @@ type LearnerModel = {
     { exposures: number; correct: number; lastResultAt?: string; nextReviewAt?: string }
   >;
   cases: Record<caseId, { attempts: number; bestScore?: number; completedAt?: string }>;
+  bench: Record<
+    benchId,
+    {
+      attempts: number;
+      completedAt?: string;
+      safetyViolations: number;
+      leftoverParts: number;
+      wrongTorqueCount: number;
+      reworkCount: number;
+      bestScore?: number;
+    }
+  >;
   sessions: Array<{
     id: string;
     startedAt: string;
@@ -303,7 +378,8 @@ type LearnerModel = {
 - **Atualização de domínio:** acerto aumenta a estimativa; erro reduz e registra a misconception; repetição espaçada usa intervalos crescentes (ex.: 10 min → 1 dia → 3 dias → 7 dias → 21 dias → 60 dias), com ajuste para baixo após erro. A curva exata é parâmetro de produto e será calibrada com uso real, sem telemetria.
 - **Seleção de sessão:** prioridade para revisões vencidas → habilidades mais fracas do sistema escolhido → 1–2 itens de transferência/desafio → aquecimento leve se necessário. Alvo de sucesso ~75–85% para manter desafio produtivo sem frustração.
 - **Explicabilidade:** “Por que estes itens?” mostra habilidades fracas e revisões vencidas. O usuário pode escolher “sessão rápida”, “revisão” ou “caso de bancada”.
-- **Níveis visíveis:** por competência/sistema — Não iniciado → Reconhece → Entende → Diagnostica → Executa com segurança. Sem badges infantis; selo discreto e critério claro.
+- **Níveis visíveis:** por competência/sistema — Não iniciado → Reconhece → Entende → Diagnostica → Executa com segurança → Repara e valida. Sem badges infantis; selo discreto e critério claro.
+- **Estado da bancada:** cada tentativa pode ser retomada (rascunho local versionado) com botão “Recomeçar do zero”; eventos de segurança e sobras entram no modelo local e no relatório, nunca em telemetria.
 - **Privacidade:** tudo local; nenhuma métrica sai do aparelho; opção de limpar ou exportar o histórico de aprendizagem junto do backup geral.
 
 ---
@@ -358,17 +434,48 @@ type LearnerModel = {
 - Conectar o simulador de compressão existente como uma das evidências coletáveis do caso, não mais um bloco isolado.
 - **Multímetro simulado** entra depois, com dados/resistências apenas onde houver fonte; enquanto isso, usar verificações qualitativas (continuidade, presença de tensão, terra) explicitamente marcadas.
 
-### 6.5 Catálogo, fichas e 3D → saída ativa
+### 6.5 Bancada interativa 3D — desmontar, substituir, remontar e testar
+
+É o coração da prática de reparo: depois de interpretar evidências e concluir o diagnóstico, o aluno executa o serviço no carro virtual. A bancada também pode ser aberta diretamente a partir de um procedimento ou por deep link (`?bancada=<benchId>`, `?aba=diagnostico&caso=<id>&bancada=1`).
+
+**Fluxo do aluno**
+
+1. **Preparação e segurança.** Antes de tocar no carro: checklist obrigatório (motor frio, veículo apoiado em macacos/cavaletes, bateria desconectada quando aplicável, sistema despressurizado, EPI, local ventilado). Tentar avançar sem a pré-condição mostra parada de segurança com explicação e consequência — não pontua como ação válida.
+2. **Desmontagem.** O aluno escolhe a ferramenta (soquete/chave, alicate, chave de fenda, torquímetro etc.) e toca nos fixadores/conectores/mangueiras/peças na cena ou na lista acessível. Cada fixador solta (parafuso/porca/grampo vai para a bandeja) e cada peça só pode ser removida quando suas dependências foram cumpridas (desconectar conector, soltar presilha, remover tampa/coletor, apoiar peça, drenar fluido etc.).
+3. **Inspeção e medição.** A peça removida vai para a bancada/bandeja e pode ser inspecionada: estado da junta, trincas, folga, desgaste, leitura com ferramenta (compressão, multímetro qualitativo, paquímetro etc. quando o dado existir). O aluno identifica a falha e registra a evidência no caderno.
+4. **Correção ou substituição.** Escolhe o componente correto (ou reparo), limpa a superfície, instala junta/anel/vedação/consumível quando exigido e aplica torque/fluido na quantidade certa. Trocar peça por equivalente errado, esquecer vedação ou reutilizar junta selada gera consequência explícita e possibilidade de corrigir.
+5. **Remontagem.** Reinstala na ordem inversa das dependências, com todos os fixadores e na sequência de aperto correta (ex.: em cruz, duas etapas, torque final, ângulo). O torquímetro virtual registra valor/etapa; apertar mais que o especificado, cruzar rosca ou esquecer parafuso mostra deformação/risco e pede correção. O aluno só conclui com a bandeja vazia (nenhum fixador sobrando).
+6. **Verificação final e relatório.** Checa nível/vedação, ausência de vazamento, conexões firmes, teste funcional/partida quando aplicável e dá o serviço por concluído. O relatório mostra: diagnóstico, peças removidas/substituídas, ferramentas, ordem/torque, segurança, sobras, verificações e fontes — somando ao caderno de evidências.
+
+**Pilotos iniciais sugeridos**
+
+- **Trocar a junta da tampa de válvulas** (procedimento já revisado): remover tampa de óleo/respiro/PCV conforme sequência, soltar fixadores, retirar tampa, substituir junta seca, limpar, reinstalar com **10 Nm em cruz e duas etapas**; a divergência de 15 Nm (tabela brasileira) vira distrator com consequência de deformação/vazamento, sempre citando a fonte.
+- **Trocar óleo e filtro**: motor quente/alerta de segurança, drenar, soltar bujão com anel novo (**30 Nm**), trocar filtro, **3,0–3,5 L** de óleo na viscosidade revisada, conferir nível.
+- **Trocar velas de ignição**: remover cabos na ordem, soltar/instalar velas com **25 Nm** em rosca M14×1,25, conferir folga/conexão; ligar de volta e testar.
+- **Trocar pastilhas dianteiras**: apoiar e remover roda, soltar pinça, retirar pastilhas, comprimir pistão com ferramenta adequada, instalar par novo, remontar e bombear o pedal antes de sair; torques e folgas só quando revisados.
+- **Cárter (evolução)**: drenar, soltar parafusos M6 em cruz, remover cárter, limpar, junta seca, reinstalar com **20 Nm** em cruz/etapas; mais dependências de acesso.
+- **Correia dentada (evolução)**: marcas OT, sincronismo, 2 giros manuais e rechecagem; alta complexidade, só depois de dominar o motor de bancada.
+
+**Como implementar sem explodir o orçamento**
+
+- **Bancada 1.0 — âncoras interativas (piloto):** reusa o contrato `partId` e os nós/transformações já existentes no 3D. Fixadores/conectores/peças que não têm malha separada ganham **âncoras** (marcadores com posição/eixo no nó ou no espaço do veículo) com hit area generosa e lista acessível sincronizada. Remover/instalar altera visibilidade/opacidade/transformação do nó quando possível; quando a geometria for fundida, usa máscara/contorno/peça-fantasma + âncora. Não exige refazer todos os GLBs.
+- **Bancada 2.0 — nós reais sob demanda:** os scripts Blender (`build_underbody.py`, `build_ap1600.py`, `build_catalog_parts.py`, etc.) passam a exportar nós separados de fixadores/peças (`bench.*`/`part.*`) com pivô/eixo e manifesto de bancada para os pilotos onde a separação real agrega. Meshopt/budgets de GLB continuam valendo; nada de duplicar o carro inteiro em outro GLB.
+- **Sem motor de física aberta:** a bancada é uma máquina de estados dirigida por `BenchProcedureSchema`, com regras determinísticas de pré-requisito, ferramenta, ordem, torque, consequência e recuperação. Não há simulação física de colisão/gravidade; isso evita softlock, estados impossíveis e custo de GPU. “Soltar peça”, “rosca cruzada” e “junta deformada” são transições de estado explícitas com animação simples.
+- **Fallback 2.5D e controle por lista:** todo passo da bancada tem equivalente DOM acessível (selecionar ferramenta, escolher fixador/peça, “soltar”, “remover”, “instalar”, “apertar Nm”). Em aparelho fraco, modo 2.5D/SVG ou somente lista aplica as mesmas regras e feedback. Arrastar não é obrigatório; toque/clique e teclado funcionam em qualquer dispositivo.
+- **Desktop e celular:** cena em canvas 3D com alvos ≥ 44 px, câmera focada no subsistema, lista lateral/folha inferior no celular, `aria-live` nas consequências, foco devolvido, `prefers-reduced-motion`; bancada em chunk lazy separado e respeitando a preferência de qualidade do 3D.
+- **Limites explícitos de escopo:** a bancada não é desmontagem livre de todo o motor; cada procedimento interativo tem um grafo finito e revisado. Passos que dependem de dados `to-confirm` aparecem como “conferir na unidade” e não geram pontuação fechada.
+
+### 6.6 Catálogo, fichas e 3D → saída ativa
 
 - Após a ficha de uma peça (ou no fim do detalhe técnico), oferecer uma “**saída rápida**” opcional: uma pergunta de aplicação/transferência ligada à competência da peça, com feedback e link para o caso relacionado.
 - No 3D, itens `visual-3d`: “selecione no modelo o componente que…”. Reutiliza o contrato `partId` existente e a seleção acessível por chips/teclado para não depender de precisão de pixel.
 - No modo Oficina, destacar vínculos com casos/itens e o status de domínio daquele sistema; sem poluir a experiência Essencial.
 - Não transformar cada leitura em prova: a saída é opcional e curta (um clique), priorizando prática quando o usuário pede “testar” ou quando vem da trilha/revisão.
 
-### 6.6 Navegação, deep links e backup
+### 6.7 Navegação, deep links e backup
 
-- Deep links adicionais: `?aba=quiz&modo=revisao`, `?aba=diagnostico&caso=<id>`, `?aba=procedimentos&procedimento=<id>&desafio=1` (quando o modo desafio de execução existir), mantendo os parâmetros atuais (`aba`, `peca`, `sistema`, `procedimento`, `etapa`, `diagnostico`, `trilha`, `veiculo`) e o `replaceState`.
-- Modelo do aprendiz entra no backup exportável/importável já existente; migração das chaves antigas preserva melhor placar e progresso, sem apagar dados de outras chaves.
+- Deep links adicionais: `?aba=quiz&modo=revisao`, `?aba=diagnostico&caso=<id>` (e `&bancada=1` para abrir o reparo após o caso), `?bancada=<benchId>`, `?aba=procedimentos&procedimento=<id>&desafio=1` (quando o modo desafio de execução existir), mantendo os parâmetros atuais (`aba`, `peca`, `sistema`, `procedimento`, `etapa`, `diagnostico`, `trilha`, `veiculo`) e o `replaceState`.
+- Modelo do aprendiz (incluindo tentativas/estado da bancada) entra no backup exportável/importável já existente; migração das chaves antigas preserva melhor placar e progresso, sem apagar dados de outras chaves.
 
 ---
 
@@ -376,15 +483,16 @@ type LearnerModel = {
 
 Cada bloco é um vertical slice pequeno o bastante para uma sessão/commit(s), com conteúdo + lógica + UI + testes + docs. A ordem abaixo reduz risco: primeiro qualidade de item, depois experiência, depois casos e cobertura.
 
-| Bloco | Título                                            | Escopo principal                                                                                                                                                                                                                                        | Critério de saída                                                                                                                                                                               |
-| ----- | ------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| **1** | Fundação de itens e lint                          | Schemas `LearningSkill`/`LearningItem`; diretório `learning/`; piloto curado de 24–32 itens para Motor e Arrefecimento (≥ 8 tipos, incl. leitura de evidência, próximo teste, causa-efeito, segurança); `learning-lint` anti-leak/plausibilidade/fontes | 0 erros de lint; testes de propriedades provam ausência de vazamento, opções balanceadas e fontes válidas; nenhum item trivial de reconhecimento como padrão                                    |
-| **2** | Motor de sessão e novo Quiz                       | Engine puro de seleção/domínio/revisão espaçada local; `LearnerModel` v1; UI de “Desafio de Raciocínio” com feedback por alternativa, mapa de competências e links de conteúdo; aposentar/aposentar gerador antigo; migração de `quiz-best`             | Sessão de 10 itens usa só banco curado; ≥ 80% dos itens são aplicar/analisar; resultado explica competências e próxima revisão; E2E de acerto/erro/feedback/persistência/backup; budgets verdes |
-| **3** | Missões na Trilha                                 | Missões com prática obrigatória; itens/casos ligados às etapas; mapa de domínio e próxima missão adaptativa; “Pense e explique” com resposta modelo                                                                                                     | Concluir etapa exige evidência de aprendizagem; progresso salvo e exportado; E2E de missão concluída, erro com feedback e retomada; acessibilidade/axe verdes                                   |
-| **4** | Procedimentos com decisões                        | `decisions[]` no schema de procedimento; decisões e consequências para 6–8 procedimentos-chave; modos guiado/desafio de execução/revisão; relatório de segurança/especificação                                                                          | Procedimentos atuais continuam válidos; decisões erradas mostram consequência e permitem corrigir; resultados alimentam competências; testes de unidade/lint/E2E                                |
-| **5** | Mesa de Diagnóstico (casos)                       | Schema `DiagnosticCase`/evidências; motor de caso e quadro de hipóteses; 6–8 casos curados (não pega, superaquece, não carrega, marcha lenta, pressão de óleo, freios, etc.); integração do simulador de compressão                                     | Casos jogáveis ponta a ponta, com evidências, custo/risco, decisão final e relatório local; 0 ações inseguras tratadas como corretas; testes unitários de engine e E2E                          |
-| **6** | Caderno de evidências, modo plantão e saída ativa | Caderno local/exportação; rotina curta de revisão; “saída rápida” em fichas e itens 3D; deep links de caso/revisão                                                                                                                                      | Usuário registra/exporta raciocínio; revisão espaçada funciona por data local; itens 3D selecionam peça via contrato `partId`; backup/importação preservam tudo; axe/E2E/budgets                |
-| **7** | Cobertura total e validação                       | Expandir itens/casos/decisões para os 17 sistemas; balancear dificuldade/posições; revisão com iniciante e mecânico revisor; aposentar definitivamente o gerador antigo; docs e auditoria                                                               | Todos os sistemas com competências e itens revisados; 80%+ dos itens exigem aplicar/analisar/diagnosticar; critérios de “pronto” da seção 9 atendidos; deploy publicado                         |
+| Bloco | Título                                                  | Escopo principal                                                                                                                                                                                                                                                                                                                                                | Critério de saída                                                                                                                                                                                                                                                                               |
+| ----- | ------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| **1** | Fundação de itens e lint                                | Schemas `LearningSkill`/`LearningItem`; diretório `learning/`; piloto curado de 24–32 itens para Motor e Arrefecimento (≥ 8 tipos, incl. leitura de evidência, próximo teste, causa-efeito, segurança); `learning-lint` anti-leak/plausibilidade/fontes                                                                                                         | 0 erros de lint; testes de propriedades provam ausência de vazamento, opções balanceadas e fontes válidas; nenhum item trivial de reconhecimento como padrão                                                                                                                                    |
+| **2** | Motor de sessão e novo Quiz                             | Engine puro de seleção/domínio/revisão espaçada local; `LearnerModel` v1; UI de “Desafio de Raciocínio” com feedback por alternativa, mapa de competências e links de conteúdo; aposentar/aposentar gerador antigo; migração de `quiz-best`                                                                                                                     | Sessão de 10 itens usa só banco curado; ≥ 80% dos itens são aplicar/analisar; resultado explica competências e próxima revisão; E2E de acerto/erro/feedback/persistência/backup; budgets verdes                                                                                                 |
+| **3** | Missões na Trilha                                       | Missões com prática obrigatória; itens/casos ligados às etapas; mapa de domínio e próxima missão adaptativa; “Pense e explique” com resposta modelo                                                                                                                                                                                                             | Concluir etapa exige evidência de aprendizagem; progresso salvo e exportado; E2E de missão concluída, erro com feedback e retomada; acessibilidade/axe verdes                                                                                                                                   |
+| **4** | Procedimentos com decisões                              | `decisions[]` no schema de procedimento; decisões e consequências para 6–8 procedimentos-chave; modos guiado/desafio de execução/revisão; relatório de segurança/especificação                                                                                                                                                                                  | Procedimentos atuais continuam válidos; decisões erradas mostram consequência e permitem corrigir; resultados alimentam competências; testes de unidade/lint/E2E                                                                                                                                |
+| **5** | Mesa de Diagnóstico (casos)                             | Schema `DiagnosticCase`/evidências; motor de caso e quadro de hipóteses; 6–8 casos curados (não pega, superaquece, não carrega, marcha lenta, pressão de óleo, freios, etc.); integração do simulador de compressão                                                                                                                                             | Casos jogáveis ponta a ponta, com evidências, custo/risco, decisão final e relatório local; 0 ações inseguras tratadas como corretas; testes unitários de engine e E2E                                                                                                                          |
+| **6** | Bancada interativa 3D (desmontar, substituir, remontar) | Schema `BenchProcedureSchema`; motor de estados com pré-condições, ferramentas, dependências, fixadores, torque/sequência, consequências e recuperação; **âncoras interativas** nos nós `part.*` + fonte acessível em lista/2.5D; piloto em 3–5 procedimentos (tampa de válvulas, óleo/filtro, velas, pastilhas, cárter); expansão para 6–8 procedimentos-chave | Aluno completa um caso real: remove fixadores/peças, identifica/substitui, aplica junta/consumível, remonta com torque/ordem corretos, sem sobras, e passa nas verificações; ação insegura ou erro de torque mostra consequência e recuperação; fallback 2.5D acessível; E2E/axe/budgets verdes |
+| **7** | Caderno de evidências, modo plantão e saída ativa       | Caderno local/exportação; rotina curta de revisão; “saída rápida” em fichas e itens 3D; deep links de caso/bancada/revisão; relatório integrado diagnóstico + reparo                                                                                                                                                                                            | Usuário registra/exporta raciocínio; revisão espaçada funciona por data local; itens 3D selecionam peça via contrato `partId`; backup/importação preservam tudo (incluindo estado da bancada); axe/E2E/budgets                                                                                  |
+| **8** | Cobertura total e validação                             | Expandir itens/casos/decisões/bancadas para os 17 sistemas; balancear dificuldade/posições; revisão com iniciante e mecânico revisor; aposentar definitivamente o gerador antigo; docs e auditoria; validar em aparelho físico real                                                                                                                             | Todos os sistemas com competências e itens revisados; 80%+ dos itens exigem aplicar/analisar/diagnosticar; 6–8 procedimentos-chave com bancada interativa revisada; critérios de “pronto” da seção 9 atendidos; deploy publicado                                                                |
 
 ### 7.1 Detalhe do Bloco 1 (primeiro após o plano atual)
 
@@ -401,7 +509,18 @@ Cada bloco é um vertical slice pequeno o bastante para uma sessão/commit(s), c
 - Adicionar docs em `docs/content-model.md`/este plano conforme decisões; testes unitários de lint e de dados.
 - **Sem UI ainda**: o bloco fecha com banco + lint verdes, para o Bloco 2 consumir sem retrabalho.
 
-### 7.2 Ordem de sistemas sugerida para o piloto
+### 7.2 Detalhe do Bloco 6 (Bancada interativa) — o desafio maior
+
+- **Spike inicial (antes ou em paralelo ao Bloco 4):** inventariar nos GLBs/manifestos (`scenePartModels.ts`, `partViews.ts`, `vehicleProfiles.ts`) quais peças/fixadores já têm nó ou âncora; decidir para cada piloto o que é “âncora” e o que precisa de nó real novo; medir impacto no orçamento de GLBs.
+- **Piloto 1 — Tampa de válvulas:** tampa de óleo/respiro/PCV, fixadores da tampa, tampa, junta, limpeza, junta nova, reinstalação com **10 Nm em cruz/duas etapas** (distrator documentado de 15 Nm com consequência), verificação de vedação. Depende apenas de peças e dados já revisados no conteúdo.
+- **Piloto 2 — Óleo e filtro:** pré-condição de segurança (motor quente), drenagem, bujão **30 Nm** com anel novo, filtro, **3,0–3,5 L** de óleo, conferência de nível. Reaproveita procedimento existente e prepara o motor para o piloto do cárter.
+- **Piloto 3 — Velas:** remover cabos, soltar/instalar 4 velas com **25 Nm** (M14×1,25), conferir folga/conector, testar; integra com ignição.
+- **Piloto 4 — Pastilhas dianteiras:** apoiar carro, remover roda, pinça/pastilhas, comprimir pistão, instalar par novo, remontar, bombear pedal; exige cuidado de segurança e torques revisados.
+- **Piloto 5 (evolução) — Cárter:** drenar, soltar M6 em cruz, retirar, limpar, junta seca, reinstalar com **20 Nm** em cruz/etapas; mais dependências e risco de deformação.
+- **Implementação em duas camadas:** começar pela **Bancada 1.0** (âncoras interativas + estado + animação simples sobre nós existentes; lista acessível/2.5D) e só depois investir em **nós reais** (`Bancada 2.0`) nos pontos em que a geometria separada for necessária. O piloto de tampa de válvulas é o menor caminho para validar toda a mecânica de jogo, feedback, acessibilidade, orçamento e domínio.
+- **Testes de aceite do piloto:** remover todos os fixadores/fixador esquecido; tentar remover peça sem cumprir dependência; usar ferramenta errada; instalar junta/consumível correto/incorreto; sequência/torque correto/incorreto com consequência; conclusão com bandeja vazia e verificações finais; recomeçar/desfazer; teclado/lista/2.5D; mobile 390 px sem rolagem; axe zero graves/críticas; budgets verdes.
+
+### 7.3 Ordem de sistemas sugerida para o piloto
 
 1. **Motor AP-1600 + Arrefecimento** (dados mais maduros, 3D detalhado, fatos técnicos revisados, simulador de compressão).
 2. **Ignição/injeção CFI + Alimentação/Escape** (diagnóstico rico em evidências e relações).
@@ -419,16 +538,18 @@ Cada bloco é um vertical slice pequeno o bastante para uma sessão/commit(s), c
   - engine de seleção (determinismo por seed, revisão vencida antes de novo, sem repetição na sessão, limite de reconhecimento ≤ 20%);
   - atualização de domínio e intervalos de revisão com relógio falso, virada de dia local, erro reduz intervalo;
   - cálculo de pontuação de caso (diagnóstico correto, custo, segurança, evidências necessárias);
-  - `learning-lint` em fixtures válidas/inválidas (vazamento de resposta, distrator absurdo, opção longa, fonte inexistente, `to-confirm` como gabarito).
-- **Testes de propriedades**: gerar sessões para 100+ seeds e garantir distribuição de posições, ausência de vazamento, tamanho de opções, cobertura de habilidades.
+  - engine de bancada: pré-condições de segurança, grafo de dependências sem ciclos, ferramenta obrigatória, fixador correto/quantidade, etapas e sequência de torque, consequências e recuperação, bandeja/peças sobrando, verificação final, serialização/restauração/reset do estado;
+  - `learning-lint` em fixtures válidas/inválidas (vazamento de resposta, distrator absurdo, opção longa, fonte inexistente, `to-confirm` como gabarito, `partId`/âncora inexistente, torque sem fonte, dependência circular).
+- **Testes de propriedades**: gerar sessões para 100+ seeds e garantir distribuição de posições, ausência de vazamento, tamanho de opções, cobertura de habilidades; na bancada, gerar sequências de ações válidas/inválidas e garantir que nunca há softlock e que “reset” volta ao estado inicial.
 - **E2E (Playwright)**:
   - Quiz: responder certo/errado, ver feedback por alternativa, conferir mapa de competências, revisão aparece depois, persistência após reload, export/import.
   - Trilha: missão exige resposta, erro mostra feedback, concluir alimenta domínio, “continuar de onde parei” escolhe missão correta.
   - Procedimentos: decisão de torque/ferramenta/segurança, consequência de erro, modo desafio de execução, relatório.
-  - Diagnóstico: caso com hipóteses/evidências, escolher teste, ver resultado, concluir, relatório, bloqueio de ação insegura; compressão integrada.
+  - Diagnóstico: caso com hipóteses/evidências, escolher teste, ver resultado, concluir, relatório, bloqueio de ação insegura; compressão integrada; handoff para bancada.
+  - **Bancada interativa:** soltar todos os fixadores, tentar remover peça sem cumprir dependência, remover tampa/junta, substituir peça/consumível, remontar com sequência/torque corretos, erro de ferramenta/torque com consequência e recuperação, pré-condição de segurança bloqueando ação, peça/fixador sobrando impedindo conclusão, verificações finais, desfazer/recomeçar, lista acessível/2.5D, teclado e mobile 390 px.
   - Catálogo/3D: saída rápida e item visual selecionando `partId`.
-  - Acessibilidade: axe com 0 violações graves/críticas nas novas telas e mobile 390 px sem rolagem horizontal; teclado e `aria-live` nos feedbacks.
-- **Budgets**: novos módulos em chunks lazy; medir shell, conteúdo, CSS e GLBs; se um limite precisar subir, registrar a justificativa e a medição no commit/`tools/check-budgets.ts`, como já é padrão do projeto.
+  - Acessibilidade: axe com 0 violações graves/críticas nas novas telas e mobile 390 px sem rolagem horizontal; teclado, foco e `aria-live` nos feedbacks.
+- **Budgets**: novos módulos em chunks lazy; cenas da bancada reutilizam os GLBs existentes/no máximo nós exportados sob demanda com Meshopt; medir shell, conteúdo, CSS e GLBs; se um limite precisar subir, registrar a justificativa e a medição no commit/`tools/check-budgets.ts`, como já é padrão do projeto.
 
 ### 8.2 Critérios de qualidade de item (por release)
 
@@ -438,6 +559,7 @@ Cada bloco é um vertical slice pequeno o bastante para uma sessão/commit(s), c
 - ≥ 80% dos itens de sessão em operações aplicar/analisar/diagnosticar/executar (não apenas lembrar).
 - Cobertura: todo sistema ativo tem ao menos 1 objetivo e itens de pelo menos 3 operações diferentes; casos cobrem os sintomas de maior risco.
 - Revisão humana: itens e casos passam por revisão de conteúdo; dados `to-confirm` não geram gabarito fechado.
+- Bancada: todo `BenchProcedure` tem pré-condições de segurança, ferramentas, dependências, torques/sequências com fonte `reviewed`, consequências e verificações finais; 0 passos sem saída/recuperação; piloto aprovado em 2.5D e 3D.
 
 ---
 
@@ -447,36 +569,43 @@ Sem telemetria externa: as métricas abaixo são locais (visíveis para o usuár
 
 ### 9.1 Métricas do produto (locais, opcionais ao usuário)
 
-- **Domínio por competência/sistema:** % de habilidades em “Entende/Diagnostica/Executa” com evidência suficiente.
+- **Domínio por competência/sistema:** % de habilidades em “Entende/Diagnostica/Executa/Repara” com evidência suficiente.
 - **Retenção local:** proporção de itens vencidos respondidos corretamente após 7 dias (calculada no aparelho; não enviada).
 - **Transferência:** desempenho em itens novos do mesmo `skillId` após acerto em item anterior (mostra se aprendeu o conceito, não decorou a pergunta).
 - **Autonomia em casos:** % de casos concluídos com diagnóstico correto, testes adequados e zero ação insegura.
+- **Reparo concluído:** % de bancadas concluídas com zero fixador sobrando, torque/sequência corretos, nenhuma ação insegura e verificações finais aprovadas; tempo/rework e erros por tipo de nó servem de feedback local.
 - **Segurança:** nenhuma simulação trata ação insegura como aceitável; usuário vê consequência e alternativa segura.
 
-### 9.2 Definição de pronto do plano (fim do Bloco 7)
+### 9.2 Definição de pronto do plano (fim do Bloco 8)
 
 - Quiz padrão 100% baseado em banco curado/adaptativo; gerador trivial aposentado; ≥ 80% dos itens não são reconhecimento.
 - Todos os 17 sistemas com skills, itens e ao menos 1 caso ou missão prática aplicável; procedimentos-chave com decisões e consequências.
 - Trilha com missões que exigem evidência de aprendizagem; “Continuar de onde parei” adaptativo; modelo local exportável e testado.
-- Mesa de Diagnóstico com casos completos, evidências rastreáveis e relatório local; simulador de compressão integrado; multímetro apenas com dados revisados.
+- Mesa de Diagnóstico com casos completos, evidências rastreáveis e relatório local; simulador de compressão integrado; multímetro apenas com dados revisados; handoff para a bancada no caso.
+- **Bancada interativa** cobre 6–8 procedimentos-chave (incluindo tampa de válvulas, óleo/filtro, velas, pastilhas e cárter) com desmontagem, substituição, remontagem, torque/sequência, consequências e verificação final; funciona em 3D e no fallback 2.5D/lista; estado e resultados entram no modelo local/backup.
 - 0 violações graves/críticas de axe nas novas superfícies; mobile 390 px sem rolagem horizontal; budgets verdes; CI com todos os gates.
-- Revisão humana registrada para itens/casos (status `reviewed`/`verified` conforme evidência); documentação e `docs/audit.md` atualizados.
+- Revisão humana registrada para itens/casos/bancadas (status `reviewed`/`verified` conforme evidência); documentação e `docs/audit.md` atualizados.
 
 ---
 
 ## 10. Riscos e mitigação
 
-| Risco                                       | Impacto                                      | Mitigação                                                                                                                                 |
-| ------------------------------------------- | -------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------- |
-| Conteúdo errado ou simplificado demais      | Ensina conceito errado                       | Só fatos com fonte/status; lint de referências; revisão humana; `to-confirm` sem gabarito fechado; feedback cita fonte                    |
-| Perguntas ainda ambíguas ou com “pegadinha” | Frustração e avaliação injusta               | Uma melhor resposta; explicar por que cada distrator é errado; revisão por pares/mecânico; teste com iniciantes; proibir pistas absolutas |
-| Sobrecarga cognitiva/mobile                 | Abandono, rolagem excessiva, letras pequenas | Sessões de 5–10 min; casos curtos; progressive disclosure; mobile-first; alvos ≥ 44 px; linguagem simples; sem timer por padrão           |
-| Escopo enorme                               | Nada terminar                                | Blocos verticais pequenos; piloto em Motor/Arrefecimento; banco + lint antes da UI; reutilizar conteúdo/3D/links existentes               |
-| Métricas parecerem ciência exata            | Falsa precisão                               | Modelo local explicável e discreto; sem probabilidades inventadas; foco em evidências de desempenho; sem ranking global                   |
-| Gamificação prejudicial                     | Vício/ansiedade                              | Sem streak punitivo, sem ranking, sem notificação insistente; feedback positivo contido; foco em autonomia                                |
-| Direitos autorais                           | Problema legal                               | Cenários e textos autorais; manuais só como referência factual; sem copiar questões/figuras; licenças e créditos mantidos                 |
-| Performance/offline                         | App pesado em celular fraco                  | Chunks lazy por caso/engine; budgets; armazenamento local; fallback 2D/erro já existente; testar PWA offline                              |
-| Acessibilidade                              | Exclusão de usuários                         | Teclado, leitor de tela, foco, `aria-live`, contraste e alvos de toque desde o design; axe e testes E2E em cada bloco                     |
+| Risco                                       | Impacto                                      | Mitigação                                                                                                                                                                |
+| ------------------------------------------- | -------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| Conteúdo errado ou simplificado demais      | Ensina conceito errado                       | Só fatos com fonte/status; lint de referências; revisão humana; `to-confirm` sem gabarito fechado; feedback cita fonte                                                   |
+| Perguntas ainda ambíguas ou com “pegadinha” | Frustração e avaliação injusta               | Uma melhor resposta; explicar por que cada distrator é errado; revisão por pares/mecânico; teste com iniciantes; proibir pistas absolutas                                |
+| Sobrecarga cognitiva/mobile                 | Abandono, rolagem excessiva, letras pequenas | Sessões de 5–10 min; casos curtos; progressive disclosure; mobile-first; alvos ≥ 44 px; linguagem simples; sem timer por padrão                                          |
+| Escopo enorme                               | Nada terminar                                | Blocos verticais pequenos; piloto em Motor/Arrefecimento; banco + lint antes da UI; reutilizar conteúdo/3D/links existentes                                              |
+| Métricas parecerem ciência exata            | Falsa precisão                               | Modelo local explicável e discreto; sem probabilidades inventadas; foco em evidências de desempenho; sem ranking global                                                  |
+| Gamificação prejudicial                     | Vício/ansiedade                              | Sem streak punitivo, sem ranking, sem notificação insistente; feedback positivo contido; foco em autonomia                                                               |
+| Direitos autorais                           | Problema legal                               | Cenários e textos autorais; manuais só como referência factual; sem copiar questões/figuras; licenças e créditos mantidos                                                |
+| Performance/offline                         | App pesado em celular fraco                  | Chunks lazy por caso/engine; budgets; armazenamento local; fallback 2D/erro já existente; testar PWA offline                                                             |
+| Acessibilidade                              | Exclusão de usuários                         | Teclado, leitor de tela, foco, `aria-live`, contraste e alvos de toque desde o design; axe e testes E2E em cada bloco                                                    |
+| Bancada 3D complexa/estado impossível       | Softlock, frustração, bug difícil            | Máquina de estados dirigida por dados; sem física aberta; dependências e consequências explícitas; undo/reset; testes de propriedades e E2E; 2.5D/lista como equivalente |
+| Geometria fundida/sem parafuso individual   | Interação irreal ou custo alto de asset      | Bancada 1.0 com âncoras interativas nos nós existentes; nós reais sob demanda via Blender/Meshopt só nos pilotos; fallback 2.5D                                          |
+| Precisão de toque em tela pequena           | Dificuldade no celular                       | Hit areas ≥ 44 px, câmera focada, lista sincronizada com cada fixador/peça, teclado, sem arrastar obrigatório; modo lista/2.5D                                           |
+| Escopo de “desmontar tudo”                  | Expectativa alta e entrega parcial           | Escopo finito e revisado por procedimento; piloto tampa de válvulas primeiro; expandir para 6–8 serviços-chave; documentar limites                                       |
+| Peso/desempenho da bancada                  | Travamentos em celular intermediário         | Reutilizar GLBs e nós existentes; chunk lazy separado; qualidade gráfica respeitada; animações simples; medir budgets e FPS                                              |
 
 ---
 
@@ -488,6 +617,11 @@ Sem telemetria externa: as métricas abaixo são locais (visíveis para o usuár
 4. Multímetro: começar só com verificações qualitativas (tensão presente/ausente, continuidade, terra) até haver valores de resistência/tensão com fonte para a unidade, ou aguardar a conferência física?
 5. Notificações locais de revisão: opcionais, apenas dentro do app (sem Web Push) no início? **Recomendação:** sim; nada de push/telemetria.
 6. Tom visual dos novos modos: manter a linguagem sóbria de oficina/laboratório, sem personagens ou recompensas infantis; selos de domínio discretos.
+7. Interação da bancada: **selecionar ferramenta + tocar no alvo** (recomendado, funciona em toque/teclado/leitor de tela) e arrastar apenas como opção visual; confirmar se a animação de desparafusar/remover será sempre obrigatória ou se haverá opção “ação direta” com confirmação.
+8. Começar com **âncoras interativas** sobre a geometria atual (recomendado para o piloto) ou já investir em nós reais de fixadores/peças no Blender? **Recomendação:** âncoras primeiro; nós reais conforme a necessidade dos pilotos e do orçamento.
+9. Lista de pilotos da bancada: **tampa de válvulas, óleo/filtro, velas, pastilhas dianteiras e cárter** (recomendado); confirmar se algum outro serviço deve entrar antes (ex.: correia dentada).
+10. Após erro crítico de segurança: mostrar parada + consequência + refazer o passo (recomendado; nunca bloquear permanentemente) ou encerrar a tentativa com relatório?
+11. Nível de realismo/animacão do primeiro piloto: transforms simples, ghosts/contornos e áudio/haptic opcionais (recomendado), sem física ou cinemática complexa.
 
 ---
 
@@ -495,7 +629,8 @@ Sem telemetria externa: as métricas abaixo são locais (visíveis para o usuár
 
 - O plano atual (cobertura Nível 1–3, OEMs, dados, acessibilidade, performance e experiência) continua valendo até o fechamento do checklist físico e dos OEMs restantes. Este documento **não altera** o conteúdo existente nem os gates atuais.
 - Quando o plano atual fechar, o primeiro bloco a executar será o **Bloco 1 — Fundação de itens e lint**, seguido do **Bloco 2 — Motor de sessão e novo Quiz**. O piloto em Motor + Arrefecimento permite validar a qualidade pedagógica antes de expandir para os 17 sistemas.
-- O simulador de compressão já implementado será reaproveitado como evidência da Mesa de Diagnóstico; o deep link atual de diagnóstico servirá de base para `?caso=<id>`.
+- O simulador de compressão já implementado será reaproveitado como evidência da Mesa de Diagnóstico; o deep link atual de diagnóstico servirá de base para `?caso=<id>` e `?bancada=<benchId>`.
+- A **Bancada interativa 3D** é o **Bloco 6** do roadmap e o maior desafio técnico do plano. Ela depende do banco de itens (Bloco 1–2), das missões (Bloco 3), das decisões de procedimento (Bloco 4) e dos casos de diagnóstico (Bloco 5) para ter conteúdo e contexto; o spike de inventário dos nós/âncoras pode começar em paralelo aos primeiros blocos para reduzir risco e evitar retrabalho de geometria. A meta é começar pelo piloto de tampa de válvulas e evoluir para 6–8 serviços-chave, sempre com fallback 2.5D/lista.
 
 ---
 
