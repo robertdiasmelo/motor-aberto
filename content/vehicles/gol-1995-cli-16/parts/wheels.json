@@ -271,10 +271,15 @@
       "Não aperte porcas com a roda no ar; apoie o carro no solo antes do aperto final."
     ],
     "difficulty": 1,
-    "sources": ["guia-tecnico-rodas-gol-g2", "manual-reparacion-gol-g2"],
+    "sources": [
+      "guia-tecnico-rodas-gol-g2",
+      "manual-reparacion-gol-g2",
+      "catalogo-pecas-gol-saveiro-2008",
+      "catalogo-pecas-gol-g2-catalogoeservico"
+    ],
     "review": {
       "status": "reviewed",
-      "notes": "Conferido contra fontes em 18/12/2026; conferência física pendente."
+      "notes": "Conferido contra catálogo 2008, catálogo 1832 e fontes em 21/12/2026; conferência física pendente."
     },
     "confidence": "medium",
     "tags": ["rodas", "fixação"],
@@ -313,10 +318,24 @@
       {
         "id": "fact.wheels.wheel-nut.type",
         "label": "Porca ou parafuso de roda",
-        "value": "Catálogo 2008 (601-10) lista parafuso da roda M12×1,5×23,5 (305 601 139 C / 321 601 139 C); a ficha atual descreve porcas M12×1,5 — confirmar na unidade",
-        "sources": ["catalogo-pecas-gol-saveiro-2008", "guia-tecnico-rodas-gol-g2"],
-        "confidence": "low",
-        "status": "to-confirm"
+        "value": "Catálogos 2008 (601-10) e 1832 (p. 782) listam parafuso da roda M12×1,5×23,5 (305 601 139 C / 321 601 139 C); a ficha usa “porcas” — conferir a fixação real na unidade",
+        "sources": [
+          "catalogo-pecas-gol-saveiro-2008",
+          "guia-tecnico-rodas-gol-g2",
+          "catalogo-pecas-gol-g2-catalogoeservico"
+        ],
+        "confidence": "medium",
+        "status": "to-confirm",
+        "note": "Se a unidade usar porcas, confirmar rosca M12×1,5 e assento; torque ainda pendente de confirmação no manual."
+      },
+      {
+        "id": "fact.wheels.wheel-nut.oem",
+        "label": "Fixação da roda (parafusos)",
+        "value": "305 601 139 C (M12×1,5×23,5, 01.12.94–31.05.02) · 321 601 139 C (30.05.94–30.11.94)",
+        "sources": ["catalogo-pecas-gol-saveiro-2008", "catalogo-pecas-gol-g2-catalogoeservico"],
+        "confidence": "medium",
+        "status": "reviewed",
+        "note": "Catálogo 2008 (601-10 p. 901) e 1832 (p. 782): GOL 2 PORTAS, 16 por veículo; o catálogo descreve parafuso da roda (não porca) — a ficha e o modelo 3D usam porcas; conferir a fixação real e o torque na unidade."
       }
     ],
     "kits": [
@@ -363,7 +382,8 @@
           }
         ]
       }
-    ]
+    ],
+    "oemNumbers": ["305 601 139 C", "321 601 139 C"]
   },
   {
     "id": "part.wheels.wheel-bearings",

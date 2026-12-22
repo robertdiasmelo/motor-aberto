@@ -907,11 +907,12 @@
     "sources": [
       "catalogo-pecas-gol-saveiro-2008",
       "manual-reparacion-gol-g2",
-      "manual-haynes-golf-jetta-mk2"
+      "manual-haynes-golf-jetta-mk2",
+      "catalogo-pecas-gol-g2-catalogoeservico"
     ],
     "review": {
       "status": "reviewed",
-      "notes": "Conteúdo Nível 2/oficina condicional conferido contra fontes em 19/12/2026; presença/versão na unidade e conferência física pendentes."
+      "notes": "Conferido contra catálogo 2008, catálogo 1832 e fontes em 21/12/2026; conferência física pendente."
     },
     "confidence": "low",
     "tags": [
@@ -950,6 +951,15 @@
         "sources": ["manual-reparacion-gol-g2", "manual-haynes-golf-jetta-mk2"],
         "confidence": "low",
         "status": "to-confirm"
+      },
+      {
+        "id": "fact.fuel-exhaust.fuel-pressure-regulator.catalog",
+        "label": "Regulador de pressão no catálogo (verificação)",
+        "value": "Não há regulador de pressão separado para a 505 nos grupos 133-60/133-80 dos catálogos 2008/1832; o 2008 lista 036 133 047 E (trava regulador de pressão) apenas para o código 512 (1999+)",
+        "sources": ["catalogo-pecas-gol-saveiro-2008", "catalogo-pecas-gol-g2-catalogoeservico"],
+        "confidence": "low",
+        "status": "to-confirm",
+        "note": "Confirmar se o regulador é integrado ao corpo de borboleta/injetor na unidade antes de considerar peça/serviço."
       }
     ],
     "media": [

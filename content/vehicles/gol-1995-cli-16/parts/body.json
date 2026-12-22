@@ -451,10 +451,15 @@
     "tools": ["chave de soquete", "chave de fenda"],
     "warnings": ["Apoie a tampa traseira antes de remover os amortecedores/limitadores."],
     "difficulty": 2,
-    "sources": ["ficha-carrosnaweb", "manual-reparacion-gol-g2"],
+    "sources": [
+      "ficha-carrosnaweb",
+      "manual-reparacion-gol-g2",
+      "catalogo-pecas-gol-saveiro-2008",
+      "catalogo-pecas-gol-g2-catalogoeservico"
+    ],
     "review": {
       "status": "reviewed",
-      "notes": "Conferido contra fontes em 18/12/2026; conferência física pendente."
+      "notes": "Conferido contra catálogo 2008, catálogo 1832 e fontes em 21/12/2026; conferência física pendente."
     },
     "confidence": "medium",
     "tags": ["carroceria", "portas", "tampa"],
@@ -481,6 +486,15 @@
         "sources": ["manual-reparacion-gol-g2", "manual-haynes-golf-jetta-mk2"],
         "confidence": "low",
         "status": "to-confirm"
+      },
+      {
+        "id": "fact.body.doors-hatch.oem",
+        "label": "Tampa traseira (porta-malas)",
+        "value": "377 827 025 (tampa traseira)",
+        "sources": ["catalogo-pecas-gol-saveiro-2008", "catalogo-pecas-gol-g2-catalogoeservico"],
+        "confidence": "medium",
+        "status": "reviewed",
+        "note": "Catálogo 2008 (827-10 p. 1180) e 1832 (p. 1031): GOL 2 PORTAS, 30.05.94–09.06.98; peça cancelada. Folhas de porta não aparecem isoladas para a 505/1994–96; conferir dobradiças 547 831 401/402 e alinhamento."
       }
     ],
     "kits": [
@@ -525,7 +539,8 @@
           }
         ]
       }
-    ]
+    ],
+    "oemNumbers": ["377 827 025"]
   },
   {
     "id": "part.body.hood",

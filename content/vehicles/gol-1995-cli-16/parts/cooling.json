@@ -937,11 +937,12 @@
     "sources": [
       "manual-ap1800-vw-ford",
       "catalogo-pecas-gol-saveiro-2008",
-      "manual-reparacion-gol-g2"
+      "manual-reparacion-gol-g2",
+      "catalogo-pecas-gol-g2-catalogoeservico"
     ],
     "review": {
       "status": "reviewed",
-      "notes": "Conferido contra manual AP 1800 e catálogo 2008 em 19/12/2026; marca/pressão da tampa instalada a confirmar na unidade."
+      "notes": "Conferido contra catálogo 2008, catálogo 1832 e fontes em 21/12/2026; conferência física pendente."
     },
     "confidence": "medium",
     "tags": ["arrefecimento", "tampa", "pressão", "inspeção"],
@@ -959,11 +960,11 @@
       {
         "id": "fact.cooling.radiator-cap.oem",
         "label": "OEM da tampa",
-        "value": "Não listado separadamente no catálogo 2008; confirmar na unidade",
-        "note": "A tampa do reservatório de expansão listada para a 505 base é 377 121 321 A; conferir se é a mesma peça pressurizada no carro.",
-        "sources": ["catalogo-pecas-gol-saveiro-2008"],
+        "value": "Não listado separadamente para a 505 nos catálogos 2008/1832; o 2008 lista a tampa do reservatório de expansão 377 121 321 A (121-45) para outras versões",
+        "sources": ["catalogo-pecas-gol-saveiro-2008", "catalogo-pecas-gol-g2-catalogoeservico"],
         "confidence": "low",
-        "status": "to-confirm"
+        "status": "to-confirm",
+        "note": "Pode ser que a unidade use somente a tampa pressurizada do reservatório de expansão — confirmar o componente instalado e a pressão gravada."
       }
     ],
     "media": [

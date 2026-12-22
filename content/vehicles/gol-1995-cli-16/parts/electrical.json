@@ -136,11 +136,12 @@
       "manual-reparacion-gol-g2",
       "manual-haynes-golf-jetta-mk2",
       "manual-proprietario-gol-g2",
-      "catalogo-pecas-gol-saveiro-2008"
+      "catalogo-pecas-gol-saveiro-2008",
+      "catalogo-pecas-gol-g2-catalogoeservico"
     ],
     "review": {
       "status": "reviewed",
-      "notes": "Conferido contra catálogo 2008 e fontes em 21/12/2026; conferência física pendente."
+      "notes": "Conferido contra catálogo 2008, catálogo 1832 e fontes em 21/12/2026; conferência física pendente."
     },
     "confidence": "medium",
     "tags": ["elétrica", "bateria", "partida"],
@@ -163,12 +164,13 @@
       {
         "id": "fact.electrical.battery.nominal",
         "label": "Sistema elétrico",
-        "value": "12 V nominal; o catálogo 2008 lista 1J0 915 105 AA (36 Ah), 377 915 105 H (45 Ah) e 377 915 105 A/E (54 Ah) conforme versão — conferir etiqueta, polos e dimensões da bateria instalada",
+        "value": "12 V nominal; capacidade conforme etiqueta (catálogos listam 36/45/54 Ah conforme versão)",
         "sources": [
           "manual-proprietario-gol-1995",
           "manual-reparacion-gol-g2",
           "manual-haynes-golf-jetta-mk2",
-          "catalogo-pecas-gol-saveiro-2008"
+          "catalogo-pecas-gol-saveiro-2008",
+          "catalogo-pecas-gol-g2-catalogoeservico"
         ],
         "confidence": "low",
         "status": "to-confirm",
@@ -184,12 +186,12 @@
       },
       {
         "id": "fact.electrical.battery.catalog",
-        "label": "Baterias no catálogo 2008 (verificação)",
-        "value": "1J0 915 105 AA (36 Ah/175 A, código 047, 30.05.94–31.05.02) · 377 915 105 H (45 Ah/220 A, 15.10.95–31.05.02) · 377 915 105 A/E (54 Ah/265 A, código 077)",
-        "sources": ["catalogo-pecas-gol-saveiro-2008"],
-        "confidence": "low",
-        "status": "to-confirm",
-        "note": "Catálogo 2008 (915-00 p. 1845): aplicação por código/versão; conferir etiqueta, capacidade, polos e fixação da bateria instalada antes de trocar."
+        "label": "Baterias no catálogo 2008/1832",
+        "value": "377 915 105 A (54 Ah/265 A, GOL 2 PORTAS 30.05.94–31.05.02) · 377 915 105 H (45 Ah/220 A, 15.10.95–31.05.02) · 1J0 915 105 AA (36 Ah/175 A, código 047)",
+        "sources": ["catalogo-pecas-gol-saveiro-2008", "catalogo-pecas-gol-g2-catalogoeservico"],
+        "confidence": "medium",
+        "status": "reviewed",
+        "note": "Catálogo 2008 (915-00 p. 1845) e 1832 (p. 1622): a capacidade varia por versão; conferir etiqueta, polos e fixação da bateria instalada antes de trocar."
       }
     ],
     "kits": [
@@ -253,7 +255,8 @@
           }
         ]
       }
-    ]
+    ],
+    "oemNumbers": ["377 915 105 A", "377 915 105 H", "1J0 915 105 AA"]
   },
   {
     "id": "part.electrical.starter-motor",
@@ -275,11 +278,12 @@
     "sources": [
       "catalogo-pecas-gol-saveiro-2008",
       "manual-reparacion-gol-g2",
-      "manual-haynes-golf-jetta-mk2"
+      "manual-haynes-golf-jetta-mk2",
+      "catalogo-pecas-gol-g2-catalogoeservico"
     ],
     "review": {
       "status": "reviewed",
-      "notes": "Conferido contra catálogo 2008 e fontes em 21/12/2026; conferência física pendente."
+      "notes": "Conferido contra catálogo 2008, catálogo 1832 e fontes em 21/12/2026; conferência física pendente."
     },
     "confidence": "medium",
     "tags": ["elétrica", "partida", "motor de partida"],
@@ -319,12 +323,21 @@
       },
       {
         "id": "fact.electrical.starter-motor.catalog",
-        "label": "Motor de partida no catálogo 2008 (verificação)",
-        "value": "Unidade Bosch 377 911 023 D (12 V 1,1 kW; códigos 521/522/528/529) · peças internas com 505: induzido 029 911 311 3, alavanca 311 911 365 2, jogo de reparo ZBA 998 320 C, escovas 327 998 513 1",
-        "sources": ["catalogo-pecas-gol-saveiro-2008"],
-        "confidence": "low",
-        "status": "to-confirm",
-        "note": "Catálogo 2008 (911-30 p. 1821–1836): peças internas citam 505 (01.09.94–30.09.96), mas a unidade completa não traz 505 explícito; conferir código/etiqueta do motor instalado antes de comprar."
+        "label": "Motor de partida no catálogo (outras versões)",
+        "value": "Unidade 377 911 023 D (12 V, 1,1 kW Bosch; códigos 521/522/528/529) · peças internas com 505: induzido 029 911 311 3, alavanca 311 911 365 2, jogo de reparo ZBA 998 320 C, escovas 327 998 513 1",
+        "sources": ["catalogo-pecas-gol-saveiro-2008", "catalogo-pecas-gol-g2-catalogoeservico"],
+        "confidence": "medium",
+        "status": "reviewed",
+        "note": "Catálogo 2008 (911-30 p. 1821–1836) e 1832 (p. 1601): peças internas citam 505; a unidade 505 específica é 554 911 023 B (acima). Conferir etiqueta do motor instalado."
+      },
+      {
+        "id": "fact.electrical.starter-motor.oem",
+        "label": "Motor de partida (505)",
+        "value": "554 911 023 B (12 V, 0,8 kW Bosch)",
+        "sources": ["catalogo-pecas-gol-g2-catalogoeservico"],
+        "confidence": "medium",
+        "status": "reviewed",
+        "note": "Catálogo 1832 (911-30 p. 1601): GOL 2 PORTAS 505, 01.09.94–30.09.96; peça cancelada no catálogo (verificar remanufaturado/equivalente)."
       }
     ],
     "kits": [
@@ -369,7 +382,8 @@
           }
         ]
       }
-    ]
+    ],
+    "oemNumbers": ["554 911 023 B"]
   },
   {
     "id": "part.electrical.fuse-box",
@@ -690,11 +704,12 @@
       "catalogo-pecas-gol-saveiro-2008",
       "manual-reparacion-gol-g2",
       "manual-haynes-golf-jetta-mk2",
-      "contitech-manual-correias-2015"
+      "contitech-manual-correias-2015",
+      "catalogo-pecas-gol-g2-catalogoeservico"
     ],
     "review": {
       "status": "reviewed",
-      "notes": "Conferido contra catálogo 2008 e manuais em 21/12/2026; tipo (Poly-V × trapezoidal), canais/comprimento e tensão a confirmar na unidade."
+      "notes": "Conferido contra catálogo 2008, catálogo 1832 e fontes em 21/12/2026; conferência física pendente."
     },
     "confidence": "medium",
     "tags": ["elétrica", "carga", "alternador", "correia", "poly-v"],
@@ -719,8 +734,12 @@
       {
         "id": "fact.electrical.poly-v-belt.spec",
         "label": "Número de canais e comprimento",
-        "value": "Catálogo 2008 lista correias trapezoidais 049 903 137 2 (9,5×950 mm) e 053 903 137 1 (10,5×970 mm); número de canais/comprimento Poly-V não consolidado — conferir na correia instalada",
-        "sources": ["catalogo-pecas-gol-saveiro-2008", "manual-reparacion-gol-g2"],
+        "value": "Catálogos 2008/1832 listam correias trapezoidais 049 903 137 2 (9,5×950 mm) e 053 903 137 1 (10,5×970 mm); número de canais/comprimento Poly-V não consolidado — conferir na correia instalada",
+        "sources": [
+          "catalogo-pecas-gol-saveiro-2008",
+          "manual-reparacion-gol-g2",
+          "catalogo-pecas-gol-g2-catalogoeservico"
+        ],
         "confidence": "low",
         "status": "to-confirm",
         "note": "Verificar tipo (Poly-V × trapezoidal) e marcação gravada na correia antes de comprar."
@@ -740,12 +759,12 @@
       },
       {
         "id": "fact.electrical.poly-v-belt.catalog",
-        "label": "Correias no catálogo 2008 (verificar tipo)",
+        "label": "Correias no catálogo 2008/1832 (verificar tipo)",
         "value": "049 903 137 2 (trapezoidal 9,5×950 mm; GOL 2 PORTAS 30.05.94–31.05.02) · 053 903 137 1 (trapezoidal 10,5×970 mm; códigos 521/522/573+528/573+529, 30.05.94–30.11.95)",
-        "sources": ["catalogo-pecas-gol-saveiro-2008"],
+        "sources": ["catalogo-pecas-gol-saveiro-2008", "catalogo-pecas-gol-g2-catalogoeservico"],
         "confidence": "low",
         "status": "to-confirm",
-        "note": "O catálogo descreve correias trapezoidais; a ficha usa o nome Poly-V — conferir na correia instalada o tipo (canais/comprimento gravado) e confirmar antes de comprar."
+        "note": "Ambos os catálogos (2008 903-10 p. 1712; 1832 p. 63102) descrevem correias trapezoidais; a ficha usa o nome Poly-V — conferir na correia instalada o tipo (canais/comprimento gravado) e confirmar antes de comprar."
       }
     ],
     "media": [
@@ -770,7 +789,7 @@
     "function": "Funciona como um relé forte que empurra o pinhão até a cremalheira do volante e liga o motor elétrico de partida quando você gira a chave.",
     "location": "Acoplado ao corpo do motor de partida, na lateral do bloco do motor, junto ao volante.",
     "material": "Carcaça metálica com bobinas, êmbolo e contatos de cobre",
-    "oemNumbers": [],
+    "oemNumbers": ["554 911 287"],
     "serviceNotes": [
       "Um clique seco sem o motor girar pode ser bateria fraca, cabo/terminal com mau contato ou solenoide com defeito: verifique a parte elétrica antes de trocar.",
       "Catálogo 2008 grupo 911-30 cobre motor de partida e componentes internos; confirmar o OEM/versão do solenoide na unidade.",
@@ -785,11 +804,12 @@
     "sources": [
       "catalogo-pecas-gol-saveiro-2008",
       "manual-reparacion-gol-g2",
-      "manual-haynes-golf-jetta-mk2"
+      "manual-haynes-golf-jetta-mk2",
+      "catalogo-pecas-gol-g2-catalogoeservico"
     ],
     "review": {
       "status": "reviewed",
-      "notes": "Conferido contra catálogo 2008 e manuais em 19/12/2026; OEM/versão a confirmar na unidade."
+      "notes": "Conferido contra catálogo 2008, catálogo 1832 e fontes em 21/12/2026; conferência física pendente."
     },
     "confidence": "medium",
     "tags": ["elétrica", "partida", "motor de partida", "solenoide"],
@@ -815,6 +835,15 @@
         "confidence": "low",
         "status": "to-confirm",
         "note": "A tab. AP 1800 cita 20 Nm para o motor de partida ao motor; confirmar o valor para os parafusos do solenoide."
+      },
+      {
+        "id": "fact.electrical.starter-solenoid.oem",
+        "label": "Solenoide do motor de partida",
+        "value": "554 911 287",
+        "sources": ["catalogo-pecas-gol-saveiro-2008", "catalogo-pecas-gol-g2-catalogoeservico"],
+        "confidence": "medium",
+        "status": "reviewed",
+        "note": "Catálogo 2008 (911-30 p. 1825–1826) e 1832 (p. 1605): GOL 2 PORTAS 505, 01.09.94–30.09.96; conferir conectores/terminais e versão do motor de partida."
       }
     ],
     "media": [

@@ -696,7 +696,7 @@
     },
     "location": "Extremidades da bandeja dianteira/manga de eixo, nas duas rodas dianteiras.",
     "material": "Aço forjado com esfera, graxa e coifa de borracha",
-    "oemNumbers": [],
+    "oemNumbers": ["377 407 365"],
     "serviceNotes": [
       "Referência de aplicação Volda PI173 para a família UNC/AP (confirmar a peça e o lado na unidade).",
       "Folga, estalo ao esterçar ou coifa rasgada com perda de graxa indicam troca; verificar bandeja, buchas e amortecedor junto.",
@@ -715,10 +715,16 @@
       "Substitua a coifa se estiver rasgada e lubrifique com graxa adequada."
     ],
     "difficulty": 3,
-    "sources": ["volda-catalogo", "manual-reparacion-gol-g2", "manual-haynes-golf-jetta-mk2"],
+    "sources": [
+      "volda-catalogo",
+      "manual-reparacion-gol-g2",
+      "manual-haynes-golf-jetta-mk2",
+      "catalogo-pecas-gol-saveiro-2008",
+      "catalogo-pecas-gol-g2-catalogoeservico"
+    ],
     "review": {
       "status": "reviewed",
-      "notes": "Conferido contra referência Volda/manuais em 19/12/2026; OEM/torque e lado da aplicação a confirmar na unidade."
+      "notes": "Conferido contra catálogo 2008, catálogo 1832 e fontes em 21/12/2026; conferência física pendente."
     },
     "confidence": "low",
     "tags": ["suspensão", "dianteira", "pivô", "rótula", "segurança"],
@@ -738,6 +744,15 @@
         "sources": ["manual-reparacion-gol-g2", "manual-haynes-golf-jetta-mk2"],
         "confidence": "low",
         "status": "to-confirm"
+      },
+      {
+        "id": "fact.suspension.ball-joints.oem",
+        "label": "Articulação/alavanca de guia (pivô)",
+        "value": "377 407 365 (quantidade 2)",
+        "sources": ["catalogo-pecas-gol-saveiro-2008", "catalogo-pecas-gol-g2-catalogoeservico"],
+        "confidence": "medium",
+        "status": "reviewed",
+        "note": "Catálogos 2008 (407-10 p. 783: ALAVANCA GUIA) e 1832 (407-10 p. 682: ARTICULACAO DE GUIA): GOL 2 PORTAS, 30.05.94–01.05.97. Descrição não usa “pivô” — conferir se corresponde à rótula da unidade e a variante A/366 A para código 658."
       }
     ],
     "media": [

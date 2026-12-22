@@ -8,7 +8,7 @@
 - **Base atual:** 174 peças em 17 sistemas, 73 montagens, 174 ocorrências e 166 relações mecânicas.
 - **Didática e mídia:** 174/174 peças com explicação simples, 174/174 com analogia e 174/174 com ilustração SVG própria. A prévia 3D detalhada cobre todas as 174 peças (25 no motor, 139 em nós de cena e 10 por reuso de nó) e não depende mais de modelos procedurais (validado por `scenePartModels.test.ts`).
 - **Prática:** 59 procedimentos (309 etapas, 10 com torque estruturado), 34 diagnósticos (165 verificações) e 10 etapas na trilha guiada. Todos os sistemas têm ao menos 1 procedimento e 1 diagnóstico.
-- **Oficina (dados duros):** 144/174 peças com OEM (300 referências ao todo, ~2,1 por peça com OEM); 127/174 com material; 174/174 com notas de serviço; 155/174 com ferramentas. **É aqui que está a maior lacuna.**
+- **Oficina (dados duros):** 152/174 peças com OEM (311 referências ao todo, ~2,0 por peça com OEM); 127/174 com material; 174/174 com notas de serviço; 155/174 com ferramentas. **É aqui que está a maior lacuna.**
 - **Lacunas mapeadas:** 0 itens — 0 de Nível 1 (0 novas fichas + 0 kits de fixação/vedação/acabamento) e 0 de Nível 2 (internos/oficina). Se todo o Nível 1 for concluído, o catálogo passa de 174 para ~174 fichas de peça, com mais de uma centena de micro-peças dentro de kits — sem transformar cada parafuso em card.
 - **Universo do catálogo G2 (Edição 06/2008):** 2.124 páginas, 234 grupos e 4.270 entradas extraídas automaticamente; 393 citam literalmente a aplicação 505 (piso aproximado, ver ressalvas). O catálogo cobre todas as versões Gol/Saveiro 1994–2002; o laboratório foca a 505 base (Gol 2 portas 1.6 AP-1600 CFI, 1995).
 - **Estratégia:** níveis 1/2/3 + apresentação em camadas (Entender → No carro → Oficina) + micro-peças agrupadas em kits. O plano em lotes verticais está em [plan-cobertura-gol-g2.md](plan-cobertura-gol-g2.md).
@@ -34,22 +34,22 @@
 | ---------------------------------------- | ------- | ------ | ------- | ------- | --------------- | -------------- | ----------- | ----------- | ---------------------- | ---------- | --------------- |
 | 1. Motor AP-1600                         | 24      | 12     | 24      | 27      | 4 (7)           | 2 (11)         | 24/24       | 23/24       | 0 (0+0)                | 0          | 0               |
 | 2. Arrefecimento                         | 10      | 3      | 10      | 9       | 4 (0)           | 3 (15)         | 8/10        | 10/10       | 0 (0+0)                | 0          | 0               |
-| 3. Ignição e injeção CFI                 | 16      | 3      | 16      | 19      | 3 (1)           | 1 (7)          | 13/16       | 14/16       | 0 (0+0)                | 0          | 0               |
+| 3. Ignição e injeção CFI                 | 16      | 3      | 16      | 19      | 3 (1)           | 1 (7)          | 15/16       | 14/16       | 0 (0+0)                | 0          | 0               |
 | 4. Alimentação e escape                  | 10      | 3      | 10      | 10      | 2 (0)           | 2 (9)          | 9/10        | 8/10        | 0 (0+0)                | 0          | 0               |
 | 5. Transmissão e embreagem               | 9       | 5      | 9       | 9       | 3 (0)           | 2 (9)          | 9/9         | 6/9         | 0 (0+0)                | 0          | 0               |
-| 6. Rodas e pneus                         | 6       | 2      | 6       | 5       | 3 (0)           | 2 (9)          | 3/6         | 6/6         | 0 (0+0)                | 0          | 0               |
-| 7. Suspensão e direção                   | 14      | 4      | 14      | 13      | 2 (0)           | 2 (10)         | 11/14       | 10/14       | 0 (0+0)                | 0          | 0               |
+| 6. Rodas e pneus                         | 6       | 2      | 6       | 5       | 3 (0)           | 2 (9)          | 4/6         | 6/6         | 0 (0+0)                | 0          | 0               |
+| 7. Suspensão e direção                   | 14      | 4      | 14      | 13      | 2 (0)           | 2 (10)         | 12/14       | 10/14       | 0 (0+0)                | 0          | 0               |
 | 8. Freios                                | 13      | 4      | 13      | 13      | 4 (0)           | 2 (9)          | 12/13       | 9/13        | 0 (0+0)                | 0          | 0               |
-| 9. Carroceria e chassi                   | 9       | 4      | 9       | 8       | 4 (0)           | 2 (9)          | 7/9         | 7/9         | 0 (0+0)                | 0          | 0               |
+| 9. Carroceria e chassi                   | 9       | 4      | 9       | 8       | 4 (0)           | 2 (9)          | 8/9         | 7/9         | 0 (0+0)                | 0          | 0               |
 | 10. Lubrificação                         | 9       | 3      | 9       | 3       | 2 (2)           | 2 (10)         | 9/9         | 8/9         | 0 (0+0)                | 0          | 0               |
-| 11. Elétrica, partida e carga            | 8       | 5      | 8       | 8       | 4 (0)           | 2 (12)         | 4/8         | 4/8         | 0 (0+0)                | 0          | 0               |
+| 11. Elétrica, partida e carga            | 8       | 5      | 8       | 8       | 4 (0)           | 2 (12)         | 7/8         | 4/8         | 0 (0+0)                | 0          | 0               |
 | 12. Iluminação e sinalização             | 10      | 4      | 10      | 10      | 4 (0)           | 2 (9)          | 7/10        | 6/10        | 0 (0+0)                | 0          | 0               |
 | 13. Painel e instrumentação              | 5       | 3      | 5       | 6       | 4 (0)           | 2 (10)         | 4/5         | 2/5         | 0 (0+0)                | 0          | 0               |
 | 14. Ventilação e aquecimento             | 5       | 3      | 5       | 4       | 4 (0)           | 2 (9)          | 4/5         | 2/5         | 0 (0+0)                | 0          | 0               |
 | 15. Limpadores e lavador                 | 8       | 4      | 8       | 7       | 4 (0)           | 2 (9)          | 7/8         | 4/8         | 0 (0+0)                | 0          | 0               |
 | 16. Cabine, segurança e acabamento       | 10      | 5      | 10      | 8       | 4 (0)           | 2 (9)          | 6/10        | 5/10        | 0 (0+0)                | 0          | 0               |
 | 17. Travas, vidros, retrovisores e áudio | 8       | 6      | 8       | 7       | 4 (0)           | 2 (9)          | 7/8         | 3/8         | 0 (0+0)                | 0          | 0               |
-| **Total**                                | **174** | **73** | **174** | **166** | **59 (10)**     | **34 (165)**   | **144/174** | **127/174** | **0 (0+0)**            | **0**      | **0**           |
+| **Total**                                | **174** | **73** | **174** | **166** | **59 (10)**     | **34 (165)**   | **152/174** | **127/174** | **0 (0+0)**            | **0**      | **0**           |
 
 ### Dimensões de cobertura
 
@@ -58,7 +58,7 @@
 | **Identidade e navegação** | Peça com ocorrência, sistema, montagem e relações       | 174/174 ocorrências · 166 relações                | Base sólida; relações ainda concentradas em matesWith/elétricas/fluido — ampliar fixação/vedação com kits. |
 | **Didática**               | Explicação simples, analogia, mídia e localização       | 100,0% descrição · 100,0% analogia · 100,0% SVG   | Cobertura total; manter o mesmo padrão em cada peça nova.                                                  |
 | **3D**                     | Prévia 3D detalhada própria por peça                    | Todas as peças (25 motor + 139 cena + 10 reuso)   | Completo, mas o orçamento de GLBs está apertado (ver riscos no plano).                                     |
-| **Oficina**                | OEM, material, medidas, torques, ferramentas, variantes | 82,8% OEM · 73,0% material · 10 etapas com torque | Prioridade máxima: dados estruturados e kits de fixação/vedação.                                           |
+| **Oficina**                | OEM, material, medidas, torques, ferramentas, variantes | 87,4% OEM · 73,0% material · 10 etapas com torque | Prioridade máxima: dados estruturados e kits de fixação/vedação.                                           |
 | **Prática**                | Procedimentos, diagnósticos, quiz e trilha              | 59 proc. · 34 diag. · 10 etapas                   | Todo sistema tem ao menos 1 de cada; faltam procedimentos de troca reais e diagnósticos mais profundos.    |
 | **Lacunas mapeadas**       | Itens candidatos com grupo de catálogo                  | 0 itens em 8 lotes                                | Inventário vivo; diminui conforme os lotes são concluídos.                                                 |
 
@@ -474,7 +474,7 @@ Cada item Nível 1/2 só é dado como concluído quando:
 
 ## 8. Fontes e método
 
-- **Conteúdo:** bundle público `gol-1995-cli-16` (23 fontes catalogadas em `sources.json`, das quais 102 citações únicas por sistema — não somar como fontes distintas).
+- **Conteúdo:** bundle público `gol-1995-cli-16` (23 fontes catalogadas em `sources.json`, das quais 111 citações únicas por sistema — não somar como fontes distintas).
 - **Inventário:** `tools/content-coverage/data/gol-g2-inventory.json` (curadoria de lacunas e lotes; validado pelo script contra os IDs do conteúdo e os códigos do snapshot).
 - **Catálogo:** `tools/content-coverage/data/catalog-gol-g2-2008.json` — snapshot de cabeçalhos/contagens do PDF local `manual/catalogo_pecas_vw_gol_saveiro_1994_2002.pdf (ignorado pelo Git)`, citado como fonte `catalogo-pecas-gol-saveiro-2008`. O PDF, desenhos e pranchas não são redistribuídos.
 - **Regenerar:** `pnpm content:coverage --write`; conferir: `pnpm content:coverage --check`; resumo no terminal: `pnpm content:coverage`.

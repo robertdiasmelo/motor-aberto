@@ -954,7 +954,7 @@
     },
     "location": "No corpo de borboleta CFI, ligado ao eixo da borboleta por conector elétrico.",
     "material": "Plástico/tampa com trilha resistiva e conector",
-    "oemNumbers": [],
+    "oemNumbers": ["377 998 387"],
     "serviceNotes": [
       "Confirmar a arquitetura exata do CFI/TBI da unidade e o sensor TPS instalado; o catálogo 2008 (133-60) lista conjuntos e reparos do corpo sem isolar TPS/part number específico.",
       "Testar com multímetro conforme o manual: sinal deve variar suave de marcha lenta a plena abertura, sem pontos mortos.",
@@ -966,21 +966,26 @@
       "Não force o conector nem puxe pelos fios."
     ],
     "difficulty": 3,
-    "sources": ["catalogo-pecas-gol-saveiro-2008", "manual-reparacion-gol-g2"],
+    "sources": [
+      "catalogo-pecas-gol-saveiro-2008",
+      "manual-reparacion-gol-g2",
+      "catalogo-pecas-gol-g2-catalogoeservico"
+    ],
     "review": {
       "status": "reviewed",
-      "notes": "Conferido contra catálogo 2008 e manual em 19/12/2026; OEM/pinagem e valores elétricos do TPS a confirmar na unidade."
+      "notes": "Conferido contra catálogo 2008, catálogo 1832 e fontes em 21/12/2026; conferência física pendente."
     },
     "confidence": "low",
     "tags": ["injeção", "CFI", "sensor", "TPS", "borboleta"],
     "technicalFacts": [
       {
         "id": "fact.ignition.tps-sensor.oem",
-        "label": "OEM do TPS",
-        "value": "Não isolado no catálogo 2008 consultado; confirmar o sensor instalado no CFI",
-        "sources": ["catalogo-pecas-gol-saveiro-2008"],
+        "label": "Sensor de posição da borboleta (TPS)",
+        "value": "377 998 387 (jogo de peças — sensor do ponto de ignição / corpo borboleta)",
+        "sources": ["catalogo-pecas-gol-saveiro-2008", "catalogo-pecas-gol-g2-catalogoeservico"],
         "confidence": "low",
-        "status": "to-confirm"
+        "status": "to-confirm",
+        "note": "Catálogo 1832 (133-80 p. 448): GOL 2 PORTAS 504/505/521/522, 01.09.94–31.05.02; peça cancelada e descrição ambígua — conferir se corresponde ao TPS e ao conector na unidade. O catálogo 2008 não lista TPS separado para a 505."
       },
       {
         "id": "fact.ignition.tps-sensor.signal",
@@ -1017,7 +1022,7 @@
     },
     "location": "No corpo de borboleta CFI/TBI, conforme a arquitetura da versão — confirmar presença e tipo na unidade.",
     "material": "Atuador elétrico/solenoide com vedação",
-    "oemNumbers": [],
+    "oemNumbers": ["026 906 049 1"],
     "serviceNotes": [
       "Confirmar na unidade se o CFI usa atuador IAC separado, válvula de ar de marcha lenta ou controle integrado; o catálogo 2008 (133-60) lista conjuntos/reparos sem OEM isolado claro para a 505 base.",
       "Marcha lenta irregular pode vir de sujeira no corpo de borboleta, entradas falsas de ar, TPS ou IAC; limpar e testar antes de trocar.",
@@ -1029,10 +1034,14 @@
       "Não force o conector ou a borboleta."
     ],
     "difficulty": 3,
-    "sources": ["catalogo-pecas-gol-saveiro-2008", "manual-reparacion-gol-g2"],
+    "sources": [
+      "catalogo-pecas-gol-saveiro-2008",
+      "manual-reparacion-gol-g2",
+      "catalogo-pecas-gol-g2-catalogoeservico"
+    ],
     "review": {
       "status": "reviewed",
-      "notes": "Conferido contra catálogo 2008 e manual em 19/12/2026; presença/tipo do atuador na 505 base a confirmar na unidade."
+      "notes": "Conferido contra catálogo 2008, catálogo 1832 e fontes em 21/12/2026; conferência física pendente."
     },
     "confidence": "low",
     "tags": ["injeção", "CFI", "marcha lenta", "IAC", "atuador"],
@@ -1040,10 +1049,11 @@
       {
         "id": "fact.ignition.iac-actuator.confirm",
         "label": "Presença/tipo do atuador",
-        "value": "Confirmar na unidade (IAC separado × controle integrado no CFI)",
-        "sources": ["catalogo-pecas-gol-saveiro-2008"],
+        "value": "Catálogo 1832 (133-60 p. 428) descreve ATUADOR e o 2008 (133-60 p. 508) POSICIONADOR VALV. VENTILACAO; aplicação 505/522 01.09.94–30.09.96",
+        "sources": ["catalogo-pecas-gol-saveiro-2008", "catalogo-pecas-gol-g2-catalogoeservico"],
         "confidence": "low",
-        "status": "to-confirm"
+        "status": "to-confirm",
+        "note": "Descrições divergem entre os catálogos; confirmar se é o atuador de marcha lenta e o conector na unidade."
       },
       {
         "id": "fact.ignition.iac-actuator.test",
@@ -1052,6 +1062,15 @@
         "sources": [],
         "confidence": "low",
         "status": "to-confirm"
+      },
+      {
+        "id": "fact.ignition.iac-actuator.oem",
+        "label": "Atuador/posicionador (CFI)",
+        "value": "026 906 049 1",
+        "sources": ["catalogo-pecas-gol-saveiro-2008", "catalogo-pecas-gol-g2-catalogoeservico"],
+        "confidence": "low",
+        "status": "to-confirm",
+        "note": "Catálogo 1832 (133-60 p. 428) e 2008 (133-60 p. 508): GOL 2 PORTAS 505/522, 01.09.94–30.09.96; descrição ambígua (ATUADOR × POSICIONADOR VALV. VENTILACAO) — conferir a peça e o conector na unidade."
       }
     ],
     "media": [
@@ -1160,11 +1179,12 @@
     "sources": [
       "catalogo-pecas-gol-saveiro-2008",
       "manual-reparacion-gol-g2",
-      "manual-haynes-golf-jetta-mk2"
+      "manual-haynes-golf-jetta-mk2",
+      "catalogo-pecas-gol-g2-catalogoeservico"
     ],
     "review": {
       "status": "reviewed",
-      "notes": "Conteúdo Nível 2/oficina condicional conferido contra fontes em 19/12/2026; presença/versão na unidade e conferência física pendentes."
+      "notes": "Conferido contra catálogo 2008, catálogo 1832 e fontes em 21/12/2026; conferência física pendente."
     },
     "confidence": "low",
     "tags": [
@@ -1191,10 +1211,15 @@
       {
         "id": "fact.ignition.distributor-pickup.presence",
         "label": "Conjunto/versão",
-        "value": "Confirmar se é conjunto com módulo/distribuidor ou peça separada na unidade; OEM/part number a validar (grupos 905-50/133-60)",
-        "sources": ["catalogo-pecas-gol-saveiro-2008", "manual-reparacion-gol-g2"],
-        "confidence": "low",
-        "status": "to-confirm"
+        "value": "Catálogos 2008 (905-50) e 1832 (905-50) listam o distribuidor eletrônico completo 026 905 215 32 para 505/529 (01.09.94–30.09.96); sensor separado não isolado",
+        "sources": [
+          "catalogo-pecas-gol-saveiro-2008",
+          "manual-reparacion-gol-g2",
+          "catalogo-pecas-gol-g2-catalogoeservico"
+        ],
+        "confidence": "medium",
+        "status": "to-confirm",
+        "note": "Confirmar se a unidade usa o distribuidor completo (peça part.ignition.distributor) ou pick-up separado; verificar conector e entreferro."
       },
       {
         "id": "fact.ignition.distributor-pickup.signal",
