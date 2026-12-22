@@ -15,10 +15,14 @@
     "tools": ["chave de fenda", "alicate de plástico"],
     "warnings": ["Não force a chave com a porta travada por outro lado."],
     "difficulty": 2,
-    "sources": ["manual-reparacion-gol-g2", "manual-proprietario-gol-1995"],
+    "sources": [
+      "manual-reparacion-gol-g2",
+      "manual-proprietario-gol-1995",
+      "catalogo-pecas-gol-saveiro-2008"
+    ],
     "review": {
       "status": "reviewed",
-      "notes": "Conferido contra fontes em 18/12/2026; conferência física pendente."
+      "notes": "Conferido contra catálogo 2008 e fontes em 21/12/2026; conferência física pendente."
     },
     "confidence": "low",
     "tags": ["cabine", "portas", "fechaduras"],
@@ -40,11 +44,12 @@
     "technicalFacts": [
       {
         "id": "fact.comfort.door-locks.handles",
-        "label": "Maçanetas e cilindros de fechadura",
-        "value": "Conferir variante por ano (até 30/04/99 e a partir) e OEM na unidade; catálogo 2008 grupos 837-00/837-05",
+        "label": "Maçanetas e cilindros",
+        "value": "5X3 837 207 B / 377 837 206 E (maçanetas externas pretas) · 377 868 403 (maçaneta interna cinza urânio/platina) · 377 837 909 D (chave principal Valeo)",
         "sources": ["catalogo-pecas-gol-saveiro-2008"],
-        "confidence": "low",
-        "status": "to-confirm"
+        "confidence": "medium",
+        "status": "reviewed",
+        "note": "Catálogo 2008 (837-00 p. 1218–1225): GOL 2 PORTAS, 30.05.94–30.04.99; versões/cor e chave única variam por ano/fornecedor. Conferir lado e mecanismo na unidade."
       },
       {
         "id": "fact.comfort.door-locks.adjust",
@@ -53,6 +58,15 @@
         "sources": ["manual-proprietario-gol-1995", "manual-reparacion-gol-g2"],
         "confidence": "low",
         "status": "to-confirm"
+      },
+      {
+        "id": "fact.comfort.door-locks.oem",
+        "label": "Fechaduras das portas",
+        "value": "377 837 013 (LE) · 377 837 014 (LD) — acabamento 999 preto",
+        "sources": ["catalogo-pecas-gol-saveiro-2008"],
+        "confidence": "medium",
+        "status": "reviewed",
+        "note": "Catálogo 2008 (837-00 p. 1215): GOL 2 PORTAS, 30.05.94–30.04.99; conferir lado, acabamento e cilindro/chave na unidade."
       }
     ],
     "kits": [
@@ -161,7 +175,8 @@
           }
         ]
       }
-    ]
+    ],
+    "oemNumbers": ["377 837 013", "377 837 014"]
   },
   {
     "id": "part.comfort.window-regulators",
@@ -179,10 +194,14 @@
     "tools": ["chave de fenda", "pano limpo"],
     "warnings": ["Ao remover a forração, apoie o vidro para não quebrar."],
     "difficulty": 2,
-    "sources": ["manual-reparacion-gol-g2", "manual-proprietario-gol-1995"],
+    "sources": [
+      "manual-reparacion-gol-g2",
+      "manual-proprietario-gol-1995",
+      "catalogo-pecas-gol-saveiro-2008"
+    ],
     "review": {
       "status": "reviewed",
-      "notes": "Conferido contra fontes em 18/12/2026; conferência física pendente."
+      "notes": "Conferido contra catálogo 2008 e fontes em 21/12/2026; conferência física pendente."
     },
     "confidence": "low",
     "tags": ["cabine", "portas", "vidros"],
@@ -222,6 +241,15 @@
         "confidence": "medium",
         "status": "reviewed",
         "note": "Vidro desalinhado pode quebrar a canaleta ou a máquina se forçado."
+      },
+      {
+        "id": "fact.comfort.window-regulators.oem",
+        "label": "Mecanismo de acionamento do vidro",
+        "value": "377 837 501 (LE, CARTO) · 377 837 502 (LD, CARTO) · 377 837 501 E / 377 837 502 D (códigos 534/535)",
+        "sources": ["catalogo-pecas-gol-saveiro-2008"],
+        "confidence": "medium",
+        "status": "reviewed",
+        "note": "Catálogo 2008 (837-60 p. 1254–1255): GOL 2 PORTAS, 30.05.94–04.02.01; conferir se a unidade é manual ou elétrica (código 651: mecanismo sem motor 5X4 837 399/400 + motor 5X4 959 801/802) e canaletas 377 837 435/436."
       }
     ],
     "kits": [
@@ -339,7 +367,8 @@
           }
         ]
       }
-    ]
+    ],
+    "oemNumbers": ["377 837 501", "377 837 502", "377 837 501 E", "377 837 502 D"]
   },
   {
     "id": "part.comfort.exterior-mirrors",
@@ -361,11 +390,12 @@
     "sources": [
       "manual-proprietario-gol-1995",
       "manual-reparacion-gol-g2",
-      "manual-haynes-golf-jetta-mk2"
+      "manual-haynes-golf-jetta-mk2",
+      "catalogo-pecas-gol-saveiro-2008"
     ],
     "review": {
       "status": "reviewed",
-      "notes": "Conferido contra fontes em 18/12/2026; conferência física pendente."
+      "notes": "Conferido contra catálogo 2008 e fontes em 21/12/2026; conferência física pendente."
     },
     "confidence": "low",
     "tags": ["carroceria", "cabine", "retrovisores"],
@@ -396,6 +426,15 @@
         ],
         "confidence": "low",
         "status": "to-confirm"
+      },
+      {
+        "id": "fact.comfort.exterior-mirrors.oem",
+        "label": "Espelhos retrovisores externos",
+        "value": "377 857 501 (LE, 30.05.94–31.05.96) · 377 857 502 (LD, 30.05.94–31.05.96) · 377 857 501 AA / 377 857 502 AA (01.06.96–29.10.00)",
+        "sources": ["catalogo-pecas-gol-saveiro-2008"],
+        "confidence": "medium",
+        "status": "reviewed",
+        "note": "Catálogo 2008 (857-40 p. 1371–1376): GOL 2 PORTAS; base/suporte 373 857 539/540; vidro 377 857 627/628 (A). Conferir tipo de acionamento (manual) e acabamento na unidade."
       }
     ],
     "kits": [
@@ -440,7 +479,8 @@
           }
         ]
       }
-    ]
+    ],
+    "oemNumbers": ["377 857 501", "377 857 502", "377 857 501 AA", "377 857 502 AA"]
   },
   {
     "id": "part.comfort.radio",
@@ -498,10 +538,14 @@
     "tools": ["chave de fenda"],
     "warnings": ["Não fure a forração sem conferir a posição original do alto-falante."],
     "difficulty": 2,
-    "sources": ["manual-reparacion-gol-g2", "manual-proprietario-gol-1995"],
+    "sources": [
+      "manual-reparacion-gol-g2",
+      "manual-proprietario-gol-1995",
+      "catalogo-pecas-gol-saveiro-2008"
+    ],
     "review": {
       "status": "reviewed",
-      "notes": "Conferido contra fontes em 18/12/2026; conferência física pendente."
+      "notes": "Conferido contra catálogo 2008 e fontes em 21/12/2026; conferência física pendente."
     },
     "confidence": "low",
     "tags": ["cabine", "áudio"],
@@ -532,6 +576,15 @@
         ],
         "confidence": "low",
         "status": "to-confirm"
+      },
+      {
+        "id": "fact.comfort.speakers.oem",
+        "label": "Alto-falantes dianteiros",
+        "value": "377 035 993 D (LE) · 377 035 994 D (LD) — AUDILAB",
+        "sources": ["catalogo-pecas-gol-saveiro-2008"],
+        "confidence": "medium",
+        "status": "reviewed",
+        "note": "Catálogo 2008 (035-30 p. 2101–2102): GOL 2 PORTAS, códigos 440/493/494/498 entre 30.05.94 e 14.01.02; conferir quantidade/medida, cobertura 377 035 809 E e acabamento na unidade."
       }
     ],
     "kits": [
@@ -576,7 +629,8 @@
           }
         ]
       }
-    ]
+    ],
+    "oemNumbers": ["377 035 993 D", "377 035 994 D"]
   },
   {
     "id": "part.comfort.trunk-lock",
@@ -594,7 +648,7 @@
     "function": "Mantém a tampa traseira (hatch) travada e permite abri-la pela chave/maçaneta, integrando o sistema de fechaduras do carro.",
     "location": "Tampa traseira (hatch), junto à maçaneta/soleira de abertura.",
     "material": "Corpo de fechadura metálico/plástico, haste, cilindro e vedação",
-    "oemNumbers": [],
+    "oemNumbers": ["377 827 505", "5X3 827 571", "5X3 827 571 A"],
     "serviceNotes": [
       "Conferir se o cilindro da tampa compartilha a chave da porta ou é separado na unidade; catálogo 2008 grupo 827-10 orienta a consulta.",
       "Se a tampa não abre pelo lado de fora, teste a haste/maçaneta e o cilindro antes de forçar; graxa/lubrificante adequado resolve mecanismo seco.",
@@ -614,7 +668,7 @@
     ],
     "review": {
       "status": "reviewed",
-      "notes": "Conferido contra catálogo/manuais em 19/12/2026; chave compartilhada e OEM a confirmar na unidade."
+      "notes": "Conferido contra catálogo 2008 e fontes em 21/12/2026; conferência física pendente."
     },
     "confidence": "low",
     "tags": ["conforto", "fechadura", "porta-malas", "tampa", "cilindro"],
@@ -637,11 +691,12 @@
       },
       {
         "id": "fact.comfort.trunk-lock.oem",
-        "label": "OEM/versão",
-        "value": "Não consolidado no catálogo consultado; confirmar número gravado/versão na unidade (grupo 827-10)",
+        "label": "Fechadura e fecho da tampa traseira",
+        "value": "377 827 505 (fechadura, 30.05.94–28.02.99) · 5X3 827 571 (fecho Valeo, 1994–99) · 5X3 827 571 A (fecho Maxion, 1994–99) · 547 827 515 A (trava do fecho)",
         "sources": ["catalogo-pecas-gol-saveiro-2008"],
-        "confidence": "low",
-        "status": "to-confirm"
+        "confidence": "medium",
+        "status": "reviewed",
+        "note": "Catálogo 2008 (827-10 p. 1182–1184): GOL 2 PORTAS; versões/cor (999 preto / 773 cinza platin) e fornecedor variam; a partir de 03/1999 usa 377 827 505 F/H. Conferir chave/cilindro e alinhamento na unidade."
       }
     ],
     "media": [
@@ -666,7 +721,7 @@
     "function": "Capta os sinais de rádio (AM/FM) e os leva pelo cabo até o aparelho de som no painel, melhorando a recepção das emissoras.",
     "location": "Teto/para-brisa conforme versão, com base e cabo até a traseira do rádio (conferir tipo e rota na unidade).",
     "material": "Haste/base da antena, cabo coaxial e conector",
-    "oemNumbers": [],
+    "oemNumbers": ["377 035 503", "APR 035 503 D", "305 035 505 A", "327 035 550 1"],
     "applicability": {
       "status": "to-confirm",
       "note": "Confirmar tipo de antena (teto/para-brisa/embutida), base e cabo na unidade 505 base."
@@ -690,7 +745,7 @@
     ],
     "review": {
       "status": "reviewed",
-      "notes": "Conferido contra catálogo/manuais em 19/12/2026; tipo/base e OEM a confirmar na unidade."
+      "notes": "Conferido contra catálogo 2008 e fontes em 21/12/2026; conferência física pendente."
     },
     "confidence": "low",
     "tags": ["conforto", "áudio", "antena", "rádio", "recepção"],
@@ -718,6 +773,15 @@
         "sources": ["manual-reparacion-gol-g2", "manual-haynes-golf-jetta-mk2"],
         "confidence": "low",
         "status": "to-confirm"
+      },
+      {
+        "id": "fact.comfort.antenna.oem",
+        "label": "Antena e cabo",
+        "value": "377 035 503 (antena, 30.05.94–31.12.96) · APR 035 503 D (antena no para-brisa, 30.05.94–31.05.02) · 305 035 505 A (antena de teto, código 459, 30.05.94–12.08.01) · 327 035 550 1 (cabo, código 459, 30.05.94–31.08.96)",
+        "sources": ["catalogo-pecas-gol-saveiro-2008"],
+        "confidence": "medium",
+        "status": "reviewed",
+        "note": "Catálogo 2008 (035-40 p. 2107–2108): GOL 2 PORTAS; posição (teto/para-brisa) e conector variam por versão; conferir na unidade e testar continuidade do cabo/amplificador."
       }
     ],
     "media": [
@@ -742,7 +806,7 @@
     "function": "Reproduzem os sons agudos/traseiros do rádio, ampliando o palco sonoro para quem está atrás; se equipados de fábrica ou instalados na bandeja/forração.",
     "location": "Bandeja traseira e/ou forrações/colunas traseiras, conforme equipamento da unidade.",
     "material": "Alto-falante(s) com ímã/cone, tweeter(s) e chicote/fiação (conferir versão)",
-    "oemNumbers": [],
+    "oemNumbers": ["377 035 996 L"],
     "serviceNotes": [
       "Condicional: conferir recorte, fiação e presença de alto-falantes/tweeters traseiros na unidade antes de considerar serviço.",
       "Chiado/sem som pode ser fiação, conector, balanceamento do rádio ou alto-falante danificado; testar canal/fiação antes de trocar.",
@@ -761,7 +825,7 @@
     ],
     "review": {
       "status": "reviewed",
-      "notes": "Conteúdo Nível 2/oficina condicional conferido contra fontes em 19/12/2026; presença/versão na unidade e conferência física pendentes."
+      "notes": "Conferido contra catálogo 2008 e fontes em 21/12/2026; conferência física pendente."
     },
     "confidence": "low",
     "tags": [
@@ -800,6 +864,15 @@
         "sources": ["manual-reparacion-gol-g2", "catalogo-pecas-gol-saveiro-2008"],
         "confidence": "low",
         "status": "to-confirm"
+      },
+      {
+        "id": "fact.comfort.rear-speakers.oem",
+        "label": "Alto-falantes traseiros (opcionais)",
+        "value": "377 035 996 L (AUDILAB traseiro, código 440/493) · 377 035 996 F/C (código 494, até 01.10.95)",
+        "sources": ["catalogo-pecas-gol-saveiro-2008"],
+        "confidence": "medium",
+        "status": "reviewed",
+        "note": "Catálogo 2008 (035-30 p. 2103): GOL 2 PORTAS; entradas F/C/H/J constam canceladas e a aplicação varia por código/ano. Opcional — conferir recorte, medida, impedância e conectores na unidade."
       }
     ],
     "media": [

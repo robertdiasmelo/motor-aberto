@@ -158,11 +158,12 @@
       "ficha-carrosnaweb",
       "ficha-fichacompleta",
       "manual-reparacion-gol-g2",
-      "manual-haynes-golf-jetta-mk2"
+      "manual-haynes-golf-jetta-mk2",
+      "catalogo-pecas-gol-saveiro-2008"
     ],
     "review": {
       "status": "reviewed",
-      "notes": "Conferido contra fontes em 18/12/2026; conferência física pendente."
+      "notes": "Conferido contra catálogo 2008 e fontes em 21/12/2026; conferência física pendente."
     },
     "confidence": "medium",
     "tags": ["freios", "tambor", "traseira"],
@@ -179,6 +180,18 @@
         "alt": "Ilustração esquemática de Tambor de freio traseiro",
         "credit": "Ilustração própria Motor Aberto",
         "license": "CC BY-SA 4.0"
+      }
+    ],
+    "oemNumbers": ["305 501 615 1"],
+    "technicalFacts": [
+      {
+        "id": "fact.brakes.rear-drum.oem",
+        "label": "Tambor de freio traseiro",
+        "value": "305 501 615 1 (tambor processado 200 mm) — aplicação 505, 01.09.94–30.09.96",
+        "sources": ["catalogo-pecas-gol-saveiro-2008"],
+        "confidence": "medium",
+        "status": "reviewed",
+        "note": "Catálogo 2008 (500-10 p. 890): o mesmo tambor cobre 503/504/521/522/529 e outras versões até 31.07.00 (379 501 615 A para 529; 1H0 501 615 A para código 432). Conferir diâmetro/ressalto e fixação na unidade."
       }
     ]
   },
@@ -326,10 +339,14 @@
     "tools": ["chave de freio", "bacia", "pano limpo"],
     "warnings": ["Use apenas fluido DOT 4 novo e descarte o usado corretamente."],
     "difficulty": 2,
-    "sources": ["manual-reparacion-gol-g2", "manual-haynes-golf-jetta-mk2"],
+    "sources": [
+      "manual-reparacion-gol-g2",
+      "manual-haynes-golf-jetta-mk2",
+      "catalogo-pecas-gol-saveiro-2008"
+    ],
     "review": {
       "status": "reviewed",
-      "notes": "Conferido contra fontes em 18/12/2026; conferência física pendente."
+      "notes": "Conferido contra catálogo 2008 e fontes em 21/12/2026; conferência física pendente."
     },
     "confidence": "medium",
     "tags": ["freios", "hidráulico", "cilindro mestre"],
@@ -356,8 +373,18 @@
         "sources": ["manual-reparacion-gol-g2"],
         "confidence": "low",
         "status": "to-confirm"
+      },
+      {
+        "id": "fact.brakes.master-cylinder.oem",
+        "label": "Cilindro mestre de freios",
+        "value": "305 611 015 A (Bosch) · 305 611 015 10 (Teves 20,64) · 305 611 015 13 (Varga)",
+        "sources": ["catalogo-pecas-gol-saveiro-2008"],
+        "confidence": "medium",
+        "status": "reviewed",
+        "note": "Catálogo 2008 (611-20 p. 936): GOL 2 PORTAS, 30.05.94–31.07.00; variantes por fornecedor e reservatório (305 611 301 B/4/5); reparo 305 698 181 A cita 505/503. Conferir diâmetro/fornecedor e sangrar o sistema após troca."
       }
-    ]
+    ],
+    "oemNumbers": ["305 611 015 A", "305 611 015 10", "305 611 015 13"]
   },
   {
     "id": "part.brakes.brake-booster",
@@ -873,7 +900,7 @@
     },
     "location": "Da alavanca central, por baixo do carro, até as lonas/cilindros das rodas traseiras.",
     "material": "Cabo de aço com capa e terminais metálicos",
-    "oemNumbers": [],
+    "oemNumbers": ["377 609 721"],
     "serviceNotes": [
       "OEM do cabo não consolidado no catálogo 2008 consultado para a 505 base; conferir comprimento, fixações e lado na unidade.",
       "Verifique capa rompida, cabo enferrujado, retorno lento e regulagem; o curso da alavanca (número de cliques) deve ser conferido no manual da unidade.",
@@ -893,18 +920,19 @@
     ],
     "review": {
       "status": "reviewed",
-      "notes": "Conferido contra manuais em 19/12/2026; OEM/comprimento e regulagem exata a confirmar na unidade."
+      "notes": "Conferido contra catálogo 2008 e fontes em 21/12/2026; conferência física pendente."
     },
     "confidence": "low",
     "tags": ["freios", "freio de mão", "cabo", "segurança"],
     "technicalFacts": [
       {
         "id": "fact.brakes.parking-brake-cable.oem",
-        "label": "OEM/lado do cabo",
-        "value": "Confirmar na unidade; não consolidado no catálogo 2008",
+        "label": "Tirante do freio de mão",
+        "value": "377 609 721 (tirante/varão do freio de mão)",
         "sources": ["catalogo-pecas-gol-saveiro-2008"],
-        "confidence": "low",
-        "status": "to-confirm"
+        "confidence": "medium",
+        "status": "reviewed",
+        "note": "Catálogo 2008 (711-50 p. 1007): GOL 2 PORTAS, 30.05.94–31.05.02; listado como tirante (não cabo bowden) — conferir configuração, alavanca 5X0 711 303 B e regulagem na unidade."
       },
       {
         "id": "fact.brakes.parking-brake-cable.adjust",

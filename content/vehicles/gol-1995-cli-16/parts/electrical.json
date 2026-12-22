@@ -135,11 +135,12 @@
     "sources": [
       "manual-reparacion-gol-g2",
       "manual-haynes-golf-jetta-mk2",
-      "manual-proprietario-gol-g2"
+      "manual-proprietario-gol-g2",
+      "catalogo-pecas-gol-saveiro-2008"
     ],
     "review": {
       "status": "reviewed",
-      "notes": "Conferido contra fontes em 18/12/2026; conferência física pendente."
+      "notes": "Conferido contra catálogo 2008 e fontes em 21/12/2026; conferência física pendente."
     },
     "confidence": "medium",
     "tags": ["elétrica", "bateria", "partida"],
@@ -162,15 +163,16 @@
       {
         "id": "fact.electrical.battery.nominal",
         "label": "Sistema elétrico",
-        "value": "12 V nominal; capacidade (Ah) e dimensões conforme a etiqueta da bateria instalada — não consolidadas nas fontes",
+        "value": "12 V nominal; o catálogo 2008 lista 1J0 915 105 AA (36 Ah), 377 915 105 H (45 Ah) e 377 915 105 A/E (54 Ah) conforme versão — conferir etiqueta, polos e dimensões da bateria instalada",
         "sources": [
           "manual-proprietario-gol-1995",
           "manual-reparacion-gol-g2",
-          "manual-haynes-golf-jetta-mk2"
+          "manual-haynes-golf-jetta-mk2",
+          "catalogo-pecas-gol-saveiro-2008"
         ],
-        "confidence": "medium",
+        "confidence": "low",
         "status": "to-confirm",
-        "note": "Ler a etiqueta da bateria instalada antes de substituir; conferir também a fixação."
+        "note": "Capacidade (Ah) e dimensões variam por versão/fornecedor; usar a etiqueta da bateria instalada."
       },
       {
         "id": "fact.electrical.battery.torque",
@@ -179,6 +181,15 @@
         "sources": ["manual-reparacion-gol-g2", "manual-haynes-golf-jetta-mk2"],
         "confidence": "low",
         "status": "to-confirm"
+      },
+      {
+        "id": "fact.electrical.battery.catalog",
+        "label": "Baterias no catálogo 2008 (verificação)",
+        "value": "1J0 915 105 AA (36 Ah/175 A, código 047, 30.05.94–31.05.02) · 377 915 105 H (45 Ah/220 A, 15.10.95–31.05.02) · 377 915 105 A/E (54 Ah/265 A, código 077)",
+        "sources": ["catalogo-pecas-gol-saveiro-2008"],
+        "confidence": "low",
+        "status": "to-confirm",
+        "note": "Catálogo 2008 (915-00 p. 1845): aplicação por código/versão; conferir etiqueta, capacidade, polos e fixação da bateria instalada antes de trocar."
       }
     ],
     "kits": [
@@ -268,7 +279,7 @@
     ],
     "review": {
       "status": "reviewed",
-      "notes": "Conferido contra fontes em 18/12/2026; conferência física pendente."
+      "notes": "Conferido contra catálogo 2008 e fontes em 21/12/2026; conferência física pendente."
     },
     "confidence": "medium",
     "tags": ["elétrica", "partida", "motor de partida"],
@@ -305,6 +316,15 @@
         "sources": ["catalogo-pecas-gol-saveiro-2008", "manual-reparacion-gol-g2"],
         "confidence": "low",
         "status": "to-confirm"
+      },
+      {
+        "id": "fact.electrical.starter-motor.catalog",
+        "label": "Motor de partida no catálogo 2008 (verificação)",
+        "value": "Unidade Bosch 377 911 023 D (12 V 1,1 kW; códigos 521/522/528/529) · peças internas com 505: induzido 029 911 311 3, alavanca 311 911 365 2, jogo de reparo ZBA 998 320 C, escovas 327 998 513 1",
+        "sources": ["catalogo-pecas-gol-saveiro-2008"],
+        "confidence": "low",
+        "status": "to-confirm",
+        "note": "Catálogo 2008 (911-30 p. 1821–1836): peças internas citam 505 (01.09.94–30.09.96), mas a unidade completa não traz 505 explícito; conferir código/etiqueta do motor instalado antes de comprar."
       }
     ],
     "kits": [
@@ -674,7 +694,7 @@
     ],
     "review": {
       "status": "reviewed",
-      "notes": "Conferido contra catálogo 2008 e manuais em 19/12/2026; número de canais/comprimento e tensão a confirmar na unidade."
+      "notes": "Conferido contra catálogo 2008 e manuais em 21/12/2026; tipo (Poly-V × trapezoidal), canais/comprimento e tensão a confirmar na unidade."
     },
     "confidence": "medium",
     "tags": ["elétrica", "carga", "alternador", "correia", "poly-v"],
@@ -699,11 +719,11 @@
       {
         "id": "fact.electrical.poly-v-belt.spec",
         "label": "Número de canais e comprimento",
-        "value": "Conferir na correia instalada/catálogo 2008 (não consolidado nas fontes)",
+        "value": "Catálogo 2008 lista correias trapezoidais 049 903 137 2 (9,5×950 mm) e 053 903 137 1 (10,5×970 mm); número de canais/comprimento Poly-V não consolidado — conferir na correia instalada",
         "sources": ["catalogo-pecas-gol-saveiro-2008", "manual-reparacion-gol-g2"],
         "confidence": "low",
         "status": "to-confirm",
-        "note": "Usar o código gravado na correia antiga e confirmar aplicação por versão/ano."
+        "note": "Verificar tipo (Poly-V × trapezoidal) e marcação gravada na correia antes de comprar."
       },
       {
         "id": "fact.electrical.poly-v-belt.tension",
@@ -717,6 +737,15 @@
         "confidence": "low",
         "status": "to-confirm",
         "note": "Verificar deflexão/torcimento conforme manual e conferir alinhamento das polias após instalar."
+      },
+      {
+        "id": "fact.electrical.poly-v-belt.catalog",
+        "label": "Correias no catálogo 2008 (verificar tipo)",
+        "value": "049 903 137 2 (trapezoidal 9,5×950 mm; GOL 2 PORTAS 30.05.94–31.05.02) · 053 903 137 1 (trapezoidal 10,5×970 mm; códigos 521/522/573+528/573+529, 30.05.94–30.11.95)",
+        "sources": ["catalogo-pecas-gol-saveiro-2008"],
+        "confidence": "low",
+        "status": "to-confirm",
+        "note": "O catálogo descreve correias trapezoidais; a ficha usa o nome Poly-V — conferir na correia instalada o tipo (canais/comprimento gravado) e confirmar antes de comprar."
       }
     ],
     "media": [
@@ -810,7 +839,7 @@
     "function": "Produz o aviso sonoro acionado pelo volante para alertar outros usuários da via.",
     "location": "Compartimento do motor, fixada à carroceria com conector elétrico e retorno por massa.",
     "material": "Carcaça metálica, diafragma e conjunto eletromagnético com conector",
-    "oemNumbers": [],
+    "oemNumbers": ["377 951 221", "5X0 951 221", "377 951 221 C"],
     "serviceNotes": [
       "Antes de trocar a buzina, confira fusível, relé/conector, ponto de massa e o contato da buzina no volante.",
       "Catálogo 2008 grupo 951-00 lista buzina; confirmar OEM/versão e posição na unidade.",
@@ -829,7 +858,7 @@
     ],
     "review": {
       "status": "reviewed",
-      "notes": "Conferido contra catálogo 2008 e manuais em 19/12/2026; OEM/versão a confirmar na unidade."
+      "notes": "Conferido contra catálogo 2008 e fontes em 21/12/2026; conferência física pendente."
     },
     "confidence": "medium",
     "tags": ["elétrica", "buzina", "sinalização", "acessório"],
@@ -859,6 +888,15 @@
         "confidence": "medium",
         "status": "reviewed",
         "note": "Confirmar a tensão medida e o ponto de massa antes de condenar a buzina."
+      },
+      {
+        "id": "fact.electrical.horn.oem",
+        "label": "Buzina",
+        "value": "377 951 221 (até 05.04.98; cancelada) · 5X0 951 221 (06.04.98–30.04.99) · 377 951 221 C (01.05.99–31.05.02)",
+        "sources": ["catalogo-pecas-gol-saveiro-2008"],
+        "confidence": "medium",
+        "status": "reviewed",
+        "note": "Catálogo 2008 (951-00 p. 1924): GOL 2 PORTAS; peça original cancelada — conferir fixação (parafuso M8), conector e se a unidade usa buzina grave ou dupla."
       }
     ],
     "media": [

@@ -337,7 +337,7 @@
     "sources": ["manual-reparacion-gol-g2", "catalogo-pecas-gol-saveiro-2008"],
     "review": {
       "status": "reviewed",
-      "notes": "Conferido contra fontes em 18/12/2026; conferência física pendente."
+      "notes": "Conferido contra catálogo 2008 e fontes em 21/12/2026; conferência física pendente."
     },
     "confidence": "low",
     "tags": ["carroceria", "acabamento"],
@@ -364,8 +364,18 @@
         "sources": ["manual-proprietario-gol-1995", "manual-reparacion-gol-g2"],
         "confidence": "low",
         "status": "to-confirm"
+      },
+      {
+        "id": "fact.body.bumpers.oem",
+        "label": "Para-choques dianteiro e traseiro",
+        "value": "377 807 111 C (dianteiro, primer) · 377 807 311 (traseiro)",
+        "sources": ["catalogo-pecas-gol-saveiro-2008"],
+        "confidence": "medium",
+        "status": "reviewed",
+        "note": "Catálogo 2008 (807-00 p. 1070–1071): GOL 2 PORTAS, 30.05.94–30.04.99; peças em primer exigem pintura; conferir cobertura 377 807 221 B e suportes 377 807 113/335/336."
       }
-    ]
+    ],
+    "oemNumbers": ["377 807 111 C", "377 807 311"]
   },
   {
     "id": "part.body.floor-pan",
@@ -384,10 +394,15 @@
     "tools": ["macaco e cavalete", "lanterna"],
     "warnings": ["Não levante o carro em pontos frágeis do assoalho."],
     "difficulty": 2,
-    "sources": ["ficha-carrosnaweb", "manual-reparacion-gol-g2", "manual-haynes-golf-jetta-mk2"],
+    "sources": [
+      "ficha-carrosnaweb",
+      "manual-reparacion-gol-g2",
+      "manual-haynes-golf-jetta-mk2",
+      "catalogo-pecas-gol-saveiro-2008"
+    ],
     "review": {
       "status": "reviewed",
-      "notes": "Conferido contra fontes em 18/12/2026; conferência física pendente."
+      "notes": "Conferido contra catálogo 2008 e fontes em 21/12/2026; conferência física pendente."
     },
     "confidence": "medium",
     "tags": ["carroceria", "assoalho", "estrutura"],
@@ -404,6 +419,18 @@
         "alt": "Ilustração esquemática de Assoalho estampado e túnel central",
         "credit": "Ilustração própria Motor Aberto",
         "license": "CC BY-SA 4.0"
+      }
+    ],
+    "oemNumbers": ["377 803 061 B", "377 803 081 AD"],
+    "technicalFacts": [
+      {
+        "id": "fact.body.floor-pan.oem",
+        "label": "Chapas do assoalho",
+        "value": "377 803 061 B (chapa do assoalho dianteiro, 01.11.94–14.10.95) · 377 803 081 AD (assoalho traseiro, 30.05.94–31.10.96)",
+        "sources": ["catalogo-pecas-gol-saveiro-2008"],
+        "confidence": "medium",
+        "status": "reviewed",
+        "note": "Catálogo 2008 (803-10 p. 1033; 803-50 p. 1045): GOL 2 PORTAS; são peças estampadas separadas, não o assoalho completo. Conferir recorte, tratamento anticorrosivo e solda — serviço de funilaria."
       }
     ]
   },
@@ -588,7 +615,7 @@
     "function": "Deixa o ar entrar para o radiador e protege a frente do carro, trazendo o emblema e os frisos de acabamento da versão.",
     "location": "Frente da carroceria, entre os faróis e acima do para-choque, à frente do radiador.",
     "material": "Grade/moldura plástica preta com emblema e frisos cromados ou pintados (conferir versão)",
-    "oemNumbers": [],
+    "oemNumbers": ["377 853 653 B", "377 853 601"],
     "serviceNotes": [
       "Conferir versão CLi/ano e fixações/grampos; catálogo 2008 grupo 853-00 orienta a consulta.",
       "Grade solta ou trincada pode vibrar/soltar em rodagem; emblema e frisos pequenos precisam de clipes íntegros.",
@@ -607,7 +634,7 @@
     ],
     "review": {
       "status": "reviewed",
-      "notes": "Conferido contra catálogo/manuais em 19/12/2026; versão/OEM e conferência física pendentes."
+      "notes": "Conferido contra catálogo 2008 e fontes em 21/12/2026; conferência física pendente."
     },
     "confidence": "low",
     "tags": ["carroceria", "grade", "emblema", "frisos", "acabamento"],
@@ -619,18 +646,20 @@
       {
         "id": "fact.body.grille.version",
         "label": "Versão/fixações",
-        "value": "Conferir versão CLi/ano, emblema e clipes de fixação na unidade (não consolidados nas fontes)",
+        "value": "Conjunto: grade 377 853 653 B (primer), emblema 377 853 601 e frisos/clipes conforme acabamento",
         "sources": ["catalogo-pecas-gol-saveiro-2008", "manual-proprietario-gol-1995"],
-        "confidence": "low",
-        "status": "to-confirm"
+        "confidence": "medium",
+        "status": "reviewed",
+        "note": "Catálogo 2008 (853-00 p. 1302): GOL 2 PORTAS, 30.05.94–30.04.99; conferir acabamento e clipes/frisos na unidade."
       },
       {
         "id": "fact.body.grille.oem",
-        "label": "OEM",
-        "value": "Não consolidado no catálogo consultado; confirmar número gravado/versão na unidade",
+        "label": "Grade do radiador e emblema",
+        "value": "377 853 653 B (grade do radiador primer) · 377 853 601 (emblema VW dianteiro)",
         "sources": ["catalogo-pecas-gol-saveiro-2008"],
-        "confidence": "low",
-        "status": "to-confirm"
+        "confidence": "medium",
+        "status": "reviewed",
+        "note": "Catálogo 2008 (853-00 p. 1302): GOL 2 PORTAS, 30.05.94–30.04.99; grade em primer (pintura) e emblema VW; conferir frisos e clipes na unidade."
       }
     ],
     "media": [
@@ -655,7 +684,7 @@
     "function": "Cobrem as rodas dianteiras e a lateral do compartimento do motor, protegendo contra respingos e completando a carroceria.",
     "location": "Laterais dianteiras da carroceria, ao redor das caixas de roda, entre capô/portas/para-choque.",
     "material": "Aço estampado pintado com fixações/parafusos e vedantes (conferir versão)",
-    "oemNumbers": [],
+    "oemNumbers": ["377 821 105", "377 821 106"],
     "serviceNotes": [
       "Par esquerdo/direito; conferir fixação, alinhamento com capô/porta/para-choque e para-barros (catálogo 2008 grupo 821-10).",
       "Pontos comuns de ferrugem: borda da caixa de roda, atrás do para-barro e fixação inferior.",
@@ -675,7 +704,7 @@
     ],
     "review": {
       "status": "reviewed",
-      "notes": "Conferido contra catálogo/manuais em 19/12/2026; OEM/torques e conferência física pendentes."
+      "notes": "Conferido contra catálogo 2008 e fontes em 21/12/2026; conferência física pendente."
     },
     "confidence": "low",
     "tags": ["carroceria", "para-lama", "caixa de roda", "ferrugem"],
@@ -702,11 +731,12 @@
       },
       {
         "id": "fact.body.front-fenders.oem",
-        "label": "OEM/versão",
-        "value": "Não consolidado no catálogo consultado (grupo 821-10); confirmar lado/versão na unidade",
+        "label": "Para-lamas dianteiros",
+        "value": "377 821 105 (LE) · 377 821 106 (LD) — com tratamento de superfície",
         "sources": ["catalogo-pecas-gol-saveiro-2008"],
-        "confidence": "low",
-        "status": "to-confirm"
+        "confidence": "medium",
+        "status": "reviewed",
+        "note": "Catálogo 2008 (821-10 p. 1171): GOL 2 PORTAS, 30.05.94–30.04.99; conferir lado, alinhamento com capô/portas e protetores 377 809 961/962."
       }
     ],
     "media": [
@@ -731,7 +761,7 @@
     "function": "São as chapas estruturais que formam as laterais, a traseira e as caixas de roda do monobloco, dando rigidez e formato à carroceria.",
     "location": "Laterais da carroceria atrás das portas, traseira do hatch e caixas de roda dianteiras/traseiras.",
     "material": "Aço estampado/soldado ao monobloco com vedantes, pontos de solda e revestimento anticorrosivo",
-    "oemNumbers": [],
+    "oemNumbers": ["5X3 809 029 C", "5X3 809 030 C", "377 813 301"],
     "serviceNotes": [
       "Serviço de funilaria estrutural: cortar/soldar painel exige equipamento, alinhamento e tratamento anticorrosivo; não é item de desgaste.",
       "Pontos comuns de ferrugem: bordas de caixa de roda, soleiras, junções da tampa e cantos internos; corrigir infiltração/drenagem.",
@@ -750,7 +780,7 @@
     ],
     "review": {
       "status": "reviewed",
-      "notes": "Conteúdo Nível 2/oficina conferido contra fontes em 19/12/2026; medidas/OEM e conferência física pendentes."
+      "notes": "Conferido contra catálogo 2008 e fontes em 21/12/2026; conferência física pendente."
     },
     "confidence": "low",
     "tags": [
@@ -783,6 +813,15 @@
         "sources": ["manual-proprietario-gol-1995", "manual-reparacion-gol-g2"],
         "confidence": "medium",
         "status": "reviewed"
+      },
+      {
+        "id": "fact.body.side-rear-panels.oem",
+        "label": "Painéis laterais e traseiro",
+        "value": "5X3 809 029 C (painel lateral externo LE) · 5X3 809 030 C (LD) · 377 813 301 (painel traseiro)",
+        "sources": ["catalogo-pecas-gol-saveiro-2008"],
+        "confidence": "medium",
+        "status": "reviewed",
+        "note": "Catálogo 2008 (809-00 p. 1091–1097; 813-00 p. 1104): GOL 2 PORTAS, 30.05.94–23.07.97 (laterais) e 30.05.94–09.06.98 (traseiro); painéis estruturais soldados — serviço de funilaria. Conferir lado, tratamento e disponibilidade."
       }
     ],
     "media": [
@@ -807,7 +846,7 @@
     "function": "A chapa do teto e as travessas transversais fecham a cabine por cima, dão rigidez à carroceria e apoiam o forro interno/luz de teto.",
     "location": "Parte superior da cabine, entre as colunas e sobre as portas/vidros.",
     "material": "Chapa de aço estampado soldada às colunas/travessas com vedantes e forro interno",
-    "oemNumbers": [],
+    "oemNumbers": ["377 817 111 D", "377 817 111 E", "377 817 119", "377 817 983 B", "377 817 993"],
     "serviceNotes": [
       "Não é item de desgaste: amassados/corrosão/ruído estrutural são avaliados por funilaria; vedação das calhas/drenos evita infiltração.",
       "Travessas internas dão rigidez e suportam o forro; não furar/aparafusar sem tratar corrosão e vedação.",
@@ -819,10 +858,14 @@
       "Trabalho estrutural/solda exige funilaria especializada e proteção."
     ],
     "difficulty": 4,
-    "sources": ["manual-reparacion-gol-g2", "manual-haynes-golf-jetta-mk2"],
+    "sources": [
+      "manual-reparacion-gol-g2",
+      "manual-haynes-golf-jetta-mk2",
+      "catalogo-pecas-gol-saveiro-2008"
+    ],
     "review": {
       "status": "reviewed",
-      "notes": "Conteúdo Nível 2/oficina conferido contra fontes em 19/12/2026; medidas/OEM e conferência física pendentes."
+      "notes": "Conferido contra catálogo 2008 e fontes em 21/12/2026; conferência física pendente."
     },
     "confidence": "low",
     "tags": ["carroceria", "teto", "travessas", "funilaria", "oficina", "nivel-2", "oficina"],
@@ -847,6 +890,15 @@
         "sources": ["manual-proprietario-gol-1995", "manual-reparacion-gol-g2"],
         "confidence": "medium",
         "status": "reviewed"
+      },
+      {
+        "id": "fact.body.roof.oem",
+        "label": "Teto e travessas",
+        "value": "377 817 111 D (teto com tratamento) · 377 817 111 E (teto com antena de teto) · 377 817 119 / 377 817 983 B / 377 817 993 (travessas do teto)",
+        "sources": ["catalogo-pecas-gol-saveiro-2008"],
+        "confidence": "medium",
+        "status": "reviewed",
+        "note": "Catálogo 2008 (817-10 p. 1107–1108): GOL 2 PORTAS, 30.05.94–31.05.02; conferir presença de antena no teto, furação, tratamento anticorrosivo e vedação."
       }
     ],
     "media": [

@@ -191,7 +191,7 @@
     ],
     "review": {
       "status": "reviewed",
-      "notes": "Conferido contra fichas e manuais em 18/12/2026; capacidade divergente entre fontes registrada."
+      "notes": "Conferido contra catálogo 2008 e fontes em 21/12/2026; conferência física pendente."
     },
     "confidence": "medium",
     "tags": ["alimentação", "tanque", "combustível"],
@@ -344,13 +344,15 @@
       },
       {
         "id": "fact.fuel-exhaust.tank.oem",
-        "label": "OEM do tanque/bocal",
-        "value": "Confirmar na unidade; catálogo 2008 não consolida tanque completo para a 505",
+        "label": "Tanque de combustível (reservatório)",
+        "value": "377 201 075 A (reservatório de combustível)",
         "sources": ["catalogo-pecas-gol-saveiro-2008"],
-        "confidence": "low",
-        "status": "to-confirm"
+        "confidence": "medium",
+        "status": "reviewed",
+        "note": "Catálogo 2008 (201-00 p. 627): GOL 2 PORTAS, 30.05.94–31.10.96; conferir versão/ano, cintas, tubo de enchimento 377 201 129 e vedação 325 919 125 1 na unidade."
       }
-    ]
+    ],
+    "oemNumbers": ["377 201 075 A"]
   },
   {
     "id": "part.fuel-exhaust.canister",

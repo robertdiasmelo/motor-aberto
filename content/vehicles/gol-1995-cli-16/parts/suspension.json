@@ -204,10 +204,15 @@
     "tools": ["macaco e cavalete", "chave de impacto"],
     "warnings": ["Sustente o veículo em cavaletes antes de trabalhar sob o eixo."],
     "difficulty": 4,
-    "sources": ["ficha-carrosnaweb", "ficha-fichacompleta", "manual-reparacion-gol-g2"],
+    "sources": [
+      "ficha-carrosnaweb",
+      "ficha-fichacompleta",
+      "manual-reparacion-gol-g2",
+      "catalogo-pecas-gol-saveiro-2008"
+    ],
     "review": {
       "status": "reviewed",
-      "notes": "Conferido contra fontes em 18/12/2026; conferência física pendente."
+      "notes": "Conferido contra catálogo 2008 e fontes em 21/12/2026; conferência física pendente."
     },
     "confidence": "medium",
     "tags": ["suspensão", "traseira", "estrutura"],
@@ -234,6 +239,15 @@
         "sources": ["catalogo-pecas-gol-saveiro-2008"],
         "confidence": "medium",
         "status": "reviewed"
+      },
+      {
+        "id": "fact.suspension.rear-beam.oem-beam",
+        "label": "Corpo do eixo traseiro (eixo de torção)",
+        "value": "5X0 500 051 A (versão com tratamento de superfície: 5X0 500 051 A CTR)",
+        "sources": ["catalogo-pecas-gol-saveiro-2008"],
+        "confidence": "medium",
+        "status": "reviewed",
+        "note": "Catálogo 2008 (500-10 p. 887): GOL 2 PORTAS, 30.05.94–31.05.02; conferir buchas/coxins, pontos de ferrugem e fixações na unidade."
       }
     ],
     "kits": [
@@ -264,7 +278,8 @@
           }
         ]
       }
-    ]
+    ],
+    "oemNumbers": ["5X0 500 051 A"]
   },
   {
     "id": "part.suspension.rear-shock",
@@ -338,10 +353,15 @@
       "Não gire o volante com o motor desligado desnecessariamente se houver direção hidráulica."
     ],
     "difficulty": 2,
-    "sources": ["volda-catalogo", "manual-reparacion-gol-g2", "manual-haynes-golf-jetta-mk2"],
+    "sources": [
+      "volda-catalogo",
+      "manual-reparacion-gol-g2",
+      "manual-haynes-golf-jetta-mk2",
+      "catalogo-pecas-gol-saveiro-2008"
+    ],
     "review": {
       "status": "reviewed",
-      "notes": "Conferido contra fontes em 18/12/2026; conferência física pendente."
+      "notes": "Conferido contra catálogo 2008 e fontes em 21/12/2026; conferência física pendente."
     },
     "confidence": "medium",
     "tags": ["direção", "suspensão", "dianteira"],
@@ -396,6 +416,18 @@
           }
         ]
       }
+    ],
+    "oemNumbers": ["377 419 063"],
+    "technicalFacts": [
+      {
+        "id": "fact.suspension.steering-rack.oem",
+        "label": "Caixa/mecanismo de direção",
+        "value": "377 419 063 (mecanismo de direção mecânico, 30.05.94–30.11.97)",
+        "sources": ["catalogo-pecas-gol-saveiro-2008"],
+        "confidence": "medium",
+        "status": "reviewed",
+        "note": "Catálogo 2008 (419-40 p. 850): GOL 2 PORTAS; conferir versão mecânica (não hidráulica), coifa 377 419 463 e barras 377 419 801/A (LE) e 377 419 802/A (LD) na unidade."
+      }
     ]
   },
   {
@@ -415,10 +447,15 @@
     "tools": ["macaco e cavalete", "chave de aperto", "torquímetro"],
     "warnings": ["Nunca trabalhe embaixo do carro apenas com o macaco."],
     "difficulty": 2,
-    "sources": ["volda-catalogo", "manual-reparacion-gol-g2", "manual-haynes-golf-jetta-mk2"],
+    "sources": [
+      "volda-catalogo",
+      "manual-reparacion-gol-g2",
+      "manual-haynes-golf-jetta-mk2",
+      "catalogo-pecas-gol-saveiro-2008"
+    ],
     "review": {
       "status": "reviewed",
-      "notes": "Conferido contra fontes em 18/12/2026; conferência física pendente."
+      "notes": "Conferido contra catálogo 2008 e fontes em 21/12/2026; conferência física pendente."
     },
     "confidence": "medium",
     "tags": ["direção", "suspensão", "alinhamento"],
@@ -435,6 +472,18 @@
         "alt": "Ilustração esquemática de Terminais de direção",
         "credit": "Ilustração própria Motor Aberto",
         "license": "CC BY-SA 4.0"
+      }
+    ],
+    "oemNumbers": ["305 419 811 3", "307 419 812 1"],
+    "technicalFacts": [
+      {
+        "id": "fact.suspension.tie-rod-ends.oem",
+        "label": "Terminais das barras de direção",
+        "value": "305 419 811 3 (LE) · 307 419 812 1 (LD)",
+        "sources": ["catalogo-pecas-gol-saveiro-2008"],
+        "confidence": "medium",
+        "status": "reviewed",
+        "note": "Catálogo 2008 (419-60 p. 857–859): GOL 2 PORTAS, 30.05.94–31.05.02; barras de direção 377 419 801/A (LE) e 377 419 802/A (LD), 30.05.94–30.11.97. Conferir folga/rosca e fazer alinhamento após troca."
       }
     ]
   },
@@ -454,10 +503,14 @@
     "tools": ["chave de soquete"],
     "warnings": ["Peça de segurança: consulte profissional antes de desmontar a coluna."],
     "difficulty": 2,
-    "sources": ["manual-reparacion-gol-g2", "manual-haynes-golf-jetta-mk2"],
+    "sources": [
+      "manual-reparacion-gol-g2",
+      "manual-haynes-golf-jetta-mk2",
+      "catalogo-pecas-gol-saveiro-2008"
+    ],
     "review": {
       "status": "reviewed",
-      "notes": "Conferido contra fontes em 18/12/2026; conferência física pendente."
+      "notes": "Conferido contra catálogo 2008 e fontes em 21/12/2026; conferência física pendente."
     },
     "confidence": "low",
     "tags": ["direção", "cabine", "coluna"],
@@ -512,6 +565,18 @@
           }
         ]
       }
+    ],
+    "oemNumbers": ["377 419 505", "102 419 763 2"],
+    "technicalFacts": [
+      {
+        "id": "fact.suspension.steering-column.oem",
+        "label": "Coluna de direção",
+        "value": "377 419 505 (superior, 864 mm) · 102 419 763 2 (inferior) · 377 419 563 (tubo da direção)",
+        "sources": ["catalogo-pecas-gol-saveiro-2008"],
+        "confidence": "medium",
+        "status": "reviewed",
+        "note": "Catálogo 2008 (419-20 p. 841–848): GOL 2 PORTAS, 30.05.94–05.04.98; versão superior A = 824 mm para códigos 004/658 a partir de 03.07.95. Conferir fixações, coxim e rolamento na unidade."
+      }
     ]
   },
   {
@@ -531,10 +596,15 @@
     "tools": ["macaco e cavalete", "torquímetro", "chave de soquete"],
     "warnings": ["Use cavaletes antes de trabalhar suspensão."],
     "difficulty": 2,
-    "sources": ["ficha-carrosnaweb", "manual-reparacion-gol-g2", "manual-haynes-golf-jetta-mk2"],
+    "sources": [
+      "ficha-carrosnaweb",
+      "manual-reparacion-gol-g2",
+      "manual-haynes-golf-jetta-mk2",
+      "catalogo-pecas-gol-saveiro-2008"
+    ],
     "review": {
       "status": "reviewed",
-      "notes": "Conferido contra fontes em 18/12/2026; conferência física pendente."
+      "notes": "Conferido contra catálogo 2008 e fontes em 21/12/2026; conferência física pendente."
     },
     "confidence": "medium",
     "tags": ["suspensão", "dianteira", "bandeja"],
@@ -561,6 +631,15 @@
         "sources": ["manual-reparacion-gol-g2", "manual-haynes-golf-jetta-mk2"],
         "confidence": "medium",
         "status": "reviewed"
+      },
+      {
+        "id": "fact.suspension.front-control-arm.oem",
+        "label": "Barra transversal dianteira (bandeja)",
+        "value": "305 407 153 3 (barra transversal primer, quantidade 2)",
+        "sources": ["catalogo-pecas-gol-saveiro-2008"],
+        "confidence": "medium",
+        "status": "reviewed",
+        "note": "Catálogo 2008 (407-10 p. 782): GOL 2 PORTAS, 30.05.94–31.05.02; listada como barra transversal (primer) — conferir se corresponde à bandeja/braço inferior da unidade, tratamento e buchas/pivôs."
       }
     ],
     "kits": [
@@ -599,7 +678,8 @@
           }
         ]
       }
-    ]
+    ],
+    "oemNumbers": ["305 407 153 3"]
   },
   {
     "id": "part.suspension.ball-joints",

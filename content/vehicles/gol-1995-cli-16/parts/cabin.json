@@ -171,11 +171,12 @@
     "sources": [
       "manual-proprietario-gol-1995",
       "manual-reparacion-gol-g2",
-      "manual-haynes-golf-jetta-mk2"
+      "manual-haynes-golf-jetta-mk2",
+      "catalogo-pecas-gol-saveiro-2008"
     ],
     "review": {
       "status": "reviewed",
-      "notes": "Conferido contra fontes em 18/12/2026; conferência física pendente."
+      "notes": "Conferido contra catálogo 2008 e fontes em 21/12/2026; conferência física pendente."
     },
     "confidence": "medium",
     "tags": ["segurança", "cabine", "cintos"],
@@ -197,15 +198,16 @@
     "technicalFacts": [
       {
         "id": "fact.cabin.seat-belts.rear",
-        "label": "Cintos traseiros/guias",
-        "value": "Conferir cintos traseiros, guias e fixações conforme versão; usar peças homologadas e não alterar o sistema",
+        "label": "Cintos traseiros",
+        "value": "377 857 727 A (2 pontos traseiro, 01.09.95–31.03.98) · 377 857 759 A (3 pontos central traseiro, 01.09.95–31.03.98)",
         "sources": [
           "manual-proprietario-gol-1995",
           "manual-reparacion-gol-g2",
           "catalogo-pecas-gol-saveiro-2008"
         ],
-        "confidence": "low",
-        "status": "to-confirm"
+        "confidence": "medium",
+        "status": "reviewed",
+        "note": "Catálogo 2008 (857-60 p. 1409 e 1415–1416): GOL 2 PORTAS; varia por versão/quantidade e cor — conferir os cintos instalados e usar peças homologadas."
       },
       {
         "id": "fact.cabin.seat-belts.torque",
@@ -214,6 +216,15 @@
         "sources": ["manual-reparacion-gol-g2", "manual-haynes-golf-jetta-mk2"],
         "confidence": "low",
         "status": "to-confirm"
+      },
+      {
+        "id": "fact.cabin.seat-belts.oem",
+        "label": "Cintos dianteiros de 3 pontos",
+        "value": "377 857 783 A (LE) · 377 857 784 A (LD) — acabamentos XDL (cinza) / XDN (preto)",
+        "sources": ["catalogo-pecas-gol-saveiro-2008"],
+        "confidence": "medium",
+        "status": "reviewed",
+        "note": "Catálogo 2008 (857-60 p. 1424–1429): GOL 2 PORTAS, 30.05.94–31.03.98 (XDL) e 01.09.94–30.04.99 (XDN); conferir cor, fixações e ancoragens na unidade."
       }
     ],
     "kits": [
@@ -259,7 +270,8 @@
           }
         ]
       }
-    ]
+    ],
+    "oemNumbers": ["377 857 783 A", "377 857 784 A"]
   },
   {
     "id": "part.cabin.steering-wheel",
@@ -283,11 +295,12 @@
     "sources": [
       "manual-reparacion-gol-g2",
       "manual-proprietario-gol-1995",
-      "manual-haynes-golf-jetta-mk2"
+      "manual-haynes-golf-jetta-mk2",
+      "catalogo-pecas-gol-saveiro-2008"
     ],
     "review": {
       "status": "reviewed",
-      "notes": "Conferido contra fontes em 18/12/2026; conferência física pendente."
+      "notes": "Conferido contra catálogo 2008 e fontes em 21/12/2026; conferência física pendente."
     },
     "confidence": "low",
     "tags": ["cabine", "volante", "direção"],
@@ -304,6 +317,18 @@
         "alt": "Ilustração esquemática de Volante",
         "credit": "Ilustração própria Motor Aberto",
         "license": "CC BY-SA 4.0"
+      }
+    ],
+    "oemNumbers": ["377 419 091", "377 419 091 D"],
+    "technicalFacts": [
+      {
+        "id": "fact.cabin.steering-wheel.oem",
+        "label": "Volante de direção",
+        "value": "377 419 091 (preto kenia, até 02.10.95; cancelado) · 377 419 091 D (preto kenia, 15.10.95–05.01.97)",
+        "sources": ["catalogo-pecas-gol-saveiro-2008"],
+        "confidence": "medium",
+        "status": "reviewed",
+        "note": "Catálogo 2008 (419-20 p. 839): GOL 2 PORTAS 30.05.94–05.01.97; variantes por código/versão (408/834; 325 419 091 7 para código 430). Conferir centro, fixação e se há airbag (não equipado)."
       }
     ]
   },
@@ -424,7 +449,7 @@
     "function": "Os para-sóis bloqueiam a luz do sol nos olhos do motorista/passageiro e o espelho interno permite ver o trânsito atrás sem virar o corpo.",
     "location": "Forro do teto acima do para-brisa (para-sóis) e centro superior do para-brisa (espelho interno).",
     "material": "Para-sóis revestidos com suporte/articulação e espelho de vidro/plástico com base",
-    "oemNumbers": [],
+    "oemNumbers": ["377 857 511", "377 857 551 F", "377 857 552 B"],
     "serviceNotes": [
       "Conferir versão/fixação dos para-sóis e do espelho interno (base colada/parafusada) na unidade; catálogo 2008 grupo 857-50.",
       "Para-sol solto ou sem trava pode cair na visão; verificar suportes/parafusos e não forçar articulação ressecada.",
@@ -443,7 +468,7 @@
     ],
     "review": {
       "status": "reviewed",
-      "notes": "Conferido contra catálogo/manuais em 19/12/2026; OEM/fixação e conferência física pendentes."
+      "notes": "Conferido contra catálogo 2008 e fontes em 21/12/2026; conferência física pendente."
     },
     "confidence": "low",
     "tags": ["cabine", "para-sol", "espelho interno", "acabamento"],
@@ -466,11 +491,12 @@
       },
       {
         "id": "fact.cabin.sun-visors-mirror.oem",
-        "label": "OEM/versão",
-        "value": "Não consolidado no catálogo consultado; confirmar versão/cor na unidade (grupo 857-50)",
+        "label": "Espelho interno e para-sóis",
+        "value": "377 857 511 (espelho retrovisor interno) · 377 857 551 F (para-sol LE cinza pérola) · 377 857 552 B (para-sol LD cinza pérola)",
         "sources": ["catalogo-pecas-gol-saveiro-2008"],
-        "confidence": "low",
-        "status": "to-confirm"
+        "confidence": "medium",
+        "status": "reviewed",
+        "note": "Catálogo 2008 (857-50 p. 1397–1403): espelho preto 30.05.94–31.08.98; para-sóis variam por acabamento/cor (4SJ/4TA/4TB/0SH etc.). Conferir cor/versão e suportes 377 857 561 na unidade."
       }
     ],
     "media": [
@@ -495,7 +521,7 @@
     "function": "Cobre o teto interno da cabine, dá acabamento e ajuda a reduzir ruído e calor; é sustentado por cola e fixações/guarnições.",
     "location": "Face interna do teto, atrás dos para-sóis/guarnições e acima dos vidros.",
     "material": "Forro de fibra/tecido com camada de cola e fixações (conferir versão/cor)",
-    "oemNumbers": [],
+    "oemNumbers": ["377 867 501", "377 867 501 D"],
     "serviceNotes": [
       "Descolamento com idade/calor é comum; conferir subgrupo 867-00 no catálogo e cor/versão na unidade.",
       "Ao remover, apoiar/sustentar o forro e retirar guarnições/para-sóis/luz interna com cuidado; plásticos antigos quebram.",
@@ -514,7 +540,7 @@
     ],
     "review": {
       "status": "reviewed",
-      "notes": "Conferido contra catálogo/manuais em 19/12/2026; adesivo/método e conferência física pendentes."
+      "notes": "Conferido contra catálogo 2008 e fontes em 21/12/2026; conferência física pendente."
     },
     "confidence": "low",
     "tags": ["cabine", "forro do teto", "acabamento", "ruído"],
@@ -541,11 +567,21 @@
       },
       {
         "id": "fact.cabin.headliner.oem",
-        "label": "OEM/cor",
-        "value": "Não consolidado no catálogo consultado; confirmar cor/versão na unidade",
+        "label": "Forro do teto (revestimento)",
+        "value": "377 867 501 (cinza, código 001, 30.05.94–30.04.98; cancelado) · 377 867 501 D (cinza/perola, 01.09.95–30.04.98)",
         "sources": ["catalogo-pecas-gol-saveiro-2008", "manual-proprietario-gol-1995"],
-        "confidence": "low",
-        "status": "to-confirm"
+        "confidence": "medium",
+        "status": "reviewed",
+        "note": "Catálogo 2008 (867-00 p. 1517–1519): GOL 2 PORTAS; forro varia por acabamento/cor (031/990/2U2) e recortes de luz/para-sol. Conferir cor, recorte e fixações na unidade."
+      },
+      {
+        "id": "fact.cabin.headliner.spacer",
+        "label": "Espaçador/fixação do forro",
+        "value": "ZBD 867 596 (espaçador do revestimento do teto) · 379 867 838 (grampo de travamento, 1997+)",
+        "sources": ["catalogo-pecas-gol-saveiro-2008"],
+        "confidence": "medium",
+        "status": "reviewed",
+        "note": "Catálogo 2008 (867-00 p. 1521 e 1530): peças de fixação; conferir quantidade e estado dos grampos na unidade."
       }
     ],
     "media": [
@@ -570,7 +606,7 @@
     "function": "Revestem a face interna das portas, cobrindo máquina de vidro, fios e alto-falantes, com bolso/maçaneta interna e acabamento.",
     "location": "Face interna das duas portas dianteiras (Gol 2 portas), presos por clipes/parafusos.",
     "material": "Painel plástico/forro revestido com clipes, parafusos, bolso e guarnição",
-    "oemNumbers": [],
+    "oemNumbers": ["377 867 015", "377 867 016"],
     "serviceNotes": [
       "Conferir versão/cores, clipes e fixações; catálogo 2008 grupos 867-00/867-40.",
       "Ao remover, apoiar e soltar clipes com ferramenta plástica; clipes antigos quebram e deixam ruído.",
@@ -590,7 +626,7 @@
     ],
     "review": {
       "status": "reviewed",
-      "notes": "Conferido contra catálogo/manuais em 19/12/2026; clipes/OEM e conferência física pendentes."
+      "notes": "Conferido contra catálogo 2008 e fontes em 21/12/2026; conferência física pendente."
     },
     "confidence": "low",
     "tags": ["cabine", "forro de porta", "acabamento", "maçaneta interna", "ruído"],
@@ -610,10 +646,20 @@
       {
         "id": "fact.cabin.door-trims.version",
         "label": "Versão/cor/OEM",
-        "value": "Conferir cor/versão e acabamento na unidade; OEM não consolidado no catálogo consultado",
+        "value": "Revestimento 377 867 015 (LE) / 377 867 016 (LD), acabamentos 821/822/823 etc.",
         "sources": ["catalogo-pecas-gol-saveiro-2008", "manual-proprietario-gol-1995"],
-        "confidence": "low",
-        "status": "to-confirm"
+        "confidence": "medium",
+        "status": "reviewed",
+        "note": "Catálogo 2008 (867-00 p. 1492–1502): GOL 2 PORTAS, 30.05.94–30.09.96; conferir cor/versão, acabamento e clipes na unidade."
+      },
+      {
+        "id": "fact.cabin.door-trims.oem",
+        "label": "Revestimento interno das portas",
+        "value": "377 867 015 (LE) · 377 867 016 (LD) — acabamentos 821/822/823 etc.",
+        "sources": ["catalogo-pecas-gol-saveiro-2008"],
+        "confidence": "medium",
+        "status": "reviewed",
+        "note": "Catálogo 2008 (867-00 p. 1492–1502): GOL 2 PORTAS, 30.05.94–30.09.96; forração varia por cor/acabamento (platin/cinza urânio/bege) e muitos códigos constam cancelados. Conferir cor, versão e clipes na unidade."
       }
     ],
     "media": [
@@ -690,7 +736,7 @@
     "function": "Organiza o espaço entre os bancos dianteiros, apoiando alavanca de câmbio/freio de mão e oferecendo porta-objetos/suporte conforme versão.",
     "location": "Túnel central entre os bancos dianteiros, encaixado/fixado ao assoalho.",
     "material": "Console plástico com suporte/fixadores e acabamento (conferir versão)",
-    "oemNumbers": [],
+    "oemNumbers": ["377 863 243", "325 857 961 1"],
     "serviceNotes": [
       "Conferir versão (porta-objetos/fixações) e estado dos encaixes; catálogo 2008 grupo 863-50.",
       "Ruído no console costuma ser clipe solto/parafuso frouxo ou encaixe trincado; remover com cuidado.",
@@ -709,7 +755,7 @@
     ],
     "review": {
       "status": "reviewed",
-      "notes": "Conferido contra catálogo/manuais em 19/12/2026; OEM/versão e conferência física pendentes."
+      "notes": "Conferido contra catálogo 2008 e fontes em 21/12/2026; conferência física pendente."
     },
     "confidence": "low",
     "tags": ["cabine", "console central", "túnel", "acabamento"],
@@ -728,11 +774,12 @@
       },
       {
         "id": "fact.cabin.center-console.oem",
-        "label": "OEM/versão",
-        "value": "Conferir versão (porta-objetos/suporte) e OEM na unidade; não consolidado no catálogo consultado",
+        "label": "Console central e cinzeiro",
+        "value": "377 863 243 (console preto) · 325 857 961 1 (cinzeiro preto, 1NN)",
         "sources": ["catalogo-pecas-gol-saveiro-2008"],
-        "confidence": "low",
-        "status": "to-confirm"
+        "confidence": "medium",
+        "status": "reviewed",
+        "note": "Catálogo 2008 (863-50 p. 1484–1486): GOL 2 PORTAS, 30.05.94–30.04.99; conferir acabamento/cor e fixações na unidade."
       }
     ],
     "media": [

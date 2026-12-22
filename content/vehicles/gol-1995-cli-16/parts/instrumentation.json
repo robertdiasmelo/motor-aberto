@@ -313,11 +313,12 @@
     "sources": [
       "manual-reparacion-gol-g2",
       "manual-proprietario-gol-1995",
-      "manual-haynes-golf-jetta-mk2"
+      "manual-haynes-golf-jetta-mk2",
+      "catalogo-pecas-gol-saveiro-2008"
     ],
     "review": {
       "status": "reviewed",
-      "notes": "Conferido contra fontes em 18/12/2026; conferência física pendente."
+      "notes": "Conferido contra catálogo 2008 e fontes em 21/12/2026; conferência física pendente."
     },
     "confidence": "medium",
     "tags": ["elétrica", "ignição", "cabine"],
@@ -334,6 +335,18 @@
         "alt": "Ilustração esquemática de Chave de ignição e miolo",
         "credit": "Ilustração própria Motor Aberto",
         "license": "CC BY-SA 4.0"
+      }
+    ],
+    "oemNumbers": ["377 905 865", "377 998 853 A"],
+    "technicalFacts": [
+      {
+        "id": "fact.instrumentation.ignition-switch.oem",
+        "label": "Comutador e cilindro da ignição",
+        "value": "377 905 865 (comutador da ignição) · 377 998 853 A (cilindro/miolo preto Valeo)",
+        "sources": ["catalogo-pecas-gol-saveiro-2008"],
+        "confidence": "medium",
+        "status": "reviewed",
+        "note": "Catálogo 2008 (953-50 p. 1929–1931): GOL 2 PORTAS, 30.05.94–31.05.02 (comutador) e 30.05.94–22.07.01 (cilindro); conferir versão/chave e conector na unidade; jogo de reparo 5X0 898 949."
       }
     ]
   },

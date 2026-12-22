@@ -19,11 +19,12 @@
     "sources": [
       "manual-proprietario-gol-1995",
       "manual-reparacion-gol-g2",
-      "manual-haynes-golf-jetta-mk2"
+      "manual-haynes-golf-jetta-mk2",
+      "catalogo-pecas-gol-saveiro-2008"
     ],
     "review": {
       "status": "reviewed",
-      "notes": "Conferido contra fontes em 18/12/2026; conferência física pendente."
+      "notes": "Conferido contra catálogo 2008 e fontes em 21/12/2026; conferência física pendente."
     },
     "confidence": "medium",
     "tags": ["visibilidade", "para-brisa", "manutenção"],
@@ -40,6 +41,18 @@
         "alt": "Ilustração esquemática de Palhetas do limpador",
         "credit": "Ilustração própria Motor Aberto",
         "license": "CC BY-SA 4.0"
+      }
+    ],
+    "oemNumbers": ["5X0 998 002 A", "377 955 425 C"],
+    "technicalFacts": [
+      {
+        "id": "fact.wipers.wiper-blades.oem",
+        "label": "Palhetas do limpador",
+        "value": "5X0 998 002 A (jogo 20\"/20\") · 377 955 425 C (palheta individual)",
+        "sources": ["catalogo-pecas-gol-saveiro-2008"],
+        "confidence": "medium",
+        "status": "reviewed",
+        "note": "Catálogo 2008 (955-00 p. 1943–1944): GOL 2 PORTAS, 30.05.94–30.04.99; a partir de 01.05.99 muda para 21\"/19\" (5W0 998 002 / 5X0 998 002 B). Conferir encaixe/medida na unidade."
       }
     ]
   },
@@ -62,11 +75,12 @@
     "sources": [
       "manual-reparacion-gol-g2",
       "manual-proprietario-gol-1995",
-      "manual-haynes-golf-jetta-mk2"
+      "manual-haynes-golf-jetta-mk2",
+      "catalogo-pecas-gol-saveiro-2008"
     ],
     "review": {
       "status": "reviewed",
-      "notes": "Conferido contra fontes em 18/12/2026; conferência física pendente."
+      "notes": "Conferido contra catálogo 2008 e fontes em 21/12/2026; conferência física pendente."
     },
     "confidence": "medium",
     "tags": ["visibilidade", "para-brisa", "elétrica"],
@@ -97,6 +111,15 @@
         ],
         "confidence": "low",
         "status": "to-confirm"
+      },
+      {
+        "id": "fact.wipers.wiper-motor.oem",
+        "label": "Motor do limpador",
+        "value": "377 955 113 A (WAPSA) · 377 955 113 B/C (DYNA)",
+        "sources": ["catalogo-pecas-gol-saveiro-2008"],
+        "confidence": "medium",
+        "status": "reviewed",
+        "note": "Catálogo 2008 (955-00 p. 1940–1941): GOL 2 PORTAS, 30.05.94–30.04.99; conferir fabricante/versão e conector na unidade. Unidade de acionamento associada: 377 955 033 A."
       }
     ],
     "kits": [
@@ -142,7 +165,8 @@
           }
         ]
       }
-    ]
+    ],
+    "oemNumbers": ["377 955 113 A", "377 955 113 B", "377 955 113 C"]
   },
   {
     "id": "part.wipers.washer-pump",
@@ -163,11 +187,12 @@
     "sources": [
       "manual-reparacion-gol-g2",
       "manual-proprietario-gol-1995",
-      "manual-haynes-golf-jetta-mk2"
+      "manual-haynes-golf-jetta-mk2",
+      "catalogo-pecas-gol-saveiro-2008"
     ],
     "review": {
       "status": "reviewed",
-      "notes": "Conferido contra fontes em 18/12/2026; conferência física pendente."
+      "notes": "Conferido contra catálogo 2008 e fontes em 21/12/2026; conferência física pendente."
     },
     "confidence": "medium",
     "tags": ["visibilidade", "lavador", "elétrica"],
@@ -207,6 +232,15 @@
         "confidence": "medium",
         "status": "reviewed",
         "note": "Não furar/alargar o bico; se permanecer entupido, substituir."
+      },
+      {
+        "id": "fact.wipers.washer-pump.oem",
+        "label": "Bomba do lavador",
+        "value": "377 955 651 (simples) · 377 955 651 A (dupla, código 425)",
+        "sources": ["catalogo-pecas-gol-saveiro-2008"],
+        "confidence": "medium",
+        "status": "reviewed",
+        "note": "Catálogo 2008 (955-10 p. 1947): GOL 2 PORTAS, 30.05.94–31.05.02; versão A para lavador duplo/traseiro (425). Conferir conexões/mangueiras e vazão na unidade."
       }
     ],
     "kits": [
@@ -260,7 +294,8 @@
           }
         ]
       }
-    ]
+    ],
+    "oemNumbers": ["377 955 651", "377 955 651 A"]
   },
   {
     "id": "part.wipers.washer-reservoir",
@@ -281,11 +316,12 @@
     "sources": [
       "manual-reparacion-gol-g2",
       "manual-proprietario-gol-1995",
-      "manual-haynes-golf-jetta-mk2"
+      "manual-haynes-golf-jetta-mk2",
+      "catalogo-pecas-gol-saveiro-2008"
     ],
     "review": {
       "status": "reviewed",
-      "notes": "Conferido contra fontes em 18/12/2026; conferência física pendente."
+      "notes": "Conferido contra catálogo 2008 e fontes em 21/12/2026; conferência física pendente."
     },
     "confidence": "medium",
     "tags": ["visibilidade", "lavador", "fluido"],
@@ -312,6 +348,15 @@
         "sources": ["manual-proprietario-gol-1995", "manual-reparacion-gol-g2"],
         "confidence": "low",
         "status": "to-confirm"
+      },
+      {
+        "id": "fact.wipers.washer-reservoir.oem",
+        "label": "Reservatório do lavador",
+        "value": "377 955 453 A (genérico, 30.05.94–31.05.02) · 377 955 453 (código 425) · 377 955 453 B (425+432, 03.04.95–30.09.98)",
+        "sources": ["catalogo-pecas-gol-saveiro-2008"],
+        "confidence": "medium",
+        "status": "reviewed",
+        "note": "Catálogo 2008 (955-10 p. 1947): GOL 2 PORTAS; conferir se a unidade tem lavador traseiro e a tampa/bucha 305 955 465 1."
       }
     ],
     "kits": [
@@ -356,7 +401,8 @@
           }
         ]
       }
-    ]
+    ],
+    "oemNumbers": ["377 955 453 A", "377 955 453", "377 955 453 B"]
   },
   {
     "id": "part.wipers.wiper-arms",
@@ -369,7 +415,7 @@
     "function": "Transmitem o movimento do motor/articulação às palhetas e mantêm a pressão da palheta contra o para-brisa.",
     "location": "Face externa do para-brisa, presos aos pivôs/eixos da articulação do limpador.",
     "material": "Braços metálicos com mola e encaixe/gancho para a palheta",
-    "oemNumbers": [],
+    "oemNumbers": ["377 955 409"],
     "serviceNotes": [
       "O catálogo 2008 grupo 955-00 cobre limpadores; confirmar comprimento, encaixe e versão esquerdo/direito na unidade.",
       "Braço com mola fraca ou encaixe folgado faz a palheta trepidar, riscar ou não encostar direito no vidro.",
@@ -389,7 +435,7 @@
     ],
     "review": {
       "status": "reviewed",
-      "notes": "Conferido contra catálogo/manuais em 19/12/2026; comprimento/encaixe e OEM a confirmar na unidade."
+      "notes": "Conferido contra catálogo 2008 e fontes em 21/12/2026; conferência física pendente."
     },
     "confidence": "low",
     "tags": ["limpador", "para-brisa", "braço", "palheta"],
@@ -418,6 +464,15 @@
         "confidence": "medium",
         "status": "reviewed",
         "note": "Braço fora de posição pode bater na moldura ou não limpar a área correta."
+      },
+      {
+        "id": "fact.wipers.wiper-arms.oem",
+        "label": "Braços do limpador",
+        "value": "377 955 409 (braço LE, 30.05.94–04.05.97)",
+        "sources": ["catalogo-pecas-gol-saveiro-2008"],
+        "confidence": "medium",
+        "status": "reviewed",
+        "note": "Catálogo 2008 (955-00 p. 1942–1943): GOL 2 PORTAS; a partir de 05.05.97 o catálogo lista 377 955 409 A (LE) e 377 955 410 (LD). Braço LD inicial (1994–1997) não isolado nas linhas consultadas; conferir lado, versão e porca de fixação NF 620 013 C."
       }
     ],
     "media": [
@@ -447,7 +502,7 @@
     "function": "Comanda as velocidades, o modo intermitente e o retorno à posição de repouso do limpador, recebendo o comando da alavanca/coluna.",
     "location": "Caixa de relés/fusíveis e coluna de direção (conferir versão e posição na unidade).",
     "material": "Relé/módulo eletrônico, interruptor/alavanca e conectores",
-    "oemNumbers": [],
+    "oemNumbers": ["ZBC 955 531 A", "325 955 531 1", "377 953 519"],
     "applicability": {
       "status": "to-confirm",
       "note": "Confirmar versão do sistema (relé/temporizador separado e alavanca) na unidade 505 base."
@@ -471,7 +526,7 @@
     ],
     "review": {
       "status": "reviewed",
-      "notes": "Conferido contra catálogo/manuais em 19/12/2026; versão/part number e conferência física pendentes."
+      "notes": "Conferido contra catálogo 2008 e fontes em 21/12/2026; conferência física pendente."
     },
     "confidence": "low",
     "tags": ["limpador", "relé", "temporizador", "intermitente", "interruptor"],
@@ -482,11 +537,12 @@
     "technicalFacts": [
       {
         "id": "fact.wipers.wiper-timer.part-number",
-        "label": "Relé/temporizador e interruptor",
-        "value": "Conferir part number/versão na unidade; catálogo 2008 grupos 955-00/937-00 orientam a consulta",
+        "label": "Relé/temporizador e interruptor do limpador",
+        "value": "ZBC 955 531 A (relé temporizador até 06.04.95) · 325 955 531 1 (relé do limpador vermelho, 07.04.95–30.04.99) · 377 953 519 (interruptor de lavador/limpador)",
         "sources": ["catalogo-pecas-gol-saveiro-2008"],
-        "confidence": "low",
-        "status": "to-confirm"
+        "confidence": "medium",
+        "status": "reviewed",
+        "note": "Catálogo 2008 (937-00 p. 1884; 955-00 p. 1949; 953-50 p. 1929): GOL 2 PORTAS; conferir part number gravado no relé e fusível/circuito na unidade."
       },
       {
         "id": "fact.wipers.wiper-timer.wiring",
@@ -519,7 +575,7 @@
     "function": "Limpa e jorra líquido no vidro traseiro do hatch, melhorando a visão em chuva/sujeira quando a unidade possui o equipamento.",
     "location": "Tampa traseira/vidro traseiro (hatch), se a unidade tiver o opcional.",
     "material": "Braço/palheta, motor elétrico, bico/mangueira e comandos (conforme versão)",
-    "oemNumbers": [],
+    "oemNumbers": ["377 955 713", "377 955 425 A", "377 955 707"],
     "applicability": {
       "status": "optional",
       "note": "Opcional: o Gol hatch 1995 pode não ter — confirmar presença de braço, motor, bico e comando na unidade antes de cadastrar peças/serviço."
@@ -542,7 +598,7 @@
     ],
     "review": {
       "status": "reviewed",
-      "notes": "Conferido contra catálogo/manuais em 19/12/2026; opcional, presença/OEM a confirmar na unidade."
+      "notes": "Conferido contra catálogo 2008 e fontes em 21/12/2026; conferência física pendente."
     },
     "confidence": "low",
     "tags": ["limpador", "traseiro", "hatch", "opcional", "condicional"],
@@ -561,11 +617,12 @@
       },
       {
         "id": "fact.wipers.rear-wiper.part-number",
-        "label": "OEM/versão",
-        "value": "Não consolidado nas fontes; confirmar na unidade",
+        "label": "Limpador traseiro (opcional, código 425)",
+        "value": "377 955 713 (motor) · 377 955 425 A (palheta) · 377 955 707 (braço)",
         "sources": ["catalogo-pecas-gol-saveiro-2008"],
-        "confidence": "low",
-        "status": "to-confirm"
+        "confidence": "medium",
+        "status": "reviewed",
+        "note": "Catálogo 2008 (955-20 p. 1952–1953): GOL 2 PORTAS 425, 30.05.94–30.04.99; opcional — confirmar presença, fixações e bico/chicote na unidade."
       }
     ],
     "media": [

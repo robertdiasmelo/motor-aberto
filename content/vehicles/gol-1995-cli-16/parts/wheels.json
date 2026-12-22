@@ -129,10 +129,15 @@
     "tools": ["chave de roda", "macaco"],
     "warnings": ["Sustente o veículo em local plano e com calço antes de tirar a roda."],
     "difficulty": 1,
-    "sources": ["guia-tecnico-rodas-gol-g2", "ficha-fichacompleta", "manual-reparacion-gol-g2"],
+    "sources": [
+      "guia-tecnico-rodas-gol-g2",
+      "ficha-fichacompleta",
+      "manual-reparacion-gol-g2",
+      "catalogo-pecas-gol-saveiro-2008"
+    ],
     "review": {
       "status": "reviewed",
-      "notes": "Conferido contra fontes em 18/12/2026; conferência física pendente."
+      "notes": "Conferido contra catálogo 2008 e fontes em 21/12/2026; conferência física pendente."
     },
     "confidence": "medium",
     "tags": ["rodas", "aro"],
@@ -164,10 +169,20 @@
       {
         "id": "fact.wheels.rim.caps",
         "label": "Calotas de referência",
-        "value": "377 601 147 L / G (13\") · ZBA 601 171 — confirmar desenho na unidade",
+        "value": "377 601 147 (cromo 13\", código 950, 30.05.94–07.01.96) · 377 601 147 A (cromo 13\", código 953, 01.09.95–30.09.96) · ZBA 601 171 (calota, 30.05.94–31.05.02)",
         "sources": ["catalogo-pecas-gol-saveiro-2008"],
-        "confidence": "low",
-        "status": "to-confirm"
+        "confidence": "medium",
+        "status": "reviewed",
+        "note": "Catálogo 2008 (601-10 p. 902–903): GOL 2 PORTAS; versões prata 13\" 377 601 147 G/L são de 1997 em diante. Conferir desenho/fixação na unidade."
+      },
+      {
+        "id": "fact.wheels.rim.oem",
+        "label": "Roda de aço 13\"",
+        "value": "377 601 025 (4.1/2 J×13 H2 cromo, 30.05.94–03.08.97) · 377 601 025 E (5 J×13 H2 preto kenia, códigos 574+950/953/961, 30.05.94–30.09.96)",
+        "sources": ["catalogo-pecas-gol-saveiro-2008"],
+        "confidence": "medium",
+        "status": "reviewed",
+        "note": "Catálogo 2008 (601-10 p. 901): GOL 2 PORTAS; conferir aro/offset, acabamento e furação 4×100 na unidade."
       }
     ],
     "kits": [
@@ -233,7 +248,8 @@
           }
         ]
       }
-    ]
+    ],
+    "oemNumbers": ["377 601 025", "377 601 025 E"]
   },
   {
     "id": "part.wheels.wheel-nut",
