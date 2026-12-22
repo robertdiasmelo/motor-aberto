@@ -49,241 +49,291 @@ type ResolvedSurfaceProfile = Required<SurfaceProfile>;
 const DEFAULT_PATINA: [number, number, number] = [0.23, 0.1, 0.04];
 
 const CAST_IRON: SurfaceProfile = {
-  grainFreq: [78, 78, 78],
-  bump: 0.05,
-  macroBump: 0.12,
-  roughnessJitter: 0.11,
-  colorJitter: 0.06,
-  mottleFreq: 4.8,
-  pitAmount: 0.26,
-  grimeAmount: 0.36,
-  dustAmount: 0.07,
-  patinaAmount: 0.26,
-  edgeWear: 0.24,
+  grainFreq: [52, 52, 52],
+  bump: 0.036,
+  macroBump: 0.14,
+  roughnessJitter: 0.095,
+  colorJitter: 0.05,
+  mottleFreq: 3.8,
+  pitAmount: 0.18,
+  grimeAmount: 0.34,
+  dustAmount: 0.08,
+  patinaAmount: 0.28,
+  edgeWear: 0.3,
   patinaColor: [0.25, 0.11, 0.045],
-  oilAmount: 0.3,
+  oilAmount: 0.32,
   heatTintAmount: 0,
 };
 
 const EXHAUST_RUST: SurfaceProfile = {
-  grainFreq: [72, 72, 72],
-  bump: 0.068,
-  macroBump: 0.18,
-  roughnessJitter: 0.13,
-  colorJitter: 0.085,
-  mottleFreq: 4.2,
-  pitAmount: 0.48,
-  grimeAmount: 0.24,
-  dustAmount: 0.17,
-  patinaAmount: 0.62,
+  grainFreq: [48, 48, 48],
+  bump: 0.042,
+  macroBump: 0.2,
+  roughnessJitter: 0.12,
+  colorJitter: 0.075,
+  mottleFreq: 3.9,
+  pitAmount: 0.34,
+  grimeAmount: 0.26,
+  dustAmount: 0.18,
+  patinaAmount: 0.7,
   patinaColor: [0.38, 0.16, 0.05],
-  edgeWear: 0.16,
-  oilAmount: 0.08,
-  heatTintAmount: 0.24,
+  edgeWear: 0.22,
+  oilAmount: 0.06,
+  heatTintAmount: 0.34,
 };
 
 const CAST_ALUMINUM: SurfaceProfile = {
-  grainFreq: [92, 92, 92],
-  bump: 0.022,
-  macroBump: 0.058,
-  roughnessJitter: 0.075,
-  colorJitter: 0.034,
-  mottleFreq: 5.8,
-  pitAmount: 0.13,
+  grainFreq: [56, 56, 56],
+  bump: 0.016,
+  macroBump: 0.065,
+  roughnessJitter: 0.07,
+  colorJitter: 0.03,
+  mottleFreq: 4.6,
+  pitAmount: 0.09,
   grimeAmount: 0.2,
-  dustAmount: 0.03,
-  patinaAmount: 0.055,
+  dustAmount: 0.035,
+  patinaAmount: 0.06,
   patinaColor: [0.22, 0.24, 0.245],
-  edgeWear: 0.3,
-  oilAmount: 0.16,
+  edgeWear: 0.36,
+  oilAmount: 0.18,
   heatTintAmount: 0,
 };
 
 const MACHINED: SurfaceProfile = {
-  grainFreq: [18, 190, 150],
-  bump: 0.034,
-  macroBump: 0.01,
-  roughnessJitter: 0.068,
-  colorJitter: 0.026,
-  mottleFreq: 5.0,
-  pitAmount: 0.04,
-  grimeAmount: 0.12,
-  dustAmount: 0.03,
-  patinaAmount: 0.03,
+  grainFreq: [14, 150, 120],
+  bump: 0.026,
+  macroBump: 0.012,
+  roughnessJitter: 0.055,
+  colorJitter: 0.02,
+  mottleFreq: 4.4,
+  pitAmount: 0.025,
+  grimeAmount: 0.13,
+  dustAmount: 0.028,
+  patinaAmount: 0.025,
   patinaColor: [0.27, 0.15, 0.07],
-  oilAmount: 0.07,
+  edgeWear: 0.32,
+  oilAmount: 0.08,
   heatTintAmount: 0,
 };
 
 const BRUSHED: SurfaceProfile = {
-  grainFreq: [20, 180, 140],
-  bump: 0.032,
-  macroBump: 0.008,
-  roughnessJitter: 0.064,
-  colorJitter: 0.024,
-  mottleFreq: 5.0,
-  pitAmount: 0.035,
-  grimeAmount: 0.11,
+  grainFreq: [16, 140, 110],
+  bump: 0.024,
+  macroBump: 0.01,
+  roughnessJitter: 0.055,
+  colorJitter: 0.02,
+  mottleFreq: 4.6,
+  pitAmount: 0.025,
+  grimeAmount: 0.12,
   dustAmount: 0.03,
-  patinaAmount: 0.025,
+  patinaAmount: 0.02,
   patinaColor: [0.25, 0.16, 0.09],
 };
 
 const STAMPED: SurfaceProfile = {
-  grainFreq: [68, 68, 68],
-  bump: 0.052,
-  macroBump: 0.075,
-  roughnessJitter: 0.082,
-  colorJitter: 0.042,
-  mottleFreq: 4.6,
-  pitAmount: 0.14,
-  grimeAmount: 0.27,
-  dustAmount: 0.11,
-  patinaAmount: 0.2,
-  patinaColor: [0.24, 0.11, 0.05],
-  oilAmount: 0.24,
-  heatTintAmount: 0,
-};
-
-const FORGED_DARK: SurfaceProfile = {
-  grainFreq: [74, 74, 74],
-  bump: 0.062,
-  macroBump: 0.12,
-  roughnessJitter: 0.096,
-  colorJitter: 0.048,
-  mottleFreq: 5.2,
-  pitAmount: 0.28,
-  grimeAmount: 0.32,
-  dustAmount: 0.08,
+  grainFreq: [46, 46, 46],
+  bump: 0.036,
+  macroBump: 0.08,
+  roughnessJitter: 0.075,
+  colorJitter: 0.036,
+  mottleFreq: 4.0,
+  pitAmount: 0.09,
+  grimeAmount: 0.26,
+  dustAmount: 0.1,
   patinaAmount: 0.18,
-  patinaColor: [0.22, 0.12, 0.06],
+  patinaColor: [0.24, 0.11, 0.05],
   oilAmount: 0.22,
   heatTintAmount: 0,
 };
 
+const FORGED_DARK: SurfaceProfile = {
+  grainFreq: [50, 50, 50],
+  bump: 0.04,
+  macroBump: 0.13,
+  roughnessJitter: 0.09,
+  colorJitter: 0.04,
+  mottleFreq: 4.4,
+  pitAmount: 0.18,
+  grimeAmount: 0.3,
+  dustAmount: 0.09,
+  patinaAmount: 0.17,
+  patinaColor: [0.22, 0.12, 0.06],
+  oilAmount: 0.2,
+  heatTintAmount: 0,
+};
+
 const ZINC: SurfaceProfile = {
-  grainFreq: [120, 120, 120],
-  bump: 0.024,
-  macroBump: 0.012,
-  roughnessJitter: 0.055,
-  colorJitter: 0.028,
-  mottleFreq: 7.0,
-  pitAmount: 0.1,
-  grimeAmount: 0.18,
-  dustAmount: 0.055,
-  patinaAmount: 0.1,
+  grainFreq: [70, 70, 70],
+  bump: 0.013,
+  macroBump: 0.014,
+  roughnessJitter: 0.048,
+  colorJitter: 0.022,
+  mottleFreq: 5.5,
+  pitAmount: 0.055,
+  grimeAmount: 0.16,
+  dustAmount: 0.06,
+  patinaAmount: 0.08,
   patinaColor: [0.22, 0.17, 0.11],
 };
 
 const COPPER: SurfaceProfile = {
-  grainFreq: [104, 104, 104],
-  bump: 0.036,
+  grainFreq: [64, 64, 64],
+  bump: 0.022,
   macroBump: 0.03,
-  roughnessJitter: 0.066,
-  colorJitter: 0.038,
-  mottleFreq: 6.5,
-  pitAmount: 0.045,
-  grimeAmount: 0.16,
+  roughnessJitter: 0.055,
+  colorJitter: 0.03,
+  mottleFreq: 5.0,
+  pitAmount: 0.03,
+  grimeAmount: 0.15,
   dustAmount: 0.055,
-  patinaAmount: 0.2,
+  patinaAmount: 0.16,
   patinaColor: [0.12, 0.2, 0.16],
 };
 
 const FIBER: SurfaceProfile = {
-  grainFreq: [130, 130, 130],
-  bump: 0.06,
+  grainFreq: [78, 78, 78],
+  bump: 0.045,
   macroBump: 0.05,
-  roughnessJitter: 0.092,
-  colorJitter: 0.055,
-  mottleFreq: 8.0,
-  pitAmount: 0.13,
-  grimeAmount: 0.26,
+  roughnessJitter: 0.085,
+  colorJitter: 0.05,
+  mottleFreq: 7.0,
+  pitAmount: 0.08,
+  grimeAmount: 0.22,
   dustAmount: 0.1,
-  patinaAmount: 0.07,
+  patinaAmount: 0.05,
   patinaColor: [0.2, 0.12, 0.06],
 };
 
 const RUBBER: SurfaceProfile = {
-  grainFreq: [96, 96, 96],
-  bump: 0.044,
-  macroBump: 0.04,
-  roughnessJitter: 0.09,
-  colorJitter: 0.04,
-  mottleFreq: 6.8,
-  pitAmount: 0.05,
-  grimeAmount: 0.16,
-  dustAmount: 0.12,
-  patinaAmount: 0.04,
+  grainFreq: [60, 60, 60],
+  bump: 0.03,
+  macroBump: 0.045,
+  roughnessJitter: 0.085,
+  colorJitter: 0.035,
+  mottleFreq: 6.0,
+  pitAmount: 0.03,
+  grimeAmount: 0.18,
+  dustAmount: 0.14,
+  patinaAmount: 0.03,
   patinaColor: [0.18, 0.15, 0.11],
 };
 
 const BELT: SurfaceProfile = {
-  grainFreq: [64, 150, 104],
-  bump: 0.05,
+  grainFreq: [44, 120, 86],
+  bump: 0.034,
   macroBump: 0.04,
-  roughnessJitter: 0.08,
-  colorJitter: 0.04,
-  mottleFreq: 5.5,
-  pitAmount: 0.04,
+  roughnessJitter: 0.075,
+  colorJitter: 0.035,
+  mottleFreq: 5.0,
+  pitAmount: 0.02,
   grimeAmount: 0.14,
   dustAmount: 0.1,
-  patinaAmount: 0.03,
+  patinaAmount: 0.02,
   patinaColor: [0.2, 0.14, 0.09],
 };
 
 const CERAMIC: SurfaceProfile = {
-  grainFreq: [150, 150, 150],
-  bump: 0.016,
+  grainFreq: [88, 88, 88],
+  bump: 0.009,
   macroBump: 0.008,
-  roughnessJitter: 0.036,
-  colorJitter: 0.038,
-  mottleFreq: 5.8,
-  pitAmount: 0.04,
-  grimeAmount: 0.14,
-  dustAmount: 0.06,
-  patinaAmount: 0.07,
+  roughnessJitter: 0.028,
+  colorJitter: 0.022,
+  mottleFreq: 5.0,
+  pitAmount: 0.02,
+  grimeAmount: 0.12,
+  dustAmount: 0.05,
+  patinaAmount: 0.04,
   patinaColor: [0.22, 0.17, 0.1],
 };
 
 const PAPER: SurfaceProfile = {
-  grainFreq: [125, 125, 125],
-  bump: 0.048,
+  grainFreq: [74, 74, 74],
+  bump: 0.03,
   macroBump: 0.04,
-  roughnessJitter: 0.085,
-  colorJitter: 0.05,
-  mottleFreq: 8.0,
-  pitAmount: 0.04,
-  grimeAmount: 0.18,
+  roughnessJitter: 0.075,
+  colorJitter: 0.045,
+  mottleFreq: 6.5,
+  pitAmount: 0.02,
+  grimeAmount: 0.16,
   dustAmount: 0.1,
-  patinaAmount: 0.07,
+  patinaAmount: 0.04,
   patinaColor: [0.22, 0.17, 0.1],
 };
 
 const PLASTIC: SurfaceProfile = {
-  grainFreq: [84, 84, 84],
-  bump: 0.03,
-  macroBump: 0.025,
-  roughnessJitter: 0.07,
-  colorJitter: 0.032,
-  mottleFreq: 5.6,
-  pitAmount: 0.04,
-  grimeAmount: 0.15,
+  grainFreq: [58, 58, 58],
+  bump: 0.022,
+  macroBump: 0.03,
+  roughnessJitter: 0.065,
+  colorJitter: 0.028,
+  mottleFreq: 5.0,
+  pitAmount: 0.025,
+  grimeAmount: 0.16,
   dustAmount: 0.1,
-  patinaAmount: 0.03,
+  patinaAmount: 0.025,
   patinaColor: [0.18, 0.15, 0.11],
 };
 
+const PAINTED: SurfaceProfile = {
+  grainFreq: [38, 38, 38],
+  bump: 0.014,
+  macroBump: 0.03,
+  roughnessJitter: 0.05,
+  colorJitter: 0.022,
+  mottleFreq: 3.4,
+  pitAmount: 0.02,
+  grimeAmount: 0.14,
+  dustAmount: 0.08,
+  patinaAmount: 0.04,
+  patinaColor: [0.24, 0.12, 0.06],
+  edgeWear: 0.5,
+  oilAmount: 0.03,
+  heatTintAmount: 0,
+};
+
+const POLISHED: SurfaceProfile = {
+  grainFreq: [36, 36, 36],
+  bump: 0.006,
+  macroBump: 0.012,
+  roughnessJitter: 0.03,
+  colorJitter: 0.014,
+  mottleFreq: 3.0,
+  pitAmount: 0.01,
+  grimeAmount: 0.04,
+  dustAmount: 0.03,
+  patinaAmount: 0.01,
+  edgeWear: 0.08,
+  oilAmount: 0.01,
+  heatTintAmount: 0,
+};
+
+const GLASS: SurfaceProfile = {
+  grainFreq: [42, 42, 42],
+  bump: 0.003,
+  macroBump: 0.006,
+  roughnessJitter: 0.018,
+  colorJitter: 0.008,
+  mottleFreq: 2.6,
+  pitAmount: 0,
+  grimeAmount: 0.025,
+  dustAmount: 0.02,
+  patinaAmount: 0,
+  edgeWear: 0.04,
+  oilAmount: 0,
+  heatTintAmount: 0,
+};
+
 const DEFAULT_PROFILE: SurfaceProfile = {
-  grainFreq: [84, 84, 84],
-  bump: 0.045,
+  grainFreq: [60, 60, 60],
+  bump: 0.032,
   macroBump: 0.05,
   roughnessJitter: 0.07,
   colorJitter: 0.04,
   mottleFreq: 5.6,
-  pitAmount: 0.12,
+  pitAmount: 0.09,
   grimeAmount: 0.2,
   dustAmount: 0.075,
-  patinaAmount: 0.13,
+  patinaAmount: 0.12,
   patinaColor: DEFAULT_PATINA,
 };
 
@@ -292,6 +342,9 @@ export function surfaceProfileFor(materialName: string): SurfaceProfile {
   const name = materialName.toLowerCase();
   const has = (...terms: string[]) => terms.some((term) => name.includes(term));
 
+  if (has("lente", "vidro", "display", "espelho", "mostrador", "bulbo")) return GLASS;
+  if (has("cromado", "refletor", "emblema")) return POLISHED;
+  if (has("pinça", "pinca", "pintura", "ponteiro")) return PAINTED;
   if (has("ferro fundido — escape", "coletor de escape")) return EXHAUST_RUST;
   if (has("aço inox do escape")) return EXHAUST_RUST;
   if (has("ferro fundido")) return CAST_IRON;
@@ -300,30 +353,32 @@ export function surfaceProfileFor(materialName: string): SurfaceProfile {
   if (has("aço usinado", "aco usinado", "disco de freio")) return MACHINED;
   if (has("aço forjado", "aco forjado")) return FORGED_DARK;
   if (has("aço estampado", "aco estampado")) return STAMPED;
+  if (has("tubulação de aço", "tubulacao de aco", "tubo de aço", "tubo de aco")) return BRUSHED;
   if (has("cobre", "latão", "tubulação", "tubulacao")) return COPPER;
   if (has("aço inox", "aço aluminizado", "silencioso aluminizado", "molas de aço", "mola de aço")) {
     return BRUSHED;
   }
   if (has("zincado", "parafuso")) return ZINC;
-  if (has("junta")) return FIBER;
+  if (has("junta", "gaxeta", "espuma")) return FIBER;
   if (has("correia")) return BELT;
-  if (has("tecido", "carpete", "estofado", "cinto")) return FIBER;
+  if (has("tecido", "carpete", "estofado", "cinto", "lona", "pastilha", "fricção", "friccao")) {
+    return FIBER;
+  }
+  if (has("filtro de óleo", "filtro de oleo")) return PAINTED;
   if (
     has("pneu", "banda de rodagem", "flanco", "para-barro", "palheta", "emborrachado", "volante")
   ) {
     return RUBBER;
   }
-  if (has("borracha")) return RUBBER;
+  if (has("borracha", "cabo")) return RUBBER;
   if (has("cerâmica", "ceramica")) return CERAMIC;
-  if (has("filtro")) return PAPER;
+  if (has("filtro", "etiqueta")) return PAPER;
   if (
     has(
       "plástico",
       "plastico",
       "tanque",
       "amortecedor",
-      "pinça",
-      "pinca",
       "fundo protetor",
       "reservatório",
       "reservatorio",
@@ -412,7 +467,7 @@ float maGrain = maNoise3(vSurfacePosition * uSurfaceGrainFreq) * 0.72
   + maNoise3(vSurfacePosition * uSurfaceGrainFreq * 2.17 + 11.3) * 0.28;
 float maMottle = maFbm3(vSurfacePosition * uSurfaceMottleFreq + 3.7);
 float maMacro = maFbm3(vSurfacePosition * uSurfaceMottleFreq * 0.58 + 5.1);
-float maPit = smoothstep(0.62, 0.86, maNoise3(vSurfacePosition * uSurfaceGrainFreq * 1.37 + 17.0));
+float maPit = smoothstep(0.64, 0.9, maNoise3(vSurfacePosition * (uSurfaceGrainFreq * 0.58) + 17.0));
 float maGrimeNoise = smoothstep(0.44, 0.8, maFbm3(vSurfacePosition * uSurfaceMottleFreq * 0.52 + vec3(1.7, 4.2, 9.1)));
 float maRustNoise = smoothstep(0.48, 0.82, maFbm3(vSurfacePosition * (uSurfaceMottleFreq * 0.9) + vec3(4.3, 8.1, 2.5)));
 vec3 maObjNormal = normalize(vSurfaceNormalObj);
@@ -424,7 +479,12 @@ float maGrimeMask = clamp(maGrimeNoise * (0.55 + 0.45 * maDown) + (maPit - 0.22)
 float maStreak = smoothstep(0.55, 0.86, maNoise3(vec3(vSurfacePosition.x * 8.0, vSurfacePosition.y * 2.1, vSurfacePosition.z * 8.0) + vec3(6.0, 1.0, 3.0)));
 float maEdgeMask = maEdge * uSurfaceEdgeWear;
 float maOilNoise = smoothstep(0.58, 0.84, maFbm3(vSurfacePosition * (uSurfaceMottleFreq * 0.72) + vec3(9.4, 2.2, 5.6)));
-float maOilMask = clamp(maOilNoise * uSurfaceOilAmount * (0.45 + 0.55 * maGrimeMask), 0.0, 1.0);
+float maOilStreak = smoothstep(0.62, 0.9, maNoise3(vec3(vSurfacePosition.x * 26.0 + 3.7, vSurfacePosition.y * 2.4, vSurfacePosition.z * 26.0)));
+float maOilMask = clamp(
+  (maOilNoise * 0.72 + maOilStreak * maOilNoise * 0.75) * uSurfaceOilAmount * (0.45 + 0.55 * maGrimeMask),
+  0.0,
+  1.0
+);
 float maHeatNoise = maFbm3(vSurfacePosition * (uSurfaceMottleFreq * 0.46) + vec3(12.0, 3.0, 7.0));
 float maHeatBand = smoothstep(0.42, 0.74, maHeatNoise);
 vec3 maRustColor = mix(
@@ -435,10 +495,10 @@ vec3 maRustColor = mix(
 
 vec3 maBase = diffuseColor.rgb;
 maBase *= 1.0
-  + (maMottle - 0.5) * uSurfaceColorJitter * 2.1
-  + (maMacro - 0.5) * uSurfaceColorJitter * 1.2
-  + (maGrain - 0.5) * uSurfaceColorJitter * 0.85;
-maBase = mix(maBase, maBase * 0.48 + vec3(0.012, 0.01, 0.008), maPit * uSurfacePitAmount);
+  + (maMottle - 0.5) * uSurfaceColorJitter * 2.0
+  + (maMacro - 0.5) * uSurfaceColorJitter * 1.25
+  + (maGrain - 0.5) * uSurfaceColorJitter * 0.52;
+maBase = mix(maBase, maBase * 0.58 + vec3(0.012, 0.01, 0.008), maPit * uSurfacePitAmount * 0.7);
 maBase = mix(
   maBase,
   maRustColor,
@@ -458,24 +518,24 @@ maBase = mix(
   vec3(0.27, 0.255, 0.225),
   clamp(maDustMask * uSurfaceDustAmount * (0.55 + 0.45 * maMottle) * (1.0 - maEdgeMask * 0.7), 0.0, 0.55)
 );
-maBase = mix(maBase, maBase * 0.5 + vec3(0.018, 0.014, 0.01), maOilMask);
+maBase = mix(maBase, maBase * 0.42 + vec3(0.016, 0.013, 0.01), maOilMask);
 vec3 maHeatColor = mix(vec3(0.34, 0.2, 0.08), vec3(0.13, 0.16, 0.28), smoothstep(0.55, 0.86, maHeatNoise));
 maBase = mix(maBase, maHeatColor, clamp(maHeatBand * uSurfaceHeatTint * (0.6 + 0.4 * maMottle), 0.0, 0.5));
-maBase = mix(maBase, maBase * 1.28 + vec3(0.03, 0.03, 0.03), clamp(maEdgeMask, 0.0, 0.55));
+maBase = mix(maBase, maBase * 1.34 + vec3(0.045, 0.043, 0.038), clamp(maEdgeMask, 0.0, 0.55));
 diffuseColor.rgb = maBase;
 `;
 
 const SURFACE_ROUGHNESS_GLSL = /* glsl */ `
 roughnessFactor = clamp(
   roughnessFactor
-    + (maGrain - 0.5) * uSurfaceRoughnessJitter * 1.8
+    + (maGrain - 0.5) * uSurfaceRoughnessJitter * 1.35
     + (maMottle - 0.5) * uSurfaceRoughnessJitter * 1.5
     + (maMacro - 0.5) * uSurfaceRoughnessJitter * 0.9
-    + maPit * uSurfacePitAmount * 0.2
+    + maPit * uSurfacePitAmount * 0.16
     + maGrimeMask * uSurfaceGrimeAmount * 0.16
-    + maDustMask * uSurfaceDustAmount * 0.32
-    - maOilMask * 0.52
-    - maEdgeMask * 0.24,
+    + maDustMask * uSurfaceDustAmount * 0.3
+    - maOilMask * 0.58
+    - maEdgeMask * 0.28,
   0.045,
   0.99
 );
@@ -483,10 +543,10 @@ roughnessFactor = clamp(
 
 const SURFACE_NORMAL_GLSL = /* glsl */ `
 {
-  float maHeight = (maGrain - 0.5) * uSurfaceBump
+  float maHeight = (maGrain - 0.5) * uSurfaceBump * 0.74
     + (maMottle - 0.5) * uSurfaceBump * 0.42
     + (maMacro - 0.5) * uSurfaceMacroBump
-    - maPit * uSurfacePitAmount * uSurfaceBump * 0.7;
+    - maPit * uSurfacePitAmount * uSurfaceBump * 0.62;
   vec3 maDPdx = normalize(dFdx(-vViewPosition));
   vec3 maDPdy = normalize(dFdy(-vViewPosition));
   vec3 maR1 = cross(maDPdy, normal);
@@ -568,6 +628,6 @@ export function applySurfaceDetail(
         `#include <normal_fragment_begin>\n${SURFACE_NORMAL_GLSL}`,
       );
   };
-  material.customProgramCacheKey = () => "motor-aberto-surface-detail-v4";
+  material.customProgramCacheKey = () => "motor-aberto-surface-detail-v5";
   material.needsUpdate = true;
 }

@@ -455,12 +455,12 @@ function ViewerLighting({
 
       {system ? (
         <>
-          <ambientLight intensity={0.05} />
-          <hemisphereLight args={["#e2e9f1", "#161310", 0.17]} />
+          <ambientLight intensity={0.035} />
+          <hemisphereLight args={["#e2e9f1", "#161310", 0.12]} />
           <directionalLight
             position={[-3.6, 4.9, 1.8]}
-            intensity={4.9}
-            color="#fff8f0"
+            intensity={4.55}
+            color="#fff6ea"
             castShadow={profile.directionalShadows}
             shadow-mapSize={[profile.shadowMapSize, profile.shadowMapSize]}
             shadow-camera-left={-2.1}
@@ -472,15 +472,15 @@ function ViewerLighting({
             shadow-bias={-0.0002}
             shadow-normalBias={0.022}
           />
-          <directionalLight position={[3.8, 2.2, 3.0]} intensity={1.0} color="#c7d6ea" />
-          <directionalLight position={[1.2, 2.8, -4.6]} intensity={2.3} color="#c0cde0" />
-          <directionalLight position={[-4.2, 1.6, -2.8]} intensity={1.1} color="#ffd0a0" />
-          <directionalLight position={[0.2, -2.2, 2.8]} intensity={0.2} color="#bfc9d8" />
-          <pointLight position={[0.3, -1.9, 0.4]} intensity={0.12} color="#d93a2f" />
+          <directionalLight position={[3.8, 2.2, 3.0]} intensity={0.72} color="#c7d6ea" />
+          <directionalLight position={[1.2, 2.8, -4.6]} intensity={2.55} color="#bfcde4" />
+          <directionalLight position={[-4.2, 1.6, -2.8]} intensity={1.35} color="#ffd0a0" />
+          <directionalLight position={[0.2, -2.2, 2.8]} intensity={0.16} color="#bfc9d8" />
+          <pointLight position={[0.3, -1.9, 0.4]} intensity={0.1} color="#d93a2f" />
           <Environment resolution={profile.environmentResolution} frames={1}>
             <Lightformer
               form="rect"
-              intensity={10.5}
+              intensity={9.4}
               color="#fff4e6"
               position={[-3.4, 4.5, 2.2]}
               scale={[3.0, 2.0, 1]}
@@ -512,7 +512,7 @@ function ViewerLighting({
             />
             <Lightformer
               form="rect"
-              intensity={1.1}
+              intensity={0.9}
               color="#f5f7fb"
               position={[0, 5.5, 0.5]}
               scale={[2.2, 0.9, 1]}
@@ -520,7 +520,7 @@ function ViewerLighting({
             />
             <Lightformer
               form="rect"
-              intensity={5.2}
+              intensity={5.8}
               color="#e8f0ff"
               position={[-3.9, 2.6, -1.4]}
               scale={[0.42, 3.4, 1]}
@@ -528,7 +528,7 @@ function ViewerLighting({
             />
             <Lightformer
               form="rect"
-              intensity={3.8}
+              intensity={4.2}
               color="#fff0dc"
               position={[3.8, 3.0, -1.6]}
               scale={[0.38, 3.0, 1]}
@@ -544,7 +544,7 @@ function ViewerLighting({
             />
             <Lightformer
               form="ring"
-              intensity={0.45}
+              intensity={0.55}
               color="#b8c4d6"
               position={[0, -2.5, 2.4]}
               scale={2.2}
@@ -554,11 +554,11 @@ function ViewerLighting({
         </>
       ) : (
         <>
-          <ambientLight intensity={0.22} />
-          <hemisphereLight args={["#eef2f7", "#151516", 0.5]} />
+          <ambientLight intensity={0.2} />
+          <hemisphereLight args={["#eef2f7", "#151516", 0.46]} />
           <directionalLight
             position={[4.5, 6, 3.5]}
-            intensity={2.8}
+            intensity={2.9}
             color="#fff8ef"
             castShadow={false}
             shadow-mapSize={[profile.shadowMapSize, profile.shadowMapSize]}
@@ -571,11 +571,11 @@ function ViewerLighting({
             shadow-bias={-0.0005}
             shadow-normalBias={0.018}
           />
-          <directionalLight position={[-4, 2.5, -4]} intensity={1.15} color="#f3c58c" />
-          <directionalLight position={[0, 4, -5]} intensity={0.9} color="#86b0ff" />
-          <directionalLight position={[1.2, -3.2, 2.2]} intensity={1.55} color="#eef3fa" />
-          <directionalLight position={[-1.8, -2.4, -2.4]} intensity={0.85} color="#dce5ef" />
-          <pointLight position={[0, -2, 0]} intensity={0.16} color="#d93a2f" />
+          <directionalLight position={[-4, 2.5, -4]} intensity={1.25} color="#f3c58c" />
+          <directionalLight position={[0, 4, -5]} intensity={0.95} color="#86b0ff" />
+          <directionalLight position={[1.2, -3.2, 2.2]} intensity={1.6} color="#eef3fa" />
+          <directionalLight position={[-1.8, -2.4, -2.4]} intensity={0.9} color="#dce5ef" />
+          <pointLight position={[0, -2, 0]} intensity={0.12} color="#d93a2f" />
 
           <Environment resolution={profile.environmentResolution} frames={1}>
             <Lightformer

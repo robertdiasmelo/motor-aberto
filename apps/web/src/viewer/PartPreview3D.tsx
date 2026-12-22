@@ -49,34 +49,34 @@ function fitObject(object: import("three").Object3D): PreviewFit {
 function PreviewLights() {
   return (
     <>
-      <ambientLight intensity={0.46} />
-      <hemisphereLight args={["#eef2f7", "#15181c", 0.55]} />
-      <directionalLight position={[4, 6, 4]} intensity={3.1} color="#fff8ef" />
-      <directionalLight position={[-4, 2, -3]} intensity={1.5} color="#f3c58c" />
-      <directionalLight position={[0, -3, 3]} intensity={0.9} color="#bfd7ff" />
+      <ambientLight intensity={0.32} />
+      <hemisphereLight args={["#eef2f7", "#15181c", 0.42]} />
+      <directionalLight position={[4, 6, 4]} intensity={3.35} color="#fff6ea" />
+      <directionalLight position={[-4, 2, -3]} intensity={1.8} color="#f3c58c" />
+      <directionalLight position={[0, -3, 3]} intensity={1.1} color="#bfd7ff" />
       <Environment resolution={64} frames={1}>
         <Lightformer
           form="rect"
-          intensity={3.0}
+          intensity={3.3}
           color="#fffaf2"
           position={[4, 5, 4]}
           scale={[6, 4, 1]}
         />
         <Lightformer
           form="rect"
-          intensity={2.2}
+          intensity={2.5}
           color="#f4f7ff"
           position={[-5, 3, -3]}
           scale={[5, 4, 1]}
         />
         <Lightformer
           form="rect"
-          intensity={2.4}
+          intensity={3.0}
           color="#ffe7cc"
           position={[5, 2, -2]}
           scale={[0.5, 4, 1]}
         />
-        <Lightformer form="ring" intensity={1.0} color="#c9d9ff" position={[0, -2, 3]} scale={3} />
+        <Lightformer form="ring" intensity={1.1} color="#c9d9ff" position={[0, -2, 3]} scale={3} />
       </Environment>
     </>
   );

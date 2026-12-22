@@ -153,12 +153,12 @@ function isWheelMesh(mesh: Mesh, center: Vector3, size: Vector3): boolean {
 function createBodyPaint(): MeshPhysicalMaterial {
   const paint = new MeshPhysicalMaterial({
     name: "Gol vermelho — pintura",
-    color: "#8e1f1b",
+    color: "#96211b",
     metalness: 0.42,
-    roughness: 0.19,
+    roughness: 0.18,
     clearcoat: 1,
-    clearcoatRoughness: 0.035,
-    envMapIntensity: 1.34,
+    clearcoatRoughness: 0.03,
+    envMapIntensity: 1.4,
   });
   applyCarPaintDetail(paint, BODY_GROUND_OFFSET);
   return paint;
@@ -186,10 +186,10 @@ function createGlassMaterial(): MeshPhysicalMaterial {
 function createRimMaterial(): MeshStandardMaterial {
   return new MeshStandardMaterial({
     name: "Rodas — preto metálico",
-    color: "#1b2026",
-    metalness: 0.84,
-    roughness: 0.26,
-    envMapIntensity: 1.08,
+    color: "#232a31",
+    metalness: 0.86,
+    roughness: 0.24,
+    envMapIntensity: 1.14,
   });
 }
 
@@ -624,20 +624,20 @@ export function prepareGolWheels(source: Object3D, car: GolModelParts): Group {
       materialClone = sourceMaterial.clone() as MeshStandardMaterial;
       const name = sourceMaterial.name ?? "";
       if (name === "Aro usinado") {
-        materialClone.color.set("#4b535d");
+        materialClone.color.set("#636b74");
         materialClone.metalness = 0.88;
         materialClone.roughness = 0.22;
-        materialClone.envMapIntensity = 1.18;
+        materialClone.envMapIntensity = 1.2;
       } else if (name === "Porca de roda") {
-        materialClone.color.set("#c0c5c9");
+        materialClone.color.set("#c7c8c5");
         materialClone.metalness = 0.9;
         materialClone.roughness = 0.22;
-        materialClone.envMapIntensity = 1.22;
+        materialClone.envMapIntensity = 1.24;
       } else if (name === "Cubo central") {
-        materialClone.color.set("#2a3036");
+        materialClone.color.set("#343b42");
         materialClone.metalness = 0.84;
         materialClone.roughness = 0.28;
-        materialClone.envMapIntensity = 1.06;
+        materialClone.envMapIntensity = 1.08;
       } else if (name === "Banda de rodagem" || name === "Flanco do pneu") {
         materialClone.envMapIntensity = 0.4;
         applySurfaceDetail(materialClone, scaleSurfaceProfile(surfaceProfileFor(name), 0.5));

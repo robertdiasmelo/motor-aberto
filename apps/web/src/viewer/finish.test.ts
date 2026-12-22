@@ -37,6 +37,24 @@ describe("surfaceProfileFor", () => {
     );
   });
 
+  it("diferencia superfícies limpas, polidas e pintadas das fundidas", () => {
+    const glass = surfaceProfileFor("Vidro fumê");
+    const lens = surfaceProfileFor("Lente translúcida");
+    const polished = surfaceProfileFor("Refletor cromado");
+    const painted = surfaceProfileFor("Pinça pintada");
+    const steelLine = surfaceProfileFor("Tubulação de aço");
+    const copperLine = surfaceProfileFor("Tubulação de freio/combustível");
+    const castIron = surfaceProfileFor("Ferro fundido — bloco/coletor");
+
+    expect(lens).toEqual(glass);
+    expect(glass.grimeAmount ?? 0).toBeLessThan(castIron.grimeAmount ?? 1);
+    expect(glass.bump).toBeLessThan(castIron.bump);
+    expect(polished.bump).toBeLessThan(painted.bump);
+    expect(painted.edgeWear ?? 0).toBeGreaterThan(castIron.edgeWear ?? 0);
+    expect(steelLine).toEqual(surfaceProfileFor("Aço inox"));
+    expect(copperLine).toEqual(surfaceProfileFor("Cobre/latão"));
+  });
+
   it("escala a intensidade sem alterar as frequências", () => {
     const base = surfaceProfileFor("Alumínio usinado");
     const soft = scaleSurfaceProfile(base, 0.5);
@@ -53,7 +71,7 @@ describe("surfaceProfileFor", () => {
       material,
       scaleSurfaceProfile(surfaceProfileFor("Ferro fundido — escape"), 1.2),
     );
-    expect(material.customProgramCacheKey()).toBe("motor-aberto-surface-detail-v4");
+    expect(material.customProgramCacheKey()).toBe("motor-aberto-surface-detail-v5");
     const shader = {
       uniforms: {} as Record<string, unknown>,
       vertexShader: "#include <common>\n#include <begin_vertex>",
@@ -74,7 +92,7 @@ describe("engineFinishFor", () => {
     const head = engineFinishFor("part.engine.cylinder-head", "Alumínio fundido");
     const exhaust = engineFinishFor("part.engine.exhaust-manifold", "Ferro fundido escuro");
 
-    expect(block?.color).toBe("#4a5054");
+    expect(block?.color).toBe("#47443f");
     expect(head?.roughness).toBeLessThan(block?.roughness ?? 1);
     expect(exhaust?.roughness).toBeGreaterThan(0.7);
     expect(exhaust?.color).not.toBe(block?.color);
@@ -84,7 +102,7 @@ describe("engineFinishFor", () => {
     const finish = engineFinishFor("part.engine.cylinder-head", "Aluminio fundido");
     expect(finish).toBeDefined();
     expect(engineFinishFor("part.engine.oil-filter", "Filtro branco")?.color).toBe("#d6d3c5");
-    expect(engineFinishFor("part.engine.inexistente", "Aço usinado")?.metalness).toBe(0.82);
+    expect(engineFinishFor("part.engine.inexistente", "Aço usinado")?.metalness).toBe(0.86);
     expect(engineFinishFor(undefined, "Material inexistente")).toBeUndefined();
   });
 });
