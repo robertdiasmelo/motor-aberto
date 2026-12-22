@@ -91,6 +91,7 @@ test.describe("axe — acessibilidade automatizada", () => {
         "quiz",
         async () => {
           await page.getByRole("tab", { name: "Quiz" }).click();
+          await expect(page.getByTestId("quiz-start")).toBeVisible();
         },
       ],
       [
@@ -151,6 +152,38 @@ test.describe("axe — acessibilidade automatizada", () => {
         failures[name] = violations;
       }
     }
+
+    expect(failures).toEqual({});
+  });
+
+  test("desafio de raciocínio (intro, feedback e resultado) sem violações graves", async ({
+    page,
+  }) => {
+    test.slow();
+    await page.goto("/");
+    await expect(page.getByTestId("part-card")).toHaveCount(156);
+    const failures: Record<string, unknown> = {};
+
+    await page.getByRole("tab", { name: "Quiz" }).click();
+    await expect(page.getByTestId("quiz-start")).toBeVisible();
+    let violations = await seriousViolations(page);
+    if (violations.length > 0) failures.intro = violations;
+
+    await page.getByTestId("quiz-start").click();
+    await expect(page.getByTestId("quiz-option")).toHaveCount(4);
+    await page.getByTestId("quiz-option").first().click();
+    await expect(page.getByTestId("quiz-feedback")).toBeVisible();
+    violations = await seriousViolations(page);
+    if (violations.length > 0) failures.feedback = violations;
+    await page.getByTestId("quiz-next").click();
+
+    for (let index = 1; index < 10; index += 1) {
+      await page.getByTestId("quiz-option").first().click();
+      await page.getByTestId("quiz-next").click();
+    }
+    await expect(page.getByTestId("quiz-result")).toBeVisible();
+    violations = await seriousViolations(page);
+    if (violations.length > 0) failures.result = violations;
 
     expect(failures).toEqual({});
   });

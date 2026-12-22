@@ -31,7 +31,7 @@ Aprender mecânica é caro e arriscado: ferramentas, espaço, medo de quebrar a 
 - **Player de procedimentos** com instrução da etapa antes do 3D no celular, barra fixa de avanço/volta, ferramentas, segurança, progresso, destaque das peças e conclusão salva no navegador.
 - **Modo desafio** nos procedimentos: etapas embaralhadas, validação de ordem, feedback imediato e melhor resultado salvo no navegador.
 - **Lista de peças** por procedimento, com OEM do catálogo VW, cópia em texto e download CSV.
-- **Quiz de identificação** com 10 perguntas geradas do catálogo, feedback imediato e melhor resultado salvo no navegador.
+- **Desafio de Raciocínio (aba Quiz)**: sessão de 10 itens curados de Motor e Arrefecimento (18 habilidades/30 itens, 11 tipos de operação) com leitura de evidências, feedback por alternativa, misconceptions, links para ficha/procedimento/diagnóstico/3D, mapa de competências e próxima revisão; engine de seleção/revisão espaçada local (`motor-aberto:<veículo>:learning-v1`), modo “Revisar pendências”, migração do `quiz-best`, chunk lazy e backup local.
 - **Modelo Lego embrionário**: peças-tipo, ocorrências com quantidade e relações mecânicas (fixação, vedação, encaixe e conexão); a ficha mostra “Encaixes e conexões”.
 - **Vista 3D explodida e realista** com geometria detalhada e GLBs próprios: motor AP-1600 com 25 peças mapeadas, formas mecânicas (bloco com nervuras e número de fundição, cárter estampado, cabeçote com dutos/flanges/distribuidor, tampa com respiro/tampa de óleo amarela e “AP 1600”, correias e polias, alternador, motor de partida, panela do filtro de ar sobre o TBI monoponto, cabos de vela vermelhos, mangueiras com abraçadeiras, virabrequim, pistões, molas), materiais PBR diferenciados por peça com micro-acabamento procedural sem UVs (fundição porosa, pátina/ferrugem no escape, sujeira/óleo em manchas, poeira em faces superiores, desgaste sutil de arestas e variação de rugosidade), iluminação de estúdio de alto contraste com softbox, luz principal com sombras, luz de recorte fria, oclusão ambiental de tela (N8AO), piso de estúdio com sombra de contato, tone mapping ACES e acabamento fosco/oxidado realista; controle “Separar peças”, rótulos, seleção, transparência para ver internos e 4 câmeras. O mesmo viewer alterna para o **carro completo** (GLB do Gol G2 com pintura clearcoat e **vidros fumê translúcidos** + acabamentos próprios de faixas laterais, placas, emblemas cromados, maçanetas, para-barros, limpadores, lavadores, **rodas detalhadas** (banda de rodagem, flancos, aro, cubo, porcas 4×100 e válvulas) e **interior modelado** com bancos, cintos, rádio, painel, volante, console e forrações + underbody próprio com assoalho, escape, tanque/linhas, transmissão, suspensão, freios, **arrefecimento, lubrificação e ignição/elétrica detalhados com parafusos, abraçadeiras, cabos e conectores**), com **18 sistemas selecionáveis** (todos os 17 sistemas do catálogo, com Alimentação e Escape separados no 3D; sete sistemas auxiliares — elétrica/partida/carga, iluminação, painel, ventilação/aquecimento, limpadores/lavador, cabine e conforto — têm malhas procedurais próprias carregadas sob demanda no chunk do viewer), **foco isolado com carroceria fantasma e enquadramento automático**, **vista explodida do carro inteiro em camadas** (controle “Explodir carro”, rodas separadas nos quatro cantos, sub-explosão e sub-rótulos de freios/suspensão, e botão contextual **“Ocultar nomes”** para esconder os 18 rótulos quando o carro está explodido e inspecionar cada sistema sem sobreposição) e câmeras “Embaixo” e “Traseira” dedicadas ao underbody e à traseira.
 - **Fallback 2.5D**: quando o WebGL/GLB falha, o viewer oferece “Abrir esquema 2D” com um diagrama SVG interativo — motor com as 19 peças externas selecionáveis ou carro com os 18 sistemas — mantendo exploração, seleção e o botão “Tentar 3D novamente”.
@@ -105,7 +105,8 @@ motor-aberto/
 │  ├─ src/components/                # InfoSheet, OnboardingTutorial, VehicleSheet...
 │  ├─ src/procedures/                # player guiado, lista de peças e testes
 │  ├─ src/guided/                    # trilha guiada em 10 etapas + progresso local
-│  ├─ src/quiz/                      # geração de perguntas, quiz e testes
+│  ├─ src/quiz/                      # Desafio de Raciocínio (chunk lazy)
+│  ├─ src/learning/                  # motor de seleção/domínio, storage v1 e banco sob demanda
 │  ├─ src/pwa.ts, progressData.ts    # service worker/offline e backup local
 │  └─ vite.config.ts                 # build + plugin do service worker
 ├─ content/
@@ -157,7 +158,7 @@ motor-aberto/
 - [docs/ux.md](docs/ux.md) — decisões de usabilidade mobile-first, onboarding, ajuda, linguagem e acessibilidade.
 - [brand/README.md](brand/README.md) e [brand/design-system.md](brand/design-system.md) — identidade visual, logotipo, favicon, tokens e regras de marca aplicados.
 - [docs/procedures.md](docs/procedures.md) — player guiado, foco das peças, progresso local e lista de peças.
-- [docs/quiz.md](docs/quiz.md) — tipos de pergunta, pontuação e melhor resultado.
+- [docs/quiz.md](docs/quiz.md) — Desafio de Raciocínio, domínio, revisão espaçada e migração do quiz antigo.
 - [docs/model-routing.md](docs/model-routing.md) — presets de modelo, troca via API local e monitor de usage do Go.
 
 ## Princípios

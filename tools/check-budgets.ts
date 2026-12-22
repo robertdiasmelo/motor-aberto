@@ -110,9 +110,11 @@ const checks: BudgetCheck[] = [
   {
     label: "Chunks de conteúdo sob demanda (gzip)",
     // 150 → 160 → 180 → 205 → 230 → 255 KB (Lotes 3–8): 48 fichas, 55 kits, 32 procedimentos
-    // e 11 diagnósticos acumulados; os chunks continuam sob demanda por sistema.
+    // e 11 diagnósticos acumulados; 255 → 290 KB (Bloco 2): QuizView lazy (7,1 KB) +
+    // banco de aprendizagem sob demanda (18 habilidades, 30 itens ~ 16,9 KB) e shell
+    // caiu de 148,7 para 147,2 KB; os chunks continuam sob demanda por veículo/sistema.
     actual: contentJs.reduce((total, file) => total + gzipSize(join(ASSETS_DIR, file)), 0),
-    limit: 255 * KB,
+    limit: 290 * KB,
     format: "kb",
   },
   {
@@ -124,9 +126,11 @@ const checks: BudgetCheck[] = [
   {
     label: "CSS total (gzip)",
     // 17.0 → 17.5 KB: ficha em camadas (Entender/No carro/Oficina) e tabelas de
-    // fatos/kits do ADR 0004; 17.5 → 18.0 KB: painel de desempenho do 3D na Ajuda.
+    // fatos/kits do ADR 0004; 17.5 → 18.0 KB: painel de desempenho do 3D na Ajuda;
+    // 18.0 → 19.0 KB: Desafio de Raciocínio (feedback por alternativa, evidências e mapa
+    // de competências), medido em 18,0 KB antes deste ajuste.
     actual: cssFiles.reduce((total, file) => total + gzipSize(join(ASSETS_DIR, file)), 0),
-    limit: 18 * KB,
+    limit: 19 * KB,
     format: "kb",
   },
   {

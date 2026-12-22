@@ -33,7 +33,6 @@ import {
 import { CONFIDENCE_LABELS, REVIEW_LABELS, type ReviewStatus } from "./partLabels";
 import ProceduresView, { type ProcedureLinkState } from "./procedures/ProceduresView";
 import { markPartViewed } from "./progress";
-import QuizView from "./quiz/QuizView";
 import { matchesText } from "./search";
 import type { MasteryStep } from "./systemMastery";
 import {
@@ -53,6 +52,7 @@ import { getVehicleViewerProfile, type VehicleViewerProfile } from "./viewer/veh
 type ViewMode = "catalog" | "path" | "3d" | "procedures" | "diagnostics" | "quiz";
 const GuidedPathView = lazy(() => import("./guided/GuidedPathView"));
 const PartDetail = lazy(() => import("./components/PartDetail"));
+const QuizView = lazy(() => import("./quiz/QuizView"));
 
 const VIEW_TABS: Array<{
   id: ViewMode;
@@ -1050,7 +1050,7 @@ function VehicleWorkspace({
     viewMode === "path"
       ? "Trilha guiada — do zero aos primeiros passos"
       : viewMode === "quiz"
-        ? "Quiz de identificação"
+        ? "Desafio de Raciocínio"
         : viewMode === "procedures"
           ? "Procedimentos guiados"
           : viewMode === "diagnostics"
@@ -1069,7 +1069,7 @@ function VehicleWorkspace({
     viewMode === "path"
       ? "Dez etapas com dificuldade progressiva: entenda o carro inteiro, o motor, os sistemas e pratique o primeiro diagnóstico e a primeira vistoria com segurança."
       : viewMode === "quiz"
-        ? `Responda 10 perguntas geradas do catálogo para fixar o nome, a função e a montagem de cada peça do ${catalog.vehicle.model}.`
+        ? `Resolva 10 situações curadas de Motor e Arrefecimento: leia evidências, escolha a decisão segura e veja o que revisar depois no ${catalog.vehicle.model}.`
         : viewMode === "procedures"
           ? "Siga o passo a passo com ferramentas, cuidados e a peça destacada no 3D. O progresso fica salvo neste aparelho."
           : viewMode === "diagnostics"
@@ -1392,13 +1392,35 @@ function VehicleWorkspace({
             </div>
           ) : viewMode === "quiz" ? (
             <div role="tabpanel" id="panel-quiz" aria-labelledby="tab-quiz">
-              <QuizView
-                key={catalog.vehicle.id}
-                vehicleId={catalog.vehicle.id}
-                parts={visibleParts}
-                assemblies={catalog.assemblies}
-                systems={catalog.systems}
-              />
+              <Suspense
+                fallback={
+                  <p className="procedure-empty" role="status">
+                    Carregando desafio de raciocínio…
+                  </p>
+                }
+              >
+                <QuizView
+                  key={catalog.vehicle.id}
+                  vehicleId={catalog.vehicle.id}
+                  parts={visibleParts}
+                  procedures={catalog.procedures}
+                  diagnostics={catalog.diagnostics}
+                  systems={catalog.systems}
+                  sources={catalog.sources}
+                  onOpenPart={openCatalogPart}
+                  onOpenProcedure={openRelatedProcedure}
+                  onOpenDiagnostic={openRelatedDiagnostic}
+                  onOpenSystem={(systemId) => {
+                    setSelectedPartId(null);
+                    setDetailSheetOpen(false);
+                    setFiltersOpen(false);
+                    setExplode(0);
+                    setViewerScene("vehicle");
+                    setSelectedSystemId(systemId);
+                    changeViewMode("3d");
+                  }}
+                />
+              </Suspense>
             </div>
           ) : viewMode === "procedures" ? (
             <div role="tabpanel" id="panel-procedures" aria-labelledby="tab-procedures">
