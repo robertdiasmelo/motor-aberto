@@ -1,0 +1,942 @@
+[
+  {
+    "id": "item.engine.valve-cover-over-torque",
+    "vehicleId": "gol-1995-cli-16",
+    "systemId": "engine",
+    "kind": "cause-effect",
+    "skillIds": ["skill.engine.valve-cover-torque"],
+    "difficulty": 3,
+    "context": "Após trocar a junta da tampa de válvulas, um mecânico apertou os parafusos com 15 Nm porque encontrou esse valor em uma tabela. Dias depois surgiram vazamento de óleo e empenamento na tampa de alumínio.",
+    "prompt": "Qual explicação é compatível com o caso e qual deve ser a próxima conduta?",
+    "options": [
+      {
+        "id": "opt.engine.valve-cover-over-torque.a",
+        "text": "O torque de referência é 10 Nm em cruz e duas etapas; conferir a tampa e substituí-la se deformada.",
+        "correct": true,
+        "feedback": "Correto: os manuais indicam 10 Nm em cruz; a deformação da tampa de alumínio pede inspeção e possível troca.",
+        "contentRefs": [
+          "part.engine.valve-cover",
+          "part.engine.valve-cover-gasket",
+          "proc.engine.valve-cover-gasket",
+          "kit.engine.valve-cover.seals"
+        ],
+        "sourceIds": []
+      },
+      {
+        "id": "opt.engine.valve-cover-over-torque.b",
+        "text": "O torque de 15 Nm está correto; trocar novamente a junta e repetir o aperto no mesmo valor.",
+        "correct": false,
+        "misconception": "torque-tabela-15nm",
+        "feedback": "Errado: 15 Nm é uma referência divergente que deforma a tampa; a referência adotada é 10 Nm em cruz.",
+        "contentRefs": [],
+        "sourceIds": []
+      },
+      {
+        "id": "opt.engine.valve-cover-over-torque.c",
+        "text": "A junta nova precisa assentar; reapertar os parafusos com mais força para eliminar a folga no local.",
+        "correct": false,
+        "misconception": "apertar-mais-para-vedar",
+        "feedback": "Errado: aumentar o torque piora a deformação da tampa de alumínio em vez de corrigir o vazamento.",
+        "contentRefs": [],
+        "sourceIds": []
+      },
+      {
+        "id": "opt.engine.valve-cover-over-torque.d",
+        "text": "O vazamento vem do cárter; trocar a junta do cárter e completar o óleo do motor.",
+        "correct": false,
+        "misconception": "confundir-origem-vazamento",
+        "feedback": "Errado: o cenário é na tampa de válvulas; trocar a junta do cárter não corrige a deformação.",
+        "contentRefs": [],
+        "sourceIds": []
+      }
+    ],
+    "explanation": "A tampa de válvulas do AP-1600 pede 10 Nm em cruz e duas etapas, com junta seca. A referência de 15 Nm aparece em tabela divergente e pode empenar a peça de alumínio; com deformação, além de trocar a junta, é preciso inspecionar e substituir a tampa se necessário.",
+    "sourceIds": [
+      "manual-haynes-golf-jetta-mk2",
+      "manual-ap1800-vw-ford",
+      "manual-reparacion-gol-g2"
+    ],
+    "status": "reviewed",
+    "confidence": "high",
+    "tags": ["motor", "tampa-valvulas", "torque"]
+  },
+  {
+    "id": "item.engine.head-bolts-stages",
+    "vehicleId": "gol-1995-cli-16",
+    "systemId": "engine",
+    "kind": "order",
+    "skillIds": ["skill.engine.head-bolts"],
+    "difficulty": 4,
+    "context": "Ao reinstalar o cabeçote de um AP-1600, a oficina precisa escolher os parafusos e a ordem de aperto antes de recolocar a tampa de válvulas.",
+    "prompt": "Quais parafusos e qual sequência de aperto seguem a referência dos manuais ao reinstalar o cabeçote?",
+    "options": [
+      {
+        "id": "opt.engine.head-bolts-stages.a",
+        "text": "Reutilizar os parafusos antigos e apertar de uma vez em 60 Nm, em qualquer ordem de montagem do motor.",
+        "correct": false,
+        "misconception": "reutilizar-parafusos",
+        "feedback": "Errado: os parafusos do cabeçote são de uso único, e o aperto é faseado em três etapas na sequência do manual.",
+        "contentRefs": [],
+        "sourceIds": []
+      },
+      {
+        "id": "opt.engine.head-bolts-stages.b",
+        "text": "Instalar 10 parafusos novos e aplicar 40 Nm, 60 Nm e 180° em três etapas, na sequência do manual.",
+        "correct": true,
+        "feedback": "Correto: parafusos novos em três etapas 40 Nm, 60 Nm e 180°, seguindo a ordem indicada pelo manual.",
+        "contentRefs": [
+          "part.engine.head-bolts",
+          "part.engine.cylinder-head",
+          "part.engine.head-gasket",
+          "kit.engine.head-fasteners"
+        ],
+        "sourceIds": []
+      },
+      {
+        "id": "opt.engine.head-bolts-stages.c",
+        "text": "Instalar parafusos novos e aplicar 60 Nm, 40 Nm e 90° em duas etapas, em cruz no cabeçote.",
+        "correct": false,
+        "misconception": "etapas-invertidas-angulo-errado",
+        "feedback": "Errado: a sequência correta começa em 40 Nm, sobe para 60 Nm e termina com 180°, em três etapas.",
+        "contentRefs": [],
+        "sourceIds": []
+      },
+      {
+        "id": "opt.engine.head-bolts-stages.d",
+        "text": "Reutilizar os parafusos antigos e aplicar 40 Nm, 60 Nm e 180° em três etapas, em ordem.",
+        "correct": false,
+        "misconception": "reutilizar-parafusos",
+        "feedback": "Errado: o torque e as etapas estão certos, mas esses parafusos se deformam no aperto e não devem ser reutilizados.",
+        "contentRefs": [],
+        "sourceIds": []
+      }
+    ],
+    "explanation": "Os parafusos do cabeçote do AP são de uso único. O manual define 40 Nm, 60 Nm e 180° em três etapas, na sequência própria de cada aperto; reutilizar parafusos ou inverter etapas compromete a vedação e a pré-carga da junta.",
+    "sourceIds": [
+      "manual-ap1800-vw-ford",
+      "manual-reparacion-gol-g2",
+      "manual-haynes-golf-jetta-mk2"
+    ],
+    "status": "reviewed",
+    "confidence": "high",
+    "tags": ["motor", "cabecote", "torque"]
+  },
+  {
+    "id": "item.engine.timing-belt-two-turns",
+    "vehicleId": "gol-1995-cli-16",
+    "systemId": "engine",
+    "kind": "procedure-decision",
+    "skillIds": ["skill.engine.timing-belt"],
+    "difficulty": 3,
+    "context": "Após instalar a correia dentada nova no AP-1600 e apertar a porca do tensor a 45 Nm, o serviço está quase concluído.",
+    "prompt": "Qual verificação final confirma sincronismo e tensão antes de ligar o motor?",
+    "options": [
+      {
+        "id": "opt.engine.timing-belt-two-turns.a",
+        "text": "Dar partida e ajustar a tensão do tensor com o motor em marcha lenta por dois minutos.",
+        "correct": false,
+        "misconception": "ajustar-com-motor-ligado",
+        "feedback": "Errado: a conferência é feita manualmente; dar partida sem reconferir o sincronismo pode causar colisão interna.",
+        "contentRefs": [],
+        "sourceIds": []
+      },
+      {
+        "id": "opt.engine.timing-belt-two-turns.b",
+        "text": "Girar o virabrequim pelo motor de partida e conferir se a correia continua no lugar.",
+        "correct": false,
+        "misconception": "dar-partida-sem-conferir",
+        "feedback": "Errado: girar pelo motor de partida não substitui os dois giros manuais com marcas e tensão conferidas.",
+        "contentRefs": [],
+        "sourceIds": []
+      },
+      {
+        "id": "opt.engine.timing-belt-two-turns.c",
+        "text": "Dar dois giros manuais no motor e reconferir marcas OT, comando e rotor, além da tensão.",
+        "correct": true,
+        "feedback": "Correto: dois giros manuais completos e a reconferência de marcas e tensão fecham a troca com segurança.",
+        "contentRefs": [
+          "part.engine.timing-belt",
+          "part.engine.timing-tensioner",
+          "part.engine.camshaft",
+          "part.engine.crankshaft",
+          "proc.engine.timing-belt"
+        ],
+        "sourceIds": []
+      },
+      {
+        "id": "opt.engine.timing-belt-two-turns.d",
+        "text": "Reapertar a porca do tensor a 80 Nm e conferir as marcas do comando uma única vez no motor.",
+        "correct": false,
+        "misconception": "tensionar-demais",
+        "feedback": "Errado: a porca do tensor vai a 45 Nm; apertar além disso e pular a reconferência pode danificar a peça.",
+        "contentRefs": [],
+        "sourceIds": []
+      }
+    ],
+    "explanation": "Depois de instalar a correia e apertar a porca do tensor a 45 Nm, o manual manda dar dois giros manuais completos e reconferir as marcas OT, comando e rotor e a tensão de torção da correia. Só então o motor deve ser ligado.",
+    "sourceIds": [
+      "manual-ap1800-vw-ford",
+      "contitech-manual-correias-2015",
+      "manual-haynes-golf-jetta-mk2",
+      "manual-reparacion-gol-g2"
+    ],
+    "status": "reviewed",
+    "confidence": "high",
+    "tags": ["motor", "correia-dentada"]
+  },
+  {
+    "id": "item.engine.timing-belt-no-crank",
+    "vehicleId": "gol-1995-cli-16",
+    "systemId": "engine",
+    "kind": "safety-trap",
+    "skillIds": ["skill.engine.timing-belt"],
+    "difficulty": 2,
+    "context": "Durante a troca da correia dentada, a correia já foi removida. Um colega gira o virabrequim para acessar um parafuso da tampa.",
+    "prompt": "Qual é a conduta correta diante dessa situação?",
+    "options": [
+      {
+        "id": "opt.engine.timing-belt-no-crank.a",
+        "text": "Girar o virabrequim devagar pelo comando; o risco é a correia escapar do lugar durante o giro.",
+        "correct": false,
+        "misconception": "risco-menor",
+        "feedback": "Errado: sem a correia o comando e o virabrequim saem de fase e podem se chocar internamente.",
+        "contentRefs": [],
+        "sourceIds": []
+      },
+      {
+        "id": "opt.engine.timing-belt-no-crank.b",
+        "text": "Manter o giro e travar as válvulas com um cabo de vela para evitar o contato.",
+        "correct": false,
+        "misconception": "travar-valvulas-improvisado",
+        "feedback": "Errado: um cabo de vela não suporta o esforço das válvulas e ainda cria risco de dano elétrico e mecânico.",
+        "contentRefs": [],
+        "sourceIds": []
+      },
+      {
+        "id": "opt.engine.timing-belt-no-crank.c",
+        "text": "Girar em sentido horário e recolocar a correia antes de terminar o giro do motor.",
+        "correct": false,
+        "misconception": "sentido-horario-seguro",
+        "feedback": "Errado: o risco de colisão existe nos dois sentidos enquanto a correia está fora e o comando não acompanha o giro.",
+        "contentRefs": [],
+        "sourceIds": []
+      },
+      {
+        "id": "opt.engine.timing-belt-no-crank.d",
+        "text": "Interromper o giro: sem a correia, pistões e válvulas podem colidir e danificar o motor.",
+        "correct": true,
+        "feedback": "Correto: com a correia removida, girar o virabrequim livre aproxima pistões e válvulas e pode causar dano grave.",
+        "contentRefs": [
+          "part.engine.timing-belt",
+          "part.engine.valves",
+          "part.engine.piston",
+          "proc.engine.timing-belt"
+        ],
+        "sourceIds": []
+      }
+    ],
+    "explanation": "Com a correia dentada removida, virabrequim e comando deixam de estar sincronizados. Girar o motor nessa condição pode fazer pistões e válvulas colidirem e amassar componentes internos.",
+    "sourceIds": [
+      "manual-ap1800-vw-ford",
+      "contitech-manual-correias-2015",
+      "manual-reparacion-gol-g2",
+      "manual-haynes-golf-jetta-mk2"
+    ],
+    "status": "reviewed",
+    "confidence": "high",
+    "tags": ["motor", "correia-dentada", "seguranca"]
+  },
+  {
+    "id": "item.engine.compression-readings",
+    "vehicleId": "gol-1995-cli-16",
+    "systemId": "engine",
+    "kind": "evidence-reading",
+    "skillIds": ["skill.engine.compression"],
+    "difficulty": 3,
+    "context": "Motor AP-1600 a gasolina em temperatura de trabalho. Referência Haynes: 9–12 bar em motor novo, mínimo de 7,5 bar e diferença máxima de 3 bar entre cilindros.",
+    "prompt": "Com as leituras de compressão do quadro, qual conclusão é compatível com os dados?",
+    "evidence": [
+      {
+        "id": "ev.engine.compression.c1",
+        "label": "Cilindro 1",
+        "value": "11,2",
+        "unit": "bar",
+        "sourceIds": ["manual-haynes-golf-jetta-mk2"],
+        "status": "reviewed"
+      },
+      {
+        "id": "ev.engine.compression.c2",
+        "label": "Cilindro 2",
+        "value": "10,8",
+        "unit": "bar",
+        "sourceIds": ["manual-haynes-golf-jetta-mk2"],
+        "status": "reviewed"
+      },
+      {
+        "id": "ev.engine.compression.c3",
+        "label": "Cilindro 3",
+        "value": "6,1",
+        "unit": "bar",
+        "sourceIds": ["manual-haynes-golf-jetta-mk2"],
+        "status": "reviewed"
+      },
+      {
+        "id": "ev.engine.compression.c4",
+        "label": "Cilindro 4",
+        "value": "11,0",
+        "unit": "bar",
+        "sourceIds": ["manual-haynes-golf-jetta-mk2"],
+        "status": "reviewed"
+      }
+    ],
+    "options": [
+      {
+        "id": "opt.engine.compression-readings.a",
+        "text": "Cilindro com 6,1 bar abaixo do mínimo e diferença acima de 3 bar; investigar anéis, válvulas ou junta.",
+        "correct": true,
+        "feedback": "Correto: 6,1 bar fica abaixo de 7,5 bar e a diferença de 5,1 bar para a maior leitura excede os 3 bar admissíveis.",
+        "contentRefs": [
+          "part.engine.piston",
+          "part.engine.piston-rings",
+          "part.engine.valves",
+          "part.engine.head-gasket",
+          "diag.engine.oil-smoke"
+        ],
+        "sourceIds": []
+      },
+      {
+        "id": "opt.engine.compression-readings.b",
+        "text": "Os quatro cilindros estão aprovados e a leitura menor pode ser repetida depois sem investigar.",
+        "correct": false,
+        "misconception": "ignorar-leitura-baixa",
+        "feedback": "Errado: 6,1 bar fica abaixo do mínimo de 7,5 bar e pede investigação, não repetição protelatória.",
+        "contentRefs": [],
+        "sourceIds": []
+      },
+      {
+        "id": "opt.engine.compression-readings.c",
+        "text": "A leitura de 11,2 bar está acima do máximo e indica excesso de carbono nos cilindros do motor inteiro.",
+        "correct": false,
+        "misconception": "confundir-maximo",
+        "feedback": "Errado: 11,2 bar está dentro da faixa de 9–12 bar; o problema está na leitura mais baixa.",
+        "contentRefs": [],
+        "sourceIds": []
+      },
+      {
+        "id": "opt.engine.compression-readings.d",
+        "text": "A diferença de 5,1 bar é aceitável se a média dos quatro cilindros ficar entre 9 e 12 bar.",
+        "correct": false,
+        "misconception": "ignorar-diferenca",
+        "feedback": "Errado: a diferença entre cilindros também é critério de diagnóstico e precisa ficar em até 3 bar.",
+        "contentRefs": [],
+        "sourceIds": []
+      }
+    ],
+    "explanation": "As leituras mostram três cilindros na faixa e um em 6,1 bar. Além do mínimo de 7,5 bar, a diferença de 5,1 bar para o maior valor excede o limite de 3 bar; é preciso investigar anéis, válvulas ou junta naquele cilindro antes de concluir.",
+    "sourceIds": ["manual-haynes-golf-jetta-mk2", "manual-reparacion-gol-g2"],
+    "status": "reviewed",
+    "confidence": "medium",
+    "tags": ["motor", "compressao"]
+  },
+  {
+    "id": "item.engine.compression-criteria",
+    "vehicleId": "gol-1995-cli-16",
+    "systemId": "engine",
+    "kind": "measurement-spec",
+    "skillIds": ["skill.engine.compression"],
+    "difficulty": 2,
+    "context": "Você está preparando uma oficina para avaliar o resultado de um teste de compressão em um Gol 1995 com motor AP-1600.",
+    "prompt": "Qual conjunto de critérios resume a referência Haynes para compressão no AP 1.6 8V a gasolina?",
+    "options": [
+      {
+        "id": "opt.engine.compression-criteria.a",
+        "text": "6–8 bar em motor novo, mínimo 5 bar e diferença máxima de 5 bar entre os cilindros.",
+        "correct": false,
+        "misconception": "limites-baixos",
+        "feedback": "Errado: esses limites são baixos demais e deixariam passar desgaste importante de anéis ou válvulas.",
+        "contentRefs": [],
+        "sourceIds": []
+      },
+      {
+        "id": "opt.engine.compression-criteria.b",
+        "text": "9–12 bar em motor novo, mínimo 7,5 bar e diferença máxima de 3 bar entre cilindros.",
+        "correct": true,
+        "feedback": "Correto: são os três critérios da referência Haynes para interpretar o teste de compressão.",
+        "contentRefs": [
+          "part.engine.piston-rings",
+          "part.engine.cylinder-head",
+          "diag.engine.oil-smoke"
+        ],
+        "sourceIds": []
+      },
+      {
+        "id": "opt.engine.compression-criteria.c",
+        "text": "10–14 bar em motor novo, mínimo 9 bar e diferença máxima de 1 bar entre cilindros.",
+        "correct": false,
+        "misconception": "limites-altos",
+        "feedback": "Errado: a faixa e a diferença estão exageradas; um cilindro sadio com 8,5 bar seria reprovado.",
+        "contentRefs": [],
+        "sourceIds": []
+      },
+      {
+        "id": "opt.engine.compression-criteria.d",
+        "text": "8–10 bar em motor novo, mínimo 7 bar e diferença máxima de 2 bar entre cilindros.",
+        "correct": false,
+        "misconception": "limites-deslocados",
+        "feedback": "Errado: a referência não é essa; ela admite 9–12 bar em motor novo e diferença de até 3 bar.",
+        "contentRefs": [],
+        "sourceIds": []
+      }
+    ],
+    "explanation": "A referência Haynes para o AP 1.6/1.8 8V a gasolina é 9–12 bar em motor novo, com mínimo de 7,5 bar e diferença máxima de 3 bar entre os cilindros. Os três critérios precisam ser lidos em conjunto.",
+    "sourceIds": ["manual-haynes-golf-jetta-mk2", "manual-ap1800-vw-ford"],
+    "status": "reviewed",
+    "confidence": "high",
+    "tags": ["motor", "compressao"]
+  },
+  {
+    "id": "item.engine.oil-pressure-light",
+    "vehicleId": "gol-1995-cli-16",
+    "systemId": "engine",
+    "kind": "next-test",
+    "skillIds": ["skill.engine.oil-pressure"],
+    "difficulty": 2,
+    "context": "A luz de pressão do óleo acende com o motor quente do Gol 1995; um mecânico sugere trocar a bomba de óleo antes de qualquer medição.",
+    "prompt": "Qual próximo passo é mais seguro e informativo diante desse quadro?",
+    "options": [
+      {
+        "id": "opt.engine.oil-pressure-light.a",
+        "text": "Trocar a bomba de óleo imediatamente, pois a luz acesa já condena a peça.",
+        "correct": false,
+        "misconception": "troca-por-sintoma",
+        "feedback": "Errado: a luz alerta pressão baixa, mas pode vir de sensor, filtro, nível ou folga; condenar sem medir é aposta.",
+        "contentRefs": [],
+        "sourceIds": []
+      },
+      {
+        "id": "opt.engine.oil-pressure-light.b",
+        "text": "Completar o óleo até o máximo e seguir rodando para observar se a luz apaga.",
+        "correct": false,
+        "misconception": "ignorar-pressao",
+        "feedback": "Errado: rodar com pressão possivelmente baixa arrisca danificar mancais e o virabrequim.",
+        "contentRefs": [],
+        "sourceIds": []
+      },
+      {
+        "id": "opt.engine.oil-pressure-light.c",
+        "text": "Medir a pressão com manômetro e comparar com o mínimo de 2,0 bar a 2000 rpm/80 °C.",
+        "correct": true,
+        "feedback": "Correto: medir a pressão é o teste que separa problema real de leitura falsa antes de trocar componentes.",
+        "contentRefs": [
+          "part.lubrication.oil-pressure-switch",
+          "part.engine.oil-pump",
+          "diag.lubrication.oil-pressure",
+          "proc.engine.oil-change"
+        ],
+        "sourceIds": []
+      },
+      {
+        "id": "opt.engine.oil-pressure-light.d",
+        "text": "Trocar o interruptor de pressão primeiro, porque a luz acesa indica sensor defeituoso.",
+        "correct": false,
+        "misconception": "trocar-sensor-sem-medir",
+        "feedback": "Errado: o interruptor pode falhar, mas afirmar isso sem medir a pressão real é diagnóstico precipitado.",
+        "contentRefs": [],
+        "sourceIds": []
+      }
+    ],
+    "explanation": "A luz de pressão de óleo é um sintoma, não um veredito. Antes de trocar bomba ou sensor, o teste indicado é medir a pressão com manômetro e comparar com o mínimo de 2,0 bar a 2000 rpm e 80 °C.",
+    "sourceIds": [
+      "manual-haynes-golf-jetta-mk2",
+      "manual-ap1800-vw-ford",
+      "manual-reparacion-gol-g2"
+    ],
+    "status": "reviewed",
+    "confidence": "high",
+    "tags": ["motor", "lubrificacao", "pressao-oleo"]
+  },
+  {
+    "id": "item.engine.oil-pressure-reading",
+    "vehicleId": "gol-1995-cli-16",
+    "systemId": "engine",
+    "kind": "evidence-reading",
+    "skillIds": ["skill.engine.oil-pressure"],
+    "difficulty": 2,
+    "prompt": "Como interpretar a leitura de pressão de óleo do quadro, considerando a referência Haynes?",
+    "evidence": [
+      {
+        "id": "ev.engine.oil-pressure.reading",
+        "label": "Pressão medida com óleo a 80 °C e 2000 rpm",
+        "value": "1,4",
+        "unit": "bar",
+        "sourceIds": ["manual-haynes-golf-jetta-mk2"],
+        "status": "reviewed"
+      }
+    ],
+    "options": [
+      {
+        "id": "opt.engine.oil-pressure-reading.a",
+        "text": "Está acima do mínimo e dispensa qualquer investigação adicional no motor.",
+        "correct": false,
+        "misconception": "leitura-aprovada-cedo",
+        "feedback": "Errado: 1,4 bar fica abaixo dos 2,0 bar mínimos; ainda há investigação a fazer.",
+        "contentRefs": [],
+        "sourceIds": []
+      },
+      {
+        "id": "opt.engine.oil-pressure-reading.b",
+        "text": "Está dentro do esperado, pois o mínimo é 1,0 bar em qualquer rotação do motor.",
+        "correct": false,
+        "misconception": "minimo-incorreto",
+        "feedback": "Errado: a referência Haynes é 2,0 bar a 2000 rpm e 80 °C, e não 1,0 bar em qualquer rotação.",
+        "contentRefs": [],
+        "sourceIds": []
+      },
+      {
+        "id": "opt.engine.oil-pressure-reading.c",
+        "text": "Está excessiva e indica válvula de alívio travada; trocar a peça imediatamente no motor.",
+        "correct": false,
+        "misconception": "leitura-excessiva",
+        "feedback": "Errado: a leitura é baixa, não excessiva; trocar a válvula de alívio não decorre desse valor.",
+        "contentRefs": [],
+        "sourceIds": []
+      },
+      {
+        "id": "opt.engine.oil-pressure-reading.d",
+        "text": "Está abaixo do mínimo de 2,0 bar; investigar antes de continuar rodando com o motor.",
+        "correct": true,
+        "feedback": "Correto: 1,4 bar a 2000 rpm e 80 °C fica abaixo do mínimo e pede investigação de pressão e vazamentos.",
+        "contentRefs": [
+          "part.lubrication.oil-pressure-switch",
+          "part.engine.oil-pump",
+          "diag.lubrication.oil-pressure"
+        ],
+        "sourceIds": []
+      }
+    ],
+    "explanation": "Com óleo a 80 °C e 2000 rpm, a referência Haynes exige pelo menos 2,0 bar. A leitura de 1,4 bar está abaixo do mínimo e indica investigar a pressão real antes de seguir rodando.",
+    "sourceIds": ["manual-haynes-golf-jetta-mk2"],
+    "status": "reviewed",
+    "confidence": "medium",
+    "tags": ["motor", "lubrificacao", "pressao-oleo"]
+  },
+  {
+    "id": "item.engine.crankcase-sealant-torque",
+    "vehicleId": "gol-1995-cli-16",
+    "systemId": "engine",
+    "kind": "procedure-decision",
+    "skillIds": ["skill.engine.crankcase-sealing"],
+    "difficulty": 3,
+    "context": "Após limpar as faces do bloco e do cárter, você vai instalar uma junta nova no motor AP-1600.",
+    "prompt": "Ao reinstalar o cárter do AP-1600 com junta nova, qual procedimento de aperto e vedação é o recomendado?",
+    "options": [
+      {
+        "id": "opt.engine.crankcase-sealant-torque.a",
+        "text": "Aplicar 20 Nm em cruz, em duas etapas, com junta seca e sem adesivo.",
+        "correct": true,
+        "feedback": "Correto: 20 Nm em cruz e duas etapas, com junta seca, distribuem o aperto e evitam deformar o cárter.",
+        "contentRefs": [
+          "part.engine.crankcase",
+          "part.engine.crankcase-gasket",
+          "proc.engine.crankcase-gasket"
+        ],
+        "sourceIds": []
+      },
+      {
+        "id": "opt.engine.crankcase-sealant-torque.b",
+        "text": "Aplicar 30 Nm em sequência linear, com adesivo de silicone nas bordas.",
+        "correct": false,
+        "misconception": "excesso-torque-com-adesivo",
+        "feedback": "Errado: 30 Nm excede o torque de 20 Nm e o adesivo não é necessário; a sequência linear ainda empena a borda.",
+        "contentRefs": [],
+        "sourceIds": []
+      },
+      {
+        "id": "opt.engine.crankcase-sealant-torque.c",
+        "text": "Aplicar 10 Nm em cruz, em três etapas, reutilizando a junta antiga seca.",
+        "correct": false,
+        "misconception": "torque-baixo-reutilizar",
+        "feedback": "Errado: 10 Nm é baixo demais para os parafusos M6 do cárter e a junta antiga já está comprimida.",
+        "contentRefs": [],
+        "sourceIds": []
+      },
+      {
+        "id": "opt.engine.crankcase-sealant-torque.d",
+        "text": "Aplicar 20 Nm em sequência linear, usando adesivo para fixar a junta.",
+        "correct": false,
+        "misconception": "adesivo-linear",
+        "feedback": "Errado: o torque está certo, mas a sequência deve ser em cruz e a junta nova vai seca, sem adesivo.",
+        "contentRefs": [],
+        "sourceIds": []
+      }
+    ],
+    "explanation": "Os parafusos M6 do cárter pedem 20 Nm em cruz e em duas etapas, com junta seca e sem adesivo. O aperto cruzado distribui a pressão na borda estampada; adesivo em excesso ainda pode obstruir a sucção da bomba de óleo.",
+    "sourceIds": [
+      "manual-ap1800-vw-ford",
+      "manual-reparacion-gol-g2",
+      "manual-haynes-golf-jetta-mk2"
+    ],
+    "status": "reviewed",
+    "confidence": "high",
+    "tags": ["motor", "carter", "torque"]
+  },
+  {
+    "id": "item.engine.drain-plug-washer",
+    "vehicleId": "gol-1995-cli-16",
+    "systemId": "engine",
+    "kind": "procedure-decision",
+    "skillIds": ["skill.engine.oil-service"],
+    "difficulty": 2,
+    "context": "Você acabou de drenar o óleo e limpar a área do bujão do cárter antes de abastecer o motor.",
+    "prompt": "Ao concluir a troca de óleo do cárter, qual combinação de bujão e filtro está correta?",
+    "options": [
+      {
+        "id": "opt.engine.drain-plug-washer.a",
+        "text": "Bujão a 30 Nm com o anel antigo reutilizado e filtro limpo sem troca.",
+        "correct": false,
+        "misconception": "reutilizar-anel",
+        "feedback": "Errado: o anel de vedação do bujão se deforma e deve ser substituído, junto com o filtro.",
+        "contentRefs": [],
+        "sourceIds": []
+      },
+      {
+        "id": "opt.engine.drain-plug-washer.b",
+        "text": "Bujão a 30 Nm com anel de vedação novo e filtro de óleo substituído.",
+        "correct": true,
+        "feedback": "Correto: o bujão recebe anel novo e 30 Nm; o filtro de óleo é trocado a cada troca de óleo.",
+        "contentRefs": [
+          "part.engine.crankcase-plug",
+          "part.engine.oil-filter",
+          "proc.engine.oil-change",
+          "proc.engine.crankcase-gasket"
+        ],
+        "sourceIds": []
+      },
+      {
+        "id": "opt.engine.drain-plug-washer.c",
+        "text": "Bujão a 60 Nm com anel novo e filtro substituído só a cada duas trocas.",
+        "correct": false,
+        "misconception": "torque-excessivo-filtro",
+        "feedback": "Errado: 60 Nm dobra o valor de 30 Nm e pode danificar a rosca; o filtro também deve ser trocado em cada troca.",
+        "contentRefs": [],
+        "sourceIds": []
+      },
+      {
+        "id": "opt.engine.drain-plug-washer.d",
+        "text": "Bujão a 10 Nm sem anel novo, usando adesivo na rosca para vedar.",
+        "correct": false,
+        "misconception": "sem-anel-adesivo",
+        "feedback": "Errado: o bujão precisa do anel novo e de 30 Nm; adesivo não substitui a vedação e 10 Nm fica frouxo.",
+        "contentRefs": [],
+        "sourceIds": []
+      }
+    ],
+    "explanation": "A troca de óleo do AP-1600 usa bujão a 30 Nm com anel de vedação novo e filtro novo a cada serviço. O anel antigo já está esmagado e não veda de forma confiável; adesivo de rosca não substitui o anel.",
+    "sourceIds": [
+      "manual-ap1800-vw-ford",
+      "manual-reparacion-gol-g2",
+      "manual-haynes-golf-jetta-mk2"
+    ],
+    "status": "reviewed",
+    "confidence": "high",
+    "tags": ["motor", "lubrificacao", "troca-oleo"]
+  },
+  {
+    "id": "item.engine.oil-capacity-grade",
+    "vehicleId": "gol-1995-cli-16",
+    "systemId": "engine",
+    "kind": "measurement-spec",
+    "skillIds": ["skill.engine.oil-service"],
+    "difficulty": 2,
+    "context": "Você está separando o insumo para a troca de óleo de um Gol CLi 1.6 1995 com AP-1600.",
+    "prompt": "Qual quantidade e viscosidade de óleo são referência para troca com filtro no AP-1600 1995 a gasolina?",
+    "options": [
+      {
+        "id": "opt.engine.oil-capacity-grade.a",
+        "text": "3,0 L com filtro, óleo 5W-30 sintético API SN para motores atuais.",
+        "correct": false,
+        "misconception": "viscosidade-moderna",
+        "feedback": "Errado: o volume com filtro é 3,5 L e a especificação de época pede 15W-40 ou 20W-50 API SL ou superior.",
+        "contentRefs": [],
+        "sourceIds": []
+      },
+      {
+        "id": "opt.engine.oil-capacity-grade.b",
+        "text": "3,5 L sem filtro, óleo 20W-50 mineral API SB de especificação antiga.",
+        "correct": false,
+        "misconception": "volume-e-api-antigos",
+        "feedback": "Errado: 3,5 L é a medida com filtro, e API SB fica abaixo do critério API SL ou superior.",
+        "contentRefs": [],
+        "sourceIds": []
+      },
+      {
+        "id": "opt.engine.oil-capacity-grade.c",
+        "text": "3,5 L com filtro, óleo 15W-40 ou 20W-50 API SL ou superior.",
+        "correct": true,
+        "feedback": "Correto: 3,5 L com filtro novo e óleo 15W-40 ou 20W-50 API SL ou superior atendem à referência.",
+        "contentRefs": ["part.engine.oil-filter", "part.engine.dipstick", "proc.engine.oil-change"],
+        "sourceIds": []
+      },
+      {
+        "id": "opt.engine.oil-capacity-grade.d",
+        "text": "3,0 L sem filtro, óleo 10W-40 semissintético API SG para motor novo.",
+        "correct": false,
+        "misconception": "volume-sem-filtro-e-api",
+        "feedback": "Errado: 3,0 L é sem filtro; com filtro são 3,5 L, e a referência é API SL ou superior.",
+        "contentRefs": [],
+        "sourceIds": []
+      }
+    ],
+    "explanation": "Para o Gol 1995 com AP-1600 a gasolina, a troca com filtro leva 3,5 L de óleo 15W-40 ou 20W-50 API SL ou superior (3,0 L é a medida sem filtro). A viscosidade e a norma precisam respeitar a especificação da época.",
+    "sourceIds": ["manual-reparacion-gol-g2", "manualdooleo-gol", "manual-haynes-golf-jetta-mk2"],
+    "status": "reviewed",
+    "confidence": "medium",
+    "tags": ["motor", "lubrificacao", "troca-oleo"]
+  },
+  {
+    "id": "item.engine.cylinder-head-warp",
+    "vehicleId": "gol-1995-cli-16",
+    "systemId": "engine",
+    "kind": "evidence-reading",
+    "skillIds": ["skill.engine.cylinder-head-fit"],
+    "difficulty": 3,
+    "context": "Antes de reutilizar um cabeçote de AP-1600, a oficina mediu altura total e empenamento com régua e calibre.",
+    "prompt": "Com as medidas do cabeçote do caso, qual decisão é compatível com as tolerâncias dos manuais?",
+    "evidence": [
+      {
+        "id": "ev.engine.head.height",
+        "label": "Altura medida do cabeçote",
+        "value": "132,4",
+        "unit": "mm",
+        "sourceIds": ["manual-ap1800-vw-ford", "manual-haynes-golf-jetta-mk2"],
+        "status": "reviewed"
+      },
+      {
+        "id": "ev.engine.head.warp",
+        "label": "Empenamento máximo medido",
+        "value": "0,16",
+        "unit": "mm",
+        "sourceIds": ["manual-ap1800-vw-ford", "manual-haynes-golf-jetta-mk2"],
+        "status": "reviewed"
+      }
+    ],
+    "options": [
+      {
+        "id": "opt.engine.cylinder-head-warp.a",
+        "text": "Aprovar o cabeçote, pois altura e empenamento estão dentro das tolerâncias previstas.",
+        "correct": false,
+        "misconception": "ambos-dentro",
+        "feedback": "Errado: a altura está abaixo do mínimo e o empenamento está acima do máximo; os dois valores reprovam.",
+        "contentRefs": [],
+        "sourceIds": []
+      },
+      {
+        "id": "opt.engine.cylinder-head-warp.b",
+        "text": "Reprovar pela altura; o empenamento máximo permitido pelo manual é 0,20 mm.",
+        "correct": false,
+        "misconception": "empenamento-020",
+        "feedback": "Errado: o empenamento máximo é 0,10 mm; 0,16 mm também está fora da tolerância.",
+        "contentRefs": [],
+        "sourceIds": []
+      },
+      {
+        "id": "opt.engine.cylinder-head-warp.c",
+        "text": "Reprovar pelo empenamento; a altura mínima permitida pelo manual é de 132,0 mm.",
+        "correct": false,
+        "misconception": "altura-1320",
+        "feedback": "Errado: a altura mínima é 132,6 mm; 132,4 mm já está abaixo do limite, além do empenamento excessivo.",
+        "contentRefs": [],
+        "sourceIds": []
+      },
+      {
+        "id": "opt.engine.cylinder-head-warp.d",
+        "text": "Reprovar o cabeçote: altura abaixo de 132,6 mm e empenamento acima de 0,10 mm.",
+        "correct": true,
+        "feedback": "Correto: 132,4 mm fica abaixo da altura mínima e 0,16 mm excede o empenamento máximo permitido.",
+        "contentRefs": [
+          "part.engine.cylinder-head",
+          "part.engine.head-gasket",
+          "diag.engine.oil-smoke"
+        ],
+        "sourceIds": []
+      }
+    ],
+    "explanation": "Os manuais consultados exigem altura mínima de 132,6 mm e empenamento máximo de 0,10 mm no cabeçote do AP. Como 132,4 mm é menor que o mínimo e 0,16 mm é maior que o máximo, o cabeçote não atende às tolerâncias para reutilização direta.",
+    "sourceIds": ["manual-ap1800-vw-ford", "manual-haynes-golf-jetta-mk2"],
+    "status": "reviewed",
+    "confidence": "medium",
+    "tags": ["motor", "cabecote", "medicao"]
+  },
+  {
+    "id": "item.engine.oil-leak-filter",
+    "vehicleId": "gol-1995-cli-16",
+    "systemId": "engine",
+    "kind": "hypothesis-match",
+    "skillIds": ["skill.engine.oil-leak-location"],
+    "difficulty": 2,
+    "context": "Após a troca de óleo, aparece óleo novo escorrendo pela lateral do bloco, acima da região do cárter.",
+    "prompt": "Qual origem é mais compatível com esse achado e deve ser inspecionada primeiro?",
+    "options": [
+      {
+        "id": "opt.engine.oil-leak-filter.a",
+        "text": "Base do filtro, suporte de 25 Nm e interruptor de pressão nessa lateral.",
+        "correct": true,
+        "feedback": "Correto: óleo novo na lateral do bloco, perto do filtro, aponta para a base do filtro, o suporte e o interruptor.",
+        "contentRefs": [
+          "part.engine.oil-filter",
+          "part.lubrication.oil-pressure-switch",
+          "diag.engine.oil-leak",
+          "diag.lubrication.oil-leak"
+        ],
+        "sourceIds": []
+      },
+      {
+        "id": "opt.engine.oil-leak-filter.b",
+        "text": "Retentor traseiro do virabrequim, na junção entre o motor e a caixa de câmbio.",
+        "correct": false,
+        "misconception": "retentor-traseiro",
+        "feedback": "Errado: o retentor traseiro fica entre motor e câmbio, na traseira, e não na lateral junto ao filtro.",
+        "contentRefs": [],
+        "sourceIds": []
+      },
+      {
+        "id": "opt.engine.oil-leak-filter.c",
+        "text": "Bujão de dreno do cárter e a borda inferior do cárter estampado.",
+        "correct": false,
+        "misconception": "carter",
+        "feedback": "Errado: o bujão e a borda do cárter ficam embaixo; o achado é mais alto, na lateral do bloco.",
+        "contentRefs": [],
+        "sourceIds": []
+      },
+      {
+        "id": "opt.engine.oil-leak-filter.d",
+        "text": "Tampa de válvulas e a mangueira de respiro do cárter, no topo do motor.",
+        "correct": false,
+        "misconception": "tampa-valvulas",
+        "feedback": "Errado: a tampa fica no topo do cabeçote; óleo novo nessa lateral pede olhar primeiro o conjunto do filtro.",
+        "contentRefs": [],
+        "sourceIds": []
+      }
+    ],
+    "explanation": "Óleo escorrendo pela lateral do bloco perto do filtro de óleo costuma vir da vedação da base do filtro, do suporte (25 Nm) ou do interruptor de pressão. Antes de condenar retentores ou junta do cárter, limpe a região e inspecione esses pontos.",
+    "sourceIds": [
+      "manual-reparacion-gol-g2",
+      "manual-ap1800-vw-ford",
+      "manual-haynes-golf-jetta-mk2"
+    ],
+    "status": "reviewed",
+    "confidence": "medium",
+    "tags": ["motor", "lubrificacao", "vazamento"]
+  },
+  {
+    "id": "item.engine.air-filter-service",
+    "vehicleId": "gol-1995-cli-16",
+    "systemId": "engine",
+    "kind": "procedure-decision",
+    "skillIds": ["skill.engine.air-intake-service"],
+    "difficulty": 1,
+    "context": "Durante a manutenção, você abre a caixa do filtro de ar sobre o corpo de borboleta e encontra o elemento de papel escuro e com sujeira solta ao redor.",
+    "prompt": "O elemento do filtro de ar está saturado e a caixa tem sujeira solta. Qual conduta é adequada?",
+    "options": [
+      {
+        "id": "opt.engine.air-filter-service.a",
+        "text": "Lavar o elemento de papel com solvente, secar bem e recolocar na mesma caixa.",
+        "correct": false,
+        "misconception": "lavar-papel",
+        "feedback": "Errado: elemento de papel não deve ser lavado com solvente; se está saturado ou rasgado, é substituído.",
+        "contentRefs": [],
+        "sourceIds": []
+      },
+      {
+        "id": "opt.engine.air-filter-service.b",
+        "text": "Limpar a caixa, conferir vedações e instalar o elemento novo 551 129 620.",
+        "correct": true,
+        "feedback": "Correto: limpar a caixa, conferir anel e mangueiras e instalar o elemento novo indicado para a aplicação.",
+        "contentRefs": [
+          "part.engine.air-filter",
+          "part.engine.throttle-body",
+          "proc.engine.air-filter"
+        ],
+        "sourceIds": []
+      },
+      {
+        "id": "opt.engine.air-filter-service.c",
+        "text": "Soprar o elemento com ar comprimido e fechar a caixa sem limpar o interior.",
+        "correct": false,
+        "misconception": "soprar-sem-limpar",
+        "feedback": "Errado: soprar não recupera o papel e ainda deixa a sujeira solta da caixa entrar pelo corpo de borboleta.",
+        "contentRefs": [],
+        "sourceIds": []
+      },
+      {
+        "id": "opt.engine.air-filter-service.d",
+        "text": "Trocar a tampa da caixa e manter o elemento antigo até a próxima revisão.",
+        "correct": false,
+        "misconception": "trocar-tampa",
+        "feedback": "Errado: o problema é o elemento saturado; trocar só a tampa não restabelece a filtragem.",
+        "contentRefs": [],
+        "sourceIds": []
+      }
+    ],
+    "explanation": "O elemento do filtro de ar do Gol 1995 é 551 129 620 (alternativa SPA 129 620 C) e não deve ser lavado com solvente. O serviço inclui limpar a caixa, conferir anel e mangueiras e instalar o elemento novo.",
+    "sourceIds": [
+      "catalogo-pecas-gol-saveiro-2008",
+      "manual-reparacion-gol-g2",
+      "manual-proprietario-gol-1995"
+    ],
+    "status": "reviewed",
+    "confidence": "medium",
+    "tags": ["motor", "filtro-de-ar"]
+  },
+  {
+    "id": "item.engine.warmup-block-context",
+    "vehicleId": "gol-1995-cli-16",
+    "systemId": "engine",
+    "kind": "explain-choice",
+    "skillIds": ["skill.engine.structure-function"],
+    "difficulty": 1,
+    "prompt": "No AP-1600, qual componente reúne os cilindros, os mancais do virabrequim e as galerias de água e óleo?",
+    "options": [
+      {
+        "id": "opt.engine.warmup-block-context.a",
+        "text": "Cabeçote de alumínio com o comando",
+        "correct": false,
+        "misconception": "confundir-com-cabecote",
+        "feedback": "Errado: o cabeçote fica sobre o bloco e contém câmaras, válvulas e comando, não os cilindros.",
+        "contentRefs": [],
+        "sourceIds": []
+      },
+      {
+        "id": "opt.engine.warmup-block-context.b",
+        "text": "Cárter estampado de aço inferior",
+        "correct": false,
+        "misconception": "confundir-com-carter",
+        "feedback": "Errado: o cárter fecha a parte de baixo do bloco e armazena óleo, sem abrigar cilindros.",
+        "contentRefs": [],
+        "sourceIds": []
+      },
+      {
+        "id": "opt.engine.warmup-block-context.c",
+        "text": "Bloco do motor fundido em ferro cinza",
+        "correct": true,
+        "feedback": "Correto: o bloco é a estrutura fundida que abriga cilindros, mancais do virabrequim e galerias.",
+        "contentRefs": ["part.engine.block"],
+        "sourceIds": []
+      },
+      {
+        "id": "opt.engine.warmup-block-context.d",
+        "text": "Coletor de admissão em alumínio fundido",
+        "correct": false,
+        "misconception": "confundir-com-coletor",
+        "feedback": "Errado: o coletor de admissão distribui mistura para os cilindros e não contém os mancais.",
+        "contentRefs": [],
+        "sourceIds": []
+      }
+    ],
+    "explanation": "O bloco do motor AP-1600 é a estrutura de ferro fundido que reúne os cilindros, os mancais do virabrequim e as galerias de água e óleo. Cabeçote, cárter e coletores são montados nele.",
+    "sourceIds": ["manual-ap1800-vw-ford", "manual-reparacion-gol-g2"],
+    "status": "reviewed",
+    "confidence": "high",
+    "tags": ["aquecimento", "motor"]
+  }
+]

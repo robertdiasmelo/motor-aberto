@@ -26,6 +26,7 @@
     "model:switch": "bash tools/model-switch.sh",
     "model:status": "bash tools/model-switch.sh status",
     "content:lint": "tsx tools/content-lint/src/index.ts",
+    "learning:lint": "tsx tools/learning-lint/src/index.ts",
     "content:tree": "tsx tools/content-tree/src/index.ts",
     "content:coverage": "tsx tools/content-coverage/src/index.ts",
     "brand:preview": "python3 -m http.server 4174 --directory brand"

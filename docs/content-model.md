@@ -85,6 +85,17 @@ Base do [ADR 0004](adr/0004-progressive-detail-kits.md); todos os campos são op
 
 O lint valida IDs únicos, referências de fonte e a regra de fonte para `reviewed`.
 
+### Aprendizagem (habilidades e itens)
+
+O banco de aprendizagem fica em `content/vehicles/<vehicleId>/learning/` e é carregado em `bundle.learning` pelo `@motor-aberto/content` (o bundle web ainda não o importa — entra no Bloco 2):
+
+- `learning/skills.json`: habilidades com `id` (`skill.<sistema>.<competência>`), `systemId`, `title`, `description` e `prerequisiteIds` (sem ciclos).
+- `learning/items/<sistema>.json`: itens de aprendizagem com `id` (`item.<sistema>.<slug>`), `vehicleId`, `systemId`, `kind` (taxonomia do [plano de aprendizagem](plano-aprendizagem.md): `evidence-reading`, `next-test`, `hypothesis-match`, `cause-effect`, `order`, `measurement-spec`, `safety-trap`, `cross-system`, `visual-3d`, `procedure-decision`, `case-step`, `bench-safety`, `bench-fastener`, `bench-part`, `explain-choice`), `skillIds[]`, `difficulty` 1–5, `context?`, `prompt`, `evidence?[]` (`id`, `label`, `value`, `unit?`, `sourceIds[]`, `status`), `options[3–4]` (`id`, `text`, `correct`, `misconception?`, `feedback`, `contentRefs[]`, `sourceIds[]`), `explanation`, `sourceIds[]`, `status` (`draft`/`reviewed`/`verified`), `confidence` e `tags[]`.
+
+O lint de aprendizagem roda dentro de `pnpm content:lint` e também isolado em `pnpm learning:lint` (`tools/learning-lint`): IDs únicos, sistema/skills/fontes/`contentRefs` existentes, exatamente uma alternativa correta, 3–4 alternativas com textos normalizados únicos, distratores com `misconception` e `feedback`, alternativa correta sem `misconception`, razão de comprimento entre alternativas ≤ 1,25, enunciado sem vazar o texto normalizado da correta, proibição de pistas absolutas (“sempre”, “nunca”, “apenas”) e de “todas/nenhuma das acima”, explicação que não repete enunciado/correta, evidência `reviewed` com fonte e sem `to-confirm` em gabarito, `status` diferente de `draft`, itens de aquecimento (tag `aquecimento`) limitados a 20% do banco, pelo menos 3 operações diferentes por sistema com itens, alternativas corretas não sistematicamente mais longas e distribuição A–D equilibrada (todas as posições presentes, nenhuma acima de 50%).
+
+O piloto do Bloco 1 cobre **Motor e Arrefecimento**: 18 habilidades e 30 itens (15 por sistema, 11 operações, 2 de aquecimento). Tudo nasce `reviewed`; `verified` só entra com revisão humana/física, como no resto do conteúdo.
+
 ## Revisão
 
 ```text

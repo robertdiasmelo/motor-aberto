@@ -6,6 +6,7 @@ import type {
   Procedure,
   System,
 } from "@motor-aberto/schema";
+import { validateLearning } from "./learning.js";
 import type { VehicleBundle } from "./load.js";
 
 export type ValidationReport = {
@@ -452,6 +453,10 @@ export function validateBundle(bundle: VehicleBundle): ValidationReport {
     }
   }
 
+  const learningReport = validateLearning(bundle, bundle.learning);
+  errors.push(...learningReport.errors);
+  warnings.push(...learningReport.warnings);
+
   scanForPrivateKeys(bundle, "bundle", errors);
 
   return { errors, warnings };
@@ -466,6 +471,8 @@ export function summarize(bundle: VehicleBundle): {
   procedures: number;
   diagnostics: number;
   guidedSteps: number;
+  skills: number;
+  learningItems: number;
   drafts: number;
 } {
   const drafts =
@@ -483,6 +490,8 @@ export function summarize(bundle: VehicleBundle): {
     procedures: bundle.procedures.length,
     diagnostics: bundle.diagnostics.length,
     guidedSteps: bundle.guidedPath?.steps.length ?? 0,
+    skills: bundle.learning.skills.length,
+    learningItems: bundle.learning.items.length,
     drafts,
   };
 }

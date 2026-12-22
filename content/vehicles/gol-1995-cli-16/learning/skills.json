@@ -1,0 +1,132 @@
+[
+  {
+    "id": "skill.engine.structure-function",
+    "systemId": "engine",
+    "title": "Reconhecer a função das peças do motor",
+    "description": "Localizar bloco, cabeçote, cárter e componentes associados e explicar o papel de cada um no conjunto.",
+    "prerequisiteIds": []
+  },
+  {
+    "id": "skill.engine.valve-cover-torque",
+    "systemId": "engine",
+    "title": "Apertar a tampa de válvulas sem deformar",
+    "description": "Aplicar 10 Nm em cruz, em duas etapas, com junta seca e reconhecer o risco de referências maiores deformarem a tampa de alumínio.",
+    "prerequisiteIds": ["skill.engine.structure-function"]
+  },
+  {
+    "id": "skill.engine.head-bolts",
+    "systemId": "engine",
+    "title": "Instalar parafusos do cabeçote em etapas",
+    "description": "Usar parafusos novos e a sequência 40 Nm, 60 Nm e 180 graus em três etapas, seguindo a ordem do manual.",
+    "prerequisiteIds": ["skill.engine.structure-function"]
+  },
+  {
+    "id": "skill.engine.cylinder-head-fit",
+    "systemId": "engine",
+    "title": "Avaliar altura e empenamento do cabeçote",
+    "description": "Comparar medidas do cabeçote com os limites de 132,6 mm de altura mínima e 0,10 mm de empenamento máximo.",
+    "prerequisiteIds": ["skill.engine.structure-function"]
+  },
+  {
+    "id": "skill.engine.timing-belt",
+    "systemId": "engine",
+    "title": "Trocar e conferir a correia dentada",
+    "description": "Alinhar marcas OT, comando e rotor, respeitar o tensor de 45 Nm, dar dois giros manuais e evitar giro sem correia.",
+    "prerequisiteIds": ["skill.engine.structure-function"]
+  },
+  {
+    "id": "skill.engine.compression",
+    "systemId": "engine",
+    "title": "Interpretar teste de compressão",
+    "description": "Ler os quatro cilindros contra 9–12 bar em motor novo, mínimo 7,5 bar e diferença máxima de 3 bar entre cilindros.",
+    "prerequisiteIds": ["skill.engine.structure-function"]
+  },
+  {
+    "id": "skill.engine.oil-pressure",
+    "systemId": "engine",
+    "title": "Avaliar pressão e luz de óleo",
+    "description": "Medir pressão antes de condenar bomba ou sensor, usando a referência mínima de 2,0 bar a 2000 rpm e 80 °C.",
+    "prerequisiteIds": ["skill.engine.structure-function"]
+  },
+  {
+    "id": "skill.engine.oil-leak-location",
+    "systemId": "engine",
+    "title": "Localizar a origem do vazamento de óleo",
+    "description": "Distinguir vazamentos da tampa, do cárter, do bujão, do filtro/suporte e dos retentores antes de trocar peças.",
+    "prerequisiteIds": ["skill.engine.structure-function"]
+  },
+  {
+    "id": "skill.engine.crankcase-sealing",
+    "systemId": "engine",
+    "title": "Vedar e apertar cárter e bujão",
+    "description": "Instalar junta seca do cárter a 20 Nm em cruz e duas etapas e o bujão a 30 Nm com anel novo.",
+    "prerequisiteIds": ["skill.engine.structure-function"]
+  },
+  {
+    "id": "skill.engine.oil-service",
+    "systemId": "engine",
+    "title": "Trocar óleo e filtro na especificação",
+    "description": "Usar 3,5 L com filtro, óleo 15W-40 ou 20W-50 API SL ou superior, filtro novo e anel novo no bujão.",
+    "prerequisiteIds": ["skill.engine.crankcase-sealing"]
+  },
+  {
+    "id": "skill.engine.air-intake-service",
+    "systemId": "engine",
+    "title": "Trocar o filtro de ar e conferir vedação",
+    "description": "Limpar a caixa, preservar as vedações e substituir o elemento de papel saturado sem lavar com solvente.",
+    "prerequisiteIds": ["skill.engine.structure-function"]
+  },
+  {
+    "id": "skill.cooling.mixture",
+    "systemId": "cooling",
+    "title": "Preparar a mistura de arrefecimento",
+    "description": "Usar 40% aditivo VW N-052.774-A060 ou equivalente G11 e 60% água, reconhecendo o risco da água pura.",
+    "prerequisiteIds": []
+  },
+  {
+    "id": "skill.cooling.thermostat",
+    "systemId": "cooling",
+    "title": "Entender a abertura do termostato",
+    "description": "Relacionar a abertura em 85–89 °C e a abertura total em 99–105 °C ao controle de temperatura e ao fluxo pelo radiador.",
+    "prerequisiteIds": ["skill.cooling.mixture"]
+  },
+  {
+    "id": "skill.cooling.pressure-safety",
+    "systemId": "cooling",
+    "title": "Respeitar a pressão e a segurança térmica",
+    "description": "Esperar o motor esfriar antes de abrir o sistema pressurizado e cuidar da hélice que pode acionar sozinha.",
+    "prerequisiteIds": []
+  },
+  {
+    "id": "skill.cooling.water-pump",
+    "systemId": "cooling",
+    "title": "Conferir bomba d'água e acionamento",
+    "description": "Lembrar que a bomba é acionada pela correia de acessórios Poly-V e instalar a bomba com 20 Nm, junta seca e aperto cruzado.",
+    "prerequisiteIds": ["skill.cooling.mixture"]
+  },
+  {
+    "id": "skill.cooling.fan-circuit",
+    "systemId": "cooling",
+    "title": "Testar eletroventilador e comando térmico",
+    "description": "Verificar fusível, chicote, motor, interruptor térmico e resistência na ordem indicada, testando o motor com 12 V e polaridade correta.",
+    "prerequisiteIds": ["skill.cooling.pressure-safety"]
+  },
+  {
+    "id": "skill.cooling.overheat",
+    "systemId": "cooling",
+    "title": "Diagnosticar superaquecimento por etapas",
+    "description": "Começar por nível e mistura, vazamentos e ventoinha antes de desmontar o motor ou trocar peças caras.",
+    "prerequisiteIds": [
+      "skill.cooling.mixture",
+      "skill.cooling.thermostat",
+      "skill.cooling.pressure-safety"
+    ]
+  },
+  {
+    "id": "skill.cooling.coolant-loss",
+    "systemId": "cooling",
+    "title": "Investigar perda de líquido e bolhas",
+    "description": "Distinguir vazamento externo de passagem de compressão para o circuito usando bolhas contínuas e óleo emulsificado como pistas.",
+    "prerequisiteIds": ["skill.cooling.overheat"]
+  }
+]

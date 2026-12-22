@@ -68,7 +68,8 @@ Requisitos: Node 22+ e pnpm 11+.
 corepack enable
 pnpm install
 
-pnpm content:lint    # valida o conteúdo
+pnpm content:lint    # valida o conteúdo (inclui banco de aprendizagem)
+pnpm learning:lint   # valida habilidades e itens de aprendizagem (anti-vazamento/plausibilidade)
 pnpm content:tree    # imprime a árvore do motor
 pnpm content:coverage        # valida inventário de cobertura e imprime o resumo
 pnpm content:coverage --write # regenera os relatórios de cobertura e o plano
@@ -116,11 +117,14 @@ motor-aberto/
 │        ├─ systems/<sistema>.json  # 17 sistemas (motor, elétrica, iluminação, cabine, etc.)
 │        ├─ parts/<sistema>.json    # 174 peças com ilustração, texto amigável, fontes e OEMs
 │        ├─ procedures/<sistema>.json # 59 procedimentos revisados contra manuais
+│        ├─ learning/skills.json      # 18 habilidades de Motor e Arrefecimento (Bloco 1)
+│        ├─ learning/items/*.json     # 30 itens curados de aprendizagem (Bloco 1)
 │        └─ guided-path.json         # trilha guiada do zero (10 etapas)
 ├─ packages/schema/                  # contratos Zod
 ├─ packages/content/                 # loader + validador
 ├─ e2e/                              # Playwright (fluxos, axe, PWA, resiliência, onboarding)
 ├─ tools/content-lint/               # CLI de validação
+├─ tools/learning-lint/              # CLI de validação do banco de aprendizagem
 ├─ tools/content-tree/               # CLI de visualização da árvore
 ├─ tools/content-coverage/            # relatório reproduzível de cobertura + snapshot do catálogo G2 + inventário de lacunas
 ├─ tools/check-budgets.ts            # gate de artefatos e tamanhos do build

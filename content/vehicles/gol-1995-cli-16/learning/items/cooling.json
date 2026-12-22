@@ -1,0 +1,918 @@
+[
+  {
+    "id": "item.cooling.mix-ratio",
+    "vehicleId": "gol-1995-cli-16",
+    "systemId": "cooling",
+    "kind": "measurement-spec",
+    "skillIds": ["skill.cooling.mixture"],
+    "difficulty": 1,
+    "context": "O reservatório de expansão está abaixo do mínimo e você vai completar o sistema com o motor frio.",
+    "prompt": "Ao preparar o líquido para completar o sistema de arrefecimento do Gol 1995, qual proporção atende à referência?",
+    "options": [
+      {
+        "id": "opt.cooling.mix-ratio.a",
+        "text": "40% aditivo VW N-052.774-A060 (G11) + 60% água.",
+        "correct": true,
+        "feedback": "Correto: 40% de aditivo VW N-052.774-A060 ou equivalente G11 com 60% de água.",
+        "contentRefs": [
+          "part.cooling.radiator",
+          "part.cooling.coolant-reservoir",
+          "fluid.cooling.coolant",
+          "proc.cooling.coolant-check",
+          "proc.cooling.coolant-flush"
+        ],
+        "sourceIds": []
+      },
+      {
+        "id": "opt.cooling.mix-ratio.b",
+        "text": "60% aditivo VW N-052.774-A060 (G11) + 40% água.",
+        "correct": false,
+        "misconception": "proporcao-invertida",
+        "feedback": "Errado: a proporção está invertida; o manual pede 40% de aditivo VW/G11 e 60% de água.",
+        "contentRefs": [],
+        "sourceIds": []
+      },
+      {
+        "id": "opt.cooling.mix-ratio.c",
+        "text": "50% aditivo comum de radiador + 50% água filtrada.",
+        "correct": false,
+        "misconception": "aditivo-comum",
+        "feedback": "Errado: a referência é aditivo VW N-052.774-A060 ou G11, e não um aditivo comum de mercado.",
+        "contentRefs": [],
+        "sourceIds": []
+      },
+      {
+        "id": "opt.cooling.mix-ratio.d",
+        "text": "100% aditivo concentrado VW N-052.774-A060 sem água.",
+        "correct": false,
+        "misconception": "concentrado-sem-agua",
+        "feedback": "Errado: o aditivo deve ser diluído com água na proporção prevista, não usado concentrado.",
+        "contentRefs": [],
+        "sourceIds": []
+      }
+    ],
+    "explanation": "A mistura de referência do AP-1600 é 40% aditivo VW N-052.774-A060 (ou equivalente G11) com 60% água. Usar água pura ou aditivo comum muda o ponto de ebulição e a proteção contra corrosão.",
+    "sourceIds": [
+      "manual-ap1800-vw-ford",
+      "manual-reparacion-gol-g2",
+      "manual-haynes-golf-jetta-mk2"
+    ],
+    "status": "reviewed",
+    "confidence": "high",
+    "tags": ["arrefecimento", "mistura"]
+  },
+  {
+    "id": "item.cooling.water-pure-risk",
+    "vehicleId": "gol-1995-cli-16",
+    "systemId": "cooling",
+    "kind": "cause-effect",
+    "skillIds": ["skill.cooling.mixture"],
+    "difficulty": 2,
+    "context": "Para economizar, o proprietário completa o reservatório apenas com água pura em vez da mistura recomendada.",
+    "prompt": "Qual consequência técnica é esperada desse hábito?",
+    "options": [
+      {
+        "id": "opt.cooling.water-pure-risk.a",
+        "text": "O motor trabalha mais frio e o termostato passa a abrir antes do normal.",
+        "correct": false,
+        "misconception": "motor-frio",
+        "feedback": "Errado: água pura não deixa o motor mais frio; ela ferve mais cedo e reduz a proteção anticorrosiva.",
+        "contentRefs": [],
+        "sourceIds": []
+      },
+      {
+        "id": "opt.cooling.water-pure-risk.b",
+        "text": "O líquido ferve antes e o circuito fica mais sujeito à corrosão interna.",
+        "correct": true,
+        "feedback": "Correto: sem a mistura 40/60, o ponto de ebulição cai e as paredes internas sofrem corrosão.",
+        "contentRefs": [
+          "part.cooling.radiator",
+          "part.cooling.coolant-reservoir",
+          "part.cooling.thermostat",
+          "proc.cooling.coolant-check"
+        ],
+        "sourceIds": []
+      },
+      {
+        "id": "opt.cooling.water-pure-risk.c",
+        "text": "A pressão do sistema cai e a tampa passa a abrir na válvula de vácuo.",
+        "correct": false,
+        "misconception": "pressao-vacuo",
+        "feedback": "Errado: a água pura não cria válvula de vácuo; o problema é ebulição mais cedo e corrosão.",
+        "contentRefs": [],
+        "sourceIds": []
+      },
+      {
+        "id": "opt.cooling.water-pure-risk.d",
+        "text": "O aditivo evapora e forma uma película de óleo nas mangueiras.",
+        "correct": false,
+        "misconception": "oleo-mangueiras",
+        "feedback": "Errado: não há formação de óleo; sem aditivo a água aumenta corrosão e depósitos minerais.",
+        "contentRefs": [],
+        "sourceIds": []
+      }
+    ],
+    "explanation": "Completar apenas com água pura reduz o ponto de ebulição e retira a proteção anticorrosiva do aditivo. A mistura 40/60 com aditivo VW ou G11 é o que mantém o intervalo de operação e a vida do circuito.",
+    "sourceIds": ["manual-ap1800-vw-ford", "manual-reparacion-gol-g2"],
+    "status": "reviewed",
+    "confidence": "medium",
+    "tags": ["arrefecimento", "mistura"]
+  },
+  {
+    "id": "item.cooling.thermostat-stuck-closed",
+    "vehicleId": "gol-1995-cli-16",
+    "systemId": "cooling",
+    "kind": "cause-effect",
+    "skillIds": ["skill.cooling.thermostat"],
+    "difficulty": 3,
+    "context": "Em uma viagem, o termostato do AP-1600 travou na posição fechada.",
+    "prompt": "Qual conjunto de sinais é compatível com esse defeito?",
+    "options": [
+      {
+        "id": "opt.cooling.thermostat-stuck-closed.a",
+        "text": "Motor demora a aquecer e a mangueira superior esquenta junto com o bloco do motor.",
+        "correct": false,
+        "misconception": "travado-aberto",
+        "feedback": "Errado: esse é o comportamento de um termostato travado aberto, que deixa circular água fria cedo demais.",
+        "contentRefs": [],
+        "sourceIds": []
+      },
+      {
+        "id": "opt.cooling.thermostat-stuck-closed.b",
+        "text": "Marcha lenta alta e consumo elevado por falha de leitura de oxigênio.",
+        "correct": false,
+        "misconception": "confundir-injecao",
+        "feedback": "Errado: são sintomas ligados à injeção e à sonda lambda, não ao bloqueio do fluxo do radiador.",
+        "contentRefs": [],
+        "sourceIds": []
+      },
+      {
+        "id": "opt.cooling.thermostat-stuck-closed.c",
+        "text": "Superaquecimento com mangueira superior fria e radiador frio antes da abertura.",
+        "correct": true,
+        "feedback": "Correto: fechado, o termostato bloqueia a passagem ao radiador, que fica frio enquanto o bloco aquece.",
+        "contentRefs": [
+          "part.cooling.thermostat",
+          "diag.cooling.overheat",
+          "proc.cooling.thermostat-replace"
+        ],
+        "sourceIds": []
+      },
+      {
+        "id": "opt.cooling.thermostat-stuck-closed.d",
+        "text": "Luz de carga acesa e bateria descarregada por falha do alternador do veículo.",
+        "correct": false,
+        "misconception": "confundir-eletrica",
+        "feedback": "Errado: isso aponta para o sistema de carga elétrica, sem relação com o termostato fechado.",
+        "contentRefs": [],
+        "sourceIds": []
+      }
+    ],
+    "explanation": "Com o termostato travado fechado, o líquido não passa pelo radiador enquanto o motor aquece. O bloco esquenta rápido, o radiador e a mangueira superior permanecem frios e o motor caminha para superaquecimento.",
+    "sourceIds": [
+      "manual-ap1800-vw-ford",
+      "manual-reparacion-gol-g2",
+      "manual-haynes-golf-jetta-mk2"
+    ],
+    "status": "reviewed",
+    "confidence": "medium",
+    "tags": ["arrefecimento", "termostato"]
+  },
+  {
+    "id": "item.cooling.thermostat-opening-range",
+    "vehicleId": "gol-1995-cli-16",
+    "systemId": "cooling",
+    "kind": "evidence-reading",
+    "skillIds": ["skill.cooling.thermostat"],
+    "difficulty": 3,
+    "context": "Enquanto o motor aquece em marcha lenta, um termômetro acompanha a temperatura do líquido e observa o fluxo pela mangueira superior.",
+    "prompt": "Em um teste de aquecimento do AP-1600 a gasolina, a passagem começa a abrir aos 88 °C e fica plenamente aberta aos 102 °C. Qual leitura é compatível com a referência do manual?",
+    "evidence": [
+      {
+        "id": "ev.cooling.thermostat.start",
+        "label": "Início de abertura observado",
+        "value": "88",
+        "unit": "°C",
+        "sourceIds": ["manual-ap1800-vw-ford"],
+        "status": "reviewed"
+      },
+      {
+        "id": "ev.cooling.thermostat.full",
+        "label": "Abertura total observada",
+        "value": "102",
+        "unit": "°C",
+        "sourceIds": ["manual-ap1800-vw-ford"],
+        "status": "reviewed"
+      }
+    ],
+    "options": [
+      {
+        "id": "opt.cooling.thermostat-opening-range.a",
+        "text": "Está fora da faixa: o início deveria ocorrer entre 70–75 °C e a abertura total em 85–90 °C.",
+        "correct": false,
+        "misconception": "faixa-baixa",
+        "feedback": "Errado: esses valores são baixos demais; o manual indica início em 85–89 °C e abertura total em 99–105 °C.",
+        "contentRefs": [],
+        "sourceIds": []
+      },
+      {
+        "id": "opt.cooling.thermostat-opening-range.b",
+        "text": "Está fora da faixa: o início deveria ocorrer acima de 105 °C e a abertura total em 110 °C.",
+        "correct": false,
+        "misconception": "faixa-alta",
+        "feedback": "Errado: a faixa é mais baixa; 88 °C e 102 °C estão dentro das referências de início e abertura total.",
+        "contentRefs": [],
+        "sourceIds": []
+      },
+      {
+        "id": "opt.cooling.thermostat-opening-range.c",
+        "text": "O início está compatível; a abertura total deveria ocorrer entre 90–95 °C.",
+        "correct": false,
+        "misconception": "total-90-95",
+        "feedback": "Errado: 90–95 °C é uma referência de acionamento elétrico de outra versão; a abertura total é 99–105 °C.",
+        "contentRefs": [],
+        "sourceIds": []
+      },
+      {
+        "id": "opt.cooling.thermostat-opening-range.d",
+        "text": "Está compatível: abertura inicia em 85–89 °C e fica total entre 99–105 °C.",
+        "correct": true,
+        "feedback": "Correto: 88 °C está na faixa de início e 102 °C na faixa de abertura total previstas pelo manual.",
+        "contentRefs": ["part.cooling.thermostat", "diag.cooling.overheat"],
+        "sourceIds": []
+      }
+    ],
+    "explanation": "Na referência a gasolina do manual AP, o termostato começa a abrir em 85–89 °C e fica totalmente aberto em 99–105 °C. Os valores observados, 88 °C e 102 °C, caem dentro dessas faixas.",
+    "sourceIds": ["manual-ap1800-vw-ford"],
+    "status": "reviewed",
+    "confidence": "medium",
+    "tags": ["arrefecimento", "termostato", "medicao"]
+  },
+  {
+    "id": "item.cooling.open-hot-cap",
+    "vehicleId": "gol-1995-cli-16",
+    "systemId": "cooling",
+    "kind": "safety-trap",
+    "skillIds": ["skill.cooling.pressure-safety"],
+    "difficulty": 2,
+    "context": "O ponteiro de temperatura sobe para a faixa vermelha e o motor superaquece. Um ocupante tenta abrir a tampa do reservatório na hora para olhar o nível.",
+    "prompt": "Qual conduta evita queimaduras graves?",
+    "options": [
+      {
+        "id": "opt.cooling.open-hot-cap.a",
+        "text": "Desligar o motor, aguardar esfriar por completo e só então abrir a tampa.",
+        "correct": true,
+        "feedback": "Correto: o sistema quente está pressurizado; abrir só depois de esfriar evita a ejeção de vapor e líquido.",
+        "contentRefs": [
+          "part.cooling.radiator-cap",
+          "part.cooling.coolant-reservoir",
+          "proc.cooling.coolant-check",
+          "proc.cooling.coolant-flush",
+          "diag.cooling.overheat"
+        ],
+        "sourceIds": []
+      },
+      {
+        "id": "opt.cooling.open-hot-cap.b",
+        "text": "Abrir a tampa devagar com um pano grosso protegendo a mão e o rosto do vapor.",
+        "correct": false,
+        "misconception": "pano-protege",
+        "feedback": "Errado: o pano não contém a nuvem de vapor pressurizado nem o jato de líquido quente.",
+        "contentRefs": [],
+        "sourceIds": []
+      },
+      {
+        "id": "opt.cooling.open-hot-cap.c",
+        "text": "Abrir com o motor em marcha lenta e completar água fria aos poucos.",
+        "correct": false,
+        "misconception": "abrir-em-marcha-lenta",
+        "feedback": "Errado: abrir com o motor quente e ligado mantém a pressão e provoca choque térmico e queimaduras.",
+        "contentRefs": [],
+        "sourceIds": []
+      },
+      {
+        "id": "opt.cooling.open-hot-cap.d",
+        "text": "Soltar a mangueira inferior com o sistema ainda quente e pressurizado.",
+        "correct": false,
+        "misconception": "soltar-mangueira",
+        "feedback": "Errado: soltar a mangueira quente libera o líquido pressurizado de uma vez e agrava o risco de queimadura.",
+        "contentRefs": [],
+        "sourceIds": []
+      }
+    ],
+    "explanation": "O sistema de arrefecimento quente está pressurizado. O único procedimento seguro é desligar o motor, esperar esfriar completamente e só então abrir a tampa; panos ou abertura parcial não protegem contra o vapor.",
+    "sourceIds": [
+      "manual-ap1800-vw-ford",
+      "manual-reparacion-gol-g2",
+      "manual-haynes-golf-jetta-mk2"
+    ],
+    "status": "reviewed",
+    "confidence": "high",
+    "tags": ["arrefecimento", "seguranca"]
+  },
+  {
+    "id": "item.cooling.overheat-first-steps",
+    "vehicleId": "gol-1995-cli-16",
+    "systemId": "cooling",
+    "kind": "order",
+    "skillIds": ["skill.cooling.overheat"],
+    "difficulty": 2,
+    "context": "Você começa o diagnóstico de superaquecimento com o carro na oficina e ferramentas básicas disponíveis.",
+    "prompt": "Um Gol 1995 com AP-1600 superaquece no trânsito urbano. Qual ordem de verificação inicial é mais segura e barata?",
+    "options": [
+      {
+        "id": "opt.cooling.overheat-first-steps.a",
+        "text": "Desmontar o cabeçote para medir a junta antes de conferir nível e ventoinha.",
+        "correct": false,
+        "misconception": "desmontar-primeiro",
+        "feedback": "Errado: desmontar cabeçote é caro e invasivo; o diagnóstico começa por nível, mistura, vazamentos e ventoinha.",
+        "contentRefs": [],
+        "sourceIds": []
+      },
+      {
+        "id": "opt.cooling.overheat-first-steps.b",
+        "text": "Conferir nível e mistura a frio, vazamentos, termostato, ventoinha e bomba.",
+        "correct": true,
+        "feedback": "Correto: segue do mais simples e seguro ao mais complexo, cobrindo nível, mistura, vazamentos, termostato, ventoinha e bomba.",
+        "contentRefs": [
+          "diag.cooling.overheat",
+          "part.cooling.thermostat",
+          "part.cooling.radiator",
+          "part.cooling.radiator-fan",
+          "part.engine.water-pump",
+          "proc.cooling.coolant-check"
+        ],
+        "sourceIds": []
+      },
+      {
+        "id": "opt.cooling.overheat-first-steps.c",
+        "text": "Trocar bomba d'água e radiador logo, pois são as peças mais caras.",
+        "correct": false,
+        "misconception": "trocar-pecas",
+        "feedback": "Errado: trocar peças caras sem verificar o básico leva a gasto desnecessário e pode manter a causa.",
+        "contentRefs": [],
+        "sourceIds": []
+      },
+      {
+        "id": "opt.cooling.overheat-first-steps.d",
+        "text": "Abrir o sistema ainda quente e testar a circulação sem conferir vazamentos.",
+        "correct": false,
+        "misconception": "abrir-quente",
+        "feedback": "Errado: abrir quente é perigoso e testar circulação sem checar vazamentos não identifica a causa.",
+        "contentRefs": [],
+        "sourceIds": []
+      }
+    ],
+    "explanation": "O diagnóstico de superaquecimento começa pelo mais simples e seguro: nível e mistura com motor frio, vazamentos, vazão/termostato, acionamento do eletroventilador e bomba d'água. Desmontar cabeçote ou trocar peças caras fica para depois das evidências.",
+    "sourceIds": [
+      "manual-ap1800-vw-ford",
+      "manual-reparacion-gol-g2",
+      "manual-haynes-golf-jetta-mk2"
+    ],
+    "status": "reviewed",
+    "confidence": "medium",
+    "tags": ["arrefecimento", "diagnostico"]
+  },
+  {
+    "id": "item.cooling.fan-hot-hands",
+    "vehicleId": "gol-1995-cli-16",
+    "systemId": "cooling",
+    "kind": "safety-trap",
+    "skillIds": ["skill.cooling.pressure-safety", "skill.cooling.fan-circuit"],
+    "difficulty": 2,
+    "context": "O motor está quente na oficina e o eletroventilador pode acionar sozinho pelo comando térmico.",
+    "prompt": "Qual cuidado é necessário antes de inspecionar a hélice e o conector?",
+    "options": [
+      {
+        "id": "opt.cooling.fan-hot-hands.a",
+        "text": "Segurar a hélice com a mão e acelerar o motor para ouvir o rolamento.",
+        "correct": false,
+        "misconception": "mao-na-helice",
+        "feedback": "Errado: o eletroventilador pode acionar sozinho e ferir a mão; não segure a hélice com o circuito energizado.",
+        "contentRefs": [],
+        "sourceIds": []
+      },
+      {
+        "id": "opt.cooling.fan-hot-hands.b",
+        "text": "Desconectar o interruptor térmico com o sistema ainda quente e pressurizado.",
+        "correct": false,
+        "misconception": "desconectar-quente",
+        "feedback": "Errado: o sistema quente está pressurizado e o conector do interruptor fica em contato com a rosca do circuito.",
+        "contentRefs": [],
+        "sourceIds": []
+      },
+      {
+        "id": "opt.cooling.fan-hot-hands.c",
+        "text": "Desligar o motor, afastar mãos e ferramentas da hélice e testar com segurança.",
+        "correct": true,
+        "feedback": "Correto: desligar o motor e manter mãos e ferramentas afastadas evita o arranque súbito do eletroventilador.",
+        "contentRefs": [
+          "part.cooling.radiator-fan",
+          "part.cooling.fan-switch",
+          "proc.cooling.fan-temp-test",
+          "diag.cooling.fan-fault"
+        ],
+        "sourceIds": []
+      },
+      {
+        "id": "opt.cooling.fan-hot-hands.d",
+        "text": "Fazer uma ponte improvisada nos terminais com o motor ligado e a hélice livre.",
+        "correct": false,
+        "misconception": "ponte-improvisada",
+        "feedback": "Errado: ponte improvisada com o motor quente cria risco de curto, faísca e acionamento imprevisto da hélice.",
+        "contentRefs": [],
+        "sourceIds": []
+      }
+    ],
+    "explanation": "O eletroventilador pode acionar sozinho quando o motor está quente, mesmo desligado. Desligue o motor e mantenha mãos, roupas e ferramentas longe da hélice antes de inspecionar ou testar o conector e o motor.",
+    "sourceIds": [
+      "manual-reparacion-gol-g2",
+      "catalogo-pecas-gol-saveiro-2008",
+      "ficha-hpdopassat-ap600"
+    ],
+    "status": "reviewed",
+    "confidence": "medium",
+    "tags": ["arrefecimento", "ventoinha", "seguranca"]
+  },
+  {
+    "id": "item.cooling.fan-circuit-order",
+    "vehicleId": "gol-1995-cli-16",
+    "systemId": "cooling",
+    "kind": "order",
+    "skillIds": ["skill.cooling.fan-circuit"],
+    "difficulty": 2,
+    "context": "O eletroventilador do Gol 1995 não liga mesmo com o motor aquecendo além do normal.",
+    "prompt": "Qual sequência de verificação segue o diagnóstico de referência?",
+    "options": [
+      {
+        "id": "opt.cooling.fan-circuit-order.a",
+        "text": "Interruptor térmico, chicote, motor da ventoinha e fusível, nessa ordem.",
+        "correct": false,
+        "misconception": "comecar-pelo-interruptor",
+        "feedback": "Errado: o diagnóstico começa por alimentação e proteção (fusível/relé/chicote) antes de interruptor e motor.",
+        "contentRefs": [],
+        "sourceIds": []
+      },
+      {
+        "id": "opt.cooling.fan-circuit-order.b",
+        "text": "Motor da ventoinha, fusível, interruptor térmico e resistência, nessa ordem.",
+        "correct": false,
+        "misconception": "comecar-pelo-motor",
+        "feedback": "Errado: testar o motor antes de conferir fusível e chicote pode condenar uma peça boa sem alimentação.",
+        "contentRefs": [],
+        "sourceIds": []
+      },
+      {
+        "id": "opt.cooling.fan-circuit-order.c",
+        "text": "Resistência, interruptor térmico, fusível e motor da ventoinha, nessa ordem.",
+        "correct": false,
+        "misconception": "comecar-resistencia",
+        "feedback": "Errado: a resistência pode nem existir na unidade; começar por ela pula a verificação básica de alimentação.",
+        "contentRefs": [],
+        "sourceIds": []
+      },
+      {
+        "id": "opt.cooling.fan-circuit-order.d",
+        "text": "Fusível e chicote, motor da ventoinha, interruptor térmico e resistência.",
+        "correct": true,
+        "feedback": "Correto: primeiro proteção e alimentação, depois motor, interruptor térmico e resistência se o circuito tiver.",
+        "contentRefs": [
+          "part.cooling.radiator-fan",
+          "part.cooling.fan-switch",
+          "kit.cooling.fan.resistor-connector",
+          "diag.cooling.fan-fault",
+          "proc.cooling.fan-temp-test"
+        ],
+        "sourceIds": []
+      }
+    ],
+    "explanation": "O diagnóstico da ventoinha separa primeiro alimentação e proteção (fusível, relé e chicote), depois o motor, o interruptor térmico e, se existir, a resistência do eletroventilador. Essa ordem evita trocar peça boa sem energia.",
+    "sourceIds": [
+      "manual-reparacion-gol-g2",
+      "catalogo-pecas-gol-saveiro-2008",
+      "ficha-hpdopassat-ap600"
+    ],
+    "status": "reviewed",
+    "confidence": "medium",
+    "tags": ["arrefecimento", "ventoinha", "diagnostico"]
+  },
+  {
+    "id": "item.cooling.fan-motor-test",
+    "vehicleId": "gol-1995-cli-16",
+    "systemId": "cooling",
+    "kind": "procedure-decision",
+    "skillIds": ["skill.cooling.fan-circuit"],
+    "difficulty": 2,
+    "context": "Com o motor desligado, você vai testar o motor do eletroventilador e o conector.",
+    "prompt": "Qual procedimento de teste é adequado?",
+    "options": [
+      {
+        "id": "opt.cooling.fan-motor-test.a",
+        "text": "Girar a hélice para checar travamento e testar 12 V no conector com polaridade.",
+        "correct": true,
+        "feedback": "Correto: com o motor desligado, gire a hélice para sentir folga ou travamento e teste o motor com 12 V respeitando a polaridade.",
+        "contentRefs": [
+          "part.cooling.radiator-fan",
+          "proc.cooling.fan-temp-test",
+          "diag.cooling.fan-fault"
+        ],
+        "sourceIds": []
+      },
+      {
+        "id": "opt.cooling.fan-motor-test.b",
+        "text": "Ligar fios direto na bateria sem observar a polaridade e prender a hélice com a mão.",
+        "correct": false,
+        "misconception": "polaridade-e-helice",
+        "feedback": "Errado: polaridade invertida e hélice presa podem danificar o motor ou causar acidente; o teste deve ser controlado.",
+        "contentRefs": [],
+        "sourceIds": []
+      },
+      {
+        "id": "opt.cooling.fan-motor-test.c",
+        "text": "Medir somente o fusível e concluir que o motor elétrico está em bom estado.",
+        "correct": false,
+        "misconception": "so-fusivel",
+        "feedback": "Errado: fusível íntegro não prova que o motor gira; é preciso testar o motor e conferir o chicote.",
+        "contentRefs": [],
+        "sourceIds": []
+      },
+      {
+        "id": "opt.cooling.fan-motor-test.d",
+        "text": "Trocar o interruptor térmico antes de testar a alimentação no conector.",
+        "correct": false,
+        "misconception": "trocar-interruptor",
+        "feedback": "Errado: trocar o interruptor sem testar alimentação e motor pode não resolver e ainda cria custo desnecessário.",
+        "contentRefs": [],
+        "sourceIds": []
+      }
+    ],
+    "explanation": "Com o motor desligado, gire a hélice para verificar travamento ou folga e teste o motor com 12 V no conector respeitando a polaridade. Esse teste separa falha do motor de falha de fusível, chicote ou interruptor.",
+    "sourceIds": [
+      "manual-reparacion-gol-g2",
+      "catalogo-pecas-gol-saveiro-2008",
+      "ficha-hpdopassat-ap600"
+    ],
+    "status": "reviewed",
+    "confidence": "medium",
+    "tags": ["arrefecimento", "ventoinha"]
+  },
+  {
+    "id": "item.cooling.water-pump-drive",
+    "vehicleId": "gol-1995-cli-16",
+    "systemId": "cooling",
+    "kind": "cross-system",
+    "skillIds": ["skill.cooling.water-pump"],
+    "difficulty": 3,
+    "context": "Você está revisando o sistema de arrefecimento de um Gol 1995 com AP-1600 que apresenta temperatura alta.",
+    "prompt": "Ao investigar superaquecimento no AP-1600, qual relação entre bomba d'água e correias precisa ser lembrada?",
+    "options": [
+      {
+        "id": "opt.cooling.water-pump-drive.a",
+        "text": "A bomba d'água é acionada pela correia dentada, junto com o comando de válvulas.",
+        "correct": false,
+        "misconception": "correia-dentada",
+        "feedback": "Errado: a correia dentada sincroniza virabrequim e comando; a bomba usa a correia de acessórios.",
+        "contentRefs": [],
+        "sourceIds": []
+      },
+      {
+        "id": "opt.cooling.water-pump-drive.b",
+        "text": "A bomba d'água é acionada pela correia de acessórios Poly-V, não pela dentada.",
+        "correct": true,
+        "feedback": "Correto: no AP-1600 a bomba é tocada pela correia de acessórios Poly-V, junto com o alternador.",
+        "contentRefs": [
+          "part.engine.water-pump",
+          "part.engine.timing-belt",
+          "diag.cooling.overheat"
+        ],
+        "sourceIds": []
+      },
+      {
+        "id": "opt.cooling.water-pump-drive.c",
+        "text": "A bomba d'água é acionada por engrenagens internas, sem correia externa.",
+        "correct": false,
+        "misconception": "engrenagem-interna",
+        "feedback": "Errado: a bomba tem polia externa movida pela correia de acessórios, não por engrenagem interna.",
+        "contentRefs": [],
+        "sourceIds": []
+      },
+      {
+        "id": "opt.cooling.water-pump-drive.d",
+        "text": "A bomba d'água é acionada pela correia do alternador de forma separada do motor.",
+        "correct": false,
+        "misconception": "correia-alternador",
+        "feedback": "Errado: a mesma correia de acessórios Poly-V aciona alternador e bomba; não é um circuito independente.",
+        "contentRefs": [],
+        "sourceIds": []
+      }
+    ],
+    "explanation": "No AP-1600 a bomba d'água é acionada pela correia de acessórios Poly-V, e não pela correia dentada. Ao investigar superaquecimento, conferir essa correia e sua tensão é parte do diagnóstico.",
+    "sourceIds": [
+      "contitech-manual-correias-2015",
+      "manual-reparacion-gol-g2",
+      "manual-haynes-golf-jetta-mk2"
+    ],
+    "status": "reviewed",
+    "confidence": "high",
+    "tags": ["arrefecimento", "bomba-dagua", "motor"]
+  },
+  {
+    "id": "item.cooling.water-pump-torque-joint",
+    "vehicleId": "gol-1995-cli-16",
+    "systemId": "cooling",
+    "kind": "procedure-decision",
+    "skillIds": ["skill.cooling.water-pump"],
+    "difficulty": 2,
+    "context": "Você vai reinstalar uma bomba d'água nova no bloco do AP-1600.",
+    "prompt": "Na troca da bomba d'água do AP-1600, qual conjunto de fixação e vedação está correto?",
+    "options": [
+      {
+        "id": "opt.cooling.water-pump-torque-joint.a",
+        "text": "Parafusos a 45 Nm com adesivo de silicone para reforçar a vedação nas bordas.",
+        "correct": false,
+        "misconception": "45nm-com-adesivo",
+        "feedback": "Errado: 45 Nm é o torque do tensor da correia dentada, não da bomba; adesivo não substitui junta nova.",
+        "contentRefs": [],
+        "sourceIds": []
+      },
+      {
+        "id": "opt.cooling.water-pump-torque-joint.b",
+        "text": "Parafusos a 10 Nm, reutilizando a junta antiga depois de limpa com pano.",
+        "correct": false,
+        "misconception": "10nm-junta-velha",
+        "feedback": "Errado: 10 Nm fica baixo para os parafusos da bomba e a junta antiga já está comprimida.",
+        "contentRefs": [],
+        "sourceIds": []
+      },
+      {
+        "id": "opt.cooling.water-pump-torque-joint.c",
+        "text": "Parafusos a 20 Nm, junta nova seca e aperto cruzado em etapas graduais.",
+        "correct": true,
+        "feedback": "Correto: a bomba usa 20 Nm nos parafusos, junta nova seca e aperto cruzado gradual para vedar sem deformar.",
+        "contentRefs": [
+          "part.engine.water-pump",
+          "kit.cooling.water-pump.internals",
+          "kit.cooling.water-pump.pulley"
+        ],
+        "sourceIds": []
+      },
+      {
+        "id": "opt.cooling.water-pump-torque-joint.d",
+        "text": "Parafusos a 20 Nm sem junta, com vedante líquido entre as faces do bloco.",
+        "correct": false,
+        "misconception": "sem-junta",
+        "feedback": "Errado: a bomba pede junta nova seca; vedante líquido não substitui a junta e pode não vedar.",
+        "contentRefs": [],
+        "sourceIds": []
+      }
+    ],
+    "explanation": "A bomba d'água do AP-1600 fixa com 20 Nm nos parafusos, junta nova seca e aperto cruzado gradual. Não se usa selante líquido no lugar da junta nem se reaproveita a junta antiga.",
+    "sourceIds": [
+      "manual-haynes-golf-jetta-mk2",
+      "vipracing-torque-ap",
+      "omecanico-bomba-agua-ap",
+      "contitech-manual-correias-2015"
+    ],
+    "status": "reviewed",
+    "confidence": "medium",
+    "tags": ["arrefecimento", "bomba-dagua"]
+  },
+  {
+    "id": "item.cooling.coolant-loss-bubbles",
+    "vehicleId": "gol-1995-cli-16",
+    "systemId": "cooling",
+    "kind": "hypothesis-match",
+    "skillIds": ["skill.cooling.coolant-loss"],
+    "difficulty": 4,
+    "context": "O reservatório baixa de nível sem vazamento externo visível; com o motor em marcha lenta saem bolhas contínuas e o óleo do motor está leitoso.",
+    "prompt": "Qual hipótese é mais compatível com esse conjunto de evidências?",
+    "options": [
+      {
+        "id": "opt.cooling.coolant-loss-bubbles.a",
+        "text": "Tampa do reservatório abrindo cedo e derramando líquido pelo bocal do sistema.",
+        "correct": false,
+        "misconception": "tampa-cedo",
+        "feedback": "Errado: isso explicaria perda externa, mas não bolhas contínuas nem óleo leitoso.",
+        "contentRefs": [],
+        "sourceIds": []
+      },
+      {
+        "id": "opt.cooling.coolant-loss-bubbles.b",
+        "text": "Bomba d'água vazando pela vedação do eixo e aerando o líquido do circuito.",
+        "correct": false,
+        "misconception": "bomba-vazando",
+        "feedback": "Errado: vazamento na bomba apareceria como umidade externa e não emulsionaria o óleo do motor.",
+        "contentRefs": [],
+        "sourceIds": []
+      },
+      {
+        "id": "opt.cooling.coolant-loss-bubbles.c",
+        "text": "Termostato travado aberto e circulando devagar pelo radiador do motor.",
+        "correct": false,
+        "misconception": "termostato-aberto",
+        "feedback": "Errado: termostato aberto atrasa o aquecimento, não produz bolhas contínuas nem óleo leitoso.",
+        "contentRefs": [],
+        "sourceIds": []
+      },
+      {
+        "id": "opt.cooling.coolant-loss-bubbles.d",
+        "text": "Passagem de compressão para o circuito, com suspeita de junta do cabeçote.",
+        "correct": true,
+        "feedback": "Correto: bolhas contínuas com óleo leitoso indicam compressão vazando para o arrefecimento pela junta do cabeçote.",
+        "contentRefs": [
+          "part.engine.head-gasket",
+          "part.engine.cylinder-head",
+          "part.cooling.coolant-reservoir",
+          "diag.cooling.coolant-loss"
+        ],
+        "sourceIds": []
+      }
+    ],
+    "explanation": "Perda de líquido sem vazamento externo, bolhas contínuas no reservatório e óleo leitoso apontam para passagem de compressão ou óleo para o circuito de arrefecimento. A suspeita principal é a junta do cabeçote, e o motor deve ser investigado antes de rodar.",
+    "sourceIds": [
+      "manual-ap1800-vw-ford",
+      "manual-reparacion-gol-g2",
+      "manual-haynes-golf-jetta-mk2"
+    ],
+    "status": "reviewed",
+    "confidence": "medium",
+    "tags": ["arrefecimento", "diagnostico", "junta-cabecote"]
+  },
+  {
+    "id": "item.cooling.cap-pressure-role",
+    "vehicleId": "gol-1995-cli-16",
+    "systemId": "cooling",
+    "kind": "explain-choice",
+    "skillIds": ["skill.cooling.pressure-safety"],
+    "difficulty": 2,
+    "prompt": "Qual é a função da tampa pressurizada no sistema de arrefecimento e o que conferir na unidade?",
+    "options": [
+      {
+        "id": "opt.cooling.cap-pressure-role.a",
+        "text": "Manter o sistema pressurizado, elevando a ebulição; conferir a marcação na unidade.",
+        "correct": true,
+        "feedback": "Correto: a tampa mantém pressão e eleva o ponto de ebulição; a marcação deve ser conferida na unidade.",
+        "contentRefs": [
+          "part.cooling.radiator-cap",
+          "part.cooling.thermostat",
+          "part.cooling.coolant-reservoir",
+          "proc.cooling.coolant-check"
+        ],
+        "sourceIds": []
+      },
+      {
+        "id": "opt.cooling.cap-pressure-role.b",
+        "text": "Filtrar impurezas do líquido e impedir a entrada de ar na bomba d'água.",
+        "correct": false,
+        "misconception": "filtro-de-ar",
+        "feedback": "Errado: a tampa não filtra o líquido; ela regula a pressão e veda o sistema.",
+        "contentRefs": [],
+        "sourceIds": []
+      },
+      {
+        "id": "opt.cooling.cap-pressure-role.c",
+        "text": "Aumentar a vazão da bomba d'água e reduzir a temperatura de trabalho.",
+        "correct": false,
+        "misconception": "aumenta-vazao",
+        "feedback": "Errado: a tampa não bombeia líquido nem reduz a temperatura; ela controla a pressão do sistema.",
+        "contentRefs": [],
+        "sourceIds": []
+      },
+      {
+        "id": "opt.cooling.cap-pressure-role.d",
+        "text": "Servir de válvula de alívio para a pressão do óleo lubrificante do motor inteiro.",
+        "correct": false,
+        "misconception": "alivio-oleo",
+        "feedback": "Errado: a tampa pertence ao arrefecimento e nada tem a ver com a pressão do óleo do motor.",
+        "contentRefs": [],
+        "sourceIds": []
+      }
+    ],
+    "explanation": "A tampa pressurizada veda o sistema e mantém a pressão de trabalho, elevando o ponto de ebulição do líquido. O manual AP cita 1,20–1,35 kgf/cm² como referência do sistema, mas a marcação e o estado da tampa instalada devem ser conferidos na unidade.",
+    "sourceIds": [
+      "manual-ap1800-vw-ford",
+      "manual-reparacion-gol-g2",
+      "catalogo-pecas-gol-saveiro-2008"
+    ],
+    "status": "reviewed",
+    "confidence": "medium",
+    "tags": ["arrefecimento", "tampa-radiador"]
+  },
+  {
+    "id": "item.cooling.capacity-check",
+    "vehicleId": "gol-1995-cli-16",
+    "systemId": "cooling",
+    "kind": "procedure-decision",
+    "skillIds": ["skill.cooling.mixture", "skill.cooling.thermostat"],
+    "difficulty": 2,
+    "context": "Após drenar o sistema e trocar o termostato, você vai reabastecer o AP-1600 com aquecedor.",
+    "prompt": "Qual volume aproximado e conferência final são adequados?",
+    "options": [
+      {
+        "id": "opt.cooling.capacity-check.a",
+        "text": "Cerca de 3,5 L com aquecedor, sem sangria e conferindo o nível a quente.",
+        "correct": false,
+        "misconception": "volume-oleo-quente",
+        "feedback": "Errado: 3,5 L é volume de óleo com filtro; o arrefecimento com aquecedor fica em torno de 6,0 L.",
+        "contentRefs": [],
+        "sourceIds": []
+      },
+      {
+        "id": "opt.cooling.capacity-check.b",
+        "text": "Cerca de 6,0 L com aquecedor, sangrando e reconferindo o nível a frio.",
+        "correct": true,
+        "feedback": "Correto: a referência com aquecedor é cerca de 6,0 L; após sangrar, reconfira o nível com o motor frio.",
+        "contentRefs": [
+          "part.cooling.coolant-reservoir",
+          "part.cooling.radiator",
+          "fluid.cooling.coolant",
+          "proc.cooling.coolant-flush",
+          "proc.cooling.coolant-check"
+        ],
+        "sourceIds": []
+      },
+      {
+        "id": "opt.cooling.capacity-check.c",
+        "text": "Cerca de 10 L com aquecedor, sem sangria e completando após aquecer.",
+        "correct": false,
+        "misconception": "volume-alto",
+        "feedback": "Errado: 10 L excede a capacidade do circuito; além disso é preciso sangrar e conferir a frio.",
+        "contentRefs": [],
+        "sourceIds": []
+      },
+      {
+        "id": "opt.cooling.capacity-check.d",
+        "text": "Cerca de 6,0 L sem aquecedor, sem sangria e sem conferir a tampa do radiador.",
+        "correct": false,
+        "misconception": "sem-quecedor-sangria",
+        "feedback": "Errado: o volume com aquecedor é cerca de 6,0 L e a sangria e a conferência da tampa são obrigatórias.",
+        "contentRefs": [],
+        "sourceIds": []
+      }
+    ],
+    "explanation": "Com aquecedor, o circuito do Gol 1995 fica em torno de 6,0 L de mistura 40/60. Depois de encher e sangrar, confira o nível com o motor frio e teste o aquecimento até o eletroventilador acionar.",
+    "sourceIds": [
+      "manual-ap1800-vw-ford",
+      "manual-reparacion-gol-g2",
+      "manual-haynes-golf-jetta-mk2"
+    ],
+    "status": "reviewed",
+    "confidence": "medium",
+    "tags": ["arrefecimento", "capacidade"]
+  },
+  {
+    "id": "item.cooling.warmup-reservoir-location",
+    "vehicleId": "gol-1995-cli-16",
+    "systemId": "cooling",
+    "kind": "visual-3d",
+    "skillIds": ["skill.cooling.pressure-safety"],
+    "difficulty": 1,
+    "prompt": "Com o motor frio e o capô aberto, qual recipiente você localiza para conferir o nível do fluido de arrefecimento?",
+    "options": [
+      {
+        "id": "opt.cooling.warmup-reservoir-location.a",
+        "text": "Filtro de óleo do bloco do motor principal",
+        "correct": false,
+        "misconception": "confundir-filtro-oleo",
+        "feedback": "Errado: o filtro de óleo pertence à lubrificação e fica no bloco, não guarda o líquido de arrefecimento.",
+        "contentRefs": [],
+        "sourceIds": []
+      },
+      {
+        "id": "opt.cooling.warmup-reservoir-location.b",
+        "text": "Tampão do bocal do cárter inferior",
+        "correct": false,
+        "misconception": "confundir-carter",
+        "feedback": "Errado: o bujão do cárter drena óleo lubrificante e fica embaixo do carro.",
+        "contentRefs": [],
+        "sourceIds": []
+      },
+      {
+        "id": "opt.cooling.warmup-reservoir-location.c",
+        "text": "Reservatório de expansão do sistema",
+        "correct": true,
+        "feedback": "Correto: o reservatório de expansão tem marcas de mínimo e máximo e é conferido com o motor frio.",
+        "contentRefs": ["part.cooling.coolant-reservoir"],
+        "sourceIds": []
+      },
+      {
+        "id": "opt.cooling.warmup-reservoir-location.d",
+        "text": "Carcaça do termostato na mangueira",
+        "correct": false,
+        "misconception": "confundir-carcaca",
+        "feedback": "Errado: a carcaça do termostato integra o circuito, mas o nível é conferido no reservatório de expansão.",
+        "contentRefs": [],
+        "sourceIds": []
+      }
+    ],
+    "explanation": "O nível do líquido de arrefecimento é conferido no reservatório de expansão, com o motor frio, entre as marcas de mínimo e máximo. O filtro de óleo, o bujão do cárter e a carcaça do termostato têm outras funções.",
+    "sourceIds": [
+      "manual-reparacion-gol-g2",
+      "manual-proprietario-gol-1995",
+      "manual-haynes-golf-jetta-mk2"
+    ],
+    "status": "reviewed",
+    "confidence": "high",
+    "tags": ["aquecimento", "arrefecimento"]
+  }
+]

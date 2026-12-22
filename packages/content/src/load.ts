@@ -4,6 +4,8 @@ import { fileURLToPath } from "node:url";
 import type {
   Diagnostic,
   GuidedPath,
+  LearningItem,
+  LearningSkill,
   Part,
   Procedure,
   Source,
@@ -14,6 +16,8 @@ import type {
 import {
   DiagnosticListSchema,
   GuidedPathSchema,
+  LearningItemListSchema,
+  LearningSkillListSchema,
   PartListSchema,
   ProcedureListSchema,
   SourceListSchema,
@@ -22,6 +26,7 @@ import {
   VehicleSchema,
 } from "@motor-aberto/schema";
 import type { ZodType } from "zod";
+import type { LearningData } from "./learning.js";
 
 export const CONTENT_ROOT = fileURLToPath(new URL("../../../content", import.meta.url));
 export const VEHICLES_ROOT = join(CONTENT_ROOT, "vehicles");
@@ -34,7 +39,10 @@ export type VehicleBundle = {
   procedures: Procedure[];
   diagnostics: Diagnostic[];
   guidedPath: GuidedPath | null;
+  learning: LearningData;
 };
+
+export type { LearningData };
 
 export class ContentLoadError extends Error {
   readonly file: string;
@@ -182,7 +190,38 @@ export async function loadBundle(vehicleId: string): Promise<VehicleBundle> {
     ? await readJson(guidedPathFile, GuidedPathSchema)
     : null;
 
-  return { vehicle, sources, systems, parts, procedures, diagnostics, guidedPath };
+  const learning = await loadLearning(vehicleDir, systems);
+
+  return { vehicle, sources, systems, parts, procedures, diagnostics, guidedPath, learning };
+}
+
+async function loadLearning(vehicleDir: string, systems: readonly System[]): Promise<LearningData> {
+  const learningDir = join(vehicleDir, "learning");
+  const skillsFile = join(learningDir, "skills.json");
+  const skills: LearningSkill[] = (await pathExists(skillsFile))
+    ? await readJson(skillsFile, LearningSkillListSchema)
+    : [];
+
+  const itemsDir = join(learningDir, "items");
+  const items: LearningItem[] = [];
+  if (await pathExists(itemsDir)) {
+    const itemFiles = (await readdir(itemsDir))
+      .filter((file) => file.endsWith(".json"))
+      .sort((a, b) => a.localeCompare(b));
+    for (const file of itemFiles) {
+      const fileItems = await readJson(join(itemsDir, file), LearningItemListSchema);
+      items.push(...fileItems);
+    }
+  }
+
+  const systemRank = new Map(systems.map((system, index) => [system.id, index]));
+  items.sort(
+    (a, b) =>
+      (systemRank.get(a.systemId) ?? systems.length) -
+        (systemRank.get(b.systemId) ?? systems.length) || a.id.localeCompare(b.id),
+  );
+
+  return { skills, items };
 }
 
 export async function loadAllBundles(): Promise<VehicleBundle[]> {

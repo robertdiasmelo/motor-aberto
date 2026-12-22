@@ -119,7 +119,7 @@ Unity/Unreal entram apenas se um dia precisarmos de física real de montagem ou 
 
 - **Lint/format:** Biome (`pnpm lint`).
 - **Tipos:** TypeScript estrito (`pnpm typecheck`).
-- **Conteúdo:** `pnpm content:lint` (referências, IDs, ciclo, fontes, privacidade, manifesto e veículos ativos).
+- **Conteúdo:** `pnpm content:lint` (referências, IDs, ciclo, fontes, privacidade, manifesto, veículos ativos e banco de aprendizagem); `pnpm learning:lint` valida habilidades, itens, anti-vazamento, plausibilidade e balanceamento.
 - **Cobertura:** `pnpm content:coverage --check` valida o inventário de lacunas contra o conteúdo/IDs e o snapshot do catálogo G2, e falha se [coverage-gol-g2.md](coverage-gol-g2.md), [plan-cobertura-gol-g2.md](plan-cobertura-gol-g2.md) ou [coverage-catalogo-gol-g2-2008.md](coverage-catalogo-gol-g2-2008.md) estiverem desatualizados; `--write` regenera os três.
 - **Unitários (Vitest):** schema, conteúdo, mapeamento 3D, storage, quiz, procedimentos, progresso/backup e utilidades de veículo; cobertura v8 mínima de 60% statements/lines/functions e 45% branches sobre `packages/*/src` e `apps/web/src/**/*.ts` (`pnpm test:coverage`).
 - **E2E (Playwright, build de produção em `vite preview`):** catálogo, viewer 3D (incluindo câmera por teclado), exploração, procedimentos, desafio, quiz, mobile, coleção de veículos, acessibilidade por teclado, PWA/offline real, fontes locais, resiliência de carregamento/falha com retry, onboarding, feedback, privacidade/créditos e backup local.

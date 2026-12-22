@@ -1,6 +1,6 @@
 # Plano de aprendizagem — do reconhecimento ao raciocínio mecânico
 
-**Status:** planejado (próximo grande ciclo, após a conclusão do plano atual de cobertura/OEMs e polimento).  
+**Status:** em execução — Bloco 1 (fundação de itens e lint) concluído em 22/12/2026; próximo é o Bloco 2 (motor de sessão e novo Quiz).  
 **Data:** 21/12/2026.  
 **Escopo:** Quiz, Trilha, Procedimentos, Diagnóstico, **Bancada interativa 3D (desmontar, substituir e remontar)**, Catálogo/3D e modelo de progresso local.
 
@@ -508,6 +508,8 @@ Cada bloco é um vertical slice pequeno o bastante para uma sessão/commit(s), c
   - distribuição de posição da resposta em sessão de teste de propriedades.
 - Adicionar docs em `docs/content-model.md`/este plano conforme decisões; testes unitários de lint e de dados.
 - **Sem UI ainda**: o bloco fecha com banco + lint verdes, para o Bloco 2 consumir sem retrabalho.
+
+**Concluído em 22/12/2026:** `LearningSkillSchema`/`LearningItemSchema`/`LearningItemSchema` e loader `bundle.learning`; `learning/skills.json` (18 habilidades de Motor e Arrefecimento, com pré-requisitos sem ciclos) e 30 itens curados (15 Motor + 15 Arrefecimento, 11 tipos de operação, 6,7% de aquecimento) usando apenas fatos/fontes existentes; `learning-lint` integrado ao `content:lint` e disponível em `pnpm learning:lint` com anti-vazamento, plausibilidade, balanceamento de opções, fontes/referências, `to-confirm`, cobertura de operações e distribuição A–D; 19 testes novos (schema + lint/fixtures + propriedades de sessões embarqueadas por seed) e documentação em [content-model.md](content-model.md). Nenhuma UI foi alterada — Bloco 2 é o próximo.
 
 ### 7.2 Detalhe do Bloco 6 (Bancada interativa) — o desafio maior
 
