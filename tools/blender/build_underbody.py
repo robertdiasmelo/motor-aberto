@@ -107,14 +107,20 @@ M = {
 }
 
 
-def finish(obj, mat=None, bevel=0.0, segments=3, smooth=True):
+def finish(obj, mat=None, bevel=0.0, segments=None, smooth=True):
     if mat is not None:
         obj.data.materials.append(mat)
     if bevel > 0:
+        if segments is None:
+            # Micro-arestas (parafusos, abraçadeiras, frisos) usam 1 segmento;
+            # arestas médias 2; peças-herói (0,5 cm+) 3 para o realce de aresta
+            # sobreviver à simplificação do gltfpack.
+            segments = 3 if bevel >= 0.005 else 2 if bevel >= 0.0025 else 1
         mod = obj.modifiers.new("Bevel", "BEVEL")
         mod.width = bevel
         mod.segments = segments
         mod.limit_method = "ANGLE"
+        mod.use_clamp_overlap = True
         bpy.context.view_layer.objects.active = obj
         bpy.ops.object.modifier_apply(modifier=mod.name)
     if smooth:
@@ -122,7 +128,7 @@ def finish(obj, mat=None, bevel=0.0, segments=3, smooth=True):
             poly.use_smooth = True
         mod = obj.modifiers.new("WeightedNormal", "WEIGHTED_NORMAL")
         mod.keep_sharp = True
-        mod.weight = 40
+        mod.weight = 50
         bpy.context.view_layer.objects.active = obj
         try:
             bpy.ops.object.modifier_apply(modifier=mod.name)
@@ -939,7 +945,7 @@ def build_brakes():
     for side in (-1, 1):
         lado = "esq" if side < 0 else "dir"
         z = side * (FRONT_TRACK_HALF - 0.115)
-        cyl(f"freio-disco-{lado}-dianteiro", (FRONT_AXLE, WHEEL_Y, z), 0.137, 0.022, M["brake"], "Z", 56, 0.003)
+        cyl(f"freio-disco-{lado}-dianteiro", (FRONT_AXLE, WHEEL_Y, z), 0.137, 0.022, M["brake"], "Z", 56, 0.005)
         cyl(f"freio-disco-{lado}-pista", (FRONT_AXLE, WHEEL_Y, z + side * 0.012), 0.121, 0.004, M["steel"], "Z", 56, 0.001)
         for k in range(24):
             a = k * math.pi / 12

@@ -68,14 +68,19 @@ M = {
 }
 
 
-def finish(obj, mat, bevel=0.0, segments=2, smooth=True):
+def finish(obj, mat, bevel=0.0, segments=None, smooth=True):
     if mat is not None:
         obj.data.materials.append(mat)
     if bevel > 0:
+        if segments is None:
+            # Aro/cubo e bordas de pneu (peças-herói das rodas) usam 3
+            # segmentos; micro-arestas (blocos de banda, porcas) 1–2.
+            segments = 3 if bevel >= 0.004 else 2 if bevel >= 0.0018 else 1
         mod = obj.modifiers.new("Arestas", "BEVEL")
         mod.width = bevel
         mod.segments = segments
         mod.limit_method = "ANGLE"
+        mod.use_clamp_overlap = True
         bpy.context.view_layer.objects.active = obj
         bpy.ops.object.modifier_apply(modifier=mod.name)
     if smooth:
@@ -83,7 +88,7 @@ def finish(obj, mat, bevel=0.0, segments=2, smooth=True):
             poly.use_smooth = True
         mod = obj.modifiers.new("Normais ponderadas", "WEIGHTED_NORMAL")
         mod.keep_sharp = True
-        mod.weight = 40
+        mod.weight = 50
         bpy.context.view_layer.objects.active = obj
         try:
             bpy.ops.object.modifier_apply(modifier=mod.name)
@@ -271,14 +276,14 @@ for side in (-1, 1):
 
 # ---------------------------------------------------------------- RODA DE AÇO 13" 4×100
 set_part("part.wheels.rim")
-hollow_disc("roda-aro-cilindro", (0, 0, 0), 0.165, 0.153, 0.124, M["rim"], 64, 0.002)
-hollow_disc("roda-aro-borda-frontal", (0, 0, 0.059), 0.166, 0.151, 0.008, M["rim"], 64, 0.002)
-hollow_disc("roda-aro-borda-traseira", (0, 0, -0.059), 0.166, 0.151, 0.008, M["rim"], 64, 0.002)
+hollow_disc("roda-aro-cilindro", (0, 0, 0), 0.165, 0.153, 0.124, M["rim"], 64, 0.004)
+hollow_disc("roda-aro-borda-frontal", (0, 0, 0.059), 0.166, 0.151, 0.008, M["rim"], 64, 0.0035)
+hollow_disc("roda-aro-borda-traseira", (0, 0, -0.059), 0.166, 0.151, 0.008, M["rim"], 64, 0.0035)
 torus("roda-aro-lip-frontal", (0, 0, 0.064), 0.160, 0.0045, M["rim"])
 torus("roda-aro-lip-traseiro", (0, 0, -0.064), 0.160, 0.0045, M["rim"])
-hollow_disc("roda-aro-disco", (0, 0, 0.018), 0.153, 0.056, 0.012, M["rim"], 64, 0.002)
+hollow_disc("roda-aro-disco", (0, 0, 0.018), 0.153, 0.056, 0.012, M["rim"], 64, 0.0035)
 torus("roda-aro-disco-ressalto", (0, 0, 0.026), 0.087, 0.004, M["rim"])
-cyl("roda-aro-cubo", (0, 0, 0.031), 0.071, 0.024, M["hub"], "Z", 48, 0.004)
+cyl("roda-aro-cubo", (0, 0, 0.031), 0.071, 0.024, M["hub"], "Z", 48, 0.005)
 torus("roda-aro-cubo-aro", (0, 0, 0.043), 0.065, 0.0032, M["rim"])
 cyl("roda-aro-furo-central", (0, 0, 0.0435), 0.025, 0.006, M["recess"], "Z", 32, 0.0)
 for idx, angle in enumerate((math.pi / 4, 3 * math.pi / 4, 5 * math.pi / 4, 7 * math.pi / 4)):
@@ -320,9 +325,9 @@ box(
 set_part("part.wheels.wheel-nut")
 for idx, angle in enumerate((math.pi / 4, 3 * math.pi / 4, 5 * math.pi / 4, 7 * math.pi / 4)):
     nx, ny = math.cos(angle) * 0.050, math.sin(angle) * 0.050
-    cyl(f"porca-{idx}-flange", (nx, ny, -0.005), 0.0145, 0.007, M["lug"], "Z", 28, 0.0015)
-    cyl(f"porca-{idx}-corpo", (nx, ny, 0.006), 0.0105, 0.016, M["lug"], "Z", 6, 0.0015)
-    cyl(f"porca-{idx}-capa", (nx, ny, 0.016), 0.0092, 0.006, M["lug"], "Z", 12, 0.0012, radius2=0.0065)
+    cyl(f"porca-{idx}-flange", (nx, ny, -0.005), 0.0145, 0.007, M["lug"], "Z", 28, 0.003)
+    cyl(f"porca-{idx}-corpo", (nx, ny, 0.006), 0.0105, 0.016, M["lug"], "Z", 6, 0.003)
+    cyl(f"porca-{idx}-capa", (nx, ny, 0.016), 0.0092, 0.006, M["lug"], "Z", 12, 0.0025, radius2=0.0065)
     sphere(f"porca-{idx}-domo", (nx, ny, 0.019), 0.0062, M["lug"], (1, 1, 0.55))
     cyl(f"porca-{idx}-sede", (nx, ny, 0.007), 0.0075, 0.004, M["recess"], "Z", 16, 0.0)
 

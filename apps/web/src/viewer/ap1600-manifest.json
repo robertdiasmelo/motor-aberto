@@ -4,21 +4,21 @@
     "position": [0.0, 0.0, -0.0],
     "explode": [0, 0, 0],
     "labelOffset": [0.0, 0.66, 0.0],
-    "triangles": 148552
+    "triangles": 88918
   },
   {
     "partId": "part.engine.crankcase",
     "position": [0.0, -0.286, 0.0],
     "explode": [0, -1.0, 0],
     "labelOffset": [0.0, -0.26, 0.0],
-    "triangles": 33416
+    "triangles": 17936
   },
   {
     "partId": "part.engine.crankcase-plug",
     "position": [0.091, -0.4264, 0.1872],
     "explode": [0, -1.0, 0],
     "labelOffset": [0.0, -0.12, 0.0],
-    "triangles": 3992
+    "triangles": 3584
   },
   {
     "partId": "part.engine.crankcase-gasket",
@@ -32,28 +32,28 @@
     "position": [0.0, 0.7592, -0.0],
     "explode": [0, 0.8, 0],
     "labelOffset": [0.0, 0.3, 0.0],
-    "triangles": 119328
+    "triangles": 74912
   },
   {
     "partId": "part.engine.head-gasket",
     "position": [0.0, 0.6136, -0.0],
     "explode": [0, 0.8, 0],
     "labelOffset": [0.0, 0.11, 0.0],
-    "triangles": 8156
+    "triangles": 8012
   },
   {
     "partId": "part.engine.head-bolts",
     "position": [0.0, 0.8398, -0.0],
     "explode": [0, 1.15, 0],
     "labelOffset": [0.0, 0.36, 0.0],
-    "triangles": 11720
+    "triangles": 5080
   },
   {
     "partId": "part.engine.valve-cover",
     "position": [0.0, 1.0322, -0.0],
     "explode": [0, 1.4, 0],
     "labelOffset": [0.0, 0.26, 0.0],
-    "triangles": 34524
+    "triangles": 20684
   },
   {
     "partId": "part.engine.valve-cover-gasket",
@@ -67,111 +67,111 @@
     "position": [0.0, 0.858, -0.0],
     "explode": [0, 1.65, 0],
     "labelOffset": [0.0, 0.22, 0.0],
-    "triangles": 17464
+    "triangles": 8864
   },
   {
     "partId": "part.engine.valves",
     "position": [0.0, 0.7072, -0.0],
     "explode": [0, 1.1, 0],
     "labelOffset": [0.0, 0.25, 0.0],
-    "triangles": 50784
+    "triangles": 38752
   },
   {
     "partId": "part.engine.timing-belt",
     "position": [0.0, 0.0, -0.0],
     "explode": [-1.05, 0.15, 0],
     "labelOffset": [-0.88, 0.95, 0.0],
-    "triangles": 19280
+    "triangles": 11336
   },
   {
     "partId": "part.engine.timing-tensioner",
     "position": [-0.845, 0.338, -0.273],
     "explode": [-1.1, 0.2, 0.35],
     "labelOffset": [0.0, 0.18, 0.0],
-    "triangles": 5608
+    "triangles": 4048
   },
   {
     "partId": "part.engine.crankshaft",
     "position": [0.0, 0.091, -0.0],
     "explode": [0, -1.45, 0],
     "labelOffset": [0.0, 0.25, 0.0],
-    "triangles": 31096
+    "triangles": 20016
   },
   {
     "partId": "part.engine.piston",
     "position": [0.0, 0.364, -0.0],
     "explode": [0, 1.0, 0],
     "labelOffset": [0.0, 0.24, 0.0],
-    "triangles": 49512
+    "triangles": 47016
   },
   {
     "partId": "part.engine.connecting-rod",
     "position": [0.0, 0.182, -0.0],
     "explode": [0, -1.1, 0],
     "labelOffset": [0.0, 0.28, 0.0],
-    "triangles": 42416
+    "triangles": 31280
   },
   {
     "partId": "part.engine.oil-pump",
     "position": [0.364, 0.117, 0.403],
     "explode": [0.5, -1.0, 0.35],
     "labelOffset": [0.0, 0.24, 0.0],
-    "triangles": 14972
+    "triangles": 6380
   },
   {
     "partId": "part.engine.oil-filter",
     "position": [0.442, 0.208, 0.52],
     "explode": [0.75, -0.7, 0.8],
     "labelOffset": [0.0, 0.22, 0.0],
-    "triangles": 14696
+    "triangles": 9736
   },
   {
     "partId": "part.engine.dipstick",
     "position": [-0.4628, 0.572, 0.403],
     "explode": [0.7, 0.5, 0.65],
     "labelOffset": [0.0, 0.42, 0.0],
-    "triangles": 3828
+    "triangles": 2092
   },
   {
     "partId": "part.engine.water-pump",
     "position": [-0.806, 0.338, 0.26],
     "explode": [-1.0, -0.2, 0.65],
     "labelOffset": [0.0, 0.3, 0.0],
-    "triangles": 25004
+    "triangles": 13332
   },
   {
     "partId": "part.engine.intake-manifold",
     "position": [0.0, 0.858, 0.572],
     "explode": [0, 0.2, 1.1],
     "labelOffset": [0.0, 0.48, 0.18],
-    "triangles": 36976
+    "triangles": 22064
   },
   {
     "partId": "part.engine.throttle-body",
     "position": [0.0, 1.118, 0.65],
     "explode": [0, 0.08, 0.98],
     "labelOffset": [0.0, 0.32, 0.0],
-    "triangles": 40380
+    "triangles": 32004
   },
   {
     "partId": "part.engine.exhaust-manifold",
     "position": [0.0, 0.624, -0.572],
     "explode": [0, 0.2, -1.1],
     "labelOffset": [0.0, 0.48, -0.2],
-    "triangles": 27052
+    "triangles": 21012
   },
   {
     "partId": "part.engine.engine-mount",
     "position": [0.468, -0.13, -0.507],
     "explode": [0.4, -0.6, -0.85],
     "labelOffset": [0.0, 0.28, 0.0],
-    "triangles": 9944
+    "triangles": 4704
   },
   {
     "partId": "part.engine.flywheel",
     "position": [0.819, 0.091, -0.0],
     "explode": [1.25, 0.1, 0],
     "labelOffset": [0.0, 0.5, 0.0],
-    "triangles": 19604
+    "triangles": 13972
   }
 ]

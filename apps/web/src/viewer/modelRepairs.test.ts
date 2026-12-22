@@ -70,7 +70,10 @@ describe("correções de malha do carro", () => {
   it("alinha a tampa e o bocal de combustível do underbody à lataria", async () => {
     const scene = await loadModel("underbody.glb");
     const rawBox = nodeBox(scene, "partfuelexhausttank");
-    expect(rawBox.min.z).toBeLessThan(-0.8);
+    // O build atual já exporta bocal e tampa rentes à lataria; a correção em
+    // runtime continua como defesa idempotente para GLBs antigos em cache.
+    expect(rawBox.min.z).toBeGreaterThanOrEqual(-0.755);
+    expect(rawBox.min.z).toBeLessThan(-0.7);
 
     repairUnderbodyFuelFiller(scene);
     const repairedBox = nodeBox(scene, "partfuelexhausttank");

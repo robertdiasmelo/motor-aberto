@@ -37,11 +37,11 @@ function forEachWorldVertex(mesh: Mesh, transform: (world: Vector3) => boolean):
 }
 
 /**
- * Corrige a geometria do tanque no `underbody.glb`: o bocal e a tampa de
- * combustível originais ficavam com o eixo apontando para frente/trás e
- * avançavam ~9 cm para fora da lataria no Gol G2. Reposicionamos o bocal para
- * dentro da carroceria e recriamos a tampa como um disco rente à lataria
- * (superfície em z ≈ -0,753), sem alterar o resto do tanque.
+ * Corrige a geometria do tanque no `underbody.glb`: em versões antigas o bocal
+ * e a tampa de combustível avançavam ~9 cm para fora da lataria no Gol G2. O
+ * build atual já exporta ambos rentes à superfície (z ≈ -0,753); a função fica
+ * como defesa idempotente para GLBs antigos em cache, reposicionando o bocal e
+ * recriando a tampa sem alterar o resto do tanque.
  */
 export function repairUnderbodyFuelFiller(root: Object3D): void {
   root.updateMatrixWorld(true);
