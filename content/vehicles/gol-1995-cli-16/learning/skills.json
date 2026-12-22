@@ -191,5 +191,26 @@
     "title": "Remover e remontar acabamentos sem quebrar",
     "description": "Localizar fixações, soltar clipes com ferramenta plástica e substituir clipes quebrados ao remontar forro e forração de porta.",
     "prerequisiteIds": []
+  },
+  {
+    "id": "skill.ignition.spark-plugs",
+    "systemId": "ignition",
+    "title": "Trocar velas com torque e ordem corretas",
+    "description": "Manter a ordem de ignição 1-3-4-2, instalar velas com 25 Nm em rosca M14×1,25 e testar o motor.",
+    "prerequisiteIds": []
+  },
+  {
+    "id": "skill.brakes.pad-service",
+    "systemId": "brakes",
+    "title": "Trocar pastilhas com segurança e testar o pedal",
+    "description": "Apoiar o carro em cavaletes, recolher o pistão com ferramenta adequada, trocar pastilhas aos pares e testar o pedal em baixa velocidade.",
+    "prerequisiteIds": []
+  },
+  {
+    "id": "skill.brakes.bleed-service",
+    "systemId": "brakes",
+    "title": "Sangrar os freios sem deixar ar no sistema",
+    "description": "Sangrar do cilindro mais distante ao mais próximo, manter o reservatório abastecido e confirmar pedal firme em teste seguro.",
+    "prerequisiteIds": []
   }
 ]

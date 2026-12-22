@@ -27,7 +27,55 @@
         "instruction": "Estacione em local plano, desligue o motor e espere o sistema esfriar completamente antes de tocar na tampa.",
         "partIds": [],
         "tools": [],
-        "warning": "Motor quente mantém o sistema pressurizado; abrir a tampa antes de esfriar causa queimaduras."
+        "warning": "Motor quente mantém o sistema pressurizado; abrir a tampa antes de esfriar causa queimaduras.",
+        "decisions": [
+          {
+            "id": "dec.cooling.coolant-check.safety",
+            "kind": "safety",
+            "prompt": "O motor está quente e o reservatório tem líquido. O que fazer antes de tocar na tampa?",
+            "options": [
+              {
+                "id": "opt.dec.cooling.coolant-check.safety.a",
+                "text": "Desligar o motor e esperar o sistema esfriar completamente antes de abrir a tampa.",
+                "correct": true,
+                "feedback": "Correto: esfriar o sistema antes de abrir evita a ejeção de vapor e líquido pressurizado.",
+                "contentRefs": [
+                  "part.cooling.radiator-cap",
+                  "part.cooling.coolant-reservoir",
+                  "proc.cooling.coolant-check"
+                ],
+                "sourceIds": []
+              },
+              {
+                "id": "opt.dec.cooling.coolant-check.safety.b",
+                "text": "Abrir a tampa devagar com um pano protegendo a mão para aliviar a pressão.",
+                "correct": false,
+                "misconception": "pano-protege",
+                "feedback": "Errado: o sistema quente está pressurizado; abrir com pano não é seguro.",
+                "consequence": "O vapor pressurizado pode causar queimaduras graves mesmo com pano.",
+                "contentRefs": [],
+                "sourceIds": []
+              },
+              {
+                "id": "opt.dec.cooling.coolant-check.safety.c",
+                "text": "Abrir a tampa com o motor em marcha lenta e completar água fria aos poucos.",
+                "correct": false,
+                "misconception": "abrir-em-marcha-lenta",
+                "feedback": "Errado: espere o motor esfriar completamente antes de abrir o reservatório.",
+                "consequence": "O choque térmico e o vapor pressurizado podem queimar e danificar o motor.",
+                "contentRefs": [],
+                "sourceIds": []
+              }
+            ],
+            "explanation": "O sistema quente está pressurizado; é preciso desligar o motor e esperar esfriar completamente antes de abrir a tampa.",
+            "skillIds": ["skill.cooling.pressure-safety"],
+            "sourceIds": [
+              "manual-ap1800-vw-ford",
+              "manual-reparacion-gol-g2",
+              "manual-haynes-golf-jetta-mk2"
+            ]
+          }
+        ]
       },
       {
         "id": "proc.cooling.coolant-check.step-2",
@@ -35,7 +83,55 @@
         "title": "Confira o nível no reservatório",
         "instruction": "Com o motor frio, observe o nível no reservatório de expansão: ele deve ficar entre as marcas de mínimo e máximo.",
         "partIds": ["part.cooling.coolant-reservoir"],
-        "tools": ["pano limpo"]
+        "tools": ["pano limpo"],
+        "decisions": [
+          {
+            "id": "dec.cooling.coolant-check.level",
+            "kind": "verification",
+            "prompt": "Como ler o nível do reservatório de expansão para saber se falta líquido de arrefecimento?",
+            "options": [
+              {
+                "id": "opt.dec.cooling.coolant-check.level.a",
+                "text": "Com o motor frio, manter o nível entre as marcas de mínimo e máximo do reservatório.",
+                "correct": true,
+                "feedback": "Correto: nível entre mínimo e máximo com o motor frio é o critério do reservatório de expansão.",
+                "contentRefs": [
+                  "part.cooling.coolant-reservoir",
+                  "fluid.cooling.coolant",
+                  "proc.cooling.coolant-check"
+                ],
+                "sourceIds": []
+              },
+              {
+                "id": "opt.dec.cooling.coolant-check.level.b",
+                "text": "Completar até acima do máximo com o motor quente para sobrar volume depois.",
+                "correct": false,
+                "misconception": "acima-do-maximo",
+                "feedback": "Errado: o nível deve ficar entre mínimo e máximo, e a leitura é com o motor frio.",
+                "consequence": "O excesso transborda pelo respiro ou forma bolhas e o nível quente engana a avaliação.",
+                "contentRefs": [],
+                "sourceIds": []
+              },
+              {
+                "id": "opt.dec.cooling.coolant-check.level.c",
+                "text": "Olhar o reservatório só quando o motor estiver quente, usando o máximo como referência.",
+                "correct": false,
+                "misconception": "leitura-quente",
+                "feedback": "Errado: a referência de mínimo e máximo do reservatório é conferida com o motor frio.",
+                "consequence": "O líquido expandido com o calor mascara vazamento e pode levar a completar além do limite.",
+                "contentRefs": [],
+                "sourceIds": []
+              }
+            ],
+            "explanation": "Com o motor frio, o nível deve ficar entre as marcas de mínimo e máximo do reservatório de expansão; acima do máximo também é errado.",
+            "skillIds": ["skill.cooling.mixture"],
+            "sourceIds": [
+              "manual-ap1800-vw-ford",
+              "manual-reparacion-gol-g2",
+              "manual-haynes-golf-jetta-mk2"
+            ]
+          }
+        ]
       },
       {
         "id": "proc.cooling.coolant-check.step-3",
@@ -44,7 +140,56 @@
         "instruction": "Se o nível estiver baixo, complete com a mistura de 40% aditivo VW N-052.774-A060 (ou equivalente G11) e 60% água, usando funil limpo até a marca de máximo.",
         "partIds": ["part.cooling.coolant-reservoir"],
         "tools": ["funil", "recipiente com mistura 40/60"],
-        "warning": "Não use água pura nem aditivo de outra especificação."
+        "warning": "Não use água pura nem aditivo de outra especificação.",
+        "decisions": [
+          {
+            "id": "dec.cooling.coolant-check.mixture",
+            "kind": "verification",
+            "prompt": "Para completar o reservatório de arrefecimento do Gol 1995, qual mistura usar?",
+            "options": [
+              {
+                "id": "opt.dec.cooling.coolant-check.mixture.a",
+                "text": "40% aditivo VW N-052.774-A060 (ou G11) com 60% água até a marca de máximo.",
+                "correct": true,
+                "feedback": "Correto: 40% aditivo VW ou G11 e 60% água é a mistura especificada para o circuito.",
+                "contentRefs": [
+                  "part.cooling.radiator",
+                  "part.cooling.coolant-reservoir",
+                  "fluid.cooling.coolant",
+                  "proc.cooling.coolant-check"
+                ],
+                "sourceIds": []
+              },
+              {
+                "id": "opt.dec.cooling.coolant-check.mixture.b",
+                "text": "100% água filtrada, pois o aditivo evapora com o calor e deixa resíduo no radiador.",
+                "correct": false,
+                "misconception": "agua-pura",
+                "feedback": "Errado: o sistema exige mistura 40/60 com aditivo específico, não água pura.",
+                "consequence": "A água pura ferve mais cedo e não protege o circuito contra corrosão.",
+                "contentRefs": [],
+                "sourceIds": []
+              },
+              {
+                "id": "opt.dec.cooling.coolant-check.mixture.c",
+                "text": "50% aditivo comum de radiador com 50% água da torneira, completando a frio.",
+                "correct": false,
+                "misconception": "aditivo-comum-50",
+                "feedback": "Errado: use aditivo VW ou G11 a 40% com 60% água, não aditivo comum 50/50.",
+                "consequence": "O aditivo comum e a proporção errada reduzem proteção e estabilidade térmica.",
+                "contentRefs": [],
+                "sourceIds": []
+              }
+            ],
+            "explanation": "A mistura é 40% aditivo VW N-052.774-A060 ou equivalente G11 com 60% água.",
+            "skillIds": ["skill.cooling.mixture"],
+            "sourceIds": [
+              "manual-ap1800-vw-ford",
+              "manual-reparacion-gol-g2",
+              "manual-haynes-golf-jetta-mk2"
+            ]
+          }
+        ]
       },
       {
         "id": "proc.cooling.coolant-check.step-4",

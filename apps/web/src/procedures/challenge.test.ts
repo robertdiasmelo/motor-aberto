@@ -3,6 +3,7 @@ import { loadVehicleCatalog } from "../content";
 
 import {
   buildChallengeDeck,
+  buildChallengeHints,
   calculateChallengePercentage,
   getChallengeProgress,
   isNextChallengeStep,
@@ -60,6 +61,30 @@ describe("challenge", () => {
     expect(calculateChallengePercentage(5, 7)).toBe(71);
     expect(calculateChallengePercentage(7, 7)).toBe(100);
     expect(calculateChallengePercentage(3, 0)).toBe(0);
+  });
+
+  it("monta dicas progressivas a partir das etapas, sem depender da instrução", () => {
+    const stepWithDetails = procedure.steps.find((step) => step.tools.length > 0 && step.warning);
+    if (!stepWithDetails) {
+      throw new Error("Procedimento de teste sem etapa com ferramentas e atenção.");
+    }
+    const hints = buildChallengeHints(stepWithDetails, ["Peça de teste"]);
+    expect(hints.length).toBeGreaterThan(0);
+    expect(hints.length).toBeLessThanOrEqual(3);
+    expect(hints[0]).toContain("Ferramentas:");
+    expect(new Set(hints).size).toBe(hints.length);
+
+    const minimalStep = {
+      ...stepWithDetails,
+      tools: [],
+      partIds: [],
+      warning: undefined,
+      torque: undefined,
+      verification: undefined,
+    };
+    const fallback = buildChallengeHints(minimalStep, []);
+    expect(fallback).toHaveLength(1);
+    expect(fallback[0]).toContain("instrução começa");
   });
 
   it("guarda o melhor resultado do desafio", () => {

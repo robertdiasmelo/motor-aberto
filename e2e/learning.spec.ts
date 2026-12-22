@@ -1,5 +1,11 @@
 import { readdirSync, readFileSync } from "node:fs";
 import { expect, test } from "@playwright/test";
+import {
+  answerStepDecisions,
+  chooseDecisionOption,
+  procedureFixture,
+  retryDecision,
+} from "./procedure-fixtures";
 
 type BankOption = {
   id: string;
@@ -99,6 +105,21 @@ test.describe("modo desafio", () => {
 
     for (const title of steps) {
       await page.getByTestId("challenge-option").filter({ hasText: title }).click();
+      if (title === "Prepare o carro") {
+        await answerStepDecisions(
+          page,
+          "proc.engine.valve-cover-gasket",
+          "proc.engine.valve-cover-gasket.step-1",
+        );
+      }
+      if (title === "Recoloque e aperte") {
+        await expect(page.getByTestId("challenge-decisions")).toBeVisible();
+        await answerStepDecisions(
+          page,
+          "proc.engine.valve-cover-gasket",
+          "proc.engine.valve-cover-gasket.step-6",
+        );
+      }
     }
 
     const result = page.getByTestId("challenge-result");
@@ -250,5 +271,261 @@ test.describe("desafio de raciocínio", () => {
     );
     expect(stored).toContain('"legacyQuizBest":7');
     expect(await page.evaluate(() => localStorage.getItem("motor-aberto:quiz-best"))).toBe("7");
+  });
+});
+
+test.describe("procedimentos com decisões", () => {
+  const valveCover = "proc.engine.valve-cover-gasket";
+  const prepareDecision = "dec.engine.valve-cover.prepare";
+  const torqueDecision = "dec.engine.valve-cover.torque";
+  const learningKey = "motor-aberto:gol-1995-cli-16:learning-v1";
+
+  type StoredModel = {
+    procedures?: Record<
+      string,
+      {
+        attempts?: number;
+        completed?: boolean;
+        decisions?: Record<string, { failures: number; needsReview: boolean }>;
+      }
+    >;
+    skills?: Record<string, { misconceptions?: Record<string, number>; mastery?: number }>;
+  };
+
+  async function readModel(page: import("@playwright/test").Page): Promise<StoredModel> {
+    const raw = await page.evaluate((key) => localStorage.getItem(key), learningKey);
+    return JSON.parse(raw ?? "{}") as StoredModel;
+  }
+
+  test("guiado mostra consequência, permite retry, relata competências e revisa erros", async ({
+    page,
+  }) => {
+    test.slow();
+    await page.goto("/");
+    await page.getByRole("tab", { name: "Procedimentos" }).click();
+    const card = page.locator(`[data-testid="procedure-card"][data-procedure-id="${valveCover}"]`);
+    await expect(card.getByTestId("procedure-decisions-count")).toContainText("2 decisões");
+    await card.getByRole("button", { name: "Iniciar procedimento" }).click();
+
+    const player = page.getByTestId("procedure-player");
+    await expect(player).toHaveAttribute("data-mode", "guided");
+    const prepareCard = page.locator(
+      `[data-testid="procedure-decision"][data-decision-id="${prepareDecision}"]`,
+    );
+    await expect(prepareCard).toBeVisible();
+    await expect(page.getByTestId("decision-required-note")).toBeVisible();
+    await expect(page.getByRole("button", { name: "Próxima" })).toBeDisabled();
+
+    const wrong = await chooseDecisionOption(page, valveCover, prepareDecision, "wrong");
+    const feedback = prepareCard.getByTestId("procedure-decision-feedback");
+    await expect(feedback).toContainText("Quase.");
+    await expect(feedback).toContainText(wrong.option.feedback);
+    await expect(feedback).toContainText(wrong.option.consequence ?? "");
+    await expect(feedback).toContainText("Como corrigir:");
+    await expect(prepareCard.getByTestId("procedure-decision-consequence")).toBeVisible();
+    await expect(page.getByRole("button", { name: "Próxima" })).toBeDisabled();
+
+    const afterWrong = await readModel(page);
+    expect(afterWrong.procedures?.[valveCover]?.decisions?.[prepareDecision]?.failures).toBe(1);
+    expect(afterWrong.procedures?.[valveCover]?.decisions?.[prepareDecision]?.needsReview).toBe(
+      true,
+    );
+    expect(
+      afterWrong.skills?.["skill.engine.valve-cover-torque"]?.misconceptions?.[
+        "abrir-morno-sujeira"
+      ],
+    ).toBe(1);
+
+    await retryDecision(page, prepareDecision);
+    await expect(prepareCard.getByTestId("procedure-decision-feedback")).toHaveCount(0);
+    await chooseDecisionOption(page, valveCover, prepareDecision, "correct");
+    await expect(feedback).toContainText("Correto.");
+    await expect(feedback).not.toContainText("Consequência:");
+    await expect(page.getByTestId("decision-required-note")).toHaveCount(0);
+    await expect(page.getByRole("button", { name: "Próxima" })).toBeEnabled();
+
+    await page.getByRole("button", { name: "Próxima" }).click();
+    await expect(player).toHaveAttribute("data-step", "2");
+    for (let index = 0; index < 4; index += 1) {
+      await expect(page.getByRole("button", { name: "Próxima" })).toBeEnabled();
+      await page.getByRole("button", { name: "Próxima" }).click();
+    }
+    await expect(player).toHaveAttribute("data-step", "6");
+    await chooseDecisionOption(page, valveCover, torqueDecision, "correct");
+    await page.getByRole("button", { name: "Próxima" }).click();
+    await expect(player).toHaveAttribute("data-step", "7");
+    await page.getByRole("button", { name: "Concluir" }).click();
+
+    const conclusion = page.getByRole("heading", { name: "Procedimento concluído" });
+    await expect(conclusion).toBeVisible();
+    await expect(conclusion).toBeFocused();
+    const report = page.getByTestId("procedure-report");
+    await expect(report).toBeVisible();
+    await expect(page.getByTestId("report-safety")).toContainText("0/1");
+    await expect(page.getByTestId("report-specifications")).toContainText("1/1");
+    await expect(page.getByTestId("report-order")).toContainText("—");
+    await expect(page.getByTestId("report-autonomy")).toContainText("50%");
+    await expect(page.getByTestId("guided-decisions-summary")).toContainText(
+      "Decisões de primeira: 1/2",
+    );
+    await expect(page.getByTestId("procedure-skills")).toContainText(
+      "Apertar a tampa de válvulas sem deformar",
+    );
+    const resultReview = page.getByTestId("procedure-result-review");
+    await expect(resultReview).toContainText("Revisar decisões erradas (1)");
+    await resultReview.click();
+
+    await expect(player).toHaveAttribute("data-mode", "review");
+    await expect(page.getByTestId("review-badge")).toBeVisible();
+    await expect(page.getByTestId("procedure-review-card")).toBeVisible();
+    await expect(page.locator('[data-testid="procedure-decision"]')).toHaveCount(1);
+    await expect(page.locator('[data-testid="procedure-decision"]')).toHaveAttribute(
+      "data-decision-id",
+      prepareDecision,
+    );
+    await expect(page.getByTestId("review-next")).toBeDisabled();
+
+    await chooseDecisionOption(page, valveCover, prepareDecision, "wrong");
+    await expect(page.getByTestId("procedure-decision-consequence")).toBeVisible();
+    await expect(page.getByTestId("review-next")).toBeDisabled();
+    await retryDecision(page, prepareDecision);
+    await chooseDecisionOption(page, valveCover, prepareDecision, "correct");
+    await expect(page.getByTestId("review-next")).toBeEnabled();
+    await expect(page.getByTestId("review-next")).toContainText("Concluir revisão");
+    await page.getByTestId("review-next").click();
+
+    const reviewResult = page.getByTestId("review-result");
+    await expect(reviewResult).toBeVisible();
+    await expect(reviewResult.getByRole("heading", { name: "Revisão concluída" })).toBeFocused();
+    await expect(reviewResult.getByTestId("procedure-report")).toBeVisible();
+    const afterReview = await readModel(page);
+    expect(afterReview.procedures?.[valveCover]?.decisions?.[prepareDecision]?.needsReview).toBe(
+      false,
+    );
+    await reviewResult.getByRole("button", { name: "Voltar aos procedimentos" }).click();
+    await expect(page.getByTestId("procedure-list")).toBeVisible();
+    await expect(card.getByTestId("procedure-review-start")).toHaveCount(0);
+  });
+
+  test("desafio de execução oferece dicas progressivas, cobra decisões e mostra relatório", async ({
+    page,
+  }) => {
+    test.slow();
+    await page.goto("/");
+    await page.getByRole("tab", { name: "Procedimentos" }).click();
+    const card = page.locator(`[data-testid="procedure-card"][data-procedure-id="${valveCover}"]`);
+    await card.getByTestId("challenge-start").click();
+
+    const player = page.getByTestId("procedure-player");
+    await expect(player).toHaveAttribute("data-mode", "challenge");
+    await expect(page.getByTestId("challenge-board")).toBeVisible();
+    await expect(page.getByTestId("challenge-hint")).toHaveCount(0);
+    await page.getByTestId("challenge-hint-button").click();
+    await expect(page.getByTestId("challenge-hint")).toHaveCount(1);
+    await expect(page.getByTestId("challenge-hints")).toContainText("A instrução começa com:");
+    await expect(page.getByTestId("challenge-hint-button")).toHaveCount(0);
+
+    await page.getByTestId("challenge-option").filter({ hasText: "Prepare o carro" }).click();
+    await expect(page.getByTestId("challenge-decisions")).toBeVisible();
+    await expect(page.getByTestId("challenge-revealed-step")).toHaveCount(0);
+    const wrong = await chooseDecisionOption(page, valveCover, prepareDecision, "wrong");
+    await expect(page.getByTestId("procedure-decision-consequence")).toContainText(
+      wrong.option.consequence ?? "",
+    );
+    await retryDecision(page, prepareDecision);
+    await chooseDecisionOption(page, valveCover, prepareDecision, "correct");
+    await expect(page.getByTestId("challenge-decisions")).toHaveCount(0);
+    await expect(page.getByTestId("challenge-revealed-step")).toContainText("Prepare o carro");
+    await expect(page.getByTestId("challenge-revealed-step")).toContainText(
+      "Estacione em local plano",
+    );
+
+    await expect(page.getByTestId("challenge-hint")).toHaveCount(0);
+    await page.getByTestId("challenge-hint-button").click();
+    await expect(page.getByTestId("challenge-hint")).toHaveCount(1);
+    await expect(page.getByTestId("challenge-hint-button")).toContainText("Outra dica");
+    await page.getByTestId("challenge-hint-button").click();
+    await expect(page.getByTestId("challenge-hint")).toHaveCount(2);
+    await expect(page.getByTestId("challenge-hint-button")).toHaveCount(0);
+
+    for (const title of [
+      "Limpe a região",
+      "Remova a tampa",
+      "Remova a junta antiga",
+      "Instale a junta nova",
+      "Recoloque e aperte",
+      "Confira o resultado",
+    ]) {
+      await page.getByTestId("challenge-option").filter({ hasText: title }).click();
+      if (title === "Recoloque e aperte") {
+        await expect(page.getByTestId("challenge-decisions")).toBeVisible();
+        await chooseDecisionOption(page, valveCover, torqueDecision, "correct");
+      }
+    }
+
+    const result = page.getByTestId("challenge-result");
+    await expect(result).toBeVisible();
+    await expect(page.getByTestId("challenge-score")).toContainText("7/7");
+    await expect(page.getByTestId("procedure-report")).toBeVisible();
+    await expect(page.getByTestId("report-safety")).toContainText("0/1");
+    await expect(page.getByTestId("report-specifications")).toContainText("1/1");
+    await expect(page.getByTestId("report-order")).toContainText("7/7");
+    await expect(page.getByTestId("challenge-decisions-summary")).toContainText(
+      "Decisões de primeira: 1/2",
+    );
+    await expect(page.getByTestId("procedure-skills")).toBeVisible();
+    await expect(page.getByTestId("procedure-result-review")).toContainText(
+      "Revisar decisões erradas (1)",
+    );
+  });
+
+  test("procedimento sem decisões continua funcionando no guiado", async ({ page }) => {
+    test.slow();
+    const procedure = procedureFixture("proc.engine.air-filter");
+    await page.goto("/");
+    await page.getByRole("tab", { name: "Procedimentos" }).click();
+    const card = page.locator(
+      '[data-testid="procedure-card"][data-procedure-id="proc.engine.air-filter"]',
+    );
+    await expect(card.getByTestId("procedure-decisions-count")).toHaveCount(0);
+    await card.getByRole("button", { name: "Iniciar procedimento" }).click();
+    await expect(page.locator('[data-testid="procedure-decision"]')).toHaveCount(0);
+    await expect(page.getByTestId("decision-required-note")).toHaveCount(0);
+    await expect(page.getByRole("button", { name: "Próxima" })).toBeEnabled();
+    for (let index = 0; index < procedure.steps.length - 1; index += 1) {
+      await page.getByRole("button", { name: "Próxima" }).click();
+    }
+    await page.getByRole("button", { name: "Concluir" }).click();
+    await expect(page.getByRole("heading", { name: "Procedimento concluído" })).toBeVisible();
+    await expect(page.getByTestId("procedure-report")).toHaveCount(0);
+  });
+
+  test("decisões funcionam no celular sem rolagem horizontal", async ({ page }) => {
+    test.slow();
+    await page.setViewportSize({ width: 390, height: 844 });
+    await page.goto("/");
+    await page.getByRole("tab", { name: "Procedimentos" }).click();
+    await page.getByRole("button", { name: "Iniciar procedimento" }).first().click();
+    const noOverflow = async () =>
+      page.evaluate(
+        () => document.documentElement.scrollWidth <= document.documentElement.clientWidth,
+      );
+    const decisionCard = page.locator(
+      `[data-testid="procedure-decision"][data-decision-id="${prepareDecision}"]`,
+    );
+    await expect(decisionCard).toBeVisible();
+    expect(await noOverflow()).toBe(true);
+    await chooseDecisionOption(page, valveCover, prepareDecision, "wrong");
+    const feedback = page.getByTestId("procedure-decision-feedback");
+    await expect(feedback).toBeVisible();
+    await expect(page.getByTestId("procedure-decision-consequence")).toBeVisible();
+    expect(await noOverflow()).toBe(true);
+    await retryDecision(page, prepareDecision);
+    await chooseDecisionOption(page, valveCover, prepareDecision, "correct");
+    await expect(feedback).toContainText("Correto.");
+    expect(await noOverflow()).toBe(true);
+    await page.getByRole("button", { name: "Próxima" }).click();
+    await expect(page.getByTestId("procedure-player")).toHaveAttribute("data-step", "2");
+    expect(await noOverflow()).toBe(true);
   });
 });

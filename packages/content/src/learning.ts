@@ -53,7 +53,7 @@ export function hasAbsoluteClue(text: string): boolean {
   return ABSOLUTE_CLUE_PATTERN.test(normalized) || ABOVE_ALL_PATTERN.test(normalized);
 }
 
-function contentRefIds(bundle: VehicleBundle): Set<string> {
+export function collectContentRefs(bundle: VehicleBundle): Set<string> {
   const refs = new Set<string>();
   for (const system of bundle.systems) {
     refs.add(system.id);
@@ -289,7 +289,7 @@ export function validateLearning(bundle: VehicleBundle, learning: LearningData):
 
   const sourceIds = new Set(bundle.sources.map((source) => source.id));
   const skillById = validateSkills(bundle, learning.skills, errors);
-  const validContentRefs = contentRefIds(bundle);
+  const validContentRefs = collectContentRefs(bundle);
   const itemIds = new Set<string>();
 
   for (const item of learning.items) {

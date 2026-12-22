@@ -1,5 +1,14 @@
-import type { LearningItem, LearningOption, LearningSkill } from "@motor-aberto/schema";
+import type {
+  LearningItem,
+  LearningOption,
+  LearningSkill,
+  ProcedureDecision,
+  ProcedureDecisionOption,
+} from "@motor-aberto/schema";
 import { mulberry32, shuffle } from "../random";
+import { type MasteryLevel, masteryLevel, skillState } from "./mastery";
+
+export { type MasteryLevel, type MasteryLevelId, masteryLevel, skillState } from "./mastery";
 
 export const LEARNER_MODEL_VERSION = 1 as const;
 export const SESSION_SIZE = 10;
@@ -14,23 +23,6 @@ export const REVIEW_INTERVALS_MS = [
   21 * 24 * 60 * 60 * 1000,
   60 * 24 * 60 * 60 * 1000,
 ] as const;
-
-export type MasteryLevelId =
-  "not-started" | "recognizes" | "understands" | "diagnoses" | "executes" | "repairs";
-
-export type MasteryLevel = {
-  id: MasteryLevelId;
-  label: string;
-};
-
-const MASTERY_LEVELS: Array<{ id: MasteryLevelId; min: number; label: string }> = [
-  { id: "not-started", min: 0, label: "Não iniciado" },
-  { id: "recognizes", min: 1, label: "Reconhece" },
-  { id: "understands", min: 30, label: "Entende" },
-  { id: "diagnoses", min: 55, label: "Diagnostica" },
-  { id: "executes", min: 75, label: "Executa com segurança" },
-  { id: "repairs", min: 90, label: "Repara e valida" },
-];
 
 export type LearnerSkillState = {
   mastery: number;
@@ -54,6 +46,20 @@ export type LearnerCaseState = {
   attempts: number;
   bestScore?: number;
   completedAt?: string;
+};
+
+export type LearnerDecisionState = {
+  attempts: number;
+  failures: number;
+  needsReview: boolean;
+  lastResultAt?: string;
+};
+
+export type LearnerProcedureState = {
+  attempts: number;
+  completed: boolean;
+  bestScore?: number;
+  decisions: Record<string, LearnerDecisionState>;
 };
 
 export type LearnerBenchState = {
@@ -83,6 +89,7 @@ export type LearnerModel = {
   items: Record<string, LearnerItemState>;
   cases: Record<string, LearnerCaseState>;
   bench: Record<string, LearnerBenchState>;
+  procedures: Record<string, LearnerProcedureState>;
   sessions: LearnerSessionSummary[];
   /** Melhor placar do quiz antigo (`quiz-best`), preservado na migração. */
   legacyQuizBest?: number;
@@ -120,6 +127,7 @@ export function createLearnerModel(vehicleId: string): LearnerModel {
     items: {},
     cases: {},
     bench: {},
+    procedures: {},
     sessions: [],
   };
 }
@@ -248,6 +256,40 @@ export function parseLearnerModel(raw: string | null, vehicleId: string): Learne
       }
     }
   }
+  const procedures: Record<string, LearnerProcedureState> = {};
+  if (isRecord(parsed.procedures)) {
+    for (const [procedureId, value] of Object.entries(parsed.procedures)) {
+      if (!isRecord(value)) {
+        continue;
+      }
+      const decisions: Record<string, LearnerDecisionState> = {};
+      if (isRecord(value.decisions)) {
+        for (const [decisionId, rawDecision] of Object.entries(value.decisions)) {
+          if (!isRecord(rawDecision)) {
+            continue;
+          }
+          const state: LearnerDecisionState = {
+            attempts: nonNegativeInt(rawDecision.attempts),
+            failures: nonNegativeInt(rawDecision.failures),
+            needsReview: rawDecision.needsReview === true,
+          };
+          if (typeof rawDecision.lastResultAt === "string") {
+            state.lastResultAt = rawDecision.lastResultAt;
+          }
+          decisions[decisionId] = state;
+        }
+      }
+      const state: LearnerProcedureState = {
+        attempts: nonNegativeInt(value.attempts),
+        completed: value.completed === true,
+        decisions,
+      };
+      if (typeof value.bestScore === "number" && Number.isFinite(value.bestScore)) {
+        state.bestScore = Math.round(value.bestScore);
+      }
+      procedures[procedureId] = state;
+    }
+  }
   const sessions: LearnerSessionSummary[] = [];
   if (Array.isArray(parsed.sessions)) {
     for (const value of parsed.sessions.slice(-MAX_SESSIONS)) {
@@ -289,6 +331,7 @@ export function parseLearnerModel(raw: string | null, vehicleId: string): Learne
     items,
     cases,
     bench,
+    procedures,
     sessions,
   };
   if (typeof parsed.legacyQuizBest === "number" && Number.isFinite(parsed.legacyQuizBest)) {
@@ -297,31 +340,43 @@ export function parseLearnerModel(raw: string | null, vehicleId: string): Learne
   return model;
 }
 
-export function masteryLevel(mastery: number, evidenceCount: number): MasteryLevel {
-  if (evidenceCount <= 0) {
-    return { id: "not-started", label: "Não iniciado" };
-  }
-  const clamped = Math.min(100, Math.max(0, mastery));
-  let selected = MASTERY_LEVELS[1] ?? { id: "recognizes" as const, label: "Reconhece" };
-  for (const level of MASTERY_LEVELS) {
-    if (clamped >= level.min) {
-      selected = level;
-    }
-  }
-  return { id: selected.id, label: selected.label };
-}
-
-export function skillState(model: LearnerModel, skillId: string): LearnerSkillState {
-  return (
-    model.skills[skillId] ?? {
+function applySkillOutcomes(
+  currentSkills: Record<string, LearnerSkillState>,
+  skillIds: readonly string[],
+  correct: boolean,
+  misconception: string | undefined,
+  nowIso: string,
+  nextReviewAt: string,
+): { skills: Record<string, LearnerSkillState>; skillDeltas: Record<string, number> } {
+  const skills = { ...currentSkills };
+  const skillDeltas: Record<string, number> = {};
+  for (const skillId of skillIds) {
+    const previous = currentSkills[skillId] ?? {
       mastery: 0,
       evidenceCount: 0,
       correctCount: 0,
       lastPracticedAt: "",
       nextReviewAt: "",
       misconceptions: {},
+    };
+    const mastery = correct
+      ? Math.min(100, Math.round(previous.mastery + Math.max(8, (100 - previous.mastery) * 0.28)))
+      : Math.max(0, Math.round(previous.mastery - Math.max(10, previous.mastery * 0.22)));
+    const misconceptions = { ...previous.misconceptions };
+    if (!correct && misconception) {
+      misconceptions[misconception] = (misconceptions[misconception] ?? 0) + 1;
     }
-  );
+    skills[skillId] = {
+      mastery,
+      evidenceCount: previous.evidenceCount + 1,
+      correctCount: previous.correctCount + (correct ? 1 : 0),
+      lastPracticedAt: nowIso,
+      nextReviewAt,
+      misconceptions,
+    };
+    skillDeltas[skillId] = mastery - previous.mastery;
+  }
+  return { skills, skillDeltas };
 }
 
 export function answerItem(
@@ -350,27 +405,14 @@ export function answerItem(
     streak,
   };
 
-  const skills = { ...model.skills };
-  const skillDeltas: Record<string, number> = {};
-  for (const skillId of item.skillIds) {
-    const previous = skillState(model, skillId);
-    const mastery = correct
-      ? Math.min(100, Math.round(previous.mastery + Math.max(8, (100 - previous.mastery) * 0.28)))
-      : Math.max(0, Math.round(previous.mastery - Math.max(10, previous.mastery * 0.22)));
-    const misconceptions = { ...previous.misconceptions };
-    if (!correct && option.misconception) {
-      misconceptions[option.misconception] = (misconceptions[option.misconception] ?? 0) + 1;
-    }
-    skills[skillId] = {
-      mastery,
-      evidenceCount: previous.evidenceCount + 1,
-      correctCount: previous.correctCount + (correct ? 1 : 0),
-      lastPracticedAt: nowIso,
-      nextReviewAt,
-      misconceptions,
-    };
-    skillDeltas[skillId] = mastery - previous.mastery;
-  }
+  const { skills, skillDeltas } = applySkillOutcomes(
+    model.skills,
+    item.skillIds,
+    correct,
+    option.misconception,
+    nowIso,
+    nextReviewAt,
+  );
 
   return {
     model: {
@@ -382,6 +424,102 @@ export function answerItem(
     option,
     skillDeltas,
     nextReviewAt,
+  };
+}
+
+export type ProcedureDecisionResult = {
+  model: LearnerModel;
+  correct: boolean;
+  option: ProcedureDecisionOption;
+  skillDeltas: Record<string, number>;
+  decisionState: LearnerDecisionState;
+};
+
+export function answerProcedureDecision(
+  model: LearnerModel,
+  procedureId: string,
+  decision: ProcedureDecision,
+  optionId: string,
+  options: { mode?: "guided" | "challenge" | "review"; now?: Date } = {},
+): ProcedureDecisionResult {
+  const option = decision.options.find((candidate) => candidate.id === optionId);
+  if (!option) {
+    throw new Error(`Alternativa "${optionId}" não pertence à decisão "${decision.id}".`);
+  }
+  const now = options.now ?? new Date();
+  const nowIso = now.toISOString();
+  const correct = option.correct;
+  const nextReviewAt = new Date(now.getTime() + REVIEW_INTERVALS_MS[0]).toISOString();
+  const { skills, skillDeltas } = applySkillOutcomes(
+    model.skills,
+    decision.skillIds,
+    correct,
+    option.misconception,
+    nowIso,
+    nextReviewAt,
+  );
+  const previousProcedure = model.procedures[procedureId] ?? {
+    attempts: 0,
+    completed: false,
+    decisions: {},
+  };
+  const previousDecision = previousProcedure.decisions[decision.id] ?? {
+    attempts: 0,
+    failures: 0,
+    needsReview: false,
+  };
+  const needsReview =
+    correct && options.mode === "review" ? false : correct ? previousDecision.needsReview : true;
+  const decisionState: LearnerDecisionState = {
+    attempts: previousDecision.attempts + 1,
+    failures: previousDecision.failures + (correct ? 0 : 1),
+    needsReview,
+    lastResultAt: nowIso,
+  };
+  const procedureState: LearnerProcedureState = {
+    ...previousProcedure,
+    decisions: { ...previousProcedure.decisions, [decision.id]: decisionState },
+  };
+  return {
+    model: {
+      ...model,
+      skills,
+      procedures: { ...model.procedures, [procedureId]: procedureState },
+    },
+    correct,
+    option,
+    skillDeltas,
+    decisionState,
+  };
+}
+
+export function finishProcedureRun(
+  model: LearnerModel,
+  procedureId: string,
+  options: { completed?: boolean; score?: number; countAttempt?: boolean } = {},
+): LearnerModel {
+  const previous = model.procedures[procedureId] ?? {
+    attempts: 0,
+    completed: false,
+    decisions: {},
+  };
+  const attempts = previous.attempts + (options.countAttempt === false ? 0 : 1);
+  const completed = previous.completed || options.completed === true;
+  const bestScore =
+    options.score === undefined
+      ? previous.bestScore
+      : Math.max(previous.bestScore ?? 0, options.score);
+  const next: LearnerProcedureState = {
+    attempts,
+    completed,
+    decisions: previous.decisions,
+  };
+  if (bestScore !== undefined) {
+    next.bestScore = bestScore;
+  }
+  return {
+    ...model,
+    procedures: { ...model.procedures, [procedureId]: next },
   };
 }
 

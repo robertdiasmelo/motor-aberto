@@ -66,7 +66,51 @@
           "unit": "Nm",
           "notes": "Manual técnico AP 1800 p. 104; manual de reparação Gol G2 p. 68; Haynes 2C•4. Usar anel novo N 013 849 2."
         },
-        "warning": "Não aperte além de 30 Nm: a rosca do cárter pode espanar."
+        "warning": "Não aperte além de 30 Nm: a rosca do cárter pode espanar.",
+        "decisions": [
+          {
+            "id": "dec.engine.oil-change.plug",
+            "kind": "torque",
+            "prompt": "Qual cuidado e torque usar no bujão de dreno do cárter ao finalizar a drenagem?",
+            "options": [
+              {
+                "id": "opt.dec.engine.oil-change.plug.a",
+                "text": "Instalar anel de vedação novo N 013 849 2 e apertar o bujão a 30 Nm.",
+                "correct": true,
+                "feedback": "Correto: anel novo e 30 Nm garantem vedação sem danificar a rosca do cárter.",
+                "contentRefs": ["part.engine.crankcase-plug", "proc.engine.oil-change"],
+                "sourceIds": []
+              },
+              {
+                "id": "opt.dec.engine.oil-change.plug.b",
+                "text": "Reutilizar o anel antigo e apertar o bujão com força até 60 Nm para não vazar.",
+                "correct": false,
+                "misconception": "anel-velho-60nm",
+                "feedback": "Errado: o anel deve ser novo e o torque é 30 Nm; 60 Nm pode espanar a rosca.",
+                "consequence": "O anel velho pode vazar e o excesso de torque danifica a rosca do cárter.",
+                "contentRefs": [],
+                "sourceIds": []
+              },
+              {
+                "id": "opt.dec.engine.oil-change.plug.c",
+                "text": "Colocar adesivo de rosca e apertar com a mão, sem anel de vedação novo.",
+                "correct": false,
+                "misconception": "adesivo-sem-anel",
+                "feedback": "Errado: o procedimento pede anel novo e 30 Nm no bujão.",
+                "consequence": "Adesivo sem anel e sem torque adequado tende a vazar óleo pelo bujão.",
+                "contentRefs": [],
+                "sourceIds": []
+              }
+            ],
+            "explanation": "O bujão do cárter recebe anel de vedação novo N 013 849 2 e torque de 30 Nm.",
+            "skillIds": ["skill.engine.oil-service"],
+            "sourceIds": [
+              "manual-ap1800-vw-ford",
+              "manual-reparacion-gol-g2",
+              "manual-haynes-golf-jetta-mk2"
+            ]
+          }
+        ]
       },
       {
         "id": "proc.engine.oil-change.step-5",
@@ -89,7 +133,55 @@
         "instruction": "Com o bujão e o filtro no lugar, adicione óleo novo pelo bocal até perto da capacidade com filtro (3,5 L no total), usando funil limpo.",
         "partIds": ["part.engine.dipstick"],
         "tools": ["funil", "recipiente para óleo"],
-        "warning": "Não ultrapasse o nível máximo da vareta."
+        "warning": "Não ultrapasse o nível máximo da vareta.",
+        "decisions": [
+          {
+            "id": "dec.engine.oil-change.quantity",
+            "kind": "verification",
+            "prompt": "Qual quantidade e especificação de óleo completar após trocar o filtro?",
+            "options": [
+              {
+                "id": "opt.dec.engine.oil-change.quantity.a",
+                "text": "3,5 L de 15W-40 ou 20W-50 API SL ou superior até o nível da vareta.",
+                "correct": true,
+                "feedback": "Correto: 3,5 L com filtro e óleo 15W-40 ou 20W-50 API SL ou superior atendem à referência.",
+                "contentRefs": [
+                  "part.engine.oil-filter",
+                  "part.engine.dipstick",
+                  "proc.engine.oil-change"
+                ],
+                "sourceIds": []
+              },
+              {
+                "id": "opt.dec.engine.oil-change.quantity.b",
+                "text": "3,0 L de 5W-30 sintético API SN, completando até o máximo da vareta.",
+                "correct": false,
+                "misconception": "3l-5w30",
+                "feedback": "Errado: com filtro são 3,5 L e a referência é 15W-40 ou 20W-50 API SL ou superior.",
+                "consequence": "O volume fica baixo para troca com filtro e a viscosidade não é a referência da época.",
+                "contentRefs": [],
+                "sourceIds": []
+              },
+              {
+                "id": "opt.dec.engine.oil-change.quantity.c",
+                "text": "4,5 L de 20W-50 API SG, acima da marca do máximo para compensar o filtro novo.",
+                "correct": false,
+                "misconception": "excesso-45l",
+                "feedback": "Errado: são 3,5 L com filtro e não se ultrapassa o máximo da vareta.",
+                "consequence": "O excesso de óleo pode aerar, vazar ou danificar vedações do motor.",
+                "contentRefs": [],
+                "sourceIds": []
+              }
+            ],
+            "explanation": "Com filtro, a capacidade é 3,5 L de óleo 15W-40 ou 20W-50 API SL ou superior, sem ultrapassar o máximo da vareta.",
+            "skillIds": ["skill.engine.oil-service"],
+            "sourceIds": [
+              "manual-reparacion-gol-g2",
+              "manualdooleo-gol",
+              "manual-haynes-golf-jetta-mk2"
+            ]
+          }
+        ]
       },
       {
         "id": "proc.engine.oil-change.step-7",

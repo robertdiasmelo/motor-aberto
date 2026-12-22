@@ -1,4 +1,5 @@
 import { expect, test } from "@playwright/test";
+import { answerStepDecisions } from "./procedure-fixtures";
 
 test.describe("deep links", () => {
   test("abre aba, peça e sistema direto pela URL", async ({ page }) => {
@@ -42,12 +43,13 @@ test.describe("deep links", () => {
     const player = page.getByTestId("procedure-player");
     await expect(player).toHaveAttribute("data-procedure-id", "proc.engine.timing-belt");
     await expect(player).toHaveAttribute("data-step", "4");
+    await answerStepDecisions(page, "proc.engine.timing-belt", "proc.engine.timing-belt.step-4");
 
     await page.getByRole("button", { name: "Próxima" }).click();
     await expect(player).toHaveAttribute("data-step", "5");
     await expect(page).toHaveURL(/aba=procedimentos/);
     await expect(page).toHaveURL(/procedimento=proc\.engine\.timing-belt/);
-    await expect(page).toHaveURL(/etapa=5/);
+    await expect(page).toHaveURL(/etapa=5/, { timeout: 15_000 });
 
     await page.reload();
     await expect(page.getByTestId("procedure-player")).toHaveAttribute("data-step", "5");

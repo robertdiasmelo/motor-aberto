@@ -1,4 +1,5 @@
 import { expect, test } from "@playwright/test";
+import { answerStepDecisions } from "./procedure-fixtures";
 
 test.describe("vista 3D", () => {
   test.beforeEach(async ({ page }) => {
@@ -139,6 +140,11 @@ test.describe("procedimentos", () => {
     test.slow();
     await page.getByRole("button", { name: "Iniciar procedimento" }).first().click();
     const player = page.getByTestId("procedure-player");
+    await answerStepDecisions(
+      page,
+      "proc.engine.valve-cover-gasket",
+      "proc.engine.valve-cover-gasket.step-1",
+    );
 
     await page.getByRole("button", { name: "Próxima" }).click();
     await expect(player).toHaveAttribute("data-step", "2");
@@ -146,9 +152,16 @@ test.describe("procedimentos", () => {
     await page.getByRole("button", { name: "Anterior" }).click();
     await expect(player).toHaveAttribute("data-step", "1");
 
-    for (let index = 0; index < 6; index += 1) {
+    for (let index = 0; index < 5; index += 1) {
       await page.getByRole("button", { name: "Próxima" }).click();
     }
+    await expect(player).toHaveAttribute("data-step", "6");
+    await answerStepDecisions(
+      page,
+      "proc.engine.valve-cover-gasket",
+      "proc.engine.valve-cover-gasket.step-6",
+    );
+    await page.getByRole("button", { name: "Próxima" }).click();
 
     await expect(player).toHaveAttribute("data-step", "7");
     await page.getByRole("button", { name: "Concluir" }).click();
@@ -163,6 +176,11 @@ test.describe("procedimentos", () => {
 
   test("destaca a peça da etapa e mostra segurança e ferramentas", async ({ page }) => {
     await page.getByRole("button", { name: "Iniciar procedimento" }).first().click();
+    await answerStepDecisions(
+      page,
+      "proc.engine.valve-cover-gasket",
+      "proc.engine.valve-cover-gasket.step-1",
+    );
     await page.getByRole("button", { name: "Próxima" }).click();
     await page.getByRole("button", { name: "Próxima" }).click();
 
@@ -187,7 +205,13 @@ test.describe("procedimentos", () => {
   });
 
   test("mostra o torque de referência da etapa", async ({ page }) => {
+    test.slow();
     await page.getByRole("button", { name: "Iniciar procedimento" }).first().click();
+    await answerStepDecisions(
+      page,
+      "proc.engine.valve-cover-gasket",
+      "proc.engine.valve-cover-gasket.step-1",
+    );
 
     for (let index = 0; index < 5; index += 1) {
       await page.getByRole("button", { name: "Próxima" }).click();

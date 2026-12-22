@@ -6,7 +6,14 @@ import type {
   Procedure,
   System,
 } from "@motor-aberto/schema";
-import { validateLearning } from "./learning.js";
+import {
+  collectContentRefs,
+  hasAbsoluteClue,
+  normalizeLearningText,
+  optionLengthRatio,
+  promptLeaksAnswer,
+  validateLearning,
+} from "./learning.js";
 import type { VehicleBundle } from "./load.js";
 
 export type ValidationReport = {
@@ -238,6 +245,8 @@ export function validateBundle(bundle: VehicleBundle): ValidationReport {
   const warnings: string[] = [];
 
   const sourceIds = new Set(bundle.sources.map((source) => source.id));
+  const validContentRefs = collectContentRefs(bundle);
+  const learningSkillIds = new Set(bundle.learning.skills.map((skill) => skill.id));
   checkUnique(bundle.sources, "Fonte", errors);
 
   const systemIds = new Set(bundle.systems.map((system) => system.id));
@@ -343,6 +352,7 @@ export function validateBundle(bundle: VehicleBundle): ValidationReport {
       }
     }
 
+    const decisionIds = new Set<string>();
     const stepIds = new Set<string>();
     let expectedOrder = 1;
 
@@ -364,6 +374,98 @@ export function validateBundle(bundle: VehicleBundle): ValidationReport {
           errors.push(`${label}/${step.id}: peça inexistente "${partId}".`);
         }
       }
+
+      for (const decision of step.decisions) {
+        const decisionLabel = `${label}/${decision.id}`;
+        if (decisionIds.has(decision.id)) {
+          errors.push(`${label}: decisão duplicada "${decision.id}".`);
+        }
+        decisionIds.add(decision.id);
+        if (decision.sourceIds.length === 0) {
+          errors.push(`${decisionLabel}: decisão exige pelo menos uma fonte.`);
+        }
+        checkSourceRefs(decision.sourceIds, sourceIds, decisionLabel, errors);
+        for (const skillId of decision.skillIds) {
+          if (!learningSkillIds.has(skillId)) {
+            errors.push(`${decisionLabel}: skill inexistente "${skillId}".`);
+          }
+        }
+        if (decision.options.length < 3 || decision.options.length > 4) {
+          errors.push(`${decisionLabel}: precisa ter 3 ou 4 alternativas.`);
+        }
+        const correctOptions = decision.options.filter((option) => option.correct);
+        if (correctOptions.length !== 1) {
+          errors.push(`${decisionLabel}: precisa ter exatamente uma alternativa correta.`);
+        }
+        const optionIds = new Set<string>();
+        const optionTexts = new Set<string>();
+        for (const option of decision.options) {
+          const optionLabel = `${decisionLabel}/${option.id}`;
+          if (optionIds.has(option.id)) {
+            errors.push(`${decisionLabel}: alternativa duplicada "${option.id}".`);
+          }
+          optionIds.add(option.id);
+          const normalized = option.text
+            .normalize("NFD")
+            .replace(/[\u0300-\u036f]/g, "")
+            .toLowerCase()
+            .replace(/[^a-z0-9]+/g, " ")
+            .trim();
+          if (optionTexts.has(normalized)) {
+            errors.push(`${decisionLabel}: alternativas com texto equivalente.`);
+          }
+          optionTexts.add(normalized);
+          checkSourceRefs(option.sourceIds, sourceIds, optionLabel, errors);
+          for (const ref of option.contentRefs) {
+            if (!validContentRefs.has(ref)) {
+              errors.push(`${optionLabel}: contentRef inexistente "${ref}".`);
+            }
+          }
+          if (!option.correct) {
+            if (!option.misconception?.trim()) {
+              errors.push(`${optionLabel}: distrator exige misconception.`);
+            }
+            if (!option.consequence?.trim()) {
+              errors.push(`${optionLabel}: distrator exige consequence.`);
+            }
+            if (promptLeaksAnswer(decision.prompt, option.text)) {
+              errors.push(`${optionLabel}: enunciado contém o texto da alternativa.`);
+            }
+          } else if (option.misconception) {
+            errors.push(`${optionLabel}: alternativa correta não deve ter misconception.`);
+          }
+          if (hasAbsoluteClue(option.text) || hasAbsoluteClue(option.feedback)) {
+            errors.push(`${optionLabel}: pista absoluta proibida em alternativa.`);
+          }
+          if (option.feedback.trim().length < 12) {
+            errors.push(`${optionLabel}: feedback curto demais para ensinar.`);
+          }
+        }
+        if (correctOptions[0] && promptLeaksAnswer(decision.prompt, correctOptions[0].text)) {
+          errors.push(`${decisionLabel}: enunciado vaza a alternativa correta.`);
+        }
+        const ratio = optionLengthRatio(decision.options);
+        if (ratio > 1.25 + 0.0001) {
+          errors.push(
+            `${decisionLabel}: alternativas desbalanceadas (razão ${ratio.toFixed(2)} > 1.25).`,
+          );
+        }
+        if (decision.explanation.trim().length < 20) {
+          errors.push(`${decisionLabel}: explicação curta demais para ensinar.`);
+        }
+        const normalizedExplanation = normalizeLearningText(decision.explanation);
+        if (
+          normalizedExplanation === normalizeLearningText(decision.prompt) ||
+          (correctOptions[0] &&
+            normalizedExplanation === normalizeLearningText(correctOptions[0].text))
+        ) {
+          errors.push(`${decisionLabel}: explicação repete o enunciado ou a alternativa correta.`);
+        }
+      }
+    }
+    const allDecisions = procedure.steps.flatMap((step) => step.decisions);
+    if (allDecisions.length > 0 && procedure.sources.length === 0) {
+      errors.push(`${label}: procedimento com decisões exige fontes.`);
     }
   }
 

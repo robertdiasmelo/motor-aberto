@@ -50,7 +50,7 @@ describe("banco de itens curado — Bloco 1", () => {
     const bundle = await loadBundle("gol-1995-cli-16");
     const { skills, items } = bundle.learning;
 
-    expect(skills).toHaveLength(27);
+    expect(skills).toHaveLength(30);
     expect(items).toHaveLength(43);
     expect(items.filter((item) => item.systemId === "engine")).toHaveLength(15);
     expect(items.filter((item) => item.systemId === "cooling")).toHaveLength(15);
@@ -159,6 +159,60 @@ describe("banco de itens curado — Bloco 1", () => {
     item.sourceIds = ["fonte-inexistente"];
     const report = validateBundle(broken);
     expect(report.errors.join("\n")).toContain('fonte inexistente "fonte-inexistente"');
+  });
+});
+
+describe("decisões de procedimento (Bloco 4)", () => {
+  it("cobre 8 procedimentos-chave com decisões e fontes revisadas", async () => {
+    const bundle = await loadBundle("gol-1995-cli-16");
+    const withDecisions = bundle.procedures.filter((procedure) =>
+      procedure.steps.some((step) => step.decisions.length > 0),
+    );
+    expect(withDecisions).toHaveLength(8);
+    const decisions = withDecisions.flatMap((procedure) =>
+      procedure.steps.flatMap((step) => step.decisions),
+    );
+    expect(decisions.length).toBeGreaterThanOrEqual(16);
+    for (const decision of decisions) {
+      expect(decision.sourceIds.length).toBeGreaterThan(0);
+      expect(decision.options.filter((option) => option.correct)).toHaveLength(1);
+      expect(
+        decision.options
+          .filter((option) => !option.correct)
+          .every((option) => option.consequence && option.misconception),
+      ).toBe(true);
+    }
+  });
+
+  it("rejeita decisões sem fonte, com explicação repetida e referências inválidas", async () => {
+    const bundle = await loadBundle("gol-1995-cli-16");
+    const broken = structuredClone(bundle);
+    const procedure = broken.procedures.find((candidate) =>
+      candidate.steps.some((step) => step.decisions.length > 0),
+    );
+    const decision = procedure?.steps.flatMap((step) => step.decisions)[0];
+    if (!procedure || !decision) throw new Error("Decisão de teste ausente.");
+    const correct = decision.options.find((option) => option.correct);
+    const wrong = decision.options.find((option) => !option.correct);
+    if (!correct || !wrong) throw new Error("Alternativas de teste ausentes.");
+    decision.sourceIds = [];
+    decision.skillIds = ["skill.fantasma"];
+    decision.explanation = correct.text;
+    wrong.consequence = undefined;
+    wrong.misconception = undefined;
+    wrong.contentRefs = ["part.nao.existe"];
+    const duplicateStep = procedure.steps.find((step) => step.id !== procedure.steps[0]?.id);
+    if (duplicateStep) {
+      duplicateStep.decisions = [decision];
+    }
+    const errors = validateBundle(broken).errors.join("\n");
+    expect(errors).toContain("decisão exige pelo menos uma fonte");
+    expect(errors).toContain('skill inexistente "skill.fantasma"');
+    expect(errors).toContain("explicação repete o enunciado ou a alternativa correta");
+    expect(errors).toContain("distrator exige consequence");
+    expect(errors).toContain("distrator exige misconception");
+    expect(errors).toContain('contentRef inexistente "part.nao.existe"');
+    expect(errors).toContain("decisão duplicada");
   });
 });
 

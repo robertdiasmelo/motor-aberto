@@ -1,5 +1,6 @@
 import AxeBuilder from "@axe-core/playwright";
 import { expect, type Page, test } from "@playwright/test";
+import { chooseDecisionOption, retryDecision } from "./procedure-fixtures";
 
 async function seriousViolations(page: Page) {
   const results = await new AxeBuilder({ page })
@@ -160,6 +161,60 @@ test.describe("axe — acessibilidade automatizada", () => {
         failures[name] = violations;
       }
     }
+
+    expect(failures).toEqual({});
+  });
+
+  test("procedimentos com decisões (erro, revisão e desafio) sem violações graves", async ({
+    page,
+  }) => {
+    test.slow();
+    await page.goto("/");
+    await page.getByRole("tab", { name: "Procedimentos" }).click();
+    await page.getByRole("button", { name: "Iniciar procedimento" }).first().click();
+    const failures: Record<string, unknown> = {};
+    const procedureId = "proc.engine.valve-cover-gasket";
+    const decisionId = "dec.engine.valve-cover.prepare";
+
+    await chooseDecisionOption(page, procedureId, decisionId, "wrong");
+    await expect(page.getByTestId("procedure-decision-feedback")).toBeVisible();
+    let violations = await seriousViolations(page);
+    if (violations.length > 0) failures.guiadoErro = violations;
+
+    await retryDecision(page, decisionId);
+    await chooseDecisionOption(page, procedureId, decisionId, "correct");
+    await expect(page.getByTestId("procedure-decision-feedback")).toContainText("Correto.");
+    violations = await seriousViolations(page);
+    if (violations.length > 0) failures.guiadoAcerto = violations;
+
+    await page.getByRole("button", { name: "Voltar aos procedimentos" }).click();
+    const reviewStart = page.getByTestId("procedure-review-start");
+    await expect(reviewStart).toBeVisible();
+    violations = await seriousViolations(page);
+    if (violations.length > 0) failures.listaRevisao = violations;
+
+    await reviewStart.click();
+    await expect(page.getByTestId("procedure-review-card")).toBeVisible();
+    violations = await seriousViolations(page);
+    if (violations.length > 0) failures.revisao = violations;
+    await page.getByRole("button", { name: "Voltar aos procedimentos" }).click();
+
+    await page.getByTestId("challenge-start").first().click();
+    await expect(page.getByTestId("challenge-board")).toBeVisible();
+    await page.getByTestId("challenge-hint-button").click();
+    await expect(page.getByTestId("challenge-hint")).toBeVisible();
+    violations = await seriousViolations(page);
+    if (violations.length > 0) failures.desafioDica = violations;
+
+    await page.getByTestId("challenge-option").filter({ hasText: "Prepare o carro" }).click();
+    await expect(page.getByTestId("challenge-decisions")).toBeVisible();
+    violations = await seriousViolations(page);
+    if (violations.length > 0) failures.desafioDecisao = violations;
+
+    await chooseDecisionOption(page, procedureId, decisionId, "wrong");
+    await expect(page.getByTestId("procedure-decision-feedback")).toBeVisible();
+    violations = await seriousViolations(page);
+    if (violations.length > 0) failures.desafioErro = violations;
 
     expect(failures).toEqual({});
   });

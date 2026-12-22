@@ -38,14 +38,16 @@ for (const path of Object.keys(itemModules).sort((a, b) => a.localeCompare(b))) 
 
 const bankCache = new Map<string, LearningBank>();
 const pendingBanks = new Map<string, Promise<LearningBank>>();
+const skillsCache = new Map<string, LearningSkill[]>();
+const pendingSkills = new Map<string, Promise<LearningSkill[]>>();
 
-/** Carrega sob demanda o banco curado de habilidades e itens do veículo. */
-export function loadLearningBank(vehicleId: string): Promise<LearningBank> {
-  const cached = bankCache.get(vehicleId);
+/** Carrega sob demanda apenas as competências do veículo (sem o banco de itens). */
+export function loadLearningSkills(vehicleId: string): Promise<LearningSkill[]> {
+  const cached = skillsCache.get(vehicleId);
   if (cached) {
     return Promise.resolve(cached);
   }
-  const pending = pendingBanks.get(vehicleId);
+  const pending = pendingSkills.get(vehicleId);
   if (pending) {
     return pending;
   }
@@ -60,6 +62,33 @@ export function loadLearningBank(vehicleId: string): Promise<LearningBank> {
       const raw = await loader();
       skills.push(...LearningSkillListSchema.parse(raw));
     }
+    skillsCache.set(vehicleId, skills);
+    return skills;
+  })()
+    .catch((error: unknown) => {
+      throw new Error(`Falha ao carregar as competências de "${vehicleId}".`, { cause: error });
+    })
+    .finally(() => {
+      pendingSkills.delete(vehicleId);
+    });
+
+  pendingSkills.set(vehicleId, promise);
+  return promise;
+}
+
+/** Carrega sob demanda o banco curado de habilidades e itens do veículo. */
+export function loadLearningBank(vehicleId: string): Promise<LearningBank> {
+  const cached = bankCache.get(vehicleId);
+  if (cached) {
+    return Promise.resolve(cached);
+  }
+  const pending = pendingBanks.get(vehicleId);
+  if (pending) {
+    return pending;
+  }
+
+  const promise = (async () => {
+    const skills = await loadLearningSkills(vehicleId);
 
     const items: LearningItem[] = [];
     for (const path of itemPaths.get(vehicleId) ?? []) {

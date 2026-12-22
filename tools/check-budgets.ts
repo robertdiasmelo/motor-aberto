@@ -103,6 +103,7 @@ const checks: BudgetCheck[] = [
   {
     label: "JS inicial do shell (gzip)",
     // 145 → 150 KB: filtro de fichas Nível 2/Oficina (workshopOnly) e sincronização de densidade.
+    // Bloco 4: DecisionCard/ProcedureSkills e procedureAdapter/mastery em chunks lazy mantêm o shell abaixo de 150 KB.
     actual: catalogJs.reduce((total, file) => total + gzipSize(join(ASSETS_DIR, file)), 0),
     limit: 150 * KB,
     format: "kb",
@@ -116,6 +117,7 @@ const checks: BudgetCheck[] = [
     // 290 → 305 KB (Bloco 3): GuidedPathView com prática/feedback/mapa de competências,
     // guided-path com missões/respostas modelo e 13 itens curados de transmissão,
     // alimentação/escape, elétrica e cabine (~13,7 KB gzip extras).
+    // Bloco 4: 21 decisões em 8 procedimentos, DecisionCard lazy e procedureAdapter (~9,9 KB gzip) seguem sob o teto de 305 KB.
     actual: contentJs.reduce((total, file) => total + gzipSize(join(ASSETS_DIR, file)), 0),
     limit: 305 * KB,
     format: "kb",

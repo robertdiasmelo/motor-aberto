@@ -21,7 +21,51 @@
         "title": "Prepare o carro",
         "instruction": "Estacione em local plano, desligue o motor e espere esfriar.",
         "partIds": [],
-        "tools": []
+        "tools": [],
+        "decisions": [
+          {
+            "id": "dec.engine.valve-cover.prepare",
+            "kind": "safety",
+            "prompt": "Antes de abrir a tampa de válvulas, qual preparo evita queimaduras e sujeira no cabeçote?",
+            "options": [
+              {
+                "id": "opt.dec.engine.valve-cover.prepare.a",
+                "text": "Desligar o motor, esperar esfriar e limpar ao redor da tampa antes de soltar os parafusos.",
+                "correct": true,
+                "feedback": "Correto: motor frio e limpeza prévia protegem contra queimaduras e sujeira no cabeçote.",
+                "contentRefs": [
+                  "part.engine.valve-cover",
+                  "part.engine.valve-cover-gasket",
+                  "proc.engine.valve-cover-gasket"
+                ],
+                "sourceIds": []
+              },
+              {
+                "id": "opt.dec.engine.valve-cover.prepare.b",
+                "text": "Abrir a tampa com o motor morno e soprar a sujeira para o cabeçote depois.",
+                "correct": false,
+                "misconception": "abrir-morno-sujeira",
+                "feedback": "Errado: o procedimento pede motor frio e limpeza prévia ao redor da tampa.",
+                "consequence": "Sujeira pode cair no comando e o motor morno ainda oferece risco de queimadura.",
+                "contentRefs": [],
+                "sourceIds": []
+              },
+              {
+                "id": "opt.dec.engine.valve-cover.prepare.c",
+                "text": "Soltar os parafusos com o motor em marcha lenta para aliviar a pressão interna.",
+                "correct": false,
+                "misconception": "motor-ligado",
+                "feedback": "Errado: o motor fica desligado e frio antes de qualquer serviço na tampa.",
+                "consequence": "Óleo respinga e há risco de queimadura ou ferimento pelo motor em movimento.",
+                "contentRefs": [],
+                "sourceIds": []
+              }
+            ],
+            "explanation": "O serviço começa com motor desligado e frio, limpando ao redor da tampa para evitar que sujeira caia no cabeçote.",
+            "skillIds": ["skill.engine.valve-cover-torque"],
+            "sourceIds": ["manual-haynes-golf-jetta-mk2", "manual-ap1800-vw-ford"]
+          }
+        ]
       },
       {
         "id": "proc.engine.valve-cover-gasket.step-2",
@@ -67,7 +111,55 @@
           "value": 10,
           "unit": "Nm",
           "notes": "Haynes 1.6/1.8 8V; há tabela brasileira citando 15 Nm — confirmar no manual do veículo."
-        }
+        },
+        "decisions": [
+          {
+            "id": "dec.engine.valve-cover.torque",
+            "kind": "torque",
+            "prompt": "Qual torque e sequência usar nos parafusos da tampa de válvulas do AP-1600?",
+            "options": [
+              {
+                "id": "opt.dec.engine.valve-cover.torque.a",
+                "text": "10 Nm, em cruz e em duas etapas, sem exceder para não deformar a tampa de alumínio.",
+                "correct": true,
+                "feedback": "Correto: 10 Nm em cruz e duas etapas é a referência que evita deformar a tampa e vazar óleo.",
+                "contentRefs": [
+                  "part.engine.valve-cover",
+                  "part.engine.valve-cover-gasket",
+                  "kit.engine.valve-cover.seals"
+                ],
+                "sourceIds": []
+              },
+              {
+                "id": "opt.dec.engine.valve-cover.torque.b",
+                "text": "15 Nm, em sequência linear, apertando até sentir que a tampa assentou no cabeçote.",
+                "correct": false,
+                "misconception": "torque-15nm",
+                "feedback": "Errado: a referência divergente de 15 Nm pode empenar a tampa de alumínio.",
+                "consequence": "A tampa de alumínio pode deformar e voltar a vazar óleo.",
+                "contentRefs": [],
+                "sourceIds": []
+              },
+              {
+                "id": "opt.dec.engine.valve-cover.torque.c",
+                "text": "20 Nm em cruz, com adesivo na junta para compensar a pressão do óleo do motor.",
+                "correct": false,
+                "misconception": "20nm-adesivo",
+                "feedback": "Errado: 20 Nm excede a referência e a junta nova vai seca, sem adesivo.",
+                "consequence": "O excesso de torque deforma a tampa e o adesivo pode obstruir a vedação.",
+                "contentRefs": [],
+                "sourceIds": []
+              }
+            ],
+            "explanation": "A referência adotada é 10 Nm em cruz e duas etapas, com junta seca; a tabela divergente de 15 Nm pode deformar a tampa de alumínio.",
+            "skillIds": ["skill.engine.valve-cover-torque"],
+            "sourceIds": [
+              "manual-haynes-golf-jetta-mk2",
+              "manual-ap1800-vw-ford",
+              "manual-reparacion-gol-g2"
+            ]
+          }
+        ]
       },
       {
         "id": "proc.engine.valve-cover-gasket.step-7",
@@ -126,7 +218,51 @@
         "title": "Eleve o carro com segurança",
         "instruction": "Eleve o carro no ponto correto e apoie nos cavaletes antes de ir para baixo.",
         "partIds": [],
-        "tools": ["macaco", "cavaletes"]
+        "tools": ["macaco", "cavaletes"],
+        "decisions": [
+          {
+            "id": "dec.engine.crankcase.lift",
+            "kind": "safety",
+            "prompt": "Qual apoio é seguro antes de trabalhar embaixo do carro para trocar a junta do cárter?",
+            "options": [
+              {
+                "id": "opt.dec.engine.crankcase.lift.a",
+                "text": "Apoiar o carro em cavaletes firmes no piso plano e conferir a estabilidade antes de ir para baixo.",
+                "correct": true,
+                "feedback": "Correto: cavaletes em piso firme sustentam o carro com segurança durante o serviço embaixo.",
+                "contentRefs": [
+                  "part.engine.crankcase",
+                  "part.engine.crankcase-gasket",
+                  "proc.engine.crankcase-gasket"
+                ],
+                "sourceIds": []
+              },
+              {
+                "id": "opt.dec.engine.crankcase.lift.b",
+                "text": "Levantar com o macaco e trabalhar logo embaixo enquanto o carro estiver apoiado nele.",
+                "correct": false,
+                "misconception": "so-macaco",
+                "feedback": "Errado: o macaco não sustenta o carro durante o serviço embaixo; use cavaletes.",
+                "consequence": "O macaco pode ceder e deixar o carro cair sobre quem estiver embaixo.",
+                "contentRefs": [],
+                "sourceIds": []
+              },
+              {
+                "id": "opt.dec.engine.crankcase.lift.c",
+                "text": "Erguer só uma roda no macaco e manter o motor ligado para o óleo escoar mais rápido.",
+                "correct": false,
+                "misconception": "roda-unica-motor-ligado",
+                "feedback": "Errado: o carro precisa de apoio firme nas quatro rodas ou no eixo e o motor fica desligado.",
+                "consequence": "Há risco de queda do carro e queimaduras com óleo quente em movimento.",
+                "contentRefs": [],
+                "sourceIds": []
+              }
+            ],
+            "explanation": "O carro deve ser erguido e apoiado em cavaletes firmes em piso plano; o macaco serve para elevar, não para sustentar o serviço.",
+            "skillIds": ["skill.engine.crankcase-sealing"],
+            "sourceIds": ["manual-ap1800-vw-ford", "manual-haynes-golf-jetta-mk2"]
+          }
+        ]
       },
       {
         "id": "proc.engine.crankcase-gasket.step-2",
@@ -174,7 +310,55 @@
           "value": 20,
           "unit": "Nm",
           "notes": "Parafusos M6 de fixação do cárter — manual técnico AP 1800 p. 104 e Haynes 1.6/1.8 8V."
-        }
+        },
+        "decisions": [
+          {
+            "id": "dec.engine.crankcase.torque",
+            "kind": "torque",
+            "prompt": "Ao recolocar o cárter, qual torque e ordem de aperto dos parafusos M6 estão corretos?",
+            "options": [
+              {
+                "id": "opt.dec.engine.crankcase.torque.a",
+                "text": "20 Nm em cruz, em duas etapas, com junta seca e sem adesivo nas faces.",
+                "correct": true,
+                "feedback": "Correto: 20 Nm em cruz e duas etapas distribuem o aperto sem deformar o cárter; a junta é seca.",
+                "contentRefs": [
+                  "part.engine.crankcase",
+                  "part.engine.crankcase-gasket",
+                  "proc.engine.crankcase-gasket"
+                ],
+                "sourceIds": []
+              },
+              {
+                "id": "opt.dec.engine.crankcase.torque.b",
+                "text": "60 Nm em sequência linear, com adesivo de silicone para reforçar a vedação.",
+                "correct": false,
+                "misconception": "60nm-adesivo",
+                "feedback": "Errado: 60 Nm excede muito os 20 Nm e o adesivo não substitui a junta seca.",
+                "consequence": "Os parafusos M6 e a borda do cárter de aço estampado deformam ou espanam.",
+                "contentRefs": [],
+                "sourceIds": []
+              },
+              {
+                "id": "opt.dec.engine.crankcase.torque.c",
+                "text": "10 Nm em cruz, em três etapas, reutilizando a junta antiga depois de limpa.",
+                "correct": false,
+                "misconception": "10nm-junta-velha",
+                "feedback": "Errado: o torque de referência é 20 Nm e a junta do cárter deve ser nova e seca.",
+                "consequence": "A junta comprimida volta a vazar e o aperto frouxo solta os parafusos M6.",
+                "contentRefs": [],
+                "sourceIds": []
+              }
+            ],
+            "explanation": "Os parafusos M6 do cárter pedem 20 Nm em cruz e em duas etapas, com junta seca e sem adesivo.",
+            "skillIds": ["skill.engine.crankcase-sealing"],
+            "sourceIds": [
+              "manual-ap1800-vw-ford",
+              "manual-reparacion-gol-g2",
+              "manual-haynes-golf-jetta-mk2"
+            ]
+          }
+        ]
       },
       {
         "id": "proc.engine.crankcase-gasket.step-7",
@@ -256,7 +440,56 @@
         "instruction": "Gire o motor manualmente até a marca OT do volante alinhar-se à referência. Confira a marca da polia do comando na face superior do cabeçote e o rotor do distribuidor apontando para o cilindro 1.",
         "partIds": ["part.engine.crankshaft", "part.engine.camshaft", "part.engine.valves"],
         "tools": ["chave 19 mm"],
-        "warning": "Não gire o virabrequim com a correia removida: risco de colisão entre pistões e válvulas."
+        "warning": "Não gire o virabrequim com a correia removida: risco de colisão entre pistões e válvulas.",
+        "decisions": [
+          {
+            "id": "dec.engine.timing-belt.marks",
+            "kind": "verification",
+            "prompt": "Depois de alinhar a marca OT do volante, o que mais precisa ser conferido antes de soltar a correia?",
+            "options": [
+              {
+                "id": "opt.dec.engine.timing-belt.marks.a",
+                "text": "A marca da polia do comando no topo do cabeçote e o rotor do distribuidor no cilindro 1.",
+                "correct": true,
+                "feedback": "Correto: OT do volante, marca do comando e rotor no cilindro 1 formam o conjunto de referência do sincronismo.",
+                "contentRefs": [
+                  "part.engine.timing-belt",
+                  "part.engine.camshaft",
+                  "part.engine.crankshaft",
+                  "proc.engine.timing-belt"
+                ],
+                "sourceIds": []
+              },
+              {
+                "id": "opt.dec.engine.timing-belt.marks.b",
+                "text": "A posição do pedal do acelerador e o nível do óleo do cárter antes de remover a tampa.",
+                "correct": false,
+                "misconception": "so-ot-volante",
+                "feedback": "Errado: o procedimento exige conferir comando e rotor no cilindro 1, não pedal e nível de óleo.",
+                "consequence": "O sincronismo pode ser perdido e a correia nova ficar fora de fase.",
+                "contentRefs": [],
+                "sourceIds": []
+              },
+              {
+                "id": "opt.dec.engine.timing-belt.marks.c",
+                "text": "Somente a tensão da correia de acessórios Poly-V e o alinhamento da polia da bomba d’água.",
+                "correct": false,
+                "misconception": "so-poly-v",
+                "feedback": "Errado: a Poly-V aciona acessórios; o sincronismo confere OT, comando e rotor.",
+                "consequence": "A referência de sincronismo fica incompleta e o motor pode sair de ponto.",
+                "contentRefs": [],
+                "sourceIds": []
+              }
+            ],
+            "explanation": "Além do OT do volante, confira a marca da polia do comando no topo do cabeçote e o rotor do distribuidor apontando para o cilindro 1.",
+            "skillIds": ["skill.engine.timing-belt"],
+            "sourceIds": [
+              "manual-ap1800-vw-ford",
+              "contitech-manual-correias-2015",
+              "manual-haynes-golf-jetta-mk2"
+            ]
+          }
+        ]
       },
       {
         "id": "proc.engine.timing-belt.step-3",
@@ -274,7 +507,56 @@
         "instruction": "Afrouxe a porca do tensor e remova a correia dentada. Evite movimentar o virabrequim e o comando depois de removê-la.",
         "partIds": ["part.engine.timing-tensioner", "part.engine.timing-belt"],
         "tools": ["ferramenta para tensionar o tensor (ou alicate de bico)"],
-        "warning": "Sem a correia, não gire o motor: há risco de colisão pistão × válvula."
+        "warning": "Sem a correia, não gire o motor: há risco de colisão pistão × válvula.",
+        "decisions": [
+          {
+            "id": "dec.engine.timing-belt.crank-safety",
+            "kind": "safety",
+            "prompt": "Com a correia dentada removida, um colega sugere girar o virabrequim para facilitar o acesso. O que fazer?",
+            "options": [
+              {
+                "id": "opt.dec.engine.timing-belt.crank-safety.a",
+                "text": "Interromper o giro: sem a correia, pistões e válvulas podem colidir e danificar o motor.",
+                "correct": true,
+                "feedback": "Correto: com a correia fora, girar o virabrequim livre pode causar colisão interna entre pistões e válvulas.",
+                "contentRefs": [
+                  "part.engine.timing-belt",
+                  "part.engine.valves",
+                  "part.engine.piston",
+                  "proc.engine.timing-belt"
+                ],
+                "sourceIds": []
+              },
+              {
+                "id": "opt.dec.engine.timing-belt.crank-safety.b",
+                "text": "Girar devagar pelo comando; o risco é a correia nova escapar da polia depois.",
+                "correct": false,
+                "misconception": "risco-menor",
+                "feedback": "Errado: girar sem a correia tira o sincronismo e pode causar colisão entre pistões e válvulas.",
+                "consequence": "Pistões e válvulas podem se chocar e amassar componentes internos caros.",
+                "contentRefs": [],
+                "sourceIds": []
+              },
+              {
+                "id": "opt.dec.engine.timing-belt.crank-safety.c",
+                "text": "Girar no sentido horário com as velas removidas, pois sem compressão não há risco de contato.",
+                "correct": false,
+                "misconception": "sentido-horario-sem-velas",
+                "feedback": "Errado: o contato mecânico entre pistões e válvulas independe da compressão.",
+                "consequence": "O risco de colisão pistão × válvula continua mesmo sem as velas.",
+                "contentRefs": [],
+                "sourceIds": []
+              }
+            ],
+            "explanation": "Sem a correia, virabrequim e comando ficam independentes; girar o motor pode fazer pistões e válvulas colidirem.",
+            "skillIds": ["skill.engine.timing-belt"],
+            "sourceIds": [
+              "manual-ap1800-vw-ford",
+              "contitech-manual-correias-2015",
+              "manual-reparacion-gol-g2"
+            ]
+          }
+        ]
       },
       {
         "id": "proc.engine.timing-belt.step-5",
@@ -300,7 +582,55 @@
           "value": 45,
           "unit": "Nm",
           "notes": "Porca M10 do tensor — manual técnico AP 1800 p. 104, manual de reparação Gol p. 53 e Haynes 1.6/1.8 8V."
-        }
+        },
+        "decisions": [
+          {
+            "id": "dec.engine.timing-belt.tension",
+            "kind": "torque",
+            "prompt": "Qual combinação de tensão da correia e torque da porca do tensor está correta?",
+            "options": [
+              {
+                "id": "opt.dec.engine.timing-belt.tension.a",
+                "text": "Correia torcendo cerca de 90° entre as polias e porca do tensor a 45 Nm.",
+                "correct": true,
+                "feedback": "Correto: torção de aproximadamente 90° e porca M10 do tensor a 45 Nm são as referências do manual.",
+                "contentRefs": [
+                  "part.engine.timing-belt",
+                  "part.engine.timing-tensioner",
+                  "proc.engine.timing-belt"
+                ],
+                "sourceIds": []
+              },
+              {
+                "id": "opt.dec.engine.timing-belt.tension.b",
+                "text": "Correia esticada ao máximo e porca do tensor apertada a 80 Nm para não folgar.",
+                "correct": false,
+                "misconception": "tensor-80nm",
+                "feedback": "Errado: o manual indica 45 Nm e torção de ~90°; 80 Nm é excesso de torque.",
+                "consequence": "O excesso de tensão danifica rolamentos, tensor e a própria correia.",
+                "contentRefs": [],
+                "sourceIds": []
+              },
+              {
+                "id": "opt.dec.engine.timing-belt.tension.c",
+                "text": "Correia frouxa, sem torção possível, e porca do tensor encostada com 20 Nm.",
+                "correct": false,
+                "misconception": "correia-frouxa-20nm",
+                "feedback": "Errado: correia frouxa pula dentes; o tensor vai a 45 Nm com torção de ~90°.",
+                "consequence": "A correia pode pular dentes e desalinhar o sincronismo do motor.",
+                "contentRefs": [],
+                "sourceIds": []
+              }
+            ],
+            "explanation": "A correia deve poder ser torcida cerca de 90° entre as polias do comando e intermediária, e a porca do tensor aperta a 45 Nm.",
+            "skillIds": ["skill.engine.timing-belt"],
+            "sourceIds": [
+              "manual-ap1800-vw-ford",
+              "manual-reparacion-gol-g2",
+              "manual-haynes-golf-jetta-mk2"
+            ]
+          }
+        ]
       },
       {
         "id": "proc.engine.timing-belt.step-7",
@@ -320,7 +650,56 @@
           "unit": "Nm",
           "notes": "Reapertar a porca do tensor após o ajuste de tensão — manual técnico AP 1800 p. 104 e Haynes."
         },
-        "verification": "Marcas OT, comando e rotor alinhadas após 2 giros; correia torce cerca de 90° entre as polias."
+        "verification": "Marcas OT, comando e rotor alinhadas após 2 giros; correia torce cerca de 90° entre as polias.",
+        "decisions": [
+          {
+            "id": "dec.engine.timing-belt.two-turns",
+            "kind": "verification",
+            "prompt": "Depois de instalar e tensionar a correia nova, o que fazer antes de fechar as tampas?",
+            "options": [
+              {
+                "id": "opt.dec.engine.timing-belt.two-turns.a",
+                "text": "Dar dois giros manuais no virabrequim e reconferir OT, comando e rotor no cilindro 1.",
+                "correct": true,
+                "feedback": "Correto: dois giros manuais com a correia no lugar e a reconferência das marcas confirmam o sincronismo.",
+                "contentRefs": [
+                  "part.engine.timing-belt",
+                  "part.engine.crankshaft",
+                  "part.engine.camshaft",
+                  "proc.engine.timing-belt"
+                ],
+                "sourceIds": []
+              },
+              {
+                "id": "opt.dec.engine.timing-belt.two-turns.b",
+                "text": "Acionar o motor de partida com a tampa aberta para ver se as marcas continuam alinhadas.",
+                "correct": false,
+                "misconception": "motor-de-partida-tampa-aberta",
+                "feedback": "Errado: o motor precisa ser girado manualmente, com as tampas colocadas e sem partida.",
+                "consequence": "A partida com tampa aberta joga óleo e pode prender dedos ou ferramentas nas polias.",
+                "contentRefs": [],
+                "sourceIds": []
+              },
+              {
+                "id": "opt.dec.engine.timing-belt.two-turns.c",
+                "text": "Fechar tudo e dar meia volta no virabrequim sem conferir as marcas de novo.",
+                "correct": false,
+                "misconception": "meia-volta-sem-reconferir",
+                "feedback": "Errado: são dois giros manuais completos e a reconferência das marcas antes de concluir.",
+                "consequence": "Um erro de um dente no sincronismo passa despercebido e causa falha ou perda de potência.",
+                "contentRefs": [],
+                "sourceIds": []
+              }
+            ],
+            "explanation": "Com a correia instalada, dê dois giros manuais no virabrequim e reconfira OT do volante, marca do comando e rotor no cilindro 1 antes de fechar; a torção de ~90° também deve ser mantida.",
+            "skillIds": ["skill.engine.timing-belt"],
+            "sourceIds": [
+              "contitech-manual-correias-2015",
+              "manual-ap1800-vw-ford",
+              "manual-reparacion-gol-g2"
+            ]
+          }
+        ]
       },
       {
         "id": "proc.engine.timing-belt.step-8",

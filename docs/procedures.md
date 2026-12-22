@@ -1,6 +1,6 @@
 # Procedimentos guiados
 
-O player de procedimentos transforma o catálogo em uma sequência prática de aprendizado. Ele já funciona com o viewer placeholder e com três procedimentos do AP-1600: junta da tampa de válvulas, junta do cárter e troca da correia dentada.
+O player de procedimentos transforma o catálogo em uma sequência prática de aprendizado e hoje cobre os 59 procedimentos do Gol G2 (17 sistemas), sendo 8 deles procedimentos-chave com decisões críticas e consequências. O viewer 3D destaca as peças da etapa e o player mantém o funcionamento em procedimentos sem decisões (como os 51 restantes).
 
 ## Fluxo
 
@@ -12,23 +12,38 @@ O player de procedimentos transforma o catálogo em uma sequência prática de a
 6. O usuário avança, volta ou pula para uma etapa pelo trilho numerado.
 7. Ao concluir, o progresso é salvo em `localStorage` e o card exibe “concluído”.
 
-## Modo desafio
+## Decisões nas etapas (Bloco 4)
 
-Cada procedimento também pode ser iniciado em **Modo desafio**:
+Passos críticos podem declarar `decisions[]` (opcional, `[]` por padrão) com `kind` `tool`, `torque`, `order`, `verification` ou `safety`, enunciado, 3–4 alternativas (exatamente uma correta), `feedback`, `misconception` e `consequence` nos distratores, `explanation`, `skillIds`, `contentRefs`, `sourceIds` e fontes da decisão. O content lint (`pnpm content:lint`) valida referências, fontes, IDs únicos, anti-vazamento, pistas absolutas, equilíbrio de comprimento e consequência obrigatória em cada erro.
 
-1. As etapas aparecem embaralhadas, só com o título da ação.
-2. O usuário escolhe qual é o próximo passo; a instrução, ferramentas e avisos só são revelados depois do acerto.
-3. Um erro mostra feedback imediato e conta para o placar; a etapa só pontua como “de primeira” se for escolhida sem erro desde a etapa anterior.
-4. Ao completar a sequência, o desafio é concluído com percentual de acertos de primeira, total de tentativas erradas e melhor resultado.
-5. O melhor resultado fica salvo por procedimento em `localStorage` e aparece no card; concluir o desafio também marca o procedimento como concluído.
+São **21 decisões em 8 procedimentos-chave**:
 
-A chave usada no navegador é:
+- `proc.engine.valve-cover-gasket`: preparo seguro (motor frio/limpeza) e torque **10 Nm em cruz, duas etapas** (distrator de 15 Nm deforma a tampa).
+- `proc.engine.crankcase-gasket`: apoio em cavaletes e **20 Nm em cruz** com junta seca (M6).
+- `proc.engine.timing-belt`: OT/comando/rotor no PMS, nunca girar o virabrequim sem correia, **dois giros manuais** com reconferência e tensor **45 Nm** / torção ~90°.
+- `proc.engine.oil-change`: bujão **30 Nm** com anel novo e **3,5 L** de 15W-40 ou 20W-50 API SL ou superior com filtro.
+- `proc.ignition.spark-plugs`: ordem **1-3-4-2**, folga de eletrodo medida e conferida no manual da unidade (fontes divergem) e velas **25 Nm** em M14×1,25.
+- `proc.cooling.coolant-check`: nunca abrir quente, nível entre mínimo/máximo com motor frio e mistura **40% aditivo VW N-052.774-A060 (ou G11) + 60% água**.
+- `proc.brakes.pad-replace`: cavaletes (nunca só o macaco), pistão recolhido com ferramenta/limpeza e pedal bombeado/teste em baixa velocidade.
+- `proc.brakes.bleed`: sangrar do cilindro/pinça mais distante ao mais próximo e conferir pedal firme sem vazamentos.
+
+### Modos
+
+- **Guiado:** instrução visível e decisões inline. Resposta errada mostra consequência, misconception, como corrigir, fonte e “Tentar novamente”; o avanço fica bloqueado até a decisão da etapa estar correta. O resultado mostra **Segurança, Especificações, Ordem e Autonomia**, competências praticadas (nível/domínio) e falhas registradas.
+- **Desafio de execução:** etapas embaralhadas (só o título), com dicas progressivas opcionais derivadas de ferramentas, peças, atenção/torque/verificação e início da instrução. Ao acertar a próxima etapa, se houver decisões, a instrução continua oculta até resolvê-las (com consequência e retry). O placar de etapas “de primeira” e o relatório de decisões ficam separados; a ordem das etapas entra na métrica **Ordem**.
+- **Revisão:** o card do procedimento (e o resultado) oferece “Revisar decisões erradas (N)” quando há decisões com `needsReview` no `LearnerModel`. A revisão refaz apenas essas decisões; acertar na revisão limpa o marcador.
+
+O resultado de todas as decisões alimenta as competências do `LearnerModel` (domínio, misconceptions e revisão espaçada de 10 min para a próxima revisão), compartilhado com o Desafio de Raciocínio e a Trilha. `ProcedureDecisionCard`/`ProcedureDecisionReport`/`ProcedureSkills` e o adaptador do motor de aprendizagem ficam em chunks lazy. Procedimentos sem decisões continuam funcionando no guiado e no desafio, sem relatório de decisões.
+
+Chaves no `localStorage` (namespace por veículo, incluídas no backup):
 
 ```text
-motor-aberto:challenge-best
+motor-aberto:<vehicleId>:learning-v1   # LearnerModel v1: procedures/decisions + skills
+motor-aberto:<vehicleId>:challenge-best # melhor desafio de ordem de etapas
+motor-aberto:<vehicleId>:completed-procedures
 ```
 
-Formato: objeto `procedimentoId → { firstTry, total }`. A ordem embaralhada é gerada no cliente e nunca altera a ordem canônica do conteúdo.
+O desafio de ordem continua usando `motor-aberto:challenge-best` como antes (objeto `procedimentoId → { firstTry, total }`); o `LearnerModel` guarda `procedures[procedureId]` com `attempts`, `completed`, `bestScore` e `decisions[decisionId]` com `attempts`, `failures`, `needsReview` e `lastResultAt`.
 
 ## Conteúdo
 
@@ -42,10 +57,10 @@ Cada procedimento tem:
 
 - `title`, `slug`, `difficulty`, `estimatedMinutes`;
 - `tools`, `partIds`, `safety`;
-- `steps` com `order`, `title`, `instruction`, `partIds`, `tools`, `torque`, `warning` e `verification`;
-- `sources` e `review`.
+- `steps` com `order`, `title`, `instruction`, `partIds`, `tools`, `torque`, `warning`, `verification` e `decisions[]` opcional;
+- `sources` e `review` (as decisões também têm fontes próprias).
 
-Os três procedimentos atuais estão com status `reviewed`: passo a passo e torques conferidos contra o manual técnico AP 1800 (VW/Ford), o manual de reparação Gol G2, o Haynes Golf/Jetta Mk2 1.6/1.8 8V e o manual ContiTech de correias. Torques de referência: tampa de válvulas **10 Nm**; parafusos M6 do cárter **20 Nm**; bujão do cárter **30 Nm**; porca do tensor da correia **45 Nm**; polia do virabrequim **20 Nm** (com observação de divergência); tampas da distribuição **10 Nm**. A etapa mostra o torque no player (modo guiado e modo desafio). Onde há divergência entre fontes, a observação aparece junto ao torque. Falta apenas a conferência física no veículo.
+Os procedimentos do Gol estão com status `reviewed`: passo a passo e torques conferidos contra o manual técnico AP 1800 (VW/Ford), o manual de reparação Gol G2, o Haynes Golf/Jetta Mk2 1.6/1.8 8V e o manual ContiTech de correias. Torques de referência: tampa de válvulas **10 Nm**; parafusos M6 do cárter **20 Nm**; bujão do cárter **30 Nm** (anel novo); porca do tensor da correia **45 Nm**; polia do virabrequim **20 Nm** (com observação de divergência); tampas da distribuição **10 Nm**; velas **25 Nm** (M14×1,25). A etapa mostra o torque no player (modo guiado e desafio). Onde há divergência entre fontes, a observação aparece junto ao torque; a folga dos eletrodos das velas ainda não está consolidada e deve ser conferida no manual da unidade. Falta a conferência física no veículo.
 
 ## Regras de foco
 
@@ -77,8 +92,8 @@ A lista pode ser copiada como texto ou baixada em CSV (`;`), pronta para levar �
 
 ## Testes
 
-- Unitários: foco das peças, cálculo de progresso, última etapa, embaralhamento, validação de ordem e placar do desafio.
-- E2E: lista, início, avanço/volta, conclusão, persistência após reload, destaque da peça, segurança, ferramentas, modo desafio e mobile.
+- Unitários: foco das peças, cálculo de progresso, última etapa, embaralhamento, dicas progressivas, validação de ordem, placar do desafio, motor de decisões (`answerProcedureDecision`/`finishProcedureRun`), relatório Segurança/Especificações/Ordem/Autonomia, filtro de revisão, lint de decisões e banco curado (8 procedimentos/21 decisões/30 habilidades).
+- E2E: lista, início, avanço/volta, conclusão, persistência após reload, destaque da peça, segurança, ferramentas, modo desafio, guiado com erro/consequência/retry/relatório/revisão, desafio de execução com dicas/decisões/relatório, procedimento sem decisões, mobile 390 px sem rolagem e axe das telas de decisão.
 
 ```bash
 pnpm test

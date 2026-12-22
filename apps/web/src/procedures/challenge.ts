@@ -39,6 +39,45 @@ export function isNextChallengeStep(
   return procedure.steps[completedCount]?.id === stepId;
 }
 
+export function buildChallengeHints(
+  step: ProcedureStep,
+  partNames: readonly string[] = [],
+): string[] {
+  const hints: string[] = [];
+  const push = (hint: string | null | undefined) => {
+    const value = hint?.trim();
+    if (value && !hints.includes(value) && hints.length < 3) {
+      hints.push(value);
+    }
+  };
+
+  if (step.tools.length > 0) {
+    push(`Ferramentas: ${step.tools.join(" · ")}.`);
+  }
+  if (partNames.length > 0) {
+    push(`Peças envolvidas: ${partNames.join(" · ")}.`);
+  }
+  if (step.warning) {
+    push(`Atenção: ${step.warning}`);
+  } else if (step.torque) {
+    push(
+      `Torque de referência: ${step.torque.value} ${step.torque.unit}${
+        step.torque.notes ? ` — ${step.torque.notes}` : ""
+      }`,
+    );
+  } else if (step.verification) {
+    push(`Conferência: ${step.verification}`);
+  }
+
+  if (hints.length === 0) {
+    const words = step.instruction.trim().split(/\s+/);
+    const preview = words.slice(0, 8).join(" ");
+    push(`A instrução começa com: “${preview}${words.length > 8 ? "…" : ""}”.`);
+  }
+
+  return hints;
+}
+
 export function getChallengeProgress(totalSteps: number, completedCount: number): number {
   if (totalSteps <= 0) {
     return 0;

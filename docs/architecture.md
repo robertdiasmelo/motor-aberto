@@ -84,7 +84,7 @@ Unity/Unreal entram apenas se um dia precisarmos de física real de montagem ou 
 
 ## Procedimentos guiados
 
-- `apps/web/src/procedures/ProceduresView.tsx` consome o JSON de procedimentos.
+- `apps/web/src/procedures/ProceduresView.tsx` consome o JSON de procedimentos e integra decisões críticas (Guiado, Desafio de execução com dicas progressivas e Revisão), com `DecisionCard`/`ProcedureDecisionReport`/`ProcedureSkills` e o adaptador do motor de aprendizagem em chunks lazy (`apps/web/src/learning/procedureAdapter.ts`).
 - O player controla etapa atual, progresso, navegação e conclusão.
 - O viewer recebe `focusPartIds` da etapa e destaca as peças correspondentes.
 - Peças internas ativam a transparência automaticamente.
@@ -93,7 +93,7 @@ Unity/Unreal entram apenas se um dia precisarmos de física real de montagem ou 
 
 ## Quiz e lista de peças
 
-- A aba **Quiz** é o **Desafio de Raciocínio** (`apps/web/src/quiz/QuizView.tsx`, chunk lazy): usa o banco curado de `content/vehicles/<id>/learning/` carregado sob demanda por `apps/web/src/learning/content.ts`, com motor puro de seleção/domínio/revisão espaçada em `apps/web/src/learning/engine.ts` e `LearnerModel` v1 em `apps/web/src/learning/storage.ts`. O gerador antigo foi aposentado; `quiz-best` é migrado para `legacyQuizBest` e atualizado quando o novo desafio bate o recorde. O shell caiu para ~147 KB gzip com o QuizView em chunk lazy; conteúdo sob demanda ficou em ~277 KB gzip (limite revisto para 290 KB com justificativa) e CSS em ~18 KB (limite 19 KB).
+- A aba **Quiz** é o **Desafio de Raciocínio** (`apps/web/src/quiz/QuizView.tsx`, chunk lazy): usa o banco curado de `content/vehicles/<id>/learning/` carregado sob demanda por `apps/web/src/learning/content.ts`, com motor puro de seleção/domínio/revisão espaçada em `apps/web/src/learning/engine.ts` e `LearnerModel` v1 em `apps/web/src/learning/storage.ts`. O gerador antigo foi aposentado; `quiz-best` é migrado para `legacyQuizBest` e atualizado quando o novo desafio bate o recorde. O shell fica em ~149,9 KB gzip (limite 150 KB) com QuizView, GuidedPathView, DecisionCard e o adaptador de aprendizagem sob demanda; conteúdo sob demanda em ~300,3 KB gzip (limite 305 KB, justificado com GuidedPath/Quiz/DecisionCard e banco por veículo) e CSS em ~18,8 KB (limite 19 KB).
 - Tipos: função → peça, peça → montagem, apelido → peça e “qual não pertence”.
 - O melhor resultado fica em `localStorage` com namespace por veículo (migração das chaves antigas do Gol).
 - A lista de peças do procedimento usa os OEMs do catálogo, copia texto e gera CSV.
@@ -122,7 +122,7 @@ Unity/Unreal entram apenas se um dia precisarmos de física real de montagem ou 
 - **Tipos:** TypeScript estrito (`pnpm typecheck`).
 - **Conteúdo:** `pnpm content:lint` (referências, IDs, ciclo, fontes, privacidade, manifesto, veículos ativos e banco de aprendizagem); `pnpm learning:lint` valida habilidades, itens, anti-vazamento, plausibilidade e balanceamento.
 - **Cobertura:** `pnpm content:coverage --check` valida o inventário de lacunas contra o conteúdo/IDs e o snapshot do catálogo G2, e falha se [coverage-gol-g2.md](coverage-gol-g2.md), [plan-cobertura-gol-g2.md](plan-cobertura-gol-g2.md) ou [coverage-catalogo-gol-g2-2008.md](coverage-catalogo-gol-g2-2008.md) estiverem desatualizados; `--write` regenera os três.
-- **Unitários (Vitest):** schema, conteúdo (incluindo learning-lint), mapeamento 3D, storage, motor de aprendizagem/desafio (seleção, domínio, revisão espaçada, migração e backup), missões/recomendação da trilha, procedimentos, progresso/backup e utilidades de veículo; cobertura v8 mínima de 60% statements/lines/functions e 45% branches sobre `packages/*/src` e `apps/web/src/**/*.ts` (`pnpm test:coverage`).
+- **Unitários (Vitest):** schema, conteúdo (incluindo learning-lint e lint de decisões), mapeamento 3D, storage, motor de aprendizagem/desafio/decisões de procedimento (seleção, domínio, revisão espaçada, relatório, migração e backup), missões/recomendação da trilha, procedimentos/dicas, progresso/backup e utilidades de veículo; cobertura v8 mínima de 60% statements/lines/functions e 45% branches sobre `packages/*/src` e `apps/web/src/**/*.ts` (`pnpm test:coverage`).
 - **E2E (Playwright, build de produção em `vite preview`):** catálogo, viewer 3D (incluindo câmera por teclado), exploração, procedimentos, desafio, Desafio de Raciocínio (acerto/erro, feedback, competências, revisão, persistência, backup e migração), mobile, coleção de veículos, acessibilidade por teclado, PWA/offline real, fontes locais, resiliência de carregamento/falha com retry, onboarding, feedback, privacidade/créditos e backup local.
 - **Regressão visual:** snapshots do catálogo inicial, da cena 3D do motor e do carro completo (sólido, explodido e sistema em foco) em câmera fixa (`e2e/visual.spec.ts`), com tolerância pequena para evitar ruído de rasterização.
 - **Acessibilidade automatizada:** `@axe-core/playwright` com tags WCAG 2.0/2.1 A/AA + best-practice; falha se houver violação séria ou crítica em catálogo, 3D, procedimentos, quiz, diálogos e mobile. Contrastes e nomes acessíveis corrigidos; fundo `inert` em modais.

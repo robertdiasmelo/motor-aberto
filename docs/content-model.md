@@ -72,7 +72,7 @@ Aresta mecânica entre ocorrências: `fastens` (fixa), `sealsBetween` (veda), `m
 
 ### Procedimento
 
-Sequência guiada com ferramentas, peças, segurança e passos. Cada passo referencia peças e pode ter torque, aviso e verificação. Torques desconhecidos ficam com `torque` ausente e uma nota “confirmar no manual”; nunca inventamos valores.
+Sequência guiada com ferramentas, peças, segurança e passos. Cada passo referencia peças e pode ter torque, aviso, verificação e `decisions[]` (opcional, `[]` por padrão). Cada decisão tem `id`, `kind` (`tool`, `torque`, `order`, `verification` ou `safety`), `prompt`, 3–4 `options` (exatamente uma correta; distratores com `misconception`, `feedback` e `consequence`; refs/fontes opcionais), `explanation`, `skillIds[]` e `sourceIds[]` não vazio. Torques desconhecidos ficam com `torque` ausente e uma nota “confirmar no manual”; nunca inventamos valores. O `validateBundle` valida IDs únicos, alternativas equivalentes/desbalanceadas, vazamento de resposta, pistas absolutas, consequência obrigatória em distratores, explicação que não repete enunciado/correta, `contentRefs`/`skillIds`/fontes existentes e exige pelo menos uma fonte por decisão. O Bloco 4 adicionou 21 decisões em 8 procedimentos-chave (tampa de válvulas, cárter, correia dentada, óleo, velas, arrefecimento, pastilhas e sangria de freios) e 3 habilidades novas (30 no total).
 
 ### Detalhe progressivo (fatos, kits e insumos)
 
@@ -87,14 +87,14 @@ O lint valida IDs únicos, referências de fonte e a regra de fonte para `review
 
 ### Aprendizagem (habilidades e itens)
 
-O banco de aprendizagem fica em `content/vehicles/<vehicleId>/learning/` e é carregado em `bundle.learning` pelo `@motor-aberto/content` (o bundle web ainda não o importa — entra no Bloco 2):
+O banco de aprendizagem fica em `content/vehicles/<vehicleId>/learning/` e é carregado em `bundle.learning` pelo `@motor-aberto/content`; no app web é carregado sob demanda (`learning/content.ts`), junto com os chunks lazy do Quiz/Trilha/Procedimentos:
 
 - `learning/skills.json`: habilidades com `id` (`skill.<sistema>.<competência>`), `systemId`, `title`, `description` e `prerequisiteIds` (sem ciclos).
 - `learning/items/<sistema>.json`: itens de aprendizagem com `id` (`item.<sistema>.<slug>`), `vehicleId`, `systemId`, `kind` (taxonomia do [plano de aprendizagem](plano-aprendizagem.md): `evidence-reading`, `next-test`, `hypothesis-match`, `cause-effect`, `order`, `measurement-spec`, `safety-trap`, `cross-system`, `visual-3d`, `procedure-decision`, `case-step`, `bench-safety`, `bench-fastener`, `bench-part`, `explain-choice`), `skillIds[]`, `difficulty` 1–5, `context?`, `prompt`, `evidence?[]` (`id`, `label`, `value`, `unit?`, `sourceIds[]`, `status`), `options[3–4]` (`id`, `text`, `correct`, `misconception?`, `feedback`, `contentRefs[]`, `sourceIds[]`), `explanation`, `sourceIds[]`, `status` (`draft`/`reviewed`/`verified`), `confidence` e `tags[]`.
 
 O lint de aprendizagem roda dentro de `pnpm content:lint` e também isolado em `pnpm learning:lint` (`tools/learning-lint`): IDs únicos, sistema/skills/fontes/`contentRefs` existentes, exatamente uma alternativa correta, 3–4 alternativas com textos normalizados únicos, distratores com `misconception` e `feedback`, alternativa correta sem `misconception`, razão de comprimento entre alternativas ≤ 1,25, enunciado sem vazar o texto normalizado da correta, proibição de pistas absolutas (“sempre”, “nunca”, “apenas”) e de “todas/nenhuma das acima”, explicação que não repete enunciado/correta, evidência `reviewed` com fonte e sem `to-confirm` em gabarito, `status` diferente de `draft`, itens de aquecimento (tag `aquecimento`) limitados a 20% do banco, pelo menos 3 operações diferentes por sistema com itens, alternativas corretas não sistematicamente mais longas e distribuição A–D equilibrada (todas as posições presentes, nenhuma acima de 50%).
 
-O banco cobre **Motor** (15 itens), **Arrefecimento** (15), **Transmissão** (3), **Alimentação/Escape** (3), **Elétrica** (4) e **Cabine** (3): 27 habilidades e 43 itens em 11 operações (2 de aquecimento), nascendo todos `reviewed` — `verified` só entra com revisão humana/física, como no resto do conteúdo. A trilha guiada referencia itens por `practiceItemIds` (1–2) e guarda uma `modelAnswer` por etapa para o “Pense e explique”; o content lint valida que os itens existem e não estão em rascunho. O progresso do aprendiz fica em `LearnerModel` v1 no `localStorage` por veículo (`motor-aberto:<vehicleId>:learning-v1`), com habilidades/domínio, misconceptions, intervalos de revisão espaçada (10 min → 1 dia → 3 dias → 7 dias → 21 dias → 60 dias, zerando no erro), histórico curto de sessões e migração de `quiz-best`; entra no backup existente. A interface do Bloco 2 é o Desafio de Raciocínio em [quiz.md](quiz.md); no Bloco 3, `GuidedPathStep` ganhou `practiceItemIds` (máx. 2) e `modelAnswer`, e cada etapa da trilha virou missão com prática obrigatória, feedback/retry, recomendação adaptativa e mapa de competências na conclusão.
+O banco cobre **Motor** (15 itens), **Arrefecimento** (15), **Transmissão** (3), **Alimentação/Escape** (3), **Elétrica** (4) e **Cabine** (3): **30 habilidades e 43 itens** em 11 operações (2 de aquecimento), nascendo todos `reviewed` — `verified` só entra com revisão humana/física, como no resto do conteúdo. A trilha guiada referencia itens por `practiceItemIds` (1–2) e guarda uma `modelAnswer` por etapa para o “Pense e explique”; o content lint valida que os itens existem e não estão em rascunho. O progresso do aprendiz fica em `LearnerModel` v1 no `localStorage` por veículo (`motor-aberto:<vehicleId>:learning-v1`), com habilidades/domínio, misconceptions, intervalos de revisão espaçada (10 min → 1 dia → 3 dias → 7 dias → 21 dias → 60 dias, zerando no erro), histórico curto de sessões, `procedures` (decisões de procedimento com failures/needsReview e conclusão) e migração de `quiz-best`; entra no backup existente. A interface do Bloco 2 é o Desafio de Raciocínio em [quiz.md](quiz.md); no Bloco 3, `GuidedPathStep` ganhou `practiceItemIds` (máx. 2) e `modelAnswer`, e cada etapa da trilha virou missão com prática obrigatória, feedback/retry, recomendação adaptativa e mapa de competências na conclusão. No Bloco 4, decisões de 8 procedimentos-chave alimentam as mesmas competências (incluindo 3 habilidades novas de ignição e freios) e a revisão de erros própria; ver [procedures.md](procedures.md).
 
 ## Revisão
 
@@ -141,7 +141,8 @@ O bundle público não pode conter `vin`, `plate`, `renavam`, `engineNumber` ou 
 2. Escreva os passos na ordem real, com verificação ao final.
 3. Referencie os IDs das peças.
 4. Não invente torque: se não tiver a fonte, deixe ausente e registre a pendência.
-5. Marque `draft` e envie para revisão.
+5. Para passos críticos, adicione `decisions[]` com consequência em cada distrator, `misconception`, `feedback`, `explanation`, `skillIds` existentes e pelo menos uma fonte; rode `pnpm content:lint`.
+6. Marque `draft` e envie para revisão.
 
 ## Catálogo amigável e trilha guiada
 

@@ -1433,6 +1433,7 @@ function VehicleWorkspace({
                 procedures={catalog.procedures}
                 assemblies={catalog.assemblies}
                 systems={catalog.systems}
+                sources={catalog.sources}
                 viewerProfile={viewerProfile}
                 selectedPartId={selectedPartId}
                 onSelectPart={setSelectedPartId}

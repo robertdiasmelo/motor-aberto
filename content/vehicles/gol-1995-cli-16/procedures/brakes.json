@@ -99,7 +99,47 @@
         "instruction": "Com o carro no chão, afrouxe levemente as porcas da roda dianteira; levante e apoie em cavaletes, remova a roda.",
         "partIds": ["part.brakes.front-disc", "part.brakes.front-pad"],
         "tools": ["chave de roda", "macaco/cavaletes"],
-        "warning": "Apoie em cavaletes; não use só o macaco."
+        "warning": "Apoie em cavaletes; não use só o macaco.",
+        "decisions": [
+          {
+            "id": "dec.brakes.pad-replace.support",
+            "kind": "safety",
+            "prompt": "Qual apoio e cuidado são corretos ao levantar o carro para trocar pastilhas?",
+            "options": [
+              {
+                "id": "opt.dec.brakes.pad-replace.support.a",
+                "text": "Afrouxar as porcas com o carro no chão, elevar e apoiar em cavaletes firmes antes de tirar a roda.",
+                "correct": true,
+                "feedback": "Correto: soltar as porcas no chão e apoiar em cavaletes evita que a roda gire ou o carro caia.",
+                "contentRefs": ["part.brakes.front-pad", "proc.brakes.pad-replace"],
+                "sourceIds": []
+              },
+              {
+                "id": "opt.dec.brakes.pad-replace.support.b",
+                "text": "Levantar com o macaco, remover a roda e trabalhar embaixo com o macaco hidráulico como apoio.",
+                "correct": false,
+                "misconception": "so-macaco",
+                "feedback": "Errado: após elevar, o carro precisa ser apoiado em cavaletes; o macaco não sustenta o serviço.",
+                "consequence": "O macaco pode ceder e o carro cair sobre quem estiver trabalhando.",
+                "contentRefs": [],
+                "sourceIds": []
+              },
+              {
+                "id": "opt.dec.brakes.pad-replace.support.c",
+                "text": "Subir o carro em dois macacos e deixar o motor ligado para testar o freio durante a troca.",
+                "correct": false,
+                "misconception": "dois-macacos-motor-ligado",
+                "feedback": "Errado: use cavaletes, motor desligado e teste o pedal só depois de remontar a roda.",
+                "consequence": "Há risco de queda, queimaduras e acionamento inesperado do sistema de freios.",
+                "contentRefs": [],
+                "sourceIds": []
+              }
+            ],
+            "explanation": "Afrouxe as porcas com o carro no chão, eleve e apoie em cavaletes firmes antes de remover a roda; nunca trabalhe só no macaco.",
+            "skillIds": ["skill.brakes.pad-service"],
+            "sourceIds": ["manual-reparacion-gol-g2", "manual-haynes-golf-jetta-mk2"]
+          }
+        ]
       },
       {
         "id": "proc.brakes.pad-replace.step-2",
@@ -126,7 +166,51 @@
         "instruction": "Encaixe as pastilhas novas no sentido indicado, lubrifique os pinos/guia com produto adequado, recoloque a pinça e aperte com torque do manual da unidade.",
         "partIds": ["part.brakes.front-pad", "part.brakes.front-caliper"],
         "tools": ["torquímetro", "chave de boca/Allen"],
-        "verification": "Pinça firme, pastilhas simétricas e sem folga."
+        "verification": "Pinça firme, pastilhas simétricas e sem folga.",
+        "decisions": [
+          {
+            "id": "dec.brakes.pad-replace.piston",
+            "kind": "tool",
+            "prompt": "Como recolher o pistão da pinça e instalar as pastilhas novas com segurança?",
+            "options": [
+              {
+                "id": "opt.dec.brakes.pad-replace.piston.a",
+                "text": "Usar esticador/pinça adequada para recolher o pistão, limpar os guias e instalar as pastilhas aos pares.",
+                "correct": true,
+                "feedback": "Correto: a ferramenta adequada recolhe o pistão sem forçar a mangueira e as pastilhas são trocadas aos pares.",
+                "contentRefs": [
+                  "part.brakes.front-caliper",
+                  "part.brakes.front-pad",
+                  "proc.brakes.pad-replace"
+                ],
+                "sourceIds": []
+              },
+              {
+                "id": "opt.dec.brakes.pad-replace.piston.b",
+                "text": "Forçar o pistão com uma alavanca apoiada na mangueira de freio até encaixar no lugar.",
+                "correct": false,
+                "misconception": "alavanca-na-mangueira",
+                "feedback": "Errado: a mangueira não pode ser usada como apoio; use ferramenta adequada para o pistão.",
+                "consequence": "A mangueira flexível pode romper ou vazar fluido, deixando o freio sem pressão.",
+                "contentRefs": [],
+                "sourceIds": []
+              },
+              {
+                "id": "opt.dec.brakes.pad-replace.piston.c",
+                "text": "Trocar a pastilha só do lado que desgastou mais e recolher o pistão com a mão, sem limpar guias.",
+                "correct": false,
+                "misconception": "trocar-um-lado",
+                "feedback": "Errado: pastilhas são trocadas aos pares e os guias precisam ser limpos e lubrificados.",
+                "consequence": "A frenagem fica desigual e o pistão encrava se os guias estiverem sujos.",
+                "contentRefs": [],
+                "sourceIds": []
+              }
+            ],
+            "explanation": "Recolha o pistão com ferramenta adequada, limpe e lubrifique os guias e instale as pastilhas novas aos pares no sentido indicado.",
+            "skillIds": ["skill.brakes.pad-service"],
+            "sourceIds": ["manual-reparacion-gol-g2", "manual-haynes-golf-jetta-mk2"]
+          }
+        ]
       },
       {
         "id": "proc.brakes.pad-replace.step-5",
@@ -135,7 +219,47 @@
         "instruction": "Recoloque a roda e aperte as porcas; com o carro no chão, pise no freio algumas vezes para assentar as pastilhas e teste em baixa velocidade.",
         "partIds": ["part.brakes.front-pad", "part.brakes.front-disc"],
         "tools": ["chave de roda", "torquímetro"],
-        "verification": "Pedal firme, sem vazamento e sem ruído anormal."
+        "verification": "Pedal firme, sem vazamento e sem ruído anormal.",
+        "decisions": [
+          {
+            "id": "dec.brakes.pad-replace.test",
+            "kind": "verification",
+            "prompt": "Depois de recolocar a roda, o que fazer antes de sair com o carro?",
+            "options": [
+              {
+                "id": "opt.dec.brakes.pad-replace.test.a",
+                "text": "Com o carro no chão, pisar no freio algumas vezes para assentar as pastilhas e testar em baixa velocidade.",
+                "correct": true,
+                "feedback": "Correto: bombear o pedal assenta as pastilhas e o teste em baixa velocidade confirma pedal firme e frenagem reta.",
+                "contentRefs": ["proc.brakes.pad-replace", "diag.brakes.performance"],
+                "sourceIds": []
+              },
+              {
+                "id": "opt.dec.brakes.pad-replace.test.b",
+                "text": "Sair direto para a rua e frear forte só na primeira esquina para assentar as pastilhas novas.",
+                "correct": false,
+                "misconception": "sair-sem-assentar",
+                "feedback": "Errado: antes de rodar, pise no pedal com o carro parado e faça teste seguro em baixa velocidade.",
+                "consequence": "O pedal pode estar baixo na primeira frenagem e o carro não parar direito.",
+                "contentRefs": [],
+                "sourceIds": []
+              },
+              {
+                "id": "opt.dec.brakes.pad-replace.test.c",
+                "text": "Deixar o pedal solto e conferir o nível do fluido depois de uma viagem curta na estrada.",
+                "correct": false,
+                "misconception": "so-nivel-depois",
+                "feedback": "Errado: o procedimento exige bombear o pedal e testar o freio antes de sair.",
+                "consequence": "A falta de teste imediato esconde vazamentos, ar no sistema ou pastilhas mal encaixadas.",
+                "contentRefs": [],
+                "sourceIds": []
+              }
+            ],
+            "explanation": "Com o carro no chão, pise no pedal algumas vezes para assentar as pastilhas e faça um teste seguro em baixa velocidade.",
+            "skillIds": ["skill.brakes.pad-service"],
+            "sourceIds": ["manual-reparacion-gol-g2", "manual-haynes-golf-jetta-mk2"]
+          }
+        ]
       }
     ],
     "sources": ["manual-reparacion-gol-g2", "manual-haynes-golf-jetta-mk2"],
@@ -205,7 +329,51 @@
           "part.brakes.brake-lines"
         ],
         "tools": ["chave de boca", "mangueira transparente", "garrafa/bacia"],
-        "verification": "Fluido limpo e sem ar em todos os sangradores."
+        "verification": "Fluido limpo e sem ar em todos os sangradores.",
+        "decisions": [
+          {
+            "id": "dec.brakes.bleed.order",
+            "kind": "order",
+            "prompt": "Em qual ordem sangrar os freios do Gol para retirar o ar do sistema?",
+            "options": [
+              {
+                "id": "opt.dec.brakes.bleed.order.a",
+                "text": "Começar pelo cilindro/pinça mais distante do cilindro mestre e terminar no mais próximo.",
+                "correct": true,
+                "feedback": "Correto: do mais distante para o mais próximo, mantendo o reservatório abastecido, o ar é expulso de forma eficiente.",
+                "contentRefs": [
+                  "part.brakes.brake-lines",
+                  "part.brakes.master-cylinder",
+                  "proc.brakes.bleed"
+                ],
+                "sourceIds": []
+              },
+              {
+                "id": "opt.dec.brakes.bleed.order.b",
+                "text": "Começar pelo sangrador mais próximo do cilindro mestre e deixar o mais distante para o final.",
+                "correct": false,
+                "misconception": "ordem-invertida",
+                "feedback": "Errado: a sequência começa no cilindro/pinça mais distante do cilindro mestre.",
+                "consequence": "Pode restar ar nos trechos mais longos e o pedal continuar esponjoso.",
+                "contentRefs": [],
+                "sourceIds": []
+              },
+              {
+                "id": "opt.dec.brakes.bleed.order.c",
+                "text": "Sangrar todos os cilindros ao mesmo tempo com o reservatório aberto e sem conferir o nível.",
+                "correct": false,
+                "misconception": "todos-ao-mesmo-tempo",
+                "feedback": "Errado: sangra-se um ponto por vez, começando pelo mais distante e mantendo o nível.",
+                "consequence": "O reservatório pode secar e entrar ar no sistema, além de desperdiçar fluido.",
+                "contentRefs": [],
+                "sourceIds": []
+              }
+            ],
+            "explanation": "A sangria começa pelo cilindro ou pinça mais distante do cilindro mestre e termina no mais próximo, mantendo o reservatório abastecido.",
+            "skillIds": ["skill.brakes.bleed-service"],
+            "sourceIds": ["manual-reparacion-gol-g2", "manual-haynes-golf-jetta-mk2"]
+          }
+        ]
       },
       {
         "id": "proc.brakes.bleed.step-4",
@@ -226,7 +394,51 @@
           "part.brakes.front-caliper",
           "part.brakes.rear-wheel-cylinder"
         ],
-        "verification": "Pedal firme, sem esponja, sem vazamentos e frenagem reta."
+        "verification": "Pedal firme, sem esponja, sem vazamentos e frenagem reta.",
+        "decisions": [
+          {
+            "id": "dec.brakes.bleed.test",
+            "kind": "verification",
+            "prompt": "Qual resultado confirma que a sangria dos freios terminou bem?",
+            "options": [
+              {
+                "id": "opt.dec.brakes.bleed.test.a",
+                "text": "Pedal firme, sem esponja ou vazamento, após teste seguro em baixa velocidade.",
+                "correct": true,
+                "feedback": "Correto: pedal firme e ausência de vazamentos após teste seguro confirmam a sangria adequada.",
+                "contentRefs": [
+                  "proc.brakes.bleed",
+                  "diag.brakes.performance",
+                  "part.brakes.brake-lines"
+                ],
+                "sourceIds": []
+              },
+              {
+                "id": "opt.dec.brakes.bleed.test.b",
+                "text": "Pedal baixo e esponjoso, desde que o reservatório esteja cheio com DOT 4 novo.",
+                "correct": false,
+                "misconception": "pedal-mole-ok",
+                "feedback": "Errado: pedal firme é o critério; esponjoso indica ar ou vazamento no sistema.",
+                "consequence": "Pedal esponjoso indica ar ou vazamento; o carro não está seguro para rodar.",
+                "contentRefs": [],
+                "sourceIds": []
+              },
+              {
+                "id": "opt.dec.brakes.bleed.test.c",
+                "text": "Fluido limpo saindo nos sangradores, mesmo com o pedal afundando até o fim.",
+                "correct": false,
+                "misconception": "so-fluido-limpo",
+                "feedback": "Errado: além do fluido sem bolhas, o pedal precisa ficar firme e sem vazamentos.",
+                "consequence": "O pedal pode falhar em frenagem de emergência; não rode com o sistema comprometido.",
+                "contentRefs": [],
+                "sourceIds": []
+              }
+            ],
+            "explanation": "O serviço termina com pedal firme, sem esponja ou vazamento, e teste seguro em baixa velocidade.",
+            "skillIds": ["skill.brakes.bleed-service"],
+            "sourceIds": ["manual-reparacion-gol-g2", "manual-haynes-golf-jetta-mk2"]
+          }
+        ]
       }
     ],
     "sources": ["manual-reparacion-gol-g2", "manual-haynes-golf-jetta-mk2"],

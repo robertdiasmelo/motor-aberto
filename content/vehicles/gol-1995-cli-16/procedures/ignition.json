@@ -35,7 +35,55 @@
         "title": "Confira a ordem de ignição",
         "instruction": "Anote o posicionamento dos cabos na tampa do distribuidor antes de mexer: a ordem de ignição do AP-1600 é 1-3-4-2.",
         "partIds": ["part.ignition.spark-plug-wires"],
-        "tools": []
+        "tools": [],
+        "decisions": [
+          {
+            "id": "dec.ignition.spark-plugs.order",
+            "kind": "order",
+            "prompt": "Antes de remover os cabos das velas, qual ordem de ignição do AP-1600 deve ser anotada?",
+            "options": [
+              {
+                "id": "opt.dec.ignition.spark-plugs.order.a",
+                "text": "1-3-4-2, mantendo cada cabo identificado pelo cilindro de origem.",
+                "correct": true,
+                "feedback": "Correto: a ordem do AP-1600 é 1-3-4-2 e os cabos ficam identificados por cilindro.",
+                "contentRefs": [
+                  "part.ignition.spark-plug",
+                  "part.ignition.spark-plug-wires",
+                  "proc.ignition.spark-plugs"
+                ],
+                "sourceIds": []
+              },
+              {
+                "id": "opt.dec.ignition.spark-plugs.order.b",
+                "text": "1-2-3-4, seguindo a ordem dos cilindros da esquerda para a direita.",
+                "correct": false,
+                "misconception": "ordem-1234",
+                "feedback": "Errado: a ordem de ignição do AP-1600 é 1-3-4-2, não a sequência 1-2-3-4.",
+                "consequence": "Cabos trocados causam falha de ignição, marcha irregular e contraexplosão.",
+                "contentRefs": [],
+                "sourceIds": []
+              },
+              {
+                "id": "opt.dec.ignition.spark-plugs.order.c",
+                "text": "4-3-2-1, começando pelo cilindro mais próximo do distribuidor.",
+                "correct": false,
+                "misconception": "ordem-invertida",
+                "feedback": "Errado: a ordem correta é 1-3-4-2; identifique os cabos antes de retirá-los.",
+                "consequence": "A ordem invertida muda a sequência de centelha e o motor falha.",
+                "contentRefs": [],
+                "sourceIds": []
+              }
+            ],
+            "explanation": "A ordem de ignição do AP-1600 é 1-3-4-2; os cabos devem ser identificados por cilindro antes da remoção.",
+            "skillIds": ["skill.ignition.spark-plugs"],
+            "sourceIds": [
+              "catalogo-pecas-gol-saveiro-2008",
+              "manual-reparacion-gol-g2",
+              "manual-haynes-golf-jetta-mk2"
+            ]
+          }
+        ]
       },
       {
         "id": "proc.ignition.spark-plugs.step-3",
@@ -61,7 +109,55 @@
         "instruction": "Confira cerâmica, eletrodos e rosca das velas antigas. Se houver óleo na rosca ou na cerâmica, investigue vazamento antes de instalar as novas.",
         "partIds": ["part.ignition.spark-plug"],
         "tools": ["pano limpo"],
-        "verification": "Velas novas com cerâmica íntegra e rosca limpa; a folga dos eletrodos não está consolidada nas fontes — conferir no manual da unidade antes de regular."
+        "verification": "Velas novas com cerâmica íntegra e rosca limpa; a folga dos eletrodos não está consolidada nas fontes — conferir no manual da unidade antes de regular.",
+        "decisions": [
+          {
+            "id": "dec.ignition.spark-plugs.gap",
+            "kind": "verification",
+            "prompt": "As velas novas têm folga de eletrodo variável e as fontes divergem. O que fazer antes de instalar?",
+            "options": [
+              {
+                "id": "opt.dec.ignition.spark-plugs.gap.a",
+                "text": "Medir a folga com calibre de lâminas e seguir a especificação do manual da unidade.",
+                "correct": true,
+                "feedback": "Correto: sem valor consolidado, a folga deve ser medida e ajustada conforme o manual da unidade.",
+                "contentRefs": [
+                  "part.ignition.spark-plug",
+                  "part.engine.cylinder-head",
+                  "proc.ignition.spark-plugs"
+                ],
+                "sourceIds": []
+              },
+              {
+                "id": "opt.dec.ignition.spark-plugs.gap.b",
+                "text": "Fechar os eletrodos para 0,4 mm, medida padrão de todos os motores AP.",
+                "correct": false,
+                "misconception": "folga-04mm",
+                "feedback": "Errado: as fontes não trazem 0,4 mm como padrão consolidado para este motor.",
+                "consequence": "Folga pequena demais enfraquece a faísca e causa falha de ignição ou consumo alto.",
+                "contentRefs": [],
+                "sourceIds": []
+              },
+              {
+                "id": "opt.dec.ignition.spark-plugs.gap.c",
+                "text": "Instalar as velas novas sem medir, pois já saem calibradas para qualquer motor.",
+                "correct": false,
+                "misconception": "vela-nova-calibrada",
+                "feedback": "Errado: a vela nova pode vir com folga diferente; confira com calibre e o manual da unidade.",
+                "consequence": "Folga fora da faixa gera centelha fraca, irregularidade e risco de eletrodo encostar no pistão.",
+                "contentRefs": [],
+                "sourceIds": []
+              }
+            ],
+            "explanation": "As fontes não consolidam uma folga única para o AP-1600; meça com calibre de lâminas e siga a especificação do manual da unidade, sem regular no olho nem assumir que a vela nova já vem pronta.",
+            "skillIds": ["skill.ignition.spark-plugs"],
+            "sourceIds": [
+              "manual-haynes-golf-jetta-mk2",
+              "manual-reparacion-gol-g2",
+              "manual-ap1800-vw-ford"
+            ]
+          }
+        ]
       },
       {
         "id": "proc.ignition.spark-plugs.step-6",
@@ -75,7 +171,55 @@
           "unit": "Nm",
           "notes": "Manual técnico AP 1800 p. 100 e tabela de torques AP; rosca M14×1,25."
         },
-        "warning": "Não aperte além de 25 Nm: a rosca no cabeçote de alumínio pode espanar."
+        "warning": "Não aperte além de 25 Nm: a rosca no cabeçote de alumínio pode espanar.",
+        "decisions": [
+          {
+            "id": "dec.ignition.spark-plugs.torque",
+            "kind": "torque",
+            "prompt": "Como instalar e apertar as velas novas no cabeçote de alumínio?",
+            "options": [
+              {
+                "id": "opt.dec.ignition.spark-plugs.torque.a",
+                "text": "Rosquear com a mão e apertar com torquímetro a 25 Nm na rosca M14×1,25.",
+                "correct": true,
+                "feedback": "Correto: rosca M14×1,25 com aperto controlado de 25 Nm evita danificar o cabeçote de alumínio.",
+                "contentRefs": [
+                  "part.ignition.spark-plug",
+                  "part.engine.cylinder-head",
+                  "proc.ignition.spark-plugs"
+                ],
+                "sourceIds": []
+              },
+              {
+                "id": "opt.dec.ignition.spark-plugs.torque.b",
+                "text": "Apertar com chave de roda até o fim para garantir que a vela não vaze compressão.",
+                "correct": false,
+                "misconception": "apertar-ate-o-fim",
+                "feedback": "Errado: o aperto é controlado com torquímetro; força excessiva danifica a rosca.",
+                "consequence": "A rosca M14×1,25 no cabeçote de alumínio pode espanar ou a vela trincar.",
+                "contentRefs": [],
+                "sourceIds": []
+              },
+              {
+                "id": "opt.dec.ignition.spark-plugs.torque.c",
+                "text": "Aplicar pasta de rosca e deixar as velas encostadas para não trincar a cerâmica.",
+                "correct": false,
+                "misconception": "vela-frouxa",
+                "feedback": "Errado: a vela precisa de 25 Nm; solta não veda nem transfere calor.",
+                "consequence": "Vela frouxa perde compressão e fica solta; pasta não é indicada no procedimento.",
+                "contentRefs": [],
+                "sourceIds": []
+              }
+            ],
+            "explanation": "As velas são rosqueadas com a mão e apertadas com torquímetro a 25 Nm na rosca M14×1,25.",
+            "skillIds": ["skill.ignition.spark-plugs"],
+            "sourceIds": [
+              "manual-ap1800-vw-ford",
+              "manual-reparacion-gol-g2",
+              "manual-haynes-golf-jetta-mk2"
+            ]
+          }
+        ]
       },
       {
         "id": "proc.ignition.spark-plugs.step-7",

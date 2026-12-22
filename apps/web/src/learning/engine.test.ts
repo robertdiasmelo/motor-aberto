@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { loadLearningBank } from "./content";
+import { loadLearningBank, loadLearningSkills } from "./content";
 import {
   answerItem,
   countDueItems,
@@ -25,13 +25,20 @@ function freshModel(vehicleId = "gol-1995-cli-16") {
 }
 
 describe("banco de aprendizagem web", () => {
-  it("carrega 27 habilidades e 43 itens curados sob demanda", async () => {
-    expect(skills).toHaveLength(27);
+  it("carrega 30 habilidades e 43 itens curados sob demanda", async () => {
+    expect(skills).toHaveLength(30);
     expect(items).toHaveLength(43);
     const cached = await loadLearningBank("gol-1995-cli-16");
     expect(cached).toBe(bank);
     const unknown = await loadLearningBank("veiculo-inexistente");
     expect(unknown).toEqual({ skills: [], items: [] });
+  });
+
+  it("carrega apenas as competências do veículo sob demanda", async () => {
+    const skills = await loadLearningSkills("gol-1995-cli-16");
+    expect(skills).toHaveLength(30);
+    expect(await loadLearningSkills("gol-1995-cli-16")).toBe(skills);
+    expect(await loadLearningSkills("veiculo-inexistente")).toEqual([]);
   });
 });
 

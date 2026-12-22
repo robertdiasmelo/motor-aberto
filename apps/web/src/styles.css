@@ -1018,6 +1018,22 @@ button {
   background: var(--panel-2);
 }
 
+.procedure-card__review {
+  flex: 1 1 100%;
+  min-height: 44px;
+  padding: 9px 12px;
+  border: 1px solid var(--accent-2);
+  border-radius: 4px;
+  background: transparent;
+  color: var(--text);
+  font-weight: 650;
+  cursor: pointer;
+}
+
+.procedure-card__review:hover {
+  background: rgba(240, 179, 90, 0.1);
+}
+
 .procedure-player {
   display: grid;
   gap: 12px;
@@ -1678,6 +1694,198 @@ button {
   flex-wrap: wrap;
   gap: 8px;
   margin-top: 12px;
+}
+
+/* Decisões nos procedimentos */
+.procedure-decision {
+  display: grid;
+  gap: 10px;
+  margin-top: 14px;
+  padding: 14px;
+  border: 1px solid var(--border-strong);
+  border-radius: 4px;
+  background: var(--panel-2);
+}
+
+.procedure-decision__head {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 6px 12px;
+  align-items: baseline;
+}
+
+.procedure-decision__step {
+  color: var(--muted);
+  font-size: 11px;
+}
+
+.procedure-decision__prompt {
+  margin: 0;
+  font-size: 14px;
+  font-weight: 650;
+  line-height: 1.45;
+}
+
+.procedure-decision__consequence {
+  color: #ffd6d6;
+}
+
+.procedure-report {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 8px;
+  margin: 12px 0;
+  width: 100%;
+  text-align: left;
+}
+
+.procedure-report div {
+  padding: 8px 10px;
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  background: var(--panel-2);
+}
+
+.procedure-report dt {
+  color: var(--muted);
+  font-family: var(--font-mono);
+  font-size: 9px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.procedure-report dd {
+  margin: 3px 0 0;
+  font-family: var(--font-mono);
+  font-size: 15px;
+  font-weight: 700;
+}
+
+.procedure-review {
+  display: grid;
+  gap: 12px;
+  margin-bottom: 16px;
+}
+
+.procedure-review h3 {
+  margin: 0;
+}
+
+.challenge-hint {
+  display: grid;
+  gap: 6px;
+  margin-top: 10px;
+}
+
+.challenge-hint p {
+  margin: 0;
+  padding: 8px 10px;
+  border-left: 2px solid var(--accent-2);
+  background: var(--panel-2);
+  font-size: 12.5px;
+}
+
+.challenge-hint__button {
+  justify-self: start;
+  min-height: 44px;
+  padding: 8px 12px;
+  border: 1px solid var(--border-strong);
+  border-radius: 4px;
+  background: #101010;
+  color: var(--text);
+  font-size: 12.5px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.challenge-hint__button:hover {
+  border-color: var(--accent-2);
+}
+
+.challenge-decisions,
+.procedure-step__decisions {
+  display: grid;
+  gap: 12px;
+}
+
+.procedure-result__note {
+  margin: 0;
+  color: var(--muted);
+  font-size: 12px;
+}
+
+.procedure-skills {
+  display: grid;
+  gap: 8px;
+  width: 100%;
+  text-align: left;
+}
+
+.procedure-skills h3 {
+  margin: 0;
+  color: var(--muted);
+  font-family: var(--font-mono);
+  font-size: 10px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.procedure-skills ul {
+  display: grid;
+  gap: 6px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.procedure-skills li {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 6px 10px;
+  padding: 8px 10px;
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  background: var(--panel-2);
+  font-size: 12px;
+}
+
+.procedure-skills strong {
+  color: var(--accent-2);
+  font-family: var(--font-mono);
+  font-size: 11px;
+  white-space: nowrap;
+}
+
+.procedure-step--review .procedure-step__number {
+  background: rgba(240, 179, 90, 0.12);
+  color: var(--accent-2);
+}
+
+.procedure-decision .secondary-button {
+  min-height: 44px;
+}
+
+.procedure-nav--single {
+  justify-content: flex-end;
+}
+
+.procedure-nav__note {
+  margin: -4px 0 0;
+  color: var(--muted);
+  font-size: 12px;
+}
+
+@media (max-width: 720px) {
+  .procedure-report {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .challenge-decisions,
+  .procedure-step__decisions {
+    gap: 10px;
+  }
 }
 
 /* Quiz */
@@ -3276,7 +3484,8 @@ button {
 }
 
 .procedure-card__start,
-.procedure-card__challenge {
+.procedure-card__challenge,
+.procedure-card__review {
   display: inline-flex;
   align-items: center;
   justify-content: center;
