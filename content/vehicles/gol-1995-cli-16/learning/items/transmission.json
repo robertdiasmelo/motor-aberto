@@ -1,0 +1,179 @@
+[
+  {
+    "id": "item.transmission.gearbox-oil-spec",
+    "vehicleId": "gol-1995-cli-16",
+    "systemId": "transmission",
+    "kind": "measurement-spec",
+    "skillIds": ["skill.transmission.gearbox-oil"],
+    "difficulty": 2,
+    "context": "Você vai conferir o nível e trocar o óleo da caixa de câmbio do Gol antes de testar as marchas.",
+    "prompt": "Qual óleo e quantidade são a referência para a caixa manual de 5 marchas do Gol 1995?",
+    "options": [
+      {
+        "id": "opt.transmission.gearbox-oil-spec.a",
+        "text": "2,0 L de SAE 80 ou 80W-90 API GL-5, conferindo o nível na borda do bujão.",
+        "correct": true,
+        "feedback": "Correto: o manual de reparação indica 2,0 L de SAE 80 ou 80W-90 API GL-5 e conferência na borda do bujão de nível.",
+        "contentRefs": [
+          "part.transmission.gearbox",
+          "proc.transmission.oil-check",
+          "diag.transmission.gears"
+        ],
+        "sourceIds": []
+      },
+      {
+        "id": "opt.transmission.gearbox-oil-spec.b",
+        "text": "1,0 L de SAE 30 API SF, completando até a marca da vareta do motor.",
+        "correct": false,
+        "misconception": "volume-e-oleo-de-motor",
+        "feedback": "Errado: SAE 30 e a vareta de óleo pertencem ao motor; o câmbio usa 2,0 L de SAE 80/80W-90 API GL-5.",
+        "contentRefs": [],
+        "sourceIds": []
+      },
+      {
+        "id": "opt.transmission.gearbox-oil-spec.c",
+        "text": "3,5 L de 15W-40 API SL, usando o mesmo óleo do motor na caixa manual.",
+        "correct": false,
+        "misconception": "oleo-de-motor-no-cambio",
+        "feedback": "Errado: 3,5 L de 15W-40 é a referência do óleo do motor; o câmbio tem óleo e volume próprios.",
+        "contentRefs": [],
+        "sourceIds": []
+      },
+      {
+        "id": "opt.transmission.gearbox-oil-spec.d",
+        "text": "2,0 L de fluido DOT 4, sangrando pelos cilindros de roda do câmbio.",
+        "correct": false,
+        "misconception": "dot4-no-cambio",
+        "feedback": "Errado: DOT 4 é fluido de freios; a caixa manual usa SAE 80/80W-90 API GL-5.",
+        "contentRefs": [],
+        "sourceIds": []
+      }
+    ],
+    "explanation": "A caixa manual de 5 marchas usa 2,0 L de óleo SAE 80 ou 80W-90 API GL-5, conferido na borda do bujão de nível com o carro nivelado. Não confundir com o óleo do motor (3,5 L de 15W-40/20W-50) nem com o fluido DOT 4 dos freios.",
+    "sourceIds": ["manual-reparacion-gol-g2"],
+    "status": "reviewed",
+    "confidence": "high",
+    "tags": ["transmissao", "cambio", "oleo"]
+  },
+  {
+    "id": "item.transmission.clutch-cable-inspect",
+    "vehicleId": "gol-1995-cli-16",
+    "systemId": "transmission",
+    "kind": "procedure-decision",
+    "skillIds": ["skill.transmission.clutch-service"],
+    "difficulty": 2,
+    "prompt": "Ao inspecionar a embreagem acionada por cabo, qual conduta é adequada antes de concluir o serviço?",
+    "options": [
+      {
+        "id": "opt.transmission.clutch-cable-inspect.a",
+        "text": "Trocar disco e platô direto, pois qualquer pedal duro condena o conjunto inteiro.",
+        "correct": false,
+        "misconception": "trocar-tudo-cedo",
+        "feedback": "Errado: antes de condenar disco/platô, o procedimento manda inspecionar cabo, capa, batente e retorno do pedal.",
+        "contentRefs": [],
+        "sourceIds": []
+      },
+      {
+        "id": "opt.transmission.clutch-cable-inspect.b",
+        "text": "Confirmar cabo mecânico, conferir capa e retorno do pedal e ajustar sem patinar nem arrastar.",
+        "correct": true,
+        "feedback": "Correto: o cabo mecânico, sua capa e o retorno do pedal são conferidos, e a regulagem busca desacoplar sem patinar nem arrastar.",
+        "contentRefs": [
+          "part.transmission.clutch-cable",
+          "part.transmission.clutch-disc",
+          "proc.transmission.clutch-cable",
+          "diag.transmission.clutch-noise"
+        ],
+        "sourceIds": []
+      },
+      {
+        "id": "opt.transmission.clutch-cable-inspect.c",
+        "text": "Aplicar graxa na capa e no cabo, deixando o pedal sem folga para reduzir o curso morto.",
+        "correct": false,
+        "misconception": "graxa-e-sem-folga",
+        "feedback": "Errado: o procedimento pede cabo livre sem atrito/estrutura danificada e regulagem conforme o manual, não lubrificação improvisada.",
+        "contentRefs": [],
+        "sourceIds": []
+      },
+      {
+        "id": "opt.transmission.clutch-cable-inspect.d",
+        "text": "Purgar o fluido hidráulico do cilindro de embreagem até sair sem bolhas pelo sangrador.",
+        "correct": false,
+        "misconception": "sistema-hidraulico",
+        "feedback": "Errado: o procedimento manda confirmar na unidade que o acionamento é por cabo mecânico, não hidráulico.",
+        "contentRefs": [],
+        "sourceIds": []
+      }
+    ],
+    "explanation": "No Gol 1995 com câmbio manual, o procedimento pede confirmar o acionamento por cabo mecânico, inspecionar cabo/capa/batente/retorno do pedal e ajustar a regulagem conforme o manual, até a embreagem desacoplar sem patinar nem arrastar.",
+    "sourceIds": [
+      "manual-reparacion-gol-g2",
+      "manual-haynes-golf-jetta-mk2",
+      "catalogo-pecas-gol-saveiro-2008"
+    ],
+    "status": "reviewed",
+    "confidence": "medium",
+    "tags": ["transmissao", "embreagem", "cabo"]
+  },
+  {
+    "id": "item.transmission.clutch-noise-hypothesis",
+    "vehicleId": "gol-1995-cli-16",
+    "systemId": "transmission",
+    "kind": "hypothesis-match",
+    "skillIds": ["skill.transmission.clutch-service"],
+    "difficulty": 3,
+    "context": "O motorista relata ruído metálico que aparece ao pisar a embreagem e desaparece ao soltar; as marchas engatam sem raspar.",
+    "prompt": "Qual componente é o suspeito mais direto e qual conferência inicial ajuda?",
+    "options": [
+      {
+        "id": "opt.transmission.clutch-noise-hypothesis.a",
+        "text": "Sincronismo da correia dentada; conferir marcas OT, rotor e tensor do comando.",
+        "correct": false,
+        "misconception": "confundir-com-correia",
+        "feedback": "Errado: falta de sincronismo afeta o funcionamento do motor, não um ruído que aparece só ao pisar a embreagem.",
+        "contentRefs": [],
+        "sourceIds": []
+      },
+      {
+        "id": "opt.transmission.clutch-noise-hypothesis.b",
+        "text": "Óleo do câmbio baixo; completar com 2,0 L de SAE 80/80W-90 e reavaliar o nível.",
+        "correct": false,
+        "misconception": "confundir-com-oleo",
+        "feedback": "Errado: nível baixo de óleo do câmbio pode gerar ruído, mas o teste descrito ao pisar a embreagem aponta para o desacoplamento.",
+        "contentRefs": [],
+        "sourceIds": []
+      },
+      {
+        "id": "opt.transmission.clutch-noise-hypothesis.c",
+        "text": "Rolamento de desacoplamento ou alavancas do platô; conferir cabo, garfo e folga do pedal.",
+        "correct": true,
+        "feedback": "Correto: ruído que aparece ao pisar e some ao soltar aponta para o rolamento de desacoplamento e alavancas do platô; antes, confira cabo, garfo e folga.",
+        "contentRefs": [
+          "part.transmission.clutch-release-bearing",
+          "part.transmission.clutch-cable",
+          "part.transmission.clutch-disc",
+          "diag.transmission.clutch-noise"
+        ],
+        "sourceIds": []
+      },
+      {
+        "id": "opt.transmission.clutch-noise-hypothesis.d",
+        "text": "Coifa da homocinética rasgada; trocar graxa, abraçadeiras e testar em curva.",
+        "correct": false,
+        "misconception": "confundir-com-coifa",
+        "feedback": "Errado: coifa danificada costuma aparecer como vazamento de graxa ou estalo em curva, não como ruído ao pisar o pedal.",
+        "contentRefs": [],
+        "sourceIds": []
+      }
+    ],
+    "explanation": "O diagnóstico de ruído ao pisar a embreagem separa pedal/cabo, garfo/buchas, rolamento de desacoplamento e folga do conjunto. Se o ruído aparece ao acionar e desaparece ao soltar, o primeiro suspeito é o rolamento de desacoplamento e o contato com as alavancas do platô.",
+    "sourceIds": [
+      "manual-reparacion-gol-g2",
+      "manual-haynes-golf-jetta-mk2",
+      "catalogo-pecas-gol-saveiro-2008"
+    ],
+    "status": "reviewed",
+    "confidence": "medium",
+    "tags": ["transmissao", "embreagem", "ruido"]
+  }
+]

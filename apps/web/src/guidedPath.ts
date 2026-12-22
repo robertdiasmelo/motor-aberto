@@ -1,4 +1,5 @@
-import type { GuidedPathStep } from "@motor-aberto/schema";
+import type { GuidedPathStep, LearningItem } from "@motor-aberto/schema";
+import type { LearnerModel } from "./learning/engine";
 import { readVehicleStorage, writeVehicleStorage } from "./storage";
 
 export const GUIDED_PATH_STORAGE_KEY = "guided-path-progress";
@@ -94,4 +95,112 @@ export function setGuidedStepCompletion(
 
 export function resetGuidedPathProgress(steps: readonly GuidedPathStep[]): GuidedPathProgress {
   return { completedStepIds: [], activeStepId: steps[0]?.id ?? null };
+}
+
+export type StepMissionSummary = {
+  stepId: string;
+  items: LearningItem[];
+  skillIds: string[];
+  mastery: number;
+  evidenceCount: number;
+  practiced: boolean;
+};
+
+export type GuidedRecommendation = {
+  stepId: string;
+  mastery: number;
+  practiced: boolean;
+  reason: "start" | "weak" | "finish";
+};
+
+/** Itens curados vinculados à missão da etapa, na ordem do guided-path. */
+export function missionForStep(
+  step: GuidedPathStep,
+  learningItems: readonly LearningItem[],
+): LearningItem[] {
+  const byId = new Map(learningItems.map((item) => [item.id, item]));
+  return step.practiceItemIds
+    .map((itemId) => byId.get(itemId))
+    .filter((item): item is LearningItem => item !== undefined);
+}
+
+export function missionSkillIds(
+  step: GuidedPathStep,
+  learningItems: readonly LearningItem[],
+): string[] {
+  return [...new Set(missionForStep(step, learningItems).flatMap((item) => item.skillIds))];
+}
+
+export function summarizeMission(
+  step: GuidedPathStep,
+  learningItems: readonly LearningItem[],
+  model: LearnerModel,
+): StepMissionSummary {
+  const items = missionForStep(step, learningItems);
+  const skillIds = [...new Set(items.flatMap((item) => item.skillIds))];
+  if (skillIds.length === 0) {
+    return { stepId: step.id, items, skillIds, mastery: 0, evidenceCount: 0, practiced: false };
+  }
+  const states = skillIds.map((skillId) => model.skills[skillId]);
+  const evidenceCount = states.reduce((sum, state) => sum + (state?.evidenceCount ?? 0), 0);
+  const mastery = Math.round(
+    states.reduce((sum, state) => sum + (state?.mastery ?? 0), 0) / skillIds.length,
+  );
+  return {
+    stepId: step.id,
+    items,
+    skillIds,
+    mastery,
+    evidenceCount,
+    practiced: evidenceCount > 0,
+  };
+}
+
+/**
+ * Recomenda a próxima missão pendente: percorre a ordem respeitando
+ * pré-requisitos, mas pula etapas cujo domínio já foi demonstrado (>= 60)
+ * quando ainda há uma habilidade mais fraca a praticar.
+ */
+export function recommendGuidedStep(
+  steps: readonly GuidedPathStep[],
+  learningItems: readonly LearningItem[],
+  model: LearnerModel,
+  completedStepIds: readonly string[],
+): GuidedRecommendation | null {
+  const completed = new Set(completedStepIds);
+  const incomplete = steps.filter((step) => !completed.has(step.id));
+  if (incomplete.length === 0) {
+    return null;
+  }
+  const summaries = incomplete.map((step) => summarizeMission(step, learningItems, model));
+  const weak = summaries.find((summary) => summary.mastery < 60);
+  if (weak) {
+    return {
+      stepId: weak.stepId,
+      mastery: weak.mastery,
+      practiced: weak.practiced,
+      reason: weak.practiced ? "weak" : "start",
+    };
+  }
+  const first = summaries[0];
+  if (!first) {
+    return null;
+  }
+  return {
+    stepId: first.stepId,
+    mastery: first.mastery,
+    practiced: first.practiced,
+    reason: "finish",
+  };
+}
+
+export function allMissionSkillIds(
+  steps: readonly GuidedPathStep[],
+  learningItems: readonly LearningItem[],
+): string[] {
+  return [
+    ...new Set(
+      steps.flatMap((step) => missionForStep(step, learningItems).flatMap((item) => item.skillIds)),
+    ),
+  ];
 }

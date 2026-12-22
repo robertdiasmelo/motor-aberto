@@ -722,8 +722,8 @@ export default function QuizView({
         <span className="quiz-eyebrow">Desafio de raciocínio</span>
         <h2>Pense como mecânico, não decore.</h2>
         <p>
-          Situações reais de Motor e Arrefecimento: leia evidências, escolha o próximo teste,
-          reconheça riscos e entenda o porquê de cada alternativa. O progresso fica neste aparelho.
+          Situações reais do Gol: leia evidências, escolha o próximo teste, reconheça riscos e
+          entenda o porquê de cada alternativa. O progresso fica neste aparelho.
         </p>
         <div className="quiz-stats">
           <span>{bank.items.length} itens curados</span>

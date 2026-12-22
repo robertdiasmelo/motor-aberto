@@ -1,0 +1,246 @@
+[
+  {
+    "id": "item.electrical.battery-terminal-order",
+    "vehicleId": "gol-1995-cli-16",
+    "systemId": "electrical",
+    "kind": "procedure-decision",
+    "skillIds": ["skill.electrical.battery-safety"],
+    "difficulty": 2,
+    "prompt": "Ao trocar o terminal corroído da bateria, qual sequência de desconexão e reconexão é correta?",
+    "options": [
+      {
+        "id": "opt.electrical.battery-terminal-order.a",
+        "text": "Desconectar positivo, depois negativo; limpar; reconectar negativo e só depois o positivo.",
+        "correct": false,
+        "misconception": "inverter-polos",
+        "feedback": "Errado: desconectar o positivo primeiro aumenta o risco de curto; a ordem segura é negativo primeiro e positivo antes do negativo ao reconectar.",
+        "contentRefs": [],
+        "sourceIds": []
+      },
+      {
+        "id": "opt.electrical.battery-terminal-order.b",
+        "text": "Soltar os dois polos juntos com uma chave metálica e reconectar na ordem que encaixar.",
+        "correct": false,
+        "misconception": "chave-nos-polos",
+        "feedback": "Errado: chave metálica unindo polos causa curto; cada terminal é solto e reconectado seguindo a sequência.",
+        "contentRefs": [],
+        "sourceIds": []
+      },
+      {
+        "id": "opt.electrical.battery-terminal-order.c",
+        "text": "Desconectar negativo, depois positivo; limpar/trocar o terminal; reconectar positivo e depois negativo.",
+        "correct": true,
+        "feedback": "Correto: o procedimento manda desconectar o negativo primeiro e, na remontagem, reconectar positivo e por último o negativo (terra).",
+        "contentRefs": [
+          "part.electrical.battery",
+          "part.electrical.ground-cables",
+          "proc.electrical.battery-terminals"
+        ],
+        "sourceIds": []
+      },
+      {
+        "id": "opt.electrical.battery-terminal-order.d",
+        "text": "Desconectar o negativo, limpar o polo e recolocar sem remover o positivo ou a fixação da bateria.",
+        "correct": false,
+        "misconception": "fixacao-e-negativo",
+        "feedback": "Errado: além de limpar, é preciso conferir terminais, fixação da bateria e capa do positivo conforme o procedimento.",
+        "contentRefs": [],
+        "sourceIds": []
+      }
+    ],
+    "explanation": "O serviço de bateria começa desligando tudo e removendo o terminal negativo primeiro; só então sai o positivo. Depois de limpar/trocar terminais, fixar a bateria e proteger o positivo, reconecta-se o positivo e por último o negativo, testando partida e luzes.",
+    "sourceIds": [
+      "catalogo-pecas-gol-saveiro-2008",
+      "manual-reparacion-gol-g2",
+      "manual-haynes-golf-jetta-mk2",
+      "manual-proprietario-gol-1995"
+    ],
+    "status": "reviewed",
+    "confidence": "medium",
+    "tags": ["eletrica", "bateria", "seguranca"]
+  },
+  {
+    "id": "item.electrical.no-start-sequence",
+    "vehicleId": "gol-1995-cli-16",
+    "systemId": "electrical",
+    "kind": "order",
+    "skillIds": ["skill.electrical.no-start-order"],
+    "difficulty": 3,
+    "context": "O Gol 1995 não pega e você quer descartar as causas mais simples antes de trocar peças.",
+    "prompt": "Carro não pega. Qual ordem de verificação segue o diagnóstico antes de condenar a central EEC-IV?",
+    "options": [
+      {
+        "id": "opt.electrical.no-start-sequence.a",
+        "text": "Central EEC-IV, distribuidor, bomba de combustível, fusíveis e bateria, nessa ordem.",
+        "correct": false,
+        "misconception": "comecar-pela-central",
+        "feedback": "Errado: condenar a central EEC-IV antes de conferir battery/conexões, fusíveis, faísca e combustível contraria o diagnóstico.",
+        "contentRefs": [],
+        "sourceIds": []
+      },
+      {
+        "id": "opt.electrical.no-start-sequence.b",
+        "text": "Bomba de combustível, sincronismo, fusíveis, bateria e faísca, nessa ordem de teste.",
+        "correct": false,
+        "misconception": "comecar-pela-bomba",
+        "feedback": "Errado: a alimentação/bomba entra depois das verificações básicas de bateria, fusíveis e faísca.",
+        "contentRefs": [],
+        "sourceIds": []
+      },
+      {
+        "id": "opt.electrical.no-start-sequence.c",
+        "text": "Faísca nas velas, sincronismo, central EEC-IV, combustível e terminais da bateria.",
+        "correct": false,
+        "misconception": "deixar-bateria-por-ultimo",
+        "feedback": "Errado: bateria e conexões são o primeiro passo e não o último; sem partida forte o restante fica comprometido.",
+        "contentRefs": [],
+        "sourceIds": []
+      },
+      {
+        "id": "opt.electrical.no-start-sequence.d",
+        "text": "Bateria e terminais, fusíveis/relé EEC-IV, faísca, combustível/bomba e sincronismo.",
+        "correct": true,
+        "feedback": "Correto: o diagnóstico começa por bateria/conexões, depois fusíveis e relé EEC-IV, faísca, alimentação/bomba e sincronismo.",
+        "contentRefs": [
+          "diag.ignition.no-start",
+          "part.electrical.battery",
+          "part.electrical.fuse-box",
+          "proc.electrical.charging-starting-test"
+        ],
+        "sourceIds": []
+      }
+    ],
+    "explanation": "O diagnóstico de motor que não pega separa bateria/partida, ignição e alimentação: primeiro carga e conexões, depois fusíveis e relé EEC-IV, faísca, combustível/bomba e sincronismo. Só depois de descartar o básico se investiga central e componentes menos acessíveis.",
+    "sourceIds": [
+      "catalogo-pecas-gol-saveiro-2008",
+      "manual-ap1800-vw-ford",
+      "manual-reparacion-gol-g2",
+      "manual-haynes-golf-jetta-mk2"
+    ],
+    "status": "reviewed",
+    "confidence": "medium",
+    "tags": ["eletrica", "partida", "diagnostico"]
+  },
+  {
+    "id": "item.electrical.charge-warning-order",
+    "vehicleId": "gol-1995-cli-16",
+    "systemId": "electrical",
+    "kind": "next-test",
+    "skillIds": ["skill.electrical.charging-check"],
+    "difficulty": 2,
+    "prompt": "Luz de bateria acesa com o motor em marcha lenta. Qual sequência é mais adequada antes de trocar a bateria?",
+    "options": [
+      {
+        "id": "opt.electrical.charge-warning-order.a",
+        "text": "Conferir terminais, correia Poly-V e tensão de carga; depois avaliar escovas e regulador.",
+        "correct": true,
+        "feedback": "Correto: o diagnóstico pede terminais, correia Poly-V e tensão de carga antes de condenar alternador ou bateria.",
+        "contentRefs": [
+          "diag.ignition.no-charge",
+          "part.ignition.alternator",
+          "part.electrical.poly-v-belt",
+          "proc.electrical.charging-check"
+        ],
+        "sourceIds": []
+      },
+      {
+        "id": "opt.electrical.charge-warning-order.b",
+        "text": "Trocar a bateria direto, pois a luz acesa já indica bateria velha sem carga.",
+        "correct": false,
+        "misconception": "trocar-bateria-direto",
+        "feedback": "Errado: luz de bateria também indica falha de terminais, correia ou alternador; trocar a bateria pode não resolver.",
+        "contentRefs": [],
+        "sourceIds": []
+      },
+      {
+        "id": "opt.electrical.charge-warning-order.c",
+        "text": "Medir somente o fusível do circuito e concluir que o alternador está carregando bem.",
+        "correct": false,
+        "misconception": "so-fusivel",
+        "feedback": "Errado: fusível íntegro não prova carga; é preciso conferir terminais, correia e tensão de carga.",
+        "contentRefs": [],
+        "sourceIds": []
+      },
+      {
+        "id": "opt.electrical.charge-warning-order.d",
+        "text": "Desligar os polos da bateria com o motor ligado para medir a tensão do alternador.",
+        "correct": false,
+        "misconception": "desconectar-polos-ligado",
+        "feedback": "Errado: desconectar polos com o motor ligado é perigoso e pode danificar a eletrônica; a medição é feita com os terminais no lugar.",
+        "contentRefs": [],
+        "sourceIds": []
+      }
+    ],
+    "explanation": "Luz de bateria acesa pede checagem na ordem: terminais e conexões, correia de acessórios Poly-V (que aciona o alternador), tensão de carga comparada à especificação do manual e, se necessário, escovas/regulador/conectores do alternador. O valor de tensão não é consolidado nas fontes e deve ser conferido no manual da unidade.",
+    "sourceIds": [
+      "catalogo-pecas-gol-saveiro-2008",
+      "manual-reparacion-gol-g2",
+      "manual-haynes-golf-jetta-mk2"
+    ],
+    "status": "reviewed",
+    "confidence": "medium",
+    "tags": ["eletrica", "carga", "alternador"]
+  },
+  {
+    "id": "item.electrical.starter-click",
+    "vehicleId": "gol-1995-cli-16",
+    "systemId": "electrical",
+    "kind": "hypothesis-match",
+    "skillIds": ["skill.electrical.no-start-order"],
+    "difficulty": 2,
+    "context": "O carro não pega: as luzes acendem, mas ao girar a chave ouve-se apenas um clique seco na região do motor de partida.",
+    "prompt": "Ao girar a chave, ouve-se apenas um clique seco e o motor não gira. Qual explicação e verificação inicial são adequadas?",
+    "options": [
+      {
+        "id": "opt.electrical.starter-click.a",
+        "text": "Fusível da injeção queimado: trocar o fusível e tentar a partida sem medir os terminais.",
+        "correct": false,
+        "misconception": "fusivel-injecao",
+        "feedback": "Errado: fusível da injeção não explica um clique seco na partida; o diagnóstico de partida começa pela alimentação e cabos.",
+        "contentRefs": [],
+        "sourceIds": []
+      },
+      {
+        "id": "opt.electrical.starter-click.b",
+        "text": "Clique do solenoide sem giro: conferir bateria, cabos, terra e conexões antes do solenoide.",
+        "correct": true,
+        "feedback": "Correto: um clique seco aponta para partida; antes de condenar o solenoide, confira bateria, cabos, terminais e terra.",
+        "contentRefs": [
+          "part.electrical.starter-motor",
+          "part.electrical.starter-solenoid",
+          "diag.ignition.no-start",
+          "proc.electrical.charging-starting-test"
+        ],
+        "sourceIds": []
+      },
+      {
+        "id": "opt.electrical.starter-click.c",
+        "text": "Correia dentada fora do ponto: refazer o sincronismo e conferir as marcas OT e rotor.",
+        "correct": false,
+        "misconception": "sincronismo",
+        "feedback": "Errado: sincronismo incorreto impede o motor de pegar, mas não produz clique seco sem giro do motor de partida.",
+        "contentRefs": [],
+        "sourceIds": []
+      },
+      {
+        "id": "opt.electrical.starter-click.d",
+        "text": "Bomba de combustível sem pressão: trocar o filtro e testar a partida logo em seguida.",
+        "correct": false,
+        "misconception": "bomba-combustivel",
+        "feedback": "Errado: falta de combustível não impede o motor de partida de girar; o clique seco é elétrico/de partida.",
+        "contentRefs": [],
+        "sourceIds": []
+      }
+    ],
+    "explanation": "Ao girar a chave, o solenoide puxa o pinhão e fecha o contato de alta corrente do motor de partida. Um clique seco sem giro pede conferir bateria, terminais, cabos e terra primeiro; só depois se condena solenoide, ligação ou motor de partida.",
+    "sourceIds": [
+      "manual-reparacion-gol-g2",
+      "manual-haynes-golf-jetta-mk2",
+      "manual-ap1800-vw-ford",
+      "catalogo-pecas-gol-saveiro-2008"
+    ],
+    "status": "reviewed",
+    "confidence": "medium",
+    "tags": ["eletrica", "partida", "solenoide"]
+  }
+]

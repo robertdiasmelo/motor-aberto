@@ -405,6 +405,7 @@ export function validateBundle(bundle: VehicleBundle): ValidationReport {
     }
     const procedureIds = new Set(bundle.procedures.map((procedure) => procedure.id));
     const diagnosticIds = new Set(bundle.diagnostics.map((diagnostic) => diagnostic.id));
+    const learningItems = new Map(bundle.learning.items.map((item) => [item.id, item]));
     const vehicleSystemIds = new Set([
       ...systemIds,
       "body",
@@ -428,6 +429,24 @@ export function validateBundle(bundle: VehicleBundle): ValidationReport {
         );
       }
       expectedStep += 1;
+      if (step.practiceItemIds.length === 0) {
+        errors.push(
+          `trilha guiada/${step.id}: etapa precisa de ao menos um item de prática (practiceItemIds).`,
+        );
+      }
+      if (!step.modelAnswer) {
+        errors.push(
+          `trilha guiada/${step.id}: etapa precisa de modelAnswer para “Pense e explique”.`,
+        );
+      }
+      for (const itemId of step.practiceItemIds) {
+        const practiceItem = learningItems.get(itemId);
+        if (!practiceItem) {
+          errors.push(`trilha guiada/${step.id}: item de prática inexistente "${itemId}".`);
+        } else if (practiceItem.status === "draft") {
+          errors.push(`trilha guiada/${step.id}: item de prática "${itemId}" está em rascunho.`);
+        }
+      }
       for (const action of step.actions) {
         if (action.kind === "part" && action.targetId && !partIds.has(action.targetId)) {
           errors.push(`trilha guiada/${step.id}: peça inexistente "${action.targetId}".`);

@@ -1,0 +1,185 @@
+[
+  {
+    "id": "item.cabin.seat-belt-check",
+    "vehicleId": "gol-1995-cli-16",
+    "systemId": "cabin",
+    "kind": "procedure-decision",
+    "skillIds": ["skill.cabin.seat-belts"],
+    "difficulty": 2,
+    "prompt": "Ao inspecionar cintos e bancos antes de transportar passageiros, qual procedimento é adequado?",
+    "options": [
+      {
+        "id": "opt.cabin.seat-belt-check.a",
+        "text": "Testar só o cinto do motorista e considerar os traseiros aprovados se estiverem limpos.",
+        "correct": false,
+        "misconception": "ignorar-traseiros",
+        "feedback": "Errado: os cintos traseiros também precisam ser testados e travados; limpeza não substitui teste funcional.",
+        "contentRefs": [],
+        "sourceIds": []
+      },
+      {
+        "id": "opt.cabin.seat-belt-check.b",
+        "text": "Lubrificar o retrator com óleo fino e soltar os parafusos dos trilhos para aliviar a tensão.",
+        "correct": false,
+        "misconception": "lubrificar-e-soltar",
+        "feedback": "Errado: lubrificar retrator e soltar fixações interfere em item de segurança; trilhos precisam de torque do manual.",
+        "contentRefs": [],
+        "sourceIds": []
+      },
+      {
+        "id": "opt.cabin.seat-belt-check.c",
+        "text": "Reaproveitar cinto com tecido desfiado e fivela lenta até a próxima revisão do carro.",
+        "correct": false,
+        "misconception": "reaproveitar-danificado",
+        "feedback": "Errado: cinto ou fivela danificados devem ser substituídos; não se adia reparo de item de segurança.",
+        "contentRefs": [],
+        "sourceIds": []
+      },
+      {
+        "id": "opt.cabin.seat-belt-check.d",
+        "text": "Puxar cada cinto até o fim, testar fivela e retrator e conferir fixação dos trilhos dos bancos.",
+        "correct": true,
+        "feedback": "Correto: o procedimento testa travamento, retrator e tecido dos cintos e confere trilhos/fixações dos bancos.",
+        "contentRefs": [
+          "part.cabin.seat-belts",
+          "part.cabin.front-seats",
+          "proc.cabin.seats-belts-check",
+          "diag.cabin.seatbelt"
+        ],
+        "sourceIds": []
+      }
+    ],
+    "explanation": "A inspeção de segurança confere cintos dianteiros e traseiros (travamento sob puxão firme, retrator, tecido e fivelas) e a fixação dos bancos: trilhos travando em todas as posições e parafusos íntegros no torque do manual. Qualquer cinto/fivela danificado deve ser substituído antes de transportar passageiros.",
+    "sourceIds": [
+      "catalogo-pecas-gol-saveiro-2008",
+      "manual-proprietario-gol-1995",
+      "manual-reparacion-gol-g2",
+      "manual-haynes-golf-jetta-mk2"
+    ],
+    "status": "reviewed",
+    "confidence": "medium",
+    "tags": ["cabine", "cintos", "seguranca"]
+  },
+  {
+    "id": "item.cabin.door-trim-clips",
+    "vehicleId": "gol-1995-cli-16",
+    "systemId": "cabin",
+    "kind": "hypothesis-match",
+    "skillIds": ["skill.cabin.trim-service"],
+    "difficulty": 2,
+    "context": "O motorista relata estalo na porta ao passar em piso irregular e o forro interno parece folgado.",
+    "prompt": "Ruído de estalo na porta ao passar em piso irregular. Qual causa e conduta são mais adequadas?",
+    "options": [
+      {
+        "id": "opt.cabin.door-trim-clips.a",
+        "text": "Clipe quebrado ou solto: soltar com ferramenta plástica e remontar com clipes íntegros.",
+        "correct": true,
+        "feedback": "Correto: clipes antigos quebram e causam ruído; o forro deve ser solto com ferramenta plástica e remontado com clipes novos.",
+        "contentRefs": [
+          "part.cabin.door-trims",
+          "proc.cabin.door-trim-remove",
+          "diag.cabin.trim-noise"
+        ],
+        "sourceIds": []
+      },
+      {
+        "id": "opt.cabin.door-trim-clips.b",
+        "text": "Vidro mal regulado: desmontar a máquina de vidro antes de conferir o forro da porta.",
+        "correct": false,
+        "misconception": "vidro-primeiro",
+        "feedback": "Errado: se o forro está folgado, a causa mais direta é fixação/clipe; a máquina de vidro entra depois de conferir o forro.",
+        "contentRefs": [],
+        "sourceIds": []
+      },
+      {
+        "id": "opt.cabin.door-trim-clips.c",
+        "text": "Parafuso do trilho do banco solto: reapertar o banco e ignorar o forro da porta.",
+        "correct": false,
+        "misconception": "trilho-banco",
+        "feedback": "Errado: o estalo na porta com forro folgado aponta para o acabamento; banco solto teria outro local de ruído.",
+        "contentRefs": [],
+        "sourceIds": []
+      },
+      {
+        "id": "opt.cabin.door-trim-clips.d",
+        "text": "Adesivo do forro do teto solto: recolá-lo sem abrir a porta para achar o estalo.",
+        "correct": false,
+        "misconception": "forro-teto",
+        "feedback": "Errado: forro do teto descolado causa ruído no teto, não na porta; é preciso inspecionar o forro da porta.",
+        "contentRefs": [],
+        "sourceIds": []
+      }
+    ],
+    "explanation": "Ruído de acabamento na porta com o forro parecendo folgado aponta para clipes quebrados/soltos. O procedimento manda soltar o forro com ferramenta plástica, preservar os encaixes, substituir clipes quebrados e reconectar comandos antes de fechar e testar maçaneta/vidro.",
+    "sourceIds": [
+      "catalogo-pecas-gol-saveiro-2008",
+      "manual-proprietario-gol-1995",
+      "manual-reparacion-gol-g2",
+      "manual-haynes-golf-jetta-mk2"
+    ],
+    "status": "reviewed",
+    "confidence": "medium",
+    "tags": ["cabine", "forro-de-porta", "ruido"]
+  },
+  {
+    "id": "item.cabin.headliner-removal",
+    "vehicleId": "gol-1995-cli-16",
+    "systemId": "cabin",
+    "kind": "cause-effect",
+    "skillIds": ["skill.cabin.trim-service"],
+    "difficulty": 2,
+    "context": "O forro do teto está descolado e você vai removê-lo para recolocar ou trocar; um ajudante sugere puxar pelo tecido sem retirar os acabamentos.",
+    "prompt": "Ao remover o forro do teto, qual consequência e cuidado estão corretos?",
+    "options": [
+      {
+        "id": "opt.cabin.headliner-removal.a",
+        "text": "O adesivo seca mais rápido e o forro fica esticado; puxar firme acelera a cura.",
+        "correct": false,
+        "misconception": "esticar-adhesivo",
+        "feedback": "Errado: puxar pelo tecido não estica de forma uniforme nem acelera cura; o risco é danificar forro e fixações.",
+        "contentRefs": [],
+        "sourceIds": []
+      },
+      {
+        "id": "opt.cabin.headliner-removal.b",
+        "text": "Travas e encaixes quebram e o forro dobra; remover acabamentos e apoiar a peça.",
+        "correct": true,
+        "feedback": "Correto: sem remover guarnições/para-sóis e apoiar o forro, as travas quebram e o tecido/estrutura dobram.",
+        "contentRefs": [
+          "part.cabin.headliner",
+          "part.cabin.sun-visors-mirror",
+          "proc.cabin.headliner-replace",
+          "diag.cabin.trim-noise"
+        ],
+        "sourceIds": []
+      },
+      {
+        "id": "opt.cabin.headliner-removal.c",
+        "text": "O teto trinca junto com o forro; martelar as bordas solta a cola sem dano.",
+        "correct": false,
+        "misconception": "martelar-bordas",
+        "feedback": "Errado: martelar não solta cola e pode amassar/trincar; o procedimento usa ferramenta plástica e remoção cuidadosa.",
+        "contentRefs": [],
+        "sourceIds": []
+      },
+      {
+        "id": "opt.cabin.headliner-removal.d",
+        "text": "Os para-sóis saem sozinhos e o forro alinha; forçar o tecido economiza tempo.",
+        "correct": false,
+        "misconception": "forcar-tecido",
+        "feedback": "Errado: para-sóis, espelho, luz interna e guarnições precisam ser removidos antes, sem forçar plásticos antigos.",
+        "contentRefs": [],
+        "sourceIds": []
+      }
+    ],
+    "explanation": "O forro do teto deve ser removido com a cabine protegida, após soltar guarnições, para-sóis, espelho e luz interna, mantendo a peça apoiada e evitando puxar pelo tecido. Forçar bordas ou tecido quebra clipes/plásticos, dobra o forro e pode danificar o teto e o para-brisa.",
+    "sourceIds": [
+      "manual-reparacion-gol-g2",
+      "manual-haynes-golf-jetta-mk2",
+      "manual-proprietario-gol-1995"
+    ],
+    "status": "reviewed",
+    "confidence": "medium",
+    "tags": ["cabine", "forro-do-teto", "cuidado"]
+  }
+]

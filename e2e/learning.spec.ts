@@ -1,4 +1,4 @@
-import { readFileSync } from "node:fs";
+import { readdirSync, readFileSync } from "node:fs";
 import { expect, test } from "@playwright/test";
 
 type BankOption = {
@@ -17,10 +17,9 @@ type BankItem = {
 };
 
 const learningRoot = "content/vehicles/gol-1995-cli-16/learning/items";
-const bankItems = [
-  ...(JSON.parse(readFileSync(`${learningRoot}/engine.json`, "utf8")) as BankItem[]),
-  ...(JSON.parse(readFileSync(`${learningRoot}/cooling.json`, "utf8")) as BankItem[]),
-];
+const bankItems: BankItem[] = readdirSync(learningRoot)
+  .filter((file) => file.endsWith(".json"))
+  .flatMap((file) => JSON.parse(readFileSync(`${learningRoot}/${file}`, "utf8")) as BankItem[]);
 
 function bankItem(itemId: string): BankItem {
   const item = bankItems.find((candidate) => candidate.id === itemId);

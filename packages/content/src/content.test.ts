@@ -185,6 +185,20 @@ describe("conteúdo do Gol 1995", () => {
     expect(report.errors.join("\n")).toContain('peça inexistente "part.nao.existe"');
   });
 
+  it("rejeita missão da trilha sem item de prática válido ou resposta modelo", async () => {
+    const bundle = await loadBundle("gol-1995-cli-16");
+    const broken = structuredClone(bundle);
+    const firstStep = broken.guidedPath?.steps[0];
+    if (!firstStep) {
+      throw new Error("Trilha de teste não encontrada.");
+    }
+    firstStep.practiceItemIds = ["item.nao.existe"];
+    delete firstStep.modelAnswer;
+    const errors = validateBundle(broken).errors.join("\n");
+    expect(errors).toContain('item de prática inexistente "item.nao.existe"');
+    expect(errors).toContain("precisa de modelAnswer");
+  });
+
   it("valida fontes e duplicidade em fatos técnicos, kits e insumos", async () => {
     const bundle = await loadBundle("gol-1995-cli-16");
     const broken = structuredClone(bundle);

@@ -1,10 +1,10 @@
 # Desafio de Raciocínio (quiz)
 
-O antigo quiz de identificação foi substituído pelo **Desafio de Raciocínio** (Bloco 2 do [plano-aprendizagem.md](plano-aprendizagem.md)). A aba continua se chamando **Quiz** na navegação, mas a sessão padrão usa somente o **banco curado** de `content/vehicles/gol-1995-cli-16/learning/` — habilidades e itens de Motor e Arrefecimento com fontes revisadas — e nenhum item é gerado por sorteio de nomes do catálogo.
+O antigo quiz de identificação foi substituído pelo **Desafio de Raciocínio** (Bloco 2 do [plano-aprendizagem.md](plano-aprendizagem.md)). A aba continua se chamando **Quiz** na navegação, mas a sessão padrão usa somente o **banco curado** de `content/vehicles/gol-1995-cli-16/learning/` — 27 habilidades e 43 itens de Motor, Arrefecimento, Transmissão, Alimentação/Escape, Elétrica e Cabine com fontes revisadas — e nenhum item é gerado por sorteio de nomes do catálogo.
 
 ## Sessão
 
-- **Sessão rápida:** 10 itens do banco curado, sem repetir item nem competência (quando o banco permite), escolhendo primeiro revisões vencidas, depois habilidades mais fracas, equilibrando sistemas e tipos de operação (≥ 80% de aplicar/analisar; o piloto não usa itens de aquecimento na sessão).
+- **Sessão rápida:** 10 itens do banco curado, sem repetir item nem competência (quando o banco permite), escolhendo primeiro revisões vencidas, depois habilidades mais fracas, equilibrando sistemas e tipos de operação (≥ 80% de aplicar/analisar; a sessão não usa itens de aquecimento).
 - **Revisar pendências:** prioriza itens já praticados (vencidos e/ou com menor domínio). Fica desabilitada até existir histórico no aparelho.
 - Cada questão mostra contexto, evidências (quando há), 4 alternativas embaralhadas de forma determinística e balanceada (posições A–D da correta distribuídas em 2–3 por posição na sessão), além de competências e sistema.
 - Ao responder: destaque de correta/errada, feedback da alternativa escolhida, `misconception` quando houver, feedback da alternativa correta, explicação geral, detalhes “por que as outras alternativas não servem” e links para ficha, procedimento, diagnóstico ou sistema no 3D conforme `contentRefs`.

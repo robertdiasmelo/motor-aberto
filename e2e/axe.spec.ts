@@ -49,6 +49,14 @@ test.describe("axe — acessibilidade automatizada", () => {
         },
       ],
       [
+        "trilha guiada — prática com feedback",
+        async () => {
+          await expect(page.getByTestId("guided-practice-option").first()).toBeVisible();
+          await page.getByTestId("guided-practice-option").first().click();
+          await expect(page.getByTestId("guided-practice-feedback")).toBeVisible();
+        },
+      ],
+      [
         "vista 3D",
         async () => {
           await page.getByRole("tab", { name: "Vista 3D" }).click();

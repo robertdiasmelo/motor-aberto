@@ -112,9 +112,12 @@ const checks: BudgetCheck[] = [
     // 150 → 160 → 180 → 205 → 230 → 255 KB (Lotes 3–8): 48 fichas, 55 kits, 32 procedimentos
     // e 11 diagnósticos acumulados; 255 → 290 KB (Bloco 2): QuizView lazy (7,1 KB) +
     // banco de aprendizagem sob demanda (18 habilidades, 30 itens ~ 16,9 KB) e shell
-    // caiu de 148,7 para 147,2 KB; os chunks continuam sob demanda por veículo/sistema.
+    // caiu de 148,7 para 147,2 KB; os chunks continuam sob demanda por veículo/sistema;
+    // 290 → 305 KB (Bloco 3): GuidedPathView com prática/feedback/mapa de competências,
+    // guided-path com missões/respostas modelo e 13 itens curados de transmissão,
+    // alimentação/escape, elétrica e cabine (~13,7 KB gzip extras).
     actual: contentJs.reduce((total, file) => total + gzipSize(join(ASSETS_DIR, file)), 0),
-    limit: 290 * KB,
+    limit: 305 * KB,
     format: "kb",
   },
   {

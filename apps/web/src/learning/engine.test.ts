@@ -25,9 +25,9 @@ function freshModel(vehicleId = "gol-1995-cli-16") {
 }
 
 describe("banco de aprendizagem web", () => {
-  it("carrega 18 habilidades e 30 itens curados sob demanda", async () => {
-    expect(skills).toHaveLength(18);
-    expect(items).toHaveLength(30);
+  it("carrega 27 habilidades e 43 itens curados sob demanda", async () => {
+    expect(skills).toHaveLength(27);
+    expect(items).toHaveLength(43);
     const cached = await loadLearningBank("gol-1995-cli-16");
     expect(cached).toBe(bank);
     const unknown = await loadLearningBank("veiculo-inexistente");
@@ -118,13 +118,16 @@ describe("selectSession", () => {
     const itemIds = first.questions.map((question) => question.item.id);
     expect(new Set(itemIds).size).toBe(SESSION_SIZE);
     const usedSkills = first.questions.flatMap((question) => question.item.skillIds);
-    expect(new Set(usedSkills).size).toBe(SESSION_SIZE);
+    expect(new Set(usedSkills).size).toBeGreaterThanOrEqual(SESSION_SIZE);
+    expect(new Set(usedSkills).size).toBe(usedSkills.length);
     expect(
       first.questions.every((question) =>
         question.item.tags.every((tag) => tag.toLowerCase() !== "aquecimento"),
       ),
     ).toBe(true);
-    expect(new Set(first.questions.map((question) => question.item.systemId)).size).toBe(2);
+    expect(
+      new Set(first.questions.map((question) => question.item.systemId)).size,
+    ).toBeGreaterThanOrEqual(2);
 
     const positions = [0, 0, 0, 0];
     for (const question of first.questions) {

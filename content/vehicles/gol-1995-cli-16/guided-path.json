@@ -32,7 +32,9 @@
           "kind": "part",
           "targetId": "part.cooling.radiator"
         }
-      ]
+      ],
+      "practiceItemIds": ["item.cooling.water-pump-drive"],
+      "modelAnswer": "Um carro funciona em sistemas interligados: motor (gera movimento), transmissão e rodas (levam a força), freios (controlam), suspensão (mantém o contato com o solo) e arrefecimento (controla a temperatura). Alterar um sistema, como a correia que move a bomba d’água, afeta os outros."
     },
     {
       "id": "path.engine.basics",
@@ -66,7 +68,9 @@
           "kind": "system3d",
           "targetId": "engine"
         }
-      ]
+      ],
+      "practiceItemIds": ["item.engine.warmup-block-context"],
+      "modelAnswer": "O bloco é a estrutura de ferro fundido que abriga cilindros, mancais e galerias de água e óleo. O cabeçote fica sobre o bloco e contém câmaras, válvulas e comando; o cárter fecha a parte de baixo e guarda o óleo."
     },
     {
       "id": "path.engine.movement",
@@ -103,7 +107,9 @@
           "kind": "part",
           "targetId": "part.engine.timing-belt"
         }
-      ]
+      ],
+      "practiceItemIds": ["item.engine.timing-belt-two-turns", "item.engine.timing-belt-no-crank"],
+      "modelAnswer": "A mistura entra no cilindro, a vela acende e a pressão empurra o pistão para baixo. A biela transforma esse movimento em rotação no virabrequim; a correia dentada mantém o comando de válvulas sincronizado com o virabrequim."
     },
     {
       "id": "path.engine.systems",
@@ -140,7 +146,9 @@
           "kind": "system3d",
           "targetId": "cooling"
         }
-      ]
+      ],
+      "practiceItemIds": ["item.engine.oil-pressure-light", "item.cooling.mix-ratio"],
+      "modelAnswer": "Sem óleo em pressão adequada, o atrito e o calor danificam mancais e virabrequim. Sem arrefecimento com a mistura correta, o motor superaquece e pode empenar o cabeçote ou queimar a junta."
     },
     {
       "id": "path.power.wheels",
@@ -177,7 +185,12 @@
           "kind": "part",
           "targetId": "part.wheels.tire"
         }
-      ]
+      ],
+      "practiceItemIds": [
+        "item.transmission.gearbox-oil-spec",
+        "item.transmission.clutch-cable-inspect"
+      ],
+      "modelAnswer": "A embreagem conecta e desconecta o motor do câmbio; o câmbio usa marchas curtas para força e longas para velocidade. Semi-eixos levam o giro às rodas, a suspensão mantém os pneus no chão e os freios controlam a velocidade."
     },
     {
       "id": "path.breathing",
@@ -211,7 +224,12 @@
           "kind": "part",
           "targetId": "part.fuel-exhaust.catalyst"
         }
-      ]
+      ],
+      "practiceItemIds": [
+        "item.fuel-exhaust.filter-pressure-safety",
+        "item.fuel-exhaust.exhaust-leak-route"
+      ],
+      "modelAnswer": "O ar entra pelo corpo de borboleta, onde o combustível é borrifado no CFI monoponto, e a mistura segue pelo coletor de admissão. Depois da queima, os gases saem pelo coletor de escape e passam pelo catalisador, que reduz a poluição antes de chegar ao silencioso."
     },
     {
       "id": "path.comfort.safety",
@@ -248,7 +266,9 @@
           "kind": "part",
           "targetId": "part.cabin.seat-belts"
         }
-      ]
+      ],
+      "practiceItemIds": ["item.cabin.seat-belt-check", "item.electrical.battery-terminal-order"],
+      "modelAnswer": "Alternador e bateria alimentam faróis, painel, limpadores e ventilação com o motor ligado. Cintos e fixações de bancos são segurança passiva: precisam de inspeção e substituição quando danificados, além de cuidados elétricos como a ordem correta dos terminais da bateria."
     },
     {
       "id": "path.diagnosis.no-start",
@@ -285,7 +305,9 @@
           "kind": "diagnostic",
           "targetId": "diag.ignition.no-charge"
         }
-      ]
+      ],
+      "practiceItemIds": ["item.electrical.no-start-sequence", "item.electrical.starter-click"],
+      "modelAnswer": "Antes de condenar o motor de partida ou a central, confira a bateria e os terminais, a luzes e a partida; depois fusíveis/relé, faísca e combustível. Clique seco sem giro indica partida/alimentação: verifique bateria, cabos, terra e conexões antes do solenóide."
     },
     {
       "id": "path.maintenance.first",
@@ -317,7 +339,9 @@
           "kind": "procedure",
           "targetId": "proc.engine.oil-change"
         }
-      ]
+      ],
+      "practiceItemIds": ["item.cooling.open-hot-cap", "item.engine.oil-capacity-grade"],
+      "modelAnswer": "Confira óleo na vareta e o nível do líquido de arrefecimento no reservatório com o motor frio, completando apenas com a mistura 40/60 correta. Não abra o sistema de arrefecimento com o motor quente: a pressão pode causar queimaduras graves."
     },
     {
       "id": "path.quiz.next",
@@ -326,21 +350,21 @@
       "levelLabel": "Nível 3 · Praticando com segurança",
       "title": "Teste o que aprendeu e siga explorando",
       "slug": "teste-o-que-aprendeu",
-      "summary": "Fixe o mapa mental do carro com o quiz e escolha um próximo passo para praticar.",
+      "summary": "Feche o mapa mental do carro com o Desafio de Raciocínio e escolha um próximo passo para praticar com segurança.",
       "readMinutes": 4,
       "explanation": [
-        "Faça o quiz de identificação para perceber o que já ficou claro. Depois abra os procedimentos guiados e escolha um tema que tenha curiosidade, sempre começando pelo mais simples.",
-        "Você não precisa saber tudo hoje. Volte à trilha quando quiser revisar: o seu progresso fica salvo neste aparelho."
+        "Faça o Desafio de Raciocínio para aplicar o que aprendeu em situações reais e ver o que já domina. Depois abra os procedimentos guiados e escolha um tema que tenha curiosidade, sempre começando pelo mais simples.",
+        "Você não precisa saber tudo hoje. Volte à trilha quando quiser revisar: o seu progresso e o seu domínio ficam salvos neste aparelho."
       ],
       "analogy": "Aprender mecânica é como aprender a cozinhar: primeiro você reconhece os ingredientes, depois segue receitas simples e só então inventa pratos.",
       "goals": [
-        "Testar o reconhecimento das peças no quiz",
+        "Aplicar o que aprendeu no Desafio de Raciocínio",
         "Saber quais seções usar para continuar estudando"
       ],
-      "checkpoint": "Você completou a trilha e já sabe qual procedimento quer estudar primeiro?",
+      "checkpoint": "Você completou a trilha e já sabe qual procedimento ou sistema quer praticar primeiro?",
       "actions": [
         {
-          "label": "Ir para o quiz de identificação",
+          "label": "Ir para o Desafio de Raciocínio",
           "kind": "quiz"
         },
         {
@@ -348,7 +372,9 @@
           "kind": "procedure",
           "targetId": "proc.engine.valve-cover-gasket"
         }
-      ]
+      ],
+      "practiceItemIds": ["item.engine.compression-readings", "item.cooling.coolant-loss-bubbles"],
+      "modelAnswer": "Compressão baixa isolada e com diferença acima de 3 bar pede investigação de anéis, válvulas ou junta naquele cilindro. Perda de líquido com bolhas contínuas e óleo leitoso sugere passagem de compressão/óleo pelo circuito, com suspeita de junta do cabeçote; os dois casos começam por medições e evidências, não por troca de peças no escuro."
     }
   ]
 }

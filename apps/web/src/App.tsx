@@ -1069,7 +1069,7 @@ function VehicleWorkspace({
     viewMode === "path"
       ? "Dez etapas com dificuldade progressiva: entenda o carro inteiro, o motor, os sistemas e pratique o primeiro diagnóstico e a primeira vistoria com segurança."
       : viewMode === "quiz"
-        ? `Resolva 10 situações curadas de Motor e Arrefecimento: leia evidências, escolha a decisão segura e veja o que revisar depois no ${catalog.vehicle.model}.`
+        ? `Resolva 10 situações curadas do ${catalog.vehicle.model}: leia evidências, escolha a decisão segura e veja o que revisar depois.`
         : viewMode === "procedures"
           ? "Siga o passo a passo com ferramentas, cuidados e a peça destacada no 3D. O progresso fica salvo neste aparelho."
           : viewMode === "diagnostics"
@@ -1369,6 +1369,8 @@ function VehicleWorkspace({
                     key={catalog.vehicle.id}
                     vehicleId={catalog.vehicle.id}
                     guidedPath={catalog.guidedPath}
+                    sources={catalog.sources}
+                    systems={catalog.systems}
                     onOpenPart={openCatalogPart}
                     onOpenSystem={(systemId) => {
                       setSelectedPartId(null);

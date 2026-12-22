@@ -128,5 +128,68 @@
     "title": "Investigar perda de líquido e bolhas",
     "description": "Distinguir vazamento externo de passagem de compressão para o circuito usando bolhas contínuas e óleo emulsificado como pistas.",
     "prerequisiteIds": ["skill.cooling.overheat"]
+  },
+  {
+    "id": "skill.transmission.gearbox-oil",
+    "systemId": "transmission",
+    "title": "Especificar e conferir o óleo do câmbio",
+    "description": "Usar 2,0 L de SAE 80 ou 80W-90 API GL-5, conferindo o nível na borda do bujão e procurando vazamentos.",
+    "prerequisiteIds": []
+  },
+  {
+    "id": "skill.transmission.clutch-service",
+    "systemId": "transmission",
+    "title": "Inspecionar cabo e ruídos da embreagem",
+    "description": "Conferir cabo mecânico, retorno do pedal e relacionar ruído ao pisar com rolamento/platô; regular sem patinar nem arrastar.",
+    "prerequisiteIds": []
+  },
+  {
+    "id": "skill.fuel-exhaust.filter-service",
+    "systemId": "fuel-exhaust",
+    "title": "Trocar o filtro de combustível com segurança",
+    "description": "Aliviar a pressão antes de abrir a linha, respeitar a seta de fluxo e conferir vazamentos; não improvisar em linha pressurizada.",
+    "prerequisiteIds": []
+  },
+  {
+    "id": "skill.fuel-exhaust.exhaust-leak",
+    "systemId": "fuel-exhaust",
+    "title": "Diagnosticar vazamento ou ruído no escape",
+    "description": "Inspecionar com o motor frio junções, juntas, abraçadeiras, coxins e defletores, corrigindo fuligem/trincas antes de rodar.",
+    "prerequisiteIds": []
+  },
+  {
+    "id": "skill.electrical.battery-safety",
+    "systemId": "electrical",
+    "title": "Cuidar da bateria e terminais com segurança",
+    "description": "Desconectar o negativo primeiro, limpar polos, trocar terminais corroídos e reconectar positivo antes do negativo.",
+    "prerequisiteIds": []
+  },
+  {
+    "id": "skill.electrical.charging-check",
+    "systemId": "electrical",
+    "title": "Verificar carga e luz da bateria",
+    "description": "Seguir a ordem terminais, correia Poly-V e tensão de carga antes de condenar alternador ou bateria; medir conforme o manual da unidade.",
+    "prerequisiteIds": ["skill.electrical.battery-safety"]
+  },
+  {
+    "id": "skill.electrical.no-start-order",
+    "systemId": "electrical",
+    "title": "Seguir a ordem do diagnóstico de não pega",
+    "description": "Separar bateria/conexões, fusíveis/relé, faísca, combustível e sincronismo antes de condenar central ou peça.",
+    "prerequisiteIds": ["skill.electrical.battery-safety"]
+  },
+  {
+    "id": "skill.cabin.seat-belts",
+    "systemId": "cabin",
+    "title": "Conferir cintos e fixação de bancos",
+    "description": "Testar travamento e retrator dos cintos e fixação dos trilhos; peças danificadas são substituídas, não improvisadas.",
+    "prerequisiteIds": []
+  },
+  {
+    "id": "skill.cabin.trim-service",
+    "systemId": "cabin",
+    "title": "Remover e remontar acabamentos sem quebrar",
+    "description": "Localizar fixações, soltar clipes com ferramenta plástica e substituir clipes quebrados ao remontar forro e forração de porta.",
+    "prerequisiteIds": []
   }
 ]

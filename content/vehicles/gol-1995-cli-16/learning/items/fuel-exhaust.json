@@ -1,0 +1,186 @@
+[
+  {
+    "id": "item.fuel-exhaust.filter-pressure-safety",
+    "vehicleId": "gol-1995-cli-16",
+    "systemId": "fuel-exhaust",
+    "kind": "safety-trap",
+    "skillIds": ["skill.fuel-exhaust.filter-service"],
+    "difficulty": 2,
+    "context": "Você vai substituir o filtro de combustível do Gol CFI e a linha ainda está pressurizada.",
+    "prompt": "Qual conduta é segura antes de desconectar as linhas do filtro?",
+    "options": [
+      {
+        "id": "opt.fuel-exhaust.filter-pressure-safety.a",
+        "text": "Desconectar a linha de alimentação direto, pois a pressão baixa sozinha com o motor desligado.",
+        "correct": false,
+        "misconception": "ignorar-pressao",
+        "feedback": "Errado: a linha continua pressurizada; abrir direto provoca respingo de combustível e risco de incêndio.",
+        "contentRefs": [],
+        "sourceIds": []
+      },
+      {
+        "id": "opt.fuel-exhaust.filter-pressure-safety.b",
+        "text": "Aliviar a pressão desligando a bomba/fusível por alguns segundos e só então soltar as linhas.",
+        "correct": true,
+        "feedback": "Correto: o procedimento manda aliviar a pressão do sistema antes de abrir a linha, recolhendo combustível em bacia.",
+        "contentRefs": [
+          "part.fuel-exhaust.fuel-filter",
+          "proc.fuel-exhaust.fuel-filter",
+          "diag.fuel-exhaust.smell"
+        ],
+        "sourceIds": []
+      },
+      {
+        "id": "opt.fuel-exhaust.filter-pressure-safety.c",
+        "text": "Soltar a linha com o motor em marcha lenta para consumir o combustível restante.",
+        "correct": false,
+        "misconception": "abrir-com-motor-ligado",
+        "feedback": "Errado: trabalhar com o motor ligado perto de combustível aumenta o risco; o procedimento começa desligando o motor.",
+        "contentRefs": [],
+        "sourceIds": []
+      },
+      {
+        "id": "opt.fuel-exhaust.filter-pressure-safety.d",
+        "text": "Tampar a boca do filtro com pano e puxar a linha sem recolher o combustível em bacia.",
+        "correct": false,
+        "misconception": "pano-sem-bacia",
+        "feedback": "Errado: pano não contém vazamento nem respingo; o combustível precisa ser recolhido em bacia, com óculos de proteção.",
+        "contentRefs": [],
+        "sourceIds": []
+      }
+    ],
+    "explanation": "A troca do filtro de combustível começa desligando o motor e aliviando a pressão do sistema (retirando o fusível/relé da bomba por alguns segundos conforme o manual). Só então se desconectam as linhas, recolhendo combustível em bacia e usando óculos de proteção.",
+    "sourceIds": [
+      "catalogo-pecas-gol-saveiro-2008",
+      "manual-reparacion-gol-g2",
+      "manual-haynes-golf-jetta-mk2"
+    ],
+    "status": "reviewed",
+    "confidence": "medium",
+    "tags": ["alimentacao", "filtro-combustivel", "seguranca"]
+  },
+  {
+    "id": "item.fuel-exhaust.exhaust-leak-route",
+    "vehicleId": "gol-1995-cli-16",
+    "systemId": "fuel-exhaust",
+    "kind": "hypothesis-match",
+    "skillIds": ["skill.fuel-exhaust.exhaust-leak"],
+    "difficulty": 2,
+    "context": "O carro está na oficina com cheiro de escape na cabine e ruído de vazamento perto do assoalho; o motor está frio.",
+    "prompt": "Há cheiro de escape na cabine e ruído de vazamento perto do assoalho. Qual verificação inicial é mais adequada?",
+    "options": [
+      {
+        "id": "opt.fuel-exhaust.exhaust-leak-route.a",
+        "text": "Aumentar a mistura de combustível para compensar o ruído e seguir rodando normalmente.",
+        "correct": false,
+        "misconception": "compensar-mistura",
+        "feedback": "Errado: aumentar mistura não fecha vazamento de escape e ainda expõe a cabine a gases.",
+        "contentRefs": [],
+        "sourceIds": []
+      },
+      {
+        "id": "opt.fuel-exhaust.exhaust-leak-route.b",
+        "text": "Trocar o catalisador direto, pois cheiro na cabine já condena essa peça inteira.",
+        "correct": false,
+        "misconception": "trocar-catalisador",
+        "feedback": "Errado: cheiro na cabine também vem de junta/abraçadeira folgada ou defletor danificado; o diagnóstico começa pela inspeção.",
+        "contentRefs": [],
+        "sourceIds": []
+      },
+      {
+        "id": "opt.fuel-exhaust.exhaust-leak-route.c",
+        "text": "Inspecionar juntas, abraçadeiras, coxins e defletores; corrigir o vazamento antes de rodar.",
+        "correct": true,
+        "feedback": "Correto: o diagnóstico do escape manda conferir junções, juntas, abraçadeiras, coxins e defletores térmicos para impedir a entrada de gases.",
+        "contentRefs": [
+          "part.fuel-exhaust.exhaust-pipes",
+          "part.fuel-exhaust.rear-muffler",
+          "part.fuel-exhaust.catalyst",
+          "diag.fuel-exhaust.exhaust"
+        ],
+        "sourceIds": []
+      },
+      {
+        "id": "opt.fuel-exhaust.exhaust-leak-route.d",
+        "text": "Aplicar fita metálica no tubo e testar em viagem longa para confirmar o ponto exato.",
+        "correct": false,
+        "misconception": "fita-e-viagem",
+        "feedback": "Errado: fita não é reparo adequado e rodar com vazamento pode levar gases para a cabine.",
+        "contentRefs": [],
+        "sourceIds": []
+      }
+    ],
+    "explanation": "Ruído e cheiro de escape perto do assoalho pedem inspeção com o motor frio: tubos, soldas, juntas, abraçadeiras, coxins e defletores térmicos. Coxim rompido deixa o escapamento encostar e trincar; defletor danificado permite a entrada de gases na cabine.",
+    "sourceIds": [
+      "manual-reparacion-gol-g2",
+      "manual-haynes-golf-jetta-mk2",
+      "catalogo-pecas-gol-saveiro-2008"
+    ],
+    "status": "reviewed",
+    "confidence": "medium",
+    "tags": ["escape", "vazamento", "diagnostico"]
+  },
+  {
+    "id": "item.fuel-exhaust.smell-order",
+    "vehicleId": "gol-1995-cli-16",
+    "systemId": "fuel-exhaust",
+    "kind": "order",
+    "skillIds": ["skill.fuel-exhaust.filter-service"],
+    "difficulty": 2,
+    "context": "Há cheiro persistente de combustível com o carro desligado na garagem e o motor está frio.",
+    "prompt": "Qual sequência inicial de inspeção é segura diante de cheiro de combustível?",
+    "options": [
+      {
+        "id": "opt.fuel-exhaust.smell-order.a",
+        "text": "Ligar o motor e acelerar para localizar o vazamento pela fumaça antes de olhar linhas.",
+        "correct": false,
+        "misconception": "motor-ligado-fumaca",
+        "feedback": "Errado: ligar o motor perto de vazamento de combustível aumenta o risco de incêndio.",
+        "contentRefs": [],
+        "sourceIds": []
+      },
+      {
+        "id": "opt.fuel-exhaust.smell-order.b",
+        "text": "Soprar ar comprimido no canister para expulsar vapores e depois conferir o filtro.",
+        "correct": false,
+        "misconception": "ar-no-canister",
+        "feedback": "Errado: o diagnóstico orienta não soprar ar comprimido no canister; isso pode danificar o carvão ativado e não corrige vazamento.",
+        "contentRefs": [],
+        "sourceIds": []
+      },
+      {
+        "id": "opt.fuel-exhaust.smell-order.c",
+        "text": "Completar o tanque até a boca para reduzir vapores e observar na semana seguinte.",
+        "correct": false,
+        "misconception": "encher-e-esperar",
+        "feedback": "Errado: vazamento de combustível é risco de incêndio e exige reparo imediato, não observação prolongada.",
+        "contentRefs": [],
+        "sourceIds": []
+      },
+      {
+        "id": "opt.fuel-exhaust.smell-order.d",
+        "text": "Inspecionar linhas e filtro, depois canister e tanque; não rodar se achar vazamento.",
+        "correct": true,
+        "feedback": "Correto: com o carro frio e ventilado, inspecione linhas/filtro, canister e tanque; cheiro persistente ou vazamento impedem rodar.",
+        "contentRefs": [
+          "part.fuel-exhaust.fuel-lines",
+          "part.fuel-exhaust.fuel-filter",
+          "part.fuel-exhaust.canister",
+          "part.fuel-exhaust.tank",
+          "diag.fuel-exhaust.smell",
+          "proc.fuel-exhaust.inspection"
+        ],
+        "sourceIds": []
+      }
+    ],
+    "explanation": "Sinal de cheiro de combustível é tratado como risco de incêndio: com o carro frio, em local ventilado, inspecione linhas, abraçadeiras e filtro, depois mangueiras do canister e tanque. Se houver vazamento persistente, não rode até corrigir; linhas pressurizadas exigem oficina e sistema despressurizado.",
+    "sourceIds": [
+      "catalogo-pecas-gol-saveiro-2008",
+      "manual-reparacion-gol-g2",
+      "manual-haynes-golf-jetta-mk2"
+    ],
+    "status": "reviewed",
+    "confidence": "medium",
+    "tags": ["alimentacao", "cheiro-combustivel", "seguranca"]
+  }
+]

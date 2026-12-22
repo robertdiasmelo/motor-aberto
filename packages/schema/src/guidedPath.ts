@@ -50,6 +50,10 @@ export const GuidedPathStepSchema = z
     analogy: z.string().min(1).optional(),
     goals: z.array(z.string().min(1)).min(1),
     checkpoint: z.string().min(1),
+    /** Resposta modelo exibida em “Ver uma boa resposta” (autoavaliação). */
+    modelAnswer: z.string().min(1).optional(),
+    /** Itens curados que provam a aprendizagem da missão (1–2). */
+    practiceItemIds: z.array(IdSchema).max(2).default([]),
     actions: z.array(GuidedPathActionSchema).default([]),
   })
   .strict();

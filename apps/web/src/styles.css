@@ -1502,6 +1502,184 @@ button {
   font-size: 13px;
 }
 
+/* Missões da trilha */
+.guided-recommendation {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  margin: 0 0 16px;
+  padding: 14px 16px;
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  background: var(--panel);
+}
+
+.guided-recommendation > div {
+  display: grid;
+  gap: 3px;
+}
+
+.guided-recommendation small {
+  color: var(--muted);
+  font-size: 12px;
+}
+
+.guided-model-answer {
+  display: grid;
+  gap: 8px;
+  margin-top: 8px;
+}
+
+.guided-model-answer p {
+  margin: 0;
+  color: var(--text);
+  font-size: 13px;
+  line-height: 1.55;
+}
+
+.guided-mission {
+  display: grid;
+  gap: 12px;
+  margin: 18px 0;
+  padding: 16px;
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  background: var(--panel);
+}
+
+.guided-mission__head {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 8px;
+  align-items: baseline;
+}
+
+.guided-mission__head h4 {
+  margin: 0;
+  font-size: 15px;
+}
+
+.guided-mission__head span {
+  color: var(--accent-2);
+  font-family: var(--font-mono);
+  font-size: 10px;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.guided-practice-card {
+  display: grid;
+  gap: 10px;
+  padding: 14px;
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  background: var(--panel-2);
+}
+
+.guided-practice-card__eyebrow {
+  color: var(--accent-2);
+  font-family: var(--font-mono);
+  font-size: 9px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+.guided-practice-card__context,
+.guided-practice-card__prompt,
+.guided-practice-message {
+  margin: 0;
+  font-size: 13px;
+  line-height: 1.55;
+}
+
+.guided-practice-card__context {
+  color: var(--muted);
+  padding-left: 10px;
+  border-left: 2px solid var(--accent);
+}
+
+.guided-practice-card__prompt {
+  font-weight: 650;
+}
+
+.guided-practice-feedback {
+  display: grid;
+  gap: 8px;
+  padding: 10px 12px;
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  font-size: 12.5px;
+  line-height: 1.55;
+}
+
+.guided-practice-done {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  color: var(--success);
+  font-size: 12px;
+  font-weight: 650;
+}
+
+.guided-step__practice-lock {
+  margin: 8px 0 0;
+  color: var(--muted);
+  font-size: 12px;
+}
+
+.guided-step__complete-button:disabled {
+  cursor: not-allowed;
+  opacity: 0.45;
+}
+
+.guided-completion-map {
+  display: grid;
+  gap: 10px;
+  margin-top: 12px;
+  text-align: left;
+}
+
+.guided-completion-group {
+  display: grid;
+  gap: 6px;
+}
+
+.guided-completion-group ul {
+  display: grid;
+  gap: 6px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.guided-completion-group li {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 6px 12px;
+  padding: 8px 10px;
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  background: var(--panel-2);
+  font-size: 12.5px;
+}
+
+.guided-completion-group small {
+  color: var(--muted);
+  font-family: var(--font-mono);
+  font-size: 10px;
+}
+
+.guided-complete__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 12px;
+}
+
 /* Quiz */
 
 .shell.shell--quiz {
@@ -1889,7 +2067,6 @@ button {
 
 .quiz-source-note {
   display: block;
-  opacity: 0.75;
 }
 
 .quiz-result {

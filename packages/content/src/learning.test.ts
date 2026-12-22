@@ -50,10 +50,14 @@ describe("banco de itens curado — Bloco 1", () => {
     const bundle = await loadBundle("gol-1995-cli-16");
     const { skills, items } = bundle.learning;
 
-    expect(skills).toHaveLength(18);
-    expect(items).toHaveLength(30);
+    expect(skills).toHaveLength(27);
+    expect(items).toHaveLength(43);
     expect(items.filter((item) => item.systemId === "engine")).toHaveLength(15);
     expect(items.filter((item) => item.systemId === "cooling")).toHaveLength(15);
+    expect(items.filter((item) => item.systemId === "transmission")).toHaveLength(3);
+    expect(items.filter((item) => item.systemId === "fuel-exhaust")).toHaveLength(3);
+    expect(items.filter((item) => item.systemId === "electrical")).toHaveLength(4);
+    expect(items.filter((item) => item.systemId === "cabin")).toHaveLength(3);
     expect(skills.filter((skill) => skill.systemId === "engine").length).toBeGreaterThanOrEqual(6);
     expect(skills.filter((skill) => skill.systemId === "cooling").length).toBeGreaterThanOrEqual(6);
 
@@ -120,8 +124,8 @@ describe("banco de itens curado — Bloco 1", () => {
 
     expect(correctLongest).toBeLessThan(bundle.learning.items.length * 0.5);
     for (const count of positions) {
-      expect(count).toBeGreaterThanOrEqual(6);
-      expect(count).toBeLessThanOrEqual(8);
+      expect(count).toBeGreaterThanOrEqual(9);
+      expect(count).toBeLessThanOrEqual(12);
     }
   });
 
